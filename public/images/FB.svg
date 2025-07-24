@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0050fb;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="FB" class="cls-1" d="M94,1229a44,44,0,1,1-44,44A44,44,0,0,1,94,1229Zm10,38v8H95v23H87v-23H81v-8h6v-9c0-9.07,8-9,8-9h9v8H98c-1.908,0-3,3-3,3v7h9Z" transform="translate(-50 -1229)"/>
+</svg>

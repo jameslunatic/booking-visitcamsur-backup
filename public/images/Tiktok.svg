@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0050fb;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="Tiktok" class="cls-1" d="M95,1589a44,44,0,1,1-44,44A44,44,0,0,1,95,1589Zm2,19h7s1.565,13.16,14,13c0.271,0,0,7,0,7s-8.567,1.29-13-4v20s-0.949,13-16,13-16-13.71-16-15-1.211-15,18-15c0,2.63,0,8,0,8s-10-1.29-10,7,8,8,8,8,8,0.53,8-8v-34Z" transform="translate(-51 -1589)"/>
+</svg>

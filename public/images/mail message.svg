@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0050fb;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="mail_message" data-name="mail message" class="cls-1" d="M95,876a44,44,0,1,1-44,44A44,44,0,0,1,95,876ZM73.4,911.87v-3.6s1.771-5.4,5.4-5.4,31.1-.4,31.5,0,6.3-.52,6.3,6.3v2.7l-20.7,12.6H94.1m-20.7-8.1,19.8,11.7h3.6l19.8-11.7v16.2s0.054,4.5-6.3,4.5H78.8s-5.4-.391-5.4-4.5" transform="translate(-51 -876)"/>
+</svg>

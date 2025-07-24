@@ -1,0 +1,20 @@
+<svg id="Terms_of_Use" data-name="Terms of Use" xmlns="http://www.w3.org/2000/svg" width="68.376" height="68.38" viewBox="0 0 68.376 68.38">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #0050fb;
+        stroke-linecap: round;
+        stroke-width: 5px;
+      }
+
+      .cls-2 {
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="34.188" cy="34.19" r="31.688"/>
+  <path class="cls-2" d="M132,2441h5v21" transform="translate(-101.312 -2413.31)"/>
+  <path class="cls-2" d="M130,2462h14" transform="translate(-101.312 -2413.31)"/>
+  <path class="cls-2" d="M137,2431h-1" transform="translate(-101.312 -2413.31)"/>
+</svg>

@@ -1,0 +1,474 @@
+<template>
+    <div class="flex min-h-screen flex-col bg-gray-50">
+        <AppHeader />
+
+        <!-- Category Icons -->
+        <section class="bg-white py-4">
+            <div class="container mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4">
+                <div v-for="cat in categories" :key="cat.label" class="flex min-w-[70px] flex-col items-center">
+                    <div :class="['mb-1 flex items-center justify-center rounded-full', cat.bg]" style="width: 48px; height: 48px">
+                        <img
+                            :src="getCategoryIcon(cat.icon)"
+                            :alt="cat.label"
+                            class="h-6 w-6"
+                            style="filter: brightness(0) invert(1)"
+                            @error="
+                                (event) => {
+                                    const t = event.target as HTMLImageElement;
+                                    if (t) t.src = fallbackIcon;
+                                }
+                            "
+                        />
+                    </div>
+                    <span class="text-center text-xs text-gray-700">{{ cat.label }}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Banner -->
+        <section class="container mx-auto mt-6 max-w-6xl px-4">
+            <div class="relative flex h-80 items-center overflow-hidden rounded-2xl bg-gray-200 md:h-[22rem]">
+                <img src="/images/banners/Banner.jpg" alt="Camsur Landscape" class="absolute inset-0 h-full w-full object-cover" />
+                <div class="relative z-10 flex h-full w-full items-center justify-between px-8">
+                    <div class="max-w-lg text-left text-white">
+                        <h1 class="mb-2 text-3xl font-bold drop-shadow-lg md:text-4xl">Welcome to Camsur!</h1>
+                        <p class="text-lg font-medium drop-shadow-lg md:text-xl">
+                            Discover the beauty of Camsur from pristine beaches to thrilling adventures
+                        </p>
+                    </div>
+                    <div class="flex w-1/3 flex-col items-end justify-center">
+                        <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="mr-20 h-60 w-auto drop-shadow-lg" />
+                    </div>
+                </div>
+                <div class="absolute inset-0 bg-black/30" />
+            </div>
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="container mx-auto mt-6 flex max-w-6xl flex-col gap-4 px-4 md:flex-row">
+            <!-- CWC Card -->
+            <div class="feature-card relative mb-4 flex flex-1 items-stretch overflow-hidden rounded-2xl md:mb-0" style="aspect-ratio: 16/9">
+                <img :key="cwcIndex" :src="cwcImages[cwcIndex]" alt="CWC Wakepark" class="feature-card-img" />
+            </div>
+            <!-- Pili Grove Card -->
+            <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-2xl" style="aspect-ratio: 16/9">
+                <img :key="piliGroveIndex" :src="piliGroveImages[piliGroveIndex]" alt="Pili Grove Golf" class="feature-card-img" />
+            </div>
+        </section>
+
+        <!-- Tour Packages -->
+        <section class="container mx-auto mt-10 max-w-6xl flex-1 px-4">
+            <div class="mb-2 flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-black">Tour Packages</h2>
+                    <p class="text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
+                </div>
+                <button class="flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
+                    </svg>
+                    Recommended
+                </button>
+            </div>
+            <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <template v-if="loadingPackages">
+                    <div v-for="n in 4" :key="n" class="h-56 animate-pulse rounded-xl bg-gray-100"></div>
+                </template>
+                <template v-else-if="packagesError">
+                    <template v-if="demoPackages.length">
+                        <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-4">
+                            <div class="relative mb-3 flex h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
+                                <img :src="pkg.image" :alt="pkg.title" class="h-full w-full object-cover" />
+                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
+                            </div>
+                            <div class="mb-1 font-semibold text-gray-800">{{ pkg.title }}</div>
+                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 12.414a4 4 0 10-1.414 1.414l4.243 4.243a1 1 0 001.414-1.414z"
+                                    />
+                                </svg>
+                                {{ pkg.location }}
+                            </div>
+                            <div class="mb-2 text-xs text-gray-600">{{ pkg.description }}</div>
+                            <div class="mb-2 flex items-center gap-2 text-xs">
+                                <span class="flex items-center gap-0.5 text-yellow-500">
+                                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                        />
+                                    </svg>
+                                    {{ pkg.rating }}
+                                </span>
+                                <span class="text-gray-400">|</span>
+                                <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                            </div>
+                            <div class="mt-auto text-lg font-bold text-blue-700">
+                                from ₱ {{ pkg.price.toLocaleString() }} <span class="text-sm font-normal text-gray-500">per person</span>
+                            </div>
+                        </div>
+                    </template>
+                    <template v-else>
+                        <div class="col-span-full text-center text-red-500">{{ packagesError }}</div>
+                    </template>
+                </template>
+                <template v-else>
+                    <Link
+                        v-for="pkg in packages"
+                        :key="pkg.id"
+                        :href="route('packages.show', pkg.id)"
+                        :data="{ fallback: pkg }"
+                        class="relative flex h-full min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                    >
+                        <div class="relative mb-3 flex h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
+                            <img :src="getPackageImage(pkg)" :alt="pkg.title || pkg.name" class="h-full w-full object-cover" />
+                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
+                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
+                                    {{ pkg.status }}
+                                </div>
+                            </template>
+                        </div>
+                        <div class="flex flex-1 flex-col p-4">
+                            <div class="mb-1 font-semibold text-gray-800">{{ pkg.title || pkg.name }}</div>
+                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 12.414a4 4 0 10-1.414 1.414l4.243 4.243a1 1 0 001.414-1.414z"
+                                    />
+                                </svg>
+                                {{ pkg.location || pkg.address || pkg.destination_name || '' }}
+                            </div>
+                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                            <div class="mb-2 flex items-center gap-2 text-xs">
+                                <span class="flex items-center gap-0.5 text-yellow-500">
+                                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                        />
+                                    </svg>
+                                    {{ pkg.rating || pkg.average_rating || '4.9' }}
+                                </span>
+                                <span class="text-gray-400">|</span>
+                                <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
+                            </div>
+                            <div class="mt-auto text-lg font-bold text-blue-700">
+                                from ₱ {{ getLowestPrice(pkg.pricing_tiers).toLocaleString() }}
+                                <span class="text-sm font-normal text-gray-500">per person</span>
+                            </div>
+                        </div>
+                    </Link>
+                </template>
+            </div>
+            <div class="col-span-full mt-6 flex justify-center gap-4">
+                <button
+                    class="rounded bg-gray-200 px-4 py-2 font-semibold text-gray-700 disabled:opacity-50"
+                    :disabled="currentPage === 1 || loadingPackages"
+                    @click="fetchPackages(currentPage - 1)"
+                >
+                    Previous
+                </button>
+                <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                <button
+                    class="rounded bg-gray-200 px-4 py-2 font-semibold text-gray-700 disabled:opacity-50"
+                    :disabled="currentPage === lastPage || loadingPackages"
+                    @click="fetchPackages(currentPage + 1)"
+                >
+                    Next
+                </button>
+            </div>
+        </section>
+
+        <AppFooter />
+    </div>
+</template>
+
+<script setup lang="ts">
+import AppFooter from '@/components/AppFooter.vue';
+import AppHeader from '@/components/AppHeader.vue';
+import { Link } from '@inertiajs/vue3';
+import { onMounted, onUnmounted, ref } from 'vue';
+
+// Heroicons SVG components for categories
+const categories = [
+    { label: 'Tour Package', icon: '/images/Tour Package.svg', bg: 'bg-blue-600' },
+    { label: 'What to do', icon: '/images/What to do.svg', bg: 'bg-green-500' },
+    { label: 'Destination', icon: '/images/Destination.svg', bg: 'bg-yellow-400' },
+    { label: 'Hotels', icon: '/images/Hotel.svg', bg: 'bg-orange-400' },
+    { label: 'Foods', icon: '/images/Food.svg', bg: 'bg-red-500' },
+    { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600' },
+    { label: 'Islands', icon: '/images/Islands.svg', bg: 'bg-blue-400' },
+    { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400' }, // typo in file, use Beches.svg
+    { label: 'Waterfalls', icon: '/images/Falls.svg', bg: 'bg-yellow-300' },
+    { label: 'Mountains', icon: '/images/Mountains.svg', bg: 'bg-orange-500' },
+    { label: 'Hotspring', icon: '/images/Hotsprings.svg', bg: 'bg-red-400' },
+    { label: 'More', icon: '/images/More.svg', bg: 'bg-purple-400' },
+];
+
+const packages = ref<any[]>([]);
+const loadingPackages = ref(true);
+const packagesError = ref('');
+
+const demoPackages = [
+    {
+        id: 1,
+        title: 'Nalatala Falls Day Tour Package',
+        location: 'Bula, Camarines Sur',
+        description: 'Cool off, unwind, and enjoy nature at its best.',
+        rating: 4.9,
+        booked: 100,
+        price: 3500,
+        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 2,
+        title: 'Caramoan Island Hopping',
+        location: 'Caramoan, Camarines Sur',
+        description: 'Explore the stunning islands and beaches of Caramoan.',
+        rating: 4.8,
+        booked: 85,
+        price: 4200,
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 3,
+        title: 'Mt. Isarog Adventure',
+        location: 'Naga City, Camarines Sur',
+        description: 'Hike and discover the beauty of Mt. Isarog National Park.',
+        rating: 4.7,
+        booked: 60,
+        price: 3800,
+        image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 4,
+        title: 'CWC Wakeboarding Experience',
+        location: 'Pili, Camarines Sur',
+        description: 'Try wakeboarding at the world-class CWC park.',
+        rating: 4.9,
+        booked: 150,
+        price: 5000,
+        image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 5,
+        title: 'Malabsay Falls Tour',
+        location: 'Naga City, Camarines Sur',
+        description: 'Refresh yourself at the scenic Malabsay Falls.',
+        rating: 4.6,
+        booked: 70,
+        price: 3200,
+        image: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 6,
+        title: 'Lake Buhi Eco Tour',
+        location: 'Buhi, Camarines Sur',
+        description: 'Enjoy a relaxing boat tour and see the sinarapan fish.',
+        rating: 4.5,
+        booked: 55,
+        price: 3100,
+        image: 'https://images.unsplash.com/photo-1465101178521-c1a9136a3fd8?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 7,
+        title: 'Mt. Iriga Trekking',
+        location: 'Iriga City, Camarines Sur',
+        description: 'Trek to the summit of Mt. Iriga for breathtaking views.',
+        rating: 4.7,
+        booked: 40,
+        price: 3600,
+        image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+        id: 8,
+        title: 'Sabang Beach Surfing',
+        location: 'Calabanga, Camarines Sur',
+        description: 'Catch the waves at Sabang Beach, a local surf spot.',
+        rating: 4.8,
+        booked: 90,
+        price: 4000,
+        image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80',
+    },
+];
+
+const currentPage = ref(1);
+const lastPage = ref(1);
+
+async function fetchPackages(page = 1, useCache = true) {
+    loadingPackages.value = true;
+    packagesError.value = '';
+    // Try cache first
+    if (useCache) {
+        const cache = localStorage.getItem('packageList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                packages.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingPackages.value = false;
+                // Fetch fresh in background
+                fetchPackages(page, false);
+                return;
+            }
+        }
+    }
+    try {
+        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages?page=${page}`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch tour packages');
+        const data = await res.json();
+        packages.value = Array.isArray(data.data) ? data.data : data;
+        currentPage.value = data.current_page || 1;
+        lastPage.value = data.last_page || 1;
+        // Save to cache
+        localStorage.setItem(
+            'packageList',
+            JSON.stringify({
+                data: packages.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
+    } catch (e: any) {
+        packagesError.value = e.message || 'Error loading tour packages';
+        // Try cache as fallback
+        const cache = localStorage.getItem('packageList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            packages.value = parsed.data;
+            currentPage.value = parsed.currentPage;
+            lastPage.value = parsed.lastPage;
+        }
+    } finally {
+        loadingPackages.value = false;
+    }
+}
+
+onMounted(() => {
+    fetchPackages();
+});
+
+const searchQuery = ref('');
+function handleSearch() {
+    if (searchQuery.value.trim()) {
+        // You can replace this with actual search logic or emit an event
+        alert('Searching for: ' + searchQuery.value);
+    }
+}
+
+function getPackageImage(pkg: any) {
+    if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
+    return '/images/logo_blue.png';
+}
+
+function getLowestPrice(pricingTiers: string | null | undefined) {
+    if (!pricingTiers) return 0;
+    try {
+        const tiers = JSON.parse(pricingTiers);
+        if (Array.isArray(tiers) && tiers.length > 0) {
+            return Math.min(...tiers.map((t: any) => t.price));
+        }
+    } catch {}
+    return 0;
+}
+
+// Fallback icon for missing SVGs (white icon)
+const fallbackIcon = '/images/More.svg';
+
+function getCategoryIcon(icon: string) {
+    return icon || fallbackIcon;
+}
+
+// CWC and Pili Grove banner images
+const cwcImages = ['/images/banners/CWC 1.png', '/images/banners/CWC 2.png', '/images/banners/CWC 3.png', '/images/banners/CWC 4.png'];
+const piliGroveImages = [
+    '/images/banners/Pili Grove 1.png',
+    '/images/banners/Pili Grove 2.png',
+    '/images/banners/Pili Grove 3.png',
+    '/images/banners/Pili Grove 4.png',
+    '/images/banners/Pili Grove 5.png',
+    '/images/banners/Pili Grove 6.png',
+    '/images/banners/Pili Grove 7.png',
+];
+
+const cwcIndex = ref(0);
+const piliGroveIndex = ref(0);
+let cwcInterval: any = null;
+let piliGroveInterval: any = null;
+
+onMounted(() => {
+    cwcInterval = setInterval(() => {
+        cwcIndex.value = (cwcIndex.value + 1) % cwcImages.length;
+    }, 6000); // 6 seconds
+    piliGroveInterval = setInterval(() => {
+        piliGroveIndex.value = (piliGroveIndex.value + 1) % piliGroveImages.length;
+    }, 7000); // 7 seconds
+});
+onUnmounted(() => {
+    clearInterval(cwcInterval);
+    clearInterval(piliGroveInterval);
+});
+</script>
+
+<style scoped>
+.feature-card {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.feature-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.feature-card-overlay {
+    position: relative;
+    z-index: 1;
+    width: 50%;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.feature-card-cwc {
+    background: linear-gradient(120deg, #ffd600 70%, rgba(255, 214, 0, 0) 100%);
+    clip-path: ellipse(90% 100% at 0% 50%);
+}
+
+.feature-card-pili {
+    background: linear-gradient(120deg, #13704b 70%, rgba(19, 112, 75, 0) 100%);
+    clip-path: ellipse(90% 100% at 0% 50%);
+}
+
+@media (max-width: 768px) {
+    .feature-card-overlay {
+        width: 70%;
+        min-width: 120px;
+        padding: 1.25rem;
+    }
+    .feature-card {
+        min-height: 120px;
+    }
+}
+</style>

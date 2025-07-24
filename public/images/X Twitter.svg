@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="87" height="87" viewBox="0 0 87 87">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0050fb;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="X_Twitter" data-name="X Twitter" class="cls-1" d="M93.5,2041a43.5,43.5,0,1,1,43.5-43.5A43.5,43.5,0,0,1,93.5,2041Zm19.4-63.8h-5.4l-12,14.4-9.6-14.4H72.4l15.869,23.04L73.3,2017.7h4.5l12.318-14.78L100.3,2017.7h12.6l-15.511-23.27ZM102.88,2015l-24.96-35.1H83.2l24.3,35.1h-4.62Z" transform="translate(-50 -1954)"/>
+</svg>
