@@ -83,11 +83,19 @@
                             </div>
                             <div class="mb-1 font-semibold text-gray-800">{{ pkg.title }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
-                                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="h-4 w-4 text-gray-700"
+                                >
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        d="M17.657 16.657L13.414 12.414a4 4 0 10-1.414 1.414l4.243 4.243a1 1 0 001.414-1.414z"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
                                     />
                                 </svg>
                                 {{ pkg.location }}
@@ -133,11 +141,19 @@
                         <div class="flex flex-1 flex-col p-4">
                             <div class="mb-1 font-semibold text-gray-800">{{ pkg.title || pkg.name }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
-                                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="h-4 w-4 text-gray-700"
+                                >
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        d="M17.657 16.657L13.414 12.414a4 4 0 10-1.414 1.414l4.243 4.243a1 1 0 001.414-1.414z"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
                                     />
                                 </svg>
                                 {{ pkg.location || pkg.address || pkg.destination_name || '' }}
