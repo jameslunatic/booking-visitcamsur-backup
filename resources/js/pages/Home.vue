@@ -1,29 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-gray-50">
         <AppHeader />
-
-        <!-- Category Icons -->
-        <section class="bg-white py-4">
-            <div class="container mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4">
-                <div v-for="cat in categories" :key="cat.label" class="flex min-w-[70px] flex-col items-center">
-                    <div :class="['mb-1 flex items-center justify-center rounded-full', cat.bg]" style="width: 48px; height: 48px">
-                        <img
-                            :src="getCategoryIcon(cat.icon)"
-                            :alt="cat.label"
-                            class="h-6 w-6"
-                            style="filter: brightness(0) invert(1)"
-                            @error="
-                                (event) => {
-                                    const t = event.target as HTMLImageElement;
-                                    if (t) t.src = fallbackIcon;
-                                }
-                            "
-                        />
-                    </div>
-                    <span class="text-center text-xs text-gray-700">{{ cat.label }}</span>
-                </div>
-            </div>
-        </section>
+        <CategoryIcons />
 
         <!-- Hero Banner -->
         <section class="container mx-auto mt-6 max-w-6xl px-4">
@@ -205,6 +183,7 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 

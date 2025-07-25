@@ -1,180 +1,270 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-gray-50">
+    <div class="flex min-h-screen flex-col bg-white">
         <AppHeader />
+        <CategoryIcons />
 
         <main class="flex-1">
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-            <div v-else class="mx-auto max-w-3xl p-4">
-                <!-- Image Gallery -->
-                <div v-if="pkg && pkg.images && pkg.images.length" class="relative mb-6">
-                    <img
-                        :src="getImageUrl(pkg.images[galleryIndex])"
-                        :alt="pkg.images[galleryIndex].alt_text || pkg.title"
-                        class="h-72 w-full rounded-xl object-cover md:h-96"
-                        @error="onImageError($event)"
-                    />
-                    <!-- Prev Button -->
-                    <button
-                        v-if="pkg.images.length > 1"
-                        @click="prevImage"
-                        class="absolute top-1/2 left-2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow hover:bg-white focus:outline-none"
-                        aria-label="Previous image"
-                    >
-                        <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <!-- Next Button -->
-                    <button
-                        v-if="pkg.images.length > 1"
-                        @click="nextImage"
-                        class="absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow hover:bg-white focus:outline-none"
-                        aria-label="Next image"
-                    >
-                        <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                    <div v-if="pkg.images.length > 1" class="absolute inset-x-0 bottom-2 flex justify-center gap-2">
-                        <button
-                            v-for="(img, idx) in pkg.images"
-                            :key="img.id"
-                            @click="galleryIndex = idx"
-                            :class="['h-2 w-2 rounded-full', galleryIndex === idx ? 'bg-blue-600' : 'border border-gray-300 bg-white']"
-                            :aria-label="'Go to image ' + (idx + 1)"
-                        ></button>
+            <div v-else class="mx-auto max-w-4xl p-4">
+                <!-- Breadcrumb -->
+                <nav class="mb-2 text-sm text-gray-500" aria-label="Breadcrumb">
+                    <span>Tour Packages</span>
+                    <span class="mx-1">&gt;</span>
+                    <span>{{ pkg.category || 'Falls' }}</span>
+                </nav>
+                <!-- Title -->
+                <h1 class="mb-2 text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+                <!-- Info Row: Location, Heart, Comment, Share -->
+                <div class="mb-4 flex flex-wrap items-center gap-6 text-gray-500">
+                    <div class="flex items-center gap-1">
+                        <LocationIcon class="h-5 w-5 text-blue-500" />
+                        <span class="text-sm text-gray-600">{{ pkg.location }}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <HeartIcon class="h-5 w-5" />
+                        <span>6.5k</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <CommentIcon class="h-5 w-5" />
+                        <span>1.1k</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ShareIcon class="h-5 w-5" />
+                        <span>974</span>
                     </div>
                 </div>
-                <!-- Title, Location, Status -->
-                <div class="mb-2 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                <!-- Image Gallery (3 images: 1 large left, 2 stacked right) -->
+                <div class="mb-6 flex gap-4">
+                    <div class="flex-1">
+                        <img
+                            :src="getImageUrl(pkg.images[0])"
+                            :alt="pkg.images[0]?.alt_text || pkg.title"
+                            class="h-72 w-full rounded-xl object-cover md:h-96"
+                            @error="onImageError($event)"
+                        />
+                    </div>
+                    <div class="flex flex-col gap-4 w-48">
+                        <img
+                            v-if="pkg.images[1]"
+                            :src="getImageUrl(pkg.images[1])"
+                            :alt="pkg.images[1]?.alt_text || pkg.title"
+                            class="h-32 w-full rounded-xl object-cover"
+                            @error="onImageError($event)"
+                        />
+                        <img
+                            v-if="pkg.images[2]"
+                            :src="getImageUrl(pkg.images[2])"
+                            :alt="pkg.images[2]?.alt_text || pkg.title"
+                            class="h-32 w-full rounded-xl object-cover"
+                            @error="onImageError($event)"
+                        />
+                    </div>
+                </div>
+                <!-- Info Row: Rating, Duration, Max -->
+                <div class="mb-4 flex items-center gap-6 text-gray-700">
+                    <div class="flex items-center gap-1">
+                        <svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
+                        </svg>
+                        <span class="font-semibold">{{ pkg.average_rating || '4.9' }}</span>
+                        <span class="text-gray-400">/ 5</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span>1 Day</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span>Max {{ pkg.max_people || 8 }}</span>
+                    </div>
+                </div>
+                <!-- Description Box -->
+                <div class="mb-6 rounded-xl bg-blue-50 p-4 text-gray-700">
                     <div>
-                        <h1 class="text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
-                        <div v-if="pkg.location" class="mt-1 flex items-center gap-1 text-sm text-gray-600">
-                            <svg class="h-4 w-4 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
-                                />
-                                <circle cx="12" cy="11" r="3" />
-                            </svg>
-                            {{ pkg.location }}
+                        <span v-if="!showFullDescription">
+                            {{ shortDescription }}
+                            <button v-if="isDescriptionLong" @click="showFullDescription = true" class="ml-2 text-blue-600 font-semibold">See More</button>
+                        </span>
+                        <span v-else>
+                            {{ pkg.description }}
+                            <button @click="showFullDescription = false" class="ml-2 text-blue-600 font-semibold">See Less</button>
+                        </span>
+                    </div>
+                </div>
+                <!-- Package Selection -->
+                <div class="my-8">
+                    <div class="rounded-xl bg-white p-6 shadow flex flex-col gap-4">
+                        <div class="font-semibold text-gray-900 mb-2">Package Selection</div>
+                        <!-- Date Picker -->
+                        <div class="flex flex-col md:flex-row md:items-center gap-2 mb-2">
+                            <label for="tour-date" class="text-sm text-gray-700 w-32">Select a tour date</label>
+                            <input id="tour-date" type="date" v-model="selectedDate" class="border rounded px-3 py-2 text-sm w-full md:w-64" />
+                        </div>
+                        <!-- Package Tiers -->
+                        <div class="mb-2">
+                            <div class="text-sm text-gray-700 mb-1">Pick a package type</div>
+                            <div class="flex flex-col gap-2">
+                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer">
+                                    <input type="radio" :value="tier.pax" v-model="selectedTier" class="accent-blue-600" />
+                                    <span class="font-medium">Group of {{ tier.pax }}</span>
+                                    <span class="ml-auto text-gray-500">₱ {{ tier.price.toLocaleString() }} <span class="text-xs">per group</span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Quantity (hidden, default 1) -->
+                        <input type="hidden" v-model="quantity" />
+                        <!-- Total Price -->
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-semibold text-gray-700">Total amount</span>
+                            <span class="text-xl font-bold text-blue-700">₱ {{ totalPrice.toLocaleString() }}</span>
+                        </div>
+                        <!-- Action Buttons -->
+                        <div class="flex gap-2 mt-4">
+                            <button class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 rounded-lg">Add to cart</button>
+                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg">Book Now</button>
                         </div>
                     </div>
-                    <div
-                        v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
-                        class="self-start md:self-auto"
-                    >
-                        <span class="rounded bg-blue-600 px-3 py-1 text-xs font-semibold text-white capitalize">{{ pkg.status }}</span>
-                    </div>
                 </div>
-                <!-- Rating & Reviews Summary -->
-                <div class="mb-4 flex items-center gap-3">
-                    <span class="text-2xl font-bold text-yellow-400">{{ pkg.average_rating || '4.9' }}</span>
-                    <div class="flex items-center">
-                        <template v-for="i in 5">
-                            <svg
-                                v-if="i <= Math.round(pkg.average_rating || 5)"
-                                :key="i"
-                                class="h-5 w-5 text-yellow-400"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
+                <!-- Inclusions -->
+                <div class="my-8">
+                    <div v-if="(pkg.included_items && pkg.included_items.length) || (pkg.inclusions && pkg.inclusions.length)">
+                        <div class="mb-2 font-semibold text-gray-900 text-lg">Includes</div>
+                        <ul class="grid grid-cols-2 gap-4">
+                            <li
+                                v-for="inc in pkg.included_items && pkg.included_items.length ? pkg.included_items : pkg.inclusions"
+                                :key="inc.id"
+                                class="flex items-center gap-3 bg-gray-50 rounded-lg px-3 py-2 shadow-sm"
                             >
-                                <path
-                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                />
-                            </svg>
-                        </template>
-                    </div>
-                    <span class="ml-2 text-base text-gray-500">{{ pkg.total_reviews || '0' }} reviews</span>
-                </div>
-                <!-- Price Options -->
-                <div v-if="pkg.pricing_tiers" class="mb-4">
-                    <div class="mb-1 font-semibold">Package Selection</div>
-                    <div v-for="tier in parsePricing(pkg.pricing_tiers)" :key="tier.pax" class="mb-1 flex items-center gap-2">
-                        <input type="radio" :id="'tier-' + tier.pax" name="tier" v-model="selectedTier" :value="tier.pax" />
-                        <label :for="'tier-' + tier.pax" class="flex-1">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</label>
-                        <span class="font-semibold text-blue-700">₱ {{ tier.price.toLocaleString() }}</span>
-                        <span class="text-xs text-gray-500">per person</span>
-                    </div>
-                </div>
-                <!-- Booking Actions -->
-                <div class="mb-6 flex gap-2">
-                    <button class="rounded bg-blue-600 px-6 py-2 font-semibold text-white transition hover:bg-blue-700">Book Now</button>
-                    <button class="rounded border border-gray-300 px-4 py-2 text-gray-700 transition hover:bg-gray-100">Save</button>
-                    <button class="rounded border border-gray-300 px-4 py-2 text-gray-700 transition hover:bg-gray-100">Share</button>
-                </div>
-                <!-- Description -->
-                <div v-if="pkg.description" class="mb-4 text-gray-700">
-                    <span v-if="!showFullDescription"
-                        >{{ shortDescription
-                        }}<button v-if="isDescriptionLong" @click="showFullDescription = true" class="ml-2 text-blue-600 underline">
-                            See more
-                        </button></span
-                    >
-                    <span v-else
-                        >{{ pkg.description
-                        }}<button @click="showFullDescription = false" class="ml-2 text-blue-600 underline">See less</button></span
-                    >
-                </div>
-
-                <!-- Tabs for Details -->
-                <div class="mt-8">
-                    <div class="mb-4 flex border-b border-gray-200">
-                        <button
-                            v-for="tab in tabs"
-                            :key="tab.key"
-                            @click="activeTab = tab.key"
-                            :class="[
-                                'px-4 py-2 font-semibold focus:outline-none',
-                                activeTab === tab.key ? 'border-b-2 border-blue-600 text-blue-700' : 'text-gray-500 hover:text-blue-600',
-                            ]"
-                        >
-                            {{ tab.label }}
-                        </button>
-                    </div>
-                    <div v-if="activeTab === 'inclusions'">
-                        <div v-if="(pkg.included_items && pkg.included_items.length) || (pkg.inclusions && pkg.inclusions.length)">
-                            <div class="mb-2 font-semibold">Includes</div>
-                            <ul class="space-y-1">
-                                <li
-                                    v-for="inc in pkg.included_items && pkg.included_items.length ? pkg.included_items : pkg.inclusions"
-                                    :key="inc.id"
-                                    class="flex items-center gap-2"
-                                >
-                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24">
+                                <span class="inline-flex items-center justify-center h-7 w-7 rounded-full bg-blue-100">
+                                    <svg class="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24">
                                         <circle cx="12" cy="12" r="10" stroke="#2563eb" stroke-width="2" fill="white" />
                                         <path stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
                                     </svg>
-                                    <span class="text-gray-800">{{ inc.title }}</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div v-else class="text-gray-400">No inclusions listed.</div>
+                                </span>
+                                <span class="font-semibold text-gray-800">{{ inc.title }}</span>
+                            </li>
+                        </ul>
                     </div>
-                    <div v-else-if="activeTab === 'itinerary'">
-                        <div v-if="pkg.itinerary_items">
-                            <div class="mb-2 font-semibold">Itinerary</div>
-                            <ul class="space-y-2">
-                                <li v-for="item in parseItinerary(pkg.itinerary_items)" :key="item.time + item.activity">
-                                    <span class="font-bold text-blue-700">{{ item.time }}</span>
-                                    <span class="ml-2 text-gray-800">{{ item.activity }}</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div v-else class="text-gray-400">No itinerary available.</div>
+                    <div v-else class="text-gray-400">No inclusions listed.</div>
+                </div>
+                <!-- Itinerary -->
+                <div class="my-8">
+                    <div v-if="pkg.itinerary_items">
+                        <div class="mb-2 font-semibold text-gray-900 text-lg">Itinerary</div>
+                        <ul>
+                            <li
+                                v-for="(item, idx) in parseItinerary(pkg.itinerary_items)"
+                                :key="item.time + item.activity"
+                                class="relative flex items-baseline gap-6 pb-5"
+                            >
+                                <div
+                                    :class="[
+                                        'relative',
+                                        idx !== parseItinerary(pkg.itinerary_items).length - 1
+                                            ? 'before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
+                                            : ''
+                                    ]"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" class="bi bi-circle-fill fill-gray-400" viewBox="0 0 16 16">
+                                        <circle cx="8" cy="8" r="8" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">{{ item.time }}</p>
+                                    <p class="mt-2 text-gray-600 text-sm">{{ item.activity }}</p>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
-                    <div v-else-if="activeTab === 'reviews'">
-                        <div class="mb-2 text-lg font-semibold">Rating & Reviews</div>
-                        <div class="text-gray-400">(Reviews coming soon...)</div>
+                    <div v-else class="text-gray-400">No itinerary available.</div>
+                </div>
+                <!-- Pick-up info, Terms, How to Use Accordion -->
+                <div class="my-8">
+                    <div class="rounded-xl bg-white p-4 shadow">
+                        <div class="font-semibold text-gray-900 text-lg mb-4">Important Information</div>
+                        <div>
+                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b last:border-b-0">
+                                <button @click="openAccordion = openAccordion === idx ? null : idx" class="w-full flex justify-between items-center py-3 text-left focus:outline-none">
+                                    <span class="font-medium text-gray-800">{{ item.title }}</span>
+                                    <svg :class="[openAccordion === idx ? 'rotate-180' : '', 'transition-transform h-5 w-5 text-gray-400']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div v-if="openAccordion === idx" class="pb-3 text-gray-600 text-sm">
+                                    {{ item.content }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Don't miss these Recommendations -->
+                <!-- Here's what's ahead -->
+                <div class="my-8">
+                    <div class="rounded-xl bg-white p-4 shadow">
+                        <div class="font-semibold text-gray-900 text-lg mb-4">Here's what's ahead</div>
+                        <div v-if="previewImages.length" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div v-for="(img, idx) in previewImages" :key="idx" class="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden border">
+                                <img :src="getImageUrl(img)" alt="Preview image" class="w-full h-full object-cover" />
+                            </div>
+                        </div>
+                        <div v-else class="text-gray-400">No preview images available.</div>
+                    </div>
+                </div>
+                <!-- Reviews -->
+                <div class="my-8">
+                    <div class="rounded-xl bg-white p-4 shadow">
+                        <div class="font-semibold text-gray-900 text-lg mb-4">Rating & Reviews</div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-3xl font-bold text-yellow-500">{{ pkg.value?.average_rating || '4.9' }}</span>
+                                <svg v-for="i in 5" :key="i" class="h-6 w-6" :class="[(pkg.value?.average_rating || 4.9) >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
+                                </svg>
+                            </div>
+                            <div class="text-gray-500 text-sm">({{ pkg.value?.total_reviews || reviews.length }} reviews)</div>
+                        </div>
+                        <!-- Rating distribution (placeholder) -->
+                        <div class="mb-4">
+                            <div v-for="i in 5" :key="i" class="flex items-center gap-2 mb-1">
+                                <span class="text-sm text-gray-600">{{ 6 - i }}</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded">
+                                    <div class="h-2 bg-yellow-400 rounded" :style="{ width: (Math.random() * 80 + 10) + '%' }"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- User reviews -->
+                        <div v-if="reviews.length">
+                            <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-4 border-b last:border-b-0">
+                                <!-- Avatar -->
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-lg">
+                                    <span v-if="review.avatar"> <img :src="review.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" /> </span>
+                                    <span v-else>{{ getInitials(review.name) }}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-semibold text-gray-900">{{ review.name }}</span>
+                                        <span class="text-xs text-gray-400">{{ review.date }}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-1">
+                                        <svg v-for="i in 5" :key="i" class="h-4 w-4" :class="[review.rating >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
+                                        </svg>
+                                    </div>
+                                    <div class="text-gray-700 text-sm">{{ review.comment }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div v-else class="text-gray-400">No reviews yet.</div>
+                    </div>
+                </div>
+                <!-- Recommendations -->
                 <div v-if="recommendations.length" class="mt-10">
                     <h2 class="mb-4 text-lg font-bold text-gray-900">Don't miss these</h2>
-                    <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div v-for="rec in recommendations" :key="rec.id" class="flex items-center gap-4 rounded-xl bg-white p-3 shadow-sm">
                             <img :src="getRecommendationImage(rec)" :alt="rec.title" class="h-16 w-16 rounded-lg object-cover" />
                             <div class="min-w-0 flex-1">
@@ -204,13 +294,17 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import CategoryIcons from '../components/CategoryIcons.vue';
+import LocationIcon from '../components/icons/LocationIcon.vue';
+import HeartIcon from '../components/icons/HeartIcon.vue';
+import CommentIcon from '../components/icons/CommentIcon.vue';
+import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref } from 'vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
-const selectedTier = ref<number | null>(null);
 const galleryIndex = ref(0);
 const showFullDescription = ref(false);
 const searchQuery = ref('');
@@ -297,6 +391,70 @@ async function fetchRecommendations() {
         recs = recs.filter((p: any) => p.id !== pkg.value?.id).slice(0, 5);
         recommendations.value = recs;
     } catch {}
+}
+
+// Package Selection state
+const selectedDate = ref<string>('');
+const quantity = ref<number>(1); // default 1 group
+const pricingTiers = computed(() => parsePricing(pkg.value?.pricing_tiers || '[]'));
+const selectedTier = ref<number | null>(pricingTiers.value.length ? pricingTiers.value[0].pax : null);
+
+const totalPrice = computed(() => {
+    const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
+    if (!tier) return 0;
+    return tier.price * quantity.value;
+});
+
+// Accordion state and items
+const openAccordion = ref<number|null>(null);
+const accordionItems = [
+    {
+        title: 'Pick-up & meet-up information',
+        content: 'Details about pick-up and meet-up locations will be provided after booking. Please check your email for confirmation and instructions.'
+    },
+    {
+        title: 'Before you book',
+        content: 'Please review all package details, inclusions, and exclusions before booking. Contact support for any questions.'
+    },
+    {
+        title: 'Terms & Conditions',
+        content: 'By booking, you agree to our terms and conditions. Cancellations and changes are subject to our policy.'
+    },
+    {
+        title: 'How to use',
+        content: 'Show your booking confirmation at the venue. Follow the instructions provided in your confirmation email.'
+    },
+];
+
+// Preview images for 'Here's what's ahead'
+const previewImages = computed(() => {
+    if (pkg.value?.preview_images && pkg.value.preview_images.length) return pkg.value.preview_images;
+    if (pkg.value?.images && pkg.value.images.length) return pkg.value.images;
+    return [];
+});
+
+// Reviews for the section
+const reviews = computed(() => {
+    if (pkg.value?.reviews && pkg.value.reviews.length) return pkg.value.reviews;
+    // Example fallback reviews
+    return [
+        {
+            name: 'Juan D.',
+            date: '6 June 2023',
+            rating: 5,
+            comment: 'Hidden gem! The tour was worth it: refreshing waters and peaceful vibes all around.'
+        },
+        {
+            name: 'Jane S.',
+            date: '4 June 2023',
+            rating: 4,
+            comment: 'Great experience, but the hike was a bit challenging for beginners.'
+        }
+    ];
+});
+// Helper to get initials for avatar fallback
+function getInitials(name: string) {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase();
 }
 
 onMounted(async () => {
