@@ -126,7 +126,12 @@
                         <!-- Action Buttons -->
                         <div class="flex gap-2 mt-4">
                             <button class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 rounded-lg">Add to cart</button>
-                            <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg">Book Now</button>
+                            <button 
+                                @click="navigateToBooking"
+                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg"
+                            >
+                                Book Now
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -300,6 +305,7 @@ import HeartIcon from '../components/icons/HeartIcon.vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref } from 'vue';
+import { router } from '@inertiajs/vue3';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -455,6 +461,10 @@ const reviews = computed(() => {
 // Helper to get initials for avatar fallback
 function getInitials(name: string) {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
+}
+
+function navigateToBooking() {
+    router.visit(`/packages/${props.id}/book`);
 }
 
 onMounted(async () => {
