@@ -15,24 +15,47 @@
                         if (target) target.src = '/images/logo_blue.png';
                     }"
                 />
-                <div class="relative z-10 flex h-full w-full flex-col items-center justify-center px-4 md:px-8 text-center">
-                    <!-- Logo above text -->
-                    <div class="mb-6 md:mb-8">
-                        <img 
-                            src="/images/logo_white.png" 
-                            alt="Visit CamSur Logo" 
-                            class="h-20 md:h-32 w-auto drop-shadow-lg" 
-                            @error="(event) => {
-                                const target = event.target as HTMLImageElement;
-                                if (target) target.src = '/images/logo_blue.png';
-                            }"
-                        />
+                <div class="relative z-10 flex h-full w-full items-center justify-center px-4 md:px-8">
+                    <!-- Mobile: Logo on top, text below -->
+                    <div class="flex flex-col items-center text-center md:hidden">
+                        <div class="mb-6">
+                            <img 
+                                src="/images/logo_white.png" 
+                                alt="Visit CamSur Logo" 
+                                class="h-20 w-auto drop-shadow-lg" 
+                                @error="(event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }"
+                            />
+                        </div>
+                        <div class="max-w-lg text-center text-white">
+                            <h1 class="mb-2 text-2xl font-bold drop-shadow-lg">Welcome to Camsur!</h1>
+                            <p class="text-base font-medium drop-shadow-lg">
+                                Discover the beauty of Camsur from pristine beaches to thrilling adventures
+                            </p>
+                        </div>
                     </div>
-                    <div class="max-w-lg text-center text-white">
-                        <h1 class="mb-2 text-2xl md:text-3xl lg:text-4xl font-bold drop-shadow-lg">Welcome to Camsur!</h1>
-                        <p class="text-base md:text-lg lg:text-xl font-medium drop-shadow-lg">
-                            Discover the beauty of Camsur from pristine beaches to thrilling adventures
-                        </p>
+                    
+                    <!-- Desktop: Text on left, logo on right -->
+                    <div class="hidden md:flex w-full items-center justify-between">
+                        <div class="max-w-lg text-white ml-8 lg:ml-12">
+                            <h1 class="mb-2 text-3xl lg:text-4xl font-bold drop-shadow-lg">Welcome to Camsur!</h1>
+                            <p class="text-lg lg:text-xl font-medium drop-shadow-lg">
+                                Discover the beauty of Camsur from pristine beaches to thrilling adventures
+                            </p>
+                        </div>
+                        <div class="mr-8 lg:mr-12">
+                            <img 
+                                src="/images/logo_white.png" 
+                                alt="Visit CamSur Logo" 
+                                class="h-40 lg:h-48 w-auto drop-shadow-lg" 
+                                @error="(event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }"
+                            />
+                        </div>
                     </div>
                 </div>
                 <div class="absolute inset-0 bg-black/30" />
