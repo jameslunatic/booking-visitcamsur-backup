@@ -8,11 +8,7 @@
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
-                <nav class="mb-2 text-xs md:text-sm text-gray-500" aria-label="Breadcrumb">
-                    <span>Tour Packages</span>
-                    <span class="mx-1">&gt;</span>
-                    <span>{{ pkg.category || 'Falls' }}</span>
-                </nav>
+                <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                 <!-- Title -->
                 <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
                 <!-- Info Row: Location, Heart, Comment, Share -->
@@ -98,37 +94,76 @@
                 </div>
                 <!-- Package Selection -->
                 <div class="my-6 md:my-8">
-                    <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow flex flex-col gap-3 md:gap-4">
-                        <div class="font-semibold text-gray-900 mb-2 text-base md:text-lg">Package Selection</div>
+                    <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow-lg border border-gray-100">
+                        <div class="font-semibold text-gray-900 mb-4 text-base md:text-lg">Package Selection</div>
+                        
                         <!-- Date Picker -->
-                        <div class="flex flex-col md:flex-row md:items-center gap-2 mb-2">
-                            <label for="tour-date" class="text-sm text-gray-700 w-full md:w-32">Select a tour date</label>
-                            <input id="tour-date" type="date" v-model="selectedDate" class="border rounded px-3 py-2 text-sm w-full md:w-64" />
-                        </div>
-                        <!-- Package Tiers -->
-                        <div class="mb-2">
-                            <div class="text-sm text-gray-700 mb-1">Pick a package type</div>
-                            <div class="flex flex-col gap-2">
-                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-2 rounded hover:bg-gray-50">
-                                    <input type="radio" :value="tier.pax" v-model="selectedTier" class="accent-blue-600" />
-                                    <span class="font-medium text-sm md:text-base">Group of {{ tier.pax }}</span>
-                                    <span class="ml-auto text-gray-500 text-xs md:text-sm">₱ {{ tier.price.toLocaleString() }} <span class="text-xs">per group</span></span>
-                                </label>
+                        <div class="mb-4">
+                            <label for="tour-date" class="block text-sm font-medium text-gray-700 mb-2">Please select a tour date</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <input 
+                                    id="tour-date" 
+                                    type="date" 
+                                    v-model="selectedDate" 
+                                    class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm"
+                                    placeholder="Day - Month - Year"
+                                />
                             </div>
                         </div>
+                        
+                        <!-- Package Tiers -->
+                        <div class="mb-4">
+                            <div class="text-sm font-medium text-gray-700 mb-3">Please select a package type</div>
+                            <div class="space-y-2">
+                                <!-- Debug info -->
+                                <div class="text-xs text-gray-500 mb-2">
+                                    Debug: {{ pricingTiers.length }} tiers available, selected: {{ selectedTier }}
+                                </div>
+                                
+                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                                    <input 
+                                        type="radio" 
+                                        :value="tier.pax" 
+                                        v-model="selectedTier" 
+                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" 
+                                    />
+                                    <span class="font-medium text-sm md:text-base text-gray-900">
+                                        {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
+                                    </span>
+                                    <span class="ml-auto text-gray-600 text-sm font-medium">
+                                        ₱ {{ tier.price.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
+                                    </span>
+                                </label>
+                                
+                                <!-- Show message if no tiers -->
+                                <div v-if="pricingTiers.length === 0" class="text-gray-500 text-sm p-3 border border-gray-200 rounded-lg">
+                                    No package options available
+                                </div>
+                            </div>
+                        </div>
+                        
                         <!-- Quantity (hidden, default 1) -->
                         <input type="hidden" v-model="quantity" />
+                        
                         <!-- Total Price -->
-                        <div class="flex items-center justify-between mt-2">
-                            <span class="font-semibold text-gray-700 text-sm md:text-base">Total amount</span>
-                            <span class="text-lg md:text-xl font-bold text-blue-700">₱ {{ totalPrice.toLocaleString() }}</span>
+                        <div class="flex items-center justify-between py-3 border-t border-gray-200">
+                            <span class="font-semibold text-gray-900 text-base">Total Amount</span>
+                            <span class="text-xl font-bold text-blue-700">₱ {{ totalPrice.toLocaleString() }}</span>
                         </div>
+                        
                         <!-- Action Buttons -->
-                        <div class="flex flex-col sm:flex-row gap-2 mt-4">
-                            <button class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 md:py-3 rounded-lg text-sm md:text-base">Add to cart</button>
+                        <div class="flex flex-col sm:flex-row gap-3 mt-4">
+                            <button class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 rounded-lg text-sm border border-gray-300 transition-colors">
+                                Add to cart
+                            </button>
                             <button 
                                 @click="navigateToBooking"
-                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 md:py-3 rounded-lg text-sm md:text-base"
+                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-sm transition-colors"
                             >
                                 Book Now
                             </button>
@@ -299,12 +334,13 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import CategoryIcons from '../components/CategoryIcons.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 
 const props = defineProps<{ id: string; fallback?: any }>();
@@ -324,10 +360,24 @@ function handleSearch() {
 }
 
 function parsePricing(pricing: string) {
+    if (!pricing) return [];
+    
     try {
+        // Handle both regular JSON and escaped JSON strings
+        let cleanPricing = pricing;
+        
+        // If it's already a string with escaped quotes, parse it directly
+        if (typeof pricing === 'string' && pricing.includes('\\"')) {
+            const arr = JSON.parse(pricing);
+            if (Array.isArray(arr)) return arr;
+        }
+        
+        // If it's a regular JSON string
         const arr = JSON.parse(pricing);
         if (Array.isArray(arr)) return arr;
-    } catch {}
+    } catch (error) {
+        console.error('Error parsing pricing tiers:', error, 'Raw data:', pricing);
+    }
     return [];
 }
 function parseItinerary(itinerary: string) {
@@ -340,6 +390,7 @@ function parseItinerary(itinerary: string) {
 
 function getImageUrl(img: any) {
     if (!img) return '/images/logo_blue.png';
+    if (img.full_url) return img.full_url;
     if (img.url) return img.url;
     return '/images/logo_blue.png';
 }
@@ -381,6 +432,12 @@ const isDescriptionLong = computed(() => {
     return !!pkg.value?.description && pkg.value.description.length > 180;
 });
 
+const breadcrumbItems = computed(() => [
+    { title: 'Tour Packages', href: '/' },
+    { title: pkg.value?.activity || 'Adventure', href: '#' },
+    { title: pkg.value?.title || 'Package Details', href: '#' }
+]);
+
 const tabs = [
     { key: 'inclusions', label: 'Inclusions' },
     { key: 'itinerary', label: 'Itinerary' },
@@ -402,8 +459,42 @@ async function fetchRecommendations() {
 // Package Selection state
 const selectedDate = ref<string>('');
 const quantity = ref<number>(1); // default 1 group
-const pricingTiers = computed(() => parsePricing(pkg.value?.pricing_tiers || '[]'));
-const selectedTier = ref<number | null>(pricingTiers.value.length ? pricingTiers.value[0].pax : null);
+const storedPricingTiers = ref<any[]>([]);
+
+const pricingTiers = computed(() => {
+    // Use stored pricing tiers if available, otherwise parse from pkg.value
+    if (storedPricingTiers.value.length > 0) {
+        return storedPricingTiers.value;
+    }
+    
+    if (!pkg.value) {
+        console.log('pkg.value is null/undefined');
+        return [];
+    }
+    
+    console.log('pkg.value keys:', Object.keys(pkg.value), 'pricing_tiers field:', pkg.value.pricing_tiers);
+    
+    const tiers = parsePricing(pkg.value.pricing_tiers || '[]');
+    console.log('Pricing tiers parsed:', tiers, 'Raw data:', pkg.value.pricing_tiers, 'pkg.value exists:', !!pkg.value);
+    
+    // Store the tiers for future use
+    if (tiers.length > 0) {
+        storedPricingTiers.value = tiers;
+    }
+    
+    return tiers;
+});
+
+// Watch for changes in pricingTiers and set selectedTier
+const selectedTier = ref<number | null>(null);
+
+// Watch for changes in pricingTiers
+watch(pricingTiers, (newTiers) => {
+    if (newTiers.length > 0 && !selectedTier.value) {
+        selectedTier.value = newTiers[0].pax;
+        console.log('Selected tier set to:', selectedTier.value);
+    }
+}, { immediate: true });
 
 const totalPrice = computed(() => {
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
@@ -478,7 +569,7 @@ onMounted(async () => {
             // 10 min
             pkg.value = parsed.data;
             loading.value = false;
-            // Fetch fresh in background
+            // Fetch fresh in background but don't overwrite current data
             fetchPackageDetails(false);
             return;
         }
@@ -493,7 +584,11 @@ async function fetchPackageDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
         const data = await res.json();
-        pkg.value = data.data || data;
+        
+        // Only update pkg.value if we're not in background refresh mode
+        if (updateCache) {
+            pkg.value = data.data || data;
+        }
         // Fallback for missing fields
         if (props.fallback) {
             if (!pkg.value.itinerary_items && props.fallback.itinerary_items) {
@@ -512,9 +607,7 @@ async function fetchPackageDetails(updateCache = true) {
                 pkg.value.total_reviews = props.fallback.total_reviews;
             }
         }
-        // Default select first tier
-        const tiers = parsePricing(pkg.value.pricing_tiers);
-        if (tiers.length) selectedTier.value = tiers[0].pax;
+        // Pricing tiers will be handled by the watcher
         await fetchRecommendations();
         // Save to cache
         if (updateCache) {

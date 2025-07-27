@@ -438,6 +438,7 @@ function handleSearch() {
 function getPackageImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
     return '/images/logo_blue.png';
 }
 
