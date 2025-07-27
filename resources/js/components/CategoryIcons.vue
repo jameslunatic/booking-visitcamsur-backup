@@ -24,25 +24,37 @@ function getCategoryIcon(icon: string) {
 </script>
 
 <template>
-    <section class="bg-white py-4">
-        <div class="container mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4">
-            <div v-for="cat in categories" :key="cat.label" class="flex min-w-[70px] flex-col items-center">
-                <div :class="['mb-1 flex items-center justify-center rounded-full', cat.bg]" style="width: 48px; height: 48px">
-                    <img
-                        :src="getCategoryIcon(cat.icon)"
-                        :alt="cat.label"
-                        class="h-6 w-6"
-                        style="filter: brightness(0) invert(1)"
-                        @error="
-                            (event) => {
-                                const t = event.target as HTMLImageElement;
-                                if (t) t.src = fallbackIcon;
-                            }
-                        "
-                    />
+    <section class="bg-white py-3 md:py-4">
+        <div class="container mx-auto max-w-6xl px-4">
+            <div class="flex gap-3 md:gap-6 overflow-x-auto scrollbar-hide pb-2 md:pb-0">
+                <div v-for="cat in categories" :key="cat.label" class="flex min-w-[60px] md:min-w-[70px] flex-col items-center flex-shrink-0">
+                    <div :class="['mb-1 flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full', cat.bg]">
+                        <img
+                            :src="getCategoryIcon(cat.icon)"
+                            :alt="cat.label"
+                            class="h-5 w-5 md:h-6 md:w-6"
+                            style="filter: brightness(0) invert(1)"
+                            @error="
+                                (event) => {
+                                    const t = event.target as HTMLImageElement;
+                                    if (t) t.src = fallbackIcon;
+                                }
+                            "
+                        />
+                    </div>
+                    <span class="text-center text-xs text-gray-700 whitespace-nowrap">{{ cat.label }}</span>
                 </div>
-                <span class="text-center text-xs text-gray-700">{{ cat.label }}</span>
             </div>
         </div>
     </section>
-</template> 
+</template>
+
+<style scoped>
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+</style> 
