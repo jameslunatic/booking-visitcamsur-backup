@@ -1,15 +1,15 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader />
+        <AppHeader :user="user"/>
         <CategoryIcons />
 
         <!-- Hero Banner -->
         <section class="container mx-auto mt-4 md:mt-6 max-w-6xl px-4">
             <div class="relative flex h-80 md:h-[500px] items-center overflow-hidden rounded-xl md:rounded-2xl bg-gray-200">
-                <img 
-                    src="/images/banners/Banner.jpg" 
-                    alt="Camsur Landscape" 
-                    class="absolute inset-0 h-full w-full object-cover" 
+                <img
+                    src="/images/banners/Banner.jpg"
+                    alt="Camsur Landscape"
+                    class="absolute inset-0 h-full w-full object-cover"
                     @error="(event) => {
                         const target = event.target as HTMLImageElement;
                         if (target) target.src = '/images/logo_blue.png';
@@ -19,10 +19,10 @@
                     <!-- Mobile: Logo on top, text below -->
                     <div class="flex flex-col items-center text-center md:hidden">
                         <div class="mb-6">
-                            <img 
-                                src="/images/logo_white.png" 
-                                alt="Visit CamSur Logo" 
-                                class="h-20 w-auto drop-shadow-lg" 
+                            <img
+                                src="/images/logo_white.png"
+                                alt="Visit CamSur Logo"
+                                class="h-20 w-auto drop-shadow-lg"
                                 @error="(event) => {
                                     const target = event.target as HTMLImageElement;
                                     if (target) target.src = '/images/logo_blue.png';
@@ -36,7 +36,7 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <!-- Desktop: Text on left, logo on right -->
                     <div class="hidden md:flex w-full items-center justify-between">
                         <div class="max-w-lg text-white ml-8 lg:ml-12">
@@ -46,10 +46,10 @@
                             </p>
                         </div>
                         <div class="mr-8 lg:mr-12">
-                            <img 
-                                src="/images/logo_white.png" 
-                                alt="Visit CamSur Logo" 
-                                class="h-40 lg:h-48 w-auto drop-shadow-lg" 
+                            <img
+                                src="/images/logo_white.png"
+                                alt="Visit CamSur Logo"
+                                class="h-40 lg:h-48 w-auto drop-shadow-lg"
                                 @error="(event) => {
                                     const target = event.target as HTMLImageElement;
                                     if (target) target.src = '/images/logo_blue.png';
@@ -66,11 +66,11 @@
         <section class="container mx-auto mt-4 md:mt-6 flex max-w-6xl flex-col gap-3 md:gap-4 px-4 md:flex-row">
             <!-- CWC Card -->
             <div class="feature-card relative mb-3 md:mb-0 flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
-                <img 
-                    :key="cwcIndex" 
-                    :src="cwcImages[cwcIndex]" 
-                    alt="CWC Wakepark" 
-                    class="feature-card-img" 
+                <img
+                    :key="cwcIndex"
+                    :src="cwcImages[cwcIndex]"
+                    alt="CWC Wakepark"
+                    class="feature-card-img"
                     @error="(event) => {
                         const target = event.target as HTMLImageElement;
                         if (target) target.src = '/images/logo_blue.png';
@@ -79,11 +79,11 @@
             </div>
             <!-- Pili Grove Card -->
             <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
-                <img 
-                    :key="piliGroveIndex" 
-                    :src="piliGroveImages[piliGroveIndex]" 
-                    alt="Pili Grove Golf" 
-                    class="feature-card-img" 
+                <img
+                    :key="piliGroveIndex"
+                    :src="piliGroveImages[piliGroveIndex]"
+                    alt="Pili Grove Golf"
+                    class="feature-card-img"
                     @error="(event) => {
                         const target = event.target as HTMLImageElement;
                         if (target) target.src = '/images/logo_blue.png';
@@ -114,10 +114,10 @@
                     <template v-if="demoPackages.length">
                         <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
                             <div class="relative mb-3 flex h-28 md:h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
-                                <img 
-                                    :src="pkg.image" 
-                                    :alt="pkg.title" 
-                                    class="h-full w-full object-cover" 
+                                <img
+                                    :src="pkg.image"
+                                    :alt="pkg.title"
+                                    class="h-full w-full object-cover"
                                     @error="(event) => {
                                         const target = event.target as HTMLImageElement;
                                         if (target) target.src = '/images/logo_blue.png';
@@ -175,10 +175,10 @@
                         class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
                     >
                         <div class="relative mb-3 flex h-28 md:h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
-                            <img 
-                                :src="getPackageImage(pkg)" 
-                                :alt="pkg.title || pkg.name" 
-                                class="h-full w-full object-cover" 
+                            <img
+                                :src="getPackageImage(pkg)"
+                                :alt="pkg.title || pkg.name"
+                                class="h-full w-full object-cover"
                                 @error="(event) => {
                                     const target = event.target as HTMLImageElement;
                                     if (target) target.src = '/images/logo_blue.png';
@@ -260,6 +260,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
+import axios from 'axios';
 
 // Heroicons SVG components for categories
 const categories = [
@@ -424,10 +425,29 @@ async function fetchPackages(page = 1, useCache = true) {
 }
 
 onMounted(() => {
+    fetchUser();
     fetchPackages();
 });
+const user = ref(null);
+
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value)
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    }
+};
 
 const searchQuery = ref('');
+
 function handleSearch() {
     if (searchQuery.value.trim()) {
         // You can replace this with actual search logic or emit an event

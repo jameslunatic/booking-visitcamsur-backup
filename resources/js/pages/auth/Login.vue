@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle, Eye, EyeOff } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import axios from 'axios';
 defineProps<{
     status?: string;
@@ -26,7 +26,7 @@ const form = useForm({
 
 const showPassword = ref(false);
 const isLoading = ref(false);
-
+const user = ref<any>(null);
 const submit = async () => {
     isLoading.value = true;
 
@@ -42,14 +42,9 @@ const submit = async () => {
             window.location.href = '/';
         }
     } catch (error: any) {
-        const message =
-            error.response?.data?.errors?.error?.[0] ||
-            error.response?.data?.message ||
-            'Invalid credentials';
-        console.error('Login error:', message);
+        const message = error.response?.data?.errors?.error?.[0] || error.response?.data?.message || 'Invalid credentials';
         form.errors.username = message;
         form.password = '';
-
     } finally {
         isLoading.value = false;
     }
@@ -59,9 +54,26 @@ const loginWithGoogle = async () => {
     // const res = await axios.get(`https://www.visitcamsur.com/api/google-auth`);
 };
 
+const getUser = async () => {
+    const res = await fetch(`https://www.visitcamsur.com/api/user`, {
+        headers: {
+            Accept: 'application/json',
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+    });
+    if (!res.ok) throw new Error('Failed to fetch user');
+    const data = await res.json();
+    user.value = data;
+    console.log(user.value);
+};
+
 const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;
 };
+
+onMounted(async () => {
+    await getUser();
+});
 </script>
 
 <template>
