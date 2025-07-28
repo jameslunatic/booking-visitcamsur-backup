@@ -206,13 +206,43 @@
                                     :class="[
                                         'relative',
                                         idx !== parseItinerary(pkg.itinerary_items).length - 1
-                                            ? 'before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
+                                            ? 'before:absolute before:left-[5.5px] top-[40px] right-[-12px] before:h-full before:w-[1px] before:bg-gray-400'
                                             : ''
+                                        
                                     ]"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" class="bi bi-circle-fill fill-gray-400" viewBox="0 0 16 16">
-                                        <circle cx="8" cy="8" r="8" />
-                                    </svg>
+                                 <br></br>
+                                </div>
+                                <div :class="[
+                                        'relative',
+                                        item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
+                                            ? 'custom-activity-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('assembly') || item.activity.toLowerCase().includes('arrival') || item.activity.toLowerCase().includes('cwc')
+                                            ? 'custom-assembly-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
+                                            ? 'custom-eat-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('departure') || item.activity.toLowerCase().includes('travel') ||item.activity.toLowerCase().includes('return') || item.activity.toLowerCase().includes('pack')
+                                            ? 'custom-departure-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('wakeboarding')
+                                            ? 'custom-wakeboard-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
+                                            ? 'custom-picture-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
+                                            ? 'custom-trekking-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('snorkeling')
+                                            ? 'custom-diving-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('pot making')
+                                            ? 'custom-potmaking-icon'
+                                            : ''
+                                ]">
                                 </div>
                                 <div class="flex-1">
                                     <p class="text-xs md:text-sm text-gray-600">{{ item.time }}</p>
@@ -228,7 +258,7 @@
                     <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
                         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div>
                         <div>
-                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b last:border-b-0">
+                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-gray-300 border-b last:border-b-0">
                                 <button @click="openAccordion = openAccordion === idx ? null : idx" class="w-full flex justify-between items-center py-2 md:py-3 text-left focus:outline-none">
                                     <span class="font-medium text-gray-800 text-sm md:text-base">{{ item.title }}</span>
                                     <svg :class="[openAccordion === idx ? 'rotate-180' : '', 'transition-transform h-4 w-4 md:h-5 md:w-5 text-gray-400']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -247,7 +277,7 @@
                     <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
                         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Here's what's ahead</div>
                         <div v-if="previewImages.length" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-                            <div v-for="(img, idx) in previewImages" :key="idx" class="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden border">
+                            <div v-for="(img, idx) in previewImages" :key="idx" class="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden border-gray-300">
                                 <img :src="getImageUrl(img)" alt="Preview image" class="w-full h-full object-cover" @error="onImageError($event)" />
                             </div>
                         </div>
@@ -278,7 +308,7 @@
                         </div>
                         <!-- User reviews -->
                         <div v-if="reviews.length">
-                            <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-3 md:py-4 border-b last:border-b-0">
+                            <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
                                 <!-- Avatar -->
                                 <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
                                     <span v-if="review.avatar"> <img :src="review.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
