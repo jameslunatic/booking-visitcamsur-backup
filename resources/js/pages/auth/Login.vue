@@ -8,28 +8,43 @@ import { Label } from '@/components/ui/label';
 import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle, Eye, EyeOff } from 'lucide-vue-next';
 import { ref } from 'vue';
-
+import axios from 'axios';
 defineProps<{
     status?: string;
     canResetPassword: boolean;
 }>();
 
 const form = useForm({
-    email: '',
+    username: '',
     password: '',
     remember: false,
 });
 
 const showPassword = ref(false);
+const isLoading = ref(false);
 
-const submit = () => {
-    form.post(route('login'), {
-        onFinish: () => form.reset('password'),
+const submit = async () => {
+    isLoading.value = true;
+
+    const res = await axios.post(`https://www.visitcamsur.com/api/login`, {
+        username: form.username,
+        password: form.password,
     });
+    if (res.status === 200) {
+        localStorage.setItem('token', res.data.token);
+        axios.defaults.headers.common['Authorization'] = `Bearer ${res.data.token}`;
+
+        window.location.href = '/';
+    } else {
+        console.error('Login error:', res.data);
+        alert(res.data.message || 'Invalid credentials');
+    }
+
+    isLoading.value = false;
 };
 
-const loginWithGoogle = () => {
-    window.location.href = route('google.redirect');
+const loginWithGoogle = async () => {
+    // const res = await axios.get(`https://www.visitcamsur.com/api/google-auth`);
 };
 
 const togglePasswordVisibility = () => {
@@ -132,7 +147,7 @@ const togglePasswordVisibility = () => {
                                 <div class="w-full border-t border-gray-200"></div>
                             </div>
                             <div class="relative flex justify-center text-sm">
-                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-sm md:text-base">Or continue with email</span>
+                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-sm md:text-base">Or continue with username</span>
                             </div>
                         </div>
 
@@ -140,19 +155,19 @@ const togglePasswordVisibility = () => {
                         <form @submit.prevent="submit" class="space-y-6">
                             <!-- Email Field -->
                             <div class="space-y-2">
-                                <Label for="email" class="text-sm font-semibold text-gray-700">Email Address</Label>
+                                <Label for="username" class="text-sm font-semibold text-gray-700">Username</Label>
                                 <Input
-                                    id="email"
-                                    type="email"
+                                    id="username"
+                                    type="text"
                                     required
                                     autofocus
                                     :tabindex="1"
                                     autocomplete="email"
-                                    v-model="form.email"
-                                    placeholder="Enter your email"
+                                    v-model="form.username"
+                                    placeholder="Enter your username"
                                     class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                 />
-                                <InputError :message="form.errors.email" />
+                                <InputError :message="form.errors.username" />
                             </div>
 
                             <!-- Password Field -->
@@ -209,10 +224,10 @@ const togglePasswordVisibility = () => {
                                 type="submit"
                                 class="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl"
                                 :tabindex="4"
-                                :disabled="form.processing"
+                                :disabled="isLoading"
                             >
-                                <LoaderCircle v-if="form.processing" class="w-5 h-5 animate-spin mr-2" />
-                                <span v-if="!form.processing">Sign In</span>
+                                <LoaderCircle v-if="isLoading" class="w-5 h-5 animate-spin mr-2" />
+                                <span v-if="!isLoading">Sign In</span>
                                 <span v-else>Signing In...</span>
                             </Button>
                         </form>
