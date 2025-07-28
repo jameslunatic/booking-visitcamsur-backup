@@ -22,10 +22,13 @@ const form = useForm({
     nationality: '',
     mobile_no: '',
     country: '',
-    countries: [] as Array<{ id: number; name: string }>,
+    countries: [] as Array<{ id: number; name: string; code: string; iso_code: string; phone_code: string }>,
     state_province: '',
+    provinces: [] as Array<{ id: number; name: string; code:string; country_id: number }>,
     city_municipality: '',
+    cities: [] as Array<{ id: number; name: string; province_id: number }>,
     barangay: '',
+    barangays: [] as Array<{ id: number; name: string; city_id: number }>,
     house_no: '',
 });
 
@@ -54,8 +57,10 @@ const prevStep = () => {
 };
 
 const submit = () => {
-    form.post(route('register'), {
-        onFinish: () => form.reset('password', 'password_confirmation'),
+    axios.post(`https://admin.visitcamsur.com/api/registration`, form).then((res) => {
+        if (res.status === 200) {
+            window.location.href = '/login';
+        }
     });
 };
 
@@ -84,13 +89,31 @@ const isStepValid = (step: number) => {
 
 onMounted(() => {
     getCountries();
-    console.log(form.countries);
 });
 
 const getCountries = async () => {
-    const res = await axios.get(`https://www.visitcamsur.com/api/countries`);
+    const res = await axios.get(`https://admin.visitcamsur.com/api/places/countries`);
     form.countries = res.data.data;
 };
+
+const getStates = async () => {
+    const countryId = form.countries.find((country) => country.name === form.country)?.id;
+    const res = await axios.get(`https://admin.visitcamsur.com/api/places/provinces/${countryId}`);
+    form.provinces = res.data.data;
+};
+
+const getCities = async () => {
+    const provinceId = form.provinces.find((province) => province.name === form.state_province)?.id;
+    const res = await axios.get(`https://admin.visitcamsur.com/api/places/municipalities/${provinceId}`);
+    form.cities = res.data.data;
+};
+
+const getBarangays = async () => {
+    const cityId = form.cities.find((city) => city.name === form.city_municipality)?.id;
+    const res = await axios.get(`https://admin.visitcamsur.com/api/places/barangays/${cityId}`);
+    form.barangays = res.data.data;
+};
+
 </script>
 
 <template>
@@ -178,7 +201,7 @@ const getCountries = async () => {
                                     </div>
                                     <div v-if="step.number < totalSteps"
                                          :class="[
-                                             'w-36 h-1 mx-2',
+                                             'w-12 md:w-36 lg:w-18 xl:w-36 h-1 mx-2',
                                              currentStep > step.number ? 'bg-blue-600' : 'bg-gray-200'
                                          ]"
                                     ></div>
@@ -398,6 +421,7 @@ const getCountries = async () => {
                                             required
                                             autocomplete="country"
                                             class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                            @change="getStates()"
                                         >
                                             <option value="">Select country</option>
                                             <option v-for="country in form.countries" :key="country.id" :value="country.name">
@@ -409,14 +433,19 @@ const getCountries = async () => {
 
                                     <div class="space-y-2">
                                         <Label for="state_province" class="text-sm font-semibold text-gray-700">State/Province</Label>
-                                        <Input
+                                        <select
                                             id="state_province"
-                                            type="text"
-                                            autocomplete="address-level1"
                                             v-model="form.state_province"
-                                            placeholder="Enter state/province"
+                                            required
+                                            autocomplete="address-level1"
                                             class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
-                                        />
+                                            @change="getCities()"
+                                        >
+                                            <option value="">Select state/province</option>
+                                            <option v-for="province in form.provinces" :key="province.id" :value="province.name">
+                                                {{ province.name }}
+                                            </option>
+                                        </select>
                                         <InputError :message="form.errors.state_province" />
                                     </div>
                                 </div>
@@ -424,7 +453,7 @@ const getCountries = async () => {
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div class="space-y-2">
                                         <Label for="city_municipality" class="text-sm font-semibold text-gray-700">City/Municipality</Label>
-                                        <Input
+                                        <select
                                             id="city_municipality"
                                             type="text"
                                             required
@@ -432,20 +461,31 @@ const getCountries = async () => {
                                             v-model="form.city_municipality"
                                             placeholder="Enter city/municipality"
                                             class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
-                                        />
+                                            @change="getBarangays()"
+                                        >
+                                            <option value="">Select city/municipality</option>
+                                            <option v-for="city in form.cities" :key="city.id" :value="city.name">
+                                                {{ city.name }}
+                                            </option>
+                                        </select>
                                         <InputError :message="form.errors.city_municipality" />
                                     </div>
 
                                     <div class="space-y-2">
                                         <Label for="barangay" class="text-sm font-semibold text-gray-700">Barangay</Label>
-                                        <Input
+                                        <select
                                             id="barangay"
                                             type="text"
                                             autocomplete="address-level3"
                                             v-model="form.barangay"
                                             placeholder="Enter barangay"
                                             class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
-                                        />
+                                        >
+                                            <option value="">Select barangay</option>
+                                            <option v-for="barangay in form.barangays" :key="barangay.id" :value="barangay.name">
+                                                {{ barangay.name }}
+                                            </option>
+                                        </select>
                                         <InputError :message="form.errors.barangay" />
                                     </div>
                                 </div>

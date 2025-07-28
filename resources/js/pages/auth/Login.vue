@@ -18,6 +18,10 @@ const form = useForm({
     username: '',
     password: '',
     remember: false,
+    errors: {
+        username: '',
+        password: '',
+    },
 });
 
 const showPassword = ref(false);
@@ -26,21 +30,29 @@ const isLoading = ref(false);
 const submit = async () => {
     isLoading.value = true;
 
-    const res = await axios.post(`https://www.visitcamsur.com/api/login`, {
-        username: form.username,
-        password: form.password,
-    });
-    if (res.status === 200) {
-        localStorage.setItem('token', res.data.token);
-        axios.defaults.headers.common['Authorization'] = `Bearer ${res.data.token}`;
+    try {
+        const res = await axios.post(`https://www.visitcamsur.com/api/login`, {
+            username: form.username,
+            password: form.password,
+        });
 
-        window.location.href = '/';
-    } else {
-        console.error('Login error:', res.data);
-        alert(res.data.message || 'Invalid credentials');
+        if (res && res.status === 200) {
+            localStorage.setItem('token', res.data.token);
+            axios.defaults.headers.common['Authorization'] = `Bearer ${res.data.token}`;
+            window.location.href = '/';
+        }
+    } catch (error: any) {
+        const message =
+            error.response?.data?.errors?.error?.[0] ||
+            error.response?.data?.message ||
+            'Invalid credentials';
+        console.error('Login error:', message);
+        form.errors.username = message;
+        form.password = '';
+
+    } finally {
+        isLoading.value = false;
     }
-
-    isLoading.value = false;
 };
 
 const loginWithGoogle = async () => {
@@ -147,7 +159,7 @@ const togglePasswordVisibility = () => {
                                 <div class="w-full border-t border-gray-200"></div>
                             </div>
                             <div class="relative flex justify-center text-sm">
-                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-sm md:text-base">Or continue with username</span>
+                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-xs">Or continue with username</span>
                             </div>
                         </div>
 
@@ -166,8 +178,9 @@ const togglePasswordVisibility = () => {
                                     v-model="form.username"
                                     placeholder="Enter your username"
                                     class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                    :class="{ 'border-red-500': form.errors.username }"
                                 />
-                                <InputError :message="form.errors.username" />
+                                <InputError :message="form.errors.username" class="text-red-500 text-xs" />
                             </div>
 
                             <!-- Password Field -->
@@ -193,6 +206,7 @@ const togglePasswordVisibility = () => {
                                         v-model="form.password"
                                         placeholder="Enter your password"
                                         class="w-full h-12 pl-4 pr-12 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                        :class="{ 'border-red-500': form.errors.password }"
                                     />
                                     <button
                                         type="button"
@@ -203,7 +217,7 @@ const togglePasswordVisibility = () => {
                                         <EyeOff v-else class="w-5 h-5" />
                                     </button>
                                 </div>
-                                <InputError :message="form.errors.password" />
+                                <InputError :message="form.errors.password" class="text-red-500 text-xs" />
                             </div>
 
                             <!-- Remember Me -->
