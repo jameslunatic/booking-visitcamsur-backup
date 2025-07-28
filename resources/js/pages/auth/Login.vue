@@ -45,7 +45,7 @@ const togglePasswordVisibility = () => {
         <div class="absolute inset-0 z-0">
             <div class="w-full h-full bg-gradient-to-br from-blue-900/20 to-teal-900/20 relative">
                 <img
-                    src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                    src="/images/banners/Banner.jpg"
                     alt="Beautiful mountain landscape"
                     class="w-full h-full object-cover"
                 />
@@ -56,41 +56,35 @@ const togglePasswordVisibility = () => {
         <!-- Content -->
         <div class="relative z-10 min-h-screen flex">
             <!-- Left Side - Hero Content -->
-            <div class="hidden lg:flex lg:w-1/2 flex-col justify-center px-12 xl:px-24">
+            <div class="hidden lg:flex lg:w-1/2 flex-col justify-center px-12 xl:px-64">
                 <div class="max-w-lg">
                     <div class="mb-8">
-                        <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/30">
-                                <span class="text-white font-bold text-lg">VC</span>
-                            </div>
-                            <div>
-                                <h1 class="text-2xl font-bold text-white">Visit CamSur</h1>
-                                <p class="text-white/80 text-sm">Your Gateway to Adventure</p>
-                            </div>
+                        <div class="flex justify-center items-center">
+                            <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="w-96 h-96" />
                         </div>
 
-                        <h2 class="text-5xl font-bold text-white mb-6 leading-tight">
-                            DISCOVER
-                            <br />
-                            <span class="text-blue-300">CAMARINES SUR</span>
-                        </h2>
-
-                        <p class="text-xl text-white/90 mb-8 leading-relaxed">
+                        <p class="text-md text-white/90 mb-8 leading-relaxed">
                             From pristine beaches to thrilling adventures, experience the natural beauty and rich culture of CamSur. Book your perfect getaway today.
                         </p>
                     </div>
 
                     <div class="grid grid-cols-3 gap-4">
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                            <div class="text-2xl mb-2">🏔️</div>
+                            <div class="text-2xl mb-2">
+                                <img src="/images/Mountains.svg" alt="Mountain" class="w-10 h-10" />
+                            </div>
                             <p class="text-white text-sm font-medium">Mountain Adventures</p>
                         </div>
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                            <div class="text-2xl mb-2">🏖️</div>
+                            <div class="text-2xl mb-2">
+                                <img src="/images/Beches.svg" alt="Beach" class="w-10 h-10" />
+                            </div>
                             <p class="text-white text-sm font-medium">Beach Escapes</p>
                         </div>
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                            <div class="text-2xl mb-2">🎯</div>
+                            <div class="text-2xl mb-2">
+                                <img src="/images/What to do.svg" alt="Activities" class="w-10 h-10" />
+                            </div>
                             <p class="text-white text-sm font-medium">Activities</p>
                         </div>
                     </div>
@@ -101,19 +95,15 @@ const togglePasswordVisibility = () => {
             <div class="w-full lg:w-1/2 flex items-center justify-center px-6 py-12">
                 <div class="w-full max-w-md">
                     <!-- Mobile Logo -->
-                    <div class="lg:hidden text-center mb-8">
-                        <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/30">
-                            <span class="text-white font-bold text-xl">VC</span>
-                        </div>
-                        <h1 class="text-2xl font-bold text-white mb-2">Visit CamSur</h1>
-                        <p class="text-white/80">Sign in to start your adventure</p>
+                    <div class="flex flex-col justify-center items-center lg:hidden text-center">
+                        <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="w-40 h-40 -mt-12" />
                     </div>
 
                     <!-- Login Card -->
                     <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 p-8">
                         <div class="text-center mb-8">
-                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Welcome Back!</h3>
-                            <p class="text-gray-600">Sign in to continue your journey</p>
+                            <h3 class="text-md md:text-2xl font-bold text-gray-900 mb-2">Welcome Back!</h3>
+                            <p class="text-gray-600 text-sm md:text-base">Sign in to continue your journey</p>
                         </div>
 
                         <!-- Status Message -->
@@ -125,7 +115,7 @@ const togglePasswordVisibility = () => {
                         <Button
                             type="button"
                             @click="loginWithGoogle"
-                            class="w-full h-12 bg-white border-2 border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 mb-6 shadow-sm cursor-pointer"
+                            class="w-full h-12 bg-white border-2 border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 mb-6 shadow-sm cursor-pointer text-sm md:text-base"
                         >
                             <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -142,7 +132,7 @@ const togglePasswordVisibility = () => {
                                 <div class="w-full border-t border-gray-200"></div>
                             </div>
                             <div class="relative flex justify-center text-sm">
-                                <span class="px-4 bg-white text-gray-500 font-medium">Or continue with email</span>
+                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-sm md:text-base">Or continue with email</span>
                             </div>
                         </div>
 

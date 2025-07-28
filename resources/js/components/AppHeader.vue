@@ -50,14 +50,14 @@ function toggleMobileMenu() {
                 <a href="#" class="hover:text-blue-600 transition-colors">Packages</a>
                 <a href="#" class="hover:text-blue-600 transition-colors">Activities</a>
                 <a href="#" class="hover:text-blue-600 transition-colors">Sign Up</a>
-                <a href="#" class="hover:text-blue-600 transition-colors">Login</a>
+                <a href="/login" class="hover:text-blue-600 transition-colors">Login</a>
                 <button class="ml-2">
                     <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
                 </button>
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button 
+            <button
                 @click="toggleMobileMenu"
                 class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
             >
@@ -91,7 +91,7 @@ function toggleMobileMenu() {
                     </button>
                 </div>
             </div>
-            
+
             <!-- Mobile Navigation -->
             <nav class="p-4 space-y-4">
                 <a href="#" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Packages</a>
