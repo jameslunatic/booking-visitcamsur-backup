@@ -259,44 +259,48 @@
                                 class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
                             >
                                 <div class="text-center">
-                                    <div
+                                    <!--<div
                                         class="flex h-6 w-10 items-center justify-center rounded bg-gradient-to-r from-red-500 to-orange-500 text-xs font-bold text-white md:h-8 md:w-12"
                                     >
                                         VISA
-                                    </div>
+                                    </div>-->
+                                    <img src="/images/paylogo_VISAMS.png" alt="VISA" class="h-6 object-contain md:h-8" />
                                 </div>
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
                             >
                                 <div class="text-center">
-                                    <div
+                                    <!--<div
                                         class="flex h-6 w-10 items-center justify-center rounded bg-yellow-400 text-xs font-bold text-white md:h-8 md:w-12"
                                     >
                                         UB
-                                    </div>
+                                    </div>-->
+                                    <img src="/images/paylogo_UB.png" alt="VISA" class="h-6 object-contain md:h-8" />
                                 </div>
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
                             >
                                 <div class="text-center">
-                                    <div
+                                    <!--<div
                                         class="flex h-6 w-10 items-center justify-center rounded bg-blue-600 text-xs font-bold text-white md:h-8 md:w-12"
                                     >
                                         IP
-                                    </div>
+                                    </div>-->
+                                    <img src="/images/paylogo_IP.png" alt="VISA" class="h-6 object-contain md:h-8" />
                                 </div>
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
                             >
                                 <div class="text-center">
-                                    <div
+                                    <!--<div
                                         class="flex h-6 w-10 items-center justify-center rounded bg-gradient-to-r from-green-500 to-blue-500 text-xs font-bold text-white md:h-8 md:w-12"
                                     >
                                         PCHC
-                                    </div>
+                                    </div>-->
+                                    <img src="/images/paylogo_PCHC.png" alt="VISA" class="h-6 object-contain md:h-8" />
                                 </div>
                             </div>
                         </div>
