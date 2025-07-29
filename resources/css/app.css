@@ -262,6 +262,25 @@
     z-index: 10;
 }
 
+input[type="date"].custom-date::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* For Firefox */
+input[type="date"].custom-date {
+  -moz-appearance: textfield;
+  
+}
+
+input[type="date"].custom-placeholder {
+  color: gray;
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

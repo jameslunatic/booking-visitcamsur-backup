@@ -100,19 +100,21 @@
                         <!-- Date Picker -->
                         <div class="mb-4">
                             <label for="tour-date" class="block text-sm font-medium text-gray-700 mb-2">Please select a tour date</label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="relative py-2 border border-blue-300 rounded shadow-sm hover:bg-blue-50">
+                                <div class="absolute inset-y-0 left-0 px-3 flex items-center pointer-events-none bg-blue-100 rounded-l-xs">
+                                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
                                 </div>
+                                <div class="focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <input 
                                     id="tour-date" 
                                     type="date" 
-                                    v-model="selectedDate" 
-                                    class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm"
-                                    placeholder="Day - Month - Year"
+                                    v-model="selectedDate"
+                                    placeholder="Day - Month - Year" 
+                                    class="custom-date custom-placeholder ml-15"
                                 />
+                                </div>
                             </div>
                         </div>
                         
@@ -130,7 +132,7 @@
                                         type="radio" 
                                         :value="tier.pax" 
                                         v-model="selectedTier" 
-                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" 
+                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:border-blue-500" 
                                     />
                                     <span class="font-medium text-sm md:text-base text-gray-900">
                                         {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
