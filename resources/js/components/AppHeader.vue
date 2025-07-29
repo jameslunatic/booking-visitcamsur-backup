@@ -73,10 +73,11 @@ function toggleMobileMenu() {
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-gray-700">
                 <a href="#" class="hover:text-blue-600 transition-colors">Packages</a>
                 <a href="#" class="hover:text-blue-600 transition-colors">Activities</a>
-                <a href="#" class="hover:text-blue-600 transition-colors">
-                    <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
-                </a>
-                <div v-if="props.user" class="flex items-center gap-4">
+
+                <div v-if="props.user" class="flex items-center gap-4 space-x-4">
+                    <a href="#" class="hover:text-blue-600 transition-colors">
+                        <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
+                    </a>
                     <DropdownMenu>
                         <DropdownMenuTrigger class="flex items-center gap-2 hover:text-blue-600 transition-colors cursor-pointer">
                             <div class="flex items-center gap-2">
@@ -119,7 +120,7 @@ function toggleMobileMenu() {
 
                 <!-- Guest User Links -->
                 <div v-else class="flex items-center gap-4">
-                    <a href="#" class="hover:text-blue-600 transition-colors">Sign Up</a>
+                    <a href="/register" class="hover:text-blue-600 transition-colors">Sign Up</a>
                     <a href="/login" class="hover:text-blue-600 transition-colors">Login</a>
                 </div>
             </nav>
