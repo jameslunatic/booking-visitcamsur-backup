@@ -127,13 +127,26 @@
                                     Debug: {{ pricingTiers.length }} tiers available, selected: {{ selectedTier }}
                                 </div>
                                 
-                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50  transition-colors">
                                     <input 
                                         type="radio" 
                                         :value="tier.pax" 
                                         v-model="selectedTier" 
-                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:border-blue-500" 
+                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:border-blue-500 hidden peer" 
                                     />
+                                    <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center peer-checked:border-blue-500 peer-checked:bg-blue-500">
+                                    <!-- SVG shown only when checked -->
+                                        <svg
+                                            class="w-4 h-4 transition-opacity duration-200"
+                                            fill="white"
+                                            stroke="gray"
+                                            stroke-width="6"
+                                            viewBox="0 0 24 24"
+                                        >
+                                        
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                        </svg>
+                                    </div>
                                     <span class="font-medium text-sm md:text-base text-gray-900">
                                         {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                     </span>
