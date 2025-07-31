@@ -100,19 +100,21 @@
                         <!-- Date Picker -->
                         <div class="mb-4">
                             <label for="tour-date" class="block text-sm font-medium text-gray-700 mb-2">Please select a tour date</label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="relative py-2 border border-blue-300 rounded shadow-sm hover:bg-blue-50">
+                                <div class="absolute inset-y-0 left-0 px-3 flex items-center pointer-events-none bg-blue-100 rounded-l-xs">
+                                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
                                 </div>
+                                <div class="focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <input 
                                     id="tour-date" 
                                     type="date" 
-                                    v-model="selectedDate" 
-                                    class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm"
-                                    placeholder="Day - Month - Year"
+                                    v-model="selectedDate"
+                                    placeholder="Day - Month - Year" 
+                                    class="custom-date custom-placeholder ml-15"
                                 />
+                                </div>
                             </div>
                         </div>
                         
@@ -125,13 +127,26 @@
                                     Debug: {{ pricingTiers.length }} tiers available, selected: {{ selectedTier }}
                                 </div>
                                 
-                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50  transition-colors">
                                     <input 
                                         type="radio" 
                                         :value="tier.pax" 
                                         v-model="selectedTier" 
-                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" 
+                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:border-blue-500 hidden peer" 
                                     />
+                                    <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center peer-checked:border-blue-500 peer-checked:bg-blue-500">
+                                    <!-- SVG shown only when checked -->
+                                        <svg
+                                            class="w-4 h-4 transition-opacity duration-200"
+                                            fill="white"
+                                            stroke="gray"
+                                            stroke-width="6"
+                                            viewBox="0 0 24 24"
+                                        >
+                                        
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                        </svg>
+                                    </div>
                                     <span class="font-medium text-sm md:text-base text-gray-900">
                                         {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                     </span>
@@ -206,13 +221,43 @@
                                     :class="[
                                         'relative',
                                         idx !== parseItinerary(pkg.itinerary_items).length - 1
-                                            ? 'before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
+                                            ? 'before:absolute before:left-[5.5px] top-[40px] right-[-12px] before:h-full before:w-[1px] before:bg-gray-400'
                                             : ''
+                                        
                                     ]"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" class="bi bi-circle-fill fill-gray-400" viewBox="0 0 16 16">
-                                        <circle cx="8" cy="8" r="8" />
-                                    </svg>
+                                 <br></br>
+                                </div>
+                                <div :class="[
+                                        'relative',
+                                        item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
+                                            ? 'custom-activity-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('assembly') || item.activity.toLowerCase().includes('arrival') || item.activity.toLowerCase().includes('cwc')
+                                            ? 'custom-assembly-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
+                                            ? 'custom-eat-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('departure') || item.activity.toLowerCase().includes('travel') ||item.activity.toLowerCase().includes('return') || item.activity.toLowerCase().includes('pack')
+                                            ? 'custom-departure-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('wakeboarding')
+                                            ? 'custom-wakeboard-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
+                                            ? 'custom-picture-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
+                                            ? 'custom-trekking-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('snorkeling')
+                                            ? 'custom-diving-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('pot making')
+                                            ? 'custom-potmaking-icon'
+                                            : ''
+                                ]">
                                 </div>
                                 <div class="flex-1">
                                     <p class="text-xs md:text-sm text-gray-600">{{ item.time }}</p>
@@ -228,7 +273,7 @@
                     <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
                         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div>
                         <div>
-                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b last:border-b-0">
+                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-gray-300 border-b last:border-b-0">
                                 <button @click="openAccordion = openAccordion === idx ? null : idx" class="w-full flex justify-between items-center py-2 md:py-3 text-left focus:outline-none">
                                     <span class="font-medium text-gray-800 text-sm md:text-base">{{ item.title }}</span>
                                     <svg :class="[openAccordion === idx ? 'rotate-180' : '', 'transition-transform h-4 w-4 md:h-5 md:w-5 text-gray-400']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -247,7 +292,7 @@
                     <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
                         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Here's what's ahead</div>
                         <div v-if="previewImages.length" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-                            <div v-for="(img, idx) in previewImages" :key="idx" class="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden border">
+                            <div v-for="(img, idx) in previewImages" :key="idx" class="aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden border-gray-300">
                                 <img :src="getImageUrl(img)" alt="Preview image" class="w-full h-full object-cover" @error="onImageError($event)" />
                             </div>
                         </div>
@@ -278,7 +323,7 @@
                         </div>
                         <!-- User reviews -->
                         <div v-if="reviews.length">
-                            <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-3 md:py-4 border-b last:border-b-0">
+                            <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
                                 <!-- Avatar -->
                                 <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
                                     <span v-if="review.avatar"> <img :src="review.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
