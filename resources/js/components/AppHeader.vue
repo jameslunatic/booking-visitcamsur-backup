@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { ref } from 'vue';
+import axios from 'axios';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
@@ -10,6 +12,28 @@ function handleSearch() {
         alert('Searching for: ' + searchQuery.value);
     }
 }
+
+const props = defineProps<{
+    user: any;
+}>();
+
+console.log(props.user)
+
+const logout = async () => {
+    try{
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        delete axios.defaults.headers.common['Authorization'];
+
+        console.log('Deleted token and user');
+        console.log(localStorage.getItem('token'));
+        console.log(localStorage.getItem('user'));
+        console.log(axios.defaults.headers.common['Authorization']);
+    } catch {
+        console.log('Logout failed');
+    }
+    window.location.href = '/login';
+};
 
 function toggleMobileMenu() {
     isMobileMenuOpen.value = !isMobileMenuOpen.value;
@@ -49,11 +73,56 @@ function toggleMobileMenu() {
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-gray-700">
                 <a href="#" class="hover:text-blue-600 transition-colors">Packages</a>
                 <a href="#" class="hover:text-blue-600 transition-colors">Activities</a>
-                <a href="#" class="hover:text-blue-600 transition-colors">Sign Up</a>
-                <a href="/login" class="hover:text-blue-600 transition-colors">Login</a>
-                <button class="ml-2">
-                    <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
-                </button>
+
+                <div v-if="props.user" class="flex items-center gap-4 space-x-4">
+                    <a href="#" class="hover:text-blue-600 transition-colors">
+                        <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
+                    </a>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger class="flex items-center gap-2 hover:text-blue-600 transition-colors cursor-pointer">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <span class="text-sm font-medium text-blue-600">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>
+                                </div>
+                                <span class="text-sm">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent class="w-56 mt-2">
+                            <div class="px-3 py-2 border-b border-gray-100">
+                                <div class="text-sm font-medium">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</div>
+                                <div class="text-xs text-gray-500">{{ props.user.email || 'user@example.com' }}</div>
+                            </div>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
+                                <Link :href="route('profile.edit')" class="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Profile
+                                </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
+                                <button @click="logout" class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 w-full text-left cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                    </svg>
+                                    Logout
+                                </button>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+
+                <!-- Guest User Links -->
+                <div v-else class="flex items-center gap-4">
+                    <a href="/register" class="hover:text-blue-600 transition-colors">Sign Up</a>
+                    <a href="/login" class="hover:text-blue-600 transition-colors">Login</a>
+                </div>
             </nav>
 
             <!-- Mobile Menu Button -->
@@ -96,11 +165,40 @@ function toggleMobileMenu() {
             <nav class="p-4 space-y-4">
                 <a href="#" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Packages</a>
                 <a href="#" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Activities</a>
-                <a href="#" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Sign Up</a>
-                <a href="#" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Login</a>
                 <div class="flex items-center gap-2 py-2">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
                     <span class="text-gray-700">Cart</span>
+                </div>
+                <!-- Mobile Authenticated User Menu -->
+                <div v-if="props.user" class="space-y-2">
+                    <div class="flex items-center gap-3 py-2 border-b border-gray-100">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                            <span class="text-sm font-medium text-blue-600">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium">{{ props.user.first_name || 'User' }}</div>
+                            <div class="text-xs text-gray-500">{{ props.user.email || 'user@example.com' }}</div>
+                        </div>
+                    </div>
+                    <Link :href="route('profile.edit')" class="flex items-center gap-2 py-2 text-gray-700 hover:text-blue-600 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Profile
+                    </Link>
+                    <button @click="logout" class="flex items-center gap-2 py-2 text-red-600 hover:text-red-700 transition-colors w-full text-left">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Mobile Guest User Links -->
+                <div v-else class="space-y-2">
+                    <a href="#" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Sign Up</a>
+                    <a href="/login" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Login</a>
                 </div>
             </nav>
         </div>
