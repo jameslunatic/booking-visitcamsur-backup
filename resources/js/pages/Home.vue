@@ -67,6 +67,7 @@
         <section class="container mx-auto mt-4 md:mt-6 flex max-w-6xl flex-col gap-3 md:gap-4 px-4 md:flex-row">
             <!-- CWC Card -->
             <div class="feature-card relative mb-3 md:mb-0 flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
+                <transition name="fade">
                 <img
                     :key="cwcIndex"
                     :src="cwcImages[cwcIndex]"
@@ -77,9 +78,11 @@
                         if (target) target.src = '/images/logo_blue.png';
                     }"
                 />
+                </transition>
             </div>
             <!-- Pili Grove Card -->
             <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
+                <transition name="fade">
                 <img
                     :key="piliGroveIndex"
                     :src="piliGroveImages[piliGroveIndex]"
@@ -90,6 +93,7 @@
                         if (target) target.src = '/images/logo_blue.png';
                     }"
                 />
+                </transition> 
             </div>
         </section>
 
@@ -515,6 +519,15 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 1s ease; /* <-- transition duration here */
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 .feature-card {
     position: relative;
     display: flex;
