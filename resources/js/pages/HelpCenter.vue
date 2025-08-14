@@ -28,6 +28,7 @@ const fetchUser = async () => {
 </script>
 
 <template>
+  <div class="bg-white">
   <AppHeader :user="user"/>
   <div class="flex min-h-screen flex-col bg-white px-4 py-8 md:px-16">
     <div class="max-w-3xl mx-auto py-12 px-6">
@@ -68,4 +69,5 @@ const fetchUser = async () => {
     </div>
   </div>
   <AppFooter />
+  </div>
 </template>

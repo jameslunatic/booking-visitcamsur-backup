@@ -28,53 +28,57 @@ const fetchUser = async () => {
 </script>
 
 <template>
+  <div class="bg-white">
   <AppHeader :user="user"/>
-  <div class="flex min-h-screen flex-col bg-white py-10 px-4 md:px-0 text-gray-900">
-    <div class="max-w-2xl mx-auto">
-      <h1 class="text-3xl font-bold mb-6 text-gray-900">Contact Us</h1>
-      <section class="mb-8">
-        <h2 class="text-xl font-semibold mb-2">Customer Support</h2>
-        <div class="mb-2">
-          <span class="font-medium">Phone:</span>
-          <ul class="ml-4 list-disc">
-            <li>(+63) 912-345-6789</li>
-            <li>(+63) 987-654-3210</li>
+  <div class="flex min-h-screen flex-col bg-white py-16 px-4 md:px-0 text-gray-900">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl font-bold mb-9 text-gray-900">Contact Us</h1>
+      <div class="flex flex-row gap-32">
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold mb-5">Customer Support</h2>
+        <div class="mb-4">
+          <p class="font-medium mb-3 mt-3 text-lg">Phone:</p>
+          <ul class="ml-6 list-disc text-lg">
+            <li>(+63) 999 889 3697</li>
+            <li>(+63) 917 895 4156</li>
           </ul>
         </div>
         <div>
-          <span class="font-medium">Email:</span>
-          <ul class="ml-4 list-disc">
-            <li>support@visitcamsur.com</li>
+          <p class="font-medium mb-3 mt-3 text-lg">Email:</p>
+          <ul class="ml-6 list-disc text-lg">
             <li>info@visitcamsur.com</li>
+            <li>support@visitcamsur.com</li>
           </ul>
         </div>
       </section>
       <section>
-        <h2 class="text-xl font-semibold mb-2">Connect with us</h2>
-        <div class="flex flex-col gap-4 mt-2">
-          <a href="https://facebook.com/visitcamsur" target="_blank" aria-label="Facebook" class="flex items-center space-x-2 hover:text-blue-600 transition-colors">
-            <img src="/images/FB.svg" alt="Facebook" class="h-6 w-6 md:h-7 md:w-7" />
+        <h2 class="text-2xl font-semibold mb-7">Connect with us</h2>
+        <div class="grid grid-cols-2 gap-x-12 gap-y-10 mt-4">
+          <a href="https://www.facebook.com/VisitCamsur/" target="_blank" aria-label="Facebook" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
+            <img src="/images/FB.svg" alt="Facebook" class="h-8 w-8 md:h-10 md:w-10" />
             <span class="hidden sm:inline">Facebook</span>
           </a>
-          <a href="https://x.com/visitcamsur" target="_blank" aria-label="X" class="flex items-center space-x-2 hover:text-gray-800 transition-colors">
-            <img src="/images/X Twitter.svg" alt="X" class="h-6 w-6 md:h-7 md:w-7" />
+          <a href="https://x.com/visitcamsur" target="_blank" aria-label="X" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
+            <img src="/images/X Twitter.svg" alt="X" class="h-8 w-8 md:h-10 md:w-10" />
             <span class="hidden sm:inline">X</span>
           </a>
-          <a href="https://instagram.com/visitcamsur" target="_blank" aria-label="Instagram" class="flex items-center space-x-2 hover:text-pink-500 transition-colors">
-            <img src="/images/Insta.svg" alt="Instagram" class="h-6 w-6 md:h-7 md:w-7" />
+          <a href="https://www.instagram.com/visitcamsur/" target="_blank" aria-label="Instagram" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
+            <img src="/images/Insta.svg" alt="Instagram" class="h-8 w-8 md:h-10 md:w-10" />
             <span class="hidden sm:inline">Instagram</span>
           </a>
-          <a href="https://youtube.com/@visitcamsur" target="_blank" aria-label="YouTube" class="flex items-center space-x-2 hover:text-red-600 transition-colors">
-            <img src="/images/play youtube.svg" alt="YouTube" class="h-6 w-6 md:h-7 md:w-7" />
+          <a href="https://www.youtube.com/@VisitCamSurPH" target="_blank" aria-label="YouTube" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
+            <img src="/images/play youtube.svg" alt="YouTube" class="h-8 w-8 md:h-10 md:w-10" />
             <span class="hidden sm:inline">YouTube</span>
           </a>
-          <a href="https://tiktok.com/@visitcamsur" target="_blank" aria-label="TikTok" class="flex items-center space-x-2 hover:text-black transition-colors">
-            <img src="/images/Tiktok.svg" alt="Tiktok" class="h-6 w-6 md:h-7 md:w-7" />
+          <a href="https://www.tiktok.com/@visitcamsurph" target="_blank" aria-label="TikTok" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
+            <img src="/images/Tiktok.svg" alt="Tiktok" class="h-8 w-8 md:h-10 md:w-10" />
             <span class="hidden sm:inline">TikTok</span>
           </a>
         </div>
       </section>
+      </div>
     </div>
   </div>
   <AppFooter />
+  </div>
 </template>

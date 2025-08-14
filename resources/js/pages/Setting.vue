@@ -28,10 +28,12 @@ const fetchUser = async () => {
 </script>
 
 <template>
+  <div class="bg-white">
   <AppHeader :user="user"/>
   <div class="flex min-h-screen flex-col bg-white">
     <h1 class="text-2xl font-bold">Setting</h1>
     <p class="mt-4 text-gray-600">This is a temporary static page for Setting.</p>
   </div>
   <AppFooter />
+  </div>
 </template>
