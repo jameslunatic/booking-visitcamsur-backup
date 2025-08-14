@@ -77,7 +77,7 @@ const fetchUser = async () => {
         </p>
       </section>
       <p class="text-gray-500 text-sm mt-8">
-        Last updated: June 2024. Please review this page regularly for any changes.
+        Please review this page regularly for any changes.
       </p>
     </div>
   </div>

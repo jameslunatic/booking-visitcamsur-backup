@@ -57,13 +57,13 @@ const fetchUser = async () => {
         </div>
         <div class="mb-4">
           <h3 class="font-medium text-gray-900 ">Who can I contact for support?</h3>
-          <p class="text-gray-700">You can reach our support team at <a href="mailto:support@visitcamsur.com" class="text-blue-600 underline">support@visitcamsur.com</a>.</p>
+          <p class="text-gray-700">You can reach our support team at <a href="mailto:info@visitcamsur.com" class="text-blue-600 underline">info@visitcamsur.com</a>.</p>
         </div>
       </section>
       <section>
         <h2 class="text-gray-900 text-xl font-semibold mb-2">Contact Us</h2>
         <p class="text-gray-700">
-          If you have any questions or concerns regarding your privacy or our services, please contact us at <a href="mailto:privacy@visitcamsur.com" class="text-blue-600 underline">privacy@visitcamsur.com</a>.
+          If you have any questions or concerns regarding your privacy or our services, please contact us at <a href="mailto:info@visitcamsur.com" class="text-blue-600 underline">info@visitcamsur.com</a>.
         </p>
       </section>
     </div>

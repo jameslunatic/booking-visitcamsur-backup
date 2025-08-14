@@ -14,17 +14,17 @@ import { Link } from '@inertiajs/vue3';
                     <div class="text-center sm:text-left">
                         <div class="mb-2 md:mb-1 font-semibold">About</div>
                         <ul>
-                            <Link :href="route('privacy')"><p class="hover:text-blue-600 transition-colors">Privacy Policy</p></Link>
-                            <Link :href="route('terms')"><p class="hover:text-blue-600 transition-colors">Terms of Use</p></Link>
+                            <div class="mb-1"><Link :href="route('privacy')"><p class="hover:text-blue-600 transition-colors">Privacy Policy</p></Link></div>
+                            <div class="mb-1"><Link :href="route('terms')"><p class="hover:text-blue-600 transition-colors">Terms of Use</p></Link></div>
                         </ul>
                     </div>
                     <div class="text-center sm:text-left">
                         <div class="mb-2 md:mb-1 font-semibold">Support</div>
                         <ul class="space-y-1">
-                            <Link :href="route('help')"><p class="hover:text-blue-600 transition-colors">Help Center</p></Link>
-                            <Link :href="route('contact')"><p class="hover:text-blue-600 transition-colors">Contact Us</p></Link>
-                            <Link :href="route('chat')"><p class="hover:text-blue-600 transition-colors">Chat with us</p></Link>
-                            <Link :href="route('setting')"><p class="hover:text-blue-600 transition-colors">Setting</p></Link>
+                            <div class="mb-1"><Link :href="route('help')"><p class="hover:text-blue-600 transition-colors">Help Center</p></Link></div>
+                            <div class="mb-1"><Link :href="route('contact')"><p class="hover:text-blue-600 transition-colors">Contact Us</p></Link></div>
+                            <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-blue-600 transition-colors">Chat with us</p></Link></div>
+                            <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-blue-600 transition-colors">Setting</p></Link></div>
                         </ul>
                     </div>
                     <div class="text-center sm:text-left">
