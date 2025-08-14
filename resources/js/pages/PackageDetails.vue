@@ -1,7 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
           <Head :key="props.fallback.id" :title="props.fallback.title" />
-        <AppHeader />
+           <AppHeader :user="user"/>
         <CategoryIcons />
 
         <main class="flex-1">
@@ -391,8 +391,7 @@ import CommentIcon from '../components/icons/CommentIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
-import { PropType,  } from 'vue';
-
+import axios from 'axios';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -403,6 +402,27 @@ const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
+
+onMounted(() => {
+    fetchUser();
+});
+const user = ref(null);
+
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value)
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    }
+};
 
 
 
