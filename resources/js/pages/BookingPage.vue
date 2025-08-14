@@ -37,6 +37,8 @@
                             </h3>
                         </div>
                     </div>
+                    
+                    
 
                     <!-- Right Column: Booking Details -->
                     <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
@@ -341,6 +343,19 @@ import axios from 'axios';
 const props = defineProps<{ id: string; fallback?: any }>();
 const packageData = ref<any>(null);
 const loading = ref(true);
+
+const selectedMode = ref('')
+const paymentMethods = ref(null)
+
+const getPaymentMethods = async () => {
+  try {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods?mode=${selectedMode.value}`)
+    const data = await response.json()
+    paymentMethods.value = data
+  } catch (error) {
+    console.error(error)
+  }
+}
 
 // Booking form data
 const bookingForm = ref({
