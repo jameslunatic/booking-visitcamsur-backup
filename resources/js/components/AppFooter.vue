@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+</script>
+
+
+
 <template>
     <footer class="mt-8 md:mt-10 bg-white py-6 md:py-8">
         <div class="container mx-auto max-w-6xl px-4">
@@ -7,18 +13,18 @@
                 <div class="flex flex-col sm:flex-row gap-8 md:gap-36 text-sm text-gray-600 w-full md:w-auto">
                     <div class="text-center sm:text-left">
                         <div class="mb-2 md:mb-1 font-semibold">About</div>
-                        <ul class="space-y-1">
-                            <li><a href="#" class="hover:text-blue-600 transition-colors">Privacy Policy</a></li>
-                            <li><a href="#" class="hover:text-blue-600 transition-colors">Terms of use</a></li>
+                        <ul>
+                            <Link :href="route('privacy')"><p class="hover:text-blue-600 transition-colors">Privacy Policy</p></Link>
+                            <Link :href="route('terms')"><p class="hover:text-blue-600 transition-colors">Terms of Use</p></Link>
                         </ul>
                     </div>
                     <div class="text-center sm:text-left">
                         <div class="mb-2 md:mb-1 font-semibold">Support</div>
                         <ul class="space-y-1">
-                            <li><a href="#" class="hover:text-blue-600 transition-colors">Help Center</a></li>
-                            <li><a href="#" class="hover:text-blue-600 transition-colors">Contact Us</a></li>
-                            <li><a href="#" class="hover:text-blue-600 transition-colors">Chat with us</a></li>
-                            <li><a href="#" class="hover:text-blue-600 transition-colors">Setting</a></li>
+                            <Link :href="route('help')"><p class="hover:text-blue-600 transition-colors">Help Center</p></Link>
+                            <Link :href="route('contact')"><p class="hover:text-blue-600 transition-colors">Contact Us</p></Link>
+                            <Link :href="route('chat')"><p class="hover:text-blue-600 transition-colors">Chat with us</p></Link>
+                            <Link :href="route('setting')"><p class="hover:text-blue-600 transition-colors">Setting</p></Link>
                         </ul>
                     </div>
                     <div class="text-center sm:text-left">
