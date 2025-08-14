@@ -162,6 +162,8 @@
                                 </div>
                             </div>
                         </div>
+                   </div>
+                        
                         
                         <!-- Quantity (hidden, default 1) -->
                         <input type="hidden" v-model="quantity" />
@@ -186,6 +188,48 @@
                         </div>
                     </div>
                 </div>
+
+                        <!-- Availability Status -->
+                   <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                        <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow-lg border border-gray-100">
+                            <div class="flex ms-2 gap-3 font-semibold text-gray-900 mb-1 text-base md:text-lg" >
+                                <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                Availability Status
+                            </div>
+                            
+                            <!-- Date Picker -->
+                            <div class="mb-4">
+                                <div class="flex items-center font-semibold text-green-400 gap-3 p-3">
+                                    <div class="w-6 h-6 rounded-full bg-green-400 flex items-center justify-center">
+                                        <svg
+                                            class="w-4 h-4"
+                                            fill="none"
+                                            stroke="white"
+                                            stroke-width="6"
+                                            viewBox="0 0 24 24"
+                                            >
+                                            <path d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    Available
+                                </div>
+                            </div>
+                            
+                            <!-- Package Tiers -->
+                            <div class="mb-4">
+                                <div class="text-sm font-medium text-gray-700 mb-3">Booking Information</div>
+                                <div class="space-y-2">
+                                    <!-- Debug info -->
+                            <div class="text-xs text-gray-500 mb-2 grid grid-rows-2 gap-2">
+                                    <div>Current Bookings: {{ pricingTiers.length }}</div>
+                                    <div>Total booked people: {{ selectedTier }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="(pkg.included_items && pkg.included_items.length) || (pkg.inclusions && pkg.inclusions.length)">
