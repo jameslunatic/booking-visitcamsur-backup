@@ -1,6 +1,10 @@
+
+
 <template>
+    
     <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader />
+          <Head title="Package Selection - Visit CamSur" />
+         <AppHeader :user="user"/>
         <CategoryIcons />
 
         <main class="flex-1">
@@ -332,7 +336,8 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { computed, onMounted, ref } from 'vue';
 import CategoryIcons from '../components/CategoryIcons.vue';
-
+import { Head, useForm } from '@inertiajs/vue3';
+import axios from 'axios';
 const props = defineProps<{ id: string; fallback?: any }>();
 const packageData = ref<any>(null);
 const loading = ref(true);
@@ -361,6 +366,29 @@ const pricingTiers = ref([
     { pax: 5, price: 6150 },
     { pax: 10, price: 12300 },
 ]);
+
+onMounted(() => {
+    fetchUser();
+});
+const user = ref(null);
+
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value)
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    }
+};
+
+
 
 const totalPrice = computed(() => {
     const tier = pricingTiers.value.find((t) => t.pax === selectedTier.value);

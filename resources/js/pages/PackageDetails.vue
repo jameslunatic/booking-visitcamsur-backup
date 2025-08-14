@@ -1,5 +1,6 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
+          <Head :key="props.fallback.id" :title="props.fallback.title" />
         <AppHeader />
         <CategoryIcons />
 
@@ -377,6 +378,9 @@
 </template>
 
 <script setup lang="ts">
+
+
+import { Head, useForm } from '@inertiajs/vue3';    
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -387,6 +391,8 @@ import CommentIcon from '../components/icons/CommentIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
+import { PropType,  } from 'vue';
+
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -398,11 +404,16 @@ const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 
+
+
+
 function handleSearch() {
     if (searchQuery.value.trim()) {
         alert('Searching for: ' + searchQuery.value);
     }
 }
+
+
 
 function parsePricing(pricing: string) {
     if (!pricing) return [];
