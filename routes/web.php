@@ -21,6 +21,10 @@ Route::get('/packages/{id}/book', function ($id) {
     return Inertia::render('BookingPage', ['id' => $id, 'fallback' => $fallback]);
 })->name('packages.book');
 
+Route::get('/destinations', function () {
+    return Inertia::render('Destinations');
+})->name('destinations');
+
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
 
