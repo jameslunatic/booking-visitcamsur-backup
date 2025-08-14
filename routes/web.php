@@ -7,7 +7,7 @@ Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
 
-Route::get('dashboard', function () {
+Route::get('dashboard', action: function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -24,4 +24,26 @@ Route::get('/packages/{id}/book', function ($id) {
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
 
+Route::get('/privacy-policy', function () {
+    return Inertia::render('PrivacyPolicy');
+})->name('privacy');
 
+Route::get('/terms-of-use', function () {
+    return Inertia::render('TermsOfUse');
+})->name('terms');
+
+Route::get('/help-center', function () {
+    return Inertia::render('HelpCenter');
+})->name('help');
+
+Route::get('/contact-us', function () {
+    return Inertia::render('ContactUs');
+})->name('contact');
+
+Route::get('/chat-with-us', function () {
+    return Inertia::render('ChatWithUs');
+})->name('chat');
+
+Route::get('/setting', function () {
+    return Inertia::render('Setting');
+})->name('setting');
