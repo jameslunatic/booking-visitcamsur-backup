@@ -21,10 +21,15 @@ Route::get('/destinations/{id}', function ($id) {
     return Inertia::render('DestinationDetails', ['id' => $id, 'fallback' => $fallback]);
 })->name('destinations.show');
 
-Route::get('/experience/{id}', function ($id) {
+Route::get('/experiences/{id}', function ($id) {
     $fallback = request()->input('fallback');
     return Inertia::render('ExperienceDetails', ['id' => $id, 'fallback' => $fallback]);
 })->name('experiences.show');
+
+Route::get('/articles/{id}', action: function ($id) {
+    $fallback = request()->input('fallback');
+    return Inertia::render('ArticleDetails', ['id' => $id, 'fallback' => $fallback]);
+})->name(name: 'articles.show');
 
 Route::get('/packages/{id}/book', function ($id) {
     $fallback = request()->input('fallback');
@@ -38,6 +43,10 @@ Route::get('/destinations', function () {
 Route::get('/experiences', function () {
     return Inertia::render('Experiences');
 })->name('experiences');
+
+Route::get('/articles', function () {
+    return Inertia::render('Articles');
+})->name('articles');
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
