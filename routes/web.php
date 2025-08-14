@@ -16,6 +16,11 @@ Route::get('/packages/{id}', function ($id) {
     return Inertia::render('PackageDetails', ['id' => $id, 'fallback' => $fallback]);
 })->name('packages.show');
 
+Route::get('/destinations/{id}', function ($id) {
+    $fallback = request()->input('fallback');
+    return Inertia::render('DestinationDetails', ['id' => $id, 'fallback' => $fallback]);
+})->name('destinations.show');
+
 Route::get('/packages/{id}/book', function ($id) {
     $fallback = request()->input('fallback');
     return Inertia::render('BookingPage', ['id' => $id, 'fallback' => $fallback]);

@@ -5,74 +5,78 @@
         <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
             <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
                 <div>
-                    <h2 class="text-lg md:text-xl font-bold text-black">Tour Packages</h2>
+                    <h2 class="text-lg md:text-xl font-bold text-black">CamSur Destinations</h2>
                     <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
                 </div>
-                <button class="flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1.5 md:py-1 text-xs md:text-sm font-medium text-gray-600 self-start sm:self-auto">
-                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
-                    </svg>
-                    Recommended
-                </button>
             </div>
-            <Link
-                v-for="pkg in packages"
-                :key="pkg.id"
-                :href="route('packages.show', pkg.id)"
-                :data="{ fallback: pkg }"
-                class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
-            >
-                <div class="relative mb-3 flex h-28 md:h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
-                    <img
-                        :src="getPackageImage(pkg)"
-                        :alt="pkg.title || pkg.name"
-                        class="h-full w-full object-cover"
-                        @error="(event) => {
-                            const target = event.target as HTMLImageElement;
-                            if (target) target.src = '/images/logo_blue.png';
-                        }"
-                    />
-                    <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
-                        <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
-                            {{ pkg.status }}
-                        </div>
-                    </template>
+            <!-- TODO: change link to open to package show page-->
+            <template v-if="loadingDestinations">
+                <div class="flex flex-col gap-6 md:gap-8">
+                    <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
                 </div>
-                <div class="flex flex-1 flex-col p-3 md:p-4">
-                    <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
-                    <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
-                        >
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+            </template>
+            <template v-else>
+                <div class="flex flex-col gap-6 md:gap-8">
+                    <Link
+                        v-for="pkg in destinations"
+                        :key="pkg.id"
+                        :href="route('destinations.show', pkg.id)"
+                        :data="{ fallback: pkg }"
+                        class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                    >
+                        <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
+                            <img
+                                :src="getPackageImage(pkg)"
+                                :alt="pkg.title || pkg.name"
+                                class="h-full w-full object-cover"
+                                @error="(event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }"
                             />
-                        </svg>
-                        <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
-                    </div>
-                    <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
-                    <div class="mb-2 flex items-center gap-2 text-xs">
-                        <span class="flex items-center gap-0.5 text-yellow-500">
-                            <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                />
-                            </svg>
-                            {{ pkg.rating || pkg.average_rating || '4.9' }}
-                        </span>
-                        <span class="text-gray-400">|</span>
-                        <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
-                    </div>
+                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
+                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
+                                    {{ pkg.status }}
+                                </div>
+                            </template>
+                        </div>
+                        <div class="flex flex-1 flex-col p-3 md:p-4">
+                            <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
+                                >
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                                    />
+                                </svg>
+                                <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
+                            </div>
+                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                            <div class="mb-2 flex items-center gap-2 text-xs">
+                                <span class="flex items-center gap-0.5 text-yellow-500">
+                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                        />
+                                    </svg>
+                                    {{ pkg.rating || pkg.average_rating || '4.9' }}
+                                </span>
+                                <span class="text-gray-400">|</span>
+                                <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
+                            </div>
+                        </div>
+                    </Link>
                 </div>
-            </Link>
+            </template>
         </section>
         <AppFooter />
     </div>
@@ -86,16 +90,16 @@ import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 import axios from 'axios';
 
-const packages = ref<any[]>([]);
-const loadingPackages = ref(true);
-const packagesError = ref('');
+const destinations = ref<any[]>([]);
+const loadingDestinations = ref(true);
+const destinationsError = ref('');
 
 const currentPage = ref(1);
 const lastPage = ref(1);
 
-async function fetchPackages(page = 1, useCache = true) {
-    loadingPackages.value = true;
-    packagesError.value = '';
+async function fetchDestinations(page = 1, useCache = true) {
+    loadingDestinations.value = true;
+    destinationsError.value = '';
     // Try cache first
     // if (useCache) {
     //     const cache = localStorage.getItem('packageList');
@@ -103,12 +107,12 @@ async function fetchPackages(page = 1, useCache = true) {
     //         const parsed = JSON.parse(cache);
     //         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
     //             // 10 min
-    //             packages.value = parsed.data;
+    //             destinations.value = parsed.data;
     //             currentPage.value = parsed.currentPage;
     //             lastPage.value = parsed.lastPage;
-    //             loadingPackages.value = false;
+    //             loadingDestinations.value = false;
     //             // Fetch fresh in background
-    //             fetchPackages(page, false);
+    //             fetchDestinations(page, false);
     //             return;
     //         }
     //     }
@@ -121,37 +125,37 @@ async function fetchPackages(page = 1, useCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch destinations');
         const data = await res.json();
-        packages.value = Array.isArray(data.data) ? data.data : data;
+        destinations.value = Array.isArray(data.data) ? data.data : data;
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
         // // Save to cache
         // localStorage.setItem(
         //     'packageList',
         //     JSON.stringify({
-        //         data: packages.value,
+        //         data: destinations.value,
         //         currentPage: currentPage.value,
         //         lastPage: lastPage.value,
         //         timestamp: Date.now(),
         //     }),
         // );
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading tour packages';
+        destinationsError.value = e.message || 'Error loading tour destinations';
         // Try cache as fallback
         const cache = localStorage.getItem('packageList');
         if (cache) {
             const parsed = JSON.parse(cache);
-            packages.value = parsed.data;
+            destinations.value = parsed.data;
             currentPage.value = parsed.currentPage;
             lastPage.value = parsed.lastPage;
         }
     } finally {
-        loadingPackages.value = false;
+        loadingDestinations.value = false;
     }
 }
 
 onMounted(() => {
     fetchUser();
-    fetchPackages();
+    fetchDestinations();
 });
 const user = ref(null);
 
