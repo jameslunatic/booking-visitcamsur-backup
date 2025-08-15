@@ -58,7 +58,7 @@
                                         d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
                                     />
                                 </svg>
-                                <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
+                                <span class="line-clamp-1">{{ pkg.address || '' }}</span>
                             </div>
                             <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
@@ -71,7 +71,11 @@
                                     {{ pkg.rating || pkg.average_rating || '4.9' }}
                                 </span>
                                 <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
+                                <HeartIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ pkg.likes_count || '0' }}</span>
+                                <span class="text-gray-400">|</span>
+                                <CommentIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ pkg.comments_count || '0' }}</span>
                             </div>
                         </div>
                     </Link>
@@ -106,6 +110,8 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 import axios from 'axios';
+import HeartIcon from '../components/icons/HeartIcon.vue';
+import CommentIcon from '../components/icons/CommentIcon.vue';
 
 const destinations = ref<any[]>([]);
 const loadingDestinations = ref(true);
