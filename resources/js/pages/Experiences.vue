@@ -9,7 +9,6 @@
                     <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
                 </div>
             </div>
-            <!-- TODO: change link to open to package show page-->
             <template v-if="loadingExperiences">
                 <div class="flex flex-col gap-6 md:gap-8">
                     <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
