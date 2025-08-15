@@ -287,28 +287,6 @@ const breadcrumbItems = computed(() => [
     { title: pkg.value?.title || 'Destination Details', href: '#' }
 ]);
 
-
-// Accordion state and items
-const openAccordion = ref<number|null>(null);
-const accordionItems = [
-    {
-        title: 'Pick-up & meet-up information',
-        content: 'Details about pick-up and meet-up locations will be provided after booking. Please check your email for confirmation and instructions.'
-    },
-    {
-        title: 'Before you book',
-        content: 'Please review all destination details, inclusions, and exclusions before booking. Contact support for any questions.'
-    },
-    {
-        title: 'Terms & Conditions',
-        content: 'By booking, you agree to our terms and conditions. Cancellations and changes are subject to our policy.'
-    },
-    {
-        title: 'How to use',
-        content: 'Show your booking confirmation at the venue. Follow the instructions provided in your confirmation email.'
-    },
-];
-
 // Preview images for 'Here's what's ahead'
 const previewImages = computed(() => {
     if (pkg.value?.preview_images && pkg.value.preview_images.length) return pkg.value.preview_images;
