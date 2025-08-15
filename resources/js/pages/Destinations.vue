@@ -76,6 +76,23 @@
                         </div>
                     </Link>
                 </div>
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <button
+                    class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                    :disabled="currentPage === 1 || loadingDestinations"
+                    @click="fetchDestinations(currentPage - 1)"
+                >
+                    Previous
+                </button>
+                <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                <button
+                    class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                    :disabled="currentPage === lastPage || loadingDestinations"
+                    @click="fetchDestinations(currentPage + 1)"
+                >
+                    Next
+                </button>
+            </div>
             </template>
         </section>
         <AppFooter />
@@ -101,22 +118,22 @@ async function fetchDestinations(page = 1, useCache = true) {
     loadingDestinations.value = true;
     destinationsError.value = '';
     // Try cache first
-    // if (useCache) {
-    //     const cache = localStorage.getItem('packageList');
-    //     if (cache) {
-    //         const parsed = JSON.parse(cache);
-    //         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-    //             // 10 min
-    //             destinations.value = parsed.data;
-    //             currentPage.value = parsed.currentPage;
-    //             lastPage.value = parsed.lastPage;
-    //             loadingDestinations.value = false;
-    //             // Fetch fresh in background
-    //             fetchDestinations(page, false);
-    //             return;
-    //         }
-    //     }
-    // }
+    if (useCache) {
+        const cache = localStorage.getItem('destinationsList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                destinations.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingDestinations.value = false;
+                // Fetch fresh in background
+                fetchDestinations(page, false);
+                return;
+            }
+        }
+    }
     try {
         const res = await fetch(`https://admin.visitcamsur.com/api/destinations`, {
             headers: {
@@ -128,20 +145,20 @@ async function fetchDestinations(page = 1, useCache = true) {
         destinations.value = Array.isArray(data.data) ? data.data : data;
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
-        // // Save to cache
-        // localStorage.setItem(
-        //     'packageList',
-        //     JSON.stringify({
-        //         data: destinations.value,
-        //         currentPage: currentPage.value,
-        //         lastPage: lastPage.value,
-        //         timestamp: Date.now(),
-        //     }),
-        // );
+        // Save to cache
+        localStorage.setItem(
+            'destinationsList',
+            JSON.stringify({
+                data: destinations.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
     } catch (e: any) {
         destinationsError.value = e.message || 'Error loading tour destinations';
         // Try cache as fallback
-        const cache = localStorage.getItem('packageList');
+        const cache = localStorage.getItem('destinationsList');
         if (cache) {
             const parsed = JSON.parse(cache);
             destinations.value = parsed.data;
