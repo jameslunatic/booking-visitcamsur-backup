@@ -79,23 +79,24 @@
                         </div>
                     </Link>
                 </div>
+                <!-- Pagination Controls -->
                 <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                <button
-                    class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
-                    :disabled="currentPage === 1 || loadingDestinations"
-                    @click="fetchDestinations(currentPage - 1)"
-                >
-                    Previous
-                </button>
-                <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
-                <button
-                    class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
-                    :disabled="currentPage === lastPage || loadingDestinations"
-                    @click="fetchDestinations(currentPage + 1)"
-                >
-                    Next
-                </button>
-            </div>
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === 1 || loadingDestinations"
+                        @click="fetchDestinations(currentPage - 1)"
+                    >
+                        Previous
+                    </button>
+                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === lastPage || loadingDestinations"
+                        @click="fetchDestinations(currentPage + 1)"
+                    >
+                        Next
+                    </button>
+                </div>
             </template>
         </section>
         <AppFooter />
@@ -140,7 +141,7 @@ async function fetchDestinations(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/destinations`, {
+        const res = await fetch(`https://www.visitcamsur.com/api/destinations?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
