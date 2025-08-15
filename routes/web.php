@@ -2,10 +2,35 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+$pages = [
+        'tour-package' => 'TourPackage',
+        'what-to-do' => 'WhatToDo',
+        'destination' => 'Destination',
+        'hotels' => 'Hotels',
+        'foods' => 'Foods',
+        'lake' => 'Lake',
+        'islands' => 'Islands',
+        'beaches' => 'Beaches',
+        'waterfalls' => 'Waterfalls',
+        'mountains' => 'Mountains',
+        'hotspring' => 'Hotspring',
+        'more' => 'MoreCategories',
+    ];
 
 Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
+
+Route::get('/categories/{slug}', function ($slug) use ($pages) {
+
+    if (!array_key_exists($slug, $pages)) {
+        abort(404);
+    }
+    return Inertia::render("Categories", [
+        'slug' => $slug,
+        'label' => ucwords(str_replace('-', ' ', $slug))
+    ]);
+})->name('categories.show');
 
 Route::get('dashboard', action: function () {
     return Inertia::render('Dashboard');
