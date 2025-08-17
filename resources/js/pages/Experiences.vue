@@ -23,54 +23,30 @@
                         :data="{ fallback: pkg }"
                         class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
                     >
-                        <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
-                            <img
-                                :src="getPackageImage(pkg)"
-                                :alt="pkg.title || pkg.name"
-                                class="h-full w-full object-cover"
-                                @error="(event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }"
-                            />
-                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
-                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
-                                    {{ pkg.status }}
-                                </div>
-                            </template>
-                        </div>
                         <div class="flex flex-1 flex-col p-3 md:p-4">
                             <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
-                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke-width="1.5"
-                                    stroke="currentColor"
-                                    class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
-                                >
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.excerpt || pkg.description || '' }}</div>
+                        </div>
+                        <div class="flex gap-3 md:gap-6 px-3 py-4">
+                            <div
+                                v-for="(item, idx) in pkg.articles"
+                                :key="idx"
+                                class="flex flex-col items-center flex-1"
+                            >
+                                <div class="w-full aspect-square flex items-center justify-center mb-2">
+                                    <img
+                                        :src="getArticleImage(item)"
+                                        alt="Experience Image"
+                                        class="w-full h-full object-cover rounded-lg"
+                                        style="aspect-ratio: 1 / 1;"
                                     />
-                                </svg>
-                                <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.experience_name || '' }}</span>
+                                </div>
+                                <div class="text-xs md:text-sm font-medium text-center text-gray-700 mt-1">
+                                    {{ item.title || item.name }}
+                                </div>
                             </div>
-                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
-                            <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-0.5 text-yellow-500">
-                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    {{ pkg.rating || pkg.average_rating || '4.9' }}
-                                </span>
-                                <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
+                            <div class="flex flex-col items-center justify-center flex-1 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200 transition">
+                                <span class="text-xs md:text-sm font-semibold text-gray-600">See more</span>
                             </div>
                         </div>
                     </Link>
@@ -175,6 +151,13 @@ const fetchUser = async () => {
 };
 
 function getPackageImage(pkg: any) {
+    if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
+    return '/images/logo_blue.png';
+}
+
+function getArticleImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;

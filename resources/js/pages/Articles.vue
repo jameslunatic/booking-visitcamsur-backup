@@ -74,7 +74,7 @@
                             class="md:w-1/3 w-full aspect-square flex items-center justify-center overflow-hidden rounded-b-xl md:rounded-r-xl md:rounded-bl-none bg-gray-200"
                         >
                             <img
-                                :src="getarticleImage(pkg)"
+                                :src="getArticleImage(pkg)"
                                 :alt="pkg.title || pkg.name"
                                 class="h-full w-full object-cover"
                                 @error="(event) => {
@@ -209,7 +209,7 @@ const fetchUser = async () => {
     }
 };
 
-function getarticleImage(pkg: any) {
+function getArticleImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
