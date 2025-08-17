@@ -7,7 +7,6 @@
                     <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
                 </div>
             </div>
-            <!-- TODO: change link to open to package show page-->
             <template v-if="loadingDestinations">
                 <div class="flex flex-col gap-6 md:gap-8">
                     <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
@@ -56,7 +55,7 @@
                                         d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
                                     />
                                 </svg>
-                                <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
+                                <span class="line-clamp-1">{{ pkg.address || '' }}</span>
                             </div>
                             <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
@@ -69,10 +68,32 @@
                                     {{ pkg.rating || pkg.average_rating || '4.9' }}
                                 </span>
                                 <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
+                                <HeartIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ pkg.likes_count || '0' }}</span>
+                                <span class="text-gray-400">|</span>
+                                <CommentIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ pkg.comments_count || '0' }}</span>
                             </div>
                         </div>
                     </Link>
+                </div>
+                <!-- Pagination Controls -->
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === 1 || loadingDestinations"
+                        @click="fetchDestinations(currentPage - 1)"
+                    >
+                        Previous
+                    </button>
+                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === lastPage || loadingDestinations"
+                        @click="fetchDestinations(currentPage + 1)"
+                    >
+                        Next
+                    </button>
                 </div>
             </template>
         </section>
@@ -86,6 +107,8 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 import axios from 'axios';
+import HeartIcon from '../components/icons/HeartIcon.vue';
+import CommentIcon from '../components/icons/CommentIcon.vue';
 
 const destinations = ref<any[]>([]);
 const loadingDestinations = ref(true);
@@ -98,24 +121,24 @@ async function fetchDestinations(page = 1, useCache = true) {
     loadingDestinations.value = true;
     destinationsError.value = '';
     // Try cache first
-    // if (useCache) {
-    //     const cache = localStorage.getItem('packageList');
-    //     if (cache) {
-    //         const parsed = JSON.parse(cache);
-    //         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-    //             // 10 min
-    //             destinations.value = parsed.data;
-    //             currentPage.value = parsed.currentPage;
-    //             lastPage.value = parsed.lastPage;
-    //             loadingDestinations.value = false;
-    //             // Fetch fresh in background
-    //             fetchDestinations(page, false);
-    //             return;
-    //         }
-    //     }
-    // }
+    if (useCache) {
+        const cache = localStorage.getItem('destinationsList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                destinations.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingDestinations.value = false;
+                // Fetch fresh in background
+                fetchDestinations(page, false);
+                return;
+            }
+        }
+    }
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/destinations`, {
+        const res = await fetch(`https://www.visitcamsur.com/api/destinations?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -125,20 +148,20 @@ async function fetchDestinations(page = 1, useCache = true) {
         destinations.value = Array.isArray(data.data) ? data.data : data;
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
-        // // Save to cache
-        // localStorage.setItem(
-        //     'packageList',
-        //     JSON.stringify({
-        //         data: destinations.value,
-        //         currentPage: currentPage.value,
-        //         lastPage: lastPage.value,
-        //         timestamp: Date.now(),
-        //     }),
-        // );
+        // Save to cache
+        localStorage.setItem(
+            'destinationsList',
+            JSON.stringify({
+                data: destinations.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
     } catch (e: any) {
         destinationsError.value = e.message || 'Error loading tour destinations';
         // Try cache as fallback
-        const cache = localStorage.getItem('packageList');
+        const cache = localStorage.getItem('destinationsList');
         if (cache) {
             const parsed = JSON.parse(cache);
             destinations.value = parsed.data;

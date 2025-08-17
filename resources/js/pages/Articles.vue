@@ -9,7 +9,6 @@
                     <p class="text-xs md:text-sm text-gray-500">Curated articles for the perfect CamSur adventure</p>
                 </div>
             </div>
-            <!-- TODO: change link to open to package show page-->
             <template v-if="loadingArticles">
                 <div class="flex flex-col gap-6 md:gap-8">
                     <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
@@ -17,6 +16,7 @@
             </template>
             <template v-else>
                 <div class="flex flex-col gap-6 md:gap-8">
+                    <!-- revise article widgets -->
                     <Link
                         v-for="pkg in articles"
                         :key="pkg.id"
@@ -26,7 +26,7 @@
                     >
                         <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
                             <img
-                                :src="getPackageImage(pkg)"
+                                :src="getarticleImage(pkg)"
                                 :alt="pkg.title || pkg.name"
                                 class="h-full w-full object-cover"
                                 @error="(event) => {
@@ -76,6 +76,26 @@
                         </div>
                     </Link>
                 </div>
+
+                <!-- Currently not working, API for articles does not support pagination -->
+                <!-- Pagination Controls -->
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === 1 || loadingArticles"
+                        @click="fetchArticles(currentPage - 1)"
+                    >
+                        Previous
+                    </button>
+                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === lastPage || loadingArticles"
+                        @click="fetchArticles(currentPage + 1)"
+                    >
+                        Next
+                    </button>
+                </div>
             </template>
         </section>
         <AppFooter />
@@ -101,22 +121,22 @@ async function fetchArticles(page = 1, useCache = true) {
     loadingArticles.value = true;
     articlesError.value = '';
     // Try cache first
-    // if (useCache) {
-    //     const cache = localStorage.getItem('packageList');
-    //     if (cache) {
-    //         const parsed = JSON.parse(cache);
-    //         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-    //             // 10 min
-    //             articles.value = parsed.data;
-    //             currentPage.value = parsed.currentPage;
-    //             lastPage.value = parsed.lastPage;
-    //             loadingArticles.value = false;
-    //             // Fetch fresh in background
-    //             fetchArticles(page, false);
-    //             return;
-    //         }
-    //     }
-    // }
+    if (useCache) {
+        const cache = localStorage.getItem('articleList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                articles.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingArticles.value = false;
+                // Fetch fresh in background
+                fetchArticles(page, false);
+                return;
+            }
+        }
+    }
     try {
         const res = await fetch(`https://admin.visitcamsur.com/api/articles`, {
             headers: {
@@ -128,20 +148,20 @@ async function fetchArticles(page = 1, useCache = true) {
         articles.value = Array.isArray(data.data) ? data.data : data;
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
-        // // Save to cache
-        // localStorage.setItem(
-        //     'packageList',
-        //     JSON.stringify({
-        //         data: articles.value,
-        //         currentPage: currentPage.value,
-        //         lastPage: lastPage.value,
-        //         timestamp: Date.now(),
-        //     }),
-        // );
+        // Save to cache
+        localStorage.setItem(
+            'articleList',
+            JSON.stringify({
+                data: articles.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
     } catch (e: any) {
         articlesError.value = e.message || 'Error loading tour articles';
         // Try cache as fallback
-        const cache = localStorage.getItem('packageList');
+        const cache = localStorage.getItem('articleList');
         if (cache) {
             const parsed = JSON.parse(cache);
             articles.value = parsed.data;
@@ -175,7 +195,7 @@ const fetchUser = async () => {
     }
 };
 
-function getPackageImage(pkg: any) {
+function getarticleImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
