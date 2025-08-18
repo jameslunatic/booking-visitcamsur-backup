@@ -151,8 +151,8 @@
                                     <span class="font-medium text-sm md:text-base text-gray-900">
                                         {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                     </span>
-                                    <span class="ml-auto text-gray-600 text-sm font-medium">
-                                        ₱ {{ tier.price.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
+                                 <span class="ml-auto text-gray-600 text-sm font-medium">
+                                    ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
                                     </span>
                                 </label>
                                 
@@ -221,7 +221,7 @@
                             <div class="mb-4">
                                 <div class="text-sm font-medium text-gray-700 mb-3">Booking Information</div>
                                 <div class="space-y-2">
-                                    <!-- Debug info -->
+                                    
                             <div class="text-xs text-gray-500 mb-2 grid grid-rows-2 gap-2">
                                     <div>Current Bookings: {{ pricingTiers.length }}</div>
                                     <div>Total booked people: {{ selectedTier }}</div>
@@ -433,10 +433,10 @@ import LocationIcon from '../components/icons/LocationIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch} from 'vue';
 import { router } from '@inertiajs/vue3';
 import axios from 'axios';
-
+import { defineEmits } from 'vue';
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
@@ -446,6 +446,13 @@ const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
+const emit = defineEmits(['package-type-selected']);
+
+const selectPackageType = (tier: { pax: number }) => {
+  selectedTier.value = tier.pax
+  emit('package-type-selected', tier)
+}
+
 
 onMounted(() => {
     fetchUser();
@@ -674,7 +681,7 @@ function getInitials(name: string) {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
 }
 
-function navigateToBooking() {
+function navigateToBooking() {``
     router.visit(`/packages/${props.id}/book`);
 }
 

@@ -11,6 +11,13 @@
         <p>Package Name: {{ packageName }}</p>
         <p>Package Price: {{ packagePrice.toLocaleString() }}</p>
       </section>
+  <ul>
+    <li v-for="(method, index) in paymentMethods" :key="index">
+      <input type="radio" :id="method.code" :value="method.code" v-model="selectedPaymentMethod">
+      <label :for="method.code">{{ method.name }}</label>
+    </li>
+  </ul>
+
       <footer class="modal-card-foot">
         <button class="button is-success" @click="bookPackage">Book Now</button>
         <button class="button" @click="closeModal">Cancel</button>
@@ -29,7 +36,18 @@ interface Props {
   showModal: boolean;
   packageName: string;
   packagePrice: number;
+   paymentMethods: any[];
+   selectedPaymentMethod: string;
 }
+interface PaymentMethod {
+  code: string;
+  name: string;
+}
+
+const selectedPaymentMethod = ref('');
+
+const paymentMethods = ref<{ code: string; name: string }[]>([]);
+
 
 onMounted(() => {
     const someOtherProperty = ref('')
@@ -60,10 +78,6 @@ function bookPackage() {
   console.log('Booking package...');
   emit('book-package');
 }
-
-
-
-
 
 </script>
 

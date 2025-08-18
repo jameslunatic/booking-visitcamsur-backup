@@ -75,20 +75,26 @@
                             <!-- Package Type -->
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
-                                <div class="relative">
-                                    <select
-                                        v-model="bookingForm.packageType"
-                                        class="block w-full appearance-none rounded-lg border border-gray-300 py-2 pr-10 pl-3 text-sm text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                    >
-                                        <option value="Solo">Solo</option>
-                                        <option value="Group">Group</option>
-                                        <option value="Family">Family</option>
-                                    </select>
-                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                                        <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </div>
+                      <div class="relative">
+                                <select
+                                    v-model="bookingForm.packageType"
+                                    class="block w-full appearance-none rounded-lg border border-gray-300 py-2 pr-10 pl-3 text-sm text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                    @change="selectPackageType(pricingTiers.find(tier => tier.pax === +bookingForm.packageType))"
+                                >
+                                    <option v-for="tier in pricingTiers" :key="tier.pax" :value="tier.pax">
+                                    <span class="font-medium text-sm md:text-base text-gray-900">
+                                        {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
+                                    </span>
+                                    <span class="ml-auto text-gray-600 text-sm font-medium">
+                                        ₱ {{ tier.price.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
+                                    </span>
+                                    </option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                                    <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </div>
                                 </div>
                             </div>
                         </div>
@@ -251,7 +257,7 @@
                                 </div>
                                 <div class="flex justify-between text-base font-bold text-blue-600 md:text-lg">
                                     <span>Total Amount:</span>
-                                    <span>₱ {{ totalPrice.toLocaleString() }}</span>
+                                  <span>₱ {{ totalPrice.toLocaleString() }}</span>
                                 </div>
                             </div>
                         </div>
@@ -261,18 +267,72 @@
                     <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                         <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payment</h2>
                         <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
-                            <div
-                                class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                            >
-                                <div class="text-center">
-                                    <!--<div
-                                        class="flex h-6 w-10 items-center justify-center rounded bg-gradient-to-r from-red-500 to-orange-500 text-xs font-bold text-white md:h-8 md:w-12"
-                                    >
-                                        VISA
-                                    </div>-->
+                      
+                                <!-- Your existing div -->
+                                <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                    @click="showModal = true"
+                                >
+                                    <!-- Your existing content -->
+                                    <div class="text-center">
                                     <img src="/images/paylogo_VISAMS.png" alt="VISA" class="h-6 object-contain md:h-8" />
+                                    </div>
                                 </div>
-                            </div>
+                                        <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                    @click="showModal = true"
+                                >
+                                    <!-- Your existing content -->
+                                    <div class="text-center">
+                                    <img src="/images/paylogo_UB.png" alt="VISA" class="h-6 object-contain md:h-8" />
+                                    </div>
+                                </div>
+                                
+                                 <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                    @click="showModal = true"
+                                >
+                                    <!-- Your existing content -->
+                                    <div class="text-center">
+                                    <img src="/images/paylogo_PCHC.png" alt="VISA" class="h-6 object-contain md:h-8" />
+                                    </div>
+                                </div>
+                                   <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                    @click="showModal = true"
+                                >
+                                    <!-- Your existing content -->
+                                    <div class="text-center">
+                                    <img src="/images/paylogo_IP.png" alt="VISA" class="h-6 object-contain md:h-8" />
+                                    </div>
+                                </div>
+                                 <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                    @click="showModal = true"
+                                >
+                                    <!-- Your existing content -->
+                                    <div class="text-center">
+                                    <img src="/images/paylogo_Gcash.png" alt="VISA" class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+
+                                <!-- Modal component -->
+                                <Teleport to="body">
+                                    <Modal  flex
+                                           v-if="showModal"
+                                           :show-modal="showModal"
+                                           :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                           :package-price="totalPrice"
+                                           :payment-methods="paymentMethods"
+                                           :selected-payment-method="selectedPaymentMethod"
+                                           @close-modal="showModal = false"
+                                           @book-package="handleBookPackage"
+                                           >
+
+                                    
+                                    </Modal>
+                                </Teleport>
+                       
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
                             >
@@ -285,18 +345,7 @@
                                     <img src="/images/paylogo_UB.png" alt="VISA" class="h-6 object-contain md:h-8" />
                                 </div>
                             </div>
-                            <div
-                                class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                            >
-                                <div class="text-center">
-                                    <!--<div
-                                        class="flex h-6 w-10 items-center justify-center rounded bg-blue-600 text-xs font-bold text-white md:h-8 md:w-12"
-                                    >
-                                        IP
-                                    </div>-->
-                                    <img src="/images/paylogo_IP.png" alt="VISA" class="h-6 object-contain md:h-8" />
-                                </div>
-                            </div>
+                         
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
                             >
@@ -334,18 +383,102 @@
 </template>
 
 <script setup lang="ts">
+
+
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { computed, onMounted, ref } from 'vue';
+import Modal  from '../components/Payment.vue';
+
+import { computed, onMounted, ref, watch} from 'vue';
 import CategoryIcons from '../components/CategoryIcons.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
+import { defineProps } from 'vue';
+const emit = defineEmits(['package-type-selected']);
+
+const selectPackageType = (tier: { pax: number; price: number; } | undefined) => {
+  if (tier) {
+    selectedTier.value = tier.pax
+    emit('package-type-selected', tier)
+  } else {
+        null
+  }
+}
+
+
+
 const props = defineProps<{ id: string; fallback?: any }>();
 const packageData = ref<any>(null);
 const loading = ref(true);
+const tiers = packageData.value ? parsePricing(packageData.value.pricing_tiers || '[]') : [];
+const quantity = ref<number>(1); // default 1 group
 
+
+function parsePricing(pricing: string) {
+    if (!pricing) return [];
+    
+    try {
+        // Handle both regular JSON and escaped JSON strings
+        let cleanPricing = pricing;
+        
+        // If it's already a string with escaped quotes, parse it directly
+        if (typeof pricing === 'string' && pricing.includes('\\"')) {
+            const arr = JSON.parse(pricing);
+            if (Array.isArray(arr)) return arr;
+        }
+        
+        // If it's a regular JSON string
+        const arr = JSON.parse(pricing);
+        if (Array.isArray(arr)) return arr;
+    } catch (error) {
+        console.error('Error parsing pricing tiers:', error, 'Raw data:', pricing);
+    }
+    return [];
+}
+
+
+  const     showModal = ref(false);
+  const   packageName = ref('Nalalata Falls Day Tour Package');
+    const packagePrice = ref(12300);
+    const handleBookPackage = () => {
+        // Handle booking logic here
+        console.log('Package booked:', packageName.value, packagePrice.value);
+        showModal.value = false; // Close the modal after booking
+    };
+const  submitPaymentMode = () => {
+    // Handle payment mode submission logic here
+    console.log('Payment mode selected:', selectedMode.value);
+    showModal.value = false; // Close the modal after submission
+  };
+
+onMounted(() => {
+    const someOtherProperty = ref('')
+
+    const packageName = computed(() => {
+      // return the computed package name based on someOtherProperty
+    })
+
+    return {
+      packageName
+    }
+  })
+
+onMounted(() => {
+  const showModal = ref(false);
+
+  return {
+    showModal,
+  };
+})
 const selectedMode = ref('')
-const paymentMethods = ref(null)
+const selectedPaymentMethod = ref('');
+const paymentMethods = ref<{ code: string; name: string }[]>([]);
+
+// ...
+
+onMounted(async () => {
+  await getPaymentMethods();
+});
 
 const getPaymentMethods = async () => {
   try {
@@ -406,8 +539,9 @@ const fetchUser = async () => {
 
 
 const totalPrice = computed(() => {
-    const tier = pricingTiers.value.find((t) => t.pax === selectedTier.value);
-    return tier ? tier.price : 12300;
+    const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
+    if (!tier) return 0;
+    return tier.price * quantity.value;
 });
 
 function getImageUrl(img: any) {
@@ -451,6 +585,7 @@ function proceedToPayment() {
     alert('Redirecting to payment gateway...');
 }
 
+
 onMounted(async () => {
     // Get package ID from props
     const packageId = props.id;
@@ -472,6 +607,7 @@ onMounted(async () => {
                     category: 'Falls',
                     location: 'Bula, Camarines Sur',
                     images: [{ url: '/images/banners/CWC 1.png' }],
+                    pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
                 };
             }
         } catch (error) {
@@ -482,6 +618,7 @@ onMounted(async () => {
                 category: 'Falls',
                 location: 'Bula, Camarines Sur',
                 images: [{ url: '/images/banners/CWC 1.png' }],
+                pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
             };
         }
     }
