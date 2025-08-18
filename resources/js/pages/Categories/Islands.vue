@@ -32,8 +32,12 @@ const islands = computed(() => {
               <CardContent>
                 <img 
                   v-if="item.images && item.images.length" 
-                  :src="item.images[0].full_url" 
+                  :src="item.images[0]?.full_url" 
                   :alt="item.images[0].filename" 
+                  @error="(event) => {
+                      const target = event.target as HTMLImageElement;
+                      if (target) target.src = '/images/logo_blue.png';
+                  }"
                   class="w-full rounded-t-xl h-90 object-cover"
                 />
                 
