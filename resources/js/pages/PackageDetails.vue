@@ -451,7 +451,6 @@ const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const emit = defineEmits(['package-type-selected']);
 
-
 const selectPackageType = (tier: { pax: number }) => {
   selectedTier.value = tier.pax
   emit('package-type-selected', tier)
