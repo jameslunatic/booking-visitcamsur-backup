@@ -19,7 +19,7 @@
                         :key="pkg.id"
                         :href="route('destinations.show', pkg.id)"
                         :data="{ fallback: pkg }"
-                        class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition :shahoverdow-lg"
+                        class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
                     >
                         <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
                             <img
