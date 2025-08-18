@@ -94,7 +94,7 @@
                     </div>
                 </div>
                 <!-- Package Selection -->
-                <div class="my-6 md:my-8">
+                <div class="my-0 md:my-2">
                     <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow-lg border border-gray-100">
                         <div class="font-semibold text-gray-900 mb-4 text-base md:text-lg">Package Selection</div>
                         
@@ -186,11 +186,9 @@
                             <button class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 rounded-lg text-sm border border-gray-300 transition-colors">
                                 Add to cart
                             </button>
-                         <button 
+                                  <button 
                                 @click="navigateToBooking"
                                 class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-sm transition-colors"
-                                :disabled="!selectedDate || availabilityStatus !== 'Available' || !selectedTier"
-                                :class="{ 'opacity-50 cursor-not-allowed': !selectedDate || availabilityStatus !== 'Available' || !selectedTier }"
                                 >
                                 Book Now
                                 </button>
@@ -199,21 +197,41 @@
                 </div>
 
                         <!-- Availability Status -->
-                   <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                   <div class="mx-auto max-w-4xl px-4 py-2 md:p-4">
                        <!-- Show status based on selectedDate -->
-<div class="flex items-center font-semibold gap-3 p-3"
-     :class="availabilityStatusClass">
-  <div class="w-6 h-6 rounded-full flex items-center justify-center"
-       :class="availabilityDotClass">
-    <svg class="w-4 h-4" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
-      <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
-      <path v-else d="M6 18L18 6M6 6l12 12" />
-    </svg>
+  <div class="mb-2">
+    <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1">
+      Availability Status
+    </h2>
+    <p class="text-gray-500 text-sm md:text-base">
+      Check if your selected date is available for booking.
+    </p>
   </div>
-  <span>
-    {{ availabilityStatus }}
-  </span>
-</div>
+  <div
+    class="flex items-center font-semibold gap-3 p-4 rounded-lg shadow bg-blue-50 border border-blue-100"
+    :class="availabilityStatusClass"
+  >
+    <div
+      class="w-7 h-7 rounded-full flex items-center justify-center shadow"
+      :class="availabilityDotClass"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+        <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+        <path v-else d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </div>
+<span
+  class="ml-2 px-2 py-1 rounded text-xs font-medium"
+  :class="{
+    'bg-green-100 text-green-700': availabilityStatus === 'Available',
+    'bg-red-100 text-red-700': availabilityStatus === 'Unavailable',
+    'bg-gray-100 text-gray-700': availabilityStatus !== 'Available' && availabilityStatus !== 'Unavailable'
+  }"
+>
+  {{ availabilityStatusDisplay }}
+</span>
+  </div>
+
                 
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
@@ -433,12 +451,26 @@ const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const emit = defineEmits(['package-type-selected']);
 
+
 const selectPackageType = (tier: { pax: number }) => {
   selectedTier.value = tier.pax
   emit('package-type-selected', tier)
 }
 
-
+const availabilityStatusDisplay = computed(() => {
+  if (availabilityStatus.value === 'Available') return 'Good to go!';
+  if (availabilityStatus.value === 'Unavailable') {
+    if (selectedDate.value && blackoutDates.value.includes(selectedDate.value)) {
+      return 'Please select another date.';
+    }
+    if (selectedDate.value && !availableDates.value.includes(selectedDate.value)) {
+      return 'No dates open for booking';
+    }
+    return 'Please select another date.';
+  }
+  if (availabilityStatus.value === 'No available dates') return 'No dates open for booking.';
+  return 'Please select a date.';
+});
 
 const availableDates = ref([
   '2025-08-20',
