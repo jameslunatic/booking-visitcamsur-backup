@@ -16,6 +16,8 @@ import Waterfalls from './Categories/Waterfalls.vue';
 import Islands from './Categories/Islands.vue';
 import Mountains from './Categories/Mountains.vue';
 import Hotspring from './Categories/Hotspring.vue';
+import TourPackages from './Categories/TourPackages.vue';
+import More from './Categories/More.vue';
 const props = defineProps<{
   slug: string;
   label: string;
@@ -60,7 +62,7 @@ const fetchUser = async () => {
     <AppHeader :user="user"/>
     <CategoryIcons />
     <component :is="props.slug === 'what-to-do' ? Experiences
-               : props.slug === 'tour-package' ? Welcome
+               : props.slug === 'tour-package' ? TourPackages
                : props.slug === 'destination' ? Destinations
                : props.slug === 'hotels' ? Hotels
                : props.slug === 'foods' ? Foods 
@@ -70,7 +72,7 @@ const fetchUser = async () => {
                : props.slug === 'waterfalls' ? Waterfalls
                : props.slug === 'mountains' ? Mountains
                : props.slug === 'hotspring' ? Hotspring
-               : props.slug === 'more' ? Welcome
+               : props.slug === 'more' ? More
                : null" />
       <!-- Display your category-specific content here -->
 
