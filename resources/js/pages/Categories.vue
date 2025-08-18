@@ -7,7 +7,15 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 import axios from 'axios';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
+import Foods from './Categories/Foods.vue';
+import Beaches from './Categories/Beaches.vue';
 import Welcome from './Welcome.vue';
+import Hotels from './Categories/Hotels.vue';
+import Lake from './Categories/Lake.vue';
+import Waterfalls from './Categories/Waterfalls.vue';
+import Islands from './Categories/Islands.vue';
+import Mountains from './Categories/Mountains.vue';
+import Hotspring from './Categories/Hotspring.vue';
 const props = defineProps<{
   slug: string;
   label: string;
@@ -52,15 +60,16 @@ const fetchUser = async () => {
     <AppHeader :user="user"/>
     <CategoryIcons />
     <component :is="props.slug === 'what-to-do' ? Experiences
+               : props.slug === 'tour-package' ? Welcome
                : props.slug === 'destination' ? Destinations
-               : props.slug === 'hotels' ? Welcome
-               : props.slug === 'foods' ? Welcome 
-               : props.slug === 'lake' ? Welcome 
-               : props.slug === 'islands' ? Welcome
-               : props.slug === 'beaches' ? Welcome
-               : props.slug === 'waterfalls' ? Welcome
-               : props.slug === 'mountains' ? Welcome
-               : props.slug === 'spring' ? Welcome
+               : props.slug === 'hotels' ? Hotels
+               : props.slug === 'foods' ? Foods 
+               : props.slug === 'lake' ? Lake 
+               : props.slug === 'islands' ? Islands
+               : props.slug === 'beaches' ? Beaches
+               : props.slug === 'waterfalls' ? Waterfalls
+               : props.slug === 'mountains' ? Mountains
+               : props.slug === 'hotspring' ? Hotspring
                : props.slug === 'more' ? Welcome
                : null" />
       <!-- Display your category-specific content here -->
