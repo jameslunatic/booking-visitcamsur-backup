@@ -33,6 +33,8 @@
                                     if (target) target.src = '/images/logo_blue.png';
                                 }"
                             />
+
+                            <!-- TODO: discover what statuses are possible for destinations -->
                             <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
                                 <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
                                     {{ pkg.status }}
@@ -41,6 +43,7 @@
                         </div>
                         <div class="flex flex-1 flex-col p-3 md:p-4">
                             <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                            <!-- address -->
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +62,9 @@
                                 </svg>
                                 <span class="line-clamp-1">{{ pkg.address || '' }}</span>
                             </div>
+                            <!-- description -->
                             <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                            <!-- socials stats -->
                             <div class="mb-2 flex items-center gap-2 text-xs">
                                 <span class="flex items-center gap-0.5 text-yellow-500">
                                     <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
