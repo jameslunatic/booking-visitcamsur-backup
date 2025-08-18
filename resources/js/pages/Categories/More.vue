@@ -1,8 +1,15 @@
-<script lang="ts">
-export default {
-  name: "More",
-};
+<script setup lang="ts">
+const props = defineProps<{
+    categoryData: any
+}>();
+defineOptions({
+  name: "More"
+})
 </script>
 <template>
-<h1>MORE COMPONENT</h1>
+<div class="">
+    <h1>MORE COMPONENT</h1>
+    <pre>{{ props.categoryData }}</pre>
+</div>
+
 </template>

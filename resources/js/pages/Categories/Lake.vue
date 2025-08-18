@@ -1,8 +1,15 @@
-<script lang="ts">
-export default {
-  name: "Lake",
-};
+<script setup lang="ts">
+const props = defineProps<{
+    categoryData: any
+}>();
+defineOptions({
+  name: "Lake"
+})
 </script>
 <template>
-<h1>Lake COMPONENT</h1>
+<div class="">
+    <h1>LAKE COMPONENT</h1>
+    <pre>{{ props.categoryData }}</pre>
+</div>
+
 </template>

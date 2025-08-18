@@ -1,8 +1,15 @@
-<script lang="ts">
-export default {
-  name: "Hotspring",
-};
+<script setup lang="ts">
+const props = defineProps<{
+    categoryData: any
+}>();
+defineOptions({
+  name: "Hotspring"
+})
 </script>
 <template>
-<h1>HOTSPRING COMPONENT</h1>
+<div class="">
+    <h1>HOTSPRING COMPONENT</h1>
+    <pre>{{ props.categoryData }}</pre>
+</div>
+
 </template>

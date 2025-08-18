@@ -9,7 +9,6 @@ import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
 import Foods from './Categories/Foods.vue';
 import Beaches from './Categories/Beaches.vue';
-import Welcome from './Welcome.vue';
 import Hotels from './Categories/Hotels.vue';
 import Lake from './Categories/Lake.vue';
 import Waterfalls from './Categories/Waterfalls.vue';
@@ -73,7 +72,9 @@ const fetchUser = async () => {
                : props.slug === 'mountains' ? Mountains
                : props.slug === 'hotspring' ? Hotspring
                : props.slug === 'more' ? More
-               : null" />
+               : null" 
+               
+               :category-data="categoryData"/>
       <!-- Display your category-specific content here -->
 
     <AppFooter />
