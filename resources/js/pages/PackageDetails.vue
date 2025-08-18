@@ -108,13 +108,20 @@
                                     </svg>
                                 </div>
                                 <div class="focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <input 
-                                    id="tour-date" 
-                                    type="date" 
-                                    v-model="selectedDate"
-                                    placeholder="Day - Month - Year" 
-                                    class="custom-date custom-placeholder ml-15"
-                                />
+                              <input
+                                            id="tour-date"
+                                            type="date"
+                                            v-model="selectedDate"
+                                            :min="availableDates[0]"
+                                            :max="availableDates[availableDates.length - 1]"
+                                      
+                                            :class="['custom-date custom-placeholder ml-15', !availableDates.length ? 'opacity-50 cursor-not-allowed' : '']"
+                                            :placeholder="availableDates.length ? 'Day - Month - Year' : 'No available dates'"
+                                            @change="validateDate"
+                                            />
+                                            <div v-if="selectedDate && blackoutDates.includes(selectedDate)" class="text-red-500 text-xs mt-1">
+                                            This date is not available for booking.
+                                            </div>
                                 </div>
                             </div>
                         </div>
@@ -179,56 +186,34 @@
                             <button class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 rounded-lg text-sm border border-gray-300 transition-colors">
                                 Add to cart
                             </button>
-                            <button 
+                         <button 
                                 @click="navigateToBooking"
                                 class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-sm transition-colors"
-                            >
+                                :disabled="!selectedDate || availabilityStatus !== 'Available' || !selectedTier"
+                                :class="{ 'opacity-50 cursor-not-allowed': !selectedDate || availabilityStatus !== 'Available' || !selectedTier }"
+                                >
                                 Book Now
-                            </button>
+                                </button>
                         </div>
                     </div>
                 </div>
 
                         <!-- Availability Status -->
                    <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
-                        <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow-lg border border-gray-100">
-                            <div class="flex ms-2 gap-3 font-semibold text-gray-900 mb-1 text-base md:text-lg" >
-                                <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                Availability Status
-                            </div>
-                            
-                            <!-- Date Picker -->
-                            <div class="mb-4">
-                                <div class="flex items-center font-semibold text-green-400 gap-3 p-3">
-                                    <div class="w-6 h-6 rounded-full bg-green-400 flex items-center justify-center">
-                                        <svg
-                                            class="w-4 h-4"
-                                            fill="none"
-                                            stroke="white"
-                                            stroke-width="6"
-                                            viewBox="0 0 24 24"
-                                            >
-                                            <path d="M5 13l4 4L19 7" />
-                                        </svg>
-                                    </div>
-                                    Available
-                                </div>
-                            </div>
-                            
-                            <!-- Package Tiers -->
-                            <div class="mb-4">
-                                <div class="text-sm font-medium text-gray-700 mb-3">Booking Information</div>
-                                <div class="space-y-2">
-                                    
-                            <div class="text-xs text-gray-500 mb-2 grid grid-rows-2 gap-2">
-                                    <div>Current Bookings: {{ pricingTiers.length }}</div>
-                                    <div>Total booked people: {{ selectedTier }}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                       <!-- Show status based on selectedDate -->
+<div class="flex items-center font-semibold gap-3 p-3"
+     :class="availabilityStatusClass">
+  <div class="w-6 h-6 rounded-full flex items-center justify-center"
+       :class="availabilityDotClass">
+    <svg class="w-4 h-4" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+      <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+      <path v-else d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </div>
+  <span>
+    {{ availabilityStatus }}
+  </span>
+</div>
                 
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
@@ -454,6 +439,87 @@ const selectPackageType = (tier: { pax: number }) => {
 }
 
 
+
+const availableDates = ref([
+  '2025-08-20',
+  '2025-08-21',
+  '2025-08-22',
+  '2025-08-25',
+]);
+const blackoutDates = ref([
+  '2025-08-21',
+]);
+const selectedDate = ref<string>('');
+
+const availabilityStatus = computed(() => {
+  if (!availableDates.value.length) return 'No available dates';
+  if (!selectedDate.value) return 'Select a date';
+  if (blackoutDates.value.includes(selectedDate.value)) return 'Unavailable';
+  if (!availableDates.value.includes(selectedDate.value)) return 'Unavailable';
+  return 'Available';
+});
+
+const availabilityStatusClass = computed(() => {
+  switch (availabilityStatus.value) {
+    case 'Available': return 'text-green-500';
+    case 'Unavailable': return 'text-red-500';
+    case 'No available dates': return 'text-gray-400';
+    default: return 'text-gray-500';
+  }
+});
+const availabilityDotClass = computed(() => {
+  switch (availabilityStatus.value) {
+    case 'Available': return 'bg-green-500';
+    case 'Unavailable': return 'bg-red-500';
+    case 'No available dates': return 'bg-gray-400';
+    default: return 'bg-gray-300';
+  }
+});
+
+// Fetch available dates
+async function fetchAvailableDates() {
+  try {
+    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/dates`);
+    if (!res.ok) throw new Error('Failed to fetch available dates');
+    const data = await res.json();
+    availableDates.value = data.data || [];
+  } catch (e) {
+    availableDates.value = [];
+  }
+}
+
+// Fetch blackout dates
+async function fetchBlackoutDates() {
+  try {
+    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/blackout-dates`);
+    if (!res.ok) throw new Error('Failed to fetch blackout dates');
+    const data = await res.json();
+    blackoutDates.value = data.data || [];
+  } catch (e) {
+    blackoutDates.value = [];
+  }
+}
+
+// Call these on mount
+// onMounted(() => {
+//   fetchAvailableDates();
+//   fetchBlackoutDates();
+// });
+
+function validateDate() {
+  if (!selectedDate.value) return;
+  if (blackoutDates.value.includes(selectedDate.value)) {
+    alert('Selected date is a blackout date.');
+    selectedDate.value = '';
+    return;
+  }
+  if (!availableDates.value.includes(selectedDate.value)) {
+    alert('Selected date is not available.');
+    selectedDate.value = '';
+    return;
+  }
+}
+
 onMounted(() => {
     fetchUser();
 });
@@ -584,7 +650,7 @@ async function fetchRecommendations() {
 }
 
 // Package Selection state
-const selectedDate = ref<string>('');
+
 const quantity = ref<number>(1); // default 1 group
 const storedPricingTiers = ref<any[]>([]);
 
@@ -681,8 +747,16 @@ function getInitials(name: string) {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
 }
 
-function navigateToBooking() {``
-    router.visit(`/packages/${props.id}/book`);
+function navigateToBooking() {
+  if (
+    !selectedDate.value ||
+    availabilityStatus.value !== 'Available' ||
+    !selectedTier.value
+  ) {
+    alert('Please select a valid date and package type before booking.');
+    return;
+  }
+  router.visit(`/booking/${props.id}?date=${selectedDate.value}&status=${availabilityStatus.value}&packageType=${selectedTier.value}`);
 }
 
 onMounted(async () => {

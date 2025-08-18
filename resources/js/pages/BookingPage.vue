@@ -102,6 +102,25 @@
                 </div>
             </div>
 
+
+                                    <!-- Book Date -->
+                        <div class="flex justify-between">
+                        <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
+                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ formatDate(bookingDate) }}</span>
+                        </div>
+                        <!-- Status -->
+                        <div class="flex justify-between">
+                        <span class="text-sm text-gray-600 md:text-base">Status:</span>
+                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ bookingStatus }}</span>
+                        </div>
+                        <!-- Package Type -->
+                        <div class="flex justify-between">
+                        <span class="text-sm text-gray-600 md:text-base">Package Type:</span>
+                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                            {{ bookingPackageType === '1' ? 'Solo' : `Group of ${bookingPackageType}` }}
+                        </span>
+                        </div>
+
             <!-- Contact Information Forms - Full Width Gray Background -->
             <div class="mb-4 bg-gray-50 py-4 md:mb-6 md:py-6">
                 <div class="container mx-auto max-w-6xl px-4">
@@ -269,68 +288,51 @@
                         <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
                       
                                 <!-- Your existing div -->
+                                
                                 <div
                                     class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                    @click="showModal = true"
-                                >
-                                    <!-- Your existing content -->
+                                    @click="openModal('gcash')"
+                                    >
                                     <div class="text-center">
-                                    <img src="/images/paylogo_VISAMS.png" alt="VISA" class="h-6 object-contain md:h-8" />
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
                                     </div>
-                                </div>
+                                    </div>
                                         <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                    @click="showModal = true"
-                                >
-                                    <!-- Your existing content -->
-                                    <div class="text-center">
-                                    <img src="/images/paylogo_UB.png" alt="VISA" class="h-6 object-contain md:h-8" />
-                                    </div>
-                                </div>
-                                
-                                 <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                    @click="showModal = true"
-                                >
-                                    <!-- Your existing content -->
-                                    <div class="text-center">
-                                    <img src="/images/paylogo_PCHC.png" alt="VISA" class="h-6 object-contain md:h-8" />
-                                    </div>
-                                </div>
-                                   <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                    @click="showModal = true"
-                                >
-                                    <!-- Your existing content -->
-                                    <div class="text-center">
-                                    <img src="/images/paylogo_IP.png" alt="VISA" class="h-6 object-contain md:h-8" />
-                                    </div>
-                                </div>
-                                 <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                    @click="showModal = true"
-                                >
-                                    <!-- Your existing content -->
-                                    <div class="text-center">
-                                    <img src="/images/paylogo_Gcash.png" alt="VISA" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                </div>
+                                        class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                        @click="openModal('union_bank')"
+                                        >
+                                        <div class="text-center">
+                                            <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                        </div>
+                                        </div>
+                                            <div
+                                            class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                            @click="openModal('credit_card')"
+                                            >
+                                            <div class="text-center">
+                                                <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                            </div>
+                                            </div>
+                                            <div
+                                                class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
+                                                @click="openModal('cash')"
+                                                >
+                                                <div class="text-center">
+                                                    <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                            </div>
+                                            </div>
 
                                 <!-- Modal component -->
                                 <Teleport to="body">
-                                    <Modal  flex
-                                           v-if="showModal"
-                                           :show-modal="showModal"
-                                           :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                           :package-price="totalPrice"
-                                           :payment-methods="paymentMethods"
-                                           :selected-payment-method="selectedPaymentMethod"
-                                           @close-modal="showModal = false"
-                                           @book-package="handleBookPackage"
-                                           >
-
-                                    
-                                    </Modal>
+                                <Modal
+                                    v-if="showModal"
+                                    :show-modal="showModal"
+                                    :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                    :package-price="totalPrice"
+                                    :payment-method="selectedPaymentMethod"
+                                    @close-modal="handleCloseModal"
+                                    @book-package="handleBookPackage"
+                                />
                                 </Teleport>
                        
                             <div
@@ -388,12 +390,12 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Modal  from '../components/Payment.vue';
-
 import { computed, onMounted, ref, watch} from 'vue';
 import CategoryIcons from '../components/CategoryIcons.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 import { defineProps } from 'vue';
+
 const emit = defineEmits(['package-type-selected']);
 
 const selectPackageType = (tier: { pax: number; price: number; } | undefined) => {
@@ -404,6 +406,19 @@ const selectPackageType = (tier: { pax: number; price: number; } | undefined) =>
         null
   }
 }
+
+
+
+
+
+function getQueryParam(param: string) {
+  const url = new URL(window.location.href);
+  return url.searchParams.get(param) || '';
+}
+
+const bookingDate = computed(() => getQueryParam('date'));
+const bookingStatus = computed(() => getQueryParam('status') || 'Unknown');
+const bookingPackageType = computed(() => getQueryParam('packageType') || '');
 
 
 
@@ -437,7 +452,7 @@ function parsePricing(pricing: string) {
 }
 
 
-  const     showModal = ref(false);
+
   const   packageName = ref('Nalalata Falls Day Tour Package');
     const packagePrice = ref(12300);
     const handleBookPackage = () => {
@@ -463,30 +478,36 @@ onMounted(() => {
     }
   })
 
-onMounted(() => {
-  const showModal = ref(false);
+ const showModal = ref(false);
+async function openModal(paymentCode: string) {
+  selectedPaymentMethodCode.value = paymentCode;
+  await getPaymentMethodDetails(paymentCode);
+  showModal.value = true;
+}
 
-  return {
-    showModal,
-  };
-})
+function handleCloseModal() {
+  showModal.value = false;
+  selectedPaymentMethod.value = null;
+}
+
 const selectedMode = ref('')
-const selectedPaymentMethod = ref('');
+
+const selectedPaymentMethodCode = ref('');
+const selectedPaymentMethod = ref<any>(null);
 const paymentMethods = ref<{ code: string; name: string }[]>([]);
 
 // ...
 
-onMounted(async () => {
-  await getPaymentMethods();
-});
 
-const getPaymentMethods = async () => {
+async function getPaymentMethodDetails(paymentCode: string) {
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods?mode=${selectedMode.value}`)
-    const data = await response.json()
-    paymentMethods.value = data
+    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods`);
+    const data = await response.json();
+    if (data && data.data) {
+      selectedPaymentMethod.value = data.data.find((m: any) => m.code === paymentCode);
+    }
   } catch (error) {
-    console.error(error)
+    console.error(error);
   }
 }
 
@@ -593,7 +614,7 @@ onMounted(async () => {
     if (packageId) {
         try {
             // Fetch package details
-            const response = await fetch(`https://www.visitcamsur.com/api/tour-packages/${packageId}`, {
+            const response = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${packageId}`, {
                 headers: { Accept: 'application/json' },
             });
 
