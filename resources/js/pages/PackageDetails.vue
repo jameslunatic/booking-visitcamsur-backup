@@ -196,6 +196,10 @@
                     </div>
                 </div>
 
+                
+
+
+                
                         <!-- Availability Status -->
                    <div class="mx-auto max-w-4xl px-4 py-2 md:p-4">
                        <!-- Show status based on selectedDate -->
@@ -231,6 +235,49 @@
   {{ availabilityStatusDisplay }}
 </span>
   </div>
+
+
+
+<div class="mb-2">
+  <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1">
+    Guest Selection
+  </h2>
+  <p class="text-gray-500 text-sm md:text-base">
+    Please choose at least {{ minGuests }} and no more than {{ maxGuests }} selections for this package.
+  </p>
+</div>
+<div class="flex flex-col gap-3 p-4 rounded-lg shadow bg-blue-50 border border-blue-100">
+  <div class="flex items-center justify-between">
+    <span class="font-medium text-gray-700">Adult</span>
+    <span class="text-xs text-gray-500">(Age 13+)</span>
+    <div class="flex items-center gap-2">
+      <button @click="decrement('adult')" class="px-2 py-1 rounded bg-gray-200" :disabled="guestCounts.adult === 0">-</button>
+      <span class="w-6 text-center">{{ guestCounts.adult }}</span>
+      <button @click="increment('adult')" class="px-2 py-1 rounded bg-gray-200" :disabled="totalGuests >= maxGuests">+</button>
+    </div>
+  </div>
+  <div class="flex items-center justify-between">
+    <span class="font-medium text-gray-700">Children</span>
+    <span class="text-xs text-gray-500">(Age 12 Below)</span>
+    <div class="flex items-center gap-2">
+      <button @click="decrement('child')" class="px-2 py-1 rounded bg-gray-200" :disabled="guestCounts.child === 0">-</button>
+      <span class="w-6 text-center">{{ guestCounts.child }}</span>
+      <button @click="increment('child')" class="px-2 py-1 rounded bg-gray-200" :disabled="totalGuests >= maxGuests">+</button>
+    </div>
+  </div>
+  <div class="flex items-center justify-between">
+    <span class="font-medium text-gray-700">Senior</span>
+    <span class="text-xs text-gray-500">(Age 60+)</span>
+    <div class="flex items-center gap-2">
+      <button @click="decrement('senior')" class="px-2 py-1 rounded bg-gray-200" :disabled="guestCounts.senior === 0">-</button>
+      <span class="w-6 text-center">{{ guestCounts.senior }}</span>
+      <button @click="increment('senior')" class="px-2 py-1 rounded bg-gray-200" :disabled="totalGuests >= maxGuests">+</button>
+    </div>
+  </div>
+  <div v-if="guestError" class="text-red-500 text-xs mt-2">{{ guestError }}</div>
+</div>
+
+  
 
                 
                 <!-- Inclusions -->
@@ -454,6 +501,31 @@ const emit = defineEmits(['package-type-selected']);
 const selectPackageType = (tier: { pax: number }) => {
   selectedTier.value = tier.pax
   emit('package-type-selected', tier)
+}
+
+const guestCounts = ref({
+  adult: 0,
+  child: 0,
+  senior: 0,
+});
+const minGuests = 1;
+const maxGuests = 6;
+
+const totalGuests = computed(() =>
+  guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior
+);
+
+const guestError = computed(() => {
+  if (totalGuests.value < minGuests) return `Please choose at least ${minGuests} guests.`;
+  if (totalGuests.value > maxGuests) return `No more than ${maxGuests} guests allowed.`;
+  return '';
+});
+
+function increment(type: 'adult' | 'child' | 'senior') {
+  if (totalGuests.value < maxGuests) guestCounts.value[type]++;
+}
+function decrement(type: 'adult' | 'child' | 'senior') {
+  if (guestCounts.value[type] > 0) guestCounts.value[type]--;
 }
 
 const availabilityStatusDisplay = computed(() => {
