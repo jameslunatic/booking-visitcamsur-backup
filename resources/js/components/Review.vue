@@ -9,6 +9,16 @@ onMounted(() => {
     fetchReviews();
 });
 
+function formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // fallback if invalid
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    });
+}
+
 async function fetchReviews() {
     loadingReviews.value = true;
     reviewsError.value = '';
@@ -21,6 +31,7 @@ async function fetchReviews() {
         if (!res.ok) throw new Error('Failed to fetch reviews');
         const data = await res.json();
         reviews.value = data.data;
+        console.log('Fetched reviews:', reviews.value);
     } catch (e: any) {
         reviewsError.value = e.message || 'Error loading tour reviews';
     } finally {
@@ -50,23 +61,33 @@ function onImageError(event: Event) {
         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Rating & Reviews</div>
         <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
             <div class="flex items-center gap-2">
-                <!-- TODO: implement average rating -->
-                <span class="text-2xl md:text-3xl font-bold text-yellow-500">{{ '4.9' }}</span>
+                <span class="text-2xl md:text-3xl font-bold text-yellow-500">{{ (reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length).toFixed(2) }}</span>
                 <!-- TODO: set star count -->
-                <svg v-for="i in 5" :key="i" class="h-5 w-5 md:h-6 md:w-6" :class="[(4.9) >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
+                <svg v-for="i in 5" :key="i" class="h-5 w-5 md:h-6 md:w-6" :class="[(reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length) >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
                 </svg>
             </div>
             <!-- TODO: set review count -->
-            <div class="text-gray-500 text-xs md:text-sm">({{ 2 }} reviews)</div>
+            <div class="text-gray-500 text-xs md:text-sm">({{ reviews.length }} reviews)</div>
         </div>
         <!-- Rating distribution (placeholder) -->
         <div class="mb-3 md:mb-4">
             <div v-for="i in 5" :key="i" class="flex items-center gap-2 mb-1">
                 <span class="text-xs md:text-sm text-gray-600">{{ 6 - i }}</span>
                 <div class="flex-1 h-2 bg-gray-200 rounded">
-                    <div class="h-2 bg-yellow-400 rounded" :style="{ width: (Math.random() * 80 + 10) + '%' }"></div>
+                    <div
+                        class="h-2 bg-yellow-400 rounded"
+                        :style="{
+                            width:
+                                (
+                                    (reviews.filter(r => r.rating === 6 - i).length / reviews.length) * 100
+                                ).toFixed(1) + '%'
+                        }"
+                    ></div>
                 </div>
+                <span class="text-xs text-gray-500 ml-2">
+                    {{ reviews.filter(r => r.rating === 6 - i).length }}
+                </span>
             </div>
         </div>
         <!-- User reviews -->
@@ -74,20 +95,21 @@ function onImageError(event: Event) {
             <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
                 <!-- Avatar -->
                 <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
+                    <!-- TODO: there is no avatar in the response format of /reviews -->
                     <span v-if="review.avatar"> <img :src="review.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
-                    <span v-else>{{ getInitials(review.name) }}</span>
+                    <span v-else>{{ getInitials(review.user.first_name + " " + review.user.last_name) }}</span>
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-2">
-                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ review.name }}</span>
-                        <span class="text-xs text-gray-400">{{ review.date }}</span>
+                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ review.user.first_name + " " + review.user.last_name }}</span>
+                        <span class="text-xs text-gray-400">{{ formatDate(review.updated_at) }}</span>
                     </div>
                     <div class="flex items-center gap-1 mb-1">
                         <svg v-for="i in 5" :key="i" class="h-3 w-3 md:h-4 md:w-4" :class="[review.rating >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
                         </svg>
                     </div>
-                    <div class="text-gray-700 text-xs md:text-sm">{{ review.comment }}</div>
+                    <div class="text-gray-700 text-xs md:text-sm">{{ review.description }}</div>
                 </div>
             </div>
         </div>
