@@ -237,44 +237,66 @@
   </div>
 
 
-
-<div class="mb-2">
-  <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1">
-    Guest Selection
-  </h2>
-  <p class="text-gray-500 text-sm md:text-base">
-    Please choose at least {{ minGuests }} and no more than {{ maxGuests }} selections for this package.
-  </p>
-</div>
-<div class="flex flex-col gap-3 p-4 rounded-lg shadow bg-blue-50 border border-blue-100">
+  <!-- Age Selection -->
+<div class="flex flex-col gap-4 p-6 rounded-xl shadow-lg bg-white border border-blue-100">
   <div class="flex items-center justify-between">
-    <span class="font-medium text-gray-700">Adult</span>
-    <span class="text-xs text-gray-500">(Age 13+)</span>
+    <div>
+      <span class="font-bold text-black text-base md:text-lg">Adult</span>
+      <span class="block text-xs text-gray-500">(Age 13+)</span>
+    </div>
     <div class="flex items-center gap-2">
-      <button @click="decrement('adult')" class="px-2 py-1 rounded bg-gray-200" :disabled="guestCounts.adult === 0">-</button>
-      <span class="w-6 text-center">{{ guestCounts.adult }}</span>
-      <button @click="increment('adult')" class="px-2 py-1 rounded bg-gray-200" :disabled="totalGuests >= maxGuests">+</button>
+      <button
+        @click="decrement('adult')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="guestCounts.adult === 0"
+      >-</button>
+      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.adult }}</span>
+      <button
+        @click="increment('adult')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="totalGuests >= maxGuests"
+      >+</button>
     </div>
   </div>
   <div class="flex items-center justify-between">
-    <span class="font-medium text-gray-700">Children</span>
-    <span class="text-xs text-gray-500">(Age 12 Below)</span>
+    <div>
+      <span class="font-bold text-black text-base md:text-lg">Children</span>
+      <span class="block text-xs text-gray-500">(Age 12 Below)</span>
+    </div>
     <div class="flex items-center gap-2">
-      <button @click="decrement('child')" class="px-2 py-1 rounded bg-gray-200" :disabled="guestCounts.child === 0">-</button>
-      <span class="w-6 text-center">{{ guestCounts.child }}</span>
-      <button @click="increment('child')" class="px-2 py-1 rounded bg-gray-200" :disabled="totalGuests >= maxGuests">+</button>
+      <button
+        @click="decrement('child')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="guestCounts.child === 0"
+      >-</button>
+      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.child }}</span>
+      <button
+        @click="increment('child')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="totalGuests >= maxGuests"
+      >+</button>
     </div>
   </div>
   <div class="flex items-center justify-between">
-    <span class="font-medium text-gray-700">Senior</span>
-    <span class="text-xs text-gray-500">(Age 60+)</span>
+    <div>
+      <span class="font-bold text-black text-base md:text-lg">Senior</span>
+      <span class="block text-xs text-gray-500">(Age 60+)</span>
+    </div>
     <div class="flex items-center gap-2">
-      <button @click="decrement('senior')" class="px-2 py-1 rounded bg-gray-200" :disabled="guestCounts.senior === 0">-</button>
-      <span class="w-6 text-center">{{ guestCounts.senior }}</span>
-      <button @click="increment('senior')" class="px-2 py-1 rounded bg-gray-200" :disabled="totalGuests >= maxGuests">+</button>
+      <button
+        @click="decrement('senior')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="guestCounts.senior === 0"
+      >-</button>
+      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.senior }}</span>
+      <button
+        @click="increment('senior')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="totalGuests >= maxGuests"
+      >+</button>
     </div>
   </div>
-  <div v-if="guestError" class="text-red-500 text-xs mt-2">{{ guestError }}</div>
+  <div v-if="guestError" class="text-red-600 text-xs mt-2 font-semibold">{{ guestError }}</div>
 </div>
 
   
@@ -508,24 +530,29 @@ const guestCounts = ref({
   child: 0,
   senior: 0,
 });
+
 const minGuests = 1;
-const maxGuests = 6;
+const maxGuests = computed(() => selectedTier.value || 1);
 
 const totalGuests = computed(() =>
   guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior
 );
 
 const guestError = computed(() => {
-  if (totalGuests.value < minGuests) return `Please choose at least ${minGuests} guests.`;
-  if (totalGuests.value > maxGuests) return `No more than ${maxGuests} guests allowed.`;
+  if (totalGuests.value > maxGuests.value) return `No more than ${maxGuests.value} guests allowed for this package.`;
+  if (totalGuests.value < maxGuests.value) return `Please select ${maxGuests.value} guests for this package.`;
   return '';
 });
 
 function increment(type: 'adult' | 'child' | 'senior') {
-  if (totalGuests.value < maxGuests) guestCounts.value[type]++;
+  if (totalGuests.value < maxGuests.value) {
+    guestCounts.value[type]++;
+  }
 }
 function decrement(type: 'adult' | 'child' | 'senior') {
-  if (guestCounts.value[type] > 0) guestCounts.value[type]--;
+  if (guestCounts.value[type] > 0) {
+    guestCounts.value[type]--;
+  }
 }
 
 const availabilityStatusDisplay = computed(() => {
@@ -781,8 +808,23 @@ const pricingTiers = computed(() => {
     return tiers;
 });
 
+
+
 // Watch for changes in pricingTiers and set selectedTier
 const selectedTier = ref<number | null>(null);
+
+watch(
+  () => totalGuests.value,
+  (newTotal) => {
+    // Find the closest matching tier for the current guest count
+    const tier = pricingTiers.value.find(t => t.pax === newTotal);
+    if (tier) {
+      selectedTier.value = tier.pax;
+    } else {
+      selectedTier.value = null; // or handle as needed
+    }
+  }
+);
 
 // Watch for changes in pricingTiers
 watch(pricingTiers, (newTiers) => {
@@ -791,6 +833,15 @@ watch(pricingTiers, (newTiers) => {
         console.log('Selected tier set to:', selectedTier.value);
     }
 }, { immediate: true });
+
+watch(selectedTier, (newTier) => {
+  if (totalGuests.value > (newTier || 0)) {
+    guestCounts.value.adult = 0;
+    guestCounts.value.child = 0;
+    guestCounts.value.senior = 0;
+  }
+});
+
 
 const totalPrice = computed(() => {
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
