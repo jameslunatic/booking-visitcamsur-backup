@@ -146,13 +146,24 @@ const currentPage = ref(1);
 const lastPage = ref(1);
 const searchQuery = ref('');
 
-const filteredArticles = computed(() =>
-  articles.value.filter(
-    (a) =>
-      a.title?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      a.description?.toLowerCase().includes(searchQuery.value.toLowerCase())
-  )
-);
+const filteredArticles = computed(() => {
+    const keywords = searchQuery.value
+        .toLowerCase()
+        .split(' ')
+        .filter(Boolean);
+
+    if (keywords.length === 0) return articles.value;
+
+    return articles.value.filter((a) => {
+        // lowercase and concatenate the title and description
+        const haystack =
+            (a.title?.toLowerCase() || '') +
+            ' ' +
+            (a.description?.toLowerCase() || '');
+
+        return keywords.every((kw) => haystack.includes(kw));
+    });
+});
 
 async function fetchArticles(page = 1, useCache = true) {
     loadingArticles.value = true;
