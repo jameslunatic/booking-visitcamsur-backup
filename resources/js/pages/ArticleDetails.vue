@@ -147,41 +147,6 @@ function formatDate(dateString: string): string {
     });
 }
 
-// function handleSearch() {
-//     if (searchQuery.value.trim()) {
-//         alert('Searching for: ' + searchQuery.value);
-//     }
-// }
-
-// function parsePricing(pricing: string) {
-//     if (!pricing) return [];
-    
-//     try {
-//         // Handle both regular JSON and escaped JSON strings
-//         let cleanPricing = pricing;
-        
-//         // If it's already a string with escaped quotes, parse it directly
-//         if (typeof pricing === 'string' && pricing.includes('\\"')) {
-//             const arr = JSON.parse(pricing);
-//             if (Array.isArray(arr)) return arr;
-//         }
-        
-//         // If it's a regular JSON string
-//         const arr = JSON.parse(pricing);
-//         if (Array.isArray(arr)) return arr;
-//     } catch (error) {
-//         console.error('Error parsing pricing tiers:', error, 'Raw data:', pricing);
-//     }
-//     return [];
-// }
-// function parseItinerary(itinerary: string) {
-//     try {
-//         const items = JSON.parse(itinerary);
-//         if (Array.isArray(items)) return items;
-//     } catch {}
-//     return [];
-// }
-
 function getImageUrl(img: any) {
     if (!img) return '/images/logo_blue.png';
     if (img.full_url) return img.full_url;
@@ -194,162 +159,10 @@ function onImageError(event: Event) {
     if (t) t.src = '/images/logo_blue.png';
 }
 
-// function getRecommendationImage(rec: any) {
-//     if (rec.images && rec.images.length && rec.images[0].url) return rec.images[0].url;
-//     return '/images/logo_blue.png';
-// }
-// function getRecLowestPrice(pricingTiers: string | null | undefined) {
-//     if (!pricingTiers) return 0;
-//     try {
-//         const tiers = JSON.parse(pricingTiers);
-//         if (Array.isArray(tiers) && tiers.length > 0) {
-//             return Math.min(...tiers.map((t: any) => t.price));
-//         }
-//     } catch {}
-//     return 0;
-// }
-
-// function prevImage() {
-//     if (!pkg.value?.images?.length) return;
-//     galleryIndex.value = (galleryIndex.value - 1 + pkg.value.images.length) % pkg.value.images.length;
-// }
-// function nextImage() {
-//     if (!pkg.value?.images?.length) return;
-//     galleryIndex.value = (galleryIndex.value + 1) % pkg.value.images.length;
-// }
-
-// const shortDescription = computed(() => {
-//     if (!pkg.value?.description) return '';
-//     return pkg.value.description.length > 180 ? pkg.value.description.slice(0, 180) + '...' : pkg.value.description;
-// });
-// const isDescriptionLong = computed(() => {
-//     return !!pkg.value?.description && pkg.value.description.length > 180;
-// });
-
 const breadcrumbItems = computed(() => [
     { title: 'Articles', href: '/articles' },
     { title: pkg.value?.title || 'Article Details', href: '#' }
 ]);
-
-// const tabs = [
-//     { key: 'inclusions', label: 'Inclusions' },
-//     { key: 'itinerary', label: 'Itinerary' },
-//     { key: 'reviews', label: 'Ratings & Reviews' },
-// ];
-// const activeTab = ref('inclusions');
-
-// async function fetchRecommendations() {
-//     try {
-//         const res = await fetch('https://www.visitcamsur.com/api/tour-articles', { headers: { Accept: 'application/json' } });
-//         if (!res.ok) return;
-//         const data = await res.json();
-//         let recs = Array.isArray(data.data) ? data.data : data;
-//         recs = recs.filter((p: any) => p.id !== pkg.value?.id).slice(0, 5);
-//         recommendations.value = recs;
-//     } catch {}
-// }
-
-// // Article Selection state
-// const selectedDate = ref<string>('');
-// const quantity = ref<number>(1); // default 1 group
-// const storedPricingTiers = ref<any[]>([]);
-
-// const pricingTiers = computed(() => {
-//     // Use stored pricing tiers if available, otherwise parse from pkg.value
-//     if (storedPricingTiers.value.length > 0) {
-//         return storedPricingTiers.value;
-//     }
-    
-//     if (!pkg.value) {
-//         console.log('pkg.value is null/undefined');
-//         return [];
-//     }
-    
-//     console.log('pkg.value keys:', Object.keys(pkg.value), 'pricing_tiers field:', pkg.value.pricing_tiers);
-    
-//     const tiers = parsePricing(pkg.value.pricing_tiers || '[]');
-//     console.log('Pricing tiers parsed:', tiers, 'Raw data:', pkg.value.pricing_tiers, 'pkg.value exists:', !!pkg.value);
-    
-//     // Store the tiers for future use
-//     if (tiers.length > 0) {
-//         storedPricingTiers.value = tiers;
-//     }
-    
-//     return tiers;
-// });
-
-// // Watch for changes in pricingTiers and set selectedTier
-// const selectedTier = ref<number | null>(null);
-
-// // Watch for changes in pricingTiers
-// watch(pricingTiers, (newTiers) => {
-//     if (newTiers.length > 0 && !selectedTier.value) {
-//         selectedTier.value = newTiers[0].pax;
-//         console.log('Selected tier set to:', selectedTier.value);
-//     }
-// }, { immediate: true });
-
-// const totalPrice = computed(() => {
-//     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
-//     if (!tier) return 0;
-//     return tier.price * quantity.value;
-// });
-
-// // Accordion state and items
-// const openAccordion = ref<number|null>(null);
-// const accordionItems = [
-//     {
-//         title: 'Pick-up & meet-up information',
-//         content: 'Details about pick-up and meet-up locations will be provided after booking. Please check your email for confirmation and instructions.'
-//     },
-//     {
-//         title: 'Before you book',
-//         content: 'Please review all article details, inclusions, and exclusions before booking. Contact support for any questions.'
-//     },
-//     {
-//         title: 'Terms & Conditions',
-//         content: 'By booking, you agree to our terms and conditions. Cancellations and changes are subject to our policy.'
-//     },
-//     {
-//         title: 'How to use',
-//         content: 'Show your booking confirmation at the venue. Follow the instructions provided in your confirmation email.'
-//     },
-// ];
-
-// // Preview images for 'Here's what's ahead'
-// const previewImages = computed(() => {
-//     if (pkg.value?.preview_images && pkg.value.preview_images.length) return pkg.value.preview_images;
-//     if (pkg.value?.images && pkg.value.images.length) return pkg.value.images;
-//     return [];
-// });
-
-// // Reviews for the section
-// const reviews = computed(() => {
-//     if (pkg.value?.reviews && pkg.value.reviews.length) return pkg.value.reviews;
-//     // Example fallback reviews
-//     return [
-//         {
-//             name: 'Juan D.',
-//             date: '6 June 2023',
-//             rating: 5,
-//             comment: 'Hidden gem! The tour was worth it: refreshing waters and peaceful vibes all around.'
-//         },
-//         {
-//             name: 'Jane S.',
-//             date: '4 June 2023',
-//             rating: 4,
-//             comment: 'Great article, but the hike was a bit challenging for beginners.'
-//         }
-//     ];
-// });
-// // Helper to get initials for avatar fallback
-// function getInitials(name: string) {
-//     return name.split(' ').map(n => n[0]).join('').toUpperCase();
-// }
-
-// function navigateToBooking() {
-//     router.visit(`/articles/${props.id}/book`);
-// }
 
 onMounted(async () => {
     loading.value = true;
@@ -391,8 +204,6 @@ async function fetchArticleDetails(updateCache = true) {
                 pkg.value.total_reviews = props.fallback.total_reviews;
             }
         }
-        // // Pricing tiers will be handled by the watcher
-        // await fetchRecommendations();
 
         // Save to cache
         if (updateCache) {
