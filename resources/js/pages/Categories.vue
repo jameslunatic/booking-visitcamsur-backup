@@ -60,7 +60,7 @@ const fetchUser = async () => {
   <div class="flex min-h-screen flex-col bg-white">
     <AppHeader :user="user"/>
     <CategoryIcons />
-    <component :is="props.slug === 'what-to-do' ? Experiences
+    <component :is="props.slug === 'experiences' ? Experiences
                : props.slug === 'tour-package' ? TourPackages
                : props.slug === 'destination' ? Destinations
                : props.slug === 'hotels' ? Hotels

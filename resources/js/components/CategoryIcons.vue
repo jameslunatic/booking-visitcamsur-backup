@@ -4,7 +4,7 @@ import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 const categories = [
     { label: 'Tour Package', icon: '/images/Tour Package.svg', bg: 'bg-blue-600', slug: 'tour-package'},
-    { label: 'What to do', icon: '/images/What to do.svg', bg: 'bg-green-500', slug: 'what-to-do'},
+    { label: 'What to do', icon: '/images/What to do.svg', bg: 'bg-green-500', slug: 'experiences'},
     { label: 'Destination', icon: '/images/Destination.svg', bg: 'bg-yellow-400', slug: 'destination' },
     { label: 'Hotels', icon: '/images/Hotel.svg', bg: 'bg-orange-400', slug: 'hotels' },
     { label: 'Foods', icon: '/images/Food.svg', bg: 'bg-red-500', slug: 'foods' },
