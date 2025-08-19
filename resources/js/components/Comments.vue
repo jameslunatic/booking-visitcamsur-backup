@@ -4,6 +4,10 @@ import { computed, ref, onMounted } from 'vue';
 const comments = ref<any[]>([]);
 const loadingComments = ref(true);
 const commentsError = ref('');
+const newComment = ref('');
+const submitting = ref(false);
+const submitError = ref('');
+
 
 onMounted(() => {
     fetchComments();
@@ -21,6 +25,26 @@ const props = defineProps({
 }
 })
 
+function submitComment() {
+    if (!newComment.value.trim()) return;
+    submitting.value = true;
+    submitError.value = '';
+
+    // Simulate API call
+    setTimeout(() => {
+        comments.value.push({
+            id: comments.value.length + 1,
+            user: {
+                first_name: 'You',
+                last_name: '',
+            },
+            description: newComment,
+            updated_at: new Date().toISOString(),
+        });
+        newComment.value = '';
+        submitting.value = false;
+    }, 1000);
+}
 
 function formatDate(dateString: string): string {
     const date = new Date(dateString);
@@ -87,7 +111,7 @@ function onImageError(event: Event) {
 </script>
 
 <template>
-<div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
+<div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4">
     <div v-if="loadingComments">
         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">
             &nbsp;
@@ -107,7 +131,37 @@ function onImageError(event: Event) {
         </div>
     </div>
     <div v-else>
+        
         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">{{ comments.length }} {{ comments.length === 1 ? 'Comment' : 'Comments' }}</div>
+        <!-- Submit Comment Section -->
+        <div class="mb-4">
+            <form @submit.prevent="submitComment" class="flex gap-3 items-start">
+            <!-- Profile Image (Avatar) -->
+            <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
+                <!-- No avatar for current user, fallback to initials -->
+                 <!-- TODO: add yourself -->
+                <span>{{ getInitials('You') }}</span>
+            </div>
+            <!-- Input and Button -->
+            <div class="flex-1 flex gap-2 items-start">
+                <textarea
+                v-model="newComment"
+                class="border border-gray-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 rounded-lg p-2 w-full text-sm text-black transition-all outline-none resize-none"
+                rows="1"
+                placeholder="Write a comment..."
+                :disabled="submitting"
+                ></textarea>
+                <button
+                type="submit"
+                class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 disabled:opacity-50 h-fit mt-1"
+                :disabled="!newComment.trim() || submitting"
+                >
+                {{ submitting ? 'posting...' : 'post' }}
+                </button>
+            </div>
+            <div v-if="submitError" class="text-red-500 text-xs mt-1 w-full">{{ submitError }}</div>
+            </form>
+        </div>
         <!-- User comments -->
         <div v-if="comments.length">
             <div v-for="(comment, idx) in comments" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
