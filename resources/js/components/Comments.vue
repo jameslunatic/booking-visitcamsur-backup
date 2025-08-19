@@ -25,6 +25,7 @@ const props = defineProps({
 }
 })
 
+// TODO: create real submitComment logic
 function submitComment() {
     if (!newComment.value.trim()) return;
     submitting.value = true;
@@ -32,15 +33,7 @@ function submitComment() {
 
     // Simulate API call
     setTimeout(() => {
-        comments.value.push({
-            id: comments.value.length + 1,
-            user: {
-                first_name: 'You',
-                last_name: '',
-            },
-            description: newComment,
-            updated_at: new Date().toISOString(),
-        });
+        alert(`Comment posted! ${newComment.value}`);
         newComment.value = '';
         submitting.value = false;
     }, 1000);
