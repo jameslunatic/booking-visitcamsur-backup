@@ -2,7 +2,93 @@
     <div class="flex min-h-screen flex-col bg-white">
         <AppHeader :user="user"/>
         <CategoryIcons />
-        <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+        <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+        <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+        <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+            <!-- Breadcrumb -->
+            <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
+            <!-- Title -->
+            <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+            <!-- Location and Date -->
+             <!-- Info Row: Location, Heart, Comment, Share -->
+            <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
+                <div v-if="pkg.address" class="flex items-center gap-1">
+                    <LocationIcon class="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
+                    <span class="text-xs md:text-sm text-gray-600">{{ pkg.address }}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <span class="text-xs md:text-sm text-gray-600">Published:</span>
+                    <span class="text-xs md:text-sm text-gray-600 font-medium">
+                        {{ formatDate(pkg.created_at) }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+             <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
+                <div class="flex items-center gap-1">
+                    <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
+                    <span class="text-xs md:text-sm">6.5k</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
+                    <span class="text-xs md:text-sm">1.1k</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <ShareIcon class="h-4 w-4 md:h-5 md:w-5" />
+                    <span class="text-xs md:text-sm">974</span>
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
+                <div class="flex-1">
+                    <img
+                        :src="getImageUrl(pkg.images[0])"
+                        :alt="pkg.images[0]?.alt_text || pkg.title"
+                        class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
+                        @error="onImageError($event)"
+                    />
+                </div>
+                <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
+                    <img
+                        v-if="pkg.images[1]"
+                        :src="getImageUrl(pkg.images[1])"
+                        :alt="pkg.images[1]?.alt_text || pkg.title"
+                        class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                        @error="onImageError($event)"
+                    />
+                    <img
+                        v-if="pkg.images[2]"
+                        :src="getImageUrl(pkg.images[2])"
+                        :alt="pkg.images[2]?.alt_text || pkg.title"
+                        class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                        @error="onImageError($event)"
+                    />
+                </div>
+            </div>
+
+            <!-- Tags Section -->
+            <div v-if="pkg.tags && pkg.tags.length" class="mb-6">
+                <div class="flex flex-wrap gap-2">
+                    <span
+                        v-for="tag in pkg.tags"
+                        :key="tag.id"
+                        class="px-3 py-1 rounded-full text-sm font-medium"
+                        :style="{ backgroundColor: tag.color || '#e0e7ef', color: '#fff' }"
+                        :title="tag.description || tag.name"
+                    >
+                        {{ tag.name }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="max-w-none">
+                <div v-html="pkg.description" class="mb-4 text-gray-700"></div>
+            </div>
+
+        </div>
         <AppFooter />
     </div>
 </template>
@@ -43,13 +129,23 @@ const fetchUser = async () => {
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
-// const loading = ref(true);
-// const error = ref('');
-// const galleryIndex = ref(0);
-// const showFullDescription = ref(false);
-// const searchQuery = ref('');
-// const recommendations = ref<any[]>([]);
-// const cacheKey = `packageDetails_${props.id}`;
+const loading = ref(true);
+const error = ref('');
+const galleryIndex = ref(0);
+const showFullDescription = ref(false);
+const searchQuery = ref('');
+const recommendations = ref<any[]>([]);
+const cacheKey = `articleDetails_${props.id}`;
+
+function formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // fallback if invalid
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    });
+}
 
 // function handleSearch() {
 //     if (searchQuery.value.trim()) {
@@ -86,17 +182,17 @@ const pkg = ref<any | null>(props.fallback || null);
 //     return [];
 // }
 
-// function getImageUrl(img: any) {
-//     if (!img) return '/images/logo_blue.png';
-//     if (img.full_url) return img.full_url;
-//     if (img.url) return img.url;
-//     return '/images/logo_blue.png';
-// }
+function getImageUrl(img: any) {
+    if (!img) return '/images/logo_blue.png';
+    if (img.full_url) return img.full_url;
+    if (img.url) return img.url;
+    return '/images/logo_blue.png';
+}
 
-// function onImageError(event: Event) {
-//     const t = event.target as HTMLImageElement;
-//     if (t) t.src = '/images/logo_blue.png';
-// }
+function onImageError(event: Event) {
+    const t = event.target as HTMLImageElement;
+    if (t) t.src = '/images/logo_blue.png';
+}
 
 // function getRecommendationImage(rec: any) {
 //     if (rec.images && rec.images.length && rec.images[0].url) return rec.images[0].url;
@@ -130,11 +226,10 @@ const pkg = ref<any | null>(props.fallback || null);
 //     return !!pkg.value?.description && pkg.value.description.length > 180;
 // });
 
-// const breadcrumbItems = computed(() => [
-//     { title: 'Tour Packages', href: '/' },
-//     { title: pkg.value?.activity || 'Adventure', href: '#' },
-//     { title: pkg.value?.title || 'Package Details', href: '#' }
-// ]);
+const breadcrumbItems = computed(() => [
+    { title: 'Articles', href: '/articles' },
+    { title: pkg.value?.title || 'Article Details', href: '#' }
+]);
 
 // const tabs = [
 //     { key: 'inclusions', label: 'Inclusions' },
@@ -145,7 +240,7 @@ const pkg = ref<any | null>(props.fallback || null);
 
 // async function fetchRecommendations() {
 //     try {
-//         const res = await fetch('https://www.visitcamsur.com/api/tour-packages', { headers: { Accept: 'application/json' } });
+//         const res = await fetch('https://www.visitcamsur.com/api/tour-articles', { headers: { Accept: 'application/json' } });
 //         if (!res.ok) return;
 //         const data = await res.json();
 //         let recs = Array.isArray(data.data) ? data.data : data;
@@ -154,7 +249,7 @@ const pkg = ref<any | null>(props.fallback || null);
 //     } catch {}
 // }
 
-// // Package Selection state
+// // Article Selection state
 // const selectedDate = ref<string>('');
 // const quantity = ref<number>(1); // default 1 group
 // const storedPricingTiers = ref<any[]>([]);
@@ -209,7 +304,7 @@ const pkg = ref<any | null>(props.fallback || null);
 //     },
 //     {
 //         title: 'Before you book',
-//         content: 'Please review all package details, inclusions, and exclusions before booking. Contact support for any questions.'
+//         content: 'Please review all article details, inclusions, and exclusions before booking. Contact support for any questions.'
 //     },
 //     {
 //         title: 'Terms & Conditions',
@@ -253,80 +348,72 @@ const pkg = ref<any | null>(props.fallback || null);
 // }
 
 // function navigateToBooking() {
-//     router.visit(`/packages/${props.id}/book`);
+//     router.visit(`/articles/${props.id}/book`);
 // }
 
-// onMounted(async () => {
-//     loading.value = true;
-//     error.value = '';
-//     // Try cache first
-//     const cache = localStorage.getItem(cacheKey);
-//     if (cache) {
-//         const parsed = JSON.parse(cache);
-//         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-//             // 10 min
-//             pkg.value = parsed.data;
-//             loading.value = false;
-//             // Fetch fresh in background but don't overwrite current data
-//             fetchPackageDetails(false);
-//             return;
-//         }
-//     }
-//     await fetchPackageDetails(true);
-// });
+onMounted(async () => {
+    loading.value = true;
+    error.value = '';
+    // Try cache first
+    const cache = localStorage.getItem(cacheKey);
+    if (cache) {
+        const parsed = JSON.parse(cache);
+        if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+            // 10 min
+            pkg.value = parsed.data;
+            loading.value = false;
+            // Fetch fresh in background but don't overwrite current data
+            fetchArticleDetails(false);
+            return;
+        }
+    }
+    await fetchArticleDetails(true);
+});
 
-// async function fetchPackageDetails(updateCache = true) {
-//     try {
-//         const res = await fetch(`https://www.visitcamsur.com/api/tour-packages/${props.id}`, {
-//             headers: { Accept: 'application/json' },
-//         });
-//         if (!res.ok) throw new Error('Failed to fetch package details');
-//         const data = await res.json();
+async function fetchArticleDetails(updateCache = true) {
+    try {
+        const res = await fetch(`https://admin.visitcamsur.com/api/articles/${props.id}`, {
+            headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('Failed to fetch article details');
+        const data = await res.json();
         
-//         // Only update pkg.value if we're not in background refresh mode
-//         if (updateCache) {
-//             pkg.value = data.data || data;
-//         }
-//         // Fallback for missing fields
-//         if (props.fallback) {
-//             if (!pkg.value.itinerary_items && props.fallback.itinerary_items) {
-//                 pkg.value.itinerary_items = props.fallback.itinerary_items;
-//             }
-//             if ((!pkg.value.included_items || !pkg.value.included_items.length) && props.fallback.included_items) {
-//                 pkg.value.included_items = props.fallback.included_items;
-//             }
-//             if ((!pkg.value.inclusions || !pkg.value.inclusions.length) && props.fallback.inclusions) {
-//                 pkg.value.inclusions = props.fallback.inclusions;
-//             }
-//             if (!pkg.value.average_rating && props.fallback.average_rating) {
-//                 pkg.value.average_rating = props.fallback.average_rating;
-//             }
-//             if (!pkg.value.total_reviews && props.fallback.total_reviews) {
-//                 pkg.value.total_reviews = props.fallback.total_reviews;
-//             }
-//         }
-//         // Pricing tiers will be handled by the watcher
-//         await fetchRecommendations();
-//         // Save to cache
-//         if (updateCache) {
-//             localStorage.setItem(
-//                 cacheKey,
-//                 JSON.stringify({
-//                     data: pkg.value,
-//                     timestamp: Date.now(),
-//                 }),
-//             );
-//         }
-//     } catch (e: any) {
-//         // If fetch fails, use fallback if available
-//         if (props.fallback) {
-//             pkg.value = props.fallback;
-//         }
-//         error.value = e.message || 'Error loading package';
-//     } finally {
-//         loading.value = false;
-//     }
-// }
+        // Only update pkg.value if we're not in background refresh mode
+        if (updateCache) {
+            pkg.value = data.data || data;
+        }
+        // Fallback for missing fields
+        if (props.fallback) {
+            if (!pkg.value.average_rating && props.fallback.average_rating) {
+                pkg.value.average_rating = props.fallback.average_rating;
+            }
+            if (!pkg.value.total_reviews && props.fallback.total_reviews) {
+                pkg.value.total_reviews = props.fallback.total_reviews;
+            }
+        }
+        // // Pricing tiers will be handled by the watcher
+        // await fetchRecommendations();
+
+        // Save to cache
+        if (updateCache) {
+            localStorage.setItem(
+                cacheKey,
+                JSON.stringify({
+                    data: pkg.value,
+                    timestamp: Date.now(),
+                }),
+            );
+        }
+    } catch (e: any) {
+        // If fetch fails, use fallback if available
+        if (props.fallback) {
+            pkg.value = props.fallback;
+        }
+        error.value = e.message || 'Error loading article';
+    } finally {
+        loading.value = false;
+    }
+}
 </script>
 
 <style scoped></style>

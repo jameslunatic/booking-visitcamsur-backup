@@ -446,7 +446,7 @@ function onImageError(event: Event) {
 }
 
 function getRecommendationImage(rec: any) {
-    if (rec.images && rec.images.length && rec.images[0].url) return rec.images[0].url;
+    if (rec.featured_image && rec.featured_image.url) return rec.featured_image.url;
     return '/images/logo_blue.png';
 }
 function getRecLowestPrice(pricingTiers: string | null | undefined) {
@@ -492,7 +492,7 @@ const activeTab = ref('inclusions');
 
 async function fetchRecommendations() {
     try {
-        const res = await fetch('https://www.visitcamsur.com/api/tour-packages', { headers: { Accept: 'application/json' } });
+        const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${pkg.value?.id}/recommended`, { headers: { Accept: 'application/json' } });
         if (!res.ok) return;
         const data = await res.json();
         let recs = Array.isArray(data.data) ? data.data : data;

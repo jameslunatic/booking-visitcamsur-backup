@@ -22,11 +22,59 @@
                         :key="pkg.id"
                         :href="route('articles.show', pkg.id)"
                         :data="{ fallback: pkg }"
-                        class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                        class="relative flex flex-col md:flex-row h-full min-h-[16rem] md:min-h-[14rem] overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
                     >
-                        <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
+                        <!-- Left: Details -->
+                        <div class="flex flex-1 flex-col p-4 md:p-6 justify-between">
+                            <div>
+                                <div v-if="pkg.location" class="mb-1 text-xs text-gray-500 flex items-center gap-1">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.5"
+                                        stroke="currentColor"
+                                        class="h-4 w-4 text-gray-700"
+                                    >
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                                        />
+                                    </svg>
+                                    <span class="line-clamp-1">{{ pkg.location || '' }}</span>
+                                </div>
+                                <div class="mb-2 font-semibold text-lg md:text-xl text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                                <div class="mb-2 line-clamp-3 text-sm text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-gray-500 mt-2">
+                                <div class="flex items-center gap-1">
+                                    <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>
+                                    </svg>
+                                    <span>{{ pkg.created_at ? new Date(pkg.created_at).toLocaleDateString() : '' }}</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <svg class="h-4 w-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656l-7.071 7.071a1 1 0 01-1.414 0l-7.071-7.07a4 4 0 010-5.657z"/>
+                                    </svg>
+                                    <span>{{ pkg.likes || pkg.like_count || 0 }} Likes</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2m10-4v4m0 0L12 15m0 0L7 10"/>
+                                    </svg>
+                                    <span>{{ pkg.comments || pkg.comment_count || 0 }} Comments</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right: Image -->
+                        <div
+                            class="md:w-1/3 w-full aspect-square flex items-center justify-center overflow-hidden rounded-b-xl md:rounded-r-xl md:rounded-bl-none bg-gray-200"
+                        >
                             <img
-                                :src="getarticleImage(pkg)"
+                                :src="getArticleImage(pkg)"
                                 :alt="pkg.title || pkg.name"
                                 class="h-full w-full object-cover"
                                 @error="(event) => {
@@ -39,40 +87,6 @@
                                     {{ pkg.status }}
                                 </div>
                             </template>
-                        </div>
-                        <div class="flex flex-1 flex-col p-3 md:p-4">
-                            <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
-                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke-width="1.5"
-                                    stroke="currentColor"
-                                    class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
-                                >
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-                                    />
-                                </svg>
-                                <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.article_name || '' }}</span>
-                            </div>
-                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
-                            <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-0.5 text-yellow-500">
-                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    {{ pkg.rating || pkg.average_rating || '4.9' }}
-                                </span>
-                                <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
-                            </div>
                         </div>
                     </Link>
                 </div>
@@ -195,7 +209,7 @@ const fetchUser = async () => {
     }
 };
 
-function getarticleImage(pkg: any) {
+function getArticleImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
