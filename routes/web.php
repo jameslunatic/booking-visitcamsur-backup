@@ -15,6 +15,8 @@ Route::get('/booking/{id}', function () {
     return inertia('BookingPage'); // or return view('booking-page');
 });
 
+
+
 Route::get('/packages/{id}', function ($id) {
     $fallback = request()->input('fallback');
     return Inertia::render('PackageDetails', ['id' => $id, 'fallback' => $fallback]);

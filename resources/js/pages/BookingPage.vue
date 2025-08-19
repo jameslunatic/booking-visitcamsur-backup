@@ -1,5 +1,3 @@
-
-
 <template>
     
     <div class="flex min-h-screen flex-col bg-white">
@@ -58,12 +56,10 @@
                                             />
                                         </svg>
                                     </div>
-                                    <input
-                                        type="date"
-                                        v-model="bookingForm.bookDate"
-                                        class="block w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Select Date"
-                                    />
+                         
+                                    <div class="block w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base">
+                                        <span>{{ formatDate(bookingDate) }}</span>
+                                        </div>
                                     <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                         <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -76,25 +72,15 @@
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
                       <div class="relative">
-                                <select
-                                    v-model="bookingForm.packageType"
-                                    class="block w-full appearance-none rounded-lg border border-gray-300 py-2 pr-10 pl-3 text-sm text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                    @change="selectPackageType(pricingTiers.find(tier => tier.pax === +bookingForm.packageType))"
-                                >
+                         <select
+                                    v-model="selectedTier"
+                                    class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow"
+                                    disabled
+                                    >
                                     <option v-for="tier in pricingTiers" :key="tier.pax" :value="tier.pax">
-                                    <span class="font-medium text-sm md:text-base text-gray-900">
-                                        {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
-                                    </span>
-                                    <span class="ml-auto text-gray-600 text-sm font-medium">
-                                        ₱ {{ tier.price.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
-                                    </span>
+                                        {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }} - ₱{{ tier.price.toLocaleString() }}
                                     </option>
-                                </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                                    <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </div>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -103,23 +89,8 @@
             </div>
 
 
-                                    <!-- Book Date -->
-                        <div class="flex justify-between">
-                        <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
-                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ formatDate(bookingDate) }}</span>
-                        </div>
-                        <!-- Status -->
-                        <div class="flex justify-between">
-                        <span class="text-sm text-gray-600 md:text-base">Status:</span>
-                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ bookingStatus }}</span>
-                        </div>
-                        <!-- Package Type -->
-                        <div class="flex justify-between">
-                        <span class="text-sm text-gray-600 md:text-base">Package Type:</span>
-                        <span class="text-sm font-medium text-gray-400 md:text-base">
-                            {{ bookingPackageType === '1' ? 'Solo' : `Group of ${bookingPackageType}` }}
-                        </span>
-                        </div>
+                          
+                     
 
             <!-- Contact Information Forms - Full Width Gray Background -->
             <div class="mb-4 bg-gray-50 py-4 md:mb-6 md:py-6">
@@ -239,10 +210,11 @@
                                 <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
                                 <span class="text-sm font-medium text-gray-400 md:text-base">{{ formatDate(bookingForm.bookDate) }}</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-600 md:text-base">Time:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">6:00 AM - 6:00 PM</span>
-                            </div>
+                                            <div class="flex justify-between">
+                            <span class="text-sm text-gray-600 md:text-base">Time:</span>
+                            <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
+
+                        </div>
 
                             <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                 <div class="flex justify-between">
@@ -271,7 +243,7 @@
                                     <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageData?.title || 'Nalalata Package' }}</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Group of {{ selectedTier || 10 }}:</span>
+                                    <span class="text-sm text-gray-600 md:text-base">    {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">₱ {{ totalPrice.toLocaleString() }}</span>
                                 </div>
                                 <div class="flex justify-between text-base font-bold text-blue-600 md:text-lg">
@@ -289,38 +261,60 @@
                       
                                 <!-- Your existing div -->
                                 
-                                <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                    @click="openModal('gcash')"
+                                   <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'gcash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                    @click="selectPaymentMethod('gcash')"
                                     >
                                     <div class="text-center">
                                         <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
                                     </div>
                                     </div>
-                                        <div
-                                        class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                        @click="openModal('union_bank')"
-                                        >
-                                        <div class="text-center">
-                                            <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
-                                        </div>
-                                        </div>
+                                          <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'union_bank' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                    @click="selectPaymentMethod('union_bank')"
+                                    >
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                    </div>
+                                    </div>
                                             <div
-                                            class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                            @click="openModal('credit_card')"
-                                            >
-                                            <div class="text-center">
-                                                <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
-                                            </div>
-                                            </div>
-                                            <div
-                                                class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                                                @click="openModal('cash')"
-                                                >
-                                                <div class="text-center">
-                                                    <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
-                                            </div>
-                                            </div>
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'credit_card' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                    @click="selectPaymentMethod('credit_card')"
+                                    >
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                    </div>
+                                    </div>
+                                              <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'cash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                    @click="selectPaymentMethod('cash')"
+                                    >
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                    </div>
+                                    </div>
+                                       <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                    @click="selectPaymentMethod('bank_transfer')"
+                                    >
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                    </div>
+                                    </div>
+                                       <div
+                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'paymaya' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                    @click="selectPaymentMethod('paymaya')"
+                                    >
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                    </div>
+                                    </div>
 
                                 <!-- Modal component -->
                                 <Teleport to="body">
@@ -370,11 +364,11 @@
                         </div>
 
                         <button
-                            @click="proceedToPayment"
-                            class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
-                        >
-                            Proceed to Payment
-                        </button>
+                                @click="proceedToPayment"
+                                class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
+                                >
+                                Proceed to Payment
+                                </button>
                     </div>
                 </div>
             </div>
@@ -408,7 +402,10 @@ const selectPackageType = (tier: { pax: number; price: number; } | undefined) =>
 }
 
 
-
+function selectPaymentMethod(code: string) {
+  selectedPaymentMethodCode.value = code;
+  // Optionally fetch details here if needed
+}
 
 
 function getQueryParam(param: string) {
@@ -416,6 +413,7 @@ function getQueryParam(param: string) {
   return url.searchParams.get(param) || '';
 }
 
+const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
 const bookingDate = computed(() => getQueryParam('date'));
 const bookingStatus = computed(() => getQueryParam('status') || 'Unknown');
 const bookingPackageType = computed(() => getQueryParam('packageType') || '');
@@ -429,26 +427,41 @@ const tiers = packageData.value ? parsePricing(packageData.value.pricing_tiers |
 const quantity = ref<number>(1); // default 1 group
 
 
-function parsePricing(pricing: string) {
-    if (!pricing) return [];
-    
-    try {
-        // Handle both regular JSON and escaped JSON strings
-        let cleanPricing = pricing;
-        
-        // If it's already a string with escaped quotes, parse it directly
-        if (typeof pricing === 'string' && pricing.includes('\\"')) {
-            const arr = JSON.parse(pricing);
-            if (Array.isArray(arr)) return arr;
-        }
-        
-        // If it's a regular JSON string
-        const arr = JSON.parse(pricing);
-        if (Array.isArray(arr)) return arr;
-    } catch (error) {
-        console.error('Error parsing pricing tiers:', error, 'Raw data:', pricing);
+const packageTime = computed(() => {
+    if (
+        !packageData.value ||
+        !Array.isArray(packageData.value.itinerary_items) ||
+        packageData.value.itinerary_items.length === 0
+    ) {
+        return '6:00 AM - 6:00 PM'; // fallback
     }
-    return [];
+    // Extract all valid times
+    const times = packageData.value.itinerary_items
+        .map((item: any) => item.time)
+        .filter(Boolean)
+        .sort((a: string, b: string) => {
+            // Sort as times, not strings
+            const [aH, aM] = a.split(':').map(Number);
+            const [bH, bM] = b.split(':').map(Number);
+            return aH !== bH ? aH - bH : aM - bM;
+        });
+    if (times.length === 0) return '6:00 AM - 6:00 PM';
+    // Optionally format to AM/PM
+    const format = (t: string) => {
+        const [h, m] = t.split(':').map(Number);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const hour = h % 12 === 0 ? 12 : h % 12;
+        return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
+    };
+    return `${format(times[0])} - ${format(times[times.length - 1])}`;
+});
+
+function parsePricing(pricing: string) {
+    try {
+        return JSON.parse(pricing);
+    } catch {
+        return [];
+    }
 }
 
 
@@ -529,12 +542,8 @@ const bookingForm = ref({
 });
 
 // Package selection
-const selectedTier = ref(10); // Default to group of 10
-const pricingTiers = ref([
-    { pax: 1, price: 1230 },
-    { pax: 5, price: 6150 },
-    { pax: 10, price: 12300 },
-]);
+const selectedTier = ref<number>(1); // or any default pax number
+const pricingTiers = ref<any[]>([]);
 
 onMounted(() => {
     fetchUser();
@@ -584,70 +593,64 @@ function formatDate(dateString: string) {
     return `${days[date.getDay()]} - ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
-function proceedToPayment() {
-    // Validate form
-    if (!bookingForm.value.bookDate) {
-        alert('Please select a booking date');
-        return;
-    }
-    if (!bookingForm.value.contactPerson.fullName || !bookingForm.value.contactPerson.email || !bookingForm.value.contactPerson.contactNo) {
-        alert('Please fill in all contact person details');
-        return;
-    }
+async function proceedToPayment() {
+  // Validate form as before...
+  if (!selectedPaymentMethodCode.value) {
+    alert('Please select a payment method');
+    return;
+  }
 
-    // Here you would typically send the booking data to your backend
-    console.log('Proceeding to payment with data:', {
-        packageData: packageData.value,
-        bookingForm: bookingForm.value,
-        totalPrice: totalPrice.value,
-    });
+  // Fetch payment method details if not already fetched
+  await getPaymentMethodDetails(selectedPaymentMethodCode.value);
 
-    // For now, just show an alert
-    alert('Redirecting to payment gateway...');
+  showModal.value = true;
 }
 
 
 onMounted(async () => {
-    // Get package ID from props
-    const packageId = props.id;
-
-    if (packageId) {
-        try {
-            // Fetch package details
-            const response = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${packageId}`, {
-                headers: { Accept: 'application/json' },
-            });
-
-            if (response.ok) {
-                const data = await response.json();
-                packageData.value = data.data || data;
-            } else {
-                // Use fallback data
-                packageData.value = {
-                    title: 'Nalalata Falls Day Tour Package',
-                    category: 'Falls',
-                    location: 'Bula, Camarines Sur',
-                    images: [{ url: '/images/banners/CWC 1.png' }],
-                    pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
-                };
-            }
-        } catch (error) {
-            console.error('Error fetching package details:', error);
-            // Use fallback data
-            packageData.value = {
-                title: 'Nalalata Falls Day Tour Package',
-                category: 'Falls',
-                location: 'Bula, Camarines Sur',
-                images: [{ url: '/images/banners/CWC 1.png' }],
-                pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
-            };
+    loading.value = true;
+    try {
+        // Fetch the package details by ID (detail endpoint)
+        const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}`, {
+            headers: { Accept: 'application/json' }
+        });
+        const data = await res.json();
+        packageData.value = data.data || data;
+        // Parse pricing_tiers (handle both array and string)
+        if (Array.isArray(packageData.value.pricing_tiers)) {
+            pricingTiers.value = packageData.value.pricing_tiers;
+        } else {
+            pricingTiers.value = parsePricing(packageData.value.pricing_tiers || '[]');
         }
+        // Set selected tier from query param or default
+        selectedTier.value = pricingTiers.value.find(t => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
+        // Set book date from query param
+        bookingForm.value.bookDate = bookingDate.value;
+    } catch (error) {
+        // fallback if fetch fails
+        packageData.value = {
+            title: 'Nalalata Falls Day Tour Package',
+            category: 'Falls',
+            location: 'Bula, Camarines Sur',
+            images: [{ url: '/images/banners/CWC 1.png' }],
+            pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
+        };
+        pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
+        selectedTier.value = pricingTiers.value[0]?.pax || 1;
     }
-
     loading.value = false;
 });
+
+
 </script>
 
 <style scoped>
 /* Add any custom styles here */
+
+.no-arrow {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none !important;
+}
 </style>

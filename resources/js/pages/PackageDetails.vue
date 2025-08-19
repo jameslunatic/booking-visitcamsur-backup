@@ -787,7 +787,11 @@ function navigateToBooking() {
     alert('Please select a valid date and package type before booking.');
     return;
   }
-  router.visit(`/booking/${props.id}?date=${selectedDate.value}&status=${availabilityStatus.value}&packageType=${selectedTier.value}`);
+router.visit(route('packages.book', { 
+    id: pkg.value.id, 
+    date: selectedDate.value, 
+    pax: selectedTier.value 
+}));
 }
 
 onMounted(async () => {
