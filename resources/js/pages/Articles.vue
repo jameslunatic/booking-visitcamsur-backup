@@ -3,11 +3,25 @@
         <AppHeader :user="user"/>
         <CategoryIcons />
         <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
+                    <!-- Temporary Search Input -->
             <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
                 <div>
                     <h2 class="text-lg md:text-xl font-bold text-black">CamSur Articles</h2>
                     <p class="text-xs md:text-sm text-gray-500">Curated articles for the perfect CamSur adventure</p>
                 </div>
+            </div>
+            <div class="relative mb-4 max-w-md w-full">
+                <input
+                    v-model="searchQuery"
+                    type="text"
+                    placeholder="Search articles..."
+                    class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full text-black bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                />
+                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                    </svg>
+                </span>
             </div>
             <template v-if="loadingArticles">
                 <div class="flex flex-col gap-6 md:gap-8">
@@ -18,7 +32,7 @@
                 <div class="flex flex-col gap-6 md:gap-8">
                     <!-- revise article widgets -->
                     <Link
-                        v-for="pkg in articles"
+                        v-for="pkg in filteredArticles"
                         :key="pkg.id"
                         :href="route('articles.show', pkg.id)"
                         :data="{ fallback: pkg }"
@@ -91,9 +105,9 @@
                     </Link>
                 </div>
 
-                <!-- Currently not working, API for articles does not support pagination -->
+                <!-- TODO: Currently not working, API for articles does not support pagination -->
                 <!-- Pagination Controls -->
-                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <!-- <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <button
                         class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
                         :disabled="currentPage === 1 || loadingArticles"
@@ -109,7 +123,7 @@
                     >
                         Next
                     </button>
-                </div>
+                </div> -->
             </template>
         </section>
         <AppFooter />
@@ -121,7 +135,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import axios from 'axios';
 
 const articles = ref<any[]>([]);
@@ -130,6 +144,15 @@ const articlesError = ref('');
 
 const currentPage = ref(1);
 const lastPage = ref(1);
+const searchQuery = ref('');
+
+const filteredArticles = computed(() =>
+  articles.value.filter(
+    (a) =>
+      a.title?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      a.description?.toLowerCase().includes(searchQuery.value.toLowerCase())
+  )
+);
 
 async function fetchArticles(page = 1, useCache = true) {
     loadingArticles.value = true;
