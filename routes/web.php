@@ -5,7 +5,7 @@ use Inertia\Inertia;
 $pages = [
         'tour-package' => 'TourPackage',
         'what-to-do' => 'WhatToDo',
-        'destination' => 'Destination',
+        'destination' => 'Destinations',
         'hotels' => 'Hotels',
         'foods' => 'Foods',
         'lake' => 'Lake',
@@ -21,7 +21,7 @@ Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
 
-Route::get('/categories/{slug}', function ($slug) use ($pages) {
+Route::get('/{slug}', function ($slug) use ($pages) {
 
     if (!array_key_exists($slug, $pages)) {
         abort(404);

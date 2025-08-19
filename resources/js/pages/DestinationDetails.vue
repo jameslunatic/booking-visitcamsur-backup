@@ -283,7 +283,7 @@ const isDescriptionLong = computed(() => {
 });
 
 const breadcrumbItems = computed(() => [
-    { title: 'Destinations', href: '/destinations' },
+    { title: 'Destinations', href: '/destination' },
     { title: pkg.value?.title || 'Destination Details', href: '#' }
 ]);
 
