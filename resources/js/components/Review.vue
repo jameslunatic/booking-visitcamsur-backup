@@ -57,7 +57,46 @@ function onImageError(event: Event) {
 
 <!-- Reviews -->
 <div class="my-6 md:my-8">
-    <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
+    <div v-if="loadingReviews">
+        <!-- Skeleton loader -->
+        <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow animate-pulse">
+            <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">
+                <div class="h-5 bg-gray-200 rounded w-1/3"></div>
+            </div>
+            <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="h-7 w-16 bg-gray-200 rounded"></div>
+                    <div class="flex gap-1">
+                        <div v-for="i in 5" :key="i" class="h-5 w-5 md:h-6 md:w-6 bg-gray-200 rounded"></div>
+                    </div>
+                </div>
+                <div class="h-4 w-16 bg-gray-200 rounded"></div>
+            </div>
+            <div class="mb-3 md:mb-4">
+                <div v-for="i in 5" :key="i" class="flex items-center gap-2 mb-1">
+                    <div class="h-4 w-4 bg-gray-200 rounded"></div>
+                    <div class="flex-1 h-2 bg-gray-200 rounded"></div>
+                    <div class="h-4 w-6 bg-gray-200 rounded ml-2"></div>
+                </div>
+            </div>
+            <div>
+                <div v-for="i in 2" :key="i" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
+                    <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-gray-200"></div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <div class="h-4 w-24 bg-gray-200 rounded"></div>
+                            <div class="h-3 w-16 bg-gray-200 rounded"></div>
+                        </div>
+                        <div class="flex items-center gap-1 mb-1">
+                            <div v-for="j in 5" :key="j" class="h-3 w-3 md:h-4 md:w-4 bg-gray-200 rounded"></div>
+                        </div>
+                        <div class="h-4 w-full bg-gray-200 rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div v-else class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Rating & Reviews</div>
         <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
             <div class="flex items-center gap-2">
