@@ -35,7 +35,7 @@
                             >
                                 <div class="w-full aspect-square flex items-center justify-center mb-2">
                                     <img
-                                        :src="getArticleImage(item)"
+                                        :src="getExperienceImage(item)"
                                         alt="Experience Image"
                                         class="w-full h-full object-cover rounded-lg"
                                         style="aspect-ratio: 1 / 1;"
@@ -50,6 +50,24 @@
                             </div>
                         </div>
                     </Link>
+                </div>
+                <!-- Pagination Controls -->
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === 1 || loadingExperiences"
+                        @click="fetchExperiences(currentPage - 1)"
+                    >
+                        Previous
+                    </button>
+                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === lastPage || loadingExperiences"
+                        @click="fetchExperiences(currentPage + 1)"
+                    >
+                        Next
+                    </button>
                 </div>
             </template>
         </section>
@@ -76,22 +94,22 @@ async function fetchExperiences(page = 1, useCache = true) {
     loadingExperiences.value = true;
     experiencesError.value = '';
     // Try cache first
-    // if (useCache) {
-    //     const cache = localStorage.getItem('packageList');
-    //     if (cache) {
-    //         const parsed = JSON.parse(cache);
-    //         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-    //             // 10 min
-    //             experiences.value = parsed.data;
-    //             currentPage.value = parsed.currentPage;
-    //             lastPage.value = parsed.lastPage;
-    //             loadingExperiences.value = false;
-    //             // Fetch fresh in background
-    //             fetchExperiences(page, false);
-    //             return;
-    //         }
-    //     }
-    // }
+    if (useCache) {
+        const cache = localStorage.getItem('experienceList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                experiences.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingExperiences.value = false;
+                // Fetch fresh in background
+                fetchExperiences(page, false);
+                return;
+            }
+        }
+    }
     try {
         const res = await fetch(`https://admin.visitcamsur.com/api/experiences`, {
             headers: {
@@ -103,16 +121,16 @@ async function fetchExperiences(page = 1, useCache = true) {
         experiences.value = Array.isArray(data.data) ? data.data : data;
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
-        // // Save to cache
-        // localStorage.setItem(
-        //     'packageList',
-        //     JSON.stringify({
-        //         data: experiences.value,
-        //         currentPage: currentPage.value,
-        //         lastPage: lastPage.value,
-        //         timestamp: Date.now(),
-        //     }),
-        // );
+        // Save to cache
+        localStorage.setItem(
+            'experienceList',
+            JSON.stringify({
+                data: experiences.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
     } catch (e: any) {
         experiencesError.value = e.message || 'Error loading tour experiences';
         // Try cache as fallback
@@ -157,7 +175,7 @@ function getPackageImage(pkg: any) {
     return '/images/logo_blue.png';
 }
 
-function getArticleImage(pkg: any) {
+function getExperienceImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
     if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
