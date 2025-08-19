@@ -1,0 +1,133 @@
+<script setup lang="ts">
+import { computed, ref, onMounted } from 'vue';
+
+const comments = ref<any[]>([]);
+const loadingComments = ref(true);
+const commentsError = ref('');
+
+onMounted(() => {
+    fetchComments();
+});
+
+// TODO: receive props for the comment component
+const props = defineProps({
+  type: {
+    type: String,
+    default: "article"
+},
+  id: {
+    type: String,
+    default: "232"
+}
+})
+
+
+function formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // fallback if invalid
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    });
+}
+
+async function fetchComments() {
+    loadingComments.value = true;
+    commentsError.value = '';
+    try {
+        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${props.type}/${props.id}/`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch comments');
+        const data = await res.json();
+        comments.value = data.data;
+    } catch (e: any) {
+        commentsError.value = e.message || 'Error loading comments';
+    } finally {
+        loadingComments.value = false;
+        
+        // TODO: temp values for comments
+        comments.value = [
+            {
+                id: 1,
+                user: {
+                    first_name: 'John',
+                    last_name: 'Doe',
+                },
+                description: 'This is a comment',
+                updated_at: new Date().toISOString(),
+            },
+            {
+                id: 2,
+                user: {
+                    first_name: 'Jane',
+                    last_name: 'Smith',
+                },
+                description: 'This is another comment',
+                updated_at: new Date().toISOString(),
+            },
+        ];
+    }
+}
+
+// Helper to get initials for avatar fallback
+function getInitials(name: string) {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+}
+
+function onImageError(event: Event) {
+    const t = event.target as HTMLImageElement;
+    if (t) t.src = '/images/logo_blue.png';
+}
+
+
+</script>
+
+<template>
+<div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
+    <div v-if="loadingComments">
+        <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">
+            &nbsp;
+        </div>
+        <div>
+            <div v-for="n in 2" :key="n" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0 animate-pulse">
+                <!-- Avatar skeleton -->
+                <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100/50"></div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="h-4 md:h-5 w-24 bg-gray-200 rounded"></span>
+                        <span class="h-3 w-16 bg-gray-100 rounded"></span>
+                    </div>
+                    <div class="h-3 md:h-4 w-full bg-gray-100 rounded"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div v-else>
+        <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">{{ comments.length }} {{ comments.length === 1 ? 'Comment' : 'Comments' }}</div>
+        <!-- User comments -->
+        <div v-if="comments.length">
+            <div v-for="(comment, idx) in comments" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
+                <!-- Avatar -->
+                <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
+                    <!-- TODO: there is no avatar in the response format of /comments -->
+                    <span v-if="comment.avatar"> <img :src="comment.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
+                    <span v-else>{{ getInitials(comment.user.first_name + " " + comment.user.last_name) }}</span>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2">
+                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ comment.user.first_name + " " + comment.user.last_name }}</span>
+                        <span class="text-xs text-gray-400">{{ formatDate(comment.updated_at) }}</span>
+                    </div>
+                    <div class="text-gray-700 text-xs md:text-sm">{{ comment.description }}</div>
+                </div>
+            </div>
+        </div>
+        <div v-else class="text-gray-400 text-sm md:text-base">No comments</div>
+    </div>
+</div>
+
+</template>

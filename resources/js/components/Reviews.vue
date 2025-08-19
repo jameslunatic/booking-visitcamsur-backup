@@ -9,6 +9,13 @@ onMounted(() => {
     fetchReviews();
 });
 
+// TODO: receive props for the review component
+defineProps({
+  type: String,
+  id: String
+})
+
+
 function formatDate(dateString: string): string {
     const date = new Date(dateString);
     if (isNaN(date.getTime())) return dateString; // fallback if invalid
@@ -31,12 +38,10 @@ async function fetchReviews() {
         if (!res.ok) throw new Error('Failed to fetch reviews');
         const data = await res.json();
         reviews.value = data.data;
-        console.log('Fetched reviews:', reviews.value);
     } catch (e: any) {
-        reviewsError.value = e.message || 'Error loading tour reviews';
+        reviewsError.value = e.message || 'Error loading reviews';
     } finally {
         loadingReviews.value = false;
-        console.log('Reviews loading finished', reviews.value);
     }
 }
 
