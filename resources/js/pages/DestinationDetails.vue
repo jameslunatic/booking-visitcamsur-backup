@@ -198,6 +198,8 @@
                 </div>
             </div>
 
+            <!-- Comments Section For Destination-->
+            <Comments :id="pkg.id" :type="'destination'" />
         </div>
         <AppFooter />
     </div>
@@ -215,6 +217,7 @@ import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import axios from 'axios';
+import Comments from '@/components/Comments.vue';
 
 onMounted(() => {
     fetchUser();

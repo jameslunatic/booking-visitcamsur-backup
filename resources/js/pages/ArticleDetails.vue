@@ -10,7 +10,7 @@
             <!-- Title -->
             <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
             <!-- Location and Date -->
-             <!-- Info Row: Location, Heart, Comment, Share -->
+            <!-- Info Row: Location, Heart, Comment, Share -->
             <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
                 <div v-if="pkg.address" class="flex items-center gap-1">
                     <LocationIcon class="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
@@ -88,6 +88,8 @@
                 <div v-html="pkg.description" class="mb-4 text-gray-700"></div>
             </div>
 
+            <!-- comments -->
+             <Comments :id="pkg.id" :type="'article'" />
         </div>
         <AppFooter />
     </div>
@@ -105,6 +107,7 @@ import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import axios from 'axios';
+import Comments from '@/components/Comments.vue';
 
 onMounted(() => {
     fetchUser();

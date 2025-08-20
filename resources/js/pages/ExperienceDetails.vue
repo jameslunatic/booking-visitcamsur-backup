@@ -46,6 +46,13 @@
                     <h1 class="mb-2 text-2xl font-bold text-gray-900">{{ pkg.articles[0].title }}</h1>
                     <!-- Content -->
                     <div class="mb-4 text-gray-700" v-html="pkg.articles[0].description"></div>
+
+                    <!-- TODO: does not work, maybe experiences don't support comments. An alternative is to use the comments from the article-->
+                    <!-- Comments Section -->
+                    <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
+
+                    <!-- Comments Section For Main Article-->
+                    <Comments :id="pkg.articles[0].id" :type="'article'" />
                 </div>
                 <!-- Sidebar Articles (1/3 width) -->
                 <div class="md:col-span-1">
@@ -88,6 +95,7 @@ import ShareIcon from '../components/icons/ShareIcon.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
+import Comments from '@/components/Comments.vue';
 
 onMounted(() => {
     fetchUser();
