@@ -8,6 +8,11 @@ const newComment = ref('');
 const submitting = ref(false);
 const submitError = ref('');
 
+// Edit state
+const editingIdx = ref<number | null>(null);
+const editingContent = ref('');
+const editingError = ref('');
+const updating = ref(false);
 
 onMounted(() => {
     fetchComments();
@@ -25,7 +30,7 @@ const props = defineProps({
 },
 user: {
     type: Object,
-    default: {},
+    default: null,
 },
 })
 
@@ -120,6 +125,46 @@ function onImageError(event: Event) {
     if (t) t.src = '/images/logo_blue.png';
 }
 
+// Edit comment functions
+function editComment(idx: number, comment: any) {
+    editingIdx.value = idx;
+    editingContent.value = comment.content;
+    editingError.value = '';
+}
+
+function cancelEdit() {
+    editingIdx.value = null;
+    editingContent.value = '';
+    editingError.value = '';
+}
+
+async function updateComment(idx: number, comment: any) {
+    if (!editingContent.value.trim()) return;
+    updating.value = true;
+    editingError.value = '';
+    try {
+        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${comment.id}`, {
+            method: 'PUT',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+            body: JSON.stringify({
+                content: editingContent.value,
+            }),
+        });
+        if (!res.ok) throw new Error('Failed to update comment');
+        const data = await res.json();
+        comments.value[idx].content = data.data.content;
+        comments.value[idx].updated_at = data.data.updated_at;
+        cancelEdit();
+    } catch (e: any) {
+        editingError.value = e.message || 'Error updating comment';
+    } finally {
+        updating.value = false;
+    }
+}
 
 </script>
 
@@ -147,7 +192,7 @@ function onImageError(event: Event) {
         
         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">{{ comments.length }} {{ comments.length === 1 ? 'Comment' : 'Comments' }}</div>
         <!-- Submit Comment Section -->
-        <div class="mb-4">
+        <div class="mb-4" v-if="props.user">
             <form @submit.prevent="submitComment" class="flex gap-3 items-start">
             <!-- Profile Image (Avatar) -->
             <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
@@ -190,14 +235,48 @@ function onImageError(event: Event) {
                         <span class="font-semibold text-gray-900 text-sm md:text-base">{{ comment.user.name }}</span>
                         <span class="text-xs text-gray-400">{{ formatDate(comment.updated_at) }}</span>
                     </div>
-                    <div class="text-gray-700 text-xs md:text-sm">{{ comment.content }}</div>
+                    <div v-if="editingIdx === idx">
+                        <textarea
+                            v-model="editingContent"
+                            class="border border-gray-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 rounded-lg p-2 w-full text-sm text-black transition-all outline-none resize-none mt-1"
+                            rows="2"
+                            :disabled="updating"
+                        ></textarea>
+                        <div class="flex gap-2 mt-2">
+                            <button
+                                @click="updateComment(idx, comment)"
+                                class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 disabled:opacity-50"
+                                :disabled="!editingContent.trim() || updating"
+                            >
+                                {{ updating ? 'Saving...' : 'Save' }}
+                            </button>
+                            <button
+                                @click="cancelEdit"
+                                class="bg-gray-200 text-gray-700 px-3 py-1 rounded hover:bg-gray-300"
+                                :disabled="updating"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                        <div v-if="editingError" class="text-red-500 text-xs mt-1">{{ editingError }}</div>
+                    </div>
+                    <div v-else class="text-gray-700 text-xs md:text-sm">{{ comment.content }}</div>
                 </div>
-                <!-- Delete button if current user is the commenter -->
-                <div v-if="props.user && comment.user && props.user.id === comment.user.id" class="flex items-start">
+                <!-- Delete/Edit buttons if current user is the commenter -->
+                <div v-if="props.user && comment.user && props.user.id === comment.user.id" class="flex flex-col gap-1 items-stretch">
+                    <button
+                        v-if="editingIdx !== idx"
+                        @click="editComment(idx, comment)"
+                        class="text-blue-500 hover:text-blue-700 text-xs md:text-sm px-2 py-1 rounded border border-blue-200 bg-blue-50"
+                        title="Edit comment"
+                    >
+                        Edit
+                    </button>
                     <button
                         @click="deleteComment(idx, comment)"
                         class="text-red-500 hover:text-red-700 text-xs md:text-sm px-2 py-1 rounded border border-red-200 bg-red-50"
                         title="Delete comment"
+                        :disabled="editingIdx === idx"
                     >
                         Delete
                     </button>
