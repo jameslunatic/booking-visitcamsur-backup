@@ -28,7 +28,7 @@
                             <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
                                 <!-- No avatar for current user, fallback to initials -->
                                 <!-- TODO: add yourself -->
-                                <span>{{ getInitials('You') }}</span>
+                                <span>{{ getInitials(pkg.user.first_name + " " + pkg.user.last_name) }}</span>
                             </div>
                             <div class="flex-1">
                                 <div class="font-semibold text-sm text-gray-900">{{ pkg.user.first_name + " " + pkg.user.last_name || 'Anonymous' }}</div>
