@@ -100,23 +100,41 @@
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Group Contact Person</h2>
                             <div class="space-y-3 md:space-y-4">
+                            <!-- First Name -->
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
-                                    <input
-                                        type="text"
-                                        v-model="bookingForm.contactPerson.fullName"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Enter your first name"
-                                    />
+                                <label class="mb-2 block text-sm font-medium text-gray-700">First Name</label>
+                                <input
+                                    ref="firstNameInput"
+                                    type="text"
+                                    v-model="bookingForm.contactPerson.first_name"
+                                    class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                    placeholder="Enter your first name"
+                                />
+                                <a v-if="contactErrors.first_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.first_name }}</a>
+                                </div>
+
+                                <!-- Last Name -->
+                                <div>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
+                                <input
+                                    ref="lastNameInput"
+                                    type="text"
+                                    v-model="bookingForm.contactPerson.last_name"
+                                    class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                    placeholder="Enter your last name"
+                                />
+                                <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.last_name }}</a>
                                 </div>
                                 <div>
                                     <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
                                     <input
+                                        ref="emailInput"
                                         type="email"
                                         v-model="bookingForm.contactPerson.email"
                                         class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                         placeholder="Enter your email address"
                                     />
+                                    <a v-if="contactErrors.email" class="text-xs text-red-600 mt-1 block">{{ contactErrors.email }}</a>
                                 </div>
                                 <div>
                                     <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
@@ -126,8 +144,9 @@
                                             <span class="text-xs text-gray-700 md:text-sm">+63</span>
                                         </div>
                                         <input
+                                            ref="mobileNoInput"
                                             type="tel"
-                                            v-model="bookingForm.contactPerson.contactNo"
+                                            v-model="bookingForm.contactPerson.mobile_no"
                                             class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                             placeholder=""
                                         />
@@ -175,7 +194,7 @@
                                         </div>
                                         <input
                                             type="tel"
-                                            v-model="bookingForm.guestDetails.contactNo"
+                                            v-model="bookingForm.guestDetails.mobile_no"
                                             class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                             placeholder=""
                                         />
@@ -219,9 +238,9 @@
                             <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Lead Guest:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{
-                                        bookingForm.contactPerson.fullName || 'Dela Cruz, Juanito'
-                                    }}</span>
+                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ contactPersonFullName || 'Dela Cruz, Juanito' }}
+                                            </span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Email:</span>
@@ -232,7 +251,7 @@
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Contact:</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">{{
-                                        bookingForm.contactPerson.contactNo || '0999 897 5412'
+                                        bookingForm.contactPerson.mobile_no || '0999 897 5412'
                                     }}</span>
                                 </div>
                             </div>
@@ -276,7 +295,7 @@
                                     @click="selectPaymentMethod('union_bank')"
                                     >
                                     <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                        <img src="/images/paylogo_UB.png" alt="union_bank" class="h-12 object-contain md:h-16" />
                                     </div>
                                     </div>
                                             <div
@@ -285,7 +304,7 @@
                                     @click="selectPaymentMethod('credit_card')"
                                     >
                                     <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                        <img src="/images/paylogo_VISAMS.png" alt="credit_card" class="h-12 object-contain md:h-16" />
                                     </div>
                                     </div>
                                               <div
@@ -294,7 +313,7 @@
                                     @click="selectPaymentMethod('cash')"
                                     >
                                     <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                        <img src="/images/paylogo_cash.png" alt="cash" class="h-12 object-contain md:h-16" />
                                     </div>
                                     </div>
                                        <div
@@ -303,7 +322,7 @@
                                     @click="selectPaymentMethod('bank_transfer')"
                                     >
                                     <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                        <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer" class="h-12 object-contain md:h-16" />
                                     </div>
                                     </div>
                                        <div
@@ -312,48 +331,32 @@
                                     @click="selectPaymentMethod('paymaya')"
                                     >
                                     <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                        <img src="/images/paylogo_maya.png" alt="paymaya" class="h-12 object-contain md:h-16" />
                                     </div>
                                     </div>
 
                                 <!-- Modal component -->
-                                <Teleport to="body">
-                                <Modal
-                                    v-if="showModal"
-                                    :show-modal="showModal"
-                                    :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                    :package-price="totalPrice"
-                                    :payment-method="selectedPaymentMethod"
-                                    @close-modal="handleCloseModal"
-                                    @book-package="handleBookPackage"
-                                />
-                                </Teleport>
-                       
-                            <div
-                                class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                            >
-                                <div class="text-center">
-                                    <!--<div
-                                        class="flex h-6 w-10 items-center justify-center rounded bg-yellow-400 text-xs font-bold text-white md:h-8 md:w-12"
-                                    >
-                                        UB
-                                    </div>-->
-                                    <img src="/images/paylogo_UB.png" alt="VISA" class="h-6 object-contain md:h-8" />
-                                </div>
-                            </div>
-                         
-                            <div
-                                class="flex cursor-pointer items-center justify-center rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 md:p-4"
-                            >
-                                <div class="text-center">
-                                    <!--<div
-                                        class="flex h-6 w-10 items-center justify-center rounded bg-gradient-to-r from-green-500 to-blue-500 text-xs font-bold text-white md:h-8 md:w-12"
-                                    >
-                                        PCHC
-                                    </div>-->
-                                    <img src="/images/paylogo_PCHC.png" alt="VISA" class="h-6 object-contain md:h-8" />
-                                </div>
-                            </div>
+                                                <Teleport to="body">
+                                                       <Modal
+                                                        v-if="showModal"
+                                                        :show-modal="showModal"
+                                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                                        :package-price="totalPrice"
+                                                        :payment-method="selectedPaymentMethod"
+                                                        :location="packageData?.location"
+                                                        :date="formatDate(bookingForm.bookDate)"
+                                                        :time="packageTime"
+                                                        :lead-guest="contactPersonFullName"
+                                                        :email="bookingForm.contactPerson.email"
+                                                        :contact="bookingForm.contactPerson.mobile_no"
+                                                        :description="packageData?.title"
+                                                        :pax="selectedTier"
+                                                        :amount="totalPrice"
+                                                        :selected-mode="selectedMode"
+                                                        @close-modal="handleCloseModal"
+                                                        @book-package="handleBookPackage"
+                                                    />
+                                            </Teleport>             
                         </div>
 
                         <div class="mb-4 text-xs text-gray-600 md:mb-6">
@@ -384,7 +387,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Modal  from '../components/Payment.vue';
-import { computed, onMounted, ref, watch} from 'vue';
+import { computed, onMounted, ref, watch, nextTick} from 'vue';
 import CategoryIcons from '../components/CategoryIcons.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
@@ -408,11 +411,13 @@ function selectPaymentMethod(code: string) {
 }
 
 
+// Get query parameters from packageDetails.vue
 function getQueryParam(param: string) {
   const url = new URL(window.location.href);
   return url.searchParams.get(param) || '';
 }
 
+// use the route.visit from PackageDetails.vue & call the getQueryParam function to retrieve the values
 const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
 const bookingDate = computed(() => getQueryParam('date'));
 const bookingStatus = computed(() => getQueryParam('status') || 'Unknown');
@@ -479,17 +484,6 @@ const  submitPaymentMode = () => {
     showModal.value = false; // Close the modal after submission
   };
 
-onMounted(() => {
-    const someOtherProperty = ref('')
-
-    const packageName = computed(() => {
-      // return the computed package name based on someOtherProperty
-    })
-
-    return {
-      packageName
-    }
-  })
 
  const showModal = ref(false);
 async function openModal(paymentCode: string) {
@@ -504,7 +498,14 @@ function handleCloseModal() {
 }
 
 const selectedMode = ref('')
-
+const transactionId = computed(() => {
+  // Mock format: TXN-YYYYMMDD-XXXXXX
+  const date = new Date();
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  const ymd = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
+  const rand = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+  return `TXN-${ymd}-${rand}`;
+}); // Correct: use .value // Example transaction ID
 const selectedPaymentMethodCode = ref('');
 const selectedPaymentMethod = ref<any>(null);
 const paymentMethods = ref<{ code: string; name: string }[]>([]);
@@ -524,23 +525,37 @@ async function getPaymentMethodDetails(paymentCode: string) {
   }
 }
 
+// contact full name summary tour packages
+const contactPersonFullName = computed(() => {
+  const c = bookingForm.value.contactPerson;
+  return [c.last_name, c.first_name, c.middle_name].filter(Boolean).join(', ');
+});
+
 // Booking form data
 const bookingForm = ref({
     bookDate: '',
     packageType: 'Solo',
     contactPerson: {
-        fullName: '',
+        first_name: '',
+        middle_name: '',
+        last_name: '',
         email: '',
-        contactNo: '',
+        mobile_no: '',
+         contactNo: '',
+    fullName: '',
+        
     },
     guestDetails: {
         fullName: '',
+        first_name: '',
+        middle_name: '',
+        last_name: '',
         email: '',
-        contactNo: '',
+        mobile_no: '',
+      
     },
     sameAsAccount: false,
 });
-
 // Package selection
 const selectedTier = ref<number>(1); // or any default pax number
 const pricingTiers = ref<any[]>([]);
@@ -548,7 +563,35 @@ const pricingTiers = ref<any[]>([]);
 onMounted(() => {
     fetchUser();
 });
-const user = ref(null);
+
+//Update guest details when "Same As Account" is checked
+watch(
+  () => bookingForm.value.sameAsAccount,
+  (checked) => {
+    if (checked && user.value) {
+      bookingForm.value.contactPerson.first_name = user.value.first_name || '';
+      bookingForm.value.contactPerson.middle_name = user.value.middle_name || '';
+      bookingForm.value.contactPerson.last_name = user.value.last_name || '';
+      bookingForm.value.contactPerson.email = user.value.email || '';
+      bookingForm.value.contactPerson.mobile_no = user.value.mobile_no || '';
+    } else {
+      bookingForm.value.contactPerson.first_name = '';
+      bookingForm.value.contactPerson.middle_name = '';
+      bookingForm.value.contactPerson.last_name = '';
+      bookingForm.value.contactPerson.email = '';
+      bookingForm.value.contactPerson.mobile_no = '';
+    }
+  }
+);
+
+const user = ref<{
+  first_name?: string;
+  middle_name?: string;
+  last_name?: string;
+  email?: string;
+  mobile_no?: string;
+} | null>(null);
+
 
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
@@ -559,7 +602,6 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -593,8 +635,70 @@ function formatDate(dateString: string) {
     return `${days[date.getDay()]} - ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+const contactErrors = ref({
+  first_name: '',
+  last_name: '',
+  email: '',
+  mobile_no: ''
+});
+
+const firstNameInput = ref<HTMLInputElement | null>(null);
+const lastNameInput = ref<HTMLInputElement | null>(null);
+const emailInput = ref<HTMLInputElement | null>(null);
+const mobileNoInput = ref<HTMLInputElement | null>(null);
+
 async function proceedToPayment() {
-  // Validate form as before...
+  // Reset errors
+  contactErrors.value = {
+    first_name: '',
+    last_name: '',
+    email: '',
+    mobile_no: ''
+  };
+
+  const contact = bookingForm.value.contactPerson;
+  let hasError = false;
+  let firstErrorField = '';
+
+  if (!contact.first_name) {
+    contactErrors.value.first_name = 'First name is required.';
+    hasError = true;
+    firstErrorField = 'firstNameInput';
+  }
+  if (!contact.last_name) {
+    contactErrors.value.last_name = 'Last name is required.';
+    if (!hasError) firstErrorField = 'lastNameInput';
+    hasError = true;
+  }
+  if (!contact.email) {
+    contactErrors.value.email = 'Email is required.';
+    if (!hasError) firstErrorField = 'emailInput';
+    hasError = true;
+  } else if (!contact.email.includes('@')) {
+    contactErrors.value.email = 'Please enter a valid email address.';
+    if (!hasError) firstErrorField = 'emailInput';
+    hasError = true;
+  }
+  if (!contact.mobile_no) {
+    contactErrors.value.mobile_no = 'Contact number is required.';
+    if (!hasError) firstErrorField = 'mobileNoInput';
+    hasError = true;
+  } else if (!/^\d+$/.test(contact.mobile_no)) {
+    contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
+    if (!hasError) firstErrorField = 'mobileNoInput';
+    hasError = true;
+  }
+
+  if (hasError) {
+    await nextTick();
+    if (firstErrorField && eval(firstErrorField)?.value) {
+      eval(firstErrorField).value.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      eval(firstErrorField).value.focus();
+    }
+    return;
+  }
+
+  // Validate payment method
   if (!selectedPaymentMethodCode.value) {
     alert('Please select a payment method');
     return;
@@ -646,7 +750,9 @@ onMounted(async () => {
 
 <style scoped>
 /* Add any custom styles here */
-
+.text-red-600 {
+  color: #dc2626;
+}
 .no-arrow {
   appearance: none;
   -webkit-appearance: none;

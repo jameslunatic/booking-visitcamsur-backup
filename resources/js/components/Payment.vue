@@ -7,34 +7,72 @@
         <button class="vc-close" aria-label="close" @click="closeModal">&times;</button>
       </header>
       <section class="vc-modal-card-body">
-        <div class="vc-payment-icon">
-          <img
-            v-if="paymentMethod?.code"
-            :src="`/images/paylogo_${paymentMethod.code}.png`"
-            :alt="paymentMethod?.name"
-            class="vc-payment-logo"
-            @error="onImageError"
-          />
-        </div>
-        <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
-        <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
-        <p v-if="paymentMethod?.fee_percentage && paymentMethod.fee_percentage > 0" class="vc-payment-fee">
-          <span class="font-semibold text-blue-700">Fee:</span> {{ paymentMethod.fee_percentage }}%
-        </p>
-        <div class="vc-payment-details">
-          <div>
-            <span class="font-medium text-gray-600">Package:</span>
-            <span class="text-gray-900">{{ packageName }}</span>
+        <template v-if="step === 1">
+          <!-- Payment Method UI (your current code) -->
+          
+
+             <!-- Tour Package Summary -->
+
+    
+          <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
+          <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
+          <p v-if="paymentMethod?.fee_percentage && paymentMethod.fee_percentage > 0" class="vc-payment-fee">
+            <span class="font-semibold text-blue-700">Fee:</span> {{ paymentMethod.fee_percentage }}%
+          </p>
+          
+          <div class="vc-payment-details">
+      
+      <div>
+        <span class="font-medium text-gray-600">Package:</span>
+        <span class="text-gray-900">{{ packageName }}</span>
+      </div>
+   
+      <!-- Tour Package Summary -->
+      <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
+    <div><span class="font-medium text-gray-600">Location:</span> {{ location }}</div>
+    <div><span class="font-medium text-gray-600">Date:</span> {{ date }}</div>
+    <div><span class="font-medium text-gray-600">Time:</span> {{ time }}</div>
+    <div><span class="font-medium text-gray-600">Lead Guest:</span> {{ leadGuest }}</div>
+    <div><span class="font-medium text-gray-600">Email:</span> {{ email }}</div>
+    <div><span class="font-medium text-gray-600">Contact:</span> {{ contact }}</div>
+    <div><span class="font-medium text-gray-600">Description:</span> {{ description }}</div>
+    <div><span class="font-medium text-gray-600">Pax:</span> {{ pax }}</div>
+    <!-- In your template, inside the payment details section where you show the amount: -->
+    <div>
+      <span class="font-medium text-gray-600">Amount:</span>
+      <span class="text-blue-700 font-bold text-lg">
+        ₱{{ amount.toLocaleString() }}
+        <span v-if="pax >= 2 && pax <= 6" class="font-bold text-base text-gray-500 ml-1" style="margin-left:0px;">each person</span>
+      </span>
+    </div>
+    </div>
+
+  </div>
+        </template>
+        <template v-else-if="step === 2">
+          <!-- Payment Gateway UI -->
+          <h2 class="vc-modal-card-title">Payment Gateway</h2>
+             <svg class="vc-secure-logo" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L40 10V22C40 33.5 32.5 41.5 24 44C15.5 41.5 8 33.5 8 22V10L24 4Z" fill="#22c55e" stroke="#16a34a" stroke-width="2"/>
+              <path d="M24 14V30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="34" r="2" fill="#fff"/>
+            </svg>
+          <div class="vc-payment-details">
+            <div>
+              <span class="font-medium text-gray-600">Transaction ID:</span>
+              <span class="text-gray-900">{{ transactionId }}</span>
+            </div>
+            <!-- Show summary again if needed -->
+            <div><span class="font-medium text-gray-600">Amount:</span> <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span></div>
+            <div><span class="font-medium text-gray-600">Pax:</span> {{ pax }}</div>
           </div>
-          <div>
-            <span class="font-medium text-gray-600">Amount:</span>
-            <span class="text-blue-700 font-bold text-lg">₱{{ packagePrice.toLocaleString() }}</span>
-          </div>
-        </div>
+          <!-- Add any gateway-specific UI here -->
+        </template>
       </section>
       <footer class="vc-modal-card-foot">
-        <button class="vc-btn vc-btn-primary" @click="bookPackage">Book Now</button>
-        <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
+        <button v-if="step > 1" class="vc-btn vc-btn-secondary" @click="goBack">Back</button>
+        <button v-if="step === 1" class="vc-btn vc-btn-primary" @click="goNext">Next</button>
+        <button v-if="step === 2" class="vc-btn vc-btn-success" @click="bookPackage">Complete Payment</button>
       </footer>
     </div>
   </div>
@@ -43,6 +81,13 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue';
 import { defineProps, defineEmits } from 'vue';
+import { computed } from 'vue';
+
+const transactionId = computed(() => {
+  // Example: VCTOUR + random 6 uppercase letters
+  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `VCTOUR${rand}`;
+});
 
 interface Props {
   showModal: boolean;
@@ -58,8 +103,19 @@ const props = defineProps<{
   packageName: string;
   packagePrice: number;
   paymentMethod: any;
+  location: string;
+  date: string;
+  time: string;
+  leadGuest: string;
+  email: string;
+  contact: string;
+  description: string;
+  pax: number;
+  amount: number;
+
   selectedMode?: string; // <-- Add this line
 }>();
+
 
 function onImageError(event: Event) {
   const target = event.target as HTMLImageElement;
@@ -80,6 +136,21 @@ function bookPackage() {
 const paymentMethods = ref<{ code: string; name: string }[]>([]);
 const selectedPaymentMethod = ref('');
 const selectedMode = ref(props.selectedMode || 'default'); // Set your default mode
+const step = ref(1);
+
+const paymentLogo = computed(() => {
+
+  const paymentMethod = paymentMethods.value.find((method) => method.code === selectedPaymentMethod.value);
+  switch (paymentMethod?.code) {
+    case 'union_bank':
+      return '/images/paylogo_UB.png';
+    case 'gcash':
+      return '/images/paylogo_GCASH.png';
+    // Add more mappings as needed
+    default:
+      return `/images/paylogo_${paymentMethod?.code}.png`;
+  }
+});
 
 const getPaymentMethods = async () => {
   try {
@@ -100,20 +171,27 @@ watch(selectedMode, () => {
   getPaymentMethods();
 });
 
+function goNext() {
+  step.value++;
+}
 
+function goBack() {
+  step.value--;
+}
 </script>
 
 <style scoped>
+
 .vc-modal {
   display: none;
   position: fixed;
-  z-index: 50;
+  z-index: 100;
   inset: 0;
   background: rgba(30, 64, 175, 0.08);
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
 .vc-modal.is-active {
-  display: block;
+  display: flex;
 }
 .vc-modal-background {
   position: absolute;
@@ -180,7 +258,7 @@ watch(selectedMode, () => {
   object-fit: contain;
 }
 .vc-payment-name {
-  font-size: 1.1rem;
+  font-size: 2.1rem;
   font-weight: 600;
   color: #1e293b;
   margin-bottom: 0.25rem;
@@ -232,5 +310,20 @@ watch(selectedMode, () => {
 }
 .vc-btn-secondary:hover {
   background: #c7d2fe;
+}
+
+.vc-secure-logo {
+  display: block;
+  margin: 0 auto 8px auto;
+  height: 48px;
+  width: auto;
+}
+
+.vc-btn-success {
+  background: #22c55e;
+  color: #fff;
+}
+.vc-btn-success:hover {
+  background: #16a34a;
 }
 </style>
