@@ -163,7 +163,7 @@ function onImageError(event: Event) {
 }
 
 const breadcrumbItems = computed(() => [
-    { title: 'Articles', href: '/articles' },
+    { title: 'Experiences', href: '/experiences' },
     { title: pkg.value?.title || 'Article Details', href: '#' }
 ]);
 

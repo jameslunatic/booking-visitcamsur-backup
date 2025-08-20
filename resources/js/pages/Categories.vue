@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import AppFooter from '@/components/AppFooter.vue';
+import AppHeader from '@/components/AppHeader.vue';
+import CategoryIcons from '@/components/CategoryIcons.vue';
+import { Link } from '@inertiajs/vue3';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import axios from 'axios';
+import Destinations from './Destinations.vue';
+import Experiences from './Experiences.vue';
+import Foods from './Categories/Foods.vue';
+import Beaches from './Categories/Beaches.vue';
+import Hotels from './Categories/Hotels.vue';
+import Lake from './Categories/Lake.vue';
+import Waterfalls from './Categories/Waterfalls.vue';
+import Islands from './Categories/Islands.vue';
+import Mountains from './Categories/Mountains.vue';
+import Hotspring from './Categories/Hotspring.vue';
+import TourPackages from './Categories/TourPackages.vue';
+import More from './Categories/More.vue';
+const props = defineProps<{
+  slug: string;
+  label: string;
+}>();
+
+const categoryData = ref<any>(null);
+
+const loadCategory = async () => {
+    const res = await fetch(`https://admin.visitcamsur.com/api/articles`);
+    categoryData.value = await res.json();
+}
+
+onMounted(() => {
+    loadCategory(); 
+    fetchUser();
+}
+);
+
+watch(() => props.slug, loadCategory);
+
+const user = ref(null);
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value)
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    }
+};
+
+</script>
+
+<template>
+  <div class="flex min-h-screen flex-col bg-white">
+    <AppHeader :user="user"/>
+    <CategoryIcons />
+    <component :is="props.slug === 'experiences' ? Experiences
+               : props.slug === 'tour-package' ? TourPackages
+               : props.slug === 'destination' ? Destinations
+               : props.slug === 'hotels' ? Hotels
+               : props.slug === 'foods' ? Foods 
+               : props.slug === 'lake' ? Lake 
+               : props.slug === 'islands' ? Islands
+               : props.slug === 'beaches' ? Beaches
+               : props.slug === 'waterfalls' ? Waterfalls
+               : props.slug === 'mountains' ? Mountains
+               : props.slug === 'hotspring' ? Hotspring
+               : props.slug === 'more' ? More
+               : null" 
+               
+               :category-data="categoryData"/>
+      <!-- Display your category-specific content here -->
+
+    <AppFooter />
+  </div>
+</template>
