@@ -1,0 +1,212 @@
+<template>
+    <div class="flex min-h-screen flex-col bg-white">
+        <AppHeader :user="user"/>
+        <CategoryIcons />
+        <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
+            <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+                <div>
+                    <h2 class="text-lg md:text-xl font-bold text-black">CamSur Destinations</h2>
+                    <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
+                </div>
+            </div>
+            <template v-if="loadingDestinations">
+                <div class="flex flex-col gap-6 md:gap-8">
+                    <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
+                </div>
+            </template>
+            <template v-else>
+                <div class="flex flex-col gap-6 md:gap-8">
+                    <Link
+                        v-for="pkg in destinations"
+                        :key="pkg.id"
+                        :href="route('destinations.show', pkg.id)"
+                        :data="{ fallback: pkg }"
+                        class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                    >
+                        <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
+                            <img
+                                :src="getPackageImage(pkg)"
+                                :alt="pkg.title || pkg.name"
+                                class="h-full w-full object-cover"
+                                @error="(event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }"
+                            />
+
+                            <!-- TODO: discover what statuses are possible for destinations -->
+                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
+                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
+                                    {{ pkg.status }}
+                                </div>
+                            </template>
+                        </div>
+                        <div class="flex flex-1 flex-col p-3 md:p-4">
+                            <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                            <!-- address -->
+                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
+                                >
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                                    />
+                                </svg>
+                                <span class="line-clamp-1">{{ pkg.address || '' }}</span>
+                            </div>
+                            <!-- description -->
+                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                            <!-- socials stats -->
+                            <div class="mb-2 flex items-center gap-2 text-xs">
+                                <span class="flex items-center gap-0.5 text-yellow-500">
+                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                        />
+                                    </svg>
+                                    {{ pkg.rating || pkg.average_rating || '4.9' }}
+                                </span>
+                                <span class="text-gray-400">|</span>
+                                <HeartIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ pkg.likes_count || '0' }}</span>
+                                <span class="text-gray-400">|</span>
+                                <CommentIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ pkg.comments_count || '0' }}</span>
+                            </div>
+                        </div>
+                    </Link>
+                </div>
+                <!-- Pagination Controls -->
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === 1 || loadingDestinations"
+                        @click="fetchDestinations(currentPage - 1)"
+                    >
+                        Previous
+                    </button>
+                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                    <button
+                        class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                        :disabled="currentPage === lastPage || loadingDestinations"
+                        @click="fetchDestinations(currentPage + 1)"
+                    >
+                        Next
+                    </button>
+                </div>
+            </template>
+        </section>
+        <AppFooter />
+    </div>
+</template>
+
+<script setup lang="ts">
+import AppFooter from '@/components/AppFooter.vue';
+import AppHeader from '@/components/AppHeader.vue';
+import CategoryIcons from '@/components/CategoryIcons.vue';
+import { Link } from '@inertiajs/vue3';
+import { onMounted, onUnmounted, ref } from 'vue';
+import axios from 'axios';
+import HeartIcon from '../components/icons/HeartIcon.vue';
+import CommentIcon from '../components/icons/CommentIcon.vue';
+
+const destinations = ref<any[]>([]);
+const loadingDestinations = ref(true);
+const destinationsError = ref('');
+
+const currentPage = ref(1);
+const lastPage = ref(1);
+
+async function fetchDestinations(page = 1, useCache = true) {
+    loadingDestinations.value = true;
+    destinationsError.value = '';
+    // Try cache first
+    if (useCache) {
+        const cache = localStorage.getItem('destinationsList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                destinations.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingDestinations.value = false;
+                // Fetch fresh in background
+                fetchDestinations(page, false);
+                return;
+            }
+        }
+    }
+    try {
+        const res = await fetch(`https://www.visitcamsur.com/api/destinations?page=${page}`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch destinations');
+        const data = await res.json();
+        destinations.value = Array.isArray(data.data) ? data.data : data;
+        currentPage.value = data.current_page || 1;
+        lastPage.value = data.last_page || 1;
+        // Save to cache
+        localStorage.setItem(
+            'destinationsList',
+            JSON.stringify({
+                data: destinations.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
+    } catch (e: any) {
+        destinationsError.value = e.message || 'Error loading tour destinations';
+        // Try cache as fallback
+        const cache = localStorage.getItem('destinationsList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            destinations.value = parsed.data;
+            currentPage.value = parsed.currentPage;
+            lastPage.value = parsed.lastPage;
+        }
+    } finally {
+        loadingDestinations.value = false;
+    }
+}
+
+onMounted(() => {
+    fetchUser();
+    fetchDestinations();
+});
+const user = ref(null);
+
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value)
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    }
+};
+
+function getPackageImage(pkg: any) {
+    if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
+    return '/images/logo_blue.png';
+}
+</script>

@@ -16,10 +16,37 @@ Route::get('/packages/{id}', function ($id) {
     return Inertia::render('PackageDetails', ['id' => $id, 'fallback' => $fallback]);
 })->name('packages.show');
 
+Route::get('/destinations/{id}', function ($id) {
+    $fallback = request()->input('fallback');
+    return Inertia::render('DestinationDetails', ['id' => $id, 'fallback' => $fallback]);
+})->name('destinations.show');
+
+Route::get('/experiences/{id}', function ($id) {
+    $fallback = request()->input('fallback');
+    return Inertia::render('ExperienceDetails', ['id' => $id, 'fallback' => $fallback]);
+})->name('experiences.show');
+
+Route::get('/articles/{id}', action: function ($id) {
+    $fallback = request()->input('fallback');
+    return Inertia::render('ArticleDetails', ['id' => $id, 'fallback' => $fallback]);
+})->name(name: 'articles.show');
+
 Route::get('/packages/{id}/book', function ($id) {
     $fallback = request()->input('fallback');
     return Inertia::render('BookingPage', ['id' => $id, 'fallback' => $fallback]);
 })->name('packages.book');
+
+Route::get('/destinations', function () {
+    return Inertia::render('Destinations');
+})->name('destinations');
+
+Route::get('/experiences', function () {
+    return Inertia::render('Experiences');
+})->name('experiences');
+
+Route::get('/articles', function () {
+    return Inertia::render('Articles');
+})->name('articles');
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
