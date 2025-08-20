@@ -17,11 +17,11 @@ onMounted(() => {
 const props = defineProps({
   type: {
     type: String,
-    default: "article"
+    default: ""
 },
   id: {
     type: String,
-    default: "232"
+    default: ""
 }
 })
 
@@ -53,9 +53,10 @@ async function fetchComments() {
     loadingComments.value = true;
     commentsError.value = '';
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${props.type}/${props.id}/`, {
+        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${props.type}/${props.id}`, {
             headers: {
                 Accept: 'application/json',
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
             },
         });
         if (!res.ok) throw new Error('Failed to fetch comments');
@@ -67,32 +68,35 @@ async function fetchComments() {
         loadingComments.value = false;
         
         // TODO: temp values for comments
-        comments.value = [
-            {
-                id: 1,
-                user: {
-                    first_name: 'John',
-                    last_name: 'Doe',
-                },
-                description: 'This is a comment',
-                updated_at: new Date().toISOString(),
-            },
-            {
-                id: 2,
-                user: {
-                    first_name: 'Jane',
-                    last_name: 'Smith',
-                },
-                description: 'This is another comment',
-                updated_at: new Date().toISOString(),
-            },
-        ];
+        // comments.value = [
+        //     {
+        //         id: 1,
+        //         user: {
+        //             first_name: 'John',
+        //             last_name: 'Doe',
+        //         },
+        //         description: 'This is a comment',
+        //         updated_at: new Date().toISOString(),
+        //     },
+        //     {
+        //         id: 2,
+        //         user: {
+        //             first_name: 'Jane',
+        //             last_name: 'Smith',
+        //         },
+        //         description: 'This is another comment',
+        //         updated_at: new Date().toISOString(),
+        //     },
+        // ];
     }
 }
 
 // Helper to get initials for avatar fallback
 function getInitials(name: string) {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    const parts = name.trim().split(' ').filter(Boolean);
+    if (parts.length === 0) return '';
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 function onImageError(event: Event) {
@@ -162,14 +166,14 @@ function onImageError(event: Event) {
                 <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
                     <!-- TODO: there is no avatar in the response format of /comments -->
                     <span v-if="comment.avatar"> <img :src="comment.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
-                    <span v-else>{{ getInitials(comment.user.first_name + " " + comment.user.last_name) }}</span>
+                    <span v-else>{{ getInitials(comment.user.name) }}</span>
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-2">
-                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ comment.user.first_name + " " + comment.user.last_name }}</span>
+                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ comment.user.name }}</span>
                         <span class="text-xs text-gray-400">{{ formatDate(comment.updated_at) }}</span>
                     </div>
-                    <div class="text-gray-700 text-xs md:text-sm">{{ comment.description }}</div>
+                    <div class="text-gray-700 text-xs md:text-sm">{{ comment.content }}</div>
                 </div>
             </div>
         </div>
