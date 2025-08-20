@@ -3,7 +3,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import axios from 'axios';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
@@ -17,6 +17,9 @@ import Mountains from './Categories/Mountains.vue';
 import Hotspring from './Categories/Hotspring.vue';
 import TourPackages from './Categories/TourPackages.vue';
 import More from './Categories/More.vue';
+import Breadcrumbs from '@/components/Breadcrumbs.vue';
+
+
 const props = defineProps<{
   slug: string;
   label: string;
@@ -28,6 +31,26 @@ const loadCategory = async () => {
     const res = await fetch(`https://admin.visitcamsur.com/api/articles`);
     categoryData.value = await res.json();
 }
+
+const slugMap: Record<string,string> = {
+  experiences: "Experiences",
+  "tour-package": "Tour Packages",
+  destination: "Destinations",
+  hotels: "Hotels",
+  foods: "Iconic Foods",
+  lake: "Lake",
+  islands: "Islands",
+  beaches: "Beaches",
+  waterfalls: "Waterfalls",
+  mountains: "Mountains",
+  hotspring: "Hot Spring",
+  more: "More",
+}
+
+const breadcrumbItems = computed(() => [
+  { title: "Experiences", href: "/experiences" },
+  { title: slugMap[props.slug] || "Details", href: "#" }
+])
 
 onMounted(() => {
     loadCategory(); 
@@ -53,13 +76,23 @@ const fetchUser = async () => {
         // logout();
     }
 };
-
 </script>
 
 <template>
   <div class="flex min-h-screen flex-col bg-white">
     <AppHeader :user="user"/>
     <CategoryIcons />
+    <div 
+    v-if="props.slug === 'foods' 
+          || props.slug === 'lake'
+          || props.slug === 'islands'
+          || props.slug === 'beaches'
+          || props.slug === 'waterfalls'
+          || props.slug === 'mountains'
+          || props.slug === 'hotspring'" 
+    class="container mx-auto max-w-6xl ">
+      <Breadcrumbs :breadcrumbs="breadcrumbItems" class="flex min-w-screen ml-4 mt-5" />
+    </div>
     <component :is="props.slug === 'experiences' ? Experiences
                : props.slug === 'tour-package' ? TourPackages
                : props.slug === 'destination' ? Destinations
