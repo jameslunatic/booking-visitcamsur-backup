@@ -3,8 +3,34 @@
     <div class="vc-modal-background"></div>
     <div class="vc-modal-card">
       <header class="vc-modal-card-head">
-        <p class="vc-modal-card-title">Payment Method</p>
-        <button class="vc-close" aria-label="close" @click="closeModal">&times;</button>
+        <!-- Centered Stepper -->
+        <div class="flex justify-center items-center w-full">
+          <div class="vc-stepper flex gap-6">
+            <div v-for="n in 3" :key="n" class="flex flex-col items-center">
+              <div
+                class="vc-step-circle flex items-center justify-center"
+                :class="{
+                  'vc-step-complete': step > n,
+                  'vc-step-current': step === n,
+                  'vc-step-upcoming': step < n
+                }"
+              >
+                <span v-if="step > n">&#10003;</span>
+                <span v-else>{{ n }}</span>
+              </div>
+              <span class="vc-step-label mt-2 text-xs font-medium"
+                :class="step === n ? 'text-blue-700' : 'text-gray-400'">
+                {{
+
+                  n === 1 ? 'Payment Method'
+                  : n === 2 ? 'Payment Gateway'
+                  : 'Confirmation'
+                }}
+              </span>
+            </div>
+          </div>
+        </div>
+
       </header>
       <section class="vc-modal-card-body">
         <template v-if="step === 1">
@@ -16,9 +42,7 @@
     
           <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
           <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
-          <p v-if="paymentMethod?.fee_percentage && paymentMethod.fee_percentage > 0" class="vc-payment-fee">
-            <span class="font-semibold text-blue-700">Fee:</span> {{ paymentMethod.fee_percentage }}%
-          </p>
+
           
           <div class="vc-payment-details">
       
@@ -52,27 +76,85 @@
         <template v-else-if="step === 2">
           <!-- Payment Gateway UI -->
           <h2 class="vc-modal-card-title">Payment Gateway</h2>
-             <svg class="vc-secure-logo" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
-              <path d="M24 4L40 10V22C40 33.5 32.5 41.5 24 44C15.5 41.5 8 33.5 8 22V10L24 4Z" fill="#22c55e" stroke="#16a34a" stroke-width="2"/>
-              <path d="M24 14V30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="24" cy="34" r="2" fill="#fff"/>
-            </svg>
+          <svg class="vc-secure-logo" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4L40 10V22C40 33.5 32.5 41.5 24 44C15.5 41.5 8 33.5 8 22V10L24 4Z" fill="#22c55e" stroke="#16a34a" stroke-width="2"/>
+            <path d="M24 14V30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="34" r="2" fill="#fff"/>
+          </svg>
           <div class="vc-payment-details">
             <div>
               <span class="font-medium text-gray-600">Transaction ID:</span>
               <span class="text-gray-900">{{ transactionId }}</span>
             </div>
-            <!-- Show summary again if needed -->
-            <div><span class="font-medium text-gray-600">Amount:</span> <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span></div>
+            <div>
+              <span class="font-medium text-gray-600">Amount:</span> <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
+              <span v-if="pax >= 2 && pax <= 6" class="font-bold text-base text-gray-500 ml-1" style="margin-left:4px;">each person</span>
+            </div>
             <div><span class="font-medium text-gray-600">Pax:</span> {{ pax }}</div>
           </div>
-          <!-- Add any gateway-specific UI here -->
+        </template>
+        <template v-else-if="step === 3">
+          <!-- Receipt Confirmation UI -->
+          <div class="vc-payment-receipt bg-white rounded-xl shadow-lg px-6 py-6 mx-auto max-w-md border border-dashed border-gray-300">
+
+  <div class="text-center mb-4">
+    <span class="text-green-700 font-semibold text-lg">Your adventure is confirmed!</span>
+    <p class="text-gray-600 text-sm mt-1">Your booking is officially confirmed and we can't wait to welcome you.</p>
+  </div>
+  <div class="divide-y divide-dashed divide-gray-300">
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Date:</span>
+      <span class="text-gray-900">{{ date }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Time:</span>
+      <span class="text-gray-900">{{ time }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Ref. No.:</span>
+      <span class="text-gray-900 font-mono">{{ referenceNo }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Transaction ID:</span>
+      <span class="text-gray-900 font-mono">{{ transactionId }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Package:</span>
+      <span class="text-gray-900">{{ packageName }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Location:</span>
+      <span class="text-gray-900">{{ location }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Book Date:</span>
+      <span class="text-gray-900">{{ date }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Description:</span>
+      <span class="text-gray-900">{{ description }} <span class="text-xs text-gray-500">({{ pax }} pax)</span></span>
+    </div>
+    <div class="py-3 flex justify-between items-center">
+      <span class="font-medium text-gray-600">Amount:</span>
+      <span>
+        <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
+        <span v-if="pax >= 2 && pax <= 6" class="font-bold text-xs text-gray-500 ml-2">each person</span>
+      </span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Status:</span>
+      <span class="text-green-700 font-semibold">Online Payment Confirmed</span>
+    </div>
+  </div>
+</div>
         </template>
       </section>
       <footer class="vc-modal-card-foot">
-        <button v-if="step > 1" class="vc-btn vc-btn-secondary" @click="goBack">Back</button>
+        <button v-if="step > 1 && step < 3" class="vc-btn vc-btn-secondary" @click="goBack">Back</button>
+        <button v-if="step === 1" class="vc-btn vc-btn-secondary" @click="closeModal">Close</button>
         <button v-if="step === 1" class="vc-btn vc-btn-primary" @click="goNext">Next</button>
-        <button v-if="step === 2" class="vc-btn vc-btn-success" @click="bookPackage">Complete Payment</button>
+        <button v-if="step === 2" class="vc-btn vc-btn-success" @click="confirmReceipt">Complete Payment</button>
+        <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="closeModal">Close</button>
       </footer>
     </div>
   </div>
@@ -89,14 +171,12 @@ const transactionId = computed(() => {
   return `VCTOUR${rand}`;
 });
 
-interface Props {
-  showModal: boolean;
-  packageName: string;
-  packagePrice: number;
-  paymentMethods?: any[]; // Optional, since we fetch from API
-  selectedPaymentMethod?: string;
-  selectedMode?: string; // Add this if you want to pass mode as prop
-}
+const referenceNo = computed(() => {
+  // Example: 2025 154 854751 (year + random numbers)
+  const year = new Date().getFullYear();
+  const rand = Math.floor(100000000 + Math.random() * 900000000);
+  return `${year} ${String(rand).slice(0,3)} ${String(rand).slice(3)}`;
+});
 
 const props = defineProps<{
   showModal: boolean;
@@ -112,16 +192,13 @@ const props = defineProps<{
   description: string;
   pax: number;
   amount: number;
-
-  selectedMode?: string; // <-- Add this line
+  selectedMode?: string;
 }>();
-
 
 function onImageError(event: Event) {
   const target = event.target as HTMLImageElement;
   if (target) target.src = '/images/logo_blue.png';
 }
-
 
 const emit = defineEmits(['close-modal', 'book-package']);
 
@@ -135,18 +212,18 @@ function bookPackage() {
 
 const paymentMethods = ref<{ code: string; name: string }[]>([]);
 const selectedPaymentMethod = ref('');
-const selectedMode = ref(props.selectedMode || 'default'); // Set your default mode
+const selectedMode = ref(props.selectedMode || 'default');
 const step = ref(1);
 
 const paymentLogo = computed(() => {
-
   const paymentMethod = paymentMethods.value.find((method) => method.code === selectedPaymentMethod.value);
   switch (paymentMethod?.code) {
     case 'union_bank':
       return '/images/paylogo_UB.png';
     case 'gcash':
       return '/images/paylogo_GCASH.png';
-    // Add more mappings as needed
+    case 'peso':
+      return '/images/paylogo_peso.png';
     default:
       return `/images/paylogo_${paymentMethod?.code}.png`;
   }
@@ -166,7 +243,6 @@ onMounted(() => {
   getPaymentMethods();
 });
 
-// If selectedMode can change, watch it and refetch
 watch(selectedMode, () => {
   getPaymentMethods();
 });
@@ -177,6 +253,10 @@ function goNext() {
 
 function goBack() {
   step.value--;
+}
+
+function confirmReceipt() {
+  step.value = 3;
 }
 </script>
 
@@ -325,5 +405,35 @@ function goBack() {
 }
 .vc-btn-success:hover {
   background: #16a34a;
+}
+
+.vc-stepper {
+  margin-bottom: 1.5rem;
+  width: auto;
+}
+.vc-step-circle {
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.vc-step-current {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.vc-step-complete {
+  border-color: #22c55e;
+  background: #22c55e;
+  color: #fff;
+}
+.vc-step-upcoming {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+}
+.vc-step-label {
+  min-width: 90px;
+  text-align: center;
 }
 </style>

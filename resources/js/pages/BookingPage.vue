@@ -57,14 +57,9 @@
                                         </svg>
                                     </div>
                          
-                                    <div class="block w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base">
+                                    <div class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow">
                                         <span>{{ formatDate(bookingDate) }}</span>
                                         </div>
-                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-                                        <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </div>
                                 </div>
                             </div>
 
