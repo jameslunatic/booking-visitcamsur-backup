@@ -3,7 +3,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import { onMounted, onUnmounted, ref } from 'vue';
 import axios from 'axios';
-
+import { Head, useForm } from '@inertiajs/vue3';
 onMounted(() => {
     fetchUser();
 });
@@ -29,6 +29,7 @@ const fetchUser = async () => {
 
 <template>
     <div class="bg-white">
+        <Head title="Privacy Policy - Visit CamSur" />
   <AppHeader :user="user"/>
   <div class="flex min-h-screen flex-col bg-white">
     <div class="max-w-3xl mx-auto py-12 px-6">

@@ -1,6 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader />
+          <Head :key="props.fallback.id" :title="props.fallback.title" />
+           <AppHeader :user="user"/>
         <CategoryIcons />
 
         <main class="flex-1">
@@ -93,7 +94,7 @@
                     </div>
                 </div>
                 <!-- Package Selection -->
-                <div class="my-6 md:my-8">
+                <div class="my-0 md:my-2">
                     <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow-lg border border-gray-100">
                         <div class="font-semibold text-gray-900 mb-4 text-base md:text-lg">Package Selection</div>
                         
@@ -107,13 +108,20 @@
                                     </svg>
                                 </div>
                                 <div class="focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <input 
-                                    id="tour-date" 
-                                    type="date" 
-                                    v-model="selectedDate"
-                                    placeholder="Day - Month - Year" 
-                                    class="custom-date custom-placeholder ml-15"
-                                />
+                              <input
+                                            id="tour-date"
+                                            type="date"
+                                            v-model="selectedDate"
+                                            :min="availableDates[0]"
+                                            :max="availableDates[availableDates.length - 1]"
+                                      
+                                            :class="['custom-date custom-placeholder ml-15', !availableDates.length ? 'opacity-50 cursor-not-allowed' : '']"
+                                            :placeholder="availableDates.length ? 'Day - Month - Year' : 'No available dates'"
+                                            @change="validateDate"
+                                            />
+                                            <div v-if="selectedDate && blackoutDates.includes(selectedDate)" class="text-red-500 text-xs mt-1">
+                                            This date is not available for booking.
+                                            </div>
                                 </div>
                             </div>
                         </div>
@@ -150,8 +158,8 @@
                                     <span class="font-medium text-sm md:text-base text-gray-900">
                                         {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                     </span>
-                                    <span class="ml-auto text-gray-600 text-sm font-medium">
-                                        ₱ {{ tier.price.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
+                                 <span class="ml-auto text-gray-600 text-sm font-medium">
+                                    ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
                                     </span>
                                 </label>
                                 
@@ -161,6 +169,8 @@
                                 </div>
                             </div>
                         </div>
+                   </div>
+                        
                         
                         <!-- Quantity (hidden, default 1) -->
                         <input type="hidden" v-model="quantity" />
@@ -176,15 +186,131 @@
                             <button class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 rounded-lg text-sm border border-gray-300 transition-colors">
                                 Add to cart
                             </button>
-                            <button 
+                                  <button 
                                 @click="navigateToBooking"
                                 class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-sm transition-colors"
-                            >
+                                >
                                 Book Now
-                            </button>
+                                </button>
                         </div>
                     </div>
                 </div>
+
+                
+
+
+                
+                        <!-- Availability Status -->
+                   <div class="mx-auto max-w-4xl px-4 py-2 md:p-4">
+                       <!-- Show status based on selectedDate -->
+  <div class="mb-2">
+    <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1">
+      Availability Status
+    </h2>
+    <p class="text-gray-500 text-sm md:text-base">
+      Check if your selected date is available for booking.
+    </p>
+  </div>
+  <div
+    class="flex items-center font-semibold gap-3 p-4 rounded-lg shadow bg-blue-50 border border-blue-100"
+    :class="availabilityStatusClass"
+  >
+    <div
+      class="w-7 h-7 rounded-full flex items-center justify-center shadow"
+      :class="availabilityDotClass"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+        <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+        <path v-else d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </div>
+<span
+  class="ml-2 px-2 py-1 rounded text-xs font-medium"
+  :class="{
+    'bg-green-100 text-green-700': availabilityStatus === 'Available',
+    'bg-red-100 text-red-700': availabilityStatus === 'Unavailable',
+    'bg-gray-100 text-gray-700': availabilityStatus !== 'Available' && availabilityStatus !== 'Unavailable'
+  }"
+>
+  {{ availabilityStatusDisplay }}
+</span>
+  </div>
+
+
+  <!-- Age Selection -->
+  <div class="mb-2 text-sm text-gray-700">
+      <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1 md:my-2">
+      Age Selection
+    </h2>
+  Selected: <span class="font-bold text-blue-700">
+    {{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}
+  </span>
+  <span v-if="selectedTier">| Max guests: {{ maxGuests }}</span>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl shadow-lg bg-white border border-blue-100">
+  <div class="flex items-center justify-between">
+    <div>
+      <span class="font-bold text-black text-base md:text-lg">Adult</span>
+      <span class="block text-xs text-gray-500">(Age 13+)</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        @click="decrement('adult')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="guestCounts.adult === 0"
+      >-</button>
+      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.adult }}</span>
+      <button
+        @click="increment('adult')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="totalGuests >= maxGuests"
+      >+</button>
+    </div>
+  </div>
+  <div class="flex items-center justify-between">
+    <div>
+      <span class="font-bold text-black text-base md:text-lg">Children</span>
+      <span class="block text-xs text-gray-500">(Age 12 Below)</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        @click="decrement('child')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="guestCounts.child === 0"
+      >-</button>
+      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.child }}</span>
+      <button
+        @click="increment('child')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="totalGuests >= maxGuests"
+      >+</button>
+    </div>
+  </div>
+  <div class="flex items-center justify-between">
+    <div>
+      <span class="font-bold text-black text-base md:text-lg">Senior</span>
+      <span class="block text-xs text-gray-500">(Age 60+)</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        @click="decrement('senior')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="guestCounts.senior === 0"
+      >-</button>
+      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.senior }}</span>
+      <button
+        @click="increment('senior')"
+        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+        :disabled="totalGuests >= maxGuests"
+      >+</button>
+    </div>
+  </div>
+  <div v-if="guestError" class="text-red-600 text-xs mt-2 font-semibold">{{ guestError }}</div>
+</div>
+
+  
+
+                
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="(pkg.included_items && pkg.included_items.length) || (pkg.inclusions && pkg.inclusions.length)">
@@ -377,6 +503,9 @@
 </template>
 
 <script setup lang="ts">
+
+
+import { Head, useForm } from '@inertiajs/vue3';    
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -385,9 +514,10 @@ import LocationIcon from '../components/icons/LocationIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch} from 'vue';
 import { router } from '@inertiajs/vue3';
-
+import axios from 'axios';
+import { defineEmits } from 'vue';
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
@@ -397,12 +527,169 @@ const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
+const emit = defineEmits(['package-type-selected']);
+
+const selectPackageType = (tier: { pax: number }) => {
+  selectedTier.value = tier.pax
+  emit('package-type-selected', tier)
+}
+
+const guestCounts = ref({
+  adult: 0,
+  child: 0,
+  senior: 0,
+});
+
+const minGuests = 1;
+const maxGuests = computed(() => selectedTier.value || 1);
+
+const totalGuests = computed(() =>
+  guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior
+);
+
+const guestError = computed(() => {
+  if (totalGuests.value > maxGuests.value) return `No more than ${maxGuests.value} guests allowed for this package.`;
+  if (totalGuests.value < maxGuests.value) return `Please select ${maxGuests.value} guests for this package.`;
+  return '';
+});
+
+function increment(type: 'adult' | 'child' | 'senior') {
+  if (totalGuests.value < maxGuests.value) {
+    guestCounts.value[type]++;
+  }
+}
+function decrement(type: 'adult' | 'child' | 'senior') {
+  if (guestCounts.value[type] > 0) {
+    guestCounts.value[type]--;
+  }
+}
+
+const availabilityStatusDisplay = computed(() => {
+  if (availabilityStatus.value === 'Available') return 'Good to go!';
+  if (availabilityStatus.value === 'Unavailable') {
+    if (selectedDate.value && blackoutDates.value.includes(selectedDate.value)) {
+      return 'Please select another date.';
+    }
+    if (selectedDate.value && !availableDates.value.includes(selectedDate.value)) {
+      return 'No dates open for booking';
+    }
+    return 'Please select another date.';
+  }
+  if (availabilityStatus.value === 'No available dates') return 'No dates open for booking.';
+  return 'Please select a date.';
+});
+
+const availableDates = ref([
+  '2025-08-20',
+  '2025-08-21',
+  '2025-08-22',
+  '2025-08-25',
+]);
+const blackoutDates = ref([
+  '2025-08-21',
+]);
+const selectedDate = ref<string>('');
+
+const availabilityStatus = computed(() => {
+  if (!availableDates.value.length) return 'No available dates';
+  if (!selectedDate.value) return 'Select a date';
+  if (blackoutDates.value.includes(selectedDate.value)) return 'Unavailable';
+  if (!availableDates.value.includes(selectedDate.value)) return 'Unavailable';
+  return 'Available';
+});
+
+const availabilityStatusClass = computed(() => {
+  switch (availabilityStatus.value) {
+    case 'Available': return 'text-green-500';
+    case 'Unavailable': return 'text-red-500';
+    case 'No available dates': return 'text-gray-400';
+    default: return 'text-gray-500';
+  }
+});
+const availabilityDotClass = computed(() => {
+  switch (availabilityStatus.value) {
+    case 'Available': return 'bg-green-500';
+    case 'Unavailable': return 'bg-red-500';
+    case 'No available dates': return 'bg-gray-400';
+    default: return 'bg-gray-300';
+  }
+});
+
+// Fetch available dates
+async function fetchAvailableDates() {
+  try {
+    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/dates`);
+    if (!res.ok) throw new Error('Failed to fetch available dates');
+    const data = await res.json();
+    availableDates.value = data.data || [];
+  } catch (e) {
+    availableDates.value = [];
+  }
+}
+
+// Fetch blackout dates
+async function fetchBlackoutDates() {
+  try {
+    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/blackout-dates`);
+    if (!res.ok) throw new Error('Failed to fetch blackout dates');
+    const data = await res.json();
+    blackoutDates.value = data.data || [];
+  } catch (e) {
+    blackoutDates.value = [];
+  }
+}
+
+// Call these on mount
+// onMounted(() => {
+//   fetchAvailableDates();
+//   fetchBlackoutDates();
+// });
+
+function validateDate() {
+  if (!selectedDate.value) return;
+  if (blackoutDates.value.includes(selectedDate.value)) {
+    alert('Selected date is a blackout date.');
+    selectedDate.value = '';
+    return;
+  }
+  if (!availableDates.value.includes(selectedDate.value)) {
+    alert('Selected date is not available.');
+    selectedDate.value = '';
+    return;
+  }
+}
+
+onMounted(() => {
+    fetchUser();
+});
+const user = ref(null);
+
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value)
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    }
+};
+
+
+
 
 function handleSearch() {
     if (searchQuery.value.trim()) {
         alert('Searching for: ' + searchQuery.value);
     }
 }
+
+
 
 function parsePricing(pricing: string) {
     if (!pricing) return [];
@@ -502,7 +789,7 @@ async function fetchRecommendations() {
 }
 
 // Package Selection state
-const selectedDate = ref<string>('');
+
 const quantity = ref<number>(1); // default 1 group
 const storedPricingTiers = ref<any[]>([]);
 
@@ -530,8 +817,12 @@ const pricingTiers = computed(() => {
     return tiers;
 });
 
+
+
 // Watch for changes in pricingTiers and set selectedTier
 const selectedTier = ref<number | null>(null);
+
+
 
 // Watch for changes in pricingTiers
 watch(pricingTiers, (newTiers) => {
@@ -540,6 +831,15 @@ watch(pricingTiers, (newTiers) => {
         console.log('Selected tier set to:', selectedTier.value);
     }
 }, { immediate: true });
+
+watch(selectedTier, (newTier) => {
+  if (totalGuests.value > (newTier || 0)) {
+    guestCounts.value.adult = 0;
+    guestCounts.value.child = 0;
+    guestCounts.value.senior = 0;
+  }
+});
+
 
 const totalPrice = computed(() => {
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
@@ -600,7 +900,19 @@ function getInitials(name: string) {
 }
 
 function navigateToBooking() {
-    router.visit(`/packages/${props.id}/book`);
+  if (
+    !selectedDate.value ||
+    availabilityStatus.value !== 'Available' ||
+    !selectedTier.value
+  ) {
+    alert('Please select a valid date and package type before booking.');
+    return;
+  }
+router.visit(route('packages.book', { 
+    id: pkg.value.id, 
+    date: selectedDate.value, 
+    pax: selectedTier.value 
+}));
 }
 
 onMounted(async () => {

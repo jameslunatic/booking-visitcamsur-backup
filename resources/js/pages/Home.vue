@@ -1,5 +1,6 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
+        <Head title="Visit CamSur" />
         <AppHeader :user="user"/>
         <CategoryIcons />
 
@@ -265,6 +266,8 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
 import axios from 'axios';
+import { Head, useForm } from '@inertiajs/vue3';
+
 
 // Heroicons SVG components for categories
 const categories = [

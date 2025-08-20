@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Head, useForm } from '@inertiajs/vue3';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import { onMounted, onUnmounted, ref } from 'vue';
@@ -29,6 +30,7 @@ const fetchUser = async () => {
 
 <template>
   <div class="bg-white">
+    <Head title="Help Center - Visit CamSur" />
   <AppHeader :user="user"/>
   <div class="flex min-h-screen flex-col bg-white px-4 py-8 md:px-16">
     <div class="max-w-3xl mx-auto py-12 px-6">
