@@ -89,7 +89,7 @@
             </div>
 
             <!-- comments -->
-             <Comments :id="pkg.id" :type="'article'" />
+            <Comments :id="pkg.id" :type="'article'" :user="user ?? {}" />
         </div>
         <AppFooter />
     </div>

@@ -199,7 +199,7 @@
             </div>
 
             <!-- Comments Section For Destination-->
-            <Comments :id="pkg.id" :type="'destination'" />
+            <Comments :id="pkg.id" :type="'destination'" :user="user ?? {}" />
         </div>
         <AppFooter />
     </div>

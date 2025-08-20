@@ -1,4 +1,4 @@
-<script setup lang="ts">
+ddddddd<script setup lang="ts">
 import { computed, ref, onMounted } from 'vue';
 
 const reviews = ref<any[]>([]);

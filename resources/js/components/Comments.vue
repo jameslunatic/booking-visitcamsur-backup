@@ -22,21 +22,59 @@ const props = defineProps({
   id: {
     type: String,
     default: ""
-}
+},
+user: {
+    type: Object,
+    default: {},
+},
 })
 
 // TODO: create real submitComment logic
-function submitComment() {
+async function submitComment() {
     if (!newComment.value.trim()) return;
     submitting.value = true;
     submitError.value = '';
 
-    // Simulate API call
-    setTimeout(() => {
-        alert(`Comment posted! ${newComment.value}`);
+    try {
+        const res = await fetch(`https://admin.visitcamsur.com/api/comments`, {
+            body: JSON.stringify({
+                "content": newComment.value,
+                "type": props.type,
+                "id": props.id,
+            }),
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+        });
+        if (!res.ok) throw new Error('Failed post comment');
+        const data = await res.json();
+        comments.value.push(data.data);
+    } catch (e: any) {
+        submitError.value = e.message || 'Error posting comment';
+    } finally {
         newComment.value = '';
         submitting.value = false;
-    }, 1000);
+    }
+}
+
+async function deleteComment(idx: number, comment: any){
+    if (!confirm("Are you sure you want to delete this comment?")) return;
+    try {
+        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${comment.id}`, {
+            method: 'DELETE',
+            headers: {
+                Accept: 'application/json',
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+        });
+        if (!res.ok) throw new Error('Failed to delete comment');
+        comments.value.splice(idx, 1);
+    } catch (e: any) {
+        commentsError.value = e.message || 'Error deleting comment';
+    }   
 }
 
 function formatDate(dateString: string): string {
@@ -66,28 +104,6 @@ async function fetchComments() {
         commentsError.value = e.message || 'Error loading comments';
     } finally {
         loadingComments.value = false;
-        
-        // TODO: temp values for comments
-        // comments.value = [
-        //     {
-        //         id: 1,
-        //         user: {
-        //             first_name: 'John',
-        //             last_name: 'Doe',
-        //         },
-        //         description: 'This is a comment',
-        //         updated_at: new Date().toISOString(),
-        //     },
-        //     {
-        //         id: 2,
-        //         user: {
-        //             first_name: 'Jane',
-        //             last_name: 'Smith',
-        //         },
-        //         description: 'This is another comment',
-        //         updated_at: new Date().toISOString(),
-        //     },
-        // ];
     }
 }
 
@@ -164,8 +180,9 @@ function onImageError(event: Event) {
             <div v-for="(comment, idx) in comments" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
                 <!-- Avatar -->
                 <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
-                    <!-- TODO: there is no avatar in the response format of /comments -->
-                    <span v-if="comment.avatar"> <img :src="comment.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
+                    <span v-if="comment.avatar">
+                        <img :src="comment.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" />
+                    </span>
                     <span v-else>{{ getInitials(comment.user.name) }}</span>
                 </div>
                 <div class="flex-1">
@@ -174,6 +191,16 @@ function onImageError(event: Event) {
                         <span class="text-xs text-gray-400">{{ formatDate(comment.updated_at) }}</span>
                     </div>
                     <div class="text-gray-700 text-xs md:text-sm">{{ comment.content }}</div>
+                </div>
+                <!-- Delete button if current user is the commenter -->
+                <div v-if="props.user && comment.user && props.user.id === comment.user.id" class="flex items-start">
+                    <button
+                        @click="deleteComment(idx, comment)"
+                        class="text-red-500 hover:text-red-700 text-xs md:text-sm px-2 py-1 rounded border border-red-200 bg-red-50"
+                        title="Delete comment"
+                    >
+                        Delete
+                    </button>
                 </div>
             </div>
         </div>
