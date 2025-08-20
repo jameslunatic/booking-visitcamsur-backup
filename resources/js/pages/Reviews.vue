@@ -58,7 +58,7 @@
                             <img
                                 v-for="(img, idx) in pkg.images"
                                 :key="idx"
-                                :src="img.full_url || img.url"
+                                :src="getImageUrl(img)"
                                 alt="Review Image"
                                 class="w-20 h-20 object-cover rounded-lg border"
                             />
@@ -86,6 +86,13 @@ const reviewsError = ref('');
 const currentPage = ref(1);
 const lastPage = ref(1);
 const searchQuery = ref('');
+
+function getImageUrl(img: any) {
+    if (!img) return '/images/logo_blue.png';
+    if (img.full_url) return img.full_url;
+    if (img.url) return img.url;
+    return '/images/logo_blue.png';
+}
 
 const filteredReviews = computed(() => {
     const keywords = searchQuery.value
