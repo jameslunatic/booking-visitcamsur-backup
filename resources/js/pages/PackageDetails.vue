@@ -238,6 +238,15 @@
 
 
   <!-- Age Selection -->
+  <div class="mb-2 text-sm text-gray-700">
+      <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1 md:my-2">
+      Age Selection
+    </h2>
+  Selected: <span class="font-bold text-blue-700">
+    {{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}
+  </span>
+  <span v-if="selectedTier">| Max guests: {{ maxGuests }}</span>
+</div>
 <div class="flex flex-col gap-4 p-6 rounded-xl shadow-lg bg-white border border-blue-100">
   <div class="flex items-center justify-between">
     <div>
@@ -813,18 +822,7 @@ const pricingTiers = computed(() => {
 // Watch for changes in pricingTiers and set selectedTier
 const selectedTier = ref<number | null>(null);
 
-watch(
-  () => totalGuests.value,
-  (newTotal) => {
-    // Find the closest matching tier for the current guest count
-    const tier = pricingTiers.value.find(t => t.pax === newTotal);
-    if (tier) {
-      selectedTier.value = tier.pax;
-    } else {
-      selectedTier.value = null; // or handle as needed
-    }
-  }
-);
+
 
 // Watch for changes in pricingTiers
 watch(pricingTiers, (newTiers) => {
