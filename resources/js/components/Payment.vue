@@ -152,13 +152,17 @@
 </div>
         </template>
       </section>
-      <footer class="vc-modal-card-foot">
-        <button v-if="step > 1 && step < 3" class="vc-btn vc-btn-secondary" @click="goBack">Back</button>
-        <button v-if="step === 1" class="vc-btn vc-btn-secondary" @click="closeModal">Close</button>
-        <button v-if="step === 1" class="vc-btn vc-btn-primary" @click="goNext">Next</button>
-        <button v-if="step === 2" class="vc-btn vc-btn-success" @click="confirmReceipt">Complete Payment</button>
-        <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="closeModal">Close</button>
-      </footer>
+<footer class="vc-modal-card-foot">
+  <button v-if="step === 1" class="vc-btn vc-btn-secondary" @click="closeModal">Close</button>
+  <button v-if="step === 1" class="vc-btn vc-btn-primary" @click="goNext">Next</button>
+    <button v-if="step === 2" class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
+  <button v-if="step === 2" class="vc-btn vc-btn-success" style="width:100%;" @click="confirmReceipt">
+
+    Complete Payment
+  </button>
+
+  <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="closeModal">Close</button>
+</footer>
     </div>
   </div>
 </template>

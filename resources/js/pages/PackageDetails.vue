@@ -317,7 +317,7 @@
                         <div class="mb-3 md:mb-4 font-semibold text-gray-900 text-base md:text-lg">Includes</div>
                         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                             <li
-                                v-for="inc in pkg.included_items && pkg.included_items.length ? pkg.included_items : pkg.inclusions"
+                                v-for="inc in pkg.value?.included_items ?? []"
                                 :key="inc.id"
                                 class="flex items-center gap-3 bg-gray-50 rounded-lg px-3 py-2 shadow-sm"
                             >
@@ -519,8 +519,7 @@ import { router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { defineEmits } from 'vue';
 const props = defineProps<{ id: string; fallback?: any }>();
-const pkg = ref<any | null>(props.fallback || null);
-const loading = ref(true);
+const pkg = ref<any | null>(props.fallback || null);const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);
 const showFullDescription = ref(false);
@@ -528,6 +527,10 @@ const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const emit = defineEmits(['package-type-selected']);
+
+
+
+
 
 const selectPackageType = (tier: { pax: number }) => {
   selectedTier.value = tier.pax
@@ -900,19 +903,20 @@ function getInitials(name: string) {
 }
 
 function navigateToBooking() {
-  if (
-    !selectedDate.value ||
-    availabilityStatus.value !== 'Available' ||
-    !selectedTier.value
-  ) {
+  if (!selectedDate.value || !selectedTier.value) {
     alert('Please select a valid date and package type before booking.');
     return;
   }
-router.visit(route('packages.book', { 
-    id: pkg.value.id, 
-    date: selectedDate.value, 
-    pax: selectedTier.value 
-}));
+  router.visit(route('packages.book', {
+    id: pkg.value?.id,
+    date: selectedDate.value,
+    pax: selectedTier.value,
+    booking_type: pkg.value?.booking_type || 'day_tour',
+    bookable_type: 'TourPackage',
+    adult: guestCounts.value.adult,
+    child: guestCounts.value.child,
+    senior: guestCounts.value.senior
+  }));
 }
 
 onMounted(async () => {
@@ -948,23 +952,25 @@ async function fetchPackageDetails(updateCache = true) {
         }
         // Fallback for missing fields
         if (props.fallback) {
-            if (!pkg.value.itinerary_items && props.fallback.itinerary_items) {
-                pkg.value.itinerary_items = props.fallback.itinerary_items;
-            }
-            if ((!pkg.value.included_items || !pkg.value.included_items.length) && props.fallback.included_items) {
-                pkg.value.included_items = props.fallback.included_items;
-            }
-            if ((!pkg.value.inclusions || !pkg.value.inclusions.length) && props.fallback.inclusions) {
-                pkg.value.inclusions = props.fallback.inclusions;
-            }
-            if (!pkg.value.average_rating && props.fallback.average_rating) {
-                pkg.value.average_rating = props.fallback.average_rating;
-            }
-            if (!pkg.value.total_reviews && props.fallback.total_reviews) {
-                pkg.value.total_reviews = props.fallback.total_reviews;
-            }
+        if (pkg.value && props.fallback) {
+        if (!pkg.value.itinerary_items && props.fallback.itinerary_items) {
+            pkg.value.itinerary_items = props.fallback.itinerary_items;
         }
-        // Pricing tiers will be handled by the watcher
+        if ((!pkg.value.included_items || !pkg.value.included_items.length) && props.fallback.included_items) {
+            pkg.value.included_items = props.fallback.included_items;
+        }
+        if ((!pkg.value.inclusions || !pkg.value.inclusions.length) && props.fallback.inclusions) {
+            pkg.value.inclusions = props.fallback.inclusions;
+        }
+        if (!pkg.value.average_rating && props.fallback.average_rating) {
+            pkg.value.average_rating = props.fallback.average_rating;
+        }
+        if (!pkg.value.total_reviews && props.fallback.total_reviews) {
+            pkg.value.total_reviews = props.fallback.total_reviews;
+        }
+        }
+        }
+                // Pricing tiers will be handled by the watcher
         await fetchRecommendations();
         // Save to cache
         if (updateCache) {
@@ -986,6 +992,9 @@ async function fetchPackageDetails(updateCache = true) {
         loading.value = false;
     }
 }
+
+
+
 </script>
 
 <style scoped></style>

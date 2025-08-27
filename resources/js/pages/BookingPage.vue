@@ -363,7 +363,7 @@
                         </div>
 
                         <button
-                                @click="proceedToPayment"
+                                @click="completeBooking"
                                 class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
                                 >
                                 Proceed to Payment
@@ -412,13 +412,17 @@ function getQueryParam(param: string) {
   const url = new URL(window.location.href);
   return url.searchParams.get(param) || '';
 }
-
-// use the route.visit from PackageDetails.vue & call the getQueryParam function to retrieve the values
-const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
 const bookingDate = computed(() => getQueryParam('date'));
-const bookingStatus = computed(() => getQueryParam('status') || 'Unknown');
-const bookingPackageType = computed(() => getQueryParam('packageType') || '');
+const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
+const bookingType = computed(() => getQueryParam('booking_type') || 'day_tour');
+const bookableType = computed(() => getQueryParam('bookable_type') || 'TourPackage');
+const bookableId = computed(() => getQueryParam('id') || null);
+const guestCounts = ref({
 
+  adult: Number(getQueryParam('adult')) || 0,
+  child: Number(getQueryParam('child')) || 0,
+  senior: Number(getQueryParam('senior')) || 0
+});
 
 
 const props = defineProps<{ id: string; fallback?: any }>();
@@ -746,7 +750,66 @@ onMounted(async () => {
     loading.value = false;
 });
 
+// BookingPage.vue
 
+async function completeBooking() {
+  const payload = {
+    contact_phone: bookingForm.value.contactPerson.mobile_no,
+    booking_source: 'website',
+    booking_type: 'tour_package',
+    bookable_type: 'tour_package',
+    bookable_id: packageData.value?.id,
+    travel_date: bookingForm.value.bookDate,
+    contact_email: bookingForm.value.contactPerson.email,
+    number_of_people: selectedTier.value,
+    number_of_adults: guestCounts.value.adult,
+    number_of_children: guestCounts.value.child,
+    number_of_seniors: guestCounts.value.senior,
+    total_amount: totalPrice.value,
+    discount_amount: 0,
+    final_amount: totalPrice.value,
+    currency: 'PHP',
+    booking_details: {
+      pricing_details: {
+        type: 'tiered',
+        selected_tier: pricingTiers.value.find(t => t.pax === selectedTier.value),
+        tier_pax: selectedTier.value,
+        price_per_person: pricingTiers.value.find(t => t.pax === selectedTier.value)?.price || 0,
+      },
+      guest_info: {
+        fullname: bookingForm.value.guestDetails.fullName,
+        phone: bookingForm.value.guestDetails.mobile_no,
+        first_name: bookingForm.value.guestDetails.first_name,
+        last_name: bookingForm.value.guestDetails.last_name,
+      }
+    },
+    bookable_snapshot: packageData.value || {},
+    selected_pricing_tier: selectedTier.value,
+    customer_details: {
+      travelers: [
+        { name: bookingForm.value.guestDetails.fullName, age: 22 }, // Add age if available
+        // Add more travelers if needed
+      ]
+    },
+    is_batch_booking: 0,
+    group_contact_person: {
+      fullname: contactPersonFullName.value,
+      email: bookingForm.value.contactPerson.email,
+      phone: bookingForm.value.contactPerson.mobile_no,
+    }
+  };
+
+  try {
+    const res = await axios.post('https://admin.visitcamsur.com/api/bookings', payload);
+    if (res.data && res.data.bookingReference) {
+      // Show confirmation, redirect, etc.
+      alert('Booking created! Reference: ' + res.data.bookingReference);
+    }
+  }catch (err) {
+  const errorMsg = err instanceof Error ? err.message : String(err);
+  alert('Booking failed: ' + errorMsg);
+}
+}
 </script>
 
 <style scoped>
