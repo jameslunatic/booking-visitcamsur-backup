@@ -98,7 +98,7 @@
         </template>
         <template v-else-if="step === 3">
           <!-- Receipt Confirmation UI -->
-          <div class="vc-payment-receipt bg-white rounded-xl shadow-lg px-6 py-6 mx-auto max-w-md border border-dashed border-gray-300">
+         <div class="vc-payment-receipt bg-white rounded-xl shadow-lg px-6 py-6 mx-auto max-w-md border border-dashed border-gray-300 max-h-[350px] overflow-y-auto">
 
   <div class="text-center mb-4">
     <span class="text-green-700 font-semibold text-lg">Your adventure is confirmed!</span>
