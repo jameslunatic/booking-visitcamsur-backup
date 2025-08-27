@@ -69,16 +69,7 @@ watch(searchQuery, async (val) => {
 
     }
 
-    if (val.trim()) {
-        // Combine filtered packages and hardcoded suggestions
-        suggestions.value = [
-            ...packageSuggestions,
-            { title: "Suggestion 1", id: "suggestion-1" }
-        ];
-        console.log('Suggestions updated:', props.packages);
-    } else {
-        suggestions.value = [];
-    }
+    suggestions.value = packageSuggestions;
 });
 
 const props = defineProps<{
