@@ -1,20 +1,89 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import axios from 'axios';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import { watch } from 'vue';
+
+const page = usePage()
 
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
 
+// Placeholder for suggestions, replace with actual logic later
+const suggestions = ref<{ title: string, id: string }[]>([]);
+
 function handleSearch() {
-    if (searchQuery.value.trim()) {
-        alert('Searching for: ' + searchQuery.value);
+    if (!searchQuery.value.trim()) return;
+
+    // Check current component/page
+    switch (page.component) {
+        case 'Home':
+            // Home page search logic
+            // e.g., emit event to parent or call API for packages
+            alert('Searching in Home: ' + searchQuery.value);
+            break;
+        case 'Destinations':
+            // Destinations page search logic
+            alert('Searching in Destinations: ' + searchQuery.value);
+            break;
+        case 'Articles':
+            // Articles page search logic
+            alert('Searching in Articles: ' + searchQuery.value);
+            break;
+        default:
+            alert('Searching in Other: ' + searchQuery.value);
+            break;
     }
 }
 
+// Watch searchQuery and update suggestions (UI only, placeholder logic)
+watch(searchQuery, async (val) => {
+    let items = [];
+
+    // fetch from api all objects to query
+    try {
+        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch tour packages');
+        const data = await res.json();
+        items = Array.isArray(data.data) ? data.data : data;
+    } catch (error) {
+        console.error('Error fetching tour packages:', error);
+    }
+
+    //filter by the search parameter
+    const keywords = val.toLowerCase().split(' ').filter(Boolean);
+
+    let packageSuggestions: { title: string, id: string }[] = [];
+    if (Array.isArray(items) && keywords.length > 0) {
+        packageSuggestions = items
+            .filter(pkg => {
+                const haystack = (pkg.title?.toLowerCase() || '') + ' ' + (pkg.description?.toLowerCase() || '');
+                return keywords.every(kw => haystack.includes(kw));
+            })
+            .map(pkg => ({ title: pkg.title, id: pkg.id }));
+
+    }
+
+    if (val.trim()) {
+        // Combine filtered packages and hardcoded suggestions
+        suggestions.value = [
+            ...packageSuggestions,
+            { title: "Suggestion 1", id: "suggestion-1" }
+        ];
+        console.log('Suggestions updated:', props.packages);
+    } else {
+        suggestions.value = [];
+    }
+});
+
 const props = defineProps<{
     user: any;
+    packages?: any[];
 }>();
 
 console.log(props.user)
@@ -66,6 +135,26 @@ function toggleMobileMenu() {
                             />
                         </svg>
                     </button>
+                    <!-- Suggestions Dropdown (Desktop) -->
+                    <div
+                        v-if="suggestions.length && searchQuery"
+                        class="absolute left-0 top-full mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-20"
+                    >
+                        <ul>
+                            <li
+                                v-for="(suggestion, idx) in suggestions"
+                                :key="idx"
+                                class="px-0 py-0"
+                            >
+                                <Link
+                                    :href="route('packages.show', suggestion.id)"
+                                    class="block px-4 py-2 hover:bg-blue-50 cursor-pointer text-sm text-black"
+                                >
+                                    {{ suggestion.title }}
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
@@ -158,6 +247,27 @@ function toggleMobileMenu() {
                             />
                         </svg>
                     </button>
+                    <!-- TODO: modify mobile to have similar behaviour -->
+                    <!-- Suggestions Dropdown (Mobile) -->
+                    <div
+                        v-if="suggestions.length && searchQuery"
+                        class="absolute left-0 top-full mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-20"
+                    >
+                        <ul>
+                            <li
+                                v-for="(suggestion, idx) in suggestions"
+                                :key="idx"
+                                class="px-0 py-0"
+                            >
+                                <Link
+                                    :href="'#'"
+                                    class="block px-4 py-2 hover:bg-blue-50 cursor-pointer text-sm text-black"
+                                >
+                                    {{ suggestion.title }}
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
