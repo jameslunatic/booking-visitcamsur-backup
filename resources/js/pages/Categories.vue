@@ -18,6 +18,7 @@ import Hotspring from './Categories/Hotspring.vue';
 import TourPackages from './Categories/TourPackages.vue';
 import More from './Categories/More.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import WhatToDo from './Categories/What-to-do.vue';
 
 
 const props = defineProps<{
@@ -35,6 +36,7 @@ const loadCategory = async () => {
 const slugMap: Record<string,string> = {
   experiences: "Experiences",
   "tour-package": "Tour Packages",
+  "what-to-do": "What to do",
   destination: "Destinations",
   hotels: "Hotels",
   foods: "Iconic Foods",
@@ -49,6 +51,7 @@ const slugMap: Record<string,string> = {
 
 const breadcrumbItems = computed(() => [
   { title: "Experiences", href: "/experiences" },
+  { title: "What to do", href: "/what-to-do" },
   { title: slugMap[props.slug] || "Details", href: "#" }
 ])
 
@@ -94,6 +97,7 @@ const fetchUser = async () => {
       <Breadcrumbs :breadcrumbs="breadcrumbItems" class="flex min-w-screen ml-4 mt-5" />
     </div>
     <component :is="props.slug === 'experiences' ? Experiences
+               : props.slug === 'what-to-do' ? WhatToDo 
                : props.slug === 'tour-package' ? TourPackages
                : props.slug === 'destination' ? Destinations
                : props.slug === 'hotels' ? Hotels

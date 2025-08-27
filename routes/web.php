@@ -3,7 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 $pages = [
-        'tour-package' => 'TourPackage',
+        'tour-package' => 'TourPackages',
+        'what-to-do' => 'WhatToDo',
         'experiences' => 'Experiences',
         'destination' => 'Destinations',
         'hotels' => 'Hotels',
