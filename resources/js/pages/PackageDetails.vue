@@ -1,13 +1,14 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-          <Head :key="props.fallback.id" :title="props.fallback.title" />
-           <AppHeader :user="user"/>
+        <!-- <Head :key="props.fallback?.id || props.id" :title="props.fallback?.title || 'Package Details'" /> -->
+        <AppHeader :user="user"/>
         <CategoryIcons />
 
         <main class="flex-1">
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-            <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+            <div v-else>
+            <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
                 <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                 <!-- Title -->
@@ -495,6 +496,7 @@
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
         </main>
 
