@@ -37,40 +37,29 @@
           <!-- Payment Method UI (your current code) -->
           
 
-             <!-- Tour Package Summary -->
+             <!-- Tour Package Details -->
 
     
           <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
           <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
-
-          
           <div class="vc-payment-details">
-      
-      <div>
-        <span class="font-medium text-gray-600">Package:</span>
-        <span class="text-gray-900">{{ packageName }}</span>
-      </div>
-   
-      <!-- Tour Package Summary -->
-      <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
-    <div><span class="font-medium text-gray-600">Location:</span> {{ location }}</div>
-    <div><span class="font-medium text-gray-600">Date:</span> {{ date }}</div>
-    <div><span class="font-medium text-gray-600">Time:</span> {{ time }}</div>
-    <div><span class="font-medium text-gray-600">Lead Guest:</span> {{ leadGuest }}</div>
-    <div><span class="font-medium text-gray-600">Email:</span> {{ email }}</div>
-    <div><span class="font-medium text-gray-600">Contact:</span> {{ contact }}</div>
-    <div><span class="font-medium text-gray-600">Description:</span> {{ description }}</div>
-    <div><span class="font-medium text-gray-600">Pax:</span> {{ pax }}</div>
-    <!-- In your template, inside the payment details section where you show the amount: -->
-    <div>
-      <span class="font-medium text-gray-600">Amount:</span>
-      <span class="text-blue-700 font-bold text-lg">
-        ₱{{ amount.toLocaleString() }}
-        <span v-if="pax >= 2 && pax <= 6" class="font-bold text-base text-gray-500 ml-1" style="margin-left:0px;">each person</span>
-      </span>
-    </div>
-    </div>
 
+      <!-- Tour Package Summary -->
+   <div class="vc-payment-details bg-gray-50 rounded-lg p-4 order-dashed border border-dashed border-gray-300">
+      <div class="font-medium text-gray-700 mb-2">Tour Package Summary</div>
+      <div class="flex flex-col gap-1 text-sm text-gray-600">
+        <div><strong>Package:</strong> {{ packageName }}</div>
+        <div><strong>Location:</strong> {{ location }}</div>
+        <div><strong>Date:</strong> {{ date }}</div>
+        <div><strong>Time:</strong> {{ time }}</div>
+        <div><strong>Pax:</strong> {{ pax }}</div>
+        <div>
+          <strong>Amount:</strong>
+          <span class="text-green-700 font-bold">₱{{ amount.toLocaleString() }}</span>
+          <span v-if="pax >= 2 && pax <= 6" class="text-xs text-gray-500 ml-1">each person</span>
+        </div>
+      </div>
+    </div>
   </div>
         </template>
         <template v-else-if="step === 2">
@@ -81,17 +70,31 @@
             <path d="M24 14V30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
             <circle cx="24" cy="34" r="2" fill="#fff"/>
           </svg>
-          <div class="vc-payment-details">
-            <div>
-              <span class="font-medium text-gray-600">Transaction ID:</span>
-              <span class="text-gray-900">{{ transactionId }}</span>
+                           
+             
+                 <div class="vc-payment-details bg-gray-50 rounded-lg p-4 border border-dashed border-gray-300 ">
+            <div class="flex justify-center text-center font-medium text-gray-900 text-2xl mb-2">
+              Tour Package Summary
             </div>
-            <div>
-              <span class="font-medium text-gray-600">Amount:</span> <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
-              <span v-if="pax >= 2 && pax <= 6" class="font-bold text-base text-gray-500 ml-1" style="margin-left:4px;">each person</span>
-            </div>
-            <div><span class="font-medium text-gray-600">Pax:</span> {{ pax }}</div>
-          </div>
+  
+     
+                  <div class="text-xl font-semibold text-gray-800 divide-y divide-dashed divide-gray-300">
+
+                    
+                   <div class="py-3 flex justify-between">
+                  <span class="font-medium text-gray-600">Transaction ID:</span>
+                  <span class="text-gray-900">{{ transactionId }}</span>
+              </div>
+               <div class="py-1 flex justify-between">
+                    <span class="font-semibold text-gray-900">Amount:</span>
+                    <span>
+                      <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
+                      <span v-if="pax >= 2 && pax <= 6" class="font-bold text-xs text-gray-500 ml-2">each person</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+                
         </template>
         <template v-else-if="step === 3">
           <!-- Receipt Confirmation UI -->
@@ -354,7 +357,7 @@ function confirmReceipt() {
   margin-bottom: 0.5rem;
 }
 .vc-payment-details {
-  margin-top: 1.2rem;
+
   display: flex;
   flex-direction: column;
   gap: 0.3rem;

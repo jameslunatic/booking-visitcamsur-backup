@@ -146,6 +146,7 @@
                                             placeholder=""
                                         />
                                     </div>
+                                       <a v-if="contactErrors.mobile_no" class="text-xs text-red-600 mt-1 block">{{ contactErrors.mobile_no }}</a>
                                 </div>
                                 <div class="flex items-center">
                                     <input
@@ -642,6 +643,7 @@ const lastNameInput = ref<HTMLInputElement | null>(null);
 const emailInput = ref<HTMLInputElement | null>(null);
 const mobileNoInput = ref<HTMLInputElement | null>(null);
 
+
 async function proceedToPayment() {
   // Reset errors
   contactErrors.value = {
@@ -678,11 +680,15 @@ async function proceedToPayment() {
     contactErrors.value.mobile_no = 'Contact number is required.';
     if (!hasError) firstErrorField = 'mobileNoInput';
     hasError = true;
-  } else if (!/^\d+$/.test(contact.mobile_no)) {
+} else if (!/^\d+$/.test(contact.mobile_no)) {
     contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
     if (!hasError) firstErrorField = 'mobileNoInput';
     hasError = true;
-  }
+} else if (contact.mobile_no.length !== 11) {
+    contactErrors.value.mobile_no = 'Contact number must be exactly 11 digits.';
+    if (!hasError) firstErrorField = 'mobileNoInput';
+    hasError = true;
+}
 
   if (hasError) {
     await nextTick();
