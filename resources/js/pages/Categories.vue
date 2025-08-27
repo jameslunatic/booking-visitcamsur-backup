@@ -49,6 +49,11 @@ const slugMap: Record<string,string> = {
   more: "More",
 }
 
+const wtdBreadcrumbs = [
+  { title: "Experiences", href: "/experiences" },
+  { title: "What to do", href: "/what-to-do" },
+]
+
 const breadcrumbItems = computed(() => [
   { title: "Experiences", href: "/experiences" },
   { title: "What to do", href: "/what-to-do" },
@@ -95,6 +100,9 @@ const fetchUser = async () => {
           || props.slug === 'hotspring'" 
     class="container mx-auto max-w-6xl ">
       <Breadcrumbs :breadcrumbs="breadcrumbItems" class="flex min-w-screen ml-4 mt-5" />
+    </div>
+    <div v-else-if="props.slug === 'what-to-do'" class="container mx-auto max-w-6xl ">
+      <Breadcrumbs :breadcrumbs="wtdBreadcrumbs" class="flex min-w-screen ml-4 mt-5" />
     </div>
     <component :is="props.slug === 'experiences' ? Experiences
                : props.slug === 'what-to-do' ? WhatToDo 
