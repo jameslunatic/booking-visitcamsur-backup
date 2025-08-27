@@ -9,12 +9,23 @@ const page = usePage()
 
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
-
-// Placeholder for suggestions, replace with actual logic later
 const suggestions = ref<{ title: string, id: string }[]>([]);
 
+// Track selected suggestion index for keyboard navigation
+const selectedSuggestionIndex = ref(-1);
+
+// TODO: could redirect to a new search page
 function handleSearch() {
     if (!searchQuery.value.trim()) return;
+
+    // If a suggestion is selected, go to its page
+    if (suggestions.value.length && selectedSuggestionIndex.value >= 0) {
+        const selected = suggestions.value[selectedSuggestionIndex.value];
+        if (selected) {
+            window.location.href = route('packages.show', selected.id);
+            return;
+        }
+    }
 
     // Check current component/page
     switch (page.component) {
@@ -36,6 +47,30 @@ function handleSearch() {
             break;
     }
 }
+
+// Keyboard navigation for suggestions
+function handleSearchKeydown(e: KeyboardEvent) {
+    if (!suggestions.value.length) return;
+
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedSuggestionIndex.value = (selectedSuggestionIndex.value + 1) % suggestions.value.length;
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedSuggestionIndex.value = (selectedSuggestionIndex.value - 1 + suggestions.value.length) % suggestions.value.length;
+    } else if (e.key === 'Enter') {
+        if (selectedSuggestionIndex.value >= 0 && suggestions.value[selectedSuggestionIndex.value]) {
+            handleSearch();
+        }
+    } else if (e.key === 'Escape') {
+        selectedSuggestionIndex.value = -1;
+    }
+}
+
+// Reset selected index when suggestions change or searchQuery changes
+watch([suggestions, searchQuery], () => {
+    selectedSuggestionIndex.value = suggestions.value.length ? 0 : -1;
+});
 
 // Watch searchQuery and update suggestions (UI only, placeholder logic)
 watch(searchQuery, async (val) => {
@@ -113,6 +148,7 @@ function toggleMobileMenu() {
                     <input
                         v-model="searchQuery"
                         @keyup.enter="handleSearch"
+                        @keydown="handleSearchKeydown"
                         type="text"
                         placeholder="Search for activities and destinations"
                         class="w-80 lg:w-96 rounded-full border border-gray-200 bg-gray-100 py-1.5 pr-4 pl-10 text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:outline-none"
@@ -140,6 +176,9 @@ function toggleMobileMenu() {
                                 <Link
                                     :href="route('packages.show', suggestion.id)"
                                     class="block px-4 py-2 hover:bg-blue-50 cursor-pointer text-sm text-black"
+                                    :class="{ 'bg-blue-100': idx === selectedSuggestionIndex }"
+                                    @mouseenter="selectedSuggestionIndex = idx"
+                                    @mouseleave="selectedSuggestionIndex = -1"
                                 >
                                     {{ suggestion.title }}
                                 </Link>
@@ -225,6 +264,7 @@ function toggleMobileMenu() {
                     <input
                         v-model="searchQuery"
                         @keyup.enter="handleSearch"
+                        @keydown="handleSearchKeydown"
                         type="text"
                         placeholder="Search for activities and destinations"
                         class="w-full rounded-full border border-gray-200 bg-gray-100 py-2 pr-4 pl-10 text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:outline-none"
@@ -251,8 +291,11 @@ function toggleMobileMenu() {
                                 class="px-0 py-0"
                             >
                                 <Link
-                                    :href="'#'"
+                                    :href="route('packages.show', suggestion.id)"
                                     class="block px-4 py-2 hover:bg-blue-50 cursor-pointer text-sm text-black"
+                                    :class="{ 'bg-blue-100': idx === selectedSuggestionIndex }"
+                                    @mouseenter="selectedSuggestionIndex = idx"
+                                    @mouseleave="selectedSuggestionIndex = -1"
                                 >
                                     {{ suggestion.title }}
                                 </Link>
