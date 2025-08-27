@@ -4,6 +4,9 @@ import HeartIcon from '@/components/icons/HeartIcon.vue';
 import CommentIcon from '@/components/icons/CommentIcon.vue';
 import ShareIcon from '@/components/icons/ShareIcon.vue';
 import Card from '@/components/ui/card/Card.vue'
+import CardContent from '@/components/ui/card/CardContent.vue';
+import CardTitle from '@/components/ui/card/CardTitle.vue';
+import CardDescription from '@/components/ui/card/CardDescription.vue';
 const props = defineProps<{
     categoryData: any
 }>();
@@ -23,39 +26,40 @@ const activities = computed(() => {
                     <p class="text-xs md:text-sm text-gray-500">From relaxing at the pristine beaches to extreme sports</p>
                 </div>
             </div>
-            <div v-for="item in activities" class="mt-5">
-                <Card class="hover:shadow-lg">
-                    <CardContent>
-                        <img 
-                        v-if="item.images && item.images.length" 
-                        :src="item.images[0]?.full_url" 
-                        :alt="item.images[0].filename" 
-                        @error="(event) => {
-                            const target = event.target as HTMLImageElement;
-                            if (target) target.src = '/images/logo_blue.png';
-                        }"
-                        class="w-full rounded-t-xl h-90 object-cover"
-                        />
-                        
-                    </CardContent>
-                    <CardTitle class="mx-5">
-                        <h1>{{ item.title }}</h1>
-                    </CardTitle>
-                    <CardDescription class="mx-5 mb-5">
-                        <p>{{ item.description }}</p>
-                        <div class="mt-3 flex items-center gap-2 text-xs">
-                            <HeartIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
-                            <span class="text-gray-500">{{ item.likes_count || '0' }}</span>
-                            <span class="text-gray-400">|</span>
-                            <CommentIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
-                            <span class="text-gray-500">{{ item.comments_count || '0' }}</span>
-                            <span class="text-gray-400">|</span>
-                            <ShareIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
-                            <span class="text-gray-500">{{ item.share_count || '0' }}</span>
-                        </div>
-                    </CardDescription>
-                        
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div v-for="item in activities" :key="item.id">
+                    <Card class="hover:shadow-lg">
+                        <CardContent>
+                            <img 
+                            v-if="item.images && item.images.length" 
+                            :src="item.images[0]?.full_url" 
+                            :alt="item.images[0].filename" 
+                            @error="(event) => {
+                                const target = event.target as HTMLImageElement;
+                                if (target) target.src = '/images/logo_blue.png';
+                            }"
+                            class="w-full rounded-t-xl h-90 object-cover"
+                            />
+                            
+                        </CardContent>
+                        <CardTitle class="mx-5">
+                            <h1>{{ item.title }}</h1>
+                        </CardTitle>
+                        <CardDescription class="mx-5 mb-5">
+                            <p class="truncate">{{ item.description }}</p>
+                            <div class="mt-3 flex items-center gap-2 text-xs">
+                                <HeartIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ item.likes_count || '0' }}</span>
+                                <span class="text-gray-400">|</span>
+                                <CommentIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ item.comments_count || '0' }}</span>
+                                <span class="text-gray-400">|</span>
+                                <ShareIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                <span class="text-gray-500">{{ item.share_count || '0' }}</span>
+                            </div>
+                        </CardDescription>
                     </Card>
+                </div>
             </div>
     </section>
 </div>
