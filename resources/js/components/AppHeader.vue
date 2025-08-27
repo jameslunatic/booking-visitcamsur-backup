@@ -97,7 +97,7 @@ watch(searchQuery, async (val) => {
     if (Array.isArray(items) && keywords.length > 0) {
         packageSuggestions = items
             .filter(pkg => {
-                const haystack = (pkg.title?.toLowerCase() || '') + ' ' + (pkg.description?.toLowerCase() || '');
+                const haystack = (pkg.title?.toLowerCase() || '') + ' ' + (pkg.description?.toLowerCase() || '' )  + ' ' + (pkg.activity?.toLowerCase() || '' );
                 return keywords.every(kw => haystack.includes(kw));
             })
             .map(pkg => ({ title: pkg.title, id: pkg.id }));
