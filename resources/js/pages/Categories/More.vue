@@ -20,7 +20,7 @@ defineOptions({
               <div>
                 <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#9234ed] to-[#c4298c] mb-3">Shop it Like its Hot</h1>
               </div>
-              <div class="text-gray-500 text-lg">
+              <div class="text-gray-600 text-lg">
                 <h3>From Markets to Malls</h3>
                 <h3>CamSur's got it all</h3>
               </div>
@@ -47,7 +47,7 @@ defineOptions({
               <div>
                 <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#9234ed] to-[#c4298c] mb-3">Catch the Latest Blockbusters</h1>
               </div>
-              <div class="text-gray-500 text-lg">
+              <div class="text-gray-600 text-lg">
                 <h3>CamSur's cinemas bring the magic to life.</h3>
               </div>
             </div>
@@ -73,7 +73,7 @@ defineOptions({
               <div>
                 <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#9234ed] to-[#c4298c] mb-3">Discover Devotion</h1>
               </div>
-              <div class="text-gray-500 text-lg">
+              <div class="text-gray-600 text-lg">
                 <h3>Scroll Through Sacred</h3>
                 <h3>Discover the Divine</h3>
               </div>
@@ -99,7 +99,7 @@ defineOptions({
               <div>
                 <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#9234ed] to-[#c4298c] mb-3">Revisit History</h1>
               </div>
-              <div class="text-gray-500 text-lg">
+              <div class="text-gray-600 text-lg">
                 <h3>Immerse yourself in the rich cultural heritage of Camarines Sur.</h3>
                 <h3>Experience the stories, traditions, and landmarks that define our identity.</h3>
               </div>

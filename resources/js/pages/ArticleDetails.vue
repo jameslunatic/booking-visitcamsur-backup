@@ -162,6 +162,12 @@ function onImageError(event: Event) {
     if (t) t.src = '/images/logo_blue.png';
 }
 
+const wtdBreadcrumbs = [
+    { title: 'Experiences', href: '/experiences' },
+    { title: 'What to do', href: '/what-to-do' },
+    { title: pkg.value?.title || 'Article Details', href: '#' }
+];
+
 const breadcrumbItems = computed(() => [
     { title: 'Experiences', href: '/experiences' },
     { title: pkg.value?.title || 'Article Details', href: '#' }

@@ -56,7 +56,6 @@ const wtdBreadcrumbs = [
 
 const breadcrumbItems = computed(() => [
   { title: "Experiences", href: "/experiences" },
-  { title: "What to do", href: "/what-to-do" },
   { title: slugMap[props.slug] || "Details", href: "#" }
 ])
 

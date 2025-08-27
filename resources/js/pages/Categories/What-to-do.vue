@@ -7,6 +7,7 @@ import Card from '@/components/ui/card/Card.vue'
 import CardContent from '@/components/ui/card/CardContent.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
 import CardDescription from '@/components/ui/card/CardDescription.vue';
+import { Link } from '@inertiajs/vue3';
 const props = defineProps<{
     categoryData: any
 }>();
@@ -29,19 +30,22 @@ const activities = computed(() => {
             <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 <div v-for="item in activities" :key="item.id">
                     <Card class="hover:shadow-lg">
-                        <CardContent>
-                            <img 
-                            v-if="item.images && item.images.length" 
-                            :src="item.images[0]?.full_url" 
-                            :alt="item.images[0].filename" 
-                            @error="(event) => {
-                                const target = event.target as HTMLImageElement;
-                                if (target) target.src = '/images/logo_blue.png';
-                            }"
-                            class="w-full rounded-t-xl h-90 object-cover"
-                            />
-                            
-                        </CardContent>
+                        <Link :href="route('articles.show', item.id)" :data="{ fallback: item }">
+                            <CardContent>
+                                <img 
+                                v-if="item.images && item.images.length" 
+                                :src="item.images[0]?.full_url" 
+                                :alt="item.images[0].filename"
+                                :onclick="route('articles.show', item.id)" 
+                                @error="(event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }"
+                                class="w-full rounded-t-xl h-50 object-cover"
+                                />
+                                
+                            </CardContent>
+                        </Link>
                         <CardTitle class="mx-5">
                             <h1>{{ item.title }}</h1>
                         </CardTitle>
