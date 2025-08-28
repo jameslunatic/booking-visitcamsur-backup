@@ -58,7 +58,7 @@
                                     </div>
                          
                                     <div class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow">
-                                        <span>{{ formatDate(bookingDate) }}</span>
+                                        <span class="text-gray-700">{{ formatDate(bookingDate) }}</span>
                                         </div>
                                 </div>
                             </div>
@@ -69,7 +69,7 @@
                       <div class="relative">
                          <select
                                     v-model="selectedTier"
-                                    class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow"
+                                    class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow text-gray-700"
                                     disabled
                                     >
                                     <option v-for="tier in pricingTiers" :key="tier.pax" :value="tier.pax">
@@ -225,18 +225,33 @@
                                 <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
                                 <span class="text-sm font-medium text-gray-400 md:text-base">{{ formatDate(bookingForm.bookDate) }}</span>
                             </div>
-                                            <div class="flex justify-between">
-                            <span class="text-sm text-gray-600 md:text-base">Time:</span>
-                            <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600 md:text-base">Time:</span>
+                                <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
+                            </div>
 
-                        </div>
+                            <!-- Number of Guests Section -->
+                            <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Adults:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.adult }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Children:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.child }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Seniors:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.senior }}</span>
+                                </div>
+                            </div>
 
                             <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Lead Guest:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ contactPersonFullName || 'Dela Cruz, Juanito' }}
-                                            </span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ contactPersonFullName || 'Dela Cruz, Juanito' }}
+                                    </span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Email:</span>
@@ -263,7 +278,7 @@
                                 </div>
                                 <div class="flex justify-between text-base font-bold text-blue-600 md:text-lg">
                                     <span>Total Amount:</span>
-                                  <span>₱ {{ totalPrice.toLocaleString() }}</span>
+                                    <span>₱ {{ totalPrice.toLocaleString() }}</span>
                                 </div>
                             </div>
                         </div>
@@ -762,10 +777,9 @@ async function completeBooking() {
     travel_date: bookingForm.value.bookDate,
     contact_email: bookingForm.value.contactPerson.email,
     number_of_people: selectedTier.value,
-    // TODO: GET GUEST COUNTS FROM QUERY PARAMS OR FORM guestCounts.value.adult,
-    number_of_adults:2,
-    number_of_children: 0,
-    number_of_seniors: 0,
+    number_of_adults: guestCounts.value.adult,
+    number_of_children: guestCounts.value.child,
+    number_of_seniors: guestCounts.value.senior,
     total_amount: totalPrice.value,
     discount_amount: 0,
     final_amount: totalPrice.value,
