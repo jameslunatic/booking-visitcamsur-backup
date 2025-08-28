@@ -1,20 +1,22 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Visit CamSur" />
-        <AppHeader :user="user"/>
+        <AppHeader :user="user" />
         <CategoryIcons />
 
         <!-- Hero Banner -->
-        <section class="container mx-auto mt-4 md:mt-6 max-w-6xl px-4">
-            <div class="relative flex h-80 md:h-[500px] items-center overflow-hidden rounded-xl md:rounded-2xl bg-gray-200">
+        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+            <div class="relative flex h-80 items-center overflow-hidden rounded-xl bg-gray-200 md:h-[500px] md:rounded-2xl">
                 <img
                     src="/images/banners/Banner.jpg"
                     alt="Camsur Landscape"
                     class="absolute inset-0 h-full w-full object-cover"
-                    @error="(event) => {
-                        const target = event.target as HTMLImageElement;
-                        if (target) target.src = '/images/logo_blue.png';
-                    }"
+                    @error="
+                        (event) => {
+                            const target = event.target as HTMLImageElement;
+                            if (target) target.src = '/images/logo_blue.png';
+                        }
+                    "
                 />
                 <div class="relative z-10 flex h-full w-full items-center justify-center px-4 md:px-8">
                     <!-- Mobile: Logo on top, text below -->
@@ -24,10 +26,12 @@
                                 src="/images/logo_white.png"
                                 alt="Visit CamSur Logo"
                                 class="h-20 w-auto drop-shadow-lg"
-                                @error="(event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }"
+                                @error="
+                                    (event) => {
+                                        const target = event.target as HTMLImageElement;
+                                        if (target) target.src = '/images/logo_blue.png';
+                                    }
+                                "
                             />
                         </div>
                         <div class="max-w-lg text-center text-white">
@@ -39,10 +43,10 @@
                     </div>
 
                     <!-- Desktop: Text on left, logo on right -->
-                    <div class="hidden md:flex w-full items-center justify-between">
-                        <div class="max-w-lg text-white ml-8 lg:ml-12">
-                            <h1 class="mb-2 text-3xl lg:text-4xl font-bold drop-shadow-lg">Welcome to Camsur!</h1>
-                            <p class="text-lg lg:text-xl font-medium drop-shadow-lg">
+                    <div class="hidden w-full items-center justify-between md:flex">
+                        <div class="ml-8 max-w-lg text-white lg:ml-12">
+                            <h1 class="mb-2 text-3xl font-bold drop-shadow-lg lg:text-4xl">Welcome to Camsur!</h1>
+                            <p class="text-lg font-medium drop-shadow-lg lg:text-xl">
                                 Discover the beauty of Camsur from pristine beaches to thrilling adventures
                             </p>
                         </div>
@@ -50,11 +54,13 @@
                             <img
                                 src="/images/logo_white.png"
                                 alt="Visit CamSur Logo"
-                                class="h-40 lg:h-48 w-auto drop-shadow-lg"
-                                @error="(event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }"
+                                class="h-40 w-auto drop-shadow-lg lg:h-48"
+                                @error="
+                                    (event) => {
+                                        const target = event.target as HTMLImageElement;
+                                        if (target) target.src = '/images/logo_blue.png';
+                                    }
+                                "
                             />
                         </div>
                     </div>
@@ -64,73 +70,84 @@
         </section>
 
         <!-- Feature Cards -->
-        <section class="container mx-auto mt-4 md:mt-6 flex max-w-6xl flex-col gap-3 md:gap-4 px-4 md:flex-row">
+        <section class="container mx-auto mt-4 flex max-w-6xl flex-col gap-3 px-4 md:mt-6 md:flex-row md:gap-4">
             <!-- CWC Card -->
-            <div class="feature-card relative mb-3 md:mb-0 flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
+            <div
+                class="feature-card relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
+                style="aspect-ratio: 16/9"
+            >
                 <transition name="fade">
-                <img
-                    :key="cwcIndex"
-                    :src="cwcImages[cwcIndex]"
-                    alt="CWC Wakepark"
-                    class="feature-card-img"
-                    @error="(event) => {
-                        const target = event.target as HTMLImageElement;
-                        if (target) target.src = '/images/logo_blue.png';
-                    }"
-                />
+                    <img
+                        :key="cwcIndex"
+                        :src="cwcImages[cwcIndex]"
+                        alt="CWC Wakepark"
+                        class="feature-card-img"
+                        @error="
+                            (event) => {
+                                const target = event.target as HTMLImageElement;
+                                if (target) target.src = '/images/logo_blue.png';
+                            }
+                        "
+                    />
                 </transition>
             </div>
             <!-- Pili Grove Card -->
             <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
                 <transition name="fade">
-                <img
-                    :key="piliGroveIndex"
-                    :src="piliGroveImages[piliGroveIndex]"
-                    alt="Pili Grove Golf"
-                    class="feature-card-img"
-                    @error="(event) => {
-                        const target = event.target as HTMLImageElement;
-                        if (target) target.src = '/images/logo_blue.png';
-                    }"
-                />
-                </transition> 
+                    <img
+                        :key="piliGroveIndex"
+                        :src="piliGroveImages[piliGroveIndex]"
+                        alt="Pili Grove Golf"
+                        class="feature-card-img"
+                        @error="
+                            (event) => {
+                                const target = event.target as HTMLImageElement;
+                                if (target) target.src = '/images/logo_blue.png';
+                            }
+                        "
+                    />
+                </transition>
             </div>
         </section>
 
         <!-- Tour Packages -->
-        <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
-            <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+            <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                 <div>
-                    <h2 class="text-lg md:text-xl font-bold text-black">Tour Packages</h2>
-                    <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
+                    <h2 class="text-lg font-bold text-black md:text-xl">Tour Packages</h2>
+                    <p class="text-xs text-gray-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                 </div>
-                <button class="flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1.5 md:py-1 text-xs md:text-sm font-medium text-gray-600 self-start sm:self-auto">
+                <button
+                    class="flex items-center gap-1 self-start rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600 sm:self-auto md:py-1 md:text-sm"
+                >
                     <svg class="h-3 w-3 md:h-4 md:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
                     </svg>
                     Recommended
                 </button>
             </div>
-            <div class="mt-4 grid grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                 <template v-if="loadingPackages">
-                    <div v-for="n in 4" :key="n" class="h-48 md:h-56 animate-pulse rounded-xl bg-gray-100"></div>
+                    <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                 </template>
                 <template v-else-if="packagesError">
                     <template v-if="demoPackages.length">
                         <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
-                            <div class="relative mb-3 flex h-28 md:h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
+                            <div class="relative mb-3 flex h-28 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-32">
                                 <img
                                     :src="pkg.image"
                                     :alt="pkg.title"
                                     class="h-full w-full object-cover"
-                                    @error="(event) => {
-                                        const target = event.target as HTMLImageElement;
-                                        if (target) target.src = '/images/logo_blue.png';
-                                    }"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
                                 />
                                 <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
                             </div>
-                            <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title }}</div>
+                            <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -138,7 +155,7 @@
                                     viewBox="0 0 24 24"
                                     stroke-width="1.5"
                                     stroke="currentColor"
-                                    class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
+                                    class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
                                 >
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path
@@ -149,7 +166,7 @@
                                 </svg>
                                 <span class="line-clamp-1">{{ pkg.location }}</span>
                             </div>
-                            <div class="mb-2 text-xs text-gray-600 line-clamp-2">{{ pkg.description }}</div>
+                            <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
                                 <span class="flex items-center gap-0.5 text-yellow-500">
                                     <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
@@ -162,8 +179,8 @@
                                 <span class="text-gray-400">|</span>
                                 <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                             </div>
-                            <div class="mt-auto text-base md:text-lg font-bold text-blue-700">
-                                from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs md:text-sm font-normal text-gray-500">per person</span>
+                            <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
+                                from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                             </div>
                         </div>
                     </template>
@@ -177,17 +194,19 @@
                         :key="pkg.id"
                         :href="route('packages.show', pkg.id)"
                         :data="{ fallback: pkg }"
-                        class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                        class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                     >
-                        <div class="relative mb-3 flex h-28 md:h-32 items-center justify-center overflow-hidden rounded bg-gray-200">
+                        <div class="relative mb-3 flex h-28 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-32">
                             <img
                                 :src="getPackageImage(pkg)"
                                 :alt="pkg.title || pkg.name"
                                 class="h-full w-full object-cover"
-                                @error="(event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }"
+                                @error="
+                                    (event) => {
+                                        const target = event.target as HTMLImageElement;
+                                        if (target) target.src = '/images/logo_blue.png';
+                                    }
+                                "
                             />
                             <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
                                 <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
@@ -196,7 +215,7 @@
                             </template>
                         </div>
                         <div class="flex flex-1 flex-col p-3 md:p-4">
-                            <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                            <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -204,7 +223,7 @@
                                     viewBox="0 0 24 24"
                                     stroke-width="1.5"
                                     stroke="currentColor"
-                                    class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
+                                    class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
                                 >
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path
@@ -228,9 +247,9 @@
                                 <span class="text-gray-400">|</span>
                                 <span class="text-gray-500">{{ pkg.booked || pkg.bookings_count || '0' }} Booked</span>
                             </div>
-                            <div class="mt-auto text-base md:text-lg font-bold text-blue-700">
+                            <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
                                 from ₱ {{ getLowestPrice(pkg.pricing_tiers).toLocaleString() }}
-                                <span class="text-xs md:text-sm font-normal text-gray-500">per person</span>
+                                <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                             </div>
                         </div>
                     </Link>
@@ -238,7 +257,7 @@
             </div>
             <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                 <button
-                    class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                    class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                     :disabled="currentPage === 1 || loadingPackages"
                     @click="fetchPackages(currentPage - 1)"
                 >
@@ -246,7 +265,7 @@
                 </button>
                 <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
                 <button
-                    class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                    class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                     :disabled="currentPage === lastPage || loadingPackages"
                     @click="fetchPackages(currentPage + 1)"
                 >
@@ -263,11 +282,9 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import { Link } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { Head, useForm } from '@inertiajs/vue3';
-
+import { onMounted, onUnmounted, ref } from 'vue';
 
 // Heroicons SVG components for categories
 const categories = [
@@ -396,7 +413,7 @@ async function fetchPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages?page=${page}`, {
+        const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -446,7 +463,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -521,11 +538,11 @@ onUnmounted(() => {
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 1s ease; /* <-- transition duration here */
+    transition: opacity 1s ease; /* <-- transition duration here */
 }
 .fade-enter-from,
 .fade-leave-to {
-  opacity: 0;
+    opacity: 0;
 }
 
 .feature-card {
