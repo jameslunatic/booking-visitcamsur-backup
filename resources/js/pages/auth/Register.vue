@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Head, useForm } from '@inertiajs/vue3';
-import { LoaderCircle, Eye, EyeOff, ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { LoaderCircle, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
@@ -36,6 +36,8 @@ const currentStep = ref(1);
 const totalSteps = 4;
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
+const registrationSuccess = ref(false);
+const isSubmitting = ref(false);
 
 const steps = [
     { number: 1, title: 'Account Details', description: 'Basic account information' },
@@ -57,11 +59,20 @@ const prevStep = () => {
 };
 
 const submit = () => {
+    isSubmitting.value = true;
     axios.post(`https://admin.visitcamsur.com/api/registration`, form).then((res) => {
         if (res.status === 200) {
-            window.location.href = '/login';
+            registrationSuccess.value = true;
+            isSubmitting.value = false;
         }
+    }).catch((error) => {
+        isSubmitting.value = false;
+        console.error('Registration error:', error);
     });
+};
+
+const goToLogin = () => {
+    window.location.href = '/login';
 };
 
 const togglePasswordVisibility = () => {
@@ -186,7 +197,7 @@ const getBarangays = async () => {
                         </div>
 
                         <!-- Stepper Progress -->
-                        <div class="mb-8">
+                        <div v-if="!registrationSuccess" class="mb-8">
                             <div class="flex items-center justify-between mb-4">
                                 <div v-for="step in steps" :key="step.number" class="flex items-center">
                                     <div
@@ -214,7 +225,7 @@ const getBarangays = async () => {
                         </div>
 
                         <!-- Form Container -->
-                        <form @submit.prevent="submit">
+                        <form v-if="!registrationSuccess" @submit.prevent="submit">
                             <!-- Step 1: Account Details -->
                             <div v-if="currentStep === 1" class="space-y-6">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -532,18 +543,38 @@ const getBarangays = async () => {
                                 <Button
                                     v-if="currentStep === totalSteps"
                                     type="submit"
-                                    :disabled="form.processing || !isStepValid(currentStep)"
+                                    :disabled="isSubmitting || !isStepValid(currentStep)"
                                     class="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700"
                                 >
-                                    <LoaderCircle v-if="form.processing" class="w-4 h-4 animate-spin" />
-                                    <span v-if="!form.processing">Create Account</span>
+                                    <LoaderCircle v-if="isSubmitting" class="w-4 h-4 animate-spin" />
+                                    <span v-if="!isSubmitting">Create Account</span>
                                     <span v-else>Creating Account...</span>
                                 </Button>
                             </div>
                         </form>
 
+                        <!-- Success Message -->
+                        <div v-if="registrationSuccess" class="text-center py-8">
+                            <div class="mb-6">
+                                <div class="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                    <CheckCircle class="w-8 h-8 text-green-600" />
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Registration Successful!</h3>
+                                <p class="text-gray-600 text-base mb-6">
+                                    Welcome to Visit CamSur! Your account has been created successfully. You can now sign in to start exploring the beautiful destinations of Camarines Sur.
+                                </p>
+                            </div>
+
+                            <Button
+                                @click="goToLogin"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold text-base"
+                            >
+                                Continue to Login
+                            </Button>
+                        </div>
+
                         <!-- Login Link -->
-                        <div class="text-center mt-8 pt-6 border-t border-gray-100">
+                        <div class="text-center mt-8 pt-6 border-t border-gray-100" v-if="!registrationSuccess">
                             <p class="text-gray-600 text-sm mb-3">Already have an account?</p>
                             <TextLink
                                 :href="route('login')"
