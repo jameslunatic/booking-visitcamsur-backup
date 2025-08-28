@@ -365,7 +365,7 @@ const getBarangays = async () => {
                                             v-model="form.gender"
                                             required
                                             autocomplete="sex"
-                                            class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                            class="w-full h-12 text-slate-900 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                         >
                                             <option value="">Select gender</option>
                                             <option value="male">Male</option>
@@ -420,7 +420,7 @@ const getBarangays = async () => {
                                             v-model="form.country"
                                             required
                                             autocomplete="country"
-                                            class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                            class="w-full h-12 text-slate-900 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                             @change="getStates()"
                                         >
                                             <option value="">Select country</option>
@@ -438,7 +438,7 @@ const getBarangays = async () => {
                                             v-model="form.state_province"
                                             required
                                             autocomplete="address-level1"
-                                            class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                            class="w-full h-12 text-slate-900 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                             @change="getCities()"
                                         >
                                             <option value="">Select state/province</option>
@@ -460,7 +460,7 @@ const getBarangays = async () => {
                                             autocomplete="address-level2"
                                             v-model="form.city_municipality"
                                             placeholder="Enter city/municipality"
-                                            class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                            class="w-full h-12 text-slate-900 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                             @change="getBarangays()"
                                         >
                                             <option value="">Select city/municipality</option>
@@ -479,7 +479,7 @@ const getBarangays = async () => {
                                             autocomplete="address-level3"
                                             v-model="form.barangay"
                                             placeholder="Enter barangay"
-                                            class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                            class="w-full h-12 text-slate-900 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                         >
                                             <option value="">Select barangay</option>
                                             <option v-for="barangay in form.barangays" :key="barangay.id" :value="barangay.name">
@@ -498,7 +498,7 @@ const getBarangays = async () => {
                                         autocomplete="street-address"
                                         v-model="form.house_no"
                                         placeholder="Enter house/street number"
-                                        class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                                        class="w-full h-12 text-slate-900 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                     />
                                     <InputError :message="form.errors.house_no" />
                                 </div>
