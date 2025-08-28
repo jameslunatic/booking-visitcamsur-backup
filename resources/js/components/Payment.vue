@@ -3,39 +3,165 @@
     <div class="vc-modal-background"></div>
     <div class="vc-modal-card">
       <header class="vc-modal-card-head">
-        <p class="vc-modal-card-title">Payment Method</p>
-        <button class="vc-close" aria-label="close" @click="closeModal">&times;</button>
+        <!-- Centered Stepper -->
+        <div class="flex justify-center items-center w-full">
+          <div class="vc-stepper flex gap-6">
+            <div v-for="n in 3" :key="n" class="flex flex-col items-center">
+              <div
+                class="vc-step-circle flex items-center justify-center"
+                :class="{
+                  'vc-step-complete': step > n,
+                  'vc-step-current': step === n,
+                  'vc-step-upcoming': step < n
+                }"
+              >
+                <span v-if="step > n">&#10003;</span>
+                <span v-else>{{ n }}</span>
+              </div>
+              <span class="vc-step-label mt-2 text-xs font-medium"
+                :class="step === n ? 'text-blue-700' : 'text-gray-400'">
+                {{
+
+                  n === 1 ? 'Payment Method'
+                  : n === 2 ? 'Payment Gateway'
+                  : 'Confirmation'
+                }}
+              </span>
+            </div>
+          </div>
+        </div>
+
       </header>
       <section class="vc-modal-card-body">
-        <div class="vc-payment-icon">
-          <img
-            v-if="paymentMethod?.code"
-            :src="`/images/paylogo_${paymentMethod.code}.png`"
-            :alt="paymentMethod?.name"
-            class="vc-payment-logo"
-            @error="onImageError"
-          />
+        <template v-if="step === 1">
+          <!-- Payment Method UI (your current code) -->
+          
+
+             <!-- Tour Package Details -->
+
+    
+          <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
+          <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
+          <div class="vc-payment-details">
+
+      <!-- Tour Package Summary -->
+   <div class="vc-payment-details bg-gray-50 rounded-lg p-4 order-dashed border border-dashed border-gray-300">
+      <div class="font-medium text-gray-700 mb-2">Tour Package Summary</div>
+      <div class="flex flex-col gap-1 text-sm text-gray-600">
+        <div><strong>Package:</strong> {{ packageName }}</div>
+        <div><strong>Location:</strong> {{ location }}</div>
+        <div><strong>Date:</strong> {{ date }}</div>
+        <div><strong>Time:</strong> {{ time }}</div>
+        <div><strong>Pax:</strong> {{ pax }}</div>
+        <div>
+          <strong>Amount:</strong>
+          <span class="text-green-700 font-bold">₱{{ amount.toLocaleString() }}</span>
+          <span v-if="pax >= 2 && pax <= 6" class="text-xs text-gray-500 ml-1">each person</span>
         </div>
-        <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
-        <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
-        <p v-if="paymentMethod?.fee_percentage && paymentMethod.fee_percentage > 0" class="vc-payment-fee">
-          <span class="font-semibold text-blue-700">Fee:</span> {{ paymentMethod.fee_percentage }}%
-        </p>
-        <div class="vc-payment-details">
-          <div>
-            <span class="font-medium text-gray-600">Package:</span>
-            <span class="text-gray-900">{{ packageName }}</span>
-          </div>
-          <div>
-            <span class="font-medium text-gray-600">Amount:</span>
-            <span class="text-blue-700 font-bold text-lg">₱{{ packagePrice.toLocaleString() }}</span>
-          </div>
-        </div>
+      </div>
+    </div>
+  </div>
+        </template>
+        <template v-else-if="step === 2">
+          <!-- Payment Gateway UI -->
+          <h2 class="vc-modal-card-title">Payment Gateway</h2>
+          <svg class="vc-secure-logo" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4L40 10V22C40 33.5 32.5 41.5 24 44C15.5 41.5 8 33.5 8 22V10L24 4Z" fill="#22c55e" stroke="#16a34a" stroke-width="2"/>
+            <path d="M24 14V30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="34" r="2" fill="#fff"/>
+          </svg>
+                           
+             
+                 <div class="vc-payment-details bg-gray-50 rounded-lg p-4 border border-dashed border-gray-300 ">
+            <div class="flex justify-center text-center font-medium text-gray-900 text-2xl mb-2">
+              Tour Package Summary
+            </div>
+  
+     
+                  <div class="text-xl font-semibold text-gray-800 divide-y divide-dashed divide-gray-300">
+
+                    
+                   <div class="py-3 flex justify-between">
+                  <span class="font-medium text-gray-600">Transaction ID:</span>
+                  <span class="text-gray-900">{{ referenceNo }}</span>
+              </div>
+               <div class="py-1 flex justify-between">
+                    <span class="font-semibold text-gray-900">Amount:</span>
+                    <span>
+                      <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
+                      <span v-if="pax >= 2 && pax <= 6" class="font-bold text-xs text-gray-500 ml-2">each person</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+                
+        </template>
+        <template v-else-if="step === 3">
+          <!-- Receipt Confirmation UI -->
+         <div class="vc-payment-receipt bg-white rounded-xl shadow-lg px-6 py-6 mx-auto max-w-md border border-dashed border-gray-300 max-h-[350px] overflow-y-auto">
+
+  <div class="text-center mb-4">
+    <span class="text-green-700 font-semibold text-lg">Your adventure is confirmed!</span>
+    <p class="text-gray-600 text-sm mt-1">Your booking is officially confirmed and we can't wait to welcome you.</p>
+  </div>
+  <div class="divide-y divide-dashed divide-gray-300">
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Date:</span>
+      <span class="text-gray-900">{{ date }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Time:</span>
+      <span class="text-gray-900">{{ time }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Ref. No.:</span>
+      <span class="text-gray-900 font-mono">{{ referenceNo }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Transaction ID:</span>
+      <span class="text-gray-900 font-mono">{{ transactionId }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Package:</span>
+      <span class="text-gray-900">{{ packageName }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Location:</span>
+      <span class="text-gray-900">{{ location }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Book Date:</span>
+      <span class="text-gray-900">{{ date }}</span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Description:</span>
+      <span class="text-gray-900">{{ description }} <span class="text-xs text-gray-500">({{ pax }} pax)</span></span>
+    </div>
+    <div class="py-3 flex justify-between items-center">
+      <span class="font-medium text-gray-600">Amount:</span>
+      <span>
+        <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
+        <span v-if="pax >= 2 && pax <= 6" class="font-bold text-xs text-gray-500 ml-2">each person</span>
+      </span>
+    </div>
+    <div class="py-3 flex justify-between">
+      <span class="font-medium text-gray-600">Status:</span>
+      <span class="text-green-700 font-semibold">Online Payment Confirmed</span>
+    </div>
+  </div>``
+</div>
+        </template>
       </section>
-      <footer class="vc-modal-card-foot">
-        <button class="vc-btn vc-btn-primary" @click="bookPackage">Book Now</button>
-        <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
-      </footer>
+<footer class="vc-modal-card-foot">
+  <button v-if="step === 1" class="vc-btn vc-btn-secondary" @click="closeModal">Close</button>
+  <button v-if="step === 1" class="vc-btn vc-btn-primary" @click="goNext">Next</button>
+    <button v-if="step === 2" class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
+<button v-if="step === 2" class="vc-btn vc-btn-success" style="width:100%;" @click="confirmPayment">
+  Complete Payment
+</button>
+  <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="closeModal">Close</button>
+    <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="confirmReceipt">Confirm</button>
+</footer>
     </div>
   </div>
 </template>
@@ -43,29 +169,40 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue';
 import { defineProps, defineEmits } from 'vue';
+import { computed } from 'vue';
 
-interface Props {
-  showModal: boolean;
-  packageName: string;
-  packagePrice: number;
-  paymentMethods?: any[]; // Optional, since we fetch from API
-  selectedPaymentMethod?: string;
-  selectedMode?: string; // Add this if you want to pass mode as prop
-}
+const transactionId = computed(() => {
+  // Example: VCTOUR + random 6 uppercase letters
+  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `VCTOUR${rand}`;
+});
+
+
 
 const props = defineProps<{
   showModal: boolean;
   packageName: string;
   packagePrice: number;
   paymentMethod: any;
-  selectedMode?: string; // <-- Add this line
+  location: string;
+  date: string;
+  time: string;
+  leadGuest: string;
+  email: string;
+  contact: string;
+  description: string;
+  pax: number;
+  amount: number;
+  selectedMode?: string;
+    step: number;
+  referenceNo: string;
+    paymentReference: string;
 }>();
 
 function onImageError(event: Event) {
   const target = event.target as HTMLImageElement;
   if (target) target.src = '/images/logo_blue.png';
 }
-
 
 const emit = defineEmits(['close-modal', 'book-package']);
 
@@ -79,7 +216,22 @@ function bookPackage() {
 
 const paymentMethods = ref<{ code: string; name: string }[]>([]);
 const selectedPaymentMethod = ref('');
-const selectedMode = ref(props.selectedMode || 'default'); // Set your default mode
+const selectedMode = ref(props.selectedMode || 'default');
+const step = ref(1);
+
+const paymentLogo = computed(() => {
+  const paymentMethod = paymentMethods.value.find((method) => method.code === selectedPaymentMethod.value);
+  switch (paymentMethod?.code) {
+    case 'union_bank':
+      return '/images/paylogo_UB.png';
+    case 'gcash':
+      return '/images/paylogo_GCASH.png';
+    case 'peso':
+      return '/images/paylogo_peso.png';
+    default:
+      return `/images/paylogo_${paymentMethod?.code}.png`;
+  }
+});
 
 const getPaymentMethods = async () => {
   try {
@@ -95,25 +247,85 @@ onMounted(() => {
   getPaymentMethods();
 });
 
-// If selectedMode can change, watch it and refetch
 watch(selectedMode, () => {
   getPaymentMethods();
 });
 
+function goNext() {
+  step.value++;
+}
 
+function goBack() {
+  step.value--;
+}
+
+async function confirmReceipt() {
+  try {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payments/${props.paymentReference}/confirm`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      }
+    });
+    const data = await response.json();
+    if (data.success) {
+      alert('Payment confirmed!');
+      emit('close-modal');
+    } else {
+      alert(data.message || 'Payment confirmation failed.');
+    }
+  } catch (err) {
+    alert('Payment confirmation failed.');
+  }
+}
+
+const paymentReference = ref(props.paymentReference);
+
+watch(() => props.paymentReference, (newVal) => {
+  paymentReference.value = newVal;
+});
+
+async function confirmPayment() {
+  try {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payments/booking/${props.referenceNo}/cash`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      },
+      body: JSON.stringify({
+        amount: props.amount,
+        payment_type: 'full'
+      })
+    });
+    const data = await response.json();
+    if (data.success && data.data?.payment_reference) {
+      paymentReference.value = data.data.payment_reference; // <-- Save the reference
+      step.value = 3; // Move to confirmation step
+    } else {
+      alert(data.message || 'Payment confirmation failed.');
+    }
+  } catch (err) {
+    alert('Payment confirmation failed.');
+  }
+}
 </script>
 
 <style scoped>
+
 .vc-modal {
   display: none;
   position: fixed;
-  z-index: 50;
+  z-index: 100;
   inset: 0;
   background: rgba(30, 64, 175, 0.08);
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
 .vc-modal.is-active {
-  display: block;
+  display: flex;
 }
 .vc-modal-background {
   position: absolute;
@@ -180,7 +392,7 @@ watch(selectedMode, () => {
   object-fit: contain;
 }
 .vc-payment-name {
-  font-size: 1.1rem;
+  font-size: 2.1rem;
   font-weight: 600;
   color: #1e293b;
   margin-bottom: 0.25rem;
@@ -196,7 +408,7 @@ watch(selectedMode, () => {
   margin-bottom: 0.5rem;
 }
 .vc-payment-details {
-  margin-top: 1.2rem;
+
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -232,5 +444,50 @@ watch(selectedMode, () => {
 }
 .vc-btn-secondary:hover {
   background: #c7d2fe;
+}
+
+.vc-secure-logo {
+  display: block;
+  margin: 0 auto 8px auto;
+  height: 48px;
+  width: auto;
+}
+
+.vc-btn-success {
+  background: #22c55e;
+  color: #fff;
+}
+.vc-btn-success:hover {
+  background: #16a34a;
+}
+
+.vc-stepper {
+  margin-bottom: 1.5rem;
+  width: auto;
+}
+.vc-step-circle {
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.vc-step-current {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.vc-step-complete {
+  border-color: #22c55e;
+  background: #22c55e;
+  color: #fff;
+}
+.vc-step-upcoming {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+}
+.vc-step-label {
+  min-width: 90px;
+  text-align: center;
 }
 </style>

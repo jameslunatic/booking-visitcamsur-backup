@@ -22,4 +22,4 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-/resources/js/pages/Test.vue
+resources/js/pages/Test.vue
