@@ -22,16 +22,13 @@ Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
 
+// Constrain this route so it doesn't catch auth routes like /login or /register
 Route::get('/{slug}', function ($slug) use ($pages) {
-
-    if (!array_key_exists($slug, $pages)) {
-        abort(404);
-    }
     return Inertia::render("Categories", [
         'slug' => $slug,
         'label' => ucwords(str_replace('-', ' ', $slug))
     ]);
-})->name('categories.show');
+})->whereIn('slug', array_keys($pages))->name('categories.show');
 
 Route::get('dashboard', action: function () {
     return Inertia::render('Dashboard');
