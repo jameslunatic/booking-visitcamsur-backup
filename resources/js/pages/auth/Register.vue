@@ -534,7 +534,7 @@ const getBarangays = async () => {
                                     type="button"
                                     @click="nextStep"
                                     :disabled="!isStepValid(currentStep)"
-                                    class="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700"
+                                    class="flex text-white items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700"
                                 >
                                     Next
                                     <ChevronRight class="w-4 h-4" />
