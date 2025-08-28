@@ -1,7 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-          <Head :key="props.fallback.id" :title="props.fallback.title" />
-           <AppHeader :user="user"/>
+        <Head :key="props.fallback.id" :title="props.fallback.title" />
+        <AppHeader :user="user" />
         <CategoryIcons />
 
         <main class="flex-1">
@@ -31,7 +31,7 @@
                         <span class="text-xs md:text-sm">974</span>
                     </div>
                 </div>
-                <!-- Image Gallery (3 images: 1 large left, 2 stacked right) -->
+                <!-- Image Gallery -->
                 <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
                     <div class="flex-1">
                         <img
@@ -97,7 +97,6 @@
                 <div class="my-0 md:my-2">
                     <div class="rounded-lg md:rounded-xl bg-white p-4 md:p-6 shadow-lg border border-gray-100">
                         <div class="font-semibold text-gray-900 mb-4 text-base md:text-lg">Package Selection</div>
-                        
                         <!-- Date Picker -->
                         <div class="mb-4">
                             <label for="tour-date" class="block text-sm font-medium text-gray-700 mb-2">Please select a tour date</label>
@@ -108,209 +107,180 @@
                                     </svg>
                                 </div>
                                 <div class="focus:outline-none focus:ring-2 focus:ring-blue-500">
-                              <input
-                                            id="tour-date"
-                                            type="date"
-                                            v-model="selectedDate"
-                                            :min="availableDates[0]"
-                                            :max="availableDates[availableDates.length - 1]"
-                                      
-                                            :class="['custom-date custom-placeholder ml-15', !availableDates.length ? 'opacity-50 cursor-not-allowed' : '']"
-                                            :placeholder="availableDates.length ? 'Day - Month - Year' : 'No available dates'"
-                                            @change="validateDate"
-                                            />
-                                            <div v-if="selectedDate && blackoutDates.includes(selectedDate)" class="text-red-500 text-xs mt-1">
-                                            This date is not available for booking.
-                                            </div>
+                                    <input
+                                        id="tour-date"
+                                        type="date"
+                                        v-model="selectedDate"
+                                        :min="availableDates[0]"
+                                        :max="availableDates[availableDates.length - 1]"
+                                        :class="['custom-date custom-placeholder ml-15', !availableDates.length ? 'opacity-50 cursor-not-allowed' : '']"
+                                        :placeholder="availableDates.length ? 'Day - Month - Year' : 'No available dates'"
+                                        @change="validateDate"
+                                    />
+                                    <div v-if="selectedDate && blackoutDates.includes(selectedDate)" class="text-red-500 text-xs mt-1">
+                                        This date is not available for booking.
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        
                         <!-- Package Tiers -->
                         <div class="mb-4">
                             <div class="text-sm font-medium text-gray-700 mb-3">Please select a package type</div>
                             <div class="space-y-2">
-                                <!-- Debug info -->
                                 <div class="text-xs text-gray-500 mb-2">
                                     Debug: {{ pricingTiers.length }} tiers available, selected: {{ selectedTier }}
                                 </div>
-                                
-                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50  transition-colors">
-                                    <input 
-                                        type="radio" 
-                                        :value="tier.pax" 
-                                        v-model="selectedTier" 
-                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:border-blue-500 hidden peer" 
+                                <label v-for="tier in pricingTiers" :key="tier.pax" class="flex items-center gap-3 cursor-pointer p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                                    <input
+                                        type="radio"
+                                        :value="tier.pax"
+                                        v-model="selectedTier"
+                                        class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:border-blue-500 hidden peer"
                                     />
                                     <div class="w-6 h-6 rounded-full border border-gray-400 flex items-center justify-center peer-checked:border-blue-500 peer-checked:bg-blue-500">
-                                    <!-- SVG shown only when checked -->
-                                        <svg
-                                            class="w-4 h-4 transition-opacity duration-200"
-                                            fill="white"
-                                            stroke="gray"
-                                            stroke-width="6"
-                                            viewBox="0 0 24 24"
-                                        >
-                                        
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                        <svg class="w-4 h-4 transition-opacity duration-200" fill="white" stroke="gray" stroke-width="6" viewBox="0 0 24 24">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
                                         </svg>
                                     </div>
                                     <span class="font-medium text-sm md:text-base text-gray-900">
                                         {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                     </span>
-                                 <span class="ml-auto text-gray-600 text-sm font-medium">
-                                    ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
+                                    <span class="ml-auto text-gray-600 text-sm font-medium">
+                                        ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
                                     </span>
                                 </label>
-                                
-                                <!-- Show message if no tiers -->
                                 <div v-if="pricingTiers.length === 0" class="text-gray-500 text-sm p-3 border border-gray-200 rounded-lg">
                                     No package options available
                                 </div>
                             </div>
                         </div>
-                   </div>
-                        
-                        
-                        <!-- Quantity (hidden, default 1) -->
-                        <input type="hidden" v-model="quantity" />
-                        
-                        <!-- Total Price -->
-                        <div class="flex items-center justify-between py-3 border-t border-gray-200">
-                            <span class="font-semibold text-gray-900 text-base">Total Amount</span>
-                            <span class="text-xl font-bold text-blue-700">₱ {{ totalPrice.toLocaleString() }}</span>
-                        </div>
-                        
-                        <!-- Action Buttons -->
-                        <div class="flex flex-col sm:flex-row gap-3 mt-4">
-                            <button class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 rounded-lg text-sm border border-gray-300 transition-colors">
-                                Add to cart
-                            </button>
-                                  <button 
-                                @click="navigateToBooking"
-                                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-sm transition-colors"
-                                >
-                                Book Now
-                                </button>
-                        </div>
+                    </div>
+                    <!-- Quantity (hidden, default 1) -->
+                    <input type="hidden" v-model="quantity" />
+                    <!-- Total Price -->
+                    <div class="flex items-center justify-between py-3 border-t border-gray-200">
+                        <span class="font-semibold text-gray-900 text-base">Total Amount</span>
+                        <span class="text-xl font-bold text-blue-700">₱ {{ totalPrice.toLocaleString() }}</span>
+                    </div>
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 mt-4">
+                        <button class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 rounded-lg text-sm border border-gray-300 transition-colors">
+                            Add to cart
+                        </button>
+                        <button
+                            @click="navigateToBooking"
+                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-sm transition-colors"
+                        >
+                            Book Now
+                        </button>
                     </div>
                 </div>
-
-                
-
-
-                
-                        <!-- Availability Status -->
-                   <div class="mx-auto max-w-4xl px-4 py-2 md:p-4">
-                       <!-- Show status based on selectedDate -->
-  <div class="mb-2">
-    <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1">
-      Availability Status
-    </h2>
-    <p class="text-gray-500 text-sm md:text-base">
-      Check if your selected date is available for booking.
-    </p>
-  </div>
-  <div
-    class="flex items-center font-semibold gap-3 p-4 rounded-lg shadow bg-blue-50 border border-blue-100"
-    :class="availabilityStatusClass"
-  >
-    <div
-      class="w-7 h-7 rounded-full flex items-center justify-center shadow"
-      :class="availabilityDotClass"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
-        <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
-        <path v-else d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </div>
-<span
-  class="ml-2 px-2 py-1 rounded text-xs font-medium"
-  :class="{
-    'bg-green-100 text-green-700': availabilityStatus === 'Available',
-    'bg-red-100 text-red-700': availabilityStatus === 'Unavailable',
-    'bg-gray-100 text-gray-700': availabilityStatus !== 'Available' && availabilityStatus !== 'Unavailable'
-  }"
->
-  {{ availabilityStatusDisplay }}
-</span>
-  </div>
-
-
-  <!-- Age Selection -->
-  <div class="mb-2 text-sm text-gray-700">
-      <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1 md:my-2">
-      Age Selection
-    </h2>
-  Selected: <span class="font-bold text-blue-700">
-    {{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}
-  </span>
-  <span v-if="selectedTier">| Max guests: {{ maxGuests }}</span>
-</div>
-<div class="flex flex-col gap-4 p-6 rounded-xl shadow-lg bg-white border border-blue-100">
-  <div class="flex items-center justify-between">
-    <div>
-      <span class="font-bold text-black text-base md:text-lg">Adult</span>
-      <span class="block text-xs text-gray-500">(Age 13+)</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        @click="decrement('adult')"
-        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
-        :disabled="guestCounts.adult === 0"
-      >-</button>
-      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.adult }}</span>
-      <button
-        @click="increment('adult')"
-        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
-        :disabled="totalGuests >= maxGuests"
-      >+</button>
-    </div>
-  </div>
-  <div class="flex items-center justify-between">
-    <div>
-      <span class="font-bold text-black text-base md:text-lg">Children</span>
-      <span class="block text-xs text-gray-500">(Age 12 Below)</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        @click="decrement('child')"
-        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
-        :disabled="guestCounts.child === 0"
-      >-</button>
-      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.child }}</span>
-      <button
-        @click="increment('child')"
-        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
-        :disabled="totalGuests >= maxGuests"
-      >+</button>
-    </div>
-  </div>
-  <div class="flex items-center justify-between">
-    <div>
-      <span class="font-bold text-black text-base md:text-lg">Senior</span>
-      <span class="block text-xs text-gray-500">(Age 60+)</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        @click="decrement('senior')"
-        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
-        :disabled="guestCounts.senior === 0"
-      >-</button>
-      <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.senior }}</span>
-      <button
-        @click="increment('senior')"
-        class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
-        :disabled="totalGuests >= maxGuests"
-      >+</button>
-    </div>
-  </div>
-  <div v-if="guestError" class="text-red-600 text-xs mt-2 font-semibold">{{ guestError }}</div>
-</div>
-
-  
-
-                
+                <!-- Availability Status -->
+                <div class="mx-auto max-w-4xl px-4 py-2 md:p-4">
+                    <div class="mb-2">
+                        <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1">
+                            Availability Status
+                        </h2>
+                        <p class="text-gray-500 text-sm md:text-base">
+                            Check if your selected date is available for booking.
+                        </p>
+                    </div>
+                    <div
+                        class="flex items-center font-semibold gap-3 p-4 rounded-lg shadow bg-blue-50 border border-blue-100"
+                        :class="availabilityStatusClass"
+                    >
+                        <div
+                            class="w-7 h-7 rounded-full flex items-center justify-center shadow"
+                            :class="availabilityDotClass"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+                                <path v-else d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </div>
+                        <span
+                            class="ml-2 px-2 py-1 rounded text-xs font-medium"
+                            :class="{
+                                'bg-green-100 text-green-700': availabilityStatus === 'Available',
+                                'bg-red-100 text-red-700': availabilityStatus === 'Unavailable',
+                                'bg-gray-100 text-gray-700': availabilityStatus !== 'Available' && availabilityStatus !== 'Unavailable'
+                            }"
+                        >
+                            {{ availabilityStatusDisplay }}
+                        </span>
+                    </div>
+                    <!-- Age Selection -->
+                    <div class="mb-2 text-sm text-gray-700">
+                        <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1 md:my-2">
+                            Age Selection
+                        </h2>
+                        Selected:
+                        <span class="font-bold text-blue-700">
+                            {{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}
+                        </span>
+                        <span v-if="selectedTier">| Max guests: {{ maxGuests }}</span>
+                    </div>
+                    <div class="flex flex-col gap-4 p-6 rounded-xl shadow-lg bg-white border border-blue-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-black text-base md:text-lg">Adult</span>
+                                <span class="block text-xs text-gray-500">(Age 13+)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    @click="decrement('adult')"
+                                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+                                    :disabled="guestCounts.adult === 0"
+                                >-</button>
+                                <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.adult }}</span>
+                                <button
+                                    @click="increment('adult')"
+                                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+                                    :disabled="totalGuests >= maxGuests"
+                                >+</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-black text-base md:text-lg">Children</span>
+                                <span class="block text-xs text-gray-500">(Age 12 Below)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    @click="decrement('child')"
+                                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+                                    :disabled="guestCounts.child === 0"
+                                >-</button>
+                                <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.child }}</span>
+                                <button
+                                    @click="increment('child')"
+                                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+                                    :disabled="totalGuests >= maxGuests"
+                                >+</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-black text-base md:text-lg">Senior</span>
+                                <span class="block text-xs text-gray-500">(Age 60+)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    @click="decrement('senior')"
+                                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+                                    :disabled="guestCounts.senior === 0"
+                                >-</button>
+                                <span class="w-8 text-center font-bold text-black text-lg">{{ guestCounts.senior }}</span>
+                                <button
+                                    @click="increment('senior')"
+                                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-bold text-lg hover:bg-blue-200 transition"
+                                    :disabled="totalGuests >= maxGuests"
+                                >+</button>
+                            </div>
+                        </div>
+                        <div v-if="guestError" class="text-red-600 text-xs mt-2 font-semibold">{{ guestError }}</div>
+                    </div>
+                </div>
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="(pkg.included_items && pkg.included_items.length) || (pkg.inclusions && pkg.inclusions.length)">
@@ -349,40 +319,39 @@
                                         idx !== parseItinerary(pkg.itinerary_items).length - 1
                                             ? 'before:absolute before:left-[5.5px] top-[40px] right-[-12px] before:h-full before:w-[1px] before:bg-gray-400'
                                             : ''
-                                        
                                     ]"
                                 >
-                                 <br></br>
+                                    <br />
                                 </div>
                                 <div :class="[
-                                        'relative',
-                                        item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
-                                            ? 'custom-activity-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('assembly') || item.activity.toLowerCase().includes('arrival') || item.activity.toLowerCase().includes('cwc')
-                                            ? 'custom-assembly-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
-                                            ? 'custom-eat-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('departure') || item.activity.toLowerCase().includes('travel') ||item.activity.toLowerCase().includes('return') || item.activity.toLowerCase().includes('pack')
-                                            ? 'custom-departure-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('wakeboarding')
-                                            ? 'custom-wakeboard-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
-                                            ? 'custom-picture-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
-                                            ? 'custom-trekking-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('snorkeling')
-                                            ? 'custom-diving-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('pot making')
-                                            ? 'custom-potmaking-icon'
-                                            : ''
+                                    'relative',
+                                    item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
+                                        ? 'custom-activity-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('assembly') || item.activity.toLowerCase().includes('arrival') || item.activity.toLowerCase().includes('cwc')
+                                        ? 'custom-assembly-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
+                                        ? 'custom-eat-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('departure') || item.activity.toLowerCase().includes('travel') || item.activity.toLowerCase().includes('return') || item.activity.toLowerCase().includes('pack')
+                                        ? 'custom-departure-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('wakeboarding')
+                                        ? 'custom-wakeboard-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
+                                        ? 'custom-picture-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
+                                        ? 'custom-trekking-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('snorkeling')
+                                        ? 'custom-diving-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('pot making')
+                                        ? 'custom-potmaking-icon'
+                                        : ''
                                 ]">
                                 </div>
                                 <div class="flex-1">
@@ -394,7 +363,7 @@
                     </div>
                     <div v-else class="text-gray-400 text-sm md:text-base">No itinerary available.</div>
                 </div>
-                <!-- Pick-up info, Terms, How to Use Accordion -->
+                <!-- Accordion -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
                         <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div>
@@ -450,9 +419,10 @@
                         <!-- User reviews -->
                         <div v-if="reviews.length">
                             <div v-for="(review, idx) in reviews" :key="idx" class="flex gap-3 py-3 md:py-4 border-gray-300 border-b last:border-b-0">
-                                <!-- Avatar -->
                                 <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm md:text-lg">
-                                    <span v-if="review.avatar"> <img :src="review.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" /> </span>
+                                    <span v-if="review.avatar">
+                                        <img :src="review.avatar" alt="avatar" class="w-full h-full object-cover rounded-full" @error="onImageError($event)" />
+                                    </span>
                                     <span v-else>{{ getInitials(review.name) }}</span>
                                 </div>
                                 <div class="flex-1">
@@ -497,7 +467,6 @@
                 </div>
             </div>
         </main>
-
         <AppFooter />
     </div>
 </template>
