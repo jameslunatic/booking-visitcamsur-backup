@@ -194,6 +194,38 @@
                 </div>
             </div>
 
+            <!-- Guest Names & Ages Section -->
+            <div class="container mx-auto max-w-6xl px-4 mb-4">
+                <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="grid grid-cols-1 gap-4">
+                                <div
+                                    v-for="n in selectedTier"
+                                    :key="'traveler-' + n"
+                                    class="flex gap-2 items-center"
+                                >
+                                    <input
+                                        type="text"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        :placeholder="`Traveler ${n} Name`"
+                                        v-model="travelers[n-1].name"
+                                    />
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        placeholder="Age"
+                                        v-model="travelers[n-1].age"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="container mx-auto max-w-6xl px-4">
                 <!-- Tour Package Summary & Mode of Payment -->
                 <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
@@ -426,15 +458,31 @@ function getQueryParam(param: string) {
 }
 const bookingDate = computed(() => getQueryParam('date'));
 const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
-const bookingType = computed(() => getQueryParam('booking_type') || 'day_tour');
-const bookableType = computed(() => getQueryParam('bookable_type') || 'TourPackage');
-const bookableId = computed(() => getQueryParam('id') || null);
+// const bookingType = computed(() => getQueryParam('booking_type') || 'day_tour');
+// const bookableType = computed(() => getQueryParam('bookable_type') || 'TourPackage');
+// const bookableId = computed(() => getQueryParam('id') || null);
 const guestCounts = ref({
 
   adult: Number(getQueryParam('adult')) || 0,
   child: Number(getQueryParam('child')) || 0,
   senior: Number(getQueryParam('senior')) || 0
 });
+
+// Package selection
+const selectedTier = ref<number>(1); // or any default pax number
+const pricingTiers = ref<any[]>([]);
+
+const travelers = ref<Array<{ name: string; age: number | null }>>(
+    Array.from({ length: (guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior) }, () => ({ name: '', age: 0 }))
+);
+
+//         // TODO: GET TRAVELERS INFO FROM FORM
+//       travelers: [
+//         { name: bookingForm.value.guestDetails.fullName, age: 22 }, // Add age if available
+//         { name: bookingForm.value.guestDetails.fullName, age: 22 },
+//         // Add more travelers if needed
+//       ]
+//     },
 
 
 const props = defineProps<{ id: string; fallback?: any }>();
@@ -568,9 +616,6 @@ const bookingForm = ref({
     },
     sameAsAccount: false,
 });
-// Package selection
-const selectedTier = ref<number>(1); // or any default pax number
-const pricingTiers = ref<any[]>([]);
 
 onMounted(() => {
     fetchUser();
@@ -799,11 +844,7 @@ async function completeBooking() {
     selected_pricing_tier: selectedTier.value,
     customer_details: {
         // TODO: GET TRAVELERS INFO FROM FORM
-      travelers: [
-        { name: bookingForm.value.guestDetails.fullName, age: 22 }, // Add age if available
-        { name: bookingForm.value.guestDetails.fullName, age: 22 },
-        // Add more travelers if needed
-      ]
+        travelers: travelers.value
     },
     is_batch_booking: 0,
     group_contact_person: {
