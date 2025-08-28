@@ -582,7 +582,17 @@ const availabilityStatusDisplay = computed(() => {
   return 'Please select a date.';
 });
 
-
+const availableDates = ref([
+  '2025-08-20',
+  '2025-08-21',
+  '2025-08-22',
+  '2025-08-25',
+    '2025-08-26',
+    '2025-08-27',
+    '2025-08-28',
+    '2025-08-29',
+    '2025-08-30',
+]);
 const blackoutDates = ref([
   '2025-08-21',
 ]);
@@ -988,45 +998,7 @@ async function fetchPackageDetails(updateCache = true) {
     }
 }
 
-function formatTravelDate(dateStr: string) {
-  const date = new Date(dateStr);
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const year = date.getFullYear();
-  return `${day}-${month}-${year}`;
-}
 
-const travelDateFormatted = formatTravelDate(selectedDate.value);
-const today = new Date();
-
-function getFutureDates(daysAhead = 30) {
-  const dates: string[] = [];
-  const now = new Date();
-  for (let i = 1; i <= daysAhead; i++) {
-    const future = new Date(now);
-    future.setDate(now.getDate() + i);
-    const yyyy = future.getFullYear();
-    const mm = String(future.getMonth() + 1).padStart(2, '0');
-    const dd = String(future.getDate()).padStart(2, '0');
-    dates.push(`${yyyy}-${mm}-${dd}`);
-  }
-  return dates;
-}
-const availableDates = ref(getFutureDates(30));
-
-function validateBooking() {
-  const today = new Date();
-  const selected = new Date(selectedDate.value);
-  if (selected <= today) {
-    alert('Sorry, the tour is not available for your selected date and group size.');
-    return false;
-  }
-  if (totalGuests.value !== maxGuests.value) {
-    alert('Sorry, the tour is not available for your selected date and group size.');
-    return false;
-  }
-  return true;
-}
 
 </script>
 

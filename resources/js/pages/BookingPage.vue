@@ -762,9 +762,10 @@ async function completeBooking() {
     travel_date: bookingForm.value.bookDate,
     contact_email: bookingForm.value.contactPerson.email,
     number_of_people: selectedTier.value,
-    number_of_adults: guestCounts.value.adult,
-    number_of_children: guestCounts.value.child,
-    number_of_seniors: guestCounts.value.senior,
+    // TODO: GET GUEST COUNTS FROM QUERY PARAMS OR FORM guestCounts.value.adult,
+    number_of_adults:2,
+    number_of_children: 0,
+    number_of_seniors: 0,
     total_amount: totalPrice.value,
     discount_amount: 0,
     final_amount: totalPrice.value,
@@ -786,8 +787,10 @@ async function completeBooking() {
     bookable_snapshot: packageData.value || {},
     selected_pricing_tier: selectedTier.value,
     customer_details: {
+        // TODO: GET TRAVELERS INFO FROM FORM
       travelers: [
         { name: bookingForm.value.guestDetails.fullName, age: 22 }, // Add age if available
+        { name: bookingForm.value.guestDetails.fullName, age: 22 },
         // Add more travelers if needed
       ]
     },
