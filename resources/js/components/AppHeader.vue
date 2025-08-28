@@ -190,8 +190,8 @@ function toggleMobileMenu() {
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-gray-700">
-                <a href="#" class="hover:text-blue-600 transition-colors">Packages</a>
-                <a href="#" class="hover:text-blue-600 transition-colors">Activities</a>
+                <a href="/tour-package" class="hover:text-blue-600 transition-colors">Packages</a>
+                <a href="/experiences" class="hover:text-blue-600 transition-colors">Experiences</a>
 
                 <div v-if="props.user" class="flex items-center gap-4 space-x-4">
                     <a href="#" class="hover:text-blue-600 transition-colors">
