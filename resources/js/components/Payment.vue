@@ -295,7 +295,7 @@ async function confirmReceipt() {
 
 async function confirmPayment() {
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payments/booking/${props.referenceNo}/cash`, {
+    const response = await fetch(`https://admin.visitcamsur.com/api/bookings/${props.referenceNo}/payment-url`, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -303,17 +303,21 @@ async function confirmPayment() {
         Authorization: `Bearer ${localStorage.getItem('token')}`,
       },
       body: JSON.stringify({
-        amount: props.amount,
-        payment_type: 'full'
+        email: props.email
       })
     });
     const data = await response.json();
-    if (data.success && data.data?.payment_reference) {
-      paymentReference.value = data.data.payment_reference; // <-- Save the reference
-      step.value = 3; // Move to confirmation step
+    if (data.success && data.data?.payment_url) {
+      window.location.href = data.data.payment_url;
     } else {
-      alert(data.message || 'Payment confirmation failed.');
+      alert(data.message || 'Payment URL creation failed.');
     }
+    // if (data.success && data.data?.payment_reference) {
+    //   paymentReference.value = data.data.payment_reference; // <-- Save the reference
+    //   step.value = 3; // Move to confirmation step
+    // } else {
+    //   alert(data.message || 'Payment confirmation failed.');
+    // }
   } catch (err) {
     alert('Payment confirmation failed.');
   }
