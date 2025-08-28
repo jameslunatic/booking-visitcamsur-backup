@@ -396,7 +396,9 @@ async function fetchPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages?page=${page}`, {
+        // Read external API base from env, default to QA domain for testing
+        const API_BASE = (import.meta as any).env?.VITE_EXTERNAL_API_BASE || 'https://qa.admin.visitcamsur.com/api';
+        const res = await fetch(`${API_BASE.replace(/\/$/, '')}/tour-packages?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
