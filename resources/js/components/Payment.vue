@@ -83,7 +83,7 @@
                     
                    <div class="py-3 flex justify-between">
                   <span class="font-medium text-gray-600">Transaction ID:</span>
-                  <span class="text-gray-900">{{ transactionId }}</span>
+                  <span class="text-gray-900">{{ referenceNo }}</span>
               </div>
                <div class="py-1 flex justify-between">
                     <span class="font-semibold text-gray-900">Amount:</span>
@@ -148,7 +148,7 @@
       <span class="font-medium text-gray-600">Status:</span>
       <span class="text-green-700 font-semibold">Online Payment Confirmed</span>
     </div>
-  </div>
+  </div>``
 </div>
         </template>
       </section>
@@ -156,12 +156,11 @@
   <button v-if="step === 1" class="vc-btn vc-btn-secondary" @click="closeModal">Close</button>
   <button v-if="step === 1" class="vc-btn vc-btn-primary" @click="goNext">Next</button>
     <button v-if="step === 2" class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
-  <button v-if="step === 2" class="vc-btn vc-btn-success" style="width:100%;" @click="confirmReceipt">
-
-    Complete Payment
-  </button>
-
+<button v-if="step === 2" class="vc-btn vc-btn-success" style="width:100%;" @click="confirmPayment">
+  Complete Payment
+</button>
   <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="closeModal">Close</button>
+    <button v-if="step === 3" class="vc-btn vc-btn-primary" @click="confirmReceipt">Confirm</button>
 </footer>
     </div>
   </div>
@@ -178,12 +177,7 @@ const transactionId = computed(() => {
   return `VCTOUR${rand}`;
 });
 
-const referenceNo = computed(() => {
-  // Example: 2025 154 854751 (year + random numbers)
-  const year = new Date().getFullYear();
-  const rand = Math.floor(100000000 + Math.random() * 900000000);
-  return `${year} ${String(rand).slice(0,3)} ${String(rand).slice(3)}`;
-});
+
 
 const props = defineProps<{
   showModal: boolean;
@@ -200,6 +194,9 @@ const props = defineProps<{
   pax: number;
   amount: number;
   selectedMode?: string;
+    step: number;
+  referenceNo: string;
+    paymentReference: string;
 }>();
 
 function onImageError(event: Event) {
@@ -262,8 +259,58 @@ function goBack() {
   step.value--;
 }
 
-function confirmReceipt() {
-  step.value = 3;
+async function confirmReceipt() {
+  try {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payments/${props.paymentReference}/confirm`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      }
+    });
+    const data = await response.json();
+    if (data.success) {
+      alert('Payment confirmed!');
+      emit('close-modal');
+    } else {
+      alert(data.message || 'Payment confirmation failed.');
+    }
+  } catch (err) {
+    alert('Payment confirmation failed.');
+  }
+}
+
+const paymentReference = ref(props.paymentReference);
+
+watch(() => props.paymentReference, (newVal) => {
+  paymentReference.value = newVal;
+});
+
+async function confirmPayment() {
+  try {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payments/booking/${props.referenceNo}/cash`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      },
+      body: JSON.stringify({
+        amount: props.amount,
+        payment_type: 'full'
+      })
+    });
+    const data = await response.json();
+    if (data.success && data.data?.payment_reference) {
+      paymentReference.value = data.data.payment_reference; // <-- Save the reference
+      step.value = 3; // Move to confirmation step
+    } else {
+      alert(data.message || 'Payment confirmation failed.');
+    }
+  } catch (err) {
+    alert('Payment confirmation failed.');
+  }
 }
 </script>
 

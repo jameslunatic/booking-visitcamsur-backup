@@ -336,6 +336,9 @@
                                                        <Modal
                                                         v-if="showModal"
                                                         :show-modal="showModal"
+                                                            :step="modalStep"
+                                                            :referenceNo="bookingReference"
+                                                               :paymentReference="paymentReference"
                                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
                                                         :package-price="totalPrice"
                                                         :payment-method="selectedPaymentMethod"
@@ -363,11 +366,11 @@
                         </div>
 
                         <button
-                                @click="completeBooking"
-                                class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
-                                >
-                                Proceed to Payment
-                                </button>
+                        @click="handleProceedAndBook"
+                        class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
+                        >
+                        Proceed to Payment
+                        </button>
                     </div>
                 </div>
             </div>
@@ -750,7 +753,10 @@ onMounted(async () => {
     loading.value = false;
 });
 
-// BookingPage.vue
+
+const paymentReference = ref('');
+const bookingReference = ref('');
+const modalStep = ref(1); // Add this if you use modal steps
 
 async function completeBooking() {
   const payload = {
@@ -762,10 +768,9 @@ async function completeBooking() {
     travel_date: bookingForm.value.bookDate,
     contact_email: bookingForm.value.contactPerson.email,
     number_of_people: selectedTier.value,
-    // TODO: GET GUEST COUNTS FROM QUERY PARAMS OR FORM guestCounts.value.adult,
-    number_of_adults:2,
-    number_of_children: 0,
-    number_of_seniors: 0,
+    number_of_adults: guestCounts.value.adult,
+    number_of_children: guestCounts.value.child,
+    number_of_seniors: guestCounts.value.senior,
     total_amount: totalPrice.value,
     discount_amount: 0,
     final_amount: totalPrice.value,
@@ -787,10 +792,9 @@ async function completeBooking() {
     bookable_snapshot: packageData.value || {},
     selected_pricing_tier: selectedTier.value,
     customer_details: {
-        // TODO: GET TRAVELERS INFO FROM FORM
       travelers: [
-        { name: bookingForm.value.guestDetails.fullName, age: 22 }, // Add age if available
         { name: bookingForm.value.guestDetails.fullName, age: 22 },
+           { name: bookingForm.value.guestDetails.fullName, age: 22 },
         // Add more travelers if needed
       ]
     },
@@ -804,14 +808,21 @@ async function completeBooking() {
 
   try {
     const res = await axios.post('https://admin.visitcamsur.com/api/bookings', payload);
-    if (res.data && res.data.bookingReference) {
-      // Show confirmation, redirect, etc.
-      alert('Booking created! Reference: ' + res.data.bookingReference);
+    if (res.data?.data?.booking_reference) {
+      bookingReference.value = res.data.data.booking_reference;
+      showModal.value = true;
+      modalStep.value = 3;
+      alert('Booking created! Reference: ' + bookingReference.value);
     }
-  }catch (err) {
-  const errorMsg = err instanceof Error ? err.message : String(err);
-  alert('Booking failed: ' + errorMsg);
+  } catch (err) {
+    const errorMsg = err instanceof Error ? err.message : String(err);
+    alert('Booking failed: ' + errorMsg);
+  }
 }
+
+function handleProceedAndBook() {
+  proceedToPayment(); // Opens modal and validates
+  completeBooking();  // Sends booking payload
 }
 </script>
 
