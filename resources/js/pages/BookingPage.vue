@@ -1,8 +1,7 @@
 <template>
-    
     <div class="flex min-h-screen flex-col bg-white">
-          <Head title="Package Selection - Visit CamSur" />
-         <AppHeader :user="user"/>
+        <Head title="Package Selection - Visit CamSur" />
+        <AppHeader :user="user" />
         <CategoryIcons />
 
         <main class="flex-1">
@@ -35,8 +34,6 @@
                             </h3>
                         </div>
                     </div>
-                    
-                    
 
                     <!-- Right Column: Booking Details -->
                     <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
@@ -56,25 +53,24 @@
                                             />
                                         </svg>
                                     </div>
-                         
                                     <div class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow">
                                         <span class="text-gray-700">{{ formatDate(bookingDate) }}</span>
-                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- Package Type -->
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
-                      <div class="relative">
-                         <select
-                                    v-model="selectedTier"
-                                    class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow text-gray-700"
-                                    disabled
+                                <div class="relative">
+                                    <select
+                                        v-model="selectedTier"
+                                        class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow text-gray-700"
+                                        disabled
                                     >
-                                    <option v-for="tier in pricingTiers" :key="tier.pax" :value="tier.pax">
-                                        {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }} - ₱{{ tier.price.toLocaleString() }}
-                                    </option>
+                                        <option v-for="tier in pricingTiers" :key="tier.pax" :value="tier.pax">
+                                            {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }} - ₱{{ tier.price.toLocaleString() }}
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -82,10 +78,6 @@
                     </div>
                 </div>
             </div>
-
-
-                          
-                     
 
             <!-- Contact Information Forms - Full Width Gray Background -->
             <div class="mb-4 bg-gray-50 py-4 md:mb-6 md:py-6">
@@ -95,30 +87,30 @@
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Group Contact Person</h2>
                             <div class="space-y-3 md:space-y-4">
-                            <!-- First Name -->
+                                <!-- First Name -->
                                 <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">First Name</label>
-                                <input
-                                    ref="firstNameInput"
-                                    type="text"
-                                    v-model="bookingForm.contactPerson.first_name"
-                                    class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                    placeholder="Enter your first name"
-                                />
-                                <a v-if="contactErrors.first_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.first_name }}</a>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">First Name</label>
+                                    <input
+                                        ref="firstNameInput"
+                                        type="text"
+                                        v-model="bookingForm.contactPerson.first_name"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        placeholder="Enter your first name"
+                                    />
+                                    <a v-if="contactErrors.first_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.first_name }}</a>
                                 </div>
 
                                 <!-- Last Name -->
                                 <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
-                                <input
-                                    ref="lastNameInput"
-                                    type="text"
-                                    v-model="bookingForm.contactPerson.last_name"
-                                    class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                    placeholder="Enter your last name"
-                                />
-                                <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.last_name }}</a>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
+                                    <input
+                                        ref="lastNameInput"
+                                        type="text"
+                                        v-model="bookingForm.contactPerson.last_name"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        placeholder="Enter your last name"
+                                    />
+                                    <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.last_name }}</a>
                                 </div>
                                 <div>
                                     <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
@@ -146,7 +138,7 @@
                                             placeholder=""
                                         />
                                     </div>
-                                       <a v-if="contactErrors.mobile_no" class="text-xs text-red-600 mt-1 block">{{ contactErrors.mobile_no }}</a>
+                                    <a v-if="contactErrors.mobile_no" class="text-xs text-red-600 mt-1 block">{{ contactErrors.mobile_no }}</a>
                                 </div>
                                 <div class="flex items-center">
                                     <input
@@ -211,19 +203,21 @@
                         <div class="space-y-2 md:space-y-3">
                             <div class="flex justify-between">
                                 <span class="text-sm text-gray-600 md:text-base">Package:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">{{
-                                    packageData?.title || 'Nalalata Falls Package'
-                                }}</span>
+                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                    {{ packageData?.title || 'Nalalata Falls Package' }}
+                                </span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-sm text-gray-600 md:text-base">Location:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">{{
-                                    packageData?.location || 'Bula, Camarines Sur'
-                                }}</span>
+                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                    {{ packageData?.location || 'Bula, Camarines Sur' }}
+                                </span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">{{ formatDate(bookingForm.bookDate) }}</span>
+                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                    {{ formatDate(bookingForm.bookDate) }}
+                                </span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-sm text-gray-600 md:text-base">Time:</span>
@@ -255,26 +249,32 @@
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Email:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{
-                                        bookingForm.contactPerson.email || 'mail@gmail.com'
-                                    }}</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ bookingForm.contactPerson.email || 'mail@gmail.com' }}
+                                    </span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Contact:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{
-                                        bookingForm.contactPerson.mobile_no || '0999 897 5412'
-                                    }}</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ bookingForm.contactPerson.mobile_no || '0999 897 5412' }}
+                                    </span>
                                 </div>
                             </div>
 
                             <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Description:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageData?.title || 'Nalalata Package' }}</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ packageData?.title || 'Nalalata Package' }}
+                                    </span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">    {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">₱ {{ totalPrice.toLocaleString() }}</span>
+                                    <span class="text-sm text-gray-600 md:text-base">
+                                        {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
+                                    </span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        ₱ {{ totalPrice.toLocaleString() }}
+                                    </span>
                                 </div>
                                 <div class="flex justify-between text-base font-bold text-blue-600 md:text-lg">
                                     <span>Total Amount:</span>
@@ -288,86 +288,83 @@
                     <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                         <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payment</h2>
                         <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
-                      
-                                <!-- Your existing div -->
-                                
-                                   <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'gcash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
-                                    @click="selectPaymentMethod('gcash')"
-                                    >
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                    </div>
-                                          <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'union_bank' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
-                                    @click="selectPaymentMethod('union_bank')"
-                                    >
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_UB.png" alt="union_bank" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                    </div>
-                                            <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'credit_card' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
-                                    @click="selectPaymentMethod('credit_card')"
-                                    >
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_VISAMS.png" alt="credit_card" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                    </div>
-                                              <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'cash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
-                                    @click="selectPaymentMethod('cash')"
-                                    >
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_cash.png" alt="cash" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                    </div>
-                                       <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
-                                    @click="selectPaymentMethod('bank_transfer')"
-                                    >
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                    </div>
-                                       <div
-                                    class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'paymaya' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
-                                    @click="selectPaymentMethod('paymaya')"
-                                    >
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_maya.png" alt="paymaya" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                    </div>
+                            <div
+                                class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                :class="selectedPaymentMethodCode === 'gcash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                @click="selectPaymentMethod('gcash')"
+                            >
+                                <div class="text-center">
+                                    <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                </div>
+                            </div>
+                            <div
+                                class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                :class="selectedPaymentMethodCode === 'union_bank' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                @click="selectPaymentMethod('union_bank')"
+                            >
+                                <div class="text-center">
+                                    <img src="/images/paylogo_UB.png" alt="union_bank" class="h-12 object-contain md:h-16" />
+                                </div>
+                            </div>
+                            <div
+                                class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                :class="selectedPaymentMethodCode === 'credit_card' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                @click="selectPaymentMethod('credit_card')"
+                            >
+                                <div class="text-center">
+                                    <img src="/images/paylogo_VISAMS.png" alt="credit_card" class="h-12 object-contain md:h-16" />
+                                </div>
+                            </div>
+                            <div
+                                class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                :class="selectedPaymentMethodCode === 'cash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                @click="selectPaymentMethod('cash')"
+                            >
+                                <div class="text-center">
+                                    <img src="/images/paylogo_cash.png" alt="cash" class="h-12 object-contain md:h-16" />
+                                </div>
+                            </div>
+                            <div
+                                class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                @click="selectPaymentMethod('bank_transfer')"
+                            >
+                                <div class="text-center">
+                                    <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer" class="h-12 object-contain md:h-16" />
+                                </div>
+                            </div>
+                            <div
+                                class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                :class="selectedPaymentMethodCode === 'paymaya' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                @click="selectPaymentMethod('paymaya')"
+                            >
+                                <div class="text-center">
+                                    <img src="/images/paylogo_maya.png" alt="paymaya" class="h-12 object-contain md:h-16" />
+                                </div>
+                            </div>
 
-                                <!-- Modal component -->
-                                                <Teleport to="body">
-                                                       <Modal
-                                                        v-if="showModal"
-                                                        :show-modal="showModal"
-                                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                                        :package-price="totalPrice"
-                                                        :payment-method="selectedPaymentMethod"
-                                                        :location="packageData?.location"
-                                                        :date="formatDate(bookingForm.bookDate)"
-                                                        :time="packageTime"
-                                                        :lead-guest="contactPersonFullName"
-                                                        :email="bookingForm.contactPerson.email"
-                                                        :contact="bookingForm.contactPerson.mobile_no"
-                                                        :description="packageData?.title"
-                                                        :pax="selectedTier"
-                                                        :amount="totalPrice"
-                                                        :selected-mode="selectedMode"
-                                                        @close-modal="handleCloseModal"
-                                                        @book-package="handleBookPackage"
-                                                    />
-                                            </Teleport>             
+                            <!-- Modal component -->
+                            <Teleport to="body">
+                                <Modal
+                                    v-if="showModal"
+                                    :show-modal="showModal"
+                                    :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                    :package-price="totalPrice"
+                                    :payment-method="selectedPaymentMethod"
+                                    :location="packageData?.location"
+                                    :date="formatDate(bookingForm.bookDate)"
+                                    :time="packageTime"
+                                    :lead-guest="contactPersonFullName"
+                                    :email="bookingForm.contactPerson.email"
+                                    :contact="bookingForm.contactPerson.mobile_no"
+                                    :description="packageData?.title"
+                                    :pax="selectedTier"
+                                    :amount="totalPrice"
+                                    :selected-mode="selectedMode"
+                                    @close-modal="handleCloseModal"
+                                    @book-package="handleBookPackage"
+                                />
+                            </Teleport>
                         </div>
 
                         <div class="mb-4 text-xs text-gray-600 md:mb-6">
@@ -378,11 +375,11 @@
                         </div>
 
                         <button
-                                @click="completeBooking"
-                                class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
-                                >
-                                Proceed to Payment
-                                </button>
+                            @click="completeBooking"
+                            class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
+                        >
+                            Proceed to Payment
+                        </button>
                     </div>
                 </div>
             </div>
