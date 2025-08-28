@@ -382,7 +382,7 @@
                                                         :show-modal="showModal"
                                                             :step="modalStep"
                                                             :referenceNo="bookingReference"
-                                                               :paymentReference="paymentReference"
+                                                            :paymentReference="paymentReference"
                                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
                                                         :package-price="totalPrice"
                                                         :payment-method="selectedPaymentMethod"
@@ -541,19 +541,11 @@ function parsePricing(pricing: string) {
         console.log('Package booked:', packageName.value, packagePrice.value);
         showModal.value = false; // Close the modal after booking
     };
-const  submitPaymentMode = () => {
-    // Handle payment mode submission logic here
-    console.log('Payment mode selected:', selectedMode.value);
-    showModal.value = false; // Close the modal after submission
-  };
+
 
 
  const showModal = ref(false);
-async function openModal(paymentCode: string) {
-  selectedPaymentMethodCode.value = paymentCode;
-  await getPaymentMethodDetails(paymentCode);
-  showModal.value = true;
-}
+
 
 function handleCloseModal() {
   showModal.value = false;
@@ -866,11 +858,11 @@ async function completeBooking() {
       bookingReference.value = res.data.data.booking_reference;
       showModal.value = true;
       modalStep.value = 3;
-      alert('Booking created! Reference: ' + bookingReference.value);
+ 
     }
   } catch (err) {
     const errorMsg = err instanceof Error ? err.message : String(err);
-    alert('Booking failed: ' + errorMsg);
+
   }
 }
 

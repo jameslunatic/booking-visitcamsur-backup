@@ -259,9 +259,17 @@ function goBack() {
   step.value--;
 }
 
+const paymentReference = ref(props.paymentReference);
+watch(() => props.paymentReference, (newVal) => {
+  paymentReference.value = newVal;
+});
 async function confirmReceipt() {
+  if (!paymentReference.value) {
+    alert('Payment reference not found. Please complete payment first.');
+    return;
+  }
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payments/${props.paymentReference}/confirm`, {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payments/${paymentReference.value}/confirm`, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -281,11 +289,9 @@ async function confirmReceipt() {
   }
 }
 
-const paymentReference = ref(props.paymentReference);
 
-watch(() => props.paymentReference, (newVal) => {
-  paymentReference.value = newVal;
-});
+
+
 
 async function confirmPayment() {
   try {
