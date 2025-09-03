@@ -487,11 +487,25 @@ function getPackageImage(pkg: any) {
 }
 
 function getLowestPrice(pricingTiers: string | null | undefined) {
-    if (!pricingTiers) return 0;
+    // Make robust: handle array or JSON string
+    if (pricingTiers == null) return 0;
     try {
-        const tiers = JSON.parse(pricingTiers);
-        if (Array.isArray(tiers) && tiers.length > 0) {
-            return Math.min(...tiers.map((t: any) => t.price));
+        // If already an array of tiers
+        if (Array.isArray(pricingTiers)) {
+            const nums = pricingTiers
+                .map((t: any) => Number(t?.price))
+                .filter((n: number) => Number.isFinite(n));
+            return nums.length ? Math.min(...nums) : 0;
+        }
+        // If it's a JSON string, parse then compute
+        if (typeof pricingTiers === 'string') {
+            const tiers = JSON.parse(pricingTiers);
+            if (Array.isArray(tiers) && tiers.length > 0) {
+                const nums = tiers
+                    .map((t: any) => Number(t?.price))
+                    .filter((n: number) => Number.isFinite(n));
+                return nums.length ? Math.min(...nums) : 0;
+            }
         }
     } catch {}
     return 0;
