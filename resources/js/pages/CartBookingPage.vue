@@ -1,6 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Complete Your Booking - Visit CamSur" />
+        <ToastContainer />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
         <main class="flex-1">
@@ -312,7 +313,9 @@
 
 <script setup lang="ts">
 import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 import AppHeader from '@/components/AppHeader.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
@@ -325,6 +328,9 @@ const cartTotal = getCartTotal;
 // User state
 const user = ref(null);
 const isLoadingUser = ref(true);
+
+// Toast notifications
+const { showSuccess, showError } = useToast();
 
 // API base
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -449,23 +455,53 @@ async function proceedToPayment() {
     isProcessing.value = true;
     
     try {
-        // Prepare booking data
+        // Prepare booking data to match API format
         const bookingData = {
             bookings: cartItems.value.map(item => {
                 const guestInfo = getGuestInfo(item);
+                const totalPeople = guestInfo.guestCounts.adult + guestInfo.guestCounts.child + guestInfo.guestCounts.senior;
+                
+                // Create travelers array based on guest counts
+                const travelers = [];
+                
+                // Add adults
+                for (let i = 0; i < guestInfo.guestCounts.adult; i++) {
+                    travelers.push({
+                        name: `Adult ${i + 1}`,
+                        age: 25, // Default adult age
+                        gender: "adult"
+                    });
+                }
+                
+                // Add children
+                for (let i = 0; i < guestInfo.guestCounts.child; i++) {
+                    travelers.push({
+                        name: `Child ${i + 1}`,
+                        age: 8, // Default child age
+                        gender: "child"
+                    });
+                }
+                
+                // Add seniors
+                for (let i = 0; i < guestInfo.guestCounts.senior; i++) {
+                    travelers.push({
+                        name: `Senior ${i + 1}`,
+                        age: 65, // Default senior age
+                        gender: "senior"
+                    });
+                }
+                
                 return {
-                    bookable_type: 'TourPackage',
-                    bookable_id: item.id,
+                    booking_type: "tour_package",
+                    bookable_type: "tour_package",
+                    bookable_id: parseInt(item.id),
+                    number_of_people: totalPeople,
                     booking_date: item.date,
-                    pax: item.pax,
-                    quantity: item.quantity,
-                    adult_count: guestInfo.guestCounts.adult,
-                    child_count: guestInfo.guestCounts.child,
-                    senior_count: guestInfo.guestCounts.senior,
-                    contact_person: {
-                        full_name: guestInfo.contactPerson.fullName,
-                        email: guestInfo.contactPerson.email,
-                        mobile_no: guestInfo.contactPerson.phone
+                    contact_email: guestInfo.contactPerson.email,
+                    customer_details: {
+                        name: guestInfo.contactPerson.fullName,
+                        phone: `+63${guestInfo.contactPerson.phone}`,
+                        travelers: travelers
                     }
                 };
             })
@@ -475,17 +511,29 @@ async function proceedToPayment() {
         const batchResponse = await axios.post(`${API_BASE}/batch-bookings`, bookingData);
         const batchReference = batchResponse.data.batch_reference;
         
+        showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
+        
         // Get payment URL
         const paymentResponse = await axios.post(`${API_BASE}/batch-bookings/${batchReference}/payment-url`, {
             payment_method: 'online'
         });
         
         // Redirect to payment
-        window.location.href = paymentResponse.data.payment_url;
+        setTimeout(() => {
+            window.location.href = paymentResponse.data.payment_url;
+        }, 1500); // Give time for toast to show
         
-    } catch (error) {
+    } catch (error: any) {
         console.error('Payment processing error:', error);
-        alert('Failed to process payment. Please try again.');
+        
+        // Show appropriate error message based on response
+        if (error.response?.status === 422) {
+            showError('Please check your booking details and try again.', 'Validation Error');
+        } else if (error.response?.status === 500) {
+            showError('Server error occurred. Please try again later.', 'Server Error');
+        } else {
+            showError('Failed to process payment. Please check your connection and try again.', 'Payment Error');
+        }
     } finally {
         isProcessing.value = false;
     }
