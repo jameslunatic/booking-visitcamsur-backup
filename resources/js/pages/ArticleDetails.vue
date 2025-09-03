@@ -1,6 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader :user="user"/>
+        <AppHeader :user="user" :isLoading="isLoadingUser"/>
+
         <!-- <CategoryIcons /> -->
         <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
         <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
@@ -113,10 +114,14 @@ onMounted(() => {
     fetchUser();
 });
 const user = ref(null);
+const isLoadingUser = ref(true);
 
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
 
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -127,6 +132,8 @@ const fetchUser = async () => {
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
+    } finally {
+        isLoadingUser.value = false;
     }
 };
 

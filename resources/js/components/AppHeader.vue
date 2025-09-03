@@ -110,6 +110,7 @@ watch(searchQuery, async (val) => {
 const props = defineProps<{
     user: any;
     packages?: any[];
+    isLoading?: boolean;
 }>();
 
 console.log(props.user)
@@ -193,7 +194,14 @@ function toggleMobileMenu() {
                 <a href="/tour-package" class="hover:text-blue-600 transition-colors">Packages</a>
                 <a href="/experiences" class="hover:text-blue-600 transition-colors">Experiences</a>
 
-                <div v-if="props.user" class="flex items-center gap-4 space-x-4">
+                <!-- Loading State -->
+                <div v-if="props.isLoading" class="flex items-center gap-4">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 animate-pulse"></div>
+                    <div class="w-20 h-4 bg-gray-200 rounded animate-pulse"></div>
+                </div>
+
+                <!-- Authenticated User -->
+                <div v-else-if="props.user" class="flex items-center gap-4 space-x-4">
                     <a href="#" class="hover:text-blue-600 transition-colors">
                         <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
                     </a>
@@ -313,8 +321,19 @@ function toggleMobileMenu() {
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
                     <span class="text-gray-700">Cart</span>
                 </div>
+                <!-- Mobile Loading State -->
+                <div v-if="props.isLoading" class="space-y-2">
+                    <div class="flex items-center gap-3 py-2 border-b border-gray-100">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 animate-pulse"></div>
+                        <div class="flex-1">
+                            <div class="w-20 h-4 bg-gray-200 rounded animate-pulse mb-1"></div>
+                            <div class="w-32 h-3 bg-gray-200 rounded animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Mobile Authenticated User Menu -->
-                <div v-if="props.user" class="space-y-2">
+                <div v-else-if="props.user" class="space-y-2">
                     <div class="flex items-center gap-3 py-2 border-b border-gray-100">
                         <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
                             <span class="text-sm font-medium text-blue-600">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>

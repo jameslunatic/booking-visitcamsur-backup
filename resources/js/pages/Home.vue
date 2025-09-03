@@ -1,9 +1,9 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Visit CamSur" />
-        <AppHeader :user="user" />
-        <!-- <CategoryIcons /> -->
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
 
+        <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex h-80 items-center overflow-hidden rounded-xl bg-gray-200 md:h-[500px] md:rounded-2xl">
@@ -360,21 +360,7 @@ import { get } from '@vueuse/core';
 import axios from 'axios';
 import { onMounted, onUnmounted, ref } from 'vue';
 
-// Heroicons SVG components for categories
-const categories = [
-    { label: 'Tour Package', icon: '/images/Tour Package.svg', bg: 'bg-blue-600' },
-    { label: 'What to do', icon: '/images/What to do.svg', bg: 'bg-green-500' },
-    { label: 'Destination', icon: '/images/Destination.svg', bg: 'bg-yellow-400' },
-    { label: 'Hotels', icon: '/images/Hotel.svg', bg: 'bg-orange-400' },
-    { label: 'Foods', icon: '/images/Food.svg', bg: 'bg-red-500' },
-    { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600' },
-    { label: 'Islands', icon: '/images/Islands.svg', bg: 'bg-blue-400' },
-    { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400' }, // typo in file, use Beches.svg
-    { label: 'Waterfalls', icon: '/images/Falls.svg', bg: 'bg-yellow-300' },
-    { label: 'Mountains', icon: '/images/Mountains.svg', bg: 'bg-orange-500' },
-    { label: 'Hotspring', icon: '/images/Hotsprings.svg', bg: 'bg-red-400' },
-    { label: 'More', icon: '/images/More.svg', bg: 'bg-purple-400' },
-];
+
 
 const packages = ref<any[]>([]);
 const loadingPackages = ref(true);
@@ -530,10 +516,14 @@ onMounted(() => {
     fetchPackages();
 });
 const user = ref(null);
+const isLoadingUser = ref(true);
 
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
 
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -544,17 +534,12 @@ const fetchUser = async () => {
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
+    } finally {
+        isLoadingUser.value = false;
     }
 };
 
-const searchQuery = ref('');
 
-function handleSearch() {
-    if (searchQuery.value.trim()) {
-        // You can replace this with actual search logic or emit an event
-        alert('Searching for: ' + searchQuery.value);
-    }
-}
 
 function getPackageImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;

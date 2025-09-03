@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
 onMounted(() => {
     fetchUser();
 });
 const user = ref(null);
+const isLoadingUser = ref(true);
 
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
 
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -22,6 +26,8 @@ const fetchUser = async () => {
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
+    } finally {
+        isLoadingUser.value = false;
     }
 };
 
@@ -29,7 +35,7 @@ const fetchUser = async () => {
 
 <template>
   <div class="bg-white">
-  <AppHeader :user="user"/>
+  <AppHeader :user="user" :isLoading="isLoadingUser"/>
   <div class="flex min-h-screen flex-col bg-white py-16 px-4 md:px-0 text-gray-900">
     <div class="max-w-3xl mx-auto">
       <h1 class="text-3xl font-bold mb-9 text-gray-900">Contact Us</h1>

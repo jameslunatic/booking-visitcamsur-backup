@@ -3,7 +3,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import axios from 'axios';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
@@ -68,9 +68,13 @@ onMounted(() => {
 watch(() => props.slug, loadCategory);
 
 const user = ref(null);
+const isLoadingUser = ref(true);
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
 
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -81,13 +85,16 @@ const fetchUser = async () => {
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
+    } finally {
+        isLoadingUser.value = false;
     }
 };
 </script>
 
 <template>
   <div class="flex min-h-screen flex-col bg-white">
-    <AppHeader :user="user"/>
+    <AppHeader :user="user" :isLoading="isLoadingUser"/>
+
     <!-- <CategoryIcons /> -->
     <div
     v-if="props.slug === 'foods'

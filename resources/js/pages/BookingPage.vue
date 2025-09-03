@@ -1,9 +1,10 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Package Selection - Visit CamSur" />
-        <AppHeader :user="user" />
-        <!-- <CategoryIcons /> -->
 
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+
+        <!-- <CategoryIcons /> -->
         <main class="flex-1">
             <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
                 <!-- Breadcrumb -->
@@ -446,6 +447,7 @@ const user = ref<{
   email?: string;
   mobile_no?: string;
 } | null>(null);
+const isLoadingUser = ref(true);
 
 const packageData = ref<any>(null);
 const loading = ref(true);
@@ -599,13 +601,18 @@ watch(() => bookingForm.value.sameAsAccount, (checked) => {
 // --- API Calls ---
 async function fetchUser() {
   const token = localStorage.getItem('token');
-  if (!token) return;
+  if (!token) {
+    isLoadingUser.value = false;
+    return;
+  }
   axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
   try {
     const res = await axios.get('https://www.visitcamsur.com/api/user');
     user.value = res.data;
   } catch (err) {
     console.error('Invalid token or expired', err);
+  } finally {
+    isLoadingUser.value = false;
   }
 }
 
