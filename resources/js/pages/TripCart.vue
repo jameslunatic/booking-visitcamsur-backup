@@ -60,7 +60,8 @@
                                         <span>{{ formatDate(item.date) }}</span>
                                     </div>
                                 </div>
-                                <div class="mt-2 text-lg font-bold text-blue-700">₱ {{ item.price.toLocaleString() }}</div>
+                                <div class="mt-2 text-lg font-bold text-blue-700">{{ formatPriceNoDecimals(item.price * item.pax) }}</div>
+                                <div class="text-xs text-gray-500">{{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}</div>
                             </div>
 
                             <!-- Action Buttons -->
@@ -93,7 +94,7 @@
                                 <div class="text-sm text-gray-600">
                                     Subtotal ({{ selectedCount }} item{{ selectedCount !== 1 ? 's' : '' }} selected)
                                 </div>
-                                <div class="text-xl font-bold text-black">₱ {{ selectedTotal.toLocaleString() }}</div>
+                                <div class="text-xl font-bold text-black">{{ formatPriceNoDecimals(selectedTotal) }}</div>
                             </div>
                             <button
                                 @click="proceedToBooking"
@@ -162,7 +163,7 @@
                                         </svg>
                                         <span>{{ rec.rating || '0.0' }} ({{ rec.reviews_count || 0 }}) {{ rec.booked || 0 }} Booked</span>
                                     </div>
-                                    <div class="mt-2 text-sm font-bold text-blue-700">from ₱{{ getLowestPrice(rec.pricing_tiers).toLocaleString() }}</div>
+                                    <div class="mt-2 text-sm font-bold text-blue-700">from {{ formatPriceNoDecimals(getLowestPrice(rec.pricing_tiers)) }}</div>
                                 </div>
                             </Link>
                         </div>
@@ -211,7 +212,7 @@
                                 <div class="p-3">
                                     <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ dest.title }}</h3>
                                     <div class="mt-2 text-sm font-bold text-blue-700">
-                                        from ₱{{ getLowestPrice(dest.pricing_tiers).toLocaleString() }}
+                                        from {{ formatPriceNoDecimals(getLowestPrice(dest.pricing_tiers)) }}
                                     </div>
                                 </div>
                             </Link>
@@ -270,7 +271,7 @@
                                     </svg>
                                 </div>
                                 <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
-                                <span class="ml-auto text-sm font-medium text-gray-600">₱ {{ tier.price.toLocaleString() }}</span>
+                                <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }}</span>
                             </label>
                             <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">No packages available</div>
                         </div>
@@ -280,7 +281,7 @@
                     <div class="rounded-lg border border-gray-200 bg-blue-50 p-3">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-medium text-gray-700">Total Amount</span>
-                            <span class="text-lg font-bold text-blue-700">₱ {{ editTotalAmount.toLocaleString() }}</span>
+                            <span class="text-lg font-bold text-blue-600">{{ formatPriceNoDecimals(editTotalAmount) }}</span>
                         </div>
                     </div>
                 </div>
@@ -304,7 +305,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { useCart } from '@/composables/useCart';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref, computed, watch } from 'vue';
 
@@ -437,8 +438,13 @@ function saveEditChanges() {
 }
 
 function proceedToBooking() {
-    // TODO: Implement booking flow
-    alert('Booking functionality coming soon!');
+    if (selectedCount.value === 0) {
+        alert('Please select at least one item to book.');
+        return;
+    }
+    
+    // Navigate to cart booking page
+    router.visit('/cart-booking');
 }
 
 function formatDate(dateString: string): string {
@@ -465,8 +471,7 @@ function getDestinationImage(dest: any): string {
     return '/images/logo_blue.png';
 }
 
-function getLowestPrice(pricingTiers: any): number {
-    if (!pricingTiers) return 0;
+function getLowestPrice(pricingTiers: any) {
     try {
         const tiers = typeof pricingTiers === 'string' ? JSON.parse(pricingTiers) : pricingTiers;
         if (Array.isArray(tiers) && tiers.length > 0) {
@@ -475,6 +480,11 @@ function getLowestPrice(pricingTiers: any): number {
         }
     } catch {}
     return 0;
+}
+
+function formatPriceNoDecimals(value: number) {
+    const amount = Math.floor(Number(value) || 0);
+    return `₱${amount.toLocaleString()}`;
 }
 
 // Expand items so each quantity is rendered as its own row
@@ -531,7 +541,7 @@ const selectedCount = computed(() => {
 const selectedTotal = computed(() => {
     return expandedItems.value
         .filter((it) => selectedKeys.value.has(itemKey(it)))
-        .reduce((total, it) => total + it.price, 0);
+        .reduce((total, it) => total + (it.price * it.pax), 0);
 });
 
 function removeOne(rowItem: any) {
