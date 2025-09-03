@@ -42,6 +42,10 @@ Route::get('/trip-cart', function () {
     return Inertia::render('TripCart');
 })->name('trip-cart');
 
+Route::get('/cart-booking', function () {
+    return Inertia::render('CartBookingPage');
+})->name('cart-booking');
+
 Route::get('/packages/{id}', function ($id) {
     $fallback = request()->input('fallback');
     return Inertia::render('PackageDetails', ['id' => $id, 'fallback' => $fallback]);
