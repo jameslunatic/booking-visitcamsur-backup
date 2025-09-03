@@ -292,6 +292,10 @@ function addToCart(pkg: TourPackage) {
         image: image,
         price: price,
         pax: 1, // Default to 1, user can adjust later
+        date: new Date().toISOString().slice(0, 10), // Today's date as default
+        adult: 1, // Default to 1 adult
+        child: 0,
+        senior: 0,
         type: 'tour_package' as const,
     };
 
@@ -537,13 +541,13 @@ onMounted(() => {
                             <!-- Action Buttons -->
                             <div class="mt-3 flex gap-2">
                                 <button
-                                    @click.stop="addToCart(pkg)"
+                                    @click.stop.prevent="addToCart(pkg)"
                                     class="flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50"
                                 >
                                     Add to Trip Cart
                                 </button>
                                 <button
-                                    @click.stop="bookNow(pkg)"
+                                    @click.stop.prevent="bookNow(pkg)"
                                     class="flex-1 cursor-pointer rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
                                 >
                                     Book Now

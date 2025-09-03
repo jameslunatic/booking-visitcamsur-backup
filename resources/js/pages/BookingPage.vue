@@ -40,9 +40,9 @@
                     <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                         <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details</h2>
                         <div class="space-y-3 md:space-y-4">
-                            <!-- Book Date -->
+                            <!-- Tour Date Selection -->
                             <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Book Date</label>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Select Tour Date</label>
                                 <div class="relative">
                                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                         <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -54,25 +54,166 @@
                                             />
                                         </svg>
                                     </div>
-                                    <div class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow">
-                                        <span class="text-gray-700">{{ formatDate(bookingDate) }}</span>
+                                    <input
+                                        type="date"
+                                        v-model="bookingForm.bookDate"
+                                        class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        @change="checkAvailability"
+                                    />
+                                </div>
+                            </div>
+
+                            <!-- Package Type Selection -->
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
+                                <div class="space-y-2">
+                                    <label
+                                        v-for="tier in pricingTiers"
+                                        :key="tier.pax"
+                                        class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
+                                    >
+                                        <input
+                                            type="radio"
+                                            :value="tier.pax"
+                                            v-model="selectedTier"
+                                            class="peer hidden h-4 w-4 border-gray-300 text-blue-600 focus:border-blue-500 focus:ring-blue-500"
+                                        />
+                                        <div
+                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500"
+                                        >
+                                            <svg
+                                                class="h-4 w-4 transition-opacity duration-200"
+                                                fill="white"
+                                                stroke="gray"
+                                                stroke-width="6"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                    <path
+                                                        d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"
+                                                    />
+                                                </svg>
+                                            </svg>
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-900 md:text-base">
+                                            {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
+                                        </span>
+                                        <span class="ml-auto text-sm font-medium text-gray-600">
+                                            ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
+                                        </span>
+                                    </label>
+                                    <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                        No package options available
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Package Type -->
+                            <!-- Age Selection -->
                             <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
-                                <div class="relative">
-                                    <select
-                                        v-model="selectedTier"
-                                        class="rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-black-500 md:py-3 md:text-base no-arrow text-gray-700"
-                                        disabled
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
+                                <div class="text-sm text-gray-600 mb-3">
+                                    Selected: <span class="font-bold text-blue-700">{{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}</span>
+                                    <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
+                                </div>
+                                <div class="flex flex-col gap-4 rounded-xl border border-blue-100 bg-white p-4 shadow-lg">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-base font-bold text-black md:text-lg">Adult</span>
+                                            <span class="block text-xs text-gray-500">(Age 13+)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button
+                                                @click="decrement('adult')"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                :disabled="guestCounts.adult === 0"
+                                            >
+                                                -
+                                            </button>
+                                            <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.adult }}</span>
+                                            <button
+                                                @click="increment('adult')"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                :disabled="totalGuests >= selectedTier"
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-base font-bold text-black md:text-lg">Children</span>
+                                            <span class="block text-xs text-gray-500">(Age 12 Below)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button
+                                                @click="decrement('child')"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                :disabled="guestCounts.child === 0"
+                                            >
+                                                -
+                                            </button>
+                                            <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.child }}</span>
+                                            <button
+                                                @click="increment('child')"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                :disabled="totalGuests >= selectedTier"
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-base font-bold text-black md:text-lg">Senior</span>
+                                            <span class="block text-xs text-gray-500">(Age 60+)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button
+                                                @click="decrement('senior')"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                :disabled="guestCounts.senior === 0"
+                                            >
+                                                -
+                                            </button>
+                                            <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.senior }}</span>
+                                            <button
+                                                @click="increment('senior')"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                :disabled="totalGuests >= selectedTier"
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div v-if="guestError" class="mt-2 text-xs font-semibold text-red-600">{{ guestError }}</div>
+                                </div>
+                            </div>
+                            <!-- Availability Status -->
+                            <div class="mt-3" v-if="bookingForm.bookDate">
+                                <div
+                                    class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
+                                    :class="{
+                                        'border-green-200 bg-green-50': availabilityStatus === 'Available',
+                                        'border-red-200 bg-red-50': availabilityStatus === 'Unavailable',
+                                        'border-blue-200 bg-blue-50': availabilityStatus === 'Checking...'
+                                    }"
+                                >
+                                    <div class="flex h-6 w-6 items-center justify-center rounded-full shadow" :class="availabilityDotClass">
+                                        <svg class="h-3 w-3" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                            <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+                                            <path v-else d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </div>
+                                    <span
+                                        class="text-sm font-medium"
+                                        :class="{
+                                            'text-green-700': availabilityStatus === 'Available',
+                                            'text-red-700': availabilityStatus === 'Unavailable',
+                                            'text-blue-700': availabilityStatus === 'Checking...'
+                                        }"
                                     >
-                                        <option v-for="tier in pricingTiers" :key="tier.pax" :value="tier.pax">
-                                            {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }} - ₱{{ tier.price.toLocaleString() }}
-                                        </option>
-                                    </select>
+                                        {{ availabilityStatusDisplay }}
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -387,7 +528,8 @@
                                                             :paymentReference="paymentReference"
                                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
                                                         :package-price="totalPrice"
-                                                        :payment-method="selectedPaymentMethod"
+                                                        :payment-method="selectedPaymentMethodCode"
+                                                        :payment-type="'full'"
                                                         :location="packageData?.location"
                                                         :date="formatDate(bookingForm.bookDate)"
                                                         :time="packageTime"
@@ -412,10 +554,16 @@
                         </div>
 
                         <button
-                        @click="handleProceedAndBook"
-                        class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 md:px-6 md:py-3 md:text-base"
+                        @click="proceedToPayment"
+                        :disabled="!bookingForm.bookDate || availabilityStatus !== 'Available'"
+                        :class="[
+                            'w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base',
+                            bookingForm.bookDate && availabilityStatus === 'Available'
+                                ? 'bg-blue-600 text-white hover:bg-blue-700'
+                                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        ]"
                         >
-                        Proceed to Payment
+                        {{ !bookingForm.bookDate ? 'Select Date First' : availabilityStatus === 'Available' ? 'Proceed to Payment' : 'Date Not Available' }}
                         </button>
                     </div>
                 </div>
@@ -432,9 +580,8 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import axios from 'axios';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import CategoryIcons from '../components/CategoryIcons.vue';
 import Modal from '../components/Payment.vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head } from '@inertiajs/vue3';
 
 // --- Props ---
 const props = defineProps<{ id: string; fallback?: any }>();
@@ -476,6 +623,11 @@ const bookingForm = ref({
   sameAsAccount: false,
 });
 
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
+// Availability checking
+const availability = ref<any>(null);
+
 // --- Payment State ---
 const showModal = ref(false);
 const modalStep = ref(1);
@@ -483,7 +635,7 @@ const selectedPaymentMethodCode = ref('');
 const selectedPaymentMethod = ref<any>(null);
 const paymentReference = ref('');
 const bookingReference = ref('');
-const bookingId = ref<number | null>(null);
+
 const selectedMode = ref(''); // or set a default value, e.g. 'online'
 
 // --- Pricing & Guest State ---
@@ -495,9 +647,7 @@ const guestCounts = ref({
   child: Number(getQueryParam('child')) || 0,
   senior: Number(getQueryParam('senior')) || 0,
 });
-const travelers = ref<Array<{ name: string; age: number | null }>>(
-  Array.from({ length: guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior }, () => ({ name: '', age: 0 }))
-);
+const travelers = ref<Array<{ name: string; age: number | null }>>([]);
 
 // --- Error State ---
 const contactErrors = ref({
@@ -551,6 +701,96 @@ const totalPrice = computed(() => {
 const contactPersonFullName = computed(() => {
   const c = bookingForm.value.contactPerson;
   return [c.last_name, c.first_name, c.middle_name].filter(Boolean).join(', ');
+});
+
+// Availability computed properties
+const availabilityStatus = computed(() => {
+  if (!bookingForm.value.bookDate) return 'Select date';
+  if (!availability.value) return 'Checking...';
+  return availability.value.available ? 'Available' : 'Unavailable';
+});
+
+const availabilityStatusDisplay = computed(() => {
+  if (availabilityStatus.value === 'Available') return 'Date is available for booking';
+  if (availabilityStatus.value === 'Unavailable') {
+    return 'Date is not available for booking';
+  }
+  if (availabilityStatus.value === 'Checking...') return 'Checking availability...';
+  return 'Please select a date';
+});
+
+const availabilityDotClass = computed(() => {
+  switch (availabilityStatus.value) {
+    case 'Available':
+      return 'bg-green-500';
+    case 'Unavailable':
+      return 'bg-red-500';
+    case 'Checking...':
+      return 'bg-blue-500';
+    default:
+      return 'bg-gray-300';
+  }
+});
+
+const totalGuests = computed(() => guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
+
+const guestError = computed(() => {
+  if (totalGuests.value > selectedTier.value) return `No more than ${selectedTier.value} guests allowed for this package.`;
+  if (totalGuests.value < selectedTier.value) return `Please select ${selectedTier.value} guests for this package.`;
+  return '';
+});
+
+function increment(type: 'adult' | 'child' | 'senior') {
+  if (totalGuests.value < selectedTier.value) {
+    guestCounts.value[type]++;
+  }
+}
+
+function decrement(type: 'adult' | 'child' | 'senior') {
+  if (guestCounts.value[type] > 0) {
+    guestCounts.value[type]--;
+  }
+}
+
+// Check availability for specific date and guest count
+async function checkAvailability() {
+  if (!bookingForm.value.bookDate || !totalGuests.value) return;
+
+  try {
+    const url = new URL(`${API_BASE}/tour-packages/${props.id}/availability/check`);
+    url.searchParams.set('date', bookingForm.value.bookDate);
+    url.searchParams.set('number_of_people', totalGuests.value.toString());
+
+    const res = await fetch(url.toString(), {
+      headers: {
+        Accept: 'application/json',
+      }
+    });
+    if (!res.ok) throw new Error('Failed to fetch availability');
+    const data = await res.json();
+    console.log('Full API response:', data);
+    // Handle both direct response and nested data structure
+    availability.value = data.data || data;
+    console.log('Set availability.value to:', availability.value);
+  } catch {
+    availability.value = null;
+  }
+}
+
+// Watch for changes in selectedTier to update travelers array
+watch(selectedTier, (newTier) => {
+  const currentTravelers = [...travelers.value];
+  travelers.value = Array.from({ length: newTier }, (_, index) => {
+    // Preserve existing traveler data if available
+    return currentTravelers[index] || { name: '', age: 0 };
+  });
+}, { immediate: true });
+
+// Watch for changes in guest counts to trigger availability check
+watch(totalGuests, () => {
+  if (bookingForm.value.bookDate) {
+    checkAvailability();
+  }
 });
 
 // --- Utility Functions ---
@@ -609,7 +849,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://qa.admin.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value);
     } catch (err) {
@@ -622,7 +862,7 @@ const fetchUser = async () => {
 
 async function getPaymentMethodDetails(paymentCode: string) {
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods`);
+    const response = await fetch(`${API_BASE}/payment-methods`);
     const data = await response.json();
     if (data && data.data) {
       selectedPaymentMethod.value = data.data.find((m: any) => m.code === paymentCode);
@@ -632,12 +872,24 @@ async function getPaymentMethodDetails(paymentCode: string) {
   }
 }
 
+
+
 // --- Booking & Payment Handlers ---
 function selectPaymentMethod(code: string) {
   selectedPaymentMethodCode.value = code;
 }
 
 async function proceedToPayment() {
+  // Check availability first
+  if (!bookingForm.value.bookDate) {
+    alert('Please select a tour date before proceeding.');
+    return;
+  }
+  if (availabilityStatus.value !== 'Available') {
+    alert('Please select an available date before proceeding.');
+    return;
+  }
+
   // Reset errors
   contactErrors.value = {
     first_name: '',
@@ -647,6 +899,17 @@ async function proceedToPayment() {
   };
 
   const contact = bookingForm.value.contactPerson;
+
+  // Log the data being sent
+  console.log('Proceed to Payment - Form Data:', {
+    contactPerson: contact,
+    selectedPaymentMethod: selectedPaymentMethodCode.value,
+    selectedTier: selectedTier.value,
+    guestCounts: guestCounts.value,
+    totalPrice: totalPrice.value,
+    bookDate: bookingForm.value.bookDate,
+    packageData: packageData.value
+  });
   let hasError = false;
   let firstErrorField = '';
 
@@ -701,67 +964,9 @@ async function proceedToPayment() {
   showModal.value = true;
 }
 
-async function completeBooking() {
-  const payload = {
-    contact_phone: bookingForm.value.contactPerson.mobile_no,
-    booking_source: 'website',
-    booking_type: 'tour_package',
-    bookable_type: 'tour_package',
-    bookable_id: packageData.value?.id,
-    travel_date: bookingForm.value.bookDate,
-    contact_email: bookingForm.value.contactPerson.email,
-    number_of_people: selectedTier.value,
-    number_of_adults: guestCounts.value.adult,
-    number_of_children: guestCounts.value.child,
-    number_of_seniors: guestCounts.value.senior,
-    total_amount: totalPrice.value,
-    discount_amount: 0,
-    final_amount: totalPrice.value,
-    currency: 'PHP',
-    booking_details: {
-      pricing_details: {
-        type: 'tiered',
-        selected_tier: pricingTiers.value.find(t => t.pax === selectedTier.value),
-        tier_pax: selectedTier.value,
-        price_per_person: pricingTiers.value.find(t => t.pax === selectedTier.value)?.price || 0,
-      },
-      guest_info: {
-        fullname: bookingForm.value.guestDetails.fullName,
-        phone: bookingForm.value.guestDetails.mobile_no,
-        first_name: bookingForm.value.guestDetails.first_name,
-        last_name: bookingForm.value.guestDetails.last_name,
-      }
-    },
-    bookable_snapshot: packageData.value || {},
-    selected_pricing_tier: selectedTier.value,
-    customer_details: {
-      travelers: travelers.value
-    },
-    is_batch_booking: 0,
-    group_contact_person: {
-      fullname: contactPersonFullName.value,
-      email: bookingForm.value.contactPerson.email,
-      phone: bookingForm.value.contactPerson.mobile_no,
-    }
-  };
 
-  try {
-    const res = await axios.post('https://admin.visitcamsur.com/api/bookings', payload);
-    if (res.data?.data?.booking_reference && res.data?.data?.id) {
-      bookingReference.value = res.data.data.booking_reference;
-      bookingId.value = res.data.data.id;
-      modalStep.value = 3;
-      showModal.value = true;
-    }
-  } catch (err) {
-    // handle error
-  }
-}
 
-function handleProceedAndBook() {
-  completeBooking();
-  proceedToPayment();
-}
+
 
 function handleCloseModal() {
   showModal.value = false;
@@ -777,7 +982,7 @@ onMounted(async () => {
   loading.value = true;
   await fetchUser();
   try {
-    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}`, {
+    const res = await fetch(`${API_BASE}/tour-packages/${props.id}`, {
       headers: { Accept: 'application/json' }
     });
     const data = await res.json();
@@ -788,6 +993,7 @@ onMounted(async () => {
     selectedTier.value = pricingTiers.value.find(t => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
     bookingForm.value.bookDate = bookingDate.value;
   } catch (error) {
+    console.error(error);
     packageData.value = {
       title: 'Nalalata Falls Day Tour Package',
       category: 'Falls',

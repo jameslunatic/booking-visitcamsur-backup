@@ -739,7 +739,7 @@ function getLowestPrice(pricingTiers: string | null | undefined) {
 }
 
 function formatPriceNoDecimals(value: number) {
-    const amount = Math.round(Number(value) || 0);
+    const amount = Math.floor(Number(value) || 0);
     return `₱ ${amount.toLocaleString('en-PH', { maximumFractionDigits: 0, minimumFractionDigits: 0 })}`;
 }
 

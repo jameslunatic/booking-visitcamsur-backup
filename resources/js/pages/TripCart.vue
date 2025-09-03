@@ -233,7 +233,12 @@
         <!-- Edit Modal -->
         <div v-if="isEditOpen" class="modal-overlay">
             <div class="modal-card p-4 md:p-5">
-                <div class="mb-3 text-base font-semibold text-gray-900">Edit Selection</div>
+                <div class="mb-3 text-base font-semibold text-gray-900">Booking Details</div>
+                
+                <!-- Package Title -->
+                <div class="mb-4 rounded-lg bg-gray-50 p-3">
+                    <h3 class="font-medium text-gray-900">{{ editPkg?.title || 'Package' }}</h3>
+                </div>
                 <div class="space-y-4">
                     <!-- Date -->
                     <div>
@@ -268,6 +273,14 @@
                                 <span class="ml-auto text-sm font-medium text-gray-600">₱ {{ tier.price.toLocaleString() }}</span>
                             </label>
                             <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">No packages available</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Total Amount -->
+                    <div class="rounded-lg border border-gray-200 bg-blue-50 p-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Total Amount</span>
+                            <span class="text-lg font-bold text-blue-700">₱ {{ editTotalAmount.toLocaleString() }}</span>
                         </div>
                     </div>
                 </div>
@@ -373,6 +386,11 @@ const editPkg = ref<any | null>(null);
 const editDate = ref<string>('');
 const editTier = ref<number | null>(null);
 const editTiers = ref<Array<{ pax: number; price: number }>>([]);
+
+const editTotalAmount = computed(() => {
+    const tierInfo = editTiers.value.find((t) => t.pax === editTier.value) || { price: 0 };
+    return Number(tierInfo.price) || 0;
+});
 
 async function openEditModal(item: any) {
     editOriginal.value = { id: item.id, date: item.date };

@@ -12,8 +12,11 @@ const isMobileMenuOpen = ref(false);
 const suggestions = ref<{ title: string; id: string }[]>([]);
 
 // Cart functionality
-const { getCartItemCount } = useCart();
+const { getCartItemCount, getCartItems, getCartTotal } = useCart();
 const cartItemCount = getCartItemCount;
+const cartItems = getCartItems;
+const cartTotal = getCartTotal;
+const showCartPreview = ref(false);
 
 // Track selected suggestion index for keyboard navigation
 const selectedSuggestionIndex = ref(-1);
@@ -138,6 +141,16 @@ const logout = async () => {
 
 function toggleMobileMenu() {
     isMobileMenuOpen.value = !isMobileMenuOpen.value;
+}
+
+// Handle mouse leave with delay to allow moving to popup
+function handleMouseLeave() {
+    // Add a small delay to allow mouse to move to popup
+    setTimeout(() => {
+        if (!showCartPreview.value) {
+            showCartPreview.value = false;
+        }
+    }, 100);
 }
 </script>
 
@@ -264,15 +277,100 @@ function toggleMobileMenu() {
 
                 <!-- Cart Button - Visible for all users -->
                 <div class="flex items-center gap-4 space-x-4">
-                    <a :href="route('trip-cart')" class="relative transition-colors hover:text-blue-600">
-                        <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
-                        <span
-                            v-if="cartItemCount > 0"
-                            class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                    <div
+                        class="relative"
+                        @mouseenter="showCartPreview = true"
+                        @mouseleave="handleMouseLeave"
+                    >
+                        <a :href="route('trip-cart')" class="relative transition-colors hover:text-blue-600">
+                            <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
+                            <span
+                                v-if="cartItemCount > 0"
+                                class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                            >
+                                {{ cartItemCount > 99 ? '99+' : cartItemCount }}
+                            </span>
+                        </a>
+
+                        <!-- Cart Preview Popup -->
+                        <div
+                            v-if="showCartPreview && cartItems.length > 0"
+                            class="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
+                            @mouseenter="showCartPreview = true"
+                            @mouseleave="showCartPreview = false"
                         >
-                            {{ cartItemCount > 99 ? '99+' : cartItemCount }}
-                        </span>
-                    </a>
+                            <div class="p-4">
+                                <div class="mb-3 flex items-center justify-between">
+                                    <h3 class="text-sm font-semibold text-gray-900">Trip Cart</h3>
+                                    <span class="text-xs text-gray-500">{{ cartItems.length }} item{{ cartItems.length !== 1 ? 's' : '' }}</span>
+                                </div>
+
+                                <!-- Cart Items -->
+                                <div class="max-h-64 space-y-3 overflow-y-auto">
+                                    <div
+                                        v-for="item in cartItems"
+                                        :key="`${item.id}-${item.date}`"
+                                        class="flex items-center gap-3 rounded-lg border border-gray-100 p-2"
+                                    >
+                                        <img
+                                            :src="item.image"
+                                            :alt="item.title"
+                                            class="h-12 w-12 rounded-lg object-cover"
+                                            @error="(e) => (e.target as HTMLImageElement).src = '/images/logo_blue.png'"
+                                        />
+                                        <div class="flex-1 min-w-0">
+                                            <h4 class="text-xs font-medium text-gray-900 truncate">{{ item.title }}</h4>
+                                            <p class="text-xs text-gray-500">
+                                                {{ item.date ? new Date(item.date).toLocaleDateString() : 'No date' }}
+                                            </p>
+                                            <p class="text-xs text-gray-500">
+                                                {{ item.pax }} pax • Qty: {{ item.quantity }}
+                                            </p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-xs font-semibold text-blue-600">
+                                                ₱{{ (item.price * item.quantity).toLocaleString() }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Cart Total -->
+                                <div class="mt-3 border-t border-gray-200 pt-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-gray-900">Total:</span>
+                                        <span class="text-sm font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
+                                    </div>
+                                </div>
+
+                                <!-- View Cart Button -->
+                                <div class="mt-3">
+                                    <a
+                                        :href="route('trip-cart')"
+                                        class="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                                    >
+                                        View Cart
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty Cart Message -->
+                        <div
+                            v-if="showCartPreview && cartItems.length === 0"
+                            class="absolute right-0 top-full z-50 mt-2 w-64 rounded-lg border border-gray-200 bg-white p-4 shadow-lg"
+                            @mouseenter="showCartPreview = true"
+                            @mouseleave="showCartPreview = false"
+                        >
+                            <div class="text-center">
+                                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
+                                    <img src="/images/Cart.svg" alt="Empty Cart" class="h-6 w-6 text-gray-400" />
+                                </div>
+                                <p class="text-sm text-gray-500">Your cart is empty</p>
+                                <p class="text-xs text-gray-400">Add some packages to get started!</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </nav>
 

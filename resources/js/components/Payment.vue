@@ -35,11 +35,11 @@
       <section class="vc-modal-card-body">
         <template v-if="step === 1">
           <!-- Payment Method UI (your current code) -->
-          
+
 
              <!-- Tour Package Details -->
 
-    
+
           <h3 class="vc-payment-name">{{ paymentMethod?.name }}</h3>
           <p class="vc-payment-desc">{{ paymentMethod?.description }}</p>
           <div class="vc-payment-details">
@@ -70,17 +70,17 @@
             <path d="M24 14V30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
             <circle cx="24" cy="34" r="2" fill="#fff"/>
           </svg>
-                           
-             
+
+
                  <div class="vc-payment-details bg-gray-50 rounded-lg p-4 border border-dashed border-gray-300 ">
             <div class="flex justify-center text-center font-medium text-gray-900 text-2xl mb-2">
               Tour Package Summary
             </div>
-  
-     
+
+
                   <div class="text-xl font-semibold text-gray-800 divide-y divide-dashed divide-gray-300">
 
-                    
+
                    <div class="py-3 flex justify-between">
                   <span class="font-medium text-gray-600">Transaction ID:</span>
                   <span class="text-gray-900">{{ referenceNo }}</span>
@@ -94,7 +94,7 @@
                   </div>
                 </div>
               </div>
-                
+
         </template>
         <template v-else-if="step === 3">
           <!-- Receipt Confirmation UI -->
@@ -176,6 +176,7 @@ const props = defineProps<{
   packageName: string;
   packagePrice: number;
   paymentMethod: any;
+  paymentType: string;
   location: string;
   date: string;
   time: string;
@@ -190,6 +191,8 @@ const props = defineProps<{
   referenceNo: string;
   paymentReference: string;
 }>();
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 // --- Emits ---
 const emit = defineEmits(['close-modal', 'book-package']);
@@ -255,7 +258,7 @@ function goBack() {
 
 async function getPaymentMethods() {
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods?mode=${selectedMode.value}`);
+    const response = await fetch(`${API_BASE}/payment-methods?mode=${selectedMode.value}`);
     const data = await response.json();
     paymentMethods.value = data;
   } catch (error) {
@@ -265,16 +268,29 @@ async function getPaymentMethods() {
 
 async function confirmReceipt() {
   try {
-    const apiUrl = `https://admin.visitcamsur.com/api/payments/${paymentReference.value}/confirm`;
-   
+    const apiUrl = `${API_BASE}/payments/booking/${props.referenceNo}/online`;
+
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
         Authorization: `Bearer ${localStorage.getItem('token')}`,
-      }
-    });
+      },
+      body: JSON.stringify({
+        amount: props.amount,
+        payment_method: props.paymentMethod?.code || props.paymentMethod,
+        payment_type: props.paymentType || 'full'
+      })
+        });
+
+    const requestBody = {
+      amount: props.amount,
+      payment_method: props.paymentMethod?.code || props.paymentMethod,
+      payment_type: props.paymentType || 'full'
+    };
+    console.log('Request parameters:', requestBody);
+    console.log('props.paymentMethod:', props.paymentMethod);
     const data = await response.json();
     if (data.success) {
       alert('Payment confirmed!');
@@ -283,13 +299,14 @@ async function confirmReceipt() {
       alert(data.message || 'Payment confirmation failed.');
     }
   } catch (err) {
+    console.error(err);
     alert('Payment confirmation failed.');
   }
 }
 
 async function confirmPayment() {
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/bookings/${props.referenceNo}/payment-url`, {
+    const response = await fetch(`${API_BASE}/payments/${props.referenceNo}/confirm`, {
 
       method: 'POST',
       headers: {
