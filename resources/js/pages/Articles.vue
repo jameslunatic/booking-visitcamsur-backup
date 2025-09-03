@@ -1,6 +1,6 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader :user="user"/>
+        <AppHeader :user="user" :isLoading="isLoadingUser"/>
         <CategoryIcons />
         <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
                     <!-- Temporary Search Input -->
@@ -135,7 +135,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import axios from 'axios';
 
 const articles = ref<any[]>([]);
@@ -226,10 +226,14 @@ onMounted(() => {
     fetchArticles();
 });
 const user = ref(null);
+const isLoadingUser = ref(true);
 
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
 
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -240,6 +244,8 @@ const fetchUser = async () => {
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
+    } finally {
+        isLoadingUser.value = false;
     }
 };
 

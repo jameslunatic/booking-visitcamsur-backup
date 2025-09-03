@@ -3,7 +3,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import axios from 'axios';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
@@ -60,7 +60,7 @@ const breadcrumbItems = computed(() => [
 ])
 
 onMounted(() => {
-    loadCategory(); 
+    loadCategory();
     fetchUser();
 }
 );
@@ -68,9 +68,13 @@ onMounted(() => {
 watch(() => props.slug, loadCategory);
 
 const user = ref(null);
+const isLoadingUser = ref(true);
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
 
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -81,22 +85,24 @@ const fetchUser = async () => {
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
+    } finally {
+        isLoadingUser.value = false;
     }
 };
 </script>
 
 <template>
   <div class="flex min-h-screen flex-col bg-white">
-    <AppHeader :user="user"/>
+    <AppHeader :user="user" :isLoading="isLoadingUser"/>
     <CategoryIcons />
-    <div 
-    v-if="props.slug === 'foods' 
+    <div
+    v-if="props.slug === 'foods'
           || props.slug === 'lake'
           || props.slug === 'islands'
           || props.slug === 'beaches'
           || props.slug === 'waterfalls'
           || props.slug === 'mountains'
-          || props.slug === 'hotspring'" 
+          || props.slug === 'hotspring'"
     class="container mx-auto max-w-6xl ">
       <Breadcrumbs :breadcrumbs="breadcrumbItems" class="flex min-w-screen ml-4 mt-5" />
     </div>
@@ -104,20 +110,20 @@ const fetchUser = async () => {
       <Breadcrumbs :breadcrumbs="wtdBreadcrumbs" class="flex min-w-screen ml-4 mt-5" />
     </div>
     <component :is="props.slug === 'experiences' ? Experiences
-               : props.slug === 'what-to-do' ? WhatToDo 
+               : props.slug === 'what-to-do' ? WhatToDo
                : props.slug === 'tour-package' ? TourPackages
                : props.slug === 'destination' ? Destinations
                : props.slug === 'hotels' ? Hotels
-               : props.slug === 'foods' ? Foods 
-               : props.slug === 'lake' ? Lake 
+               : props.slug === 'foods' ? Foods
+               : props.slug === 'lake' ? Lake
                : props.slug === 'islands' ? Islands
                : props.slug === 'beaches' ? Beaches
                : props.slug === 'waterfalls' ? Waterfalls
                : props.slug === 'mountains' ? Mountains
                : props.slug === 'hotspring' ? Hotspring
                : props.slug === 'more' ? More
-               : null" 
-               
+               : null"
+
                :category-data="categoryData"/>
       <!-- Display your category-specific content here -->
 

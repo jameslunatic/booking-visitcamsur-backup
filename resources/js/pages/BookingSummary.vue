@@ -220,10 +220,14 @@ const timeRemaining = computed(() => {
 
 // User authentication
 const user = ref(null);
+const isLoadingUser = ref(true);
 
 const fetchUser = async () => {
   const token = localStorage.getItem('token');
-  if (!token) return;
+  if (!token) {
+    isLoadingUser.value = false;
+    return;
+  }
 
   axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -233,6 +237,8 @@ const fetchUser = async () => {
     console.log(user.value);
   } catch (err) {
     console.error('Invalid token or expired', err);
+  } finally {
+    isLoadingUser.value = false;
   }
 };
 
@@ -244,7 +250,7 @@ onMounted(() => {
 <template>
   <Head title="Booking Summary" />
 
-  <AppHeader :user="user" />
+  <AppHeader :user="user" :isLoading="isLoadingUser" />
   <div class="flex max-w-6xl mx-auto flex-col bg-white">
 
     <div class="flex-1 bg-white">
