@@ -117,14 +117,32 @@
                     <h2 class="text-lg font-bold text-black md:text-xl">Tour Packages</h2>
                     <p class="text-xs text-gray-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                 </div>
-                <button
-                    class="flex items-center gap-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium text-gray-600 sm:self-auto md:py-1 md:text-sm"
-                >
-                    <svg class="h-3 w-3 md:h-4 md:w-4" viewBox="0 0 161 134" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M59.6259 133C57.761 133.018 55.9644 132.299 54.6259 131C54.6259 131 33.6459 109.039 38.5589 114.079L4.11691 78.7434C1.43252 75.9895 -0.0479495 72.282 0.00118509 68.4366C0.0503197 64.5912 1.62504 60.9227 4.37891 58.2384C7.13279 55.554 10.8402 54.0735 14.6857 54.1226C18.5311 54.1718 22.1995 55.7465 24.8839 58.5004L36.6259 70.5484V14.5004C36.6259 10.6547 38.1536 6.96658 40.8729 4.24731C43.5921 1.52803 47.2803 0.0003554 51.1259 0.0003554C54.9715 0.0003554 58.6597 1.52803 61.379 4.24731C64.0982 6.96658 65.6259 10.6547 65.6259 14.5004V128C65.6259 128 65.3259 133 59.6259 133ZM100.66 0.0003554C102.534 -0.0183236 104.34 0.699943 105.689 2.00036C105.689 2.00036 126.789 23.9624 121.847 18.9214L156.487 54.2574C157.822 55.6171 158.875 57.2278 159.585 58.9964C160.295 60.765 160.648 62.6567 160.623 64.5623C160.599 66.468 160.197 68.3499 159.442 70.0997C158.687 71.8494 157.593 73.4324 156.223 74.7574C153.446 77.4426 149.721 78.9218 145.858 78.8727C141.995 78.8236 138.309 77.2503 135.601 74.4954L123.792 62.4484V118.5C123.792 122.368 122.255 126.077 119.521 128.812C116.786 131.547 113.077 133.083 109.209 133.083C105.341 133.083 101.632 131.547 98.8972 128.812C96.1623 126.077 94.6259 122.368 94.6259 118.5V5.00036C94.6259 5.00036 94.9259 0.0003554 100.66 0.0003554Z" fill="black"/>
-                    </svg>
-                    Recommended
-                </button>
+                <div class="relative">
+                    <button
+                        class="flex items-center gap-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium text-gray-600 sm:self-auto md:py-1 md:text-sm"
+                        @click="isSortOpen = !isSortOpen"
+                    >
+                        <svg class="h-3 w-3 md:h-4 md:w-4" viewBox="0 0 161 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M59.6259 133C57.761 133.018 55.9644 132.299 54.6259 131C54.6259 131 33.6459 109.039 38.5589 114.079L4.11691 78.7434C1.43252 75.9895 -0.0479495 72.282 0.00118509 68.4366C0.0503197 64.5912 1.62504 60.9227 4.37891 58.2384C7.13279 55.554 10.8402 54.0735 14.6857 54.1226C18.5311 54.1718 22.1995 55.7465 24.8839 58.5004L36.6259 70.5484V14.5004C36.6259 10.6547 38.1536 6.96658 40.8729 4.24731C43.5921 1.52803 47.2803 0.0003554 51.1259 0.0003554C54.9715 0.0003554 58.6597 1.52803 61.379 4.24731C64.0982 6.96658 65.6259 10.6547 65.6259 14.5004V128C65.6259 128 65.3259 133 59.6259 133ZM100.66 0.0003554C102.534 -0.0183236 104.34 0.699943 105.689 2.00036C105.689 2.00036 126.789 23.9624 121.847 18.9214L156.487 54.2574C157.822 55.6171 158.875 57.2278 159.585 58.9964C160.295 60.765 160.648 62.6567 160.623 64.5623C160.599 66.468 160.197 68.3499 159.442 70.0997C158.687 71.8494 157.593 73.4324 156.223 74.7574C153.446 77.4426 149.721 78.9218 145.858 78.8727C141.995 78.8236 138.309 77.2503 135.601 74.4954L123.792 62.4484V118.5C123.792 122.368 122.255 126.077 119.521 128.812C116.786 131.547 113.077 133.083 109.209 133.083C105.341 133.083 101.632 131.547 98.8972 128.812C96.1623 126.077 94.6259 122.368 94.6259 118.5V5.00036C94.6259 5.00036 94.9259 0.0003554 100.66 0.0003554Z"
+                                fill="black"
+                            />
+                        </svg>
+                        {{ sortLabel(sortBy) }}
+                    </button>
+                    <div v-if="isSortOpen" class="absolute right-0 z-20 mt-2 w-56 rounded-2xl border bg-white p-2 shadow-lg">
+                        <div
+                            v-for="opt in sortOptions"
+                            :key="opt.value"
+                            class="cursor-pointer rounded-xl px-3 py-2 text-sm hover:bg-gray-100"
+                            @click="changeSort(opt.value)"
+                        >
+                            {{ opt.label }}
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                 <template v-if="loadingPackages">
@@ -360,8 +378,6 @@ import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, onUnmounted, ref } from 'vue';
 
-
-
 const packages = ref<any[]>([]);
 const loadingPackages = ref(true);
 const packagesError = ref('');
@@ -454,13 +470,39 @@ const demoPackages = [
 
 const currentPage = ref(1);
 const lastPage = ref(1);
+const isSortOpen = ref(false);
+// Sorting state for dropdown (kept minimal per backend options)
+type SortValue = 'recommended' | 'lowest_price' | 'recently_added' | 'top_rated' | 'most_booked' | 'activity';
+const sortBy = ref<SortValue>('recommended');
+const sortOptions: { value: SortValue; label: string }[] = [
+    { value: 'recommended', label: 'Recommended' },
+    { value: 'lowest_price', label: 'Lowest Price' },
+    { value: 'recently_added', label: 'Recently Added' },
+    { value: 'top_rated', label: 'Top Rated' },
+    { value: 'most_booked', label: 'Most Booked' },
+    { value: 'activity', label: 'Activity' },
+];
+
+function sortLabel(value: SortValue) {
+    const found = sortOptions.find((o) => o.value === value);
+    return found ? found.label : 'Recommended';
+}
+
+function changeSort(value: SortValue) {
+    isSortOpen.value = false;
+    if (sortBy.value === value) return;
+    sortBy.value = value;
+    currentPage.value = 1;
+    fetchPackages(1, false);
+}
 
 async function fetchPackages(page = 1, useCache = true) {
     loadingPackages.value = true;
     packagesError.value = '';
     // Try cache first
     if (useCache) {
-        const cache = localStorage.getItem('packageList');
+        // const cache = localStorage.getItem('packageList'); // old cache key (kept for reference)
+        const cache = localStorage.getItem(`packageList:${sortBy.value}`);
         if (cache) {
             const parsed = JSON.parse(cache);
             if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
@@ -476,12 +518,11 @@ async function fetchPackages(page = 1, useCache = true) {
         }
     }
     try {
-        // const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
-        //     headers: {
-        //         Accept: 'application/json',
-        //     },
+        // Old endpoint without sorting
+        // const res = await fetch(`${API_BASE}/tour-packages?page=${page}`, {
+        //     headers: { Accept: 'application/json' },
         // });
-        const res = await fetch(`${API_BASE}/tour-packages?page=${page}`, {
+        const res = await fetch(`${API_BASE}/tour-packages?page=${page}&sort_by=${encodeURIComponent(sortBy.value)}`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -492,8 +533,9 @@ async function fetchPackages(page = 1, useCache = true) {
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
         // Save to cache
+        // localStorage.setItem('packageList', JSON.stringify({ ... })); // old cache key
         localStorage.setItem(
-            'packageList',
+            `packageList:${sortBy.value}`,
             JSON.stringify({
                 data: packages.value,
                 currentPage: currentPage.value,
@@ -504,7 +546,8 @@ async function fetchPackages(page = 1, useCache = true) {
     } catch (e: any) {
         packagesError.value = e.message || 'Error loading tour packages';
         // Try cache as fallback
-        const cache = localStorage.getItem('packageList');
+        // const cache = localStorage.getItem('packageList'); // old cache key
+        const cache = localStorage.getItem(`packageList:${sortBy.value}`);
         if (cache) {
             const parsed = JSON.parse(cache);
             packages.value = parsed.data;
@@ -543,8 +586,6 @@ const fetchUser = async () => {
         isLoadingUser.value = false;
     }
 };
-
-
 
 function getPackageImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
