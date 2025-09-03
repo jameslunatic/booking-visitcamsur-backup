@@ -7,16 +7,7 @@
         <main class="flex-1">
             <!-- Page Header -->
             <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
-                <div class="mb-4 flex items-center justify-between">
-                    <button @click="goBack" class="flex items-center text-gray-700">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <h1 class="text-lg font-bold text-black">Trip Cart</h1>
-                    <div class="w-6"></div>
-                    <!-- Spacer for centering -->
-                </div>
+                <h1 class="mb-2 text-lg font-bold text-black md:text-xl">Trip Cart</h1>
             </div>
 
             <!-- Cart Content -->
@@ -31,13 +22,12 @@
                         <div class="flex items-start gap-3">
                             <!-- Checkbox -->
                             <div class="mt-1">
-                                <div class="flex h-5 w-5 items-center justify-center rounded border-2 border-blue-600 bg-blue-600">
-                                    <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                        />
-                                    </svg>
-                                </div>
+                                <input
+                                    type="checkbox"
+                                    class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                    :checked="isSelected(itemKey(item))"
+                                    @change="toggleSelect(itemKey(item))"
+                                />
                             </div>
 
                             <!-- Item Image -->
@@ -84,7 +74,7 @@
                                         />
                                     </svg>
                                 </button>
-                                <button @click="editItem(item)" class="p-2 text-gray-400 hover:text-blue-500">
+                                <button @click="openEditModal(item)" class="p-2 text-gray-400 hover:text-blue-500">
                                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path
                                             stroke-linecap="round"
@@ -94,6 +84,24 @@
                                     </svg>
                                 </button>
                             </div>
+                        </div>
+                    </div>
+                    <!-- Subtotal (moved into normal flow) -->
+                    <div class="mt-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <div class="text-sm text-gray-600">
+                                    Subtotal ({{ selectedCount }} item{{ selectedCount !== 1 ? 's' : '' }} selected)
+                                </div>
+                                <div class="text-xl font-bold text-black">₱ {{ selectedTotal.toLocaleString() }}</div>
+                            </div>
+                            <button
+                                @click="proceedToBooking"
+                                :disabled="selectedCount === 0"
+                                class="mt-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:mt-0"
+                            >
+                                Book now
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -109,8 +117,9 @@
                             />
                         </svg>
                     </div>
-                    <h3 class="mb-2 text-lg font-medium text-gray-900">Your trip cart is empty</h3>
-                    <p class="mb-4 text-gray-500">Start adding some amazing experiences to your cart!</p>
+                    <h3 class="mb-2 text-lg font-medium text-gray-900">Your cart is empty</h3>
+                    <p class="mb-1 text-gray-600">Checkout some packages below</p>
+                    <p class="mb-4 text-gray-500">you might find just what you're looking for!</p>
                     <Link
                         :href="route('home')"
                         class="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
@@ -122,76 +131,157 @@
                 <!-- You might also like -->
                 <div v-if="recommendations.length > 0" class="mb-6">
                     <h2 class="mb-4 text-lg font-bold text-black">You might also like</h2>
-                    <div class="flex gap-4 overflow-x-auto pb-2">
-                        <div
-                            v-for="rec in recommendations"
-                            :key="rec.id"
-                            class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white"
+                    <div class="relative">
+                        <button
+                            class="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                            @click="scrollRow(recRowRef, -1)"
+                            aria-label="Scroll left"
                         >
-                            <div class="h-32 bg-gray-200">
-                                <img :src="getPackageImage(rec)" :alt="rec.title" class="h-full w-full object-cover" />
-                            </div>
-                            <div class="p-3">
-                                <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ rec.title }}</h3>
-                                <div class="mt-2 flex items-center gap-1 text-xs text-gray-600">
-                                    <svg class="h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    <span>{{ rec.rating || '0.0' }} ({{ rec.reviews_count || 0 }}) {{ rec.booked || 0 }} Booked</span>
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto pb-2 scroll-smooth">
+                            <Link
+                                v-for="rec in recommendations"
+                                :key="rec.id"
+                                :href="route('packages.show', rec.id)"
+                                :data="{ fallback: rec }"
+                                class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white"
+                            >
+                                <div class="h-32 bg-gray-200">
+                                    <img :src="getPackageImage(rec)" :alt="rec.title" class="h-full w-full object-cover" />
                                 </div>
-                                <div class="mt-2 text-sm font-bold text-blue-700">from ₱{{ getLowestPrice(rec.pricing_tiers).toLocaleString() }}</div>
-                            </div>
+                                <div class="p-3">
+                                    <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ rec.title }}</h3>
+                                    <div class="mt-2 flex items-center gap-1 text-xs text-gray-600">
+                                        <svg class="h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                            />
+                                        </svg>
+                                        <span>{{ rec.rating || '0.0' }} ({{ rec.reviews_count || 0 }}) {{ rec.booked || 0 }} Booked</span>
+                                    </div>
+                                    <div class="mt-2 text-sm font-bold text-blue-700">from ₱{{ getLowestPrice(rec.pricing_tiers).toLocaleString() }}</div>
+                                </div>
+                            </Link>
                         </div>
+                        <button
+                            class="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                            @click="scrollRow(recRowRef, 1)"
+                            aria-label="Scroll right"
+                        >
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
 
                 <!-- Featured Destinations -->
                 <div v-if="featuredDestinations.length > 0" class="mb-6">
                     <h2 class="mb-4 text-lg font-bold text-black">Featured Destinations</h2>
-                    <div class="flex gap-4 overflow-x-auto pb-2">
-                        <div
-                            v-for="dest in featuredDestinations"
-                            :key="dest.id"
-                            class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white"
+                    <div class="relative">
+                        <button
+                            class="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                            @click="scrollRow(destRowRef, -1)"
+                            aria-label="Scroll left"
                         >
-                            <div class="relative h-32 bg-gray-200">
-                                <img :src="getDestinationImage(dest)" :alt="dest.title" class="h-full w-full object-cover" />
-                                <div
-                                    v-if="dest.logo"
-                                    class="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs font-medium text-gray-700"
-                                >
-                                    {{ dest.logo }}
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <div ref="destRowRef" class="no-scrollbar flex gap-4 overflow-x-auto pb-2 scroll-smooth">
+                            <Link
+                                v-for="dest in featuredDestinations"
+                                :key="dest.id"
+                                :href="route('destinations.show', dest.id)"
+                                :data="{ fallback: dest }"
+                                class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white"
+                            >
+                                <div class="relative h-32 bg-gray-200">
+                                    <img :src="getDestinationImage(dest)" :alt="dest.title" class="h-full w-full object-cover" />
+                                    <div
+                                        v-if="dest.logo"
+                                        class="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs font-medium text-gray-700"
+                                    >
+                                        {{ dest.logo }}
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="p-3">
-                                <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ dest.title }}</h3>
-                                <div class="mt-2 text-sm font-bold text-blue-700">
-                                    from ₱{{ getLowestPrice(dest.pricing_tiers).toLocaleString() }}
+                                <div class="p-3">
+                                    <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ dest.title }}</h3>
+                                    <div class="mt-2 text-sm font-bold text-blue-700">
+                                        from ₱{{ getLowestPrice(dest.pricing_tiers).toLocaleString() }}
+                                    </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
+                        <button
+                            class="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                            @click="scrollRow(destRowRef, 1)"
+                            aria-label="Scroll right"
+                        >
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
         </main>
 
-        <!-- Bottom Bar -->
-        <div v-if="cartItems.length > 0" class="fixed right-0 bottom-0 left-0 border-t border-gray-200 bg-white px-4 py-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <div class="text-sm text-gray-600">Subtotal ({{ getCartItemCount }} item{{ getCartItemCount !== 1 ? 's' : '' }} selected)</div>
-                    <div class="text-xl font-bold text-black">₱ {{ getCartTotal.toLocaleString() }}</div>
+        <!-- Edit Modal -->
+        <div v-if="isEditOpen" class="modal-overlay">
+            <div class="modal-card p-4 md:p-5">
+                <div class="mb-3 text-base font-semibold text-gray-900">Edit Selection</div>
+                <div class="space-y-4">
+                    <!-- Date -->
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-gray-700">Select tour date</label>
+                        <input
+                            type="date"
+                            v-model="editDate"
+                            :min="todayStr"
+                            class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        />
+                    </div>
+                    <!-- Tiers -->
+                    <div>
+                        <div class="mb-2 text-sm font-medium text-gray-700">Select package</div>
+                        <div class="space-y-2">
+                            <label
+                                v-for="tier in editTiers"
+                                :key="tier.pax"
+                                class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
+                            >
+                                <input type="radio" :value="tier.pax" v-model="editTier" class="peer hidden" />
+                                <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500">
+                                    <svg class="h-4 w-4" fill="white" stroke="gray" stroke-width="6" viewBox="0 0 24 24">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                            <path
+                                                d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"
+                                            />
+                                        </svg>
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
+                                <span class="ml-auto text-sm font-medium text-gray-600">₱ {{ tier.price.toLocaleString() }}</span>
+                            </label>
+                            <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">No packages available</div>
+                        </div>
+                    </div>
                 </div>
-                <button
-                    @click="proceedToBooking"
-                    class="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600"
-                >
-                    Book now
-                </button>
+                <div class="mt-4 flex justify-end gap-2">
+                    <button @click="closeEditModal" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button @click="saveEditChanges" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+                        Save changes
+                    </button>
+                </div>
             </div>
         </div>
+
     </div>
 
     <AppFooter />
@@ -199,12 +289,13 @@
 
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
+import AppHeader from '@/components/AppHeader.vue';
 import { useCart } from '@/composables/useCart';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
 
-const { cartItems, getCartItemCount, getCartTotal, removeFromCart } = useCart();
+const { cartItems, removeFromCart } = useCart();
 
 // User state
 const user = ref(null);
@@ -212,8 +303,11 @@ const isLoadingUser = ref(true);
 
 const recommendations = ref<any[]>([]);
 const featuredDestinations = ref<any[]>([]);
+const recRowRef = ref<HTMLElement | null>(null);
+const destRowRef = ref<HTMLElement | null>(null);
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+const todayStr = new Date().toISOString().slice(0, 10);
 
 onMounted(async () => {
     await fetchUser();
@@ -272,9 +366,56 @@ function goBack() {
     window.history.back();
 }
 
-function editItem(item: any) {
-    // Navigate to package details page
-    window.location.href = `/packages/${item.id}`;
+// Edit modal state
+const isEditOpen = ref(false);
+const editOriginal = ref<{ id: string; date?: string } | null>(null);
+const editPkg = ref<any | null>(null);
+const editDate = ref<string>('');
+const editTier = ref<number | null>(null);
+const editTiers = ref<Array<{ pax: number; price: number }>>([]);
+
+async function openEditModal(item: any) {
+    editOriginal.value = { id: item.id, date: item.date };
+    editDate.value = item.date || '';
+    editTier.value = item.pax || null;
+    isEditOpen.value = true;
+    try {
+        const res = await fetch(`${API_BASE}/tour-packages/${item.id}`, { headers: { Accept: 'application/json' } });
+        if (res.ok) {
+            const data = await res.json();
+            editPkg.value = data?.data || data;
+            const tiers = editPkg.value?.pricing_tiers || [];
+            const normalized = (Array.isArray(tiers) ? tiers : []).map((t: any) => ({ pax: Number(t.pax), price: Number(t.price) }))
+                .filter((t: any) => !isNaN(t.pax) && !isNaN(t.price));
+            editTiers.value = normalized;
+            // Default to current tier or lowest price
+            if (!editTier.value && normalized.length) {
+                const lowest = [...normalized].sort((a, b) => a.price - b.price)[0];
+                editTier.value = lowest.pax;
+            }
+        }
+    } catch (e) {
+        console.error('Failed to load package for edit:', e);
+    }
+}
+
+function closeEditModal() {
+    isEditOpen.value = false;
+}
+
+function saveEditChanges() {
+    if (!editOriginal.value) return;
+    const idx = cartItems.value.findIndex(
+        (it) => it.id === editOriginal.value!.id && (it.date || '') === (editOriginal.value!.date || '')
+    );
+    if (idx === -1) return;
+    const tierInfo = editTiers.value.find((t) => t.pax === editTier.value) || { price: cartItems.value[idx].price };
+    const updated = { ...cartItems.value[idx] };
+    updated.date = editDate.value || undefined;
+    if (editTier.value) updated.pax = Number(editTier.value);
+    updated.price = Number(tierInfo.price) || updated.price;
+    cartItems.value.splice(idx, 1, updated);
+    isEditOpen.value = false;
 }
 
 function proceedToBooking() {
@@ -317,6 +458,47 @@ function getLowestPrice(pricingTiers: any): number {
     } catch {}
     return 0;
 }
+
+// Selection logic for cart items
+const selectedKeys = ref<Set<string>>(new Set());
+onMounted(() => {
+    // Select all by default when items exist
+    selectedKeys.value = new Set(cartItems.value.map((it) => itemKey(it)));
+});
+
+function itemKey(item: any): string {
+    return `${item.id}-${item.date || ''}`;
+}
+
+function isSelected(key: string): boolean {
+    return selectedKeys.value.has(key);
+}
+
+function toggleSelect(key: string) {
+    const set = new Set(selectedKeys.value);
+    if (set.has(key)) set.delete(key);
+    else set.add(key);
+    selectedKeys.value = set;
+}
+
+const selectedCount = computed(() => {
+    return cartItems.value.filter((it) => selectedKeys.value.has(itemKey(it))).reduce((acc, it) => acc + it.quantity, 0);
+});
+
+const selectedTotal = computed(() => {
+    return cartItems.value
+        .filter((it) => selectedKeys.value.has(itemKey(it)))
+        .reduce((total, it) => total + it.price * it.quantity, 0);
+});
+
+// Horizontal scroll controls
+function scrollRow(rowRef: any, dir: number) {
+    const el: HTMLElement | null = rowRef?.value ?? rowRef ?? null;
+    if (!el) return;
+    const card = el.querySelector('.w-64') as HTMLElement | null;
+    const amount = (card?.offsetWidth || 280) + 16; // width + gap
+    el.scrollBy({ left: amount * dir, behavior: 'smooth' });
+}
 </script>
 
 <style scoped>
@@ -325,5 +507,30 @@ function getLowestPrice(pricingTiers: any): number {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+.modal-card {
+    width: 100%;
+    max-width: 28rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 </style>

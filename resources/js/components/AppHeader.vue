@@ -203,19 +203,6 @@ function toggleMobileMenu() {
                     <div class="h-4 w-20 animate-pulse rounded bg-gray-200"></div>
                 </div>
 
-                <!-- Cart Button - Visible for all users -->
-                <div class="flex items-center gap-4 space-x-4">
-                    <a :href="route('trip-cart')" class="relative transition-colors hover:text-blue-600">
-                        <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
-                        <span
-                            v-if="cartItemCount > 0"
-                            class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
-                        >
-                            {{ cartItemCount > 99 ? '99+' : cartItemCount }}
-                        </span>
-                    </a>
-                </div>
-
                 <!-- Authenticated User -->
                 <div v-if="props.user" class="flex items-center gap-4 space-x-4">
                     <DropdownMenu>
@@ -273,6 +260,19 @@ function toggleMobileMenu() {
                 <div v-else class="flex items-center gap-4">
                     <a href="/register" class="transition-colors hover:text-blue-600">Sign Up</a>
                     <a href="/login" class="transition-colors hover:text-blue-600">Login</a>
+                </div>
+
+                <!-- Cart Button - Visible for all users -->
+                <div class="flex items-center gap-4 space-x-4">
+                    <a :href="route('trip-cart')" class="relative transition-colors hover:text-blue-600">
+                        <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
+                        <span
+                            v-if="cartItemCount > 0"
+                            class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                        >
+                            {{ cartItemCount > 99 ? '99+' : cartItemCount }}
+                        </span>
+                    </a>
                 </div>
             </nav>
 
