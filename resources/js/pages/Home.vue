@@ -5,7 +5,7 @@
 
         <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
-        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+        <!-- <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex h-80 items-center overflow-hidden rounded-xl bg-gray-200 md:h-[500px] md:rounded-2xl">
                 <img
                     src="/images/banners/Banner.jpg"
@@ -19,7 +19,7 @@
                     "
                 />
                 <div class="relative z-10 flex h-full w-full items-center justify-center px-4 md:px-8">
-                    <!-- Mobile: Logo on top, text below -->
+
                     <div class="flex flex-col items-center text-center md:hidden">
                         <div class="mb-6">
                             <img
@@ -42,7 +42,7 @@
                         </div>
                     </div>
 
-                    <!-- Desktop: Text on left, logo on right -->
+
                     <div class="hidden w-full items-center justify-between md:flex">
                         <div class="ml-8 max-w-lg text-white lg:ml-12">
                             <h1 class="mb-2 text-3xl font-bold drop-shadow-lg lg:text-4xl">Welcome to Camsur!</h1>
@@ -67,11 +67,35 @@
                 </div>
                 <div class="absolute inset-0 bg-black/30" />
             </div>
+        </section> -->
+
+        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+            <div class="relative flex items-center overflow-hidden rounded-xl md:rounded-2xl">
+                <div
+                    class="relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
+                    style="aspect-ratio: 16/9"
+                >
+                    <transition :name="transitionName">
+                        <img
+                            :key="bannerIndex"
+                            :src="bannerImages[bannerIndex]"
+                            alt="Banner Images"
+                            class="absolute inset-0 object-cover rounded-xl md:rounded-2xl"
+                            @error="
+                                (event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }
+                            "
+                        />
+                    </transition>
+                </div>
+            </div>
         </section>
 
         <!-- Feature Cards -->
-         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
-            <!-- CWC Card 
+        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+            <!-- CWC Card
             <div
                 class="feature-card relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
                 style="aspect-ratio: 16/9"
@@ -92,7 +116,7 @@
                 </transition>
             </div>
             -->
-            <!-- Pili Grove Card 
+            <!-- Pili Grove Card
             <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
                 <transition name="fade">
                     <img
@@ -131,7 +155,7 @@
                         </svg>
                         <p class="absolute bottom-0 left-0 py-1 mx-6 text-md text-white">CWC</p>
                     </div>
-                    
+
                 </div>
                 <div class="flex flex-1 flex-col py-2">
                     <div class="flex-1 mx-3 text-md">
@@ -144,7 +168,7 @@
                 </Card>
             </div>
             </div>
-            
+
         </section>
 
         <!-- Tour Packages -->
@@ -745,44 +769,104 @@ function getCategoryIcon(icon: string) {
 }
 
 // CWC and Pili Grove banner images
-const cwcImages = ['/images/banners/CWC 1.png', '/images/banners/CWC 2.png', '/images/banners/CWC 3.png', '/images/banners/CWC 4.png'];
-const piliGroveImages = [
-    '/images/banners/Pili Grove 1.png',
-    '/images/banners/Pili Grove 2.png',
-    '/images/banners/Pili Grove 3.png',
-    '/images/banners/Pili Grove 4.png',
-    '/images/banners/Pili Grove 5.png',
-    '/images/banners/Pili Grove 6.png',
-    '/images/banners/Pili Grove 7.png',
+// const cwcImages = ['/images/banners/CWC 1.png', '/images/banners/CWC 2.png', '/images/banners/CWC 3.png', '/images/banners/CWC 4.png'];
+// const piliGroveImages = [
+//     '/images/banners/Pili Grove 1.png',
+//     '/images/banners/Pili Grove 2.png',
+//     '/images/banners/Pili Grove 3.png',
+//     '/images/banners/Pili Grove 4.png',
+//     '/images/banners/Pili Grove 5.png',
+//     '/images/banners/Pili Grove 6.png',
+//     '/images/banners/Pili Grove 7.png',
+// ];
+
+// Banner images
+const bannerImages = [
+    '/images/banners/1.jpg',
+    '/images/banners/2.jpg',
+    '/images/banners/3.jpg',
+    '/images/banners/4.jpg',
+    '/images/banners/5.jpg',
+    '/images/banners/6.jpg',
+    '/images/banners/7.jpg',
+    '/images/banners/8.jpg',
+    '/images/banners/9.jpg',
+    '/images/banners/10.jpg',
+    '/images/banners/11.jpg',
+    '/images/banners/12.jpg',
 ];
 
-const cwcIndex = ref(0);
-const piliGroveIndex = ref(0);
-let cwcInterval: any = null;
-let piliGroveInterval: any = null;
+// const cwcIndex = ref(0);
+// const piliGroveIndex = ref(0);
+// let cwcInterval: any = null;
+// let piliGroveInterval: any = null;
+const bannerIndex = ref(0);
+let bannerInterval: any = null;
+const transitionName = ref("slide");
 
 onMounted(() => {
-    cwcInterval = setInterval(() => {
-        cwcIndex.value = (cwcIndex.value + 1) % cwcImages.length;
-    }, 6000); // 6 seconds
-    piliGroveInterval = setInterval(() => {
-        piliGroveIndex.value = (piliGroveIndex.value + 1) % piliGroveImages.length;
-    }, 7000); // 7 seconds
+    // cwcInterval = setInterval(() => {
+    //     cwcIndex.value = (cwcIndex.value + 1) % cwcImages.length;
+    // }, 6000); // 6 seconds
+    // piliGroveInterval = setInterval(() => {
+    //     piliGroveIndex.value = (piliGroveIndex.value + 1) % piliGroveImages.length;
+    // }, 7000); // 7 seconds
+
+    bannerInterval = setInterval(() => {
+        if (bannerIndex.value === bannerImages.length - 1) {
+            // last → first should play reverse animation
+            transitionName.value = "slide";
+            bannerIndex.value = 0;
+        } else {
+            transitionName.value = "slide";
+            bannerIndex.value++;
+        }
+    }, 3000);
+
 });
 onUnmounted(() => {
-    clearInterval(cwcInterval);
-    clearInterval(piliGroveInterval);
+    // clearInterval(cwcInterval);
+    // clearInterval(piliGroveInterval);
+    clearInterval(bannerInterval);
 });
 </script>
 
 <style scoped>
-.fade-enter-active,
+/* .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 1s ease; /* <-- transition duration here */
+    transition: opacity 1s ease;
 }
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
+} */
+
+/* -------- Forward (normal slide) -------- */
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  position: absolute;
+  inset: 0;
+}
+
+/* entering from right */
+.slide-enter-from {
+  transform: translateX(100%);
+  opacity: 0.5;
+}
+.slide-enter-to {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* leaving to left */
+.slide-leave-from {
+  transform: translateX(0);
+  opacity: 1;
+}
+.slide-leave-to {
+  transform: translateX(-100%);
+  opacity: 0.5;
 }
 
 .feature-card {
