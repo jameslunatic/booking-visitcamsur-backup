@@ -15,8 +15,8 @@
                 <!-- Cart Items -->
                 <div v-if="cartItems.length > 0" class="mb-6">
                     <div
-                        v-for="item in cartItems"
-                        :key="`${item.id}-${item.date}`"
+                        v-for="item in expandedItems"
+                        :key="`${item.id}-${item.date || ''}-${item._row}`"
                         class="mb-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
                     >
                         <div class="flex items-start gap-3">
@@ -65,7 +65,7 @@
 
                             <!-- Action Buttons -->
                             <div class="flex flex-col gap-2">
-                                <button @click="removeFromCart(item.id, item.date)" class="p-2 text-gray-400 hover:text-red-500">
+                                <button @click="removeOne(item)" class="p-2 text-gray-400 hover:text-red-500">
                                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path
                                             stroke-linecap="round"
@@ -293,9 +293,9 @@ import AppHeader from '@/components/AppHeader.vue';
 import { useCart } from '@/composables/useCart';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { onMounted, ref, computed } from 'vue';
+import { onMounted, ref, computed, watch } from 'vue';
 
-const { cartItems, removeFromCart } = useCart();
+const { cartItems, updateQuantity } = useCart();
 
 // User state
 const user = ref(null);
@@ -459,15 +459,40 @@ function getLowestPrice(pricingTiers: any): number {
     return 0;
 }
 
-// Selection logic for cart items
-const selectedKeys = ref<Set<string>>(new Set());
-onMounted(() => {
-    // Select all by default when items exist
-    selectedKeys.value = new Set(cartItems.value.map((it) => itemKey(it)));
+// Expand items so each quantity is rendered as its own row
+const expandedItems = computed(() => {
+    return cartItems.value.flatMap((it) =>
+        Array.from({ length: it.quantity }, (_, idx) => ({ ...it, _row: idx + 1 }))
+    );
 });
 
+// Selection logic for expanded cart items
+const selectedKeys = ref<Set<string>>(new Set());
+onMounted(() => {
+    // Select all rows by default when items exist
+    selectedKeys.value = new Set(expandedItems.value.map((it) => itemKey(it)));
+});
+
+// Keep selection synced when cart changes (auto-select new rows)
+watch(
+    expandedItems,
+    (rows) => {
+        const current = new Set(selectedKeys.value);
+        let changed = false;
+        for (const r of rows) {
+            const k = itemKey(r);
+            if (!current.has(k)) {
+                current.add(k);
+                changed = true;
+            }
+        }
+        if (changed) selectedKeys.value = current;
+    },
+    { deep: true },
+);
+
 function itemKey(item: any): string {
-    return `${item.id}-${item.date || ''}`;
+    return `${item.id}-${item.date || ''}-${item._row || 1}`;
 }
 
 function isSelected(key: string): boolean {
@@ -482,14 +507,22 @@ function toggleSelect(key: string) {
 }
 
 const selectedCount = computed(() => {
-    return cartItems.value.filter((it) => selectedKeys.value.has(itemKey(it))).reduce((acc, it) => acc + it.quantity, 0);
+    return expandedItems.value.filter((it) => selectedKeys.value.has(itemKey(it))).length;
 });
 
 const selectedTotal = computed(() => {
-    return cartItems.value
+    return expandedItems.value
         .filter((it) => selectedKeys.value.has(itemKey(it)))
-        .reduce((total, it) => total + it.price * it.quantity, 0);
+        .reduce((total, it) => total + it.price, 0);
 });
+
+function removeOne(rowItem: any) {
+    // Find the base item and decrement quantity
+    const base = cartItems.value.find((it) => it.id === rowItem.id && (it.date || '') === (rowItem.date || ''));
+    if (!base) return;
+    const newQty = base.quantity - 1;
+    updateQuantity(base.id, newQty, base.date);
+}
 
 // Horizontal scroll controls
 function scrollRow(rowRef: any, dir: number) {
