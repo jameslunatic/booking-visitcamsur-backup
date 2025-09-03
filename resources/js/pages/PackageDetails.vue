@@ -154,13 +154,13 @@
                             <div class="mb-3 text-sm font-medium text-gray-700">Please select a package type</div>
                             <div class="space-y-2">
                                 <label
-                                    v-for="tier in pkg.pricing_tiers"
+                                    v-for="tier in pricingTiers"
                                     :key="tier.pax"
                                     class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
                                 >
                                     <input
                                         type="radio"
-                                        :value="tier.pax"
+                                        :value="Number(tier.pax)"
                                         v-model="selectedTier"
                                         class="peer hidden h-4 w-4 border-gray-300 text-blue-600 focus:border-blue-500 focus:ring-blue-500"
                                     />
@@ -188,7 +188,7 @@
                                         ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
                                     </span>
                                 </label>
-                                <div v-if="pkg.pricing_tiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
                                     No package options available
                                 </div>
                             </div>
@@ -559,6 +559,7 @@ const { addToCart } = useCart();
 
 // Use Vite env base URL for external API calls
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+const todayStr = new Date().toISOString().slice(0, 10);
 
 const guestCounts = ref({
     adult: 0,
@@ -613,6 +614,17 @@ const availabilityStatus = computed(() => {
     if (!availableDates.value.includes(selectedDate.value)) return 'Unavailable';
     return 'Available';
 });
+
+// Default date to today if available and not blacked out
+watch(
+    [availableDates, blackoutDates],
+    ([dates, blackouts]) => {
+        if (!selectedDate.value && Array.isArray(dates) && dates.includes(todayStr) && !blackouts.includes(todayStr)) {
+            selectedDate.value = todayStr;
+        }
+    },
+    { immediate: true },
+);
 
 const availabilityStatusClass = computed(() => {
     switch (availabilityStatus.value) {
@@ -775,12 +787,12 @@ const quantity = ref<number>(1); // default 1 group
 const pricingTiers = computed(() => {
     if (!pkg.value) {
         console.log('pkg.value is null/undefined');
-        return [];
+        return [] as any[];
     }
-
-    const tiers = parsePricing(pkg.value.pricing_tiers || '[]');
-    console.log('Pricing tiers parsed:', tiers, 'Raw data:', pkg.value.pricing_tiers, 'pkg.value exists:', !!pkg.value);
-    return tiers;
+    const raw = pkg.value.pricing_tiers as any;
+    const tiers = Array.isArray(raw) ? raw : parsePricing(typeof raw === 'string' ? raw : '[]');
+    console.log('Pricing tiers parsed:', tiers, 'Raw data:', raw, 'pkg.value exists:', !!pkg.value);
+    return Array.isArray(tiers) ? tiers : [];
 });
 
 // Watch for changes in pricingTiers and set selectedTier
@@ -790,9 +802,11 @@ const selectedTier = ref<number | null>(null);
 watch(
     pricingTiers,
     (newTiers) => {
-        if (newTiers.length > 0 && !selectedTier.value) {
-            selectedTier.value = newTiers[0].pax;
-            console.log('Selected tier set to:', selectedTier.value);
+        if (Array.isArray(newTiers) && newTiers.length) {
+            const lowest = [...newTiers].sort((a: any, b: any) => (a.pax ?? 0) - (b.pax ?? 0))[0];
+            if (lowest && typeof lowest.pax !== 'undefined' && lowest.pax !== selectedTier.value) {
+                selectedTier.value = lowest.pax;
+            }
         }
     },
     { immediate: true },
@@ -807,9 +821,12 @@ watch(selectedTier, (newTier) => {
 });
 
 const totalPrice = computed(() => {
-    const tier = pkg.value.pricing_tiers.find((t: any) => t.pax === selectedTier.value);
+    const tierList = Array.isArray(pricingTiers.value) && pricingTiers.value.length
+        ? pricingTiers.value
+        : Array.isArray(pkg.value?.pricing_tiers) ? pkg.value?.pricing_tiers : [];
+    const tier = tierList.find((t: any) => t.pax === selectedTier.value);
     if (!tier) return 0;
-    return tier.price * quantity.value;
+    return Number(tier.price) * quantity.value;
 });
 
 // Accordion state and items
@@ -835,46 +852,11 @@ const accordionItems = [
 ];
 
 // Build inclusions list from either included_items or inclusions
-const inclusionsList = computed(() => {
-    if (pkg.value?.included_items && pkg.value.included_items.length) return pkg.value.included_items;
-    if (pkg.value?.inclusions && pkg.value.inclusions.length) return pkg.value.inclusions;
-    return [];
-});
-
-// Preview images for 'Here's what's ahead'
 const previewImages = computed(() => {
     if (pkg.value?.preview_images && pkg.value.preview_images.length) return pkg.value.preview_images;
     if (pkg.value?.images && pkg.value.images.length) return pkg.value.images;
     return [];
 });
-
-// Reviews for the section
-const reviews = computed(() => {
-    if (pkg.value?.reviews && pkg.value.reviews.length) return pkg.value.reviews;
-    // Example fallback reviews
-    return [
-        {
-            name: 'Juan D.',
-            date: '6 June 2023',
-            rating: 5,
-            comment: 'Hidden gem! The tour was worth it: refreshing waters and peaceful vibes all around.',
-        },
-        {
-            name: 'Jane S.',
-            date: '4 June 2023',
-            rating: 4,
-            comment: 'Great experience, but the hike was a bit challenging for beginners.',
-        },
-    ];
-});
-// Helper to get initials for avatar fallback
-function getInitials(name: string) {
-    return name
-        .split(' ')
-        .map((n) => n[0])
-        .join('')
-        .toUpperCase();
-}
 
 // Helper to get package image
 function getPackageImage(pkg: any): string {
@@ -885,7 +867,20 @@ function getPackageImage(pkg: any): string {
 }
 
 function addToTripCart() {
-    if (!selectedDate.value || !selectedTier.value) {
+    // Ensure defaults: lowest group tier and today's date
+    if (!selectedTier.value) {
+        const tiers = Array.isArray(pricingTiers.value) && pricingTiers.value.length
+            ? pricingTiers.value
+            : Array.isArray(pkg.value?.pricing_tiers) ? pkg.value?.pricing_tiers : [];
+        if (tiers.length) {
+            const lowest = [...tiers].sort((a: any, b: any) => (a.pax ?? 0) - (b.pax ?? 0))[0];
+            selectedTier.value = lowest?.pax ?? null;
+        }
+    }
+    if (!selectedDate.value) {
+        selectedDate.value = todayStr;
+    }
+    if (!selectedTier.value || !selectedDate.value) {
         alert('Please select a valid date and package type before adding to cart.');
         return;
     }

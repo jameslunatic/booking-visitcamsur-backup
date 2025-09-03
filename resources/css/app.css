@@ -76,6 +76,10 @@
     }
 }
 
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
 @layer utilities {
     body,
     html {
@@ -164,22 +168,23 @@
     left: -1.25rem;
     width: 30px;
     height: 30px;
-    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath d='M160 96C160 78.3 145.7 64 128 64C110.3 64 96 78.3 96 96L96 544C96 561.7 110.3 576 128 576C145.7 576 160 561.7 160 544L160 422.4L222.7 403.6C264.6 391 309.8 394.9 348.9 414.5C391.6 435.9 441.4 438.5 486.1 421.7L523.2 407.8C535.7 403.1 544 391.2 544 377.8L544 130.1C544 107.1 519.8 92.1 499.2 102.4L487.4 108.3C442.5 130.8 389.6 130.8 344.6 108.3C308.2 90.1 266.3 86.5 227.4 98.2L160 118.4L160 96z'/%3E%3C/svg%3E");  background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath d='M160 96C160 78.3 145.7 64 128 64C110.3 64 96 78.3 96 96L96 544C96 561.7 110.3 576 128 576C145.7 576 160 561.7 160 544L160 422.4L222.7 403.6C264.6 391 309.8 394.9 348.9 414.5C391.6 435.9 441.4 438.5 486.1 421.7L523.2 407.8C535.7 403.1 544 391.2 544 377.8L544 130.1C544 107.1 519.8 92.1 499.2 102.4L487.4 108.3C442.5 130.8 389.6 130.8 344.6 108.3C308.2 90.1 266.3 86.5 227.4 98.2L160 118.4L160 96z'/%3E%3C/svg%3E");
+    background-size: contain;
     background-repeat: no-repeat;
     z-index: 10;
 }
 
 .custom-assembly-icon::before {
-  content: '';
-  position: absolute;
-  top: -1rem;
-  left: -1.25rem;
-  width: 30px;
-  height: 30px;
-  background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-  z-index: 10;
+    content: '';
+    position: absolute;
+    top: -1rem;
+    left: -1.25rem;
+    width: 30px;
+    height: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
 }
 
 .custom-eat-icon::before {
@@ -202,7 +207,8 @@
     left: -1.25rem;
     width: 30px;
     height: 30px;
-    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath d='M480 64C568.4 64 640 135.6 640 224L640 448C640 483.3 611.3 512 576 512L570.4 512C557.2 549.3 521.8 576 480 576C438.2 576 402.7 549.3 389.6 512L250.5 512C237.3 549.3 201.8 576 160.1 576C118.4 576 82.9 549.3 69.7 512L64 512C28.7 512 0 483.3 0 448L0 160C0 107 43 64 96 64L480 64zM160 432C133.5 432 112 453.5 112 480C112 506.5 133.5 528 160 528C186.5 528 208 506.5 208 480C208 453.5 186.5 432 160 432zM480 432C453.5 432 432 453.5 432 480C432 506.5 453.5 528 480 528C506.5 528 528 506.5 528 480C528 453.5 506.5 432 480 432zM480 128C462.3 128 448 142.3 448 160L448 352C448 369.7 462.3 384 480 384L544 384C561.7 384 576 369.7 576 352L576 224C576 171 533 128 480 128zM248 288L352 288C369.7 288 384 273.7 384 256L384 160C384 142.3 369.7 128 352 128L248 128L248 288zM96 128C78.3 128 64 142.3 64 160L64 256C64 273.7 78.3 288 96 288L200 288L200 128L96 128z'/%3E%3C/svg%3E");    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath d='M480 64C568.4 64 640 135.6 640 224L640 448C640 483.3 611.3 512 576 512L570.4 512C557.2 549.3 521.8 576 480 576C438.2 576 402.7 549.3 389.6 512L250.5 512C237.3 549.3 201.8 576 160.1 576C118.4 576 82.9 549.3 69.7 512L64 512C28.7 512 0 483.3 0 448L0 160C0 107 43 64 96 64L480 64zM160 432C133.5 432 112 453.5 112 480C112 506.5 133.5 528 160 528C186.5 528 208 506.5 208 480C208 453.5 186.5 432 160 432zM480 432C453.5 432 432 453.5 432 480C432 506.5 453.5 528 480 528C506.5 528 528 506.5 528 480C528 453.5 506.5 432 480 432zM480 128C462.3 128 448 142.3 448 160L448 352C448 369.7 462.3 384 480 384L544 384C561.7 384 576 369.7 576 352L576 224C576 171 533 128 480 128zM248 288L352 288C369.7 288 384 273.7 384 256L384 160C384 142.3 369.7 128 352 128L248 128L248 288zM96 128C78.3 128 64 142.3 64 160L64 256C64 273.7 78.3 288 96 288L200 288L200 128L96 128z'/%3E%3C/svg%3E");
+    background-size: contain;
     background-repeat: no-repeat;
     z-index: 10;
 }
@@ -214,7 +220,8 @@
     left: -1.25rem;
     width: 30px;
     height: 30px;
-    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath d='M456.5 80C487.4 80 512.5 105.1 512.5 136C512.5 166.9 487.4 192 456.5 192C425.6 192 400.5 166.9 400.5 136C400.5 105.1 425.6 80 456.5 80zM198.4 109.5C208.6 95.1 228.6 91.6 243 101.8L515 293.8C529.4 304 532.9 324 522.7 338.4C512.5 352.8 492.5 356.3 478.1 346.1L385.9 281L323.7 334.3L355.8 361C374 376.2 384.6 398.7 384.6 422.5L384.6 510.3L462.1 525.5C468.3 526.7 474.7 526.4 480.8 524.7L522 512.9C534.7 509.3 548 516.6 551.7 529.4C555.4 542.2 548 555.4 535.2 559.1L494 570.9C480.6 574.7 466.6 575.3 452.9 572.7L119.1 507.3C101.9 503.9 86.1 495.5 73.8 483.2L47.5 457C38.1 447.6 38.1 432.4 47.5 423.1C56.9 413.8 72.1 413.7 81.4 423.1L107.6 449.3C113.2 454.9 120.4 458.7 128.2 460.3L192.4 472.9L192.4 349.2C192.4 321.5 204.4 295.2 225.2 277L294.2 216.6L206 154.3C191.6 144 188.2 124 198.4 109.5zM256.5 485.2L320.5 497.7L320.5 422.4C320.5 417.7 318.4 413.1 314.7 410.1L256.5 361.6L256.5 485.2z'/%3E%3C/svg%3E");    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%232146c3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath d='M456.5 80C487.4 80 512.5 105.1 512.5 136C512.5 166.9 487.4 192 456.5 192C425.6 192 400.5 166.9 400.5 136C400.5 105.1 425.6 80 456.5 80zM198.4 109.5C208.6 95.1 228.6 91.6 243 101.8L515 293.8C529.4 304 532.9 324 522.7 338.4C512.5 352.8 492.5 356.3 478.1 346.1L385.9 281L323.7 334.3L355.8 361C374 376.2 384.6 398.7 384.6 422.5L384.6 510.3L462.1 525.5C468.3 526.7 474.7 526.4 480.8 524.7L522 512.9C534.7 509.3 548 516.6 551.7 529.4C555.4 542.2 548 555.4 535.2 559.1L494 570.9C480.6 574.7 466.6 575.3 452.9 572.7L119.1 507.3C101.9 503.9 86.1 495.5 73.8 483.2L47.5 457C38.1 447.6 38.1 432.4 47.5 423.1C56.9 413.8 72.1 413.7 81.4 423.1L107.6 449.3C113.2 454.9 120.4 458.7 128.2 460.3L192.4 472.9L192.4 349.2C192.4 321.5 204.4 295.2 225.2 277L294.2 216.6L206 154.3C191.6 144 188.2 124 198.4 109.5zM256.5 485.2L320.5 497.7L320.5 422.4C320.5 417.7 318.4 413.1 314.7 410.1L256.5 361.6L256.5 485.2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
     z-index: 10;
 }
 
@@ -262,23 +269,22 @@
     z-index: 10;
 }
 
-input[type="date"].custom-date::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  position: absolute;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
+input[type='date'].custom-date::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
 }
 
 /* For Firefox */
-input[type="date"].custom-date {
-  -moz-appearance: textfield;
-  
+input[type='date'].custom-date {
+    -moz-appearance: textfield;
 }
 
-input[type="date"].custom-placeholder {
-  color: gray;
+input[type='date'].custom-placeholder {
+    color: gray;
 }
 
 @layer base {
