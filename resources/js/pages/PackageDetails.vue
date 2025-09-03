@@ -649,17 +649,7 @@ async function fetchBlackoutDates() {
 }
 
 function validateDate() {
-    if (!selectedDate.value) return;
-    if (blackoutDates.value.includes(selectedDate.value)) {
-        alert('Selected date is a blackout date.');
-        selectedDate.value = '';
-        return;
-    }
-    if (!availableDates.value.includes(selectedDate.value)) {
-        alert('Selected date is not available.');
-        selectedDate.value = '';
-        return;
-    }
+    //blank for now
 }
 
 onMounted(() => {
