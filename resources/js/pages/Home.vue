@@ -306,6 +306,9 @@ const packages = ref<any[]>([]);
 const loadingPackages = ref(true);
 const packagesError = ref('');
 
+// Use Vite env base URL for external API
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
 const demoPackages = [
     {
         id: 1,
@@ -413,7 +416,8 @@ async function fetchPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
+        const res = await fetch(`${API_BASE}/tour-packages?page=${page}`,
+        {
             headers: {
                 Accept: 'application/json',
             },
