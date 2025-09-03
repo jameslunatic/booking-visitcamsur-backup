@@ -67,7 +67,6 @@ const resetPassword = async () => {
     try {
         const response = await axios.post('https://admin.visitcamsur.com/api/forgot-password/reset-password', {
             email: form.email,
-            otp: form.otp,
             password: form.password,
             password_confirmation: form.password_confirmation,
             reset_token: form.reset_token
