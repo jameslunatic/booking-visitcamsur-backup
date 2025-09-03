@@ -133,7 +133,7 @@
                 <template v-else-if="packagesError">
                     <template v-if="demoPackages.length">
                         <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
-                            <div class="relative mb-3 flex h-28 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-32">
+                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
                                 <img
                                     :src="pkg.image"
                                     :alt="pkg.title"
@@ -168,7 +168,7 @@
                             </div>
                             <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-0.5 text-yellow-500">
+                                <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
                                     <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path
                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
@@ -196,7 +196,7 @@
                         :data="{ fallback: pkg }"
                         class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                     >
-                        <div class="relative mb-3 flex h-28 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-32">
+                        <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
                             <img
                                 :src="getPackageImage(pkg)"
                                 :alt="pkg.title || pkg.name"
@@ -269,7 +269,7 @@
                             <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                             <!-- Rating and booked -->
                             <div class="mb-3 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-1 text-yellow-500">
+                                <span :class="['flex items-center gap-1', isZeroRating(pkg.average_rating) ? 'text-black' : 'text-yellow-500']">
                                     <svg class="h-3.5 w-3.5 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path
                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
@@ -291,32 +291,32 @@
                                 </div>
                                 <template v-if="getFirstPromoTag(pkg)">
                                     <div
-                                    :class="[
-                                        'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
-                                           getFirstPromoTag(pkg)?.name === 'Discounted Price'
-                                        ? 'bg-green-100 text-[#4CAF50]'
-                                        : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                        ? 'bg-sky-100 text-[#00BCD4]'
-                                        : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
-                                        ? 'bg-amber-100 text-[#795548]'
-                                        : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                        ? 'bg-blue-100 text-[#607D8B]'
-                                        :  getFirstPromoTag(pkg)?.name === 'Special Offer'
-                                        ? 'bg-blue-100 text-[#2196F3]'
-                                        :  getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                        ? 'bg-orange-100 text-[#FF5722]'
-                                        : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
-                                        ? 'bg-lime-100 text-[#CDDC39]'
-                                        :  getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                        ?  'bg-indigo-100 text-[#3F51B5]'
-                                        : getFirstPromoTag(pkg)?.name === 'Flash Sale'
-                                        ? 'bg-pink-100 text-[#E91E63]'
-                                        : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                        ? 'bg-yellow-100 text-[#FFC107]'
-                                        : getFirstPromoTag(pkg)?.name === 'Best Price'
-                                        ? 'bg-cyan-100 text-[#009688]'
-                                        : 'bg-gray-100 text-gray-700'
-                                    ]"
+                                        :class="[
+                                            'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                            getFirstPromoTag(pkg)?.name === 'Discounted Price'
+                                                ? 'bg-green-100 text-[#4CAF50]'
+                                                : getFirstPromoTag(pkg)?.name === 'Promo Price'
+                                                  ? 'bg-sky-100 text-[#00BCD4]'
+                                                  : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                    ? 'bg-amber-100 text-[#795548]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                                      ? 'bg-blue-100 text-[#607D8B]'
+                                                      : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                        ? 'bg-blue-100 text-[#2196F3]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                                          ? 'bg-orange-100 text-[#FF5722]'
+                                                          : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                            ? 'bg-lime-100 text-[#CDDC39]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                                              ? 'bg-indigo-100 text-[#3F51B5]'
+                                                              : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                                ? 'bg-pink-100 text-[#E91E63]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                                                  ? 'bg-yellow-100 text-[#FFC107]'
+                                                                  : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                    ? 'bg-cyan-100 text-[#009688]'
+                                                                    : 'bg-gray-100 text-gray-700',
+                                        ]"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
@@ -356,7 +356,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { Head, Link } from '@inertiajs/vue3';
-import { get } from '@vueuse/core';
+// import { get } from '@vueuse/core';
 import axios from 'axios';
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -476,7 +476,12 @@ async function fetchPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
+        // const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
+        //     headers: {
+        //         Accept: 'application/json',
+        //     },
+        // });
+        const res = await fetch(`${API_BASE}/tour-packages?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -578,6 +583,11 @@ function formatRating(avg: number | null | undefined) {
     const n = Number(avg);
     const val = Number.isFinite(n) ? n : 0;
     return val.toFixed(1);
+}
+function isZeroRating(value: number | null | undefined) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return true;
+    return Number(n.toFixed(1)) === 0;
 }
 
 function getFirstPromoTag(pkg: any) {
