@@ -52,7 +52,7 @@
                     <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
 
                     <!-- Comments Section For Main Article-->
-                    <Comments :id="pkg.articles[0].id" :type="'article'" />
+                    <Comments :id="pkg.articles[0].id" :type="'article'"  :user="user ?? undefined" />
                 </div>
                 <!-- Sidebar Articles (1/3 width) -->
                 <div class="md:col-span-1">
