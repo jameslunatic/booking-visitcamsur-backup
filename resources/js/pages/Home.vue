@@ -290,7 +290,34 @@
                                     <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                 </div>
                                 <template v-if="getFirstPromoTag(pkg)">
-                                    <div class="flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                    <div
+                                    :class="[
+                                        'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                           getFirstPromoTag(pkg)?.name === 'Discounted Price'
+                                        ? 'bg-green-100 text-[#4CAF50]'
+                                        : getFirstPromoTag(pkg)?.name === 'Promo Price'
+                                        ? 'bg-sky-100 text-[#00BCD4]'
+                                        : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                        ? 'bg-amber-100 text-[#795548]'
+                                        : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                        ? 'bg-blue-100 text-[#607D8B]'
+                                        :  getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                        ? 'bg-blue-100 text-[#2196F3]'
+                                        :  getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                        ? 'bg-orange-100 text-[#FF5722]'
+                                        : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                        ? 'bg-lime-100 text-[#CDDC39]'
+                                        :  getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                        ?  'bg-indigo-100 text-[#3F51B5]'
+                                        : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                        ? 'bg-pink-100 text-[#E91E63]'
+                                        : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                        ? 'bg-yellow-100 text-[#FFC107]'
+                                        : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                        ? 'bg-cyan-100 text-[#009688]'
+                                        : 'bg-gray-100 text-gray-700'
+                                    ]"
+                                    >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
                                         </svg>
@@ -329,6 +356,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { get } from '@vueuse/core';
 import axios from 'axios';
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -462,7 +490,7 @@ async function fetchPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`${API_BASE}/tour-packages?page=${page}`, {
+        const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
