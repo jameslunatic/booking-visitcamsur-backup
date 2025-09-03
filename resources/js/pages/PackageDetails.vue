@@ -153,11 +153,8 @@
                         <div class="mb-4">
                             <div class="mb-3 text-sm font-medium text-gray-700">Please select a package type</div>
                             <div class="space-y-2">
-                                <div class="mb-2 text-xs text-gray-500">
-                                    Debug: {{ pricingTiers.length }} tiers available, selected: {{ selectedTier }}
-                                </div>
                                 <label
-                                    v-for="tier in pricingTiers"
+                                    v-for="tier in pkg.pricing_tiers"
                                     :key="tier.pax"
                                     class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
                                 >
@@ -191,7 +188,7 @@
                                         ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
                                     </span>
                                 </label>
-                                <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                <div v-if="pkg.pricing_tiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
                                     No package options available
                                 </div>
                             </div>
