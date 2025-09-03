@@ -192,8 +192,10 @@ function toggleMobileMenu() {
 
             <!-- Desktop Navigation -->
             <nav class="hidden items-center gap-6 font-medium text-gray-700 md:flex lg:gap-8">
-                <a href="/tour-package" class="transition-colors hover:text-blue-600">Packages</a>
-                <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a>
+                <a href="#" class="transition-colors hover:text-blue-600">Winter Packages</a>
+                <a href="/tour-package" class="transition-colors hover:text-blue-600">Tour Packages</a>
+                <a href="#" class="transition-colors hover:text-blue-600">Accomodation Packages</a>
+                <!-- <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a> -->
 
                 <!-- Loading State -->
                 <div v-if="props.isLoading" class="flex items-center gap-4">
