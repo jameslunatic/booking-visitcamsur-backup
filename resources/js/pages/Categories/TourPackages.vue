@@ -59,7 +59,7 @@ const isLoadingUser = ref(true);
 const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 'rating-asc'>('recommended');
 
 // Cart functionality
-const { addToCart: addToCartComposable } = useCart();
+const { addToCart: addToCartComposable, getCartItems } = useCart();
 
 const demoPackages = [
     {
@@ -146,6 +146,11 @@ function getFirstPromoTag(pkg: any) {
         return pkg.promo_tags[0];
     }
     return null;
+}
+
+function isPackageInCart(pkg: TourPackage): boolean {
+    const cartItems = getCartItems.value;
+    return cartItems.some(item => item.id === pkg.id.toString());
 }
 
 function packagePrice(pkg: TourPackage): number {
@@ -542,9 +547,21 @@ onMounted(() => {
                             <div class="mt-3 flex gap-2">
                                 <button
                                     @click.stop.prevent="addToCart(pkg)"
-                                    class="flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                                    :disabled="isPackageInCart(pkg)"
+                                    :class="[
+                                        'flex-1 cursor-pointer px-3 py-2 text-xs font-semibold transition-colors rounded-lg',
+                                        isPackageInCart(pkg)
+                                            ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
+                                            : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                                    ]"
                                 >
-                                    Add to Trip Cart
+                                    <span v-if="isPackageInCart(pkg)" class="flex items-center justify-center gap-1">
+                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        Added to Cart
+                                    </span>
+                                    <span v-else>Add to Trip Cart</span>
                                 </button>
                                 <button
                                     @click.stop.prevent="bookNow(pkg)"
