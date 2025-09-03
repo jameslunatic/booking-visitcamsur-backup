@@ -209,9 +209,11 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
             </div>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden items-center gap-6 font-medium text-gray-700 md:flex lg:gap-8">
-                <a href="/tour-package" class="transition-colors hover:text-blue-600">Packages</a>
-                <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a>
+            <nav class="hidden items-center gap-2 font-medium md:text-sm text-gray-700 md:flex md:gap-3 lg:gap-4">
+                <a href="#" class="transition-colors hover:text-blue-600">Winter Packages</a>
+                <a href="/tour-package" class="transition-colors hover:text-blue-600">Tour Packages</a>
+                <a href="#" class="transition-colors hover:text-blue-600">Accomodation Packages</a>
+                <!-- <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a> -->
 
                 <!-- Loading State -->
                 <div v-if="props.isLoading" class="flex items-center gap-4">
