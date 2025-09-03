@@ -107,3 +107,7 @@ Route::get('/chat-with-us', function () {
 Route::get('/setting', function () {
     return Inertia::render('Setting');
 })->name('setting');
+
+Route::get('/booking-summary', function () {
+    return Inertia::render('BookingSummary');
+})->name('booking-summary');
