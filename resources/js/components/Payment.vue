@@ -289,9 +289,8 @@ async function confirmReceipt() {
 
 async function confirmPayment() {
   try {
-    const apiUrl = `https://admin.visitcamsur.com/api/bookings/${props.referenceNo}/payment-url`;
-    alert(`Fetching API: ${apiUrl}`);
-    const response = await fetch(apiUrl, {
+    const response = await fetch(`https://admin.visitcamsur.com/api/bookings/${props.referenceNo}/payment-url`, {
+
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -308,6 +307,12 @@ async function confirmPayment() {
     } else {
       alert(data.message || 'Payment URL creation failed.');
     }
+    // if (data.success && data.data?.payment_reference) {
+    //   paymentReference.value = data.data.payment_reference; // <-- Save the reference
+    //   step.value = 3; // Move to confirmation step
+    // } else {
+    //   alert(data.message || 'Payment confirmation failed.');
+    // }
   } catch (err) {
     alert('Payment confirmation failed.');
   }
