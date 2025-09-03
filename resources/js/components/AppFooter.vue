@@ -8,24 +8,26 @@ import { Link } from '@inertiajs/vue3';
     <footer class="mt-8 md:mt-10 bg-white py-6 md:py-8">
         <div class="container mx-auto max-w-6xl px-4">
             <div class="mb-6 md:mb-8 border-t border-gray-200 pt-4 text-left text-xs text-gray-400"></div>
-            <div class="flex flex-col items-center gap-8 md:gap-12 md:flex-row md:items-start">
+            <div class="flex flex-col items-center gap-8 md:gap-12 lg:gap-36 md:flex-row md:items-start">
                 <img src="/images/logo_black.png" alt="Visit CamSur Logo" class="mr-0 md:mr-12 mb-4 h-16 md:h-24" />
-                <div class="flex flex-col sm:flex-row gap-8 md:gap-36 text-sm text-gray-600 w-full md:w-auto">
-                    <div class="text-center sm:text-left">
-                        <div class="mb-2 md:mb-1 font-semibold">About</div>
-                        <ul>
-                            <div class="mb-1"><Link :href="route('privacy')"><p class="hover:text-blue-600 transition-colors">Privacy Policy</p></Link></div>
-                            <div class="mb-1"><Link :href="route('terms')"><p class="hover:text-blue-600 transition-colors">Terms of Use</p></Link></div>
-                        </ul>
-                    </div>
-                    <div class="text-center sm:text-left">
-                        <div class="mb-2 md:mb-1 font-semibold">Support</div>
-                        <ul class="space-y-1">
-                            <div class="mb-1"><Link :href="route('help')"><p class="hover:text-blue-600 transition-colors">Help Center</p></Link></div>
-                            <div class="mb-1"><Link :href="route('contact')"><p class="hover:text-blue-600 transition-colors">Contact Us</p></Link></div>
-                            <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-blue-600 transition-colors">Chat with us</p></Link></div>
-                            <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-blue-600 transition-colors">Setting</p></Link></div>
-                        </ul>
+                <div class="flex flex-col sm:flex-row gap-12 md:gap-24 lg:gap-36 text-sm text-gray-600 w-full md:w-auto">
+                    <div class="grid grid-cols-2 gap-6 sm:flex sm:flex-row w-full sm:w-auto md:gap-24 lg:gap-36">
+                        <div class="text-center sm:text-left">
+                            <div class="mb-2 md:mb-1 font-semibold">About</div>
+                            <ul>
+                                <div class="mb-1"><Link :href="route('privacy')"><p class="hover:text-blue-600 transition-colors">Privacy Policy</p></Link></div>
+                                <div class="mb-1"><Link :href="route('terms')"><p class="hover:text-blue-600 transition-colors">Terms of Use</p></Link></div>
+                            </ul>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="mb-2 md:mb-1 font-semibold">Support</div>
+                            <ul class="space-y-1">
+                                <div class="mb-1"><Link :href="route('help')"><p class="hover:text-blue-600 transition-colors">Help Center</p></Link></div>
+                                <div class="mb-1"><Link :href="route('contact')"><p class="hover:text-blue-600 transition-colors">Contact Us</p></Link></div>
+                                <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-blue-600 transition-colors">Chat with us</p></Link></div>
+                                <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-blue-600 transition-colors">Setting</p></Link></div>
+                            </ul>
+                        </div>
                     </div>
                     <div class="text-center sm:text-left">
                         <div class="mb-2 md:mb-1 font-semibold">Social Media</div>
