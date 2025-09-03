@@ -796,7 +796,7 @@ watch(selectedTier, (newTier) => {
 });
 
 const totalPrice = computed(() => {
-    const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
+    const tier = pkg.value.pricing_tiers.find((t: any) => t.pax === selectedTier.value);
     if (!tier) return 0;
     return tier.price * quantity.value;
 });
