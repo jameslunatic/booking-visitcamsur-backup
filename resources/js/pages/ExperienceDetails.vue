@@ -1,7 +1,8 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
-        <CategoryIcons />
+
+        <!-- <CategoryIcons /> -->
         <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
         <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
         <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
@@ -52,7 +53,7 @@
                     <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
 
                     <!-- Comments Section For Main Article-->
-                    <Comments :id="pkg.articles[0].id" :type="'article'" />
+                    <Comments :id="pkg.articles[0].id" :type="'article'"  :user="user ?? undefined" />
                 </div>
                 <!-- Sidebar Articles (1/3 width) -->
                 <div class="md:col-span-1">

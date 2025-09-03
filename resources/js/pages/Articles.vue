@@ -1,7 +1,8 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
-        <CategoryIcons />
+
+        <!-- <CategoryIcons /> -->
         <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
                     <!-- Temporary Search Input -->
             <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">

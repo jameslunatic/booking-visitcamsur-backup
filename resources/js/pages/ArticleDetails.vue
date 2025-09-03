@@ -1,7 +1,8 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
-        <CategoryIcons />
+
+        <!-- <CategoryIcons /> -->
         <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
         <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
         <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
@@ -89,7 +90,7 @@
             </div>
 
             <!-- comments -->
-             <Comments :id="pkg.id" :type="'article'" />
+            <Comments :id="pkg.id" :type="'article'" :user="user ?? undefined" />
         </div>
         <AppFooter />
     </div>

@@ -1,9 +1,10 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Package Selection - Visit CamSur" />
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <CategoryIcons />
 
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+
+        <!-- <CategoryIcons /> -->
         <main class="flex-1">
             <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
                 <!-- Breadcrumb -->

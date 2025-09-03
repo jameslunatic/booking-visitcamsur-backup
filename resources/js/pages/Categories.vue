@@ -94,7 +94,8 @@ const fetchUser = async () => {
 <template>
   <div class="flex min-h-screen flex-col bg-white">
     <AppHeader :user="user" :isLoading="isLoadingUser"/>
-    <CategoryIcons />
+
+    <!-- <CategoryIcons /> -->
     <div
     v-if="props.slug === 'foods'
           || props.slug === 'lake'

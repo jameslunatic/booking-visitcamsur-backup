@@ -4,6 +4,7 @@
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <CategoryIcons />
 
+        <!-- <CategoryIcons /> -->
         <main class="flex-1">
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
@@ -499,6 +500,8 @@ const emit = defineEmits(['package-type-selected']);
 
 
 
+// Use Vite env base URL for external API calls
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 
 const selectPackageType = (tier: { pax: number }) => {
@@ -599,7 +602,7 @@ const availabilityDotClass = computed(() => {
 // Fetch available dates
 async function fetchAvailableDates() {
   try {
-    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/dates`);
+    const res = await fetch(`${API_BASE}/tour-packages/${props.id}/availability/dates`);
     if (!res.ok) throw new Error('Failed to fetch available dates');
     const data = await res.json();
     availableDates.value = data.data || [];
@@ -611,7 +614,7 @@ async function fetchAvailableDates() {
 // Fetch blackout dates
 async function fetchBlackoutDates() {
   try {
-    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/blackout-dates`);
+    const res = await fetch(`${API_BASE}/tour-packages/${props.id}/availability/blackout-dates`);
     if (!res.ok) throw new Error('Failed to fetch blackout dates');
     const data = await res.json();
     blackoutDates.value = data.data || [];
@@ -656,7 +659,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value)
     } catch (err) {
@@ -766,7 +769,7 @@ const activeTab = ref('inclusions');
 
 async function fetchRecommendations() {
     try {
-        const res = await fetch('https://www.visitcamsur.com/api/tour-packages', { headers: { Accept: 'application/json' } });
+        const res = await fetch(`${API_BASE}/tour-packages`, { headers: { Accept: 'application/json' } });
         if (!res.ok) return;
         const data = await res.json();
         let recs = Array.isArray(data.data) ? data.data : data;
@@ -924,7 +927,7 @@ onMounted(async () => {
 
 async function fetchPackageDetails(updateCache = true) {
     try {
-        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages/${props.id}`, {
+        const res = await fetch(`${API_BASE}/tour-packages/${props.id}`, {
             headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
