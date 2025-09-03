@@ -83,7 +83,7 @@ const experiencesError = ref('');
 
 const currentPage = ref(1);
 const lastPage = ref(1);
-
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 async function fetchExperiences(page = 1, useCache = true) {
     loadingExperiences.value = true;
     experiencesError.value = '';
@@ -105,7 +105,7 @@ async function fetchExperiences(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/experiences`, {
+        const res = await fetch(`${API_BASE}/experiences`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -153,7 +153,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value)
     } catch (err) {

@@ -251,6 +251,18 @@ const fetchUser = async () => {
     }
 };
 
+function addToCart(pkg: TourPackage) {
+    console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
+    // TODO: Implement cart functionality
+    alert(`Added "${pkg.title || pkg.name}" to cart!`);
+}
+
+function bookNow(pkg: TourPackage) {
+    console.log('[Booking] Starting booking for:', pkg.title || pkg.name);
+    // Navigate to booking page with package details
+    window.location.href = `/packages/${pkg.id}/book`;
+}
+
 onMounted(() => {
     fetchUser();
     fetchPackages();
@@ -475,6 +487,21 @@ onMounted(() => {
                                         {{ getFirstPromoTag(pkg)?.name }}
                                     </div>
                                 </template>
+                            </div>
+                            <!-- Action Buttons -->
+                            <div class="mt-3 flex gap-2">
+                                <button
+                                    @click.stop="addToCart(pkg)"
+                                    class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-2 px-3 rounded-lg text-xs border border-gray-300 transition-colors cursor-pointer"
+                                >
+                                    Add to Cart
+                                </button>
+                                <button
+                                    @click.stop="bookNow(pkg)"
+                                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-3 rounded-lg text-xs transition-colors cursor-pointer"
+                                >
+                                    Book Now
+                                </button>
                             </div>
                         </div>
                     </Link>

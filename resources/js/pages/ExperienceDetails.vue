@@ -97,6 +97,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import Comments from '@/components/Comments.vue';
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 onMounted(() => {
     fetchUser();
@@ -114,7 +115,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value)
     } catch (err) {
@@ -183,7 +184,7 @@ onMounted(async () => {
 
 async function fetchExperienceDetails(updateCache = true) {
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/experiences/${props.id}`, {
+        const res = await fetch(`${API_BASE}/experiences/${props.id}`, {
             headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('Failed to fetch experience details');

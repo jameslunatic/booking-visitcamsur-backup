@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col bg-white">
         <Head :key="props.fallback.id" :title="props.fallback.title" />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
 
         <!-- <CategoryIcons /> -->
         <main class="flex-1">
@@ -247,8 +247,10 @@
                         </span>
                     </div>
                     <!-- Age Selection -->
-                    <div class="mb-2 text-sm text-gray-700">
-                        <h2 class="text-black-700 mb-1 text-lg font-bold tracking-tight md:my-2 md:text-xl">Age Selection</h2>
+                    <div class="mb-2 mt-6 text-sm text-gray-700">
+                        <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1 md:my-2">
+                            Age Selection
+                        </h2>
                         Selected:
                         <span class="font-bold text-blue-700">
                             {{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}
@@ -330,37 +332,105 @@
                 </div>
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
-                    <div v-if="(pkg.included_items && pkg.included_items.length) || (pkg.inclusions && pkg.inclusions.length)">
-                        <!-- <div class="mb-3 md:mb-4 font-semibold text-gray-900 text-base md:text-lg">Includes</div> -->
-                        <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Inclusions</div>
-                        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
-                            <!-- Old rendering kept for reference -->
-                            <!-- <li v-for="inc in pkg.value?.included_items ?? []" :key="inc.id" class="flex items-center gap-3 bg-gray-50 rounded-lg px-3 py-2 shadow-sm"> ... </li> -->
-                            <li v-for="inc in inclusionsList" :key="inc.id" class="flex items-center gap-3 rounded-lg bg-gray-50 px-3 py-2 shadow-sm">
-                                <span class="inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 md:h-7 md:w-7">
-                                    <svg class="h-4 w-4 text-blue-600 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24">
-                                        <circle cx="12" cy="12" r="10" stroke="#2563eb" stroke-width="2" fill="white" />
-                                        <path stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
-                                    </svg>
-                                </span>
-                                <span class="text-sm font-semibold text-gray-800 md:text-base">{{ inc.title }}</span>
+                    <div v-if="pkg && pkg.inclusions">
+                        <div class="mb-3 md:mb-4 flex items-center gap-2">
+                            <span class="font-semibold text-gray-900 text-base md:text-lg">Package Includes</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                            <div
+                                v-for="inc in pkg.inclusions ?? []"
+                                :key="inc.id"
+                                class="flex items-center gap-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg px-4 py-3 border border-blue-100 hover:border-blue-200 transition-colors"
+                            >
+                                <div class="flex-shrink-0">
+                                    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <span class="font-medium text-gray-800 text-sm md:text-base">{{ inc.title }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="flex flex-col items-center justify-center py-8 px-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+                        <div class="mb-3">
+                            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-sm font-medium text-gray-600 mb-1">No Inclusions Listed</h3>
+                        <p class="text-xs text-gray-500 text-center max-w-xs">Package inclusions and details will be provided upon booking confirmation.</p>
+                    </div>
+                </div>
+                <!-- Itinerary -->
+                <div class="my-6 md:my-8">
+                    <div v-if="pkg.itinerary_items && pkg.itinerary_items.length">
+                        <div class="mb-3 md:mb-4 font-semibold text-gray-900 text-base md:text-lg">Itinerary</div>
+                        <ul>
+                            <li
+                                v-for="item in pkg.itinerary_items"
+                                :key="item.time + item.activity"
+                                class="relative flex items-baseline gap-4 md:gap-6 pb-4 md:pb-5"
+                            >
+                                <div
+                                    :class="[
+                                        'relative',
+                                        item !== pkg.itinerary_items.length - 1
+                                            ? 'before:absolute before:left-[5.5px] top-[40px] right-[-12px] before:h-full before:w-[1px] before:bg-gray-400'
+                                            : ''
+                                    ]"
+                                >
+                                    <br />
+                                </div>
+                                <div :class="[
+                                    'relative',
+                                    item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
+                                        ? 'custom-activity-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('assembly') || item.activity.toLowerCase().includes('arrival') || item.activity.toLowerCase().includes('cwc')
+                                        ? 'custom-assembly-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
+                                        ? 'custom-eat-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('departure') || item.activity.toLowerCase().includes('travel') || item.activity.toLowerCase().includes('return') || item.activity.toLowerCase().includes('pack')
+                                        ? 'custom-departure-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('wakeboarding')
+                                        ? 'custom-wakeboard-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
+                                        ? 'custom-picture-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
+                                        ? 'custom-trekking-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('snorkeling')
+                                        ? 'custom-diving-icon'
+                                        : '',
+                                    item.activity.toLowerCase().includes('pot making')
+                                        ? 'custom-potmaking-icon'
+                                        : ''
+                                ]">
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs md:text-sm text-gray-600">{{ item.time }}</p>
+                                    <p class="mt-1 md:mt-2 text-gray-600 text-xs md:text-sm">{{ item.activity }}</p>
+                                </div>
                             </li>
                         </ul>
                     </div>
-                    <div v-else class="text-sm text-gray-400 md:text-base">No inclusions listed.</div>
-                </div>
-                <!-- Itinerary (commented out as requested) -->
-                <!--
-                <div class="my-6 md:my-8">
-                    <div v-if="pkg.itinerary_items">
-                        <div class="mb-3 md:mb-4 font-semibold text-gray-900 text-base md:text-lg">Itinerary</div>
-                        <ul>
-                            <li v-for="(item, idx) in parseItinerary(pkg.itinerary_items)" :key="item.time + item.activity" class="relative flex items-baseline gap-4 md:gap-6 pb-4 md:pb-5">...</li>
-                        </ul>
+                    <div v-else class="flex flex-col items-center justify-center py-8 px-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+                        <div class="mb-3">
+                            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="text-sm font-medium text-gray-600 mb-1">No Itinerary Available</h3>
+                        <p class="text-xs text-gray-500 text-center max-w-xs">Detailed itinerary information will be provided after booking confirmation.</p>
                     </div>
-                    <div v-else class="text-gray-400 text-sm md:text-base">No itinerary available.</div>
                 </div>
-                -->
                 <!-- Accordion -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
@@ -448,35 +518,31 @@
 </template>
 
 <script setup lang="ts">
+
+
+import { Head } from '@inertiajs/vue3';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import { Head, router } from '@inertiajs/vue3';
-import axios from 'axios';
-import { computed, defineEmits, onMounted, ref, watch } from 'vue';
-import CategoryIcons from '../components/CategoryIcons.vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
+import { computed, onMounted, ref, watch} from 'vue';
+import { router } from '@inertiajs/vue3';
+import axios from 'axios';
+
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
-const galleryIndex = ref(0);
 const showFullDescription = ref(false);
-const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
-const emit = defineEmits(['package-type-selected']);
 
 // Use Vite env base URL for external API calls
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
-const selectPackageType = (tier: { pax: number }) => {
-    selectedTier.value = tier.pax;
-    emit('package-type-selected', tier);
-};
 
 const guestCounts = ref({
     adult: 0,
@@ -484,7 +550,6 @@ const guestCounts = ref({
     senior: 0,
 });
 
-const minGuests = 1;
 const maxGuests = computed(() => selectedTier.value || 1);
 
 const totalGuests = computed(() => guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
@@ -521,21 +586,8 @@ const availabilityStatusDisplay = computed(() => {
     return 'Please select a date.';
 });
 
-const availableDates = ref([
-    '2025-08-30',
-    '2025-08-31',
-    '2025-09-01',
-    '2025-09-02',
-    '2025-09-03',
-    '2025-09-04',
-    '2025-09-05',
-    '2025-09-06',
-    '2025-09-07',
-    '2025-09-08',
-    '2025-09-09',
-    '2025-09-10',
-]);
-const blackoutDates = ref(['2025-08-21']);
+const availableDates = ref<string[]>([]);
+const blackoutDates = ref<string[]>([]);
 const selectedDate = ref<string>('');
 
 const availabilityStatus = computed(() => {
@@ -578,7 +630,7 @@ async function fetchAvailableDates() {
         if (!res.ok) throw new Error('Failed to fetch available dates');
         const data = await res.json();
         availableDates.value = data.data || [];
-    } catch (e) {
+    } catch {
         availableDates.value = [];
     }
 }
@@ -590,16 +642,11 @@ async function fetchBlackoutDates() {
         if (!res.ok) throw new Error('Failed to fetch blackout dates');
         const data = await res.json();
         blackoutDates.value = data.data || [];
-    } catch (e) {
+        console.log('blackout dates', blackoutDates.value);
+    } catch {
         blackoutDates.value = [];
     }
 }
-
-// Call these on mount
-// onMounted(() => {
-//   fetchAvailableDates();
-//   fetchBlackoutDates();
-// });
 
 function validateDate() {
     if (!selectedDate.value) return;
@@ -617,7 +664,10 @@ function validateDate() {
 
 onMounted(() => {
     fetchUser();
+    fetchAvailableDates();
+    fetchBlackoutDates();
 });
+
 const user = ref(null);
 const isLoadingUser = ref(true);
 
@@ -642,19 +692,12 @@ const fetchUser = async () => {
     }
 };
 
-function handleSearch() {
-    if (searchQuery.value.trim()) {
-        alert('Searching for: ' + searchQuery.value);
-    }
-}
+
 
 function parsePricing(pricing: string) {
     if (!pricing) return [];
 
     try {
-        // Handle both regular JSON and escaped JSON strings
-        let cleanPricing = pricing;
-
         // If it's already a string with escaped quotes, parse it directly
         if (typeof pricing === 'string' && pricing.includes('\\"')) {
             const arr = JSON.parse(pricing);
@@ -669,13 +712,8 @@ function parsePricing(pricing: string) {
     }
     return [];
 }
-function parseItinerary(itinerary: string) {
-    try {
-        const items = JSON.parse(itinerary);
-        if (Array.isArray(items)) return items;
-    } catch {}
-    return [];
-}
+
+
 
 function getImageUrl(img: any) {
     if (!img) return '/images/logo_blue.png';
@@ -704,14 +742,7 @@ function getRecLowestPrice(pricingTiers: string | null | undefined) {
     return 0;
 }
 
-function prevImage() {
-    if (!pkg.value?.images?.length) return;
-    galleryIndex.value = (galleryIndex.value - 1 + pkg.value.images.length) % pkg.value.images.length;
-}
-function nextImage() {
-    if (!pkg.value?.images?.length) return;
-    galleryIndex.value = (galleryIndex.value + 1) % pkg.value.images.length;
-}
+
 
 const shortDescription = computed(() => {
     if (!pkg.value?.description) return '';
@@ -722,17 +753,12 @@ const isDescriptionLong = computed(() => {
 });
 
 const breadcrumbItems = computed(() => [
-    { title: 'Tour Packages', href: '/' },
+    { title: 'Tour Packages', href: '/tour-packages' },
     { title: pkg.value?.activity || 'Adventure', href: '#' },
     { title: pkg.value?.title || 'Package Details', href: '#' },
 ]);
 
-const tabs = [
-    { key: 'inclusions', label: 'Inclusions' },
-    { key: 'itinerary', label: 'Itinerary' },
-    { key: 'reviews', label: 'Ratings & Reviews' },
-];
-const activeTab = ref('inclusions');
+
 
 async function fetchRecommendations() {
     try {
@@ -748,29 +774,14 @@ async function fetchRecommendations() {
 // Package Selection state
 
 const quantity = ref<number>(1); // default 1 group
-const storedPricingTiers = ref<any[]>([]);
-
 const pricingTiers = computed(() => {
-    // Use stored pricing tiers if available, otherwise parse from pkg.value
-    if (storedPricingTiers.value.length > 0) {
-        return storedPricingTiers.value;
-    }
-
     if (!pkg.value) {
         console.log('pkg.value is null/undefined');
         return [];
     }
 
-    console.log('pkg.value keys:', Object.keys(pkg.value), 'pricing_tiers field:', pkg.value.pricing_tiers);
-
     const tiers = parsePricing(pkg.value.pricing_tiers || '[]');
     console.log('Pricing tiers parsed:', tiers, 'Raw data:', pkg.value.pricing_tiers, 'pkg.value exists:', !!pkg.value);
-
-    // Store the tiers for future use
-    if (tiers.length > 0) {
-        storedPricingTiers.value = tiers;
-    }
-
     return tiers;
 });
 
@@ -912,31 +923,11 @@ async function fetchPackageDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
         const data = await res.json();
-
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;
         }
-        // Fallback for missing fields
-        if (props.fallback) {
-            if (pkg.value && props.fallback) {
-                if (!pkg.value.itinerary_items && props.fallback.itinerary_items) {
-                    pkg.value.itinerary_items = props.fallback.itinerary_items;
-                }
-                if ((!pkg.value.included_items || !pkg.value.included_items.length) && props.fallback.included_items) {
-                    pkg.value.included_items = props.fallback.included_items;
-                }
-                if ((!pkg.value.inclusions || !pkg.value.inclusions.length) && props.fallback.inclusions) {
-                    pkg.value.inclusions = props.fallback.inclusions;
-                }
-                if (!pkg.value.average_rating && props.fallback.average_rating) {
-                    pkg.value.average_rating = props.fallback.average_rating;
-                }
-                if (!pkg.value.total_reviews && props.fallback.total_reviews) {
-                    pkg.value.total_reviews = props.fallback.total_reviews;
-                }
-            }
-        }
+        console.log('package details', pkg.value);
         // Pricing tiers will be handled by the watcher
         await fetchRecommendations();
         // Save to cache
