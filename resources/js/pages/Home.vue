@@ -70,8 +70,8 @@
         </section>
 
         <!-- Feature Cards -->
-        <section class="container mx-auto mt-4 flex max-w-6xl flex-col gap-3 px-4 md:mt-6 md:flex-row md:gap-4">
-            <!-- CWC Card -->
+         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+            <!-- CWC Card 
             <div
                 class="feature-card relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
                 style="aspect-ratio: 16/9"
@@ -91,7 +91,8 @@
                     />
                 </transition>
             </div>
-            <!-- Pili Grove Card -->
+            -->
+            <!-- Pili Grove Card 
             <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
                 <transition name="fade">
                     <img
@@ -108,6 +109,42 @@
                     />
                 </transition>
             </div>
+            -->
+            <div class="flex w-full">
+            <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
+            <p class="ml-auto mr-5">See All</p>
+            </div>
+            <div class="flex justify-between overflow-x-auto space-x-4 scrollbar-hide mt-4">
+            <div v-for="item in accomodation" :key="item.id" class="w-1/5 p-2 flex-shrink-0">
+                <Card class="flex flex-col h-full w-full">
+                <div class="bg-gray-500 w-full rounded-t-xl h-45">
+                    <div class="relative h-full w-full mx-3 overflow-hidden rounded-t-xl">
+                        <svg class="absolute bottom-0 left-0 p-1 text-sm" width="20" height="30" viewBox="0 0 44 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_663_22)">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M42.1563 31.0117C36.4192 46.3077 22.0648 59.0579 21.9996 58.9999C7.41009 46.0074 2.42933 32.7282 1.79355 30.9021C0.348138 27.5295 -0.240614 23.8481 0.0803361 20.1896C0.401286 16.531 1.62185 13.0103 3.63207 9.94461C5.64228 6.87892 8.37898 4.36458 11.5956 2.62815C14.8122 0.891706 18.4077 -0.0122788 22.058 -0.00236067C25.7083 0.00755752 29.2989 0.931067 32.5061 2.68496C35.7134 4.43885 38.4365 6.96802 40.4303 10.0446C42.424 13.1212 43.6256 16.6485 43.9269 20.3087C44.2283 23.9689 43.6197 27.6471 42.1563 31.0117ZM21.9996 11.9333C24.0049 11.9333 25.9653 12.5316 27.6327 13.6526C29.3001 14.7735 30.5997 16.3668 31.3672 18.2309C32.1346 20.095 32.3354 22.1462 31.9441 24.1252C31.5529 26.1041 30.5872 27.9218 29.1692 29.3486C27.7512 30.7753 25.9445 31.7469 23.9777 32.1405C22.0108 32.5342 19.9721 32.3321 18.1194 31.56C16.2666 30.7879 14.6831 29.4803 13.5689 27.8026C12.4548 26.125 11.8601 24.1526 11.8601 22.1349C11.8601 19.4293 12.9284 16.8344 14.8299 14.9213C16.7314 13.0081 19.3104 11.9333 21.9996 11.9333Z" fill="white"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_663_22">
+                            <rect width="44" height="59" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                        <p class="absolute bottom-0 left-0 py-1 mx-6 text-md text-white">CWC</p>
+                    </div>
+                    
+                </div>
+                <div class="flex flex-1 flex-col py-2">
+                    <div class="flex-1 mx-3 text-md">
+                        {{ item.title }}
+                    </div>
+                    <div class="flex items-center gap-1 px-3">
+                        From<p class="font-bold">₱{{ item.amount_per_pax.toLocaleString() }}</p>
+                    </div>
+                </div>
+                </Card>
+            </div>
+            </div>
+            
         </section>
 
         <!-- Tour Packages -->
@@ -373,12 +410,14 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import Card from '@/components/ui/card/Card.vue';
 import { Head, Link } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';
 import { onMounted, onUnmounted, ref } from 'vue';
 
 const packages = ref<any[]>([]);
+const accomodation = ref<any[]>([]);
 const loadingPackages = ref(true);
 const packagesError = ref('');
 
@@ -558,10 +597,70 @@ async function fetchPackages(page = 1, useCache = true) {
         loadingPackages.value = false;
     }
 }
-
+async function fetchAccomodationPackages(page = 1, useCache = true) {
+    loadingPackages.value = true;
+    packagesError.value = '';
+    // Try cache first
+    if (useCache) {
+        const cache = localStorage.getItem('packageList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                packages.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingPackages.value = false;
+                // Fetch fresh in background
+                fetchAccomodationPackages(page, false);
+                return;
+            }
+        }
+    }
+    try {
+        // const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
+        //     headers: {
+        //         Accept: 'application/json',
+        //     },
+        // });
+        const res = await fetch(`${API_BASE}/accommodation-packages?page=${page}`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch accomodation packages');
+        const data = await res.json();
+        accomodation.value = Array.isArray(data.data) ? data.data : data;
+        currentPage.value = data.current_page || 1;
+        lastPage.value = data.last_page || 1;
+        // Save to cache
+        localStorage.setItem(
+            'packageList',
+            JSON.stringify({
+                data: accomodation.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
+    } catch (e: any) {
+        packagesError.value = e.message || 'Error loading tour packages';
+        // Try cache as fallback
+        const cache = localStorage.getItem('packageList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            accomodation.value = parsed.data;
+            currentPage.value = parsed.currentPage;
+            lastPage.value = parsed.lastPage;
+        }
+    } finally {
+        loadingPackages.value = false;
+    }
+}
 onMounted(() => {
     fetchUser();
     fetchPackages();
+    fetchAccomodationPackages();
 });
 const user = ref(null);
 const isLoadingUser = ref(true);
