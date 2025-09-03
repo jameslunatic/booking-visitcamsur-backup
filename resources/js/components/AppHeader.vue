@@ -12,7 +12,7 @@ const isMobileMenuOpen = ref(false);
 const suggestions = ref<{ title: string; id: string }[]>([]);
 
 // Cart functionality
-const { getCartItemCount, getCartItems, getCartTotal } = useCart();
+const { getCartItemCount, getCartItems, getCartTotal, removeFromCart } = useCart();
 const cartItemCount = getCartItemCount;
 const cartItems = getCartItems;
 const cartTotal = getCartTotal;
@@ -151,6 +151,11 @@ function handleMouseLeave() {
             showCartPreview.value = false;
         }
     }, 100);
+}
+
+// Remove item from cart
+function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
+    removeFromCart(itemId, date, cartItemId);
 }
 </script>
 
@@ -293,7 +298,7 @@ function handleMouseLeave() {
                         <!-- Cart Preview Popup -->
                         <div
                             v-if="showCartPreview && cartItems.length > 0"
-                            class="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
+                            class="absolute right-0 top-full z-50 mt-2 w-96 rounded-lg border border-gray-200 bg-white shadow-lg"
                             @mouseenter="showCartPreview = true"
                             @mouseleave="showCartPreview = false"
                         >
@@ -304,48 +309,55 @@ function handleMouseLeave() {
                                 </div>
 
                                 <!-- Cart Items -->
-                                <div class="max-h-64 space-y-3 overflow-y-auto">
+                                <div class="max-h-80 space-y-2 overflow-y-auto pr-2">
                                     <div
                                         v-for="item in cartItems"
-                                        :key="`${item.id}-${item.date}`"
-                                        class="flex items-center gap-3 rounded-lg border border-gray-100 p-2"
+                                        :key="item.cartItemId || `${item.id}-${item.date}`"
+                                        class="flex items-center gap-3 rounded-lg border border-gray-100 p-3 hover:bg-gray-50 transition-colors"
                                     >
                                         <img
                                             :src="item.image"
                                             :alt="item.title"
-                                            class="h-12 w-12 rounded-lg object-cover"
+                                            class="h-14 w-14 rounded-lg object-cover flex-shrink-0"
                                             @error="(e) => (e.target as HTMLImageElement).src = '/images/logo_blue.png'"
                                         />
                                         <div class="flex-1 min-w-0">
-                                            <h4 class="text-xs font-medium text-gray-900 truncate">{{ item.title }}</h4>
+                                            <h4 class="text-sm font-medium text-gray-900 truncate">{{ item.title }}</h4>
                                             <p class="text-xs text-gray-500">
                                                 {{ item.date ? new Date(item.date).toLocaleDateString() : 'No date' }}
                                             </p>
                                             <p class="text-xs text-gray-500">
-                                                {{ item.pax }} pax • Qty: {{ item.quantity }}
+                                                Min of {{ item.pax }} pax • Qty: {{ item.quantity }}
                                             </p>
-                                        </div>
-                                        <div class="text-right">
-                                            <p class="text-xs font-semibold text-blue-600">
+                                            <p class="text-sm font-semibold text-blue-600">
                                                 ₱{{ (item.price * item.quantity).toLocaleString() }}
                                             </p>
                                         </div>
+                                        <button
+                                            @click="removeCartItem(item.id, item.date, item.cartItemId)"
+                                            class="flex-shrink-0 rounded-full p-1 text-gray-400 hover:bg-red-100 hover:text-red-600 transition-colors"
+                                            title="Remove from cart"
+                                        >
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
                                     </div>
                                 </div>
 
                                 <!-- Cart Total -->
-                                <div class="mt-3 border-t border-gray-200 pt-3">
+                                <div class="mt-4 border-t border-gray-200 pt-3">
                                     <div class="flex items-center justify-between">
                                         <span class="text-sm font-semibold text-gray-900">Total:</span>
-                                        <span class="text-sm font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
+                                        <span class="text-lg font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
                                     </div>
                                 </div>
 
-                                <!-- View Cart Button -->
-                                <div class="mt-3">
+                                <!-- Action Buttons -->
+                                <div class="mt-3 flex gap-2">
                                     <a
                                         :href="route('trip-cart')"
-                                        class="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                                        class="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
                                     >
                                         View Cart
                                     </a>

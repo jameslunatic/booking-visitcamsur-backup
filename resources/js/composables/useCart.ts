@@ -12,6 +12,7 @@ export interface CartItem {
     senior?: number;
     quantity: number;
     type: 'tour_package' | 'accommodation' | 'experience';
+    cartItemId?: string; // Unique identifier for each cart entry
 }
 
 const cartItems = ref<CartItem[]>([]);
@@ -42,20 +43,23 @@ watch(
 );
 
 export function useCart() {
-    const addToCart = (item: Omit<CartItem, 'quantity'>) => {
-        const existingItemIndex = cartItems.value.findIndex((cartItem) => cartItem.id === item.id && cartItem.date === item.date);
-
-        if (existingItemIndex !== -1) {
-            // Update existing item
-            cartItems.value[existingItemIndex].quantity += 1;
-        } else {
-            // Add new item
-            cartItems.value.push({ ...item, quantity: 1 });
-        }
+    const addToCart = (item: Omit<CartItem, 'quantity' | 'cartItemId'>) => {
+        // Always add as a separate entry instead of merging
+        const cartItemId = `${item.id}-${item.date || 'no-date'}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+        cartItems.value.push({ ...item, quantity: 1, cartItemId });
     };
 
-    const removeFromCart = (itemId: string, date?: string) => {
-        const index = cartItems.value.findIndex((item) => item.id === itemId && item.date === date);
+    const removeFromCart = (itemId: string, date?: string, cartItemId?: string) => {
+        let index = -1;
+
+        if (cartItemId) {
+            // Remove by unique cartItemId (preferred method)
+            index = cartItems.value.findIndex((item) => item.cartItemId === cartItemId);
+        } else {
+            // Fallback: remove by id and date (for backward compatibility)
+            index = cartItems.value.findIndex((item) => item.id === itemId && item.date === date);
+        }
+
         if (index !== -1) {
             cartItems.value.splice(index, 1);
         }

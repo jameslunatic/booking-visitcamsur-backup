@@ -1,6 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head :key="props.fallback.id" :title="props.fallback.title" />
+        <ToastContainer />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <!-- <CategoryIcons /> -->
 
@@ -123,7 +124,7 @@
                             :disabled="isInCart"
                             :class="[
                                 'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
-                                isInCart 
+                                isInCart
                                     ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
                                     : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
                             ]"
@@ -357,6 +358,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
@@ -364,6 +366,7 @@ import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -375,6 +378,7 @@ const cacheKey = `packageDetails_${props.id}`;
 
 // Cart functionality
 const { addToCart, getCartItems } = useCart();
+const { showSuccess } = useToast();
 
 // Check if package is already in cart
 const isInCart = computed(() => {
@@ -585,7 +589,7 @@ function addToTripCart() {
     };
 
     addToCart(cartItem);
-    alert(`Added "${pkg.value?.title || pkg.value?.name}" to your trip cart!`);
+    showSuccess(`"${pkg.value?.title || pkg.value?.name}" added to your trip cart!`, 'Added to Cart');
 }
 </script>
 

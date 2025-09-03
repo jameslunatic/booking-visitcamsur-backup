@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 
 defineOptions({
     name: 'TourPackages',
@@ -60,6 +62,7 @@ const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 
 
 // Cart functionality
 const { addToCart: addToCartComposable, getCartItems } = useCart();
+const { showSuccess } = useToast();
 
 const demoPackages = [
     {
@@ -263,13 +266,19 @@ const fetchUser = async () => {
 function addToCart(pkg: TourPackage) {
     console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
 
-    // Get the lowest price from pricing tiers
+    // Get the lowest price tier (not just price)
+    let lowestTier = null;
     let price = 0;
+    let pax = 1; // Default fallback
+
     if (pkg.pricing_tiers) {
         try {
             const tiers = typeof pkg.pricing_tiers === 'string' ? JSON.parse(pkg.pricing_tiers) : pkg.pricing_tiers;
             if (Array.isArray(tiers) && tiers.length > 0) {
-                price = Math.min(...tiers.map((t: any) => t.price));
+                // Find the tier with the lowest pax (smallest group size)
+                lowestTier = [...tiers].sort((a: any, b: any) => (a.pax ?? 0) - (b.pax ?? 0))[0];
+                price = lowestTier?.price || 0;
+                pax = lowestTier?.pax || 1;
             }
         } catch (e) {
             console.error('Failed to parse pricing tiers:', e);
@@ -296,7 +305,7 @@ function addToCart(pkg: TourPackage) {
         title: pkg.title || pkg.name || '',
         image: image,
         price: price,
-        pax: 1, // Default to 1, user can adjust later
+        pax: pax, // Use the actual lowest tier pax
         date: new Date().toISOString().slice(0, 10), // Today's date as default
         adult: 1, // Default to 1 adult
         child: 0,
@@ -305,7 +314,7 @@ function addToCart(pkg: TourPackage) {
     };
 
     addToCartComposable(cartItem);
-    alert(`Added "${pkg.title || pkg.name}" to your trip cart!`);
+    showSuccess(`"${pkg.title || pkg.name}" added to your trip cart!`, 'Added to Cart');
 }
 
 function bookNow(pkg: TourPackage) {
@@ -322,6 +331,7 @@ onMounted(() => {
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Tour Packages" />
+        <ToastContainer />
 
         <!-- Tour Packages -->
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
