@@ -14,6 +14,8 @@ defineProps<{
     canResetPassword: boolean;
 }>();
 
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
 const form = useForm({
     username: '',
     password: '',
@@ -26,12 +28,11 @@ const form = useForm({
 
 const showPassword = ref(false);
 const isLoading = ref(false);
-const user = ref<any>(null);
 const submit = async () => {
     isLoading.value = true;
 
     try {
-        const res = await axios.post(`https://www.visitcamsur.com/api/login`, {
+        const res = await axios.post(`${API_BASE}/login`, {
             username: form.username,
             password: form.password,
         });
@@ -51,28 +52,27 @@ const submit = async () => {
 };
 
 const loginWithGoogle = async () => {
-    // const res = await axios.get(`https://www.visitcamsur.com/api/google-auth`);
-};
-
-const getUser = async () => {
-    const res = await fetch(`https://www.visitcamsur.com/api/user`, {
-        headers: {
-            Accept: 'application/json',
-            Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
-    });
-    if (!res.ok) throw new Error('Failed to fetch user');
-    const data = await res.json();
-    user.value = data;
-    console.log(user.value);
+    // const res = await axios.get(`${API_BASE}/google-auth`);
 };
 
 const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;
 };
 
+async function redirectIfAuthenticated() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    try {
+        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        const res = await axios.get(`${API_BASE}/user`);
+        if (res && res.status === 200) {
+            window.location.href = '/';
+        }
+    } catch {}
+}
+
 onMounted(async () => {
-    await getUser();
+    redirectIfAuthenticated();
 });
 </script>
 

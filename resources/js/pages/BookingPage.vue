@@ -599,22 +599,26 @@ watch(() => bookingForm.value.sameAsAccount, (checked) => {
 });
 
 // --- API Calls ---
-async function fetchUser() {
-  const token = localStorage.getItem('token');
-  if (!token) {
-    isLoadingUser.value = false;
-    return;
-  }
-  axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-  try {
-    const res = await axios.get('https://www.visitcamsur.com/api/user');
-    user.value = res.data;
-  } catch (err) {
-    console.error('Invalid token or expired', err);
-  } finally {
-    isLoadingUser.value = false;
-  }
-}
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get('https://qa.admin.visitcamsur.com/api/user');
+        user.value = res.data;
+        console.log(user.value);
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    } finally {
+        isLoadingUser.value = false;
+    }
+};
 
 async function getPaymentMethodDetails(paymentCode: string) {
   try {

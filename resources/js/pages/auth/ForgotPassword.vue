@@ -6,13 +6,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle, Eye, EyeOff, ChevronLeft } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
 defineProps<{
     status?: string;
 }>();
-
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const form = useForm({
     email: '',
     otp: '',
@@ -34,7 +34,7 @@ const steps = [
 
 const sendOtp = async () => {
     try {
-        const response = await axios.post('https://admin.visitcamsur.com/api/forgot-password/send-otp', {
+        const response = await axios.post(`${API_BASE}/forgot-password/send-otp`, {
             email: form.email
         });
 
@@ -49,12 +49,17 @@ const sendOtp = async () => {
 
 const verifyOtp = async () => {
     try {
-        const response = await axios.post('https://admin.visitcamsur.com/api/forgot-password/verify-otp', {
+        const response = await axios.post(`${API_BASE}/forgot-password/verify-otp`, {
             email: form.email,
             otp: form.otp
         });
 
         if (response.status === 200) {
+            // Capture reset token from API response (if provided)
+            // so it can be sent in the reset-password request
+            if (response.data && (response.data.reset_token || response.data.token)) {
+                form.reset_token = response.data.reset_token ?? response.data.token;
+            }
             currentStep.value = 3;
         }
     } catch (error: any) {
@@ -65,7 +70,7 @@ const verifyOtp = async () => {
 
 const resetPassword = async () => {
     try {
-        const response = await axios.post('https://admin.visitcamsur.com/api/forgot-password/reset-password', {
+        const response = await axios.post(`${API_BASE}/forgot-password/reset-password`, {
             email: form.email,
             password: form.password,
             password_confirmation: form.password_confirmation,
@@ -107,6 +112,23 @@ const isStepValid = (step: number) => {
             return false;
     }
 };
+
+async function redirectIfAuthenticated() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    try {
+        const res = await axios.get(`${API_BASE}/user`, {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res && res.status === 200) {
+            window.location.href = '/';
+        }
+    } catch {}
+}
+
+onMounted(() => {
+    redirectIfAuthenticated();
+});
 </script>
 
 <template>
@@ -276,7 +298,7 @@ const isStepValid = (step: number) => {
                         </div>
 
                         <!-- Step 3: Reset Password -->
-                        <div v-if="currentStep === 3" class="space-y-6">
+                        <form v-if="currentStep === 3" class="space-y-6" @submit.prevent="resetPassword">
                             <div class="grid grid-cols-1 gap-6">
                                 <div class="space-y-2">
                                     <Label for="password" class="text-sm font-semibold text-gray-700">New Password</Label>
@@ -338,8 +360,7 @@ const isStepValid = (step: number) => {
                                     Back
                                 </Button>
                                 <Button
-                                    type="button"
-                                    @click="resetPassword"
+                                    type="submit"
                                     :disabled="!isStepValid(3)"
                                     class="flex-1 h-12 bg-blue-600 hover:bg-blue-700"
                                 >
@@ -348,7 +369,7 @@ const isStepValid = (step: number) => {
                                     <span v-else>Resetting...</span>
                                 </Button>
                             </div>
-                        </div>
+                        </form>
 
                         <!-- Back to Login Link -->
                         <div class="text-center mt-8 pt-6 border-t border-gray-100">

@@ -533,7 +533,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value);
     } catch (err) {

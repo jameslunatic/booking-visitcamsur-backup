@@ -6,7 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuIte
 import { watch } from 'vue';
 
 const page = usePage()
-
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
 const suggestions = ref<{ title: string, id: string }[]>([]);
@@ -78,7 +78,7 @@ watch(searchQuery, async (val) => {
 
     // fetch from api all objects to query
     try {
-        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages`, {
+        const res = await fetch(`${API_BASE}/tour-packages`, {
             headers: {
                 Accept: 'application/json',
             },

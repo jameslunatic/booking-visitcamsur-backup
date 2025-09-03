@@ -9,6 +9,7 @@ import { LoaderCircle, Eye, EyeOff, ChevronLeft, ChevronRight, CheckCircle } fro
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const form = useForm({
     email: '',
     username: '',
@@ -98,7 +99,21 @@ const isStepValid = (step: number) => {
     }
 };
 
+async function redirectIfAuthenticated() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    try {
+        const res = await axios.get(`${API_BASE}/user`, {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res && res.status === 200) {
+            window.location.href = '/';
+        }
+    } catch {}
+}
+
 onMounted(() => {
+    redirectIfAuthenticated();
     getCountries();
 });
 

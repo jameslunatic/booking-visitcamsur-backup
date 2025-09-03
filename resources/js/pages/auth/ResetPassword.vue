@@ -6,6 +6,8 @@ import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
+import axios from 'axios';
+import { onMounted } from 'vue';
 
 interface Props {
     token: string;
@@ -28,6 +30,24 @@ const submit = () => {
         },
     });
 };
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+async function redirectIfAuthenticated() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    try {
+        const res = await axios.get(`${API_BASE}/user`, {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res && res.status === 200) {
+            window.location.href = '/';
+        }
+    } catch {}
+}
+
+onMounted(() => {
+    redirectIfAuthenticated();
+});
 </script>
 
 <template>

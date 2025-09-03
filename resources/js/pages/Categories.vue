@@ -27,9 +27,10 @@ const props = defineProps<{
 }>();
 
 const categoryData = ref<any>(null);
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const loadCategory = async () => {
-    const res = await fetch(`https://admin.visitcamsur.com/api/articles`);
+    const res = await fetch(`${API_BASE}/articles`);
     categoryData.value = await res.json();
 }
 
@@ -79,7 +80,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value)
     } catch (err) {
