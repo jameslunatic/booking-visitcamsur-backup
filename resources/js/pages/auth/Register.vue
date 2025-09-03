@@ -39,7 +39,6 @@ const showPassword = ref(false);
 const showConfirmPassword = ref(false);
 const registrationSuccess = ref(false);
 const isSubmitting = ref(false);
-
 const steps = [
     { number: 1, title: 'Account Details', description: 'Basic account information' },
     { number: 2, title: 'Personal Info', description: 'Personal information' },
@@ -61,7 +60,7 @@ const prevStep = () => {
 
 const submit = () => {
     isSubmitting.value = true;
-    axios.post(`https://admin.visitcamsur.com/api/registration`, form).then((res) => {
+    axios.post(`${API_BASE}/registration`, form).then((res) => {
         if (res.status === 200) {
             registrationSuccess.value = true;
             isSubmitting.value = false;
@@ -118,25 +117,25 @@ onMounted(() => {
 });
 
 const getCountries = async () => {
-    const res = await axios.get(`https://admin.visitcamsur.com/api/places/countries`);
+    const res = await axios.get(`${API_BASE}/places/countries`);
     form.countries = res.data.data;
 };
 
 const getStates = async () => {
     const countryId = form.countries.find((country) => country.name === form.country)?.id;
-    const res = await axios.get(`https://admin.visitcamsur.com/api/places/provinces/${countryId}`);
+    const res = await axios.get(`${API_BASE}/places/provinces/${countryId}`);
     form.provinces = res.data.data;
 };
 
 const getCities = async () => {
     const provinceId = form.provinces.find((province) => province.name === form.state_province)?.id;
-    const res = await axios.get(`https://admin.visitcamsur.com/api/places/municipalities/${provinceId}`);
+    const res = await axios.get(`${API_BASE}/places/municipalities/${provinceId}`);
     form.cities = res.data.data;
 };
 
 const getBarangays = async () => {
     const cityId = form.cities.find((city) => city.name === form.city_municipality)?.id;
-    const res = await axios.get(`https://admin.visitcamsur.com/api/places/barangays/${cityId}`);
+    const res = await axios.get(`${API_BASE}/places/barangays/${cityId}`);
     form.barangays = res.data.data;
 };
 
