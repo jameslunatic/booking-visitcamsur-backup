@@ -167,18 +167,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
-import { defineProps, defineEmits } from 'vue';
-import { computed } from 'vue';
+// --- Imports ---
+import { ref, computed, onMounted, watch } from 'vue';
 
-const transactionId = computed(() => {
-  // Example: VCTOUR + random 6 uppercase letters
-  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
-  return `VCTOUR${rand}`;
-});
-
-
-
+// --- Props ---
 const props = defineProps<{
   showModal: boolean;
   packageName: string;
@@ -194,30 +186,26 @@ const props = defineProps<{
   pax: number;
   amount: number;
   selectedMode?: string;
-    step: number;
+  step: number;
   referenceNo: string;
-    paymentReference: string;
+  paymentReference: string;
 }>();
 
-function onImageError(event: Event) {
-  const target = event.target as HTMLImageElement;
-  if (target) target.src = '/images/logo_blue.png';
-}
-
+// --- Emits ---
 const emit = defineEmits(['close-modal', 'book-package']);
 
-function closeModal() {
-  emit('close-modal');
-}
-
-function bookPackage() {
-  emit('book-package');
-}
-
+// --- State ---
 const paymentMethods = ref<{ code: string; name: string }[]>([]);
 const selectedPaymentMethod = ref('');
 const selectedMode = ref(props.selectedMode || 'default');
-const step = ref(1);
+const step = ref(props.step || 1);
+
+// --- Computed ---
+const transactionId = computed(() => {
+  // Example: VCTOUR + random 6 uppercase letters
+  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `VCTOUR${rand}`;
+});
 
 const paymentLogo = computed(() => {
   const paymentMethod = paymentMethods.value.find((method) => method.code === selectedPaymentMethod.value);
@@ -233,23 +221,29 @@ const paymentLogo = computed(() => {
   }
 });
 
-const getPaymentMethods = async () => {
-  try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods?mode=${selectedMode.value}`);
-    const data = await response.json();
-    paymentMethods.value = data;
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-onMounted(() => {
-  getPaymentMethods();
-});
-
+// --- Watchers ---
 watch(selectedMode, () => {
   getPaymentMethods();
 });
+
+const paymentReference = ref(props.paymentReference);
+watch(() => props.paymentReference, (newVal) => {
+  paymentReference.value = newVal;
+});
+
+// --- Methods ---
+function onImageError(event: Event) {
+  const target = event.target as HTMLImageElement;
+  if (target) target.src = '/images/logo_blue.png';
+}
+
+function closeModal() {
+  emit('close-modal');
+}
+
+function bookPackage() {
+  emit('book-package');
+}
 
 function goNext() {
   step.value++;
@@ -259,17 +253,21 @@ function goBack() {
   step.value--;
 }
 
-const paymentReference = ref(props.paymentReference);
-watch(() => props.paymentReference, (newVal) => {
-  paymentReference.value = newVal;
-});
-async function confirmReceipt() {
-  if (!paymentReference.value) {
-    alert('Payment reference not found. Please complete payment first.');
-    return;
-  }
+async function getPaymentMethods() {
   try {
-    const response = await fetch(`https://admin.visitcamsur.com/api/payments/${paymentReference.value}/confirm`, {
+    const response = await fetch(`https://admin.visitcamsur.com/api/payment-methods?mode=${selectedMode.value}`);
+    const data = await response.json();
+    paymentMethods.value = data;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function confirmReceipt() {
+  try {
+    const apiUrl = `https://admin.visitcamsur.com/api/payments/${paymentReference.value}/confirm`;
+   
+    const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -289,13 +287,10 @@ async function confirmReceipt() {
   }
 }
 
-
-
-
-
 async function confirmPayment() {
   try {
     const response = await fetch(`https://admin.visitcamsur.com/api/bookings/${props.referenceNo}/payment-url`, {
+
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -322,6 +317,11 @@ async function confirmPayment() {
     alert('Payment confirmation failed.');
   }
 }
+
+// --- Lifecycle ---
+onMounted(() => {
+  getPaymentMethods();
+});
 </script>
 
 <style scoped>

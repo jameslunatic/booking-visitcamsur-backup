@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Package Selection - Visit CamSur" />
         <AppHeader :user="user" />
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
 
         <main class="flex-1">
             <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
@@ -382,6 +382,7 @@
                                                         :show-modal="showModal"
                                                             :step="modalStep"
                                                             :referenceNo="bookingReference"
+                                                            :bookingReference="bookingReference"
                                                             :paymentReference="paymentReference"
                                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
                                                         :package-price="totalPrice"
@@ -399,7 +400,7 @@
                                                         @close-modal="handleCloseModal"
                                                         @book-package="handleBookPackage"
                                                     />
-                                            </Teleport>             
+                                            </Teleport>
                         </div>
 
                         <div class="mb-4 text-xs text-gray-600 md:mb-6">
@@ -425,148 +426,188 @@
 </template>
 
 <script setup lang="ts">
-
-
+// --- Imports ---
+import { ref, computed, watch, onMounted, nextTick } from 'vue';
+import axios from 'axios';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import Modal  from '../components/Payment.vue';
-import { computed, onMounted, ref, watch, nextTick} from 'vue';
 import CategoryIcons from '../components/CategoryIcons.vue';
+import Modal from '../components/Payment.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import axios from 'axios';
-import { defineProps } from 'vue';
 
-const emit = defineEmits(['package-type-selected']);
+// --- Props ---
+const props = defineProps<{ id: string; fallback?: any }>();
 
-const selectPackageType = (tier: { pax: number; price: number; } | undefined) => {
-  if (tier) {
-    selectedTier.value = tier.pax
-    emit('package-type-selected', tier)
-  } else {
-        null
+// --- State: User, Package, Loading ---
+const user = ref<{
+  first_name?: string;
+  middle_name?: string;
+  last_name?: string;
+  email?: string;
+  mobile_no?: string;
+} | null>(null);
+
+const packageData = ref<any>(null);
+const loading = ref(true);
+
+// --- Booking Form State ---
+const bookingForm = ref({
+  bookDate: '',
+  packageType: 'Solo',
+  contactPerson: {
+    first_name: '',
+    middle_name: '',
+    last_name: '',
+    email: '',
+    mobile_no: '',
+    contactNo: '',
+    fullName: '',
+  },
+  guestDetails: {
+    fullName: '',
+    first_name: '',
+    middle_name: '',
+    last_name: '',
+    email: '',
+    mobile_no: '',
+  },
+  sameAsAccount: false,
+});
+
+// --- Payment State ---
+const showModal = ref(false);
+const modalStep = ref(1);
+const selectedPaymentMethodCode = ref('');
+const selectedPaymentMethod = ref<any>(null);
+const paymentReference = ref('');
+const bookingReference = ref('');
+const bookingId = ref<number | null>(null);
+const selectedMode = ref(''); // or set a default value, e.g. 'online'
+
+// --- Pricing & Guest State ---
+const pricingTiers = ref<any[]>([]);
+const selectedTier = ref<number>(1);
+const quantity = ref<number>(1);
+const guestCounts = ref({
+  adult: Number(getQueryParam('adult')) || 0,
+  child: Number(getQueryParam('child')) || 0,
+  senior: Number(getQueryParam('senior')) || 0,
+});
+const travelers = ref<Array<{ name: string; age: number | null }>>(
+  Array.from({ length: guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior }, () => ({ name: '', age: 0 }))
+);
+
+// --- Error State ---
+const contactErrors = ref({
+  first_name: '',
+  last_name: '',
+  email: '',
+  mobile_no: ''
+});
+
+// --- Refs for Inputs ---
+const firstNameInput = ref<HTMLInputElement | null>(null);
+const lastNameInput = ref<HTMLInputElement | null>(null);
+const emailInput = ref<HTMLInputElement | null>(null);
+const mobileNoInput = ref<HTMLInputElement | null>(null);
+
+// --- Computed Properties ---
+const bookingDate = computed(() => getQueryParam('date'));
+const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
+
+const packageTime = computed(() => {
+  if (
+    !packageData.value ||
+    !Array.isArray(packageData.value.itinerary_items) ||
+    packageData.value.itinerary_items.length === 0
+  ) {
+    return '6:00 AM - 6:00 PM';
   }
-}
+  const times = packageData.value.itinerary_items
+    .map((item: any) => item.time)
+    .filter(Boolean)
+    .sort((a: string, b: string) => {
+      const [aH, aM] = a.split(':').map(Number);
+      const [bH, bM] = b.split(':').map(Number);
+      return aH !== bH ? aH - bH : aM - bM;
+    });
+  if (times.length === 0) return '6:00 AM - 6:00 PM';
+  const format = (t: string) => {
+    const [h, m] = t.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const hour = h % 12 === 0 ? 12 : h % 12;
+    return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
+  };
+  return `${format(times[0])} - ${format(times[times.length - 1])}`;
+});
 
+const totalPrice = computed(() => {
+  const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
+  return tier ? tier.price * quantity.value : 0;
+});
 
-function selectPaymentMethod(code: string) {
-  selectedPaymentMethodCode.value = code;
-  // Optionally fetch details here if needed
-}
+const contactPersonFullName = computed(() => {
+  const c = bookingForm.value.contactPerson;
+  return [c.last_name, c.first_name, c.middle_name].filter(Boolean).join(', ');
+});
 
-
-// Get query parameters from packageDetails.vue
+// --- Utility Functions ---
 function getQueryParam(param: string) {
   const url = new URL(window.location.href);
   return url.searchParams.get(param) || '';
 }
-const bookingDate = computed(() => getQueryParam('date'));
-const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
-// const bookingType = computed(() => getQueryParam('booking_type') || 'day_tour');
-// const bookableType = computed(() => getQueryParam('bookable_type') || 'TourPackage');
-// const bookableId = computed(() => getQueryParam('id') || null);
-const guestCounts = ref({
-
-  adult: Number(getQueryParam('adult')) || 0,
-  child: Number(getQueryParam('child')) || 0,
-  senior: Number(getQueryParam('senior')) || 0
-});
-
-// Package selection
-const selectedTier = ref<number>(1); // or any default pax number
-const pricingTiers = ref<any[]>([]);
-
-const travelers = ref<Array<{ name: string; age: number | null }>>(
-    Array.from({ length: (guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior) }, () => ({ name: '', age: 0 }))
-);
-
-//         // TODO: GET TRAVELERS INFO FROM FORM
-//       travelers: [
-//         { name: bookingForm.value.guestDetails.fullName, age: 22 }, // Add age if available
-//         { name: bookingForm.value.guestDetails.fullName, age: 22 },
-//         // Add more travelers if needed
-//       ]
-//     },
-
-
-const props = defineProps<{ id: string; fallback?: any }>();
-const packageData = ref<any>(null);
-const loading = ref(true);
-const tiers = packageData.value ? parsePricing(packageData.value.pricing_tiers || '[]') : [];
-const quantity = ref<number>(1); // default 1 group
-
-
-const packageTime = computed(() => {
-    if (
-        !packageData.value ||
-        !Array.isArray(packageData.value.itinerary_items) ||
-        packageData.value.itinerary_items.length === 0
-    ) {
-        return '6:00 AM - 6:00 PM'; // fallback
-    }
-    // Extract all valid times
-    const times = packageData.value.itinerary_items
-        .map((item: any) => item.time)
-        .filter(Boolean)
-        .sort((a: string, b: string) => {
-            // Sort as times, not strings
-            const [aH, aM] = a.split(':').map(Number);
-            const [bH, bM] = b.split(':').map(Number);
-            return aH !== bH ? aH - bH : aM - bM;
-        });
-    if (times.length === 0) return '6:00 AM - 6:00 PM';
-    // Optionally format to AM/PM
-    const format = (t: string) => {
-        const [h, m] = t.split(':').map(Number);
-        const ampm = h >= 12 ? 'PM' : 'AM';
-        const hour = h % 12 === 0 ? 12 : h % 12;
-        return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
-    };
-    return `${format(times[0])} - ${format(times[times.length - 1])}`;
-});
-
 function parsePricing(pricing: string) {
-    try {
-        return JSON.parse(pricing);
-    } catch {
-        return [];
-    }
+  try { return JSON.parse(pricing); } catch { return []; }
+}
+function getImageUrl(img: any) {
+  if (!img) return '/images/logo_blue.png';
+  return img.url || '/images/logo_blue.png';
+}
+function onImageError(event: Event) {
+  const target = event.target as HTMLImageElement;
+  if (target) target.src = '/images/logo_blue.png';
+}
+function formatDate(dateString: string) {
+  if (!dateString) return 'Tuesday - 19 Sept 2025';
+  const date = new Date(dateString);
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+  return `${days[date.getDay()]} - ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+// --- Watchers ---
+watch(() => bookingForm.value.sameAsAccount, (checked) => {
+  if (checked && user.value) {
+    Object.assign(bookingForm.value.contactPerson, {
+      first_name: user.value.first_name || '',
+      middle_name: user.value.middle_name || '',
+      last_name: user.value.last_name || '',
+      email: user.value.email || '',
+      mobile_no: user.value.mobile_no || '',
+    });
+  } else {
+    Object.assign(bookingForm.value.contactPerson, {
+      first_name: '',
+      middle_name: '',
+      last_name: '',
+      email: '',
+      mobile_no: '',
+    });
+  }
+});
 
-
-  const   packageName = ref('Nalalata Falls Day Tour Package');
-    const packagePrice = ref(12300);
-    const handleBookPackage = () => {
-        // Handle booking logic here
-        console.log('Package booked:', packageName.value, packagePrice.value);
-        showModal.value = false; // Close the modal after booking
-    };
-
-
-
- const showModal = ref(false);
-
-
-function handleCloseModal() {
-  showModal.value = false;
-  selectedPaymentMethod.value = null;
+// --- API Calls ---
+async function fetchUser() {
+  const token = localStorage.getItem('token');
+  if (!token) return;
+  axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  try {
+    const res = await axios.get('https://www.visitcamsur.com/api/user');
+    user.value = res.data;
+  } catch (err) {
+    console.error('Invalid token or expired', err);
+  }
 }
-
-const selectedMode = ref('')
-const transactionId = computed(() => {
-  // Mock format: TXN-YYYYMMDD-XXXXXX
-  const date = new Date();
-  const pad = (n: number) => n.toString().padStart(2, '0');
-  const ymd = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
-  const rand = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
-  return `TXN-${ymd}-${rand}`;
-}); // Correct: use .value // Example transaction ID
-const selectedPaymentMethodCode = ref('');
-const selectedPaymentMethod = ref<any>(null);
-const paymentMethods = ref<{ code: string; name: string }[]>([]);
-
-// ...
-
 
 async function getPaymentMethodDetails(paymentCode: string) {
   try {
@@ -580,125 +621,10 @@ async function getPaymentMethodDetails(paymentCode: string) {
   }
 }
 
-// contact full name summary tour packages
-const contactPersonFullName = computed(() => {
-  const c = bookingForm.value.contactPerson;
-  return [c.last_name, c.first_name, c.middle_name].filter(Boolean).join(', ');
-});
-
-// Booking form data
-const bookingForm = ref({
-    bookDate: '',
-    packageType: 'Solo',
-    contactPerson: {
-        first_name: '',
-        middle_name: '',
-        last_name: '',
-        email: '',
-        mobile_no: '',
-         contactNo: '',
-    fullName: '',
-        
-    },
-    guestDetails: {
-        fullName: '',
-        first_name: '',
-        middle_name: '',
-        last_name: '',
-        email: '',
-        mobile_no: '',
-      
-    },
-    sameAsAccount: false,
-});
-
-onMounted(() => {
-    fetchUser();
-});
-
-//Update guest details when "Same As Account" is checked
-watch(
-  () => bookingForm.value.sameAsAccount,
-  (checked) => {
-    if (checked && user.value) {
-      bookingForm.value.contactPerson.first_name = user.value.first_name || '';
-      bookingForm.value.contactPerson.middle_name = user.value.middle_name || '';
-      bookingForm.value.contactPerson.last_name = user.value.last_name || '';
-      bookingForm.value.contactPerson.email = user.value.email || '';
-      bookingForm.value.contactPerson.mobile_no = user.value.mobile_no || '';
-    } else {
-      bookingForm.value.contactPerson.first_name = '';
-      bookingForm.value.contactPerson.middle_name = '';
-      bookingForm.value.contactPerson.last_name = '';
-      bookingForm.value.contactPerson.email = '';
-      bookingForm.value.contactPerson.mobile_no = '';
-    }
-  }
-);
-
-const user = ref<{
-  first_name?: string;
-  middle_name?: string;
-  last_name?: string;
-  email?: string;
-  mobile_no?: string;
-} | null>(null);
-
-
-const fetchUser = async () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
-    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-
-    try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
-        user.value = res.data;
-    } catch (err) {
-        console.error('Invalid token or expired', err);
-        // logout();
-    }
-};
-
-
-
-const totalPrice = computed(() => {
-    const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
-    if (!tier) return 0;
-    return tier.price * quantity.value;
-});
-
-function getImageUrl(img: any) {
-    if (!img) return '/images/logo_blue.png';
-    if (img.url) return img.url;
-    return '/images/logo_blue.png';
+// --- Booking & Payment Handlers ---
+function selectPaymentMethod(code: string) {
+  selectedPaymentMethodCode.value = code;
 }
-
-function onImageError(event: Event) {
-    const target = event.target as HTMLImageElement;
-    if (target) target.src = '/images/logo_blue.png';
-}
-
-function formatDate(dateString: string) {
-    if (!dateString) return 'Tuesday - 19 Sept 2025';
-    const date = new Date(dateString);
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
-    return `${days[date.getDay()]} - ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-}
-
-const contactErrors = ref({
-  first_name: '',
-  last_name: '',
-  email: '',
-  mobile_no: ''
-});
-
-const firstNameInput = ref<HTMLInputElement | null>(null);
-const lastNameInput = ref<HTMLInputElement | null>(null);
-const emailInput = ref<HTMLInputElement | null>(null);
-const mobileNoInput = ref<HTMLInputElement | null>(null);
-
 
 async function proceedToPayment() {
   // Reset errors
@@ -736,15 +662,15 @@ async function proceedToPayment() {
     contactErrors.value.mobile_no = 'Contact number is required.';
     if (!hasError) firstErrorField = 'mobileNoInput';
     hasError = true;
-} else if (!/^\d+$/.test(contact.mobile_no)) {
+  } else if (!/^\d+$/.test(contact.mobile_no)) {
     contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
     if (!hasError) firstErrorField = 'mobileNoInput';
     hasError = true;
-} else if (contact.mobile_no.length !== 11) {
+  } else if (contact.mobile_no.length !== 11) {
     contactErrors.value.mobile_no = 'Contact number must be exactly 11 digits.';
     if (!hasError) firstErrorField = 'mobileNoInput';
     hasError = true;
-}
+  }
 
   if (hasError) {
     await nextTick();
@@ -755,57 +681,14 @@ async function proceedToPayment() {
     return;
   }
 
-  // Validate payment method
   if (!selectedPaymentMethodCode.value) {
     alert('Please select a payment method');
     return;
   }
 
-  // Fetch payment method details if not already fetched
   await getPaymentMethodDetails(selectedPaymentMethodCode.value);
-
   showModal.value = true;
 }
-
-
-onMounted(async () => {
-    loading.value = true;
-    try {
-        // Fetch the package details by ID (detail endpoint)
-        const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}`, {
-            headers: { Accept: 'application/json' }
-        });
-        const data = await res.json();
-        packageData.value = data.data || data;
-        // Parse pricing_tiers (handle both array and string)
-        if (Array.isArray(packageData.value.pricing_tiers)) {
-            pricingTiers.value = packageData.value.pricing_tiers;
-        } else {
-            pricingTiers.value = parsePricing(packageData.value.pricing_tiers || '[]');
-        }
-        // Set selected tier from query param or default
-        selectedTier.value = pricingTiers.value.find(t => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
-        // Set book date from query param
-        bookingForm.value.bookDate = bookingDate.value;
-    } catch (error) {
-        // fallback if fetch fails
-        packageData.value = {
-            title: 'Nalalata Falls Day Tour Package',
-            category: 'Falls',
-            location: 'Bula, Camarines Sur',
-            images: [{ url: '/images/banners/CWC 1.png' }],
-            pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
-        };
-        pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
-        selectedTier.value = pricingTiers.value[0]?.pax || 1;
-    }
-    loading.value = false;
-});
-
-
-const paymentReference = ref('');
-const bookingReference = ref('');
-const modalStep = ref(1); // Add this if you use modal steps
 
 async function completeBooking() {
   const payload = {
@@ -841,8 +724,7 @@ async function completeBooking() {
     bookable_snapshot: packageData.value || {},
     selected_pricing_tier: selectedTier.value,
     customer_details: {
-        // TODO: GET TRAVELERS INFO FROM FORM
-        travelers: travelers.value
+      travelers: travelers.value
     },
     is_batch_booking: 0,
     group_contact_person: {
@@ -854,22 +736,59 @@ async function completeBooking() {
 
   try {
     const res = await axios.post('https://admin.visitcamsur.com/api/bookings', payload);
-    if (res.data?.data?.booking_reference) {
+    if (res.data?.data?.booking_reference && res.data?.data?.id) {
       bookingReference.value = res.data.data.booking_reference;
-      showModal.value = true;
+      bookingId.value = res.data.data.id;
       modalStep.value = 3;
- 
+      showModal.value = true;
     }
   } catch (err) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-
+    // handle error
   }
 }
 
 function handleProceedAndBook() {
-  proceedToPayment(); // Opens modal and validates
-  completeBooking();  // Sends booking payload
+  completeBooking();
+  proceedToPayment();
 }
+
+function handleCloseModal() {
+  showModal.value = false;
+  selectedPaymentMethod.value = null;
+}
+
+function handleBookPackage() {
+  showModal.value = false;
+}
+
+// --- Lifecycle ---
+onMounted(async () => {
+  loading.value = true;
+  await fetchUser();
+  try {
+    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}`, {
+      headers: { Accept: 'application/json' }
+    });
+    const data = await res.json();
+    packageData.value = data.data || data;
+    pricingTiers.value = Array.isArray(packageData.value.pricing_tiers)
+      ? packageData.value.pricing_tiers
+      : parsePricing(packageData.value.pricing_tiers || '[]');
+    selectedTier.value = pricingTiers.value.find(t => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
+    bookingForm.value.bookDate = bookingDate.value;
+  } catch (error) {
+    packageData.value = {
+      title: 'Nalalata Falls Day Tour Package',
+      category: 'Falls',
+      location: 'Bula, Camarines Sur',
+      images: [{ url: '/images/banners/CWC 1.png' }],
+      pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
+    };
+    pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
+    selectedTier.value = pricingTiers.value[0]?.pax || 1;
+  }
+  loading.value = false;
+});
 </script>
 
 <style scoped>

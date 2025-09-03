@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col bg-white">
         <Head :key="props.fallback.id" :title="props.fallback.title" />
         <AppHeader :user="user" />
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
 
         <main class="flex-1">
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
@@ -474,7 +474,7 @@
 <script setup lang="ts">
 
 
-import { Head, useForm } from '@inertiajs/vue3';    
+import { Head, useForm } from '@inertiajs/vue3';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -499,6 +499,8 @@ const emit = defineEmits(['package-type-selected']);
 
 
 
+// Use Vite env base URL for external API calls
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 
 const selectPackageType = (tier: { pax: number }) => {
@@ -599,7 +601,7 @@ const availabilityDotClass = computed(() => {
 // Fetch available dates
 async function fetchAvailableDates() {
   try {
-    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/dates`);
+    const res = await fetch(`${API_BASE}/tour-packages/${props.id}/availability/dates`);
     if (!res.ok) throw new Error('Failed to fetch available dates');
     const data = await res.json();
     availableDates.value = data.data || [];
@@ -611,7 +613,7 @@ async function fetchAvailableDates() {
 // Fetch blackout dates
 async function fetchBlackoutDates() {
   try {
-    const res = await fetch(`https://admin.visitcamsur.com/api/tour-packages/${props.id}/availability/blackout-dates`);
+    const res = await fetch(`${API_BASE}/tour-packages/${props.id}/availability/blackout-dates`);
     if (!res.ok) throw new Error('Failed to fetch blackout dates');
     const data = await res.json();
     blackoutDates.value = data.data || [];
@@ -652,7 +654,7 @@ const fetchUser = async () => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user');
+        const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value)
     } catch (err) {
@@ -674,17 +676,17 @@ function handleSearch() {
 
 function parsePricing(pricing: string) {
     if (!pricing) return [];
-    
+
     try {
         // Handle both regular JSON and escaped JSON strings
         let cleanPricing = pricing;
-        
+
         // If it's already a string with escaped quotes, parse it directly
         if (typeof pricing === 'string' && pricing.includes('\\"')) {
             const arr = JSON.parse(pricing);
             if (Array.isArray(arr)) return arr;
         }
-        
+
         // If it's a regular JSON string
         const arr = JSON.parse(pricing);
         if (Array.isArray(arr)) return arr;
@@ -760,7 +762,7 @@ const activeTab = ref('inclusions');
 
 async function fetchRecommendations() {
     try {
-        const res = await fetch('https://www.visitcamsur.com/api/tour-packages', { headers: { Accept: 'application/json' } });
+        const res = await fetch(`${API_BASE}/tour-packages`, { headers: { Accept: 'application/json' } });
         if (!res.ok) return;
         const data = await res.json();
         let recs = Array.isArray(data.data) ? data.data : data;
@@ -779,22 +781,22 @@ const pricingTiers = computed(() => {
     if (storedPricingTiers.value.length > 0) {
         return storedPricingTiers.value;
     }
-    
+
     if (!pkg.value) {
         console.log('pkg.value is null/undefined');
         return [];
     }
-    
+
     console.log('pkg.value keys:', Object.keys(pkg.value), 'pricing_tiers field:', pkg.value.pricing_tiers);
-    
+
     const tiers = parsePricing(pkg.value.pricing_tiers || '[]');
     console.log('Pricing tiers parsed:', tiers, 'Raw data:', pkg.value.pricing_tiers, 'pkg.value exists:', !!pkg.value);
-    
+
     // Store the tiers for future use
     if (tiers.length > 0) {
         storedPricingTiers.value = tiers;
     }
-    
+
     return tiers;
 });
 
@@ -918,12 +920,12 @@ onMounted(async () => {
 
 async function fetchPackageDetails(updateCache = true) {
     try {
-        const res = await fetch(`https://www.visitcamsur.com/api/tour-packages/${props.id}`, {
+        const res = await fetch(`${API_BASE}/tour-packages/${props.id}`, {
             headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
         const data = await res.json();
-        
+
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;

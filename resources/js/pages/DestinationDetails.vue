@@ -1,7 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <AppHeader :user="user"/>
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
         <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
         <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
         <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
@@ -99,7 +99,7 @@
             <!-- Two Column: Destination Information (left) & Opening Hours (right) -->
             <div class="my-6 md:my-8">
                 <div class="flex flex-col md:flex-row gap-6">
-                    <!-- 
+                    <!--
                     Destination Information Section (Left) -->
                     <div class="flex-1 rounded-lg md:rounded-xl bg-white p-6 shadow">
                         <div class="font-semibold text-gray-900 text-2xl mb-3">Destination Information</div>
@@ -199,7 +199,7 @@
             </div>
 
             <!-- Comments Section For Destination-->
-            <Comments :id="pkg.id" :type="'destination'" />
+            <Comments :id="pkg.id" :type="'destination'" :user="user ?? undefined" />
         </div>
         <AppFooter />
     </div>
@@ -347,7 +347,7 @@ async function fetchDestinationDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch destination details');
         const data = await res.json();
-        
+
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;

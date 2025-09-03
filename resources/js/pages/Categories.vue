@@ -60,7 +60,7 @@ const breadcrumbItems = computed(() => [
 ])
 
 onMounted(() => {
-    loadCategory(); 
+    loadCategory();
     fetchUser();
 }
 );
@@ -88,15 +88,15 @@ const fetchUser = async () => {
 <template>
   <div class="flex min-h-screen flex-col bg-white">
     <AppHeader :user="user"/>
-    <CategoryIcons />
-    <div 
-    v-if="props.slug === 'foods' 
+    <!-- <CategoryIcons /> -->
+    <div
+    v-if="props.slug === 'foods'
           || props.slug === 'lake'
           || props.slug === 'islands'
           || props.slug === 'beaches'
           || props.slug === 'waterfalls'
           || props.slug === 'mountains'
-          || props.slug === 'hotspring'" 
+          || props.slug === 'hotspring'"
     class="container mx-auto max-w-6xl ">
       <Breadcrumbs :breadcrumbs="breadcrumbItems" class="flex min-w-screen ml-4 mt-5" />
     </div>
@@ -104,20 +104,20 @@ const fetchUser = async () => {
       <Breadcrumbs :breadcrumbs="wtdBreadcrumbs" class="flex min-w-screen ml-4 mt-5" />
     </div>
     <component :is="props.slug === 'experiences' ? Experiences
-               : props.slug === 'what-to-do' ? WhatToDo 
+               : props.slug === 'what-to-do' ? WhatToDo
                : props.slug === 'tour-package' ? TourPackages
                : props.slug === 'destination' ? Destinations
                : props.slug === 'hotels' ? Hotels
-               : props.slug === 'foods' ? Foods 
-               : props.slug === 'lake' ? Lake 
+               : props.slug === 'foods' ? Foods
+               : props.slug === 'lake' ? Lake
                : props.slug === 'islands' ? Islands
                : props.slug === 'beaches' ? Beaches
                : props.slug === 'waterfalls' ? Waterfalls
                : props.slug === 'mountains' ? Mountains
                : props.slug === 'hotspring' ? Hotspring
                : props.slug === 'more' ? More
-               : null" 
-               
+               : null"
+
                :category-data="categoryData"/>
       <!-- Display your category-specific content here -->
 
