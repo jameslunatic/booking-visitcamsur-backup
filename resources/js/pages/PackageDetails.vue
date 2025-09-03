@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col bg-white">
         <Head :key="props.fallback.id" :title="props.fallback.title" />
         <AppHeader :user="user" />
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
 
         <main class="flex-1">
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
@@ -474,7 +474,7 @@
 <script setup lang="ts">
 
 
-import { Head, useForm } from '@inertiajs/vue3';    
+import { Head, useForm } from '@inertiajs/vue3';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -674,17 +674,17 @@ function handleSearch() {
 
 function parsePricing(pricing: string) {
     if (!pricing) return [];
-    
+
     try {
         // Handle both regular JSON and escaped JSON strings
         let cleanPricing = pricing;
-        
+
         // If it's already a string with escaped quotes, parse it directly
         if (typeof pricing === 'string' && pricing.includes('\\"')) {
             const arr = JSON.parse(pricing);
             if (Array.isArray(arr)) return arr;
         }
-        
+
         // If it's a regular JSON string
         const arr = JSON.parse(pricing);
         if (Array.isArray(arr)) return arr;
@@ -779,22 +779,22 @@ const pricingTiers = computed(() => {
     if (storedPricingTiers.value.length > 0) {
         return storedPricingTiers.value;
     }
-    
+
     if (!pkg.value) {
         console.log('pkg.value is null/undefined');
         return [];
     }
-    
+
     console.log('pkg.value keys:', Object.keys(pkg.value), 'pricing_tiers field:', pkg.value.pricing_tiers);
-    
+
     const tiers = parsePricing(pkg.value.pricing_tiers || '[]');
     console.log('Pricing tiers parsed:', tiers, 'Raw data:', pkg.value.pricing_tiers, 'pkg.value exists:', !!pkg.value);
-    
+
     // Store the tiers for future use
     if (tiers.length > 0) {
         storedPricingTiers.value = tiers;
     }
-    
+
     return tiers;
 });
 
@@ -923,7 +923,7 @@ async function fetchPackageDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
         const data = await res.json();
-        
+
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;

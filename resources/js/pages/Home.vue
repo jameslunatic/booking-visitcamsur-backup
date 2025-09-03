@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Visit CamSur" />
         <AppHeader :user="user" />
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
 
         <!-- Hero Banner -->
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">

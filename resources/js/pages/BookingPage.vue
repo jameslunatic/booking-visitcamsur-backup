@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Package Selection - Visit CamSur" />
         <AppHeader :user="user" />
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
 
         <main class="flex-1">
             <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
@@ -400,7 +400,7 @@
                                                         @close-modal="handleCloseModal"
                                                         @book-package="handleBookPackage"
                                                     />
-                                            </Teleport>             
+                                            </Teleport>
                         </div>
 
                         <div class="mb-4 text-xs text-gray-600 md:mb-6">

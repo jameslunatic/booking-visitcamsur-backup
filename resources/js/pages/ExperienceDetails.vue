@@ -1,7 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <AppHeader :user="user"/>
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
         <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
         <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
         <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
@@ -10,7 +10,7 @@
 
             <!-- Title -->
             <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                 <!-- Main Article (2/3 width) -->
                 <div class="md:col-span-2">
@@ -181,7 +181,7 @@ async function fetchExperienceDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch experience details');
         const data = await res.json();
-        
+
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;
