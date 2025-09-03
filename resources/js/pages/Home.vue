@@ -170,7 +170,7 @@
                 <h2 class="text-lg font-bold text-black  md:text-xl">Accomodation Packages</h2>
                 <p class="text-gray-500">Comfortable stays for your CamSur Adventure</p>
                 </div>
-                <p class="ml-auto mr-5">See All</p>
+                <p class="ml-auto mr-5"><Link href="/accomodations">See All</Link></p>
             </div>
             <div class="relative mt-3">
                 <button
