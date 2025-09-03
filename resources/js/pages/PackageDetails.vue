@@ -1,6 +1,7 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head :key="props.fallback.id" :title="props.fallback.title" />
+        <ToastContainer />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <!-- <CategoryIcons /> -->
 
@@ -120,9 +121,21 @@
                     <div class="flex flex-col gap-3 sm:flex-row">
                         <button
                             @click="addToTripCart"
-                            class="flex-1 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                            :disabled="isInCart"
+                            :class="[
+                                'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
+                                isInCart
+                                    ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
+                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                            ]"
                         >
-                            Add to Trip Cart
+                            <span v-if="isInCart" class="flex items-center justify-center gap-2">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Added to Cart
+                            </span>
+                            <span v-else>Add to Trip Cart</span>
                         </button>
                         <button
                             @click="navigateToBooking"
@@ -345,6 +358,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
@@ -352,6 +366,7 @@ import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -362,7 +377,14 @@ const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 
 // Cart functionality
-const { addToCart } = useCart();
+const { addToCart, getCartItems } = useCart();
+const { showSuccess } = useToast();
+
+// Check if package is already in cart
+const isInCart = computed(() => {
+    const cartItems = getCartItems.value;
+    return cartItems.some(item => item.id === pkg.value?.id?.toString());
+});
 
 // Use Vite env base URL for external API calls
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -567,7 +589,7 @@ function addToTripCart() {
     };
 
     addToCart(cartItem);
-    alert(`Added "${pkg.value?.title || pkg.value?.name}" to your trip cart!`);
+    showSuccess(`"${pkg.value?.title || pkg.value?.name}" added to your trip cart!`, 'Added to Cart');
 }
 </script>
 

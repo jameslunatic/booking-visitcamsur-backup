@@ -94,7 +94,7 @@
         </section>
 
         <!-- Feature Cards -->
-         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
             <!-- CWC Card
             <div
                 class="feature-card relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
@@ -800,7 +800,6 @@ const bannerImages = [
 // const piliGroveIndex = ref(0);
 // let cwcInterval: any = null;
 // let piliGroveInterval: any = null;
-
 const bannerIndex = ref(0);
 let bannerInterval: any = null;
 const transitionName = ref("slide");
@@ -812,7 +811,6 @@ onMounted(() => {
     // piliGroveInterval = setInterval(() => {
     //     piliGroveIndex.value = (piliGroveIndex.value + 1) % piliGroveImages.length;
     // }, 7000); // 7 seconds
-
 
     bannerInterval = setInterval(() => {
         if (bannerIndex.value === bannerImages.length - 1) {
@@ -843,7 +841,6 @@ onUnmounted(() => {
     opacity: 0;
 } */
 
-
 /* -------- Forward (normal slide) -------- */
 .slide-enter-active,
 .slide-leave-active {
@@ -871,7 +868,6 @@ onUnmounted(() => {
   transform: translateX(-100%);
   opacity: 0.5;
 }
-
 
 .feature-card {
     position: relative;

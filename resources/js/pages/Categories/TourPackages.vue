@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 
 defineOptions({
     name: 'TourPackages',
@@ -59,7 +61,8 @@ const isLoadingUser = ref(true);
 const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 'rating-asc'>('recommended');
 
 // Cart functionality
-const { addToCart: addToCartComposable } = useCart();
+const { addToCart: addToCartComposable, getCartItems } = useCart();
+const { showSuccess } = useToast();
 
 const demoPackages = [
     {
@@ -146,6 +149,11 @@ function getFirstPromoTag(pkg: any) {
         return pkg.promo_tags[0];
     }
     return null;
+}
+
+function isPackageInCart(pkg: TourPackage): boolean {
+    const cartItems = getCartItems.value;
+    return cartItems.some(item => item.id === pkg.id.toString());
 }
 
 function packagePrice(pkg: TourPackage): number {
@@ -258,13 +266,19 @@ const fetchUser = async () => {
 function addToCart(pkg: TourPackage) {
     console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
 
-    // Get the lowest price from pricing tiers
+    // Get the lowest price tier (not just price)
+    let lowestTier = null;
     let price = 0;
+    let pax = 1; // Default fallback
+
     if (pkg.pricing_tiers) {
         try {
             const tiers = typeof pkg.pricing_tiers === 'string' ? JSON.parse(pkg.pricing_tiers) : pkg.pricing_tiers;
             if (Array.isArray(tiers) && tiers.length > 0) {
-                price = Math.min(...tiers.map((t: any) => t.price));
+                // Find the tier with the lowest pax (smallest group size)
+                lowestTier = [...tiers].sort((a: any, b: any) => (a.pax ?? 0) - (b.pax ?? 0))[0];
+                price = lowestTier?.price || 0;
+                pax = lowestTier?.pax || 1;
             }
         } catch (e) {
             console.error('Failed to parse pricing tiers:', e);
@@ -291,7 +305,7 @@ function addToCart(pkg: TourPackage) {
         title: pkg.title || pkg.name || '',
         image: image,
         price: price,
-        pax: 1, // Default to 1, user can adjust later
+        pax: pax, // Use the actual lowest tier pax
         date: new Date().toISOString().slice(0, 10), // Today's date as default
         adult: 1, // Default to 1 adult
         child: 0,
@@ -300,7 +314,7 @@ function addToCart(pkg: TourPackage) {
     };
 
     addToCartComposable(cartItem);
-    alert(`Added "${pkg.title || pkg.name}" to your trip cart!`);
+    showSuccess(`"${pkg.title || pkg.name}" added to your trip cart!`, 'Added to Cart');
 }
 
 function bookNow(pkg: TourPackage) {
@@ -317,6 +331,7 @@ onMounted(() => {
 <template>
     <div class="flex min-h-screen flex-col bg-white">
         <Head title="Tour Packages" />
+        <ToastContainer />
 
         <!-- Tour Packages -->
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
@@ -542,9 +557,21 @@ onMounted(() => {
                             <div class="mt-3 flex gap-2">
                                 <button
                                     @click.stop.prevent="addToCart(pkg)"
-                                    class="flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                                    :disabled="isPackageInCart(pkg)"
+                                    :class="[
+                                        'flex-1 cursor-pointer px-3 py-2 text-xs font-semibold transition-colors rounded-lg',
+                                        isPackageInCart(pkg)
+                                            ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
+                                            : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                                    ]"
                                 >
-                                    Add to Trip Cart
+                                    <span v-if="isPackageInCart(pkg)" class="flex items-center justify-center gap-1">
+                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        Added to Cart
+                                    </span>
+                                    <span v-else>Add to Trip Cart</span>
                                 </button>
                                 <button
                                     @click.stop.prevent="bookNow(pkg)"
