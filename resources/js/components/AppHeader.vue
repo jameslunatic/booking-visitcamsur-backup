@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import { ref, watch } from 'vue';
@@ -9,6 +10,10 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
 const suggestions = ref<{ title: string; id: string }[]>([]);
+
+// Cart functionality
+const { getCartItemCount } = useCart();
+const cartItemCount = getCartItemCount;
 
 // Track selected suggestion index for keyboard navigation
 const selectedSuggestionIndex = ref(-1);
@@ -196,11 +201,21 @@ function toggleMobileMenu() {
                     <div class="h-4 w-20 animate-pulse rounded bg-gray-200"></div>
                 </div>
 
-                <!-- Authenticated User -->
-                <div v-else-if="props.user" class="flex items-center gap-4 space-x-4">
-                    <a href="#" class="transition-colors hover:text-blue-600">
+                <!-- Cart Button - Visible for all users -->
+                <div class="flex items-center gap-4 space-x-4">
+                    <a :href="route('trip-cart')" class="relative transition-colors hover:text-blue-600">
                         <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
+                        <span
+                            v-if="cartItemCount > 0"
+                            class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                        >
+                            {{ cartItemCount > 99 ? '99+' : cartItemCount }}
+                        </span>
                     </a>
+                </div>
+
+                <!-- Authenticated User -->
+                <div v-if="props.user" class="flex items-center gap-4 space-x-4">
                     <DropdownMenu>
                         <DropdownMenuTrigger class="flex cursor-pointer items-center gap-2 transition-colors hover:text-blue-600">
                             <div class="flex items-center gap-2">
@@ -317,10 +332,16 @@ function toggleMobileMenu() {
             <nav class="space-y-4 p-4">
                 <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Packages</a>
                 <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Activities</a>
-                <div class="flex items-center gap-2 py-2">
+                <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
-                    <span class="text-gray-700">Cart</span>
-                </div>
+                    <span>Cart</span>
+                    <span
+                        v-if="cartItemCount > 0"
+                        class="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                    >
+                        {{ cartItemCount > 99 ? '99+' : cartItemCount }}
+                    </span>
+                </a>
                 <!-- Mobile Loading State -->
                 <div v-if="props.isLoading" class="space-y-2">
                     <div class="flex items-center gap-3 border-b border-gray-100 py-2">

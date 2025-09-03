@@ -204,9 +204,10 @@
                     <!-- Action Buttons -->
                     <div class="mt-4 flex flex-col gap-3 sm:flex-row">
                         <button
+                            @click="addToTripCart"
                             class="flex-1 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
                         >
-                            Add to cart
+                            Add to Trip Cart
                         </button>
                         <button
                             @click="navigateToBooking"
@@ -244,10 +245,8 @@
                         </span>
                     </div>
                     <!-- Age Selection -->
-                    <div class="mb-2 mt-6 text-sm text-gray-700">
-                        <h2 class="text-lg md:text-xl font-bold text-black-700 tracking-tight mb-1 md:my-2">
-                            Age Selection
-                        </h2>
+                    <div class="mt-6 mb-2 text-sm text-gray-700">
+                        <h2 class="text-black-700 mb-1 text-lg font-bold tracking-tight md:my-2 md:text-xl">Age Selection</h2>
                         Selected:
                         <span class="font-bold text-blue-700">
                             {{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}
@@ -330,102 +329,122 @@
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="pkg && pkg.inclusions">
-                        <div class="mb-3 md:mb-4 flex items-center gap-2">
-                            <span class="font-semibold text-gray-900 text-base md:text-lg">Package Includes</span>
+                        <div class="mb-3 flex items-center gap-2 md:mb-4">
+                            <span class="text-base font-semibold text-gray-900 md:text-lg">Package Includes</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
                             <div
                                 v-for="inc in pkg.inclusions ?? []"
                                 :key="inc.id"
-                                class="flex items-center gap-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg px-4 py-3 border border-blue-100 hover:border-blue-200 transition-colors"
+                                class="flex items-center gap-3 rounded-lg border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 transition-colors hover:border-blue-200"
                             >
                                 <div class="flex-shrink-0">
-                                    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
-                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500">
+                                        <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                         </svg>
                                     </div>
                                 </div>
-                                <span class="font-medium text-gray-800 text-sm md:text-base">{{ inc.title }}</span>
+                                <span class="text-sm font-medium text-gray-800 md:text-base">{{ inc.title }}</span>
                             </div>
                         </div>
                     </div>
-                    <div v-else class="flex flex-col items-center justify-center py-8 px-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+                    <div
+                        v-else
+                        class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
+                    >
                         <div class="mb-3">
-                            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
                             </svg>
                         </div>
-                        <h3 class="text-sm font-medium text-gray-600 mb-1">No Inclusions Listed</h3>
-                        <p class="text-xs text-gray-500 text-center max-w-xs">Package inclusions and details will be provided upon booking confirmation.</p>
+                        <h3 class="mb-1 text-sm font-medium text-gray-600">No Inclusions Listed</h3>
+                        <p class="max-w-xs text-center text-xs text-gray-500">
+                            Package inclusions and details will be provided upon booking confirmation.
+                        </p>
                     </div>
                 </div>
                 <!-- Itinerary -->
                 <div class="my-6 md:my-8">
                     <div v-if="pkg.itinerary_items && pkg.itinerary_items.length">
-                        <div class="mb-3 md:mb-4 font-semibold text-gray-900 text-base md:text-lg">Itinerary</div>
+                        <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Itinerary</div>
                         <ul>
                             <li
                                 v-for="item in pkg.itinerary_items"
                                 :key="item.time + item.activity"
-                                class="relative flex items-baseline gap-4 md:gap-6 pb-4 md:pb-5"
+                                class="relative flex items-baseline gap-4 pb-4 md:gap-6 md:pb-5"
                             >
                                 <div
                                     :class="[
                                         'relative',
                                         item !== pkg.itinerary_items.length - 1
-                                            ? 'before:absolute before:left-[5.5px] top-[40px] right-[-12px] before:h-full before:w-[1px] before:bg-gray-400'
-                                            : ''
+                                            ? 'top-[40px] right-[-12px] before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
+                                            : '',
                                     ]"
                                 >
                                     <br />
                                 </div>
-                                <div :class="[
-                                    'relative',
-                                    item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
-                                        ? 'custom-activity-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('assembly') || item.activity.toLowerCase().includes('arrival') || item.activity.toLowerCase().includes('cwc')
-                                        ? 'custom-assembly-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
-                                        ? 'custom-eat-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('departure') || item.activity.toLowerCase().includes('travel') || item.activity.toLowerCase().includes('return') || item.activity.toLowerCase().includes('pack')
-                                        ? 'custom-departure-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('wakeboarding')
-                                        ? 'custom-wakeboard-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
-                                        ? 'custom-picture-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
-                                        ? 'custom-trekking-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('snorkeling')
-                                        ? 'custom-diving-icon'
-                                        : '',
-                                    item.activity.toLowerCase().includes('pot making')
-                                        ? 'custom-potmaking-icon'
-                                        : ''
-                                ]">
-                                </div>
+                                <div
+                                    :class="[
+                                        'relative',
+                                        item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
+                                            ? 'custom-activity-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('assembly') ||
+                                        item.activity.toLowerCase().includes('arrival') ||
+                                        item.activity.toLowerCase().includes('cwc')
+                                            ? 'custom-assembly-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
+                                            ? 'custom-eat-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('departure') ||
+                                        item.activity.toLowerCase().includes('travel') ||
+                                        item.activity.toLowerCase().includes('return') ||
+                                        item.activity.toLowerCase().includes('pack')
+                                            ? 'custom-departure-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('wakeboarding') ? 'custom-wakeboard-icon' : '',
+                                        item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
+                                            ? 'custom-picture-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
+                                            ? 'custom-trekking-icon'
+                                            : '',
+                                        item.activity.toLowerCase().includes('snorkeling') ? 'custom-diving-icon' : '',
+                                        item.activity.toLowerCase().includes('pot making') ? 'custom-potmaking-icon' : '',
+                                    ]"
+                                ></div>
                                 <div class="flex-1">
-                                    <p class="text-xs md:text-sm text-gray-600">{{ item.time }}</p>
-                                    <p class="mt-1 md:mt-2 text-gray-600 text-xs md:text-sm">{{ item.activity }}</p>
+                                    <p class="text-xs text-gray-600 md:text-sm">{{ item.time }}</p>
+                                    <p class="mt-1 text-xs text-gray-600 md:mt-2 md:text-sm">{{ item.activity }}</p>
                                 </div>
                             </li>
                         </ul>
                     </div>
-                    <div v-else class="flex flex-col items-center justify-center py-8 px-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+                    <div
+                        v-else
+                        class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
+                    >
                         <div class="mb-3">
-                            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                />
                             </svg>
                         </div>
-                        <h3 class="text-sm font-medium text-gray-600 mb-1">No Itinerary Available</h3>
-                        <p class="text-xs text-gray-500 text-center max-w-xs">Detailed itinerary information will be provided after booking confirmation.</p>
+                        <h3 class="mb-1 text-sm font-medium text-gray-600">No Itinerary Available</h3>
+                        <p class="max-w-xs text-center text-xs text-gray-500">
+                            Detailed itinerary information will be provided after booking confirmation.
+                        </p>
                     </div>
                 </div>
                 <!-- Accordion -->
@@ -515,19 +534,17 @@
 </template>
 
 <script setup lang="ts">
-
-
-import { Head } from '@inertiajs/vue3';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import { useCart } from '@/composables/useCart';
+import { Head, router } from '@inertiajs/vue3';
+import axios from 'axios';
+import { computed, onMounted, ref, watch } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
-import { computed, onMounted, ref, watch} from 'vue';
-import { router } from '@inertiajs/vue3';
-import axios from 'axios';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -537,9 +554,11 @@ const showFullDescription = ref(false);
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 
+// Cart functionality
+const { addToCart } = useCart();
+
 // Use Vite env base URL for external API calls
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
-
 
 const guestCounts = ref({
     adult: 0,
@@ -679,8 +698,6 @@ const fetchUser = async () => {
     }
 };
 
-
-
 function parsePricing(pricing: string) {
     if (!pricing) return [];
 
@@ -699,8 +716,6 @@ function parsePricing(pricing: string) {
     }
     return [];
 }
-
-
 
 function getImageUrl(img: any) {
     if (!img) return '/images/logo_blue.png';
@@ -729,8 +744,6 @@ function getRecLowestPrice(pricingTiers: string | null | undefined) {
     return 0;
 }
 
-
-
 const shortDescription = computed(() => {
     if (!pkg.value?.description) return '';
     return pkg.value.description.length > 180 ? pkg.value.description.slice(0, 180) + '...' : pkg.value.description;
@@ -744,8 +757,6 @@ const breadcrumbItems = computed(() => [
     { title: pkg.value?.activity || 'Adventure', href: '#' },
     { title: pkg.value?.title || 'Package Details', href: '#' },
 ]);
-
-
 
 async function fetchRecommendations() {
     try {
@@ -863,6 +874,37 @@ function getInitials(name: string) {
         .map((n) => n[0])
         .join('')
         .toUpperCase();
+}
+
+// Helper to get package image
+function getPackageImage(pkg: any): string {
+    if (pkg?.featured_image?.full_url) return pkg.featured_image.full_url;
+    if (pkg?.images?.[0]?.full_url) return pkg.images[0].full_url;
+    if (pkg?.images?.[0]?.url) return pkg.images[0].url;
+    return '/images/logo_blue.png';
+}
+
+function addToTripCart() {
+    if (!selectedDate.value || !selectedTier.value) {
+        alert('Please select a valid date and package type before adding to cart.');
+        return;
+    }
+
+    const cartItem = {
+        id: pkg.value?.id?.toString() || '',
+        title: pkg.value?.title || pkg.value?.name || '',
+        image: getPackageImage(pkg.value),
+        price: totalPrice.value,
+        pax: selectedTier.value,
+        date: selectedDate.value,
+        adult: guestCounts.value.adult,
+        child: guestCounts.value.child,
+        senior: guestCounts.value.senior,
+        type: 'tour_package' as const,
+    };
+
+    addToCart(cartItem);
+    alert(`Added "${pkg.value?.title || pkg.value?.name}" to your trip cart!`);
 }
 
 function navigateToBooking() {

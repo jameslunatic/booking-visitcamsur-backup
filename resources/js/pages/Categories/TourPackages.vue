@@ -1,51 +1,52 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
+import { useCart } from '@/composables/useCart';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
+import { computed, onMounted, ref } from 'vue';
 
 defineOptions({
-  name: "TourPackages"
+    name: 'TourPackages',
 });
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 type TourImage = {
-  id: number;
-  url: string;
-  full_url?: string;
-  alt_text?: string | null;
-  is_featured?: boolean;
-  sort_order?: number;
+    id: number;
+    url: string;
+    full_url?: string;
+    alt_text?: string | null;
+    is_featured?: boolean;
+    sort_order?: number;
 };
 
 type PricingTier = { pax: number; price: number };
 
 type TourPackage = {
-  id: number;
-  title: string;
-  name?: string;
-  description?: string | null;
-  summary?: string | null;
-  location?: string | null;
-  address?: string | null;
-  destination_name?: string | null;
-  activity?: string | null;
-  price_per_person?: number | null;
-  formatted_price?: string | null;
-  price_range?: string | null;
-  average_rating?: number | null;
-  rating?: number | null;
-  total_reviews?: number | null;
-  total_bookings?: number | null;
-  booked?: number | null;
-  bookings_count?: number | null;
-  likes_count?: number | null;
-  comments_count?: number | null;
-  share_count?: number | null;
-  featured_image?: TourImage | null;
-  images?: TourImage[];
-  pricing_tiers?: PricingTier[] | string;
-  status?: string;
+    id: number;
+    title: string;
+    name?: string;
+    description?: string | null;
+    summary?: string | null;
+    location?: string | null;
+    address?: string | null;
+    destination_name?: string | null;
+    activity?: string | null;
+    price_per_person?: number | null;
+    formatted_price?: string | null;
+    price_range?: string | null;
+    average_rating?: number | null;
+    rating?: number | null;
+    total_reviews?: number | null;
+    total_bookings?: number | null;
+    booked?: number | null;
+    bookings_count?: number | null;
+    likes_count?: number | null;
+    comments_count?: number | null;
+    share_count?: number | null;
+    featured_image?: TourImage | null;
+    images?: TourImage[];
+    pricing_tiers?: PricingTier[] | string;
+    status?: string;
 };
 
 const packages = ref<TourPackage[]>([]);
@@ -56,6 +57,9 @@ const lastPage = ref<number>(1);
 const user = ref(null);
 const isLoadingUser = ref(true);
 const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 'rating-asc'>('recommended');
+
+// Cart functionality
+const { addToCart: addToCartComposable } = useCart();
 
 const demoPackages = [
     {
@@ -146,7 +150,7 @@ function getFirstPromoTag(pkg: any) {
 
 function packagePrice(pkg: TourPackage): number {
     if (Array.isArray(pkg.pricing_tiers) && pkg.pricing_tiers.length > 0) {
-        return Math.min(...pkg.pricing_tiers.map(t => t.price));
+        return Math.min(...pkg.pricing_tiers.map((t) => t.price));
     }
     if (typeof pkg.pricing_tiers === 'string') {
         return getLowestPrice(pkg.pricing_tiers);
@@ -253,8 +257,46 @@ const fetchUser = async () => {
 
 function addToCart(pkg: TourPackage) {
     console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
-    // TODO: Implement cart functionality
-    alert(`Added "${pkg.title || pkg.name}" to cart!`);
+
+    // Get the lowest price from pricing tiers
+    let price = 0;
+    if (pkg.pricing_tiers) {
+        try {
+            const tiers = typeof pkg.pricing_tiers === 'string' ? JSON.parse(pkg.pricing_tiers) : pkg.pricing_tiers;
+            if (Array.isArray(tiers) && tiers.length > 0) {
+                price = Math.min(...tiers.map((t: any) => t.price));
+            }
+        } catch (e) {
+            console.error('Failed to parse pricing tiers:', e);
+        }
+    }
+
+    // Fallback to price_per_person if pricing_tiers parsing fails
+    if (price === 0 && pkg.price_per_person) {
+        price = pkg.price_per_person;
+    }
+
+    // Get package image
+    let image = '/images/logo_blue.png';
+    if (pkg.featured_image?.full_url) {
+        image = pkg.featured_image.full_url;
+    } else if (pkg.images?.[0]?.full_url) {
+        image = pkg.images[0].full_url;
+    } else if (pkg.images?.[0]?.url) {
+        image = pkg.images[0].url;
+    }
+
+    const cartItem = {
+        id: pkg.id.toString(),
+        title: pkg.title || pkg.name || '',
+        image: image,
+        price: price,
+        pax: 1, // Default to 1, user can adjust later
+        type: 'tour_package' as const,
+    };
+
+    addToCartComposable(cartItem);
+    alert(`Added "${pkg.title || pkg.name}" to your trip cart!`);
 }
 
 function bookNow(pkg: TourPackage) {
@@ -281,7 +323,11 @@ onMounted(() => {
                 </div>
                 <div class="flex items-center gap-2 text-xs text-gray-600 md:text-sm">
                     <label for="sortBy">Sort by</label>
-                    <select id="sortBy" v-model="sortBy" class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select
+                        id="sortBy"
+                        v-model="sortBy"
+                        class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none md:text-sm"
+                    >
                         <option value="recommended">Recommended</option>
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
@@ -454,32 +500,32 @@ onMounted(() => {
                                 </div>
                                 <template v-if="getFirstPromoTag(pkg)">
                                     <div
-                                    :class="[
-                                        'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
-                                           getFirstPromoTag(pkg)?.name === 'Discounted Price'
-                                        ? 'bg-green-100 text-[#4CAF50]'
-                                        : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                        ? 'bg-sky-100 text-[#00BCD4]'
-                                        : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
-                                        ? 'bg-amber-100 text-[#795548]'
-                                        : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                        ? 'bg-blue-100 text-[#607D8B]'
-                                        :  getFirstPromoTag(pkg)?.name === 'Special Offer'
-                                        ? 'bg-blue-100 text-[#2196F3]'
-                                        :  getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                        ? 'bg-orange-100 text-[#FF5722]'
-                                        : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
-                                        ? 'bg-lime-100 text-[#CDDC39]'
-                                        :  getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                        ?  'bg-indigo-100 text-[#3F51B5]'
-                                        : getFirstPromoTag(pkg)?.name === 'Flash Sale'
-                                        ? 'bg-pink-100 text-[#E91E63]'
-                                        : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                        ? 'bg-yellow-100 text-[#FFC107]'
-                                        : getFirstPromoTag(pkg)?.name === 'Best Price'
-                                        ? 'bg-cyan-100 text-[#009688]'
-                                        : 'bg-gray-100 text-gray-700'
-                                    ]"
+                                        :class="[
+                                            'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                            getFirstPromoTag(pkg)?.name === 'Discounted Price'
+                                                ? 'bg-green-100 text-[#4CAF50]'
+                                                : getFirstPromoTag(pkg)?.name === 'Promo Price'
+                                                  ? 'bg-sky-100 text-[#00BCD4]'
+                                                  : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                    ? 'bg-amber-100 text-[#795548]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                                      ? 'bg-blue-100 text-[#607D8B]'
+                                                      : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                        ? 'bg-blue-100 text-[#2196F3]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                                          ? 'bg-orange-100 text-[#FF5722]'
+                                                          : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                            ? 'bg-lime-100 text-[#CDDC39]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                                              ? 'bg-indigo-100 text-[#3F51B5]'
+                                                              : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                                ? 'bg-pink-100 text-[#E91E63]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                                                  ? 'bg-yellow-100 text-[#FFC107]'
+                                                                  : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                    ? 'bg-cyan-100 text-[#009688]'
+                                                                    : 'bg-gray-100 text-gray-700',
+                                        ]"
                                     >
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
@@ -492,13 +538,13 @@ onMounted(() => {
                             <div class="mt-3 flex gap-2">
                                 <button
                                     @click.stop="addToCart(pkg)"
-                                    class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-2 px-3 rounded-lg text-xs border border-gray-300 transition-colors cursor-pointer"
+                                    class="flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50"
                                 >
-                                    Add to Cart
+                                    Add to Trip Cart
                                 </button>
                                 <button
                                     @click.stop="bookNow(pkg)"
-                                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-3 rounded-lg text-xs transition-colors cursor-pointer"
+                                    class="flex-1 cursor-pointer rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
                                 >
                                     Book Now
                                 </button>
