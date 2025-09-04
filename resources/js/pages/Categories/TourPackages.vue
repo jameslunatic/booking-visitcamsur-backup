@@ -575,7 +575,7 @@ onMounted(() => {
                                 </button>
                                 <button
                                     @click.stop.prevent="bookNow(pkg)"
-                                    class="flex-1 cursor-pointer rounded-lg bg-[var(--color-skyblue)] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue)]/90"
+                                    class="flex-1 cursor-pointer rounded-lg bg-[var(--color-skyblue)] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                 >
                                     Book Now
                                 </button>
