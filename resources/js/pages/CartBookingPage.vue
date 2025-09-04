@@ -269,10 +269,8 @@
 
             <!-- Guest Information Modal (Compact) -->
             <div v-if="isGuestModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-                <!-- <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"> -->
-                <div
-                    class="mx-2 max-h-[90vh] w-[calc(100%-1rem)] max-w-full overflow-y-auto rounded-lg bg-white p-4 sm:mx-4 sm:w-full sm:max-w-xl sm:p-6 md:max-w-2xl lg:max-w-3xl"
-                >
+                <div class="mx-2 max-h-[90vh] w-[calc(100%-1rem)] max-w-6xl overflow-y-auto rounded-lg bg-white p-4 sm:mx-4 sm:w-full sm:p-6">
+                    <!-- Header -->
                     <div class="mb-4 flex items-center justify-between">
                         <h3 class="text-lg font-semibold">Guest Information</h3>
                         <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
@@ -281,6 +279,7 @@
                             </svg>
                         </button>
                     </div>
+
                     <div v-if="currentModalItem" class="space-y-6">
                         <!-- Package Info -->
                         <div class="rounded-lg bg-gray-50 p-4">
@@ -289,19 +288,22 @@
                                 {{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package
                             </p>
                         </div>
+
                         <!-- Guest Selection -->
-                        <div>
+                        <div class="rounded-lg border bg-white p-4">
                             <h4 class="mb-3 font-semibold">Select Guests</h4>
                             <p class="mb-4 text-sm text-gray-600">Choose exactly {{ currentModalItem.pax }} guests.</p>
-                            <div class="flex w-full flex-row gap-3">
+                            <div class="grid gap-3 sm:grid-cols-3">
                                 <template v-for="type in ['adult', 'child', 'senior'] as Array<'adult' | 'child' | 'senior'>" :key="type">
-                                    <div class="flex flex-1 flex-col items-center justify-between rounded-lg border p-3">
+                                    <div class="flex items-center justify-between rounded-lg border p-3">
+                                        <!-- Left side: label + age -->
                                         <div>
-                                            <span class="font-semibold">{{ type.charAt(0).toUpperCase() + type.slice(1) }}</span>
+                                            <span class="block font-semibold">{{ type.charAt(0).toUpperCase() + type.slice(1) }}</span>
                                             <span class="block text-xs text-gray-500">
                                                 {{ type === 'adult' ? '(13+)' : type === 'child' ? '(12 Below)' : '(60+)' }}
                                             </span>
                                         </div>
+                                        <!-- Right side: counter -->
                                         <div class="flex items-center gap-2">
                                             <button
                                                 @click="decrementGuest(type)"
@@ -328,8 +330,9 @@
                             </div>
                             <div v-if="guestSelectionError" class="mt-2 text-sm text-red-600">{{ guestSelectionError }}</div>
                         </div>
+
                         <!-- Group Contact Person -->
-                        <div>
+                        <div class="rounded-lg border bg-white p-4">
                             <h4 class="mb-3 font-semibold">Group Contact Person</h4>
                             <p class="mb-2 text-xs text-gray-600">Emergency contact or group representative.</p>
                             <div class="flex flex-col gap-2 sm:flex-row">
@@ -355,8 +358,8 @@
                                     />
                                 </div>
                             </div>
-                            <div class="mt-2 flex gap-2">
-                                <select v-model="modalGroupContact.relationship" class="rounded-lg border px-3 py-2 text-sm">
+                            <div class="mt-2">
+                                <select v-model="modalGroupContact.relationship" class="w-full rounded-lg border px-3 py-2 text-sm">
                                     <option value="">Relationship</option>
                                     <option
                                         v-for="r in [
@@ -377,10 +380,10 @@
                                     </option>
                                 </select>
                             </div>
-                            <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
                         </div>
+
                         <!-- Guest Details -->
-                        <div>
+                        <div class="rounded-lg border bg-white p-4">
                             <h4 class="mb-3 font-semibold">Guest Details</h4>
                             <div class="flex flex-col gap-2 sm:flex-row">
                                 <input
@@ -405,8 +408,8 @@
                                     />
                                 </div>
                             </div>
-                            <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
                         </div>
+
                         <!-- Save Button -->
                         <div class="flex justify-end gap-3">
                             <button @click="closeGuestModal" class="rounded-lg border px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
