@@ -1,6 +1,6 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-        <Head :key="props.fallback.id" :title="props.fallback.title" />
+        <Head/>
         <ToastContainer />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <!-- <CategoryIcons /> -->
@@ -390,9 +390,9 @@ const isInCart = computed(() => {
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const todayStr = new Date().toISOString().slice(0, 10);
 
-onMounted(() => {
-    fetchUser();
-});
+// onMounted(() => {
+    
+// });
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -512,6 +512,8 @@ function navigateToBooking() {
 }
 
 onMounted(async () => {
+    fetchUser();
+
     loading.value = true;
     error.value = '';
     // Try cache first
