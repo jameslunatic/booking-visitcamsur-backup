@@ -244,250 +244,98 @@
             </div>
         </main>
 
-        <!-- Guest Information Modal -->
+        <!-- Guest Information Modal (Compact) -->
         <div v-if="isGuestModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
             <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6">
-                <div class="mb-4 flex items-center justify-between">
-                    <h3 class="text-lg font-semibold text-gray-900">Guest Information</h3>
-                    <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-lg font-semibold">Guest Information</h3>
+                <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                </button>
+            </div>
+            <div v-if="currentModalItem" class="space-y-6">
+                <!-- Package Info -->
+                <div class="rounded-lg bg-gray-50 p-4">
+                <h4 class="font-semibold">{{ currentModalItem.title }}</h4>
+                <p class="text-sm text-gray-600">{{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package</p>
                 </div>
-
-                <div v-if="currentModalItem" class="space-y-6">
-                    <!-- Package Info -->
-                    <div class="rounded-lg bg-gray-50 p-4">
-                        <h4 class="font-semibold text-gray-900">{{ currentModalItem.title }}</h4>
-                        <p class="text-sm text-gray-600">{{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package</p>
-                    </div>
-
-                    <!-- Guest Selection -->
-                    <div>
-                        <h4 class="mb-3 font-semibold text-gray-900">Select Guests</h4>
-                        <p class="mb-4 text-sm text-gray-600">
-                            Please choose at least {{ currentModalItem.pax }} and no more than {{ currentModalItem.pax }} guests for this package.
-                        </p>
-
-                        <div class="space-y-4">
-                            <!-- Adult -->
-                            <div class="flex items-center justify-between rounded-lg border border-gray-200 p-4">
-                                <div>
-                                    <span class="font-semibold text-gray-900">Adult</span>
-                                    <span class="block text-sm text-gray-500">(Age 13+)</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <button
-                                        @click="decrementGuest('adult')"
-                                        :disabled="modalGuestCounts.adult === 0"
-                                        class="rounded-full bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                    >
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-                                        </svg>
-                                    </button>
-                                    <span class="w-8 text-center font-semibold">{{ modalGuestCounts.adult }}</span>
-                                    <button
-                                        @click="incrementGuest('adult')"
-                                        :disabled="modalTotalGuests >= currentModalItem.pax"
-                                        class="rounded-full bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                    >
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                                        </svg>
-                                    </button>
-                                </div>
+                <!-- Guest Selection -->
+                <div>
+                <h4 class="mb-3 font-semibold">Select Guests</h4>
+                <p class="mb-4 text-sm text-gray-600">Choose exactly {{ currentModalItem.pax }} guests.</p>
+                <div class="flex flex-row gap-3 w-full">
+                    <template v-for="type in (['adult','child','senior'] as Array<'adult' | 'child' | 'senior'>)" :key="type">
+                        <div class="flex flex-col items-center justify-between rounded-lg border p-3 flex-1">
+                            <div>
+                                <span class="font-semibold">{{ type.charAt(0).toUpperCase() + type.slice(1) }}</span>
+                                <span class="block text-xs text-gray-500">
+                                    {{ type === 'adult' ? '(13+)' : type === 'child' ? '(12 Below)' : '(60+)' }}
+                                </span>
                             </div>
-
-                            <!-- Children -->
-                            <div class="flex items-center justify-between rounded-lg border border-gray-200 p-4">
-                                <div>
-                                    <span class="font-semibold text-gray-900">Children</span>
-                                    <span class="block text-sm text-gray-500">(Age 12 Below)</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <button
-                                        @click="decrementGuest('child')"
-                                        :disabled="modalGuestCounts.child === 0"
-                                        class="rounded-full bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                    >
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-                                        </svg>
-                                    </button>
-                                    <span class="w-8 text-center font-semibold">{{ modalGuestCounts.child }}</span>
-                                    <button
-                                        @click="incrementGuest('child')"
-                                        :disabled="modalTotalGuests >= currentModalItem.pax"
-                                        class="rounded-full bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                    >
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Senior -->
-                            <div class="flex items-center justify-between rounded-lg border border-gray-200 p-4">
-                                <div>
-                                    <span class="font-semibold text-gray-900">Senior</span>
-                                    <span class="block text-sm text-gray-500">(Age 60+)</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <button
-                                        @click="decrementGuest('senior')"
-                                        :disabled="modalGuestCounts.senior === 0"
-                                        class="rounded-full bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                    >
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-                                        </svg>
-                                    </button>
-                                    <span class="w-8 text-center font-semibold">{{ modalGuestCounts.senior }}</span>
-                                    <button
-                                        @click="incrementGuest('senior')"
-                                        :disabled="modalTotalGuests >= currentModalItem.pax"
-                                        class="rounded-full bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                    >
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                                        </svg>
-                                    </button>
-                                </div>
+                            <div class="flex items-center gap-2">
+                                <button @click="decrementGuest(type)" :disabled="modalGuestCounts[type] === 0"
+                                    class="rounded-md bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                                    </svg>
+                                </button>
+                                <span class="w-8 text-center font-semibold">{{ modalGuestCounts[type] }}</span>
+                                <button @click="incrementGuest(type)" :disabled="modalTotalGuests >= currentModalItem.pax"
+                                    class="rounded-md bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
-
-                        <div v-if="guestSelectionError" class="mt-2 text-sm text-red-600">
-                            {{ guestSelectionError }}
-                        </div>
-                    </div>
-
-                    <!-- Contact Person -->
-                    <div>
-                        <h4 class="mb-3 font-semibold text-gray-900">Contact Person</h4>
-                        <div class="space-y-4">
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
-                                <input
-                                    type="text"
-                                    v-model="modalContactPerson.fullName"
-                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                    placeholder="Enter full name"
-                                />
-                            </div>
-
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
-                                <input
-                                    type="email"
-                                    v-model="modalContactPerson.email"
-                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                    placeholder="Enter email address"
-                                />
-                            </div>
-
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Contact Number</label>
-                                <div class="flex">
-                                    <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
-                                        <span class="text-sm text-gray-700">+63</span>
-                                    </div>
-                                    <input
-                                        type="tel"
-                                        v-model="modalContactPerson.phone"
-                                        class="w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                        placeholder="9XXXXXXXXX"
-                                    />
-                                </div>
-                                <p class="mt-1 text-xs text-gray-500">Please start with 9 (e.g., 9171234567)</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Group Contact Person -->
-                    <div>
-                        <h4 class="mb-3 font-semibold text-gray-900">Group Contact Person</h4>
-                        <p class="mb-4 text-sm text-gray-600">Emergency contact or group representative for this booking.</p>
-                        <div class="space-y-4">
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
-                                <input
-                                    type="text"
-                                    v-model="modalGroupContact.fullname"
-                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                    placeholder="Enter group contact full name"
-                                />
-                            </div>
-
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
-                                <input
-                                    type="email"
-                                    v-model="modalGroupContact.email"
-                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                    placeholder="Enter group contact email"
-                                />
-                            </div>
-
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Contact Number</label>
-                                <div class="flex">
-                                    <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
-                                        <span class="text-sm text-gray-700">+63</span>
-                                    </div>
-                                    <input
-                                        type="tel"
-                                        v-model="modalGroupContact.phone"
-                                        class="w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                        placeholder="9XXXXXXXXX"
-                                    />
-                                </div>
-                                <p class="mt-1 text-xs text-gray-500">Please start with 9 (e.g., 9171234567)</p>
-                            </div>
-
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Relationship to Group</label>
-                                <select
-                                    v-model="modalGroupContact.relationship"
-                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                                >
-                                    <option value="">Select relationship</option>
-                                    <option value="Father">Father</option>
-                                    <option value="Mother">Mother</option>
-                                    <option value="Brother">Brother</option>
-                                    <option value="Sister">Sister</option>
-                                    <option value="Spouse">Spouse</option>
-                                    <option value="Friend">Friend</option>
-                                    <option value="Colleague">Colleague</option>
-                                    <option value="Tour Leader">Tour Leader</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Save Button -->
-                    <div class="flex justify-end gap-3">
-                        <button
-                            @click="closeGuestModal"
-                            class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            @click="saveGuestInfo"
-                            :disabled="!canSaveGuestInfo"
-                            :class="[
-                                'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
-                                canSaveGuestInfo ? 'bg-blue-600 text-white hover:bg-blue-700' : 'cursor-not-allowed bg-gray-300 text-gray-500',
-                            ]"
-                        >
-                            Save Updates
-                        </button>
-                    </div>
+                    </template>
                 </div>
+                <div v-if="guestSelectionError" class="mt-2 text-sm text-red-600">{{ guestSelectionError }}</div>
+                </div>
+                <!-- Group Contact Person -->
+                <div>
+                    <h4 class="mb-3 font-semibold">Group Contact Person</h4>
+                    <p class="mb-2 text-xs text-gray-600">Emergency contact or group representative.</p>
+                    <div class="flex gap-2">
+                        <input type="text" v-model="modalGroupContact.fullname" class="rounded-lg border px-3 py-2 text-sm" placeholder="Full Name" />
+                        <input type="email" v-model="modalGroupContact.email" class="rounded-lg border px-3 py-2 text-sm" placeholder="Email" />
+                        <div class="flex">
+                            <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
+                            <input type="tel" v-model="modalGroupContact.phone" class="w-full rounded-r-lg border px-3 py-2 text-sm" placeholder="9XXXXXXXXX" />
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-2">
+                        <select v-model="modalGroupContact.relationship" class="rounded-lg border px-3 py-2 text-sm">
+                            <option value="">Relationship</option>
+                            <option v-for="r in ['Father','Mother','Brother','Sister','Spouse','Friend','Colleague','Tour Leader','Other']" :key="r" :value="r">{{ r }}</option>
+                        </select>
+                    </div>
+                    <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
+                </div>
+                <!-- Guest Details -->
+                <div>
+                    <h4 class="mb-3 font-semibold">Guest Details</h4>
+                    <div class="flex gap-2">
+                        <input type="text" v-model="modalContactPerson.fullName" class="w-1/3 rounded-lg border px-3 py-2 text-sm" placeholder="Full Name" />
+                        <input type="email" v-model="modalContactPerson.email" class="w-1/3 rounded-lg border px-3 py-2 text-sm" placeholder="Email" />
+                        <div class="flex w-1/3">
+                            <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
+                            <input type="tel" v-model="modalContactPerson.phone" class="w-full rounded-r-lg border px-3 py-2 text-sm" placeholder="9XXXXXXXXX" />
+                        </div>
+                    </div>
+                    <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
+                </div>
+                <!-- Save Button -->
+                <div class="flex justify-end gap-3">
+                <button @click="closeGuestModal" class="rounded-lg border px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Cancel</button>
+                <button @click="saveGuestInfo" :disabled="!canSaveGuestInfo"
+                    :class="['rounded-lg px-4 py-2 text-sm font-semibold transition-colors', canSaveGuestInfo ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-gray-300 text-gray-500 cursor-not-allowed']">
+                    Save Updates
+                </button>
+                </div>
+            </div>
             </div>
         </div>
     </div>
