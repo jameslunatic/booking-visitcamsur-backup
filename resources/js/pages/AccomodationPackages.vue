@@ -96,7 +96,7 @@ onMounted(() => {
         <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
         <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           <Link v-for="item in accomodation" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
-            <Card class="h-full hover:shadow-lg">
+            <Card class="h-full hover:shadow-lg transition-shadow">
               <!-- Image/Placeholder -->
               <div class="bg-gray-500 w-full h-45 rounded-t-xl"></div>
               
