@@ -87,37 +87,6 @@
                         </button>
                     </div>
                 </div>
-                <!-- Accordion -->
-                <div class="my-6 md:my-8">
-                    <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                        <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
-                        <div>
-                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b border-gray-300 last:border-b-0">
-                                <button
-                                    @click="openAccordion = openAccordion === idx ? null : idx"
-                                    class="flex w-full items-center justify-between py-2 text-left focus:outline-none md:py-3"
-                                >
-                                    <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
-                                    <svg
-                                        :class="[
-                                            openAccordion === idx ? 'rotate-180' : '',
-                                            'h-4 w-4 text-gray-400 transition-transform md:h-5 md:w-5',
-                                        ]"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                                <div v-if="openAccordion === idx" class="pb-3 text-xs text-gray-600 md:text-sm">
-                                    {{ item.content }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Info Row: Rating, Duration, Max -->
 
                 <!-- Description Box -->
