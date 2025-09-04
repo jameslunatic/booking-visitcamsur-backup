@@ -98,6 +98,11 @@
                                         <span class="text-sm font-medium text-gray-900 md:text-base">
                                             {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                         </span>
+                                        <span class="ml-auto flex gap-3">
+                                            <span v-for="i in tier.pax" :key="i" class="flex items-center -mx-3">
+                                                <img src="/images/group.svg" alt="people icon" class="h-4 w-4 md:h-5 md:w-5" @error="onImageError" />
+                                            </span>
+                                        </span>
                                         <span class="ml-auto text-sm font-medium text-gray-600">
                                             ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
                                         </span>
