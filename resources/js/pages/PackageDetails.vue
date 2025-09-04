@@ -1,6 +1,6 @@
 <template>
     <div class="flex min-h-screen flex-col bg-white">
-        <Head/>
+        <Head />
         <ToastContainer />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <!-- <CategoryIcons /> -->
@@ -14,10 +14,10 @@
                 <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                 <!-- Title -->
                 <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
-                
-                <span class="text-xs bg-purple-400/30 px-4 py-1 border border-purple-300 rounded-full">{{ pkg.activity ?? 'Adventure' }}</span>
+
+                <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? 'Adventure' }}</span>
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 mt-7 md:gap-6">
+                <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5" />
                         <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
@@ -115,9 +115,6 @@
                     </div>
                 </div>
 
-
-
-
                 <!-- Action Buttons -->
                 <div class="my-6 md:my-8">
                     <div class="flex flex-col gap-3 sm:flex-row">
@@ -127,8 +124,8 @@
                             :class="[
                                 'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
                                 isInCart
-                                    ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
-                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                                    ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
+                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
                             ]"
                         >
                             <span v-if="isInCart" class="flex items-center justify-center gap-2">
@@ -153,17 +150,19 @@
                     <div v-if="pkg && pkg.inclusions">
                         <div class="mb-3 flex items-center gap-2 md:mb-4">
                             <!-- Plus Icon with Box Background -->
-                            <div class="flex items-center justify-center h-6 w-6 rounded-md bg-[var(--color-skyblue)] cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" 
-                                    fill="none" 
-                                    viewBox="0 0 24 24" 
-                                    stroke-width="2" 
-                                    stroke="currentColor" 
-                                    class="h-4 w-4 text-white">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            <div class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="h-4 w-4 text-white"
+                                >
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
                             </div>
-                           <span class="text-base font-semibold text-gray-900 md:text-lg">Inclusions</span>
+                            <span class="text-base font-semibold text-gray-900 md:text-lg">Inclusions</span>
                         </div>
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
                             <div
@@ -370,16 +369,15 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
-import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
-import ToastContainer from '@/components/ToastContainer.vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -396,15 +394,17 @@ const { showSuccess } = useToast();
 // Check if package is already in cart
 const isInCart = computed(() => {
     const cartItems = getCartItems.value;
-    return cartItems.some(item => item.id === pkg.value?.id?.toString());
+    return cartItems.some((item) => item.id === pkg.value?.id?.toString());
 });
 
 // Use Vite env base URL for external API calls
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
-const todayStr = new Date().toISOString().slice(0, 10);
+// const todayStr = new Date().toISOString().slice(0, 10);
+// const tomorrowStr = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+const dayAfterTomorrowStr = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 // onMounted(() => {
-    
+
 // });
 
 const user = ref(null);
@@ -482,8 +482,6 @@ async function fetchRecommendations() {
         recommendations.value = recs;
     } catch {}
 }
-
-
 
 // Accordion state and items
 const openAccordion = ref<number | null>(null);
@@ -596,7 +594,9 @@ function addToTripCart() {
         image: getImageUrl(pkg.value?.images?.[0]),
         price: lowestTier?.price || 0,
         pax: lowestTier?.pax || 1,
-        date: todayStr,
+        // date: todayStr,
+        // date: tomorrowStr,
+        date: dayAfterTomorrowStr,
         adult: 0,
         child: 0,
         senior: 0,

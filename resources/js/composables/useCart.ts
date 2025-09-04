@@ -85,7 +85,13 @@ export function useCart() {
     });
 
     const getCartTotal = computed(() => {
-        return cartItems.value.reduce((total, item) => total + item.price * item.quantity, 0);
+        // return cartItems.value.reduce((total, item) => total + item.price * item.quantity, 0);
+        return cartItems.value.reduce((total, item) => {
+            const pax = Number(item.pax) || 0;
+            const pricePerPerson = Number(item.price) || 0;
+            const qty = Number(item.quantity) || 0;
+            return total + pricePerPerson * pax * qty;
+        }, 0);
     });
 
     const getCartItems = computed(() => cartItems.value);

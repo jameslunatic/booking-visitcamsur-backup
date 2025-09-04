@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, shallowRef } from 'vue';
-import ToastContainer from '@/components/ToastContainer.vue';
 
 defineOptions({
     name: 'TourPackages',
@@ -153,7 +153,7 @@ function getFirstPromoTag(pkg: any) {
 
 function isPackageInCart(pkg: TourPackage): boolean {
     const cartItems = getCartItems.value;
-    return cartItems.some(item => item.id === pkg.id.toString());
+    return cartItems.some((item) => item.id === pkg.id.toString());
 }
 
 function packagePrice(pkg: TourPackage): number {
@@ -172,12 +172,12 @@ function packageRating(pkg: TourPackage): number {
 
 // Memoized package data with computed prices and ratings for better performance
 const packageData = computed(() => {
-    return packages.value.map(pkg => ({
+    return packages.value.map((pkg) => ({
         ...pkg,
         _computedPrice: packagePrice(pkg),
         _computedRating: packageRating(pkg),
         _computedImage: getPackageImage(pkg),
-        _isInCart: isPackageInCart(pkg)
+        _isInCart: isPackageInCart(pkg),
     }));
 });
 
@@ -317,7 +317,9 @@ function addToCart(pkg: TourPackage) {
         image: image,
         price: price,
         pax: pax, // Use the actual lowest tier pax
-        date: new Date().toISOString().slice(0, 10), // Today's date as default
+        // date: new Date().toISOString().slice(0, 10), // Today's date as default
+        // date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10), // Set to tomorrow's date
+        date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10), // Set to day after tomorrow
         adult: 1, // Default to 1 adult
         child: 0,
         senior: 0,
@@ -340,12 +342,12 @@ onMounted(() => {
 });
 </script>
 <template>
-    <div 
+    <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
     >
         <!-- Background Image Overlay -->
-        <div 
+        <div
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
@@ -394,7 +396,9 @@ onMounted(() => {
                                         }
                                     "
                                 />
-                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
+                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white">
+                                    Special Offer
+                                </div>
                             </div>
                             <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
@@ -462,20 +466,22 @@ onMounted(() => {
                                 class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                             >
                                 <span class="flex items-center gap-1">
-                                    <img src="/images/heart.svg" alt="Vector" class="h-3 w-3"/>
+                                    <img src="/images/heart.svg" alt="Vector" class="h-3 w-3" />
                                     {{ pkg.likes_count ?? 0 }}
                                 </span>
                                 <span class="flex items-center gap-1">
-                                    <img src="/images/comment.svg" alt="Vector" class="h-3 w-3"/>
+                                    <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
                                     {{ pkg.comments_count ?? 0 }}
                                 </span>
                                 <span class="flex items-center gap-1">
-                                     <img src="/images/share.svg" alt="Vector" class="h-3 w-3"/>
+                                    <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
                                     {{ pkg.share_count ?? 0 }}
                                 </span>
                             </div>
                             <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
-                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white capitalize">
+                                <div
+                                    class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white capitalize"
+                                >
                                     {{ pkg.status }}
                                 </div>
                             </template>
@@ -484,15 +490,15 @@ onMounted(() => {
                             <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                             <!-- Location layout -->
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
-                                <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4"/>
+                                <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
                                 <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
                             </div>
                             <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                             <!-- Rating and booked -->
                             <div class="mb-3 flex items-center gap-2 text-xs">
                                 <span class="flex items-center gap-1 text-yellow-500">
-                                    <img src="/images/star.svg" alt="Vector" class="h-3 w-3"/>
-                                    <span class="text-amber-500 font-bold">{{ formatRating(pkg.average_rating) }}</span>
+                                    <img src="/images/star.svg" alt="Vector" class="h-3 w-3" />
+                                    <span class="font-bold text-amber-500">{{ formatRating(pkg.average_rating) }}</span>
                                     <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
                                 </span>
                                 <span class="text-gray-400">•</span>
@@ -501,7 +507,9 @@ onMounted(() => {
                             <!-- Price and promo tag badge -->
                             <div class="mt-auto flex items-center justify-between">
                                 <div class="flex flex-col leading-tight">
-                                    <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{ formatPriceNoDecimals(pkg._computedPrice) }}</span>
+                                    <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
+                                        formatPriceNoDecimals(pkg._computedPrice)
+                                    }}</span>
                                     <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                 </div>
                                 <template v-if="getFirstPromoTag(pkg)">
@@ -534,7 +542,11 @@ onMounted(() => {
                                         ]"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
-                                          <path fill-rule="evenodd" d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z" clip-rule="evenodd" />
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
+                                                clip-rule="evenodd"
+                                            />
                                         </svg>
                                         {{ getFirstPromoTag(pkg)?.name }}
                                     </div>
@@ -546,10 +558,10 @@ onMounted(() => {
                                     @click.stop.prevent="addToCart(pkg)"
                                     :disabled="pkg._isInCart"
                                     :class="[
-                                        'flex-1 cursor-pointer px-3 py-2 text-xs font-semibold transition-colors rounded-lg',
+                                        'flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-colors',
                                         pkg._isInCart
-                                            ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
-                                            : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                                            ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
+                                            : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
                                     ]"
                                 >
                                     <span v-if="pkg._isInCart" class="flex items-center justify-center gap-1">
