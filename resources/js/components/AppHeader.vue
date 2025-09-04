@@ -174,7 +174,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <header 
+    <header
         class="sticky top-0 z-30 transition-all duration-300"
         :style="{ backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
         :class="isScrolled ? 'shadow-sm' : ''"
@@ -183,24 +183,45 @@ onUnmounted(() => {
             <!-- Logo and Search (Desktop) -->
             <div class="flex items-center gap-4">
                 <Link :href="route('home')">
-                    <img 
-                        :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'" 
-                        alt="Visit CamSur Logo" 
-                        class="h-10 w-auto cursor-pointer md:h-14 transition-all duration-300 relative z-10" 
+                    <img
+                        :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
+                        alt="Visit CamSur Logo"
+                        class="h-10 w-auto cursor-pointer md:h-14 transition-all duration-300 relative z-10"
                     />
                 </Link>
-                <!-- Search Bar - Hidden on mobile -->
-                <div class="relative ml-4 hidden items-center md:flex">
-                    <input
-                        v-model="searchQuery"
-                        @keyup.enter="handleSearch"
-                        @keydown="handleSearchKeydown"
-                        type="text"
-                        placeholder="Search for activities and destinations"
-                        class="w-80 rounded-full border border-gray-200 bg-gray-100 py-1.5 pr-4 pl-10 text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:outline-none lg:w-96"
-                    />
-                    <button @click="handleSearch" class="absolute top-2.5 left-3 z-10">
-                        <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+                <!-- Search Bar (Responsive) -->
+                <div class="relative ml-4 flex items-center">
+                    <!-- Search Input (hidden on mobile, hidden on md, shown on lg+) -->
+                    <div class="relative hidden lg:block w-60">
+                        <input
+                            v-model="searchQuery"
+                            @keyup.enter="handleSearch"
+                            @keydown="handleSearchKeydown"
+                            type="text"
+                            placeholder="Wakeboarding?"
+                            class="rounded-full border border-gray-200 bg-gray-100 py-1.5 pr-4 pl-15
+                                text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400
+                                focus:outline-none w-full"
+                        />
+                        <button @click="handleSearch" class="absolute top-2.5 left-3 z-10">
+                            <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Search Icon (hidden on mobile, shown on md, hidden on lg+) -->
+                    <button
+                        @click="handleSearch"
+                        class="hidden md:flex lg:hidden items-center justify-center p-2.5 rounded-full border-gray-200 bg-gray-100 hover:bg-gray-200
+                            focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                    >
+                        <svg class="h-5 w-5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
@@ -208,10 +229,11 @@ onUnmounted(() => {
                             />
                         </svg>
                     </button>
-                    <!-- Suggestions Dropdown (Desktop) -->
+
+                    <!-- Suggestions Dropdown (Desktop only, lg+) -->
                     <div
                         v-if="suggestions.length && searchQuery"
-                        class="absolute top-full left-0 z-20 mt-2 w-full rounded-lg border border-gray-200 bg-white shadow-lg"
+                        class="absolute top-full left-0 z-20 mt-2 w-full rounded-lg border border-gray-200 bg-white shadow-lg hidden lg:block"
                     >
                         <ul>
                             <li v-for="(suggestion, idx) in suggestions" :key="idx" class="px-0 py-0">
