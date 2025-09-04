@@ -57,7 +57,7 @@
                                     <input
                                         type="date"
                                         v-model="bookingForm.bookDate"
-                                        class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue-dark)] focus:ring-2 focus:ring-[var(--color-skyblue-dark)] md:py-3 md:text-base"
                                         @change="checkAvailability"
                                     />
                                 </div>
@@ -70,16 +70,16 @@
                                     <label
                                         v-for="tier in pricingTiers"
                                         :key="tier.pax"
-                                        class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
+                                        class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-[var(--color-skyblue-dark)]/10"
                                     >
                                         <input
                                             type="radio"
                                             :value="tier.pax"
                                             v-model="selectedTier"
-                                            class="peer hidden h-4 w-4 border-gray-300 text-blue-600 focus:border-blue-500 focus:ring-blue-500"
+                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue-dark)] focus:border-blue-500 focus:ring-blue-500"
                                         />
                                         <div
-                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500"
+                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-[var(--color-skyblue-dark)]"
                                         >
                                             <svg
                                                 class="h-4 w-4 transition-opacity duration-200"
@@ -112,7 +112,7 @@
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
                                 <div class="text-sm text-gray-600 mb-3">
-                                    Selected: <span class="font-bold text-blue-700">{{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}</span>
+                                    Selected: <span class="font-bold text-[var(--color-skyblue-dark)]">{{ selectedTier === 1 ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}</span>
                                     <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
                                 </div>
                                 <div class="flex flex-col gap-4 rounded-xl border border-blue-100 bg-white p-4 shadow-lg">
@@ -124,7 +124,7 @@
                                         <div class="flex items-center gap-2">
                                             <button
                                                 @click="decrement('adult')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue-dark)] transition hover:bg-blue-200"
                                                 :disabled="guestCounts.adult === 0"
                                             >
                                                 -
@@ -132,7 +132,7 @@
                                             <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.adult }}</span>
                                             <button
                                                 @click="increment('adult')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue-dark)] transition hover:bg-blue-200"
                                                 :disabled="totalGuests >= selectedTier"
                                             >
                                                 +
@@ -147,7 +147,7 @@
                                         <div class="flex items-center gap-2">
                                             <button
                                                 @click="decrement('child')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue-dark)] transition hover:bg-blue-200"
                                                 :disabled="guestCounts.child === 0"
                                             >
                                                 -
@@ -155,7 +155,7 @@
                                             <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.child }}</span>
                                             <button
                                                 @click="increment('child')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue-dark)] transition hover:bg-blue-200"
                                                 :disabled="totalGuests >= selectedTier"
                                             >
                                                 +
@@ -170,7 +170,7 @@
                                         <div class="flex items-center gap-2">
                                             <button
                                                 @click="decrement('senior')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue-dark)] transition hover:bg-blue-200"
                                                 :disabled="guestCounts.senior === 0"
                                             >
                                                 -
@@ -178,7 +178,7 @@
                                             <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.senior }}</span>
                                             <button
                                                 @click="increment('senior')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-blue-700 transition hover:bg-blue-200"
+                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue-dark)] transition hover:bg-blue-200"
                                                 :disabled="totalGuests >= selectedTier"
                                             >
                                                 +
@@ -195,7 +195,7 @@
                                     :class="{
                                         'border-green-200 bg-green-50': availabilityStatus === 'Available',
                                         'border-red-200 bg-red-50': availabilityStatus === 'Unavailable',
-                                        'border-blue-200 bg-blue-50': availabilityStatus === 'Checking...'
+                                        'border-blue-200 bg-[var(--color-skyblue-dark)]/10': availabilityStatus === 'Checking...'
                                     }"
                                 >
                                     <div class="flex h-6 w-6 items-center justify-center rounded-full shadow" :class="availabilityDotClass">
@@ -209,7 +209,7 @@
                                         :class="{
                                             'text-green-700': availabilityStatus === 'Available',
                                             'text-red-700': availabilityStatus === 'Unavailable',
-                                            'text-blue-700': availabilityStatus === 'Checking...'
+                                            'text-[var(--color-skyblue-dark)]': availabilityStatus === 'Checking...'
                                         }"
                                     >
                                         {{ availabilityStatusDisplay }}
@@ -286,7 +286,7 @@
                                     <input
                                         type="checkbox"
                                         v-model="bookingForm.sameAsAccount"
-                                        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                        class="h-4 w-4 rounded border-gray-300 text-[var(--color-skyblue-dark)] focus:ring-blue-500"
                                     />
                                     <label class="ml-2 text-sm text-gray-700">Same As Account</label>
                                 </div>
@@ -450,7 +450,7 @@
                                         ₱ {{ totalPrice.toLocaleString() }}
                                     </span>
                                 </div>
-                                <div class="flex justify-between text-base font-bold text-blue-600 md:text-lg">
+                                <div class="flex justify-between text-base font-bold text-[var(--color-skyblue-dark)] md:text-lg">
                                     <span>Total Amount:</span>
                                     <span>₱ {{ totalPrice.toLocaleString() }}</span>
                                 </div>
@@ -464,7 +464,7 @@
                         <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'gcash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                :class="selectedPaymentMethodCode === 'gcash' ? 'border-[var(--color-skyblue-dark)] ring-2 ring-[var(--color-skyblue-dark)]/20' : 'border-gray-200 hover:border-[var(--color-skyblue-dark)]'"
                                 @click="selectPaymentMethod('gcash')"
                             >
                                 <div class="text-center">
@@ -548,20 +548,18 @@
 
                         <div class="mb-4 text-xs text-gray-600 md:mb-6">
                             By clicking "Proceed to Payment", you have agreed, read and accepted our
-                            <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a>
+                            <a href="#" class="text-[var(--color-skyblue-dark)] hover:underline">Terms and Conditions</a>
                             and
-                            <a href="#" class="text-blue-600 hover:underline">Reservation Policy</a>.
+                            <a href="#" class="text-[var(--color-skyblue-dark)] hover:underline">Reservation Policy</a>.
                         </div>
 
                         <button
                         @click="proceedToPayment"
                         :disabled="!bookingForm.bookDate || availabilityStatus !== 'Available'"
-                        :class="[
-                            'w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base',
-                            bookingForm.bookDate && availabilityStatus === 'Available'
-                                ? 'bg-blue-600 text-white hover:bg-blue-700'
-                                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                        ]"
+                        :style="bookingForm.bookDate && availabilityStatus === 'Available'
+                            ? 'background-color: var(--color-skyblue); color: #fff;'
+                            : 'background-color: #e5e7eb; color: #6b7280; cursor: not-allowed;'"
+                        class="w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base"
                         >
                         {{ !bookingForm.bookDate ? 'Select Date First' : availabilityStatus === 'Available' ? 'Proceed to Payment' : 'Date Not Available' }}
                         </button>
@@ -726,7 +724,7 @@ const availabilityDotClass = computed(() => {
     case 'Unavailable':
       return 'bg-red-500';
     case 'Checking...':
-      return 'bg-blue-500';
+      return 'bg-[var(--color-skyblue-dark)]';
     default:
       return 'bg-gray-300';
   }
