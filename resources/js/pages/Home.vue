@@ -173,7 +173,7 @@
                             </div>
                             <div class="text-right">
                                 <span class="text-xs text-gray-500">From</span>
-                                <span class="ml-1 text-lg font-bold text-[var(--color-skyblue)]">{{ pkg.price_display }}</span>
+                                <span class="ml-1 text-lg font-bold text-[var(--color-skyblue)]">$ {{ pkg.total_amount_usd }}</span>
                             </div>
                         </Link>
                     </template>
