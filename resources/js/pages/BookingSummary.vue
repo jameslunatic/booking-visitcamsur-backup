@@ -9,159 +9,17 @@ defineOptions({
   name: "BookingSummary"
 });
 
-// Mock data from the provided JSON
-const bookingData = ref({
-  booking_reference: "TOUR-2025-2MQA4Y",
-  webhook_url: "https://book.visitcamsur.com/api/webhooks/payment",
-  payload: {
-    event: "booking.payment_confirmed",
-    timestamp: "2025-09-03T10:52:57.364623Z",
-    data: {
-      booking: {
-        id: 141,
-        booking_reference: "TOUR-2025-2MQA4Y",
-        status: "confirmed",
-        payment_status: "paid",
-        booking_date: "2025-09-03 18:52:48",
-        checkin_date: "2025-09-18 00:00:00",
-        checkout_date: null,
-        duration_in_days: 1,
-        number_of_people: 1,
-        number_of_adults: 1,
-        number_of_children: 0,
-        number_of_seniors: 0,
-        total_amount: "14000.00",
-        paid_amount: "14000.00",
-        remaining_amount: 0.0,
-        currency: "PHP",
-        contact_email: "matos.nathalienicole@gmail.com",
-        contact_phone: "+639104320235",
-        special_requests: null,
-        confirmed_at: "2025-09-03 18:52:57"
-      },
-      payment: {
-        id: 109,
-        payment_reference: "VCTOURXTLOZC",
-        amount: "14000.00",
-        status: "completed",
-        payment_method: "online",
-        gateway_provider: "payment_service",
-        gateway_transaction_id: null,
-        paid_at: "2025-09-03 18:52:57",
-        transaction_data: []
-      },
-      bookable: {
-        id: 8,
-        type: "TourPackage",
-        title: "Test Package with Pricing Tiers"
-      },
-      bookable_snapshot: {
-        id: 8,
-        type: "TourPackage",
-        title: "Test Package with Pricing Tiers",
-        description: "A test package to demonstrate pricing tiers",
-        captured_at: "2025-09-03T10:52:48.152318Z",
-        activity: "Island Hopping",
-        pricing_tiers: [
-          { pax: 1, price: 14000 },
-          { pax: 2, price: 7800 },
-          { pax: 4, price: 4700 },
-          { pax: 6, price: 3700 }
-        ],
-        min_people: 1,
-        max_people: 10,
-        duration_days: 1,
-        duration_nights: 0,
-        difficulty_level: null,
-        meeting_point: null,
-        meeting_time: null,
-        itinerary: null,
-        itinerary_items: [
-          { time: "01:02", activity: "aaaa" },
-          { time: "15:03", activity: "bbbb" }
-        ],
-        what_to_bring: null,
-        important_notes: null,
-        inclusions: [
-          {
-            id: 66,
-            tour_package_id: 8,
-            title: "aaaa",
-            description: null,
-            type: "included",
-            additional_cost: null,
-            sort_order: 1,
-            is_highlight: false,
-            created_at: "2025-07-18T01:31:05.000000Z",
-            updated_at: "2025-07-18T01:31:05.000000Z"
-          }
-        ],
-        exclusions: null,
-        terms_and_conditions: null,
-        cancellation_policy: null,
-        age_restrictions: null,
-        physical_requirements: null,
-        weather_dependency: null,
-        insurance_details: null,
-        images: [
-          {
-            id: 1340,
-            url: "https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/1751507641_qNf6Lc4y47.",
-            alt_text: "blob",
-            is_featured: true,
-            caption: null
-          },
-          {
-            id: 1341,
-            url: "https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/1751542211_NYvPfcu1vc.jpg",
-            alt_text: "b_3",
-            is_featured: false,
-            caption: null
-          },
-          {
-            id: 1342,
-            url: "https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/1751608344_qjw8sTjIre.jpg",
-            alt_text: "b_9",
-            is_featured: false,
-            caption: null
-          },
-          {
-            id: 1343,
-            url: "https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/1751611547_cQWXUXLlQr.jpg",
-            alt_text: "b_2",
-            is_featured: false,
-            caption: null
-          },
-          {
-            id: 1344,
-            url: "https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/1751610956_wuk7RRHoCX.jpg",
-            alt_text: "b_6",
-            is_featured: false,
-            caption: null
-          }
-        ],
-        featured_image: null,
-        tags: []
-      },
-      customer_details: {
-        travelers: [
-          { name: "Nathalie Nicole Matos", age: 30 }
-        ]
-      },
-      group_contact_person: {
-        fullname: "Nathalie Nicole Matos",
-        email: "matos.nathalienicole@gmail.com",
-        phone: "+639104320235",
-        relationship: "Group Leader"
-      }
-    }
-  }
-});
+// Booking data state
+const bookingData = ref(null);
+const isLoading = ref(true);
+const error = ref(null);
 
-const booking = computed(() => bookingData.value.payload.data.booking);
-const payment = computed(() => bookingData.value.payload.data.payment);
-const packageInfo = computed(() => bookingData.value.payload.data.bookable_snapshot);
-const contactPerson = computed(() => bookingData.value.payload.data.group_contact_person);
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
+const booking = computed(() => bookingData.value?.payload?.data?.booking || {});
+const payment = computed(() => bookingData.value?.payload?.data?.payment || {});
+const packageInfo = computed(() => bookingData.value?.payload?.data?.bookable_snapshot || {});
+const contactPerson = computed(() => bookingData.value?.payload?.data?.group_contact_person || {});
 
 function formatCurrency(amount: string | number): string {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -232,18 +90,86 @@ const fetchUser = async () => {
   axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
   try {
-    const res = await axios.get('https://www.visitcamsur.com/api/user');
+    const res = await axios.get(`${API_BASE}/user`);
     user.value = res.data;
     console.log(user.value);
-  } catch (err) {
+  } catch (err) {s
     console.error('Invalid token or expired', err);
   } finally {
     isLoadingUser.value = false;
   }
 };
 
-onMounted(() => {
-  fetchUser();
+const fetchBookingData = async () => {
+  try {
+    // Get payment reference from URL params or localStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    const paymentReference = urlParams.get('reference_no') || localStorage.getItem('paymentReference');
+    console.log(paymentReference);
+    if (!paymentReference) {
+      throw new Error('No payment reference found');
+    }
+
+    console.log('Fetching booking data for payment reference:', paymentReference);
+
+    // Step 1: Confirm payment and get booking reference
+    const confirmResponse = await fetch(`${API_BASE}/payments/${paymentReference}/confirm`, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`,
+      },
+    });
+
+    if (!confirmResponse.ok) {
+      throw new Error(`HTTP error! status: ${confirmResponse.status}`);
+    }
+
+    const confirmData = await confirmResponse.json();
+    console.log('Payment confirmation response:', confirmData);
+
+    if (!confirmData.success || !confirmData.data?.booking_reference) {
+      throw new Error(confirmData.message || 'Failed to confirm payment');
+    }
+
+    const bookingReference = confirmData.data.booking_reference;
+    console.log('Booking reference obtained:', bookingReference);
+
+    // Step 2: Fetch full booking details using booking reference
+    const bookingResponse = await fetch(`${API_BASE}/bookings/${bookingReference}`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`,
+      },
+    });
+
+    if (!bookingResponse.ok) {
+      throw new Error(`HTTP error! status: ${bookingResponse.status}`);
+    }
+
+    const bookingDataResponse = await bookingResponse.json();
+    console.log('Booking details fetched:', bookingDataResponse);
+
+    if (bookingDataResponse.success && bookingDataResponse.data) {
+      bookingData.value = bookingDataResponse.data;
+    } else {
+      throw new Error(bookingDataResponse.message || 'Failed to fetch booking details');
+    }
+  } catch (err) {
+    console.error('Error fetching booking data:', err);
+    error.value = err instanceof Error ? err.message : 'Failed to load booking data';
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+onMounted(async () => {
+  console.log('BookingSummary mounted');
+  await Promise.all([
+    fetchUser(),
+    fetchBookingData()
+  ]);
 });
 </script>
 
@@ -253,7 +179,28 @@ onMounted(() => {
   <AppHeader :user="user" :isLoading="isLoadingUser" />
   <div class="flex max-w-6xl mx-auto flex-col bg-white">
 
-    <div class="flex-1 bg-white">
+    <!-- Loading State -->
+    <div v-if="isLoading" class="flex items-center justify-center min-h-screen">
+      <div class="text-center">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        <p class="text-gray-600">Loading booking details...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div v-else-if="error" class="flex items-center justify-center min-h-screen">
+      <div class="text-center">
+        <div class="text-red-600 text-6xl mb-4">⚠️</div>
+        <h2 class="text-xl font-semibold text-gray-900 mb-2">Unable to load booking</h2>
+        <p class="text-gray-600 mb-4">{{ error }}</p>
+        <button @click="fetchBookingData" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+          Try Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Booking Summary Content -->
+    <div v-else-if="bookingData" class="flex-1 bg-white">
     <!-- Hero Section -->
     <section class="relative h-80 overflow-hidden rounded-b-2xl">
       <!-- Background Image -->
