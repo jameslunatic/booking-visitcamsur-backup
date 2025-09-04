@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { Head } from '@inertiajs/vue3';
 import AppHeader from '@/components/AppHeader.vue';
 import axios from 'axios';
@@ -23,23 +23,104 @@ interface BookingData {
   bookable: {
     title: string;
     featured_image?: string;
+    images?: { url?: string; is_featured?: boolean }[];
   };
   group_contact_person: {
     fullname: string;
     email: string;
     phone: string;
   };
+  booking_details?: {
+    pricing_details?: {
+      selected_tier?: { pax?: number; price?: number };
+      price_per_person?: number;
+      tier_pax?: number;
+    };
+  };
+}
+
+interface PaymentData {
+  id: number;
 }
 
 // Booking data state
 const bookingData = ref<BookingData | null>(null);
+const batchBookings = ref<BookingData[] | null>(null);
+const batchReference = ref<string | null>(null);
+const paymentData = ref<PaymentData | null>(null);
 const isLoading = ref(true);
 const error = ref<string | null>(null);
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
-const packageInfo = computed(() => bookingData.value?.bookable || { title: '', featured_image: '' });
-const contactPerson = computed(() => bookingData.value?.group_contact_person || { fullname: '', email: '', phone: '' });
+const currentBooking = computed<BookingData | null>(() => {
+  if (batchBookings.value && batchBookings.value.length > 0) {
+    return batchBookings.value[0] || null;
+  }
+  return bookingData.value;
+});
+
+const packageInfo = computed(() => currentBooking.value?.bookable || { title: '', featured_image: '' });
+const contactPerson = computed(() => currentBooking.value?.group_contact_person || { fullname: '', email: '', phone: '' });
+
+// Batch helpers
+const isBatch = computed(() => !!(batchBookings.value && batchBookings.value.length));
+const batchAllConfirmed = computed(() => (batchBookings.value || []).every(b => b.status === 'confirmed'));
+const batchAnyConfirmed = computed(() => (batchBookings.value || []).some(b => b.status === 'confirmed'));
+
+const paymentStatusText = computed(() => {
+  if (isBatch.value) {
+    if (batchAllConfirmed.value) return 'Online Payment Confirmed';
+    if (batchAnyConfirmed.value) return 'Online Payment Partially Confirmed';
+    return 'Online Payment Pending';
+  }
+  return currentBooking.value?.status === 'confirmed' ? 'Online Payment Confirmed' : 'Online Payment Pending';
+});
+
+const paymentAmount = computed(() => {
+  if (isBatch.value && batchBookings.value) {
+    return batchBookings.value.reduce((sum, b) => sum + parseFloat(b.final_amount || '0'), 0);
+  }
+  return parseFloat(currentBooking.value?.final_amount || '0');
+});
+
+// Carousel helpers for batch featured images
+const batchImages = computed<string[]>(() => {
+  if (!isBatch.value || !batchBookings.value) return [];
+  const urls: string[] = [];
+  for (const b of batchBookings.value) {
+    // Only use images coming from the batch booking data
+    const imgs = (b.bookable?.images || []).filter(img => !!img?.url);
+    for (const img of imgs) {
+      urls.push(img.url as string);
+    }
+  }
+  // Deduplicate while preserving order and drop obvious placeholders
+  const seen = new Set<string>();
+  return urls.filter(u => {
+    if (!u) return false;
+    if (u.includes('/images/banners/Banner.jpg')) return false;
+    if (seen.has(u)) return false;
+    seen.add(u);
+    return true;
+  });
+});
+const carouselIndex = ref(0);
+let carouselTimer: number | null = null;
+
+function startCarousel() {
+  if (carouselTimer || batchImages.value.length <= 1) return;
+  carouselTimer = window.setInterval(() => {
+    carouselIndex.value = (carouselIndex.value + 1) % batchImages.value.length;
+  }, 4000);
+}
+
+function stopCarousel() {
+  if (carouselTimer) {
+    clearInterval(carouselTimer);
+    carouselTimer = null;
+  }
+}
 
 function formatCurrency(amount: string | number): string {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -67,15 +148,16 @@ function formatTime(datetime: string): string {
 }
 
 function getFeaturedImage(): string {
-    console.log(packageInfo.value);
-  // Use featured_image from the API response or fallback to default
-  return packageInfo.value?.featured_image || '/images/logo_blue.png';
+  const primary = packageInfo.value?.featured_image;
+  const imgs = (packageInfo.value?.images || []).filter(i => i?.is_featured && !!i.url);
+  const fromFeaturedList = imgs.find(i => !!i.url)?.url;
+  return primary || fromFeaturedList || '/images/logo_blue.png';
 }
 
 // Calculate time remaining until booking date
 const timeRemaining = computed(() => {
   const now = new Date();
-  const travelDate = bookingData.value?.travel_date || bookingData.value?.checkin_date;
+  const travelDate = currentBooking.value?.travel_date || currentBooking.value?.checkin_date;
   if (!travelDate) {
     return { text: "Date not available", type: "unknown" };
   }
@@ -147,30 +229,7 @@ const fetchBookingData = async () => {
     console.log('Fetching booking data for payment reference:', paymentReference);
 
     // Step 1: Confirm payment and get booking reference
-    const confirmResponse = await fetch(`${API_BASE}/payments/${paymentReference}/confirm`, {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`,
-      },
-    });
-
-    if (!confirmResponse.ok) {
-      throw new Error(`HTTP error! status: ${confirmResponse.status}`);
-    }
-
-    const confirmData = await confirmResponse.json();
-    console.log('Payment confirmation response:', confirmData);
-
-    if (!confirmData.success || !confirmData.data?.booking_reference) {
-      throw new Error(confirmData.message || 'Failed to confirm payment');
-    }
-
-    const bookingReference = confirmData.data.booking_reference;
-    console.log('Booking reference obtained:', bookingReference);
-
-    // Step 2: Fetch full booking details using booking reference
-    const bookingResponse = await fetch(`${API_BASE}/bookings/${bookingReference}`, {
+    const confirmResponse = await fetch(`${API_BASE}/payments/${paymentReference}`, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
@@ -178,17 +237,50 @@ const fetchBookingData = async () => {
       },
     });
 
-    if (!bookingResponse.ok) {
-      throw new Error(`HTTP error! status: ${bookingResponse.status}`);
-    }
+    const confirmData = await confirmResponse.json();
+    const paymentPayload = confirmData?.data?.payment;
 
-    const bookingDataResponse = await bookingResponse.json();
-    console.log('Booking details fetched:', bookingDataResponse);
+    paymentData.value = paymentPayload || null;
 
-    if (bookingDataResponse.success && bookingDataResponse.data) {
-      bookingData.value = bookingDataResponse.data;
+    // Derive bookings from confirmData (single booking or batch booking)
+    const single = confirmData?.data?.booking;
+    const batch = Array.isArray(confirmData?.data?.batch_booking?.bookings)
+      ? confirmData.data.batch_booking.bookings
+      : null;
+
+    const mapToBookingData = (raw: any): BookingData => ({
+      id: raw.id,
+      booking_reference: raw.booking_reference,
+      booking_date: raw.booking_date,
+      travel_date: raw.travel_date || raw.checkin_date,
+      checkin_date: raw.checkin_date || raw.travel_date,
+      number_of_people: raw.number_of_people,
+      final_amount: raw.final_amount,
+      status: raw.status,
+      confirmed_at: raw.confirmed_at,
+      bookable: {
+        title: raw.bookable?.title || raw.bookable_snapshot?.title || '',
+        featured_image: raw.bookable?.featured_image || raw.bookable_snapshot?.featured_image || '',
+        images: raw.bookable_snapshot?.images || raw.bookable?.images || []
+      },
+      group_contact_person: {
+        fullname: raw.group_contact_person?.fullname || '',
+        email: raw.group_contact_person?.email || '',
+        phone: raw.group_contact_person?.phone || ''
+      }
+    });
+
+    if (single) {
+      bookingData.value = mapToBookingData(single);
+      batchBookings.value = null;
+      batchReference.value = null;
+    } else if (batch && batch.length > 0) {
+      batchBookings.value = batch.map(mapToBookingData);
+      bookingData.value = null;
+      batchReference.value = confirmData?.data?.batch_booking?.batch_reference || null;
+      // no dropdown anymore; list all bookings
     } else {
-      throw new Error(bookingDataResponse.message || 'Failed to fetch booking details');
+      throw new Error('Booking details not found in payment confirmation response');
     }
   } catch (err) {
     console.error('Error fetching booking data:', err);
@@ -203,8 +295,13 @@ onMounted(async () => {
   await Promise.all([
     fetchUser(),
     fetchBookingData(),
-]);
+  ]);
 console.log('va', bookingData.value);
+  startCarousel();
+});
+
+onUnmounted(() => {
+  stopCarousel();
 });
 </script>
 
@@ -235,17 +332,27 @@ console.log('va', bookingData.value);
     </div>
 
     <!-- Booking Summary Content -->
-    <div v-else-if="bookingData" class="flex-1 bg-white">
+    <div v-else-if="currentBooking" class="flex-1 bg-white">
     <!-- Hero Section -->
     <section class="relative h-80 overflow-hidden rounded-b-2xl">
       <!-- Background Image -->
       <div class="absolute inset-0">
-        <img
-          :src="getFeaturedImage()"
-          :alt="packageInfo?.title || 'Package'"
-          class="h-full w-full object-cover bg-gray-200"
-          @error="(e: any) => { if(e?.target) e.target.src = '/images/banners/Banner.jpg' }"
-        />
+        <template v-if="isBatch && batchImages.length">
+          <img
+            :src="batchImages[carouselIndex]"
+            :alt="packageInfo?.title || 'Package'"
+            class="h-full w-full object-cover bg-gray-200"
+            @error="(e: any) => { if(e?.target) e.target.src = '/images/banners/Banner.jpg' }"
+          />
+        </template>
+        <template v-else>
+          <img
+            :src="getFeaturedImage()"
+            :alt="packageInfo?.title || 'Package'"
+            class="h-full w-full object-cover bg-gray-200"
+            @error="(e: any) => { if(e?.target) e.target.src = '/images/banners/Banner.jpg' }"
+          />
+        </template>
         <div class="absolute inset-0 bg-black/60"></div>
       </div>
 
@@ -260,7 +367,7 @@ console.log('va', bookingData.value);
 
           <!-- Date/Time -->
           <div class="text-right text-white">
-            <div class="text-sm font-medium">{{ formatDate(bookingData.travel_date || bookingData.checkin_date) }}</div>
+            <div class="text-sm font-medium">{{ formatDate(currentBooking.travel_date || currentBooking.checkin_date) }}</div>
           </div>
         </div>
 
@@ -281,26 +388,30 @@ console.log('va', bookingData.value);
     <section class="bg-white px-6 py-8">
       <!-- Booking Details -->
       <div class="mb-8">
-        <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Booking Details</h2>
+        <h2 class="mb-2 text-center text-lg font-bold text-gray-900">Booking Details</h2>
         <div class="grid grid-cols-2 gap-4">
           <div class="space-y-3">
-            <div>
+            <div v-if="!isBatch">
               <div class="text-sm text-gray-500">Confirmation No.</div>
-              <div class="font-semibold text-gray-900">{{ bookingData.booking_reference }}</div>
+              <div class="font-semibold text-gray-900">{{ currentBooking.booking_reference }}</div>
+            </div>
+            <div v-else>
+              <div class="text-sm text-gray-500">Batch Reference</div>
+              <div class="font-semibold text-gray-900">{{ batchReference }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Booking ID</div>
-              <div class="font-semibold text-gray-900">{{ bookingData.id }}</div>
+              <div class="font-semibold text-gray-900">{{ currentBooking.id }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Book Date</div>
-              <div class="font-semibold text-gray-900">{{ formatDate(bookingData.booking_date) }}</div>
+              <div class="font-semibold text-gray-900">{{ formatDate(currentBooking.booking_date) }}</div>
             </div>
           </div>
           <div class="space-y-3">
             <div>
               <div class="text-sm text-gray-500">Transaction ID</div>
-              <div class="font-semibold text-gray-900">{{ bookingData.booking_reference }}</div>
+              <div class="font-semibold text-gray-900">{{ paymentData?.id ?? 'N/A' }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Ref. No.</div>
@@ -308,7 +419,7 @@ console.log('va', bookingData.value);
             </div>
             <div>
               <div class="text-sm text-gray-500">Booking Time</div>
-              <div class="font-semibold text-gray-900">{{ formatTime(bookingData.booking_date) }}</div>
+              <div class="font-semibold text-gray-900">{{ formatTime(currentBooking.booking_date) }}</div>
             </div>
           </div>
         </div>
@@ -354,24 +465,56 @@ console.log('va', bookingData.value);
       <!-- Package Description -->
       <div class="mb-8">
         <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Package Description</h2>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="space-y-3">
-            <div>
-              <div class="text-sm text-gray-500">Package</div>
-              <div class="font-semibold text-gray-900">{{ packageInfo?.title || 'N/A' }}</div>
+        <!-- Single booking summary -->
+        <template v-if="!batchBookings || !batchBookings.length">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <div class="text-sm text-gray-500">Package</div>
+                <div class="font-semibold text-gray-900">{{ packageInfo?.title || 'N/A' }}</div>
+              </div>
+              <div>
+                <div class="text-sm text-gray-500">No. of Guest</div>
+                <div class="font-semibold text-gray-900">{{ currentBooking.number_of_people }} Pax</div>
+              </div>
             </div>
-            <div>
-              <div class="text-sm text-gray-500">No. of Guest</div>
-              <div class="font-semibold text-gray-900">{{ bookingData.number_of_people }} Pax</div>
+            <div class="space-y-3">
+              <div class="text-right">
+                <div class="text-sm text-gray-500">Total Price</div>
+                <div class="text-lg font-bold text-gray-900">{{ formatCurrency(currentBooking.final_amount) }}</div>
+              </div>
             </div>
           </div>
-          <div class="space-y-3">
-            <div class="text-right">
-              <div class="text-sm text-gray-500">Price</div>
-              <div class="text-lg font-bold text-gray-900">{{ formatCurrency(bookingData.final_amount) }}</div>
+        </template>
+
+        <!-- Batch booking: follow previous design but list all items -->
+        <template v-else>
+            <div class="grid grid-cols-1 gap-4">
+                <div class="space-y-3" v-for="b in batchBookings" :key="b.booking_reference">
+                    <div class="flex justify-between">
+                        <div>
+                            <div class="text-sm text-gray-500">Package</div>
+                            <div class="font-semibold text-gray-900">{{ b.bookable.title || 'N/A' }}</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500 text-right">Booking Reference</div>
+                            <div class="font-semibold text-gray-900">{{ b.booking_reference || 'N/A' }}</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between">
+                        <div>
+                            <div class="text-sm text-gray-500">No. of Guest</div>
+                            <div class="font-semibold text-gray-900">{{ b.number_of_people }} Pax</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">Total Price</div>
+                            <div class="font-semibold text-gray-900 text-right">{{ formatCurrency(b.final_amount) }}</div>
+                        </div>
+                    </div>
+                    <div v-if="b !== batchBookings[batchBookings.length - 1]" class="border-t-2 border-dashed border-gray-300"></div>
+                </div>
             </div>
-          </div>
-        </div>
+        </template>
       </div>
 
         <!-- broken lines -->
@@ -384,12 +527,11 @@ console.log('va', bookingData.value);
         <div class="grid grid-cols-2 gap-4">
           <div>
             <div class="text-sm text-gray-500">Payment Status</div>
-            <div class="font-semibold text-gray-900" v-if="bookingData.status === 'confirmed'">Online Payment Confirmed</div>
-            <div class="font-semibold text-gray-900" v-else>Online Payment Pending</div>
+            <div class="font-semibold text-gray-900">{{ paymentStatusText }}</div>
           </div>
           <div class="text-right">
             <div class="text-sm text-gray-500">Amount</div>
-            <div class="text-lg font-bold text-blue-600">{{ formatCurrency(bookingData.final_amount) }}</div>
+            <div class="text-lg font-bold text-blue-600">{{ formatCurrency(paymentAmount) }}</div>
           </div>
         </div>
       </div>
