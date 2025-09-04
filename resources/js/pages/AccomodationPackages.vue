@@ -133,7 +133,7 @@ function addToTripCart(item: any) {
     <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
         <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
         <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
             <Card class="h-full hover:shadow-lg transition-shadow">
               <!-- Image/Placeholder -->
