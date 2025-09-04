@@ -257,7 +257,9 @@
         <!-- Guest Information Modal (Compact) -->
         <div v-if="isGuestModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
             <!-- <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"> -->
-            <div class="mx-4 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white p-6">
+            <div
+                class="mx-2 max-h-[90vh] w-[calc(100%-1rem)] max-w-full overflow-y-auto rounded-lg bg-white p-4 sm:mx-4 sm:w-full sm:max-w-xl sm:p-6 md:max-w-2xl lg:max-w-3xl"
+            >
                 <div class="mb-4 flex items-center justify-between">
                     <h3 class="text-lg font-semibold">Guest Information</h3>
                     <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
@@ -315,15 +317,20 @@
                     <div>
                         <h4 class="mb-3 font-semibold">Group Contact Person</h4>
                         <p class="mb-2 text-xs text-gray-600">Emergency contact or group representative.</p>
-                        <div class="flex gap-2">
+                        <div class="flex flex-col gap-2 sm:flex-row">
                             <input
                                 type="text"
                                 v-model="modalGroupContact.fullname"
-                                class="rounded-lg border px-3 py-2 text-sm"
+                                class="rounded-lg border px-3 py-2 text-sm sm:flex-1"
                                 placeholder="Full Name"
                             />
-                            <input type="email" v-model="modalGroupContact.email" class="rounded-lg border px-3 py-2 text-sm" placeholder="Email" />
-                            <div class="flex">
+                            <input
+                                type="email"
+                                v-model="modalGroupContact.email"
+                                class="rounded-lg border px-3 py-2 text-sm sm:flex-1"
+                                placeholder="Email"
+                            />
+                            <div class="flex sm:flex-1">
                                 <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
                                 <input
                                     type="tel"
@@ -350,20 +357,20 @@
                     <!-- Guest Details -->
                     <div>
                         <h4 class="mb-3 font-semibold">Guest Details</h4>
-                        <div class="flex gap-2">
+                        <div class="flex flex-col gap-2 sm:flex-row">
                             <input
                                 type="text"
                                 v-model="modalContactPerson.fullName"
-                                class="w-1/3 rounded-lg border px-3 py-2 text-sm"
+                                class="rounded-lg border px-3 py-2 text-sm sm:w-1/3"
                                 placeholder="Full Name"
                             />
                             <input
                                 type="email"
                                 v-model="modalContactPerson.email"
-                                class="w-1/3 rounded-lg border px-3 py-2 text-sm"
+                                class="rounded-lg border px-3 py-2 text-sm sm:w-1/3"
                                 placeholder="Email"
                             />
-                            <div class="flex w-1/3">
+                            <div class="flex sm:w-1/3">
                                 <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
                                 <input
                                     type="tel"
