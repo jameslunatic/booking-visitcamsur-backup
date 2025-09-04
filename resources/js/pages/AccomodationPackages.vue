@@ -11,6 +11,31 @@ import { onMounted, onUnmounted, ref } from 'vue';
 defineOptions({
   name: "AccomodationPackages"
 })
+
+const user = ref(null);
+const isLoadingUser = ref(true);
+
+const fetchUser = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get(`${API_BASE}/user`);
+        user.value = res.data;
+        console.log(user.value);
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+        // logout();
+    } finally {
+        isLoadingUser.value = false;
+    }
+};
+
 const accomodation = ref<any[]>([]);
 const loadingPackages = ref(true);
 const packagesError = ref('');
@@ -85,12 +110,13 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
 
 
 onMounted(() => {
+    fetchUser();
     fetchAccomodationPackages();
 });
 
 </script>
 <template>
-  <AppHeader :user="null" />
+  <AppHeader :user="user" />
     <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
         <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
         <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
