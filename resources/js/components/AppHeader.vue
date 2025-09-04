@@ -3,7 +3,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
 
 const page = usePage();
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -17,6 +17,7 @@ const cartItemCount = getCartItemCount;
 const cartItems = getCartItems;
 const cartTotal = getCartTotal;
 const showCartPreview = ref(false);
+const isScrolled = ref(false);
 
 // Track selected suggestion index for keyboard navigation
 const selectedSuggestionIndex = ref(-1);
@@ -157,15 +158,36 @@ function handleMouseLeave() {
 function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
     removeFromCart(itemId, date, cartItemId);
 }
+
+// Handle scroll for header transparency
+function handleScroll() {
+    isScrolled.value = window.scrollY > 50;
+}
+
+onMounted(() => {
+    window.addEventListener('scroll', handleScroll);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('scroll', handleScroll);
+});
 </script>
 
 <template>
-    <header class="sticky top-0 z-30 bg-white shadow-sm">
+    <header 
+        class="sticky top-0 z-30 transition-all duration-300"
+        :style="{ backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
+        :class="isScrolled ? 'shadow-sm' : ''"
+    >
         <div class="container mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
             <!-- Logo and Search (Desktop) -->
             <div class="flex items-center gap-4">
                 <Link :href="route('home')">
-                    <img src="/images/logo_blue.png" alt="Visit CamSur Logo" class="h-10 w-auto cursor-pointer md:h-14" />
+                    <img 
+                        :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'" 
+                        alt="Visit CamSur Logo" 
+                        class="h-10 w-auto cursor-pointer md:h-14 transition-all duration-300 relative z-10" 
+                    />
                 </Link>
                 <!-- Search Bar - Hidden on mobile -->
                 <div class="relative ml-4 hidden items-center md:flex">
@@ -209,10 +231,10 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
             </div>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden items-center gap-2 font-medium md:text-sm text-gray-700 md:flex md:gap-3 lg:gap-4">
-                <a href="#" class="transition-colors hover:text-[#2eb9f2]">Winter Packages</a>
-                <a href="/tour-package" class="transition-colors hover:text-[#2eb9f2]">Tour Packages</a>
-                <a href="/accomodations" class="transition-colors hover:text-[#2eb9f2]">Accomodation Packages</a>
+            <nav class="hidden items-center gap-2 font-medium md:text-sm text-black md:flex md:gap-3 lg:gap-4">
+                <a href="#" class="transition-colors hover:text-[#2eb9f2] text-black">Winter Packages</a>
+                <a href="/tour-package" class="transition-colors hover:text-[#2eb9f2] text-black">Tour Packages</a>
+                <a href="/accomodations" class="transition-colors hover:text-[#2eb9f2] text-black">Accomodation Packages</a>
                 <!-- <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a> -->
 
                 <!-- Loading State -->
@@ -276,8 +298,8 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
                 <!-- Guest User Links -->
                 <div v-else class="flex items-center gap-4">
-                    <a href="/register" class="transition-colors hover:text-[#2eb9f2]">Sign Up</a>
-                    <a href="/login" class="transition-colors hover:text-blue-600">Login</a>
+                    <a href="/register" class="transition-colors hover:text-[#2eb9f2] text-black">Sign Up</a>
+                    <a href="/login" class="transition-colors hover:text-blue-600 text-black">Login</a>
                 </div>
 
                 <!-- Cart Button - Visible for all users -->
@@ -388,7 +410,7 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
             <!-- Mobile Menu Button -->
             <button @click="toggleMobileMenu" class="rounded-lg p-2 transition-colors hover:bg-gray-100 md:hidden">
-                <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>

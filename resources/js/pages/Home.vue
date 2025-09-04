@@ -1,5 +1,8 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
+    <div class="flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white relative" style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%);">
+        <!-- Background Image Overlay -->
+        <div class="absolute top-0 left-0 w-full h-96 bg-cover bg-center bg-no-repeat opacity-30 pointer-events-none" 
+             style="background-image: url('/images/bgg.png')"></div>
 
         <Head title="Visit CamSur" />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
@@ -70,6 +73,7 @@
             </div>
         </section> -->
 
+        <!-- Commented out sliding banner
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex items-center overflow-hidden rounded-xl md:rounded-2xl">
                 <div class="relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
@@ -83,6 +87,80 @@
                                 }
                             " />
                     </transition>
+                </div>
+            </div>
+        </section>
+        -->
+
+        <!-- New Static Banner Section -->
+        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+            <div class="flex gap-4 md:gap-6">
+                <!-- Main Banner -->
+                <div class="flex-1">
+                    <div class="relative overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
+                        <img 
+                            src="/images/banner.png" 
+                            alt="Winter Package Wakeboarding 2025-2026" 
+                            class="w-full h-full object-cover"
+                            @error="
+                                (event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }
+                            "
+                        />
+                    </div>
+                </div>
+                
+                <!-- Side Cards -->
+                <div class="hidden md:flex md:flex-col md:gap-4 md:w-64" style="aspect-ratio: 16/9">
+                    <!-- Winter Weekly Package Card 1 -->
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-gray-800">Winter Weekly Package</h3>
+                                    <p class="text-xs text-gray-500 mt-1">7 Nights - 8 Days</p>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">🔥 Hot Deal</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500">From</span>
+                            <span class="text-lg font-bold text-[var(--color-skyblue)] ml-1">₱ 299</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Winter Weekly Package Card 2 -->
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-gray-800">Winter Weekly Package</h3>
+                                    <p class="text-xs text-gray-500 mt-1">7 Nights - 8 Days</p>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">🔥 Hot Deal</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500">From</span>
+                            <span class="text-lg font-bold text-[var(--color-skyblue)] ml-1">₱ 299</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
