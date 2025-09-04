@@ -1,86 +1,96 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader :user="user" :isLoading="isLoadingUser"/>
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
+            <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
-        <!-- <CategoryIcons /> -->
-        <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
-        <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-        <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
-            <!-- Breadcrumb -->
-            <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
+            <!-- <CategoryIcons /> -->
+            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+            <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                <!-- Breadcrumb -->
+                <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
 
-            <!-- Title -->
-            <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+                <!-- Title -->
+                <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                <!-- Main Article (2/3 width) -->
-                <div class="md:col-span-2">
-                    <!-- Thumbnail -->
-                    <!-- Image -->
-                    <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
-                        <div class="flex-1">
-                            <img
-                                :src="getImageUrl(pkg.articles[0].images[0])"
-                                :alt="pkg.articles[0].images[0]?.alt_text || pkg.articles[0].title"
-                                class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
-                                @error="onImageError($event)"
-                            />
-                        </div>
-                        <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
-                            <img
-                                v-if="pkg.articles[0].images[1]"
-                                :src="getImageUrl(pkg.articles[0].images[1])"
-                                :alt="pkg.articles[0].images[1]?.alt_text || pkg.articles[0].title"
-                                class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
-                                @error="onImageError($event)"
-                            />
-                            <img
-                                v-if="pkg.articles[0].images[2]"
-                                :src="getImageUrl(pkg.articles[0].images[2])"
-                                :alt="pkg.articles[0].images[2]?.alt_text || pkg.articles[0].title"
-                                class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
-                                @error="onImageError($event)"
-                            />
-                        </div>
-                    </div>
-                    <!-- Title -->
-                    <h1 class="mb-2 text-2xl font-bold text-gray-900">{{ pkg.articles[0].title }}</h1>
-                    <!-- Content -->
-                    <div class="mb-4 text-gray-700" v-html="pkg.articles[0].description"></div>
-
-                    <!-- TODO: does not work, maybe experiences don't support comments. An alternative is to use the comments from the article-->
-                    <!-- Comments Section -->
-                    <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
-
-                    <!-- Comments Section For Main Article-->
-                    <Comments :id="pkg.articles[0].id" :type="'article'"  :user="user ?? undefined" />
-                </div>
-                <!-- Sidebar Articles (1/3 width) -->
-                <div class="md:col-span-1">
-                    <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
-                    <div v-if="(pkg.articles.length - 1) >= 1 ">
-                        <Link
-                            v-for="item in pkg.articles.slice(1)"
-                            :key="item.id"
-                            class="flex items-center gap-3 mb-4 p-2 rounded hover:bg-gray-50 transition"
-                            :href="route('articles.show', item.id)"
-                        >
-                            <img
-                                :src="getImageUrl(item.images[0])"
-                                alt="Thumbnail"
-                                class="w-16 h-16 object-cover rounded"
-                                @error="onImageError"
-                            />
-                            <div>
-                                <div class="font-medium text-gray-900">{{ item.title }}</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <!-- Main Article (2/3 width) -->
+                    <div class="md:col-span-2">
+                        <!-- Thumbnail -->
+                        <!-- Image -->
+                        <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
+                            <div class="flex-1">
+                                <img
+                                    :src="getImageUrl(pkg.articles[0].images[0])"
+                                    :alt="pkg.articles[0].images[0]?.alt_text || pkg.articles[0].title"
+                                    class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
+                                    @error="onImageError($event)"
+                                />
                             </div>
-                        </Link>
+                            <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
+                                <img
+                                    v-if="pkg.articles[0].images[1]"
+                                    :src="getImageUrl(pkg.articles[0].images[1])"
+                                    :alt="pkg.articles[0].images[1]?.alt_text || pkg.articles[0].title"
+                                    class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                                    @error="onImageError($event)"
+                                />
+                                <img
+                                    v-if="pkg.articles[0].images[2]"
+                                    :src="getImageUrl(pkg.articles[0].images[2])"
+                                    :alt="pkg.articles[0].images[2]?.alt_text || pkg.articles[0].title"
+                                    class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                                    @error="onImageError($event)"
+                                />
+                            </div>
+                        </div>
+                        <!-- Title -->
+                        <h1 class="mb-2 text-2xl font-bold text-gray-900">{{ pkg.articles[0].title }}</h1>
+                        <!-- Content -->
+                        <div class="mb-4 text-gray-700" v-html="pkg.articles[0].description"></div>
+
+                        <!-- TODO: does not work, maybe experiences don't support comments. An alternative is to use the comments from the article-->
+                        <!-- Comments Section -->
+                        <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
+
+                        <!-- Comments Section For Main Article-->
+                        <Comments :id="pkg.articles[0].id" :type="'article'"  :user="user ?? undefined" />
                     </div>
-                    <div v-else class="text-gray-400">No related articles found.</div>
+                    <!-- Sidebar Articles (1/3 width) -->
+                    <div class="md:col-span-1">
+                        <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
+                        <div v-if="(pkg.articles.length - 1) >= 1 ">
+                            <Link
+                                v-for="item in pkg.articles.slice(1)"
+                                :key="item.id"
+                                class="flex items-center gap-3 mb-4 p-2 rounded hover:bg-gray-50 transition"
+                                :href="route('articles.show', item.id)"
+                            >
+                                <img
+                                    :src="getImageUrl(item.images[0])"
+                                    alt="Thumbnail"
+                                    class="w-16 h-16 object-cover rounded"
+                                    @error="onImageError"
+                                />
+                                <div>
+                                    <div class="font-medium text-gray-900">{{ item.title }}</div>
+                                </div>
+                            </Link>
+                        </div>
+                        <div v-else class="text-gray-400">No related articles found.</div>
+                    </div>
                 </div>
             </div>
+            <AppFooter />
         </div>
-        <AppFooter />
     </div>
 </template>
 
