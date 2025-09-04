@@ -14,23 +14,25 @@
                 <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                 <!-- Title -->
                 <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
+                
+                <span class="text-xs bg-purple-400/30 px-4 py-1 border border-purple-300 rounded-full">{{ pkg.activity ?? '' }}</span>
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 mt-7 md:gap-6">
                     <div class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5" />
                         <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                     </div>
                     <div class="flex items-center gap-1">
                         <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">6.5k</span>
+                        <!-- <span class="text-xs md:text-sm">6.5k</span> -->
                     </div>
-                    <div class="flex items-center gap-1">
+                    <!-- <div class="flex items-center gap-1">
                         <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">1.1k</span>
-                    </div>
+                    </div> -->
                     <div class="flex items-center gap-1">
-                        <ShareIcon class="h-4 w-4 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">974</span>
+                        <ShareIcon class="h-4 w-4 md:h-4 md:w-4" />
+                        <!-- <span class="text-xs md:text-sm">974</span> -->
                     </div>
                 </div>
                 <!-- Image Gallery -->
@@ -150,7 +152,18 @@
                 <div class="my-6 md:my-8">
                     <div v-if="pkg && pkg.inclusions">
                         <div class="mb-3 flex items-center gap-2 md:mb-4">
-                            <span class="text-base font-semibold text-gray-900 md:text-lg">Package Includes</span>
+                            <!-- Plus Icon with Box Background -->
+                            <div class="flex items-center justify-center h-6 w-6 rounded-md bg-black cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                    fill="none" 
+                                    viewBox="0 0 24 24" 
+                                    stroke-width="2" 
+                                    stroke="currentColor" 
+                                    class="h-4 w-4 text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                </svg>
+                            </div>
+                           <span class="text-base font-semibold text-gray-900 md:text-lg">Inclusions</span>
                         </div>
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
                             <div
@@ -247,7 +260,7 @@
                             </li>
                         </ul>
                     </div>
-                    <div
+                    <!-- <div
                         v-else
                         class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
                     >
@@ -265,7 +278,7 @@
                         <p class="max-w-xs text-center text-xs text-gray-500">
                             Detailed itinerary information will be provided after booking confirmation.
                         </p>
-                    </div>
+                    </div> -->
                 </div>
                 <!-- Accordion -->
                 <div class="my-6 md:my-8">
