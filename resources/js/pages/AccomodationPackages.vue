@@ -122,13 +122,13 @@ onMounted(() => {
 
               <!-- Price Section -->
               <div class="px-3 inline-flex gap-1">
-                <p class="text-blue-700 font-semibold">{{ item.price_display }}</p> per person 
+                <p class="text-[#2eb9f2] font-semibold">{{ item.price_display }}</p> per person 
               </div>
 
               <!-- Action Buttons (Add to Cart & Book Now) -->
               <div class="px-2 mb-3 inline-flex justify-center gap-3">
                 <div class="justify-center border font-medium text-sm p-3 hover:shadow-sm transition-shadow duration-300 hover:bg-gray-50 rounded-2xl">Add to Trip Cart</div>
-                <div class="justify-center border font-medium bg-blue-600 hover:shadow-sm transition hover:bg-blue-700 duration-300 text-white text-sm p-3 rounded-2xl">Book Now</div>
+                <div class="justify-center border font-medium bg-[#2eb9f2] hover:shadow-sm transition hover:bg-[#1b9ccf] duration-300 text-white text-sm p-3 rounded-2xl">Book Now</div>
               </div>
             </Card>
           </Link>
