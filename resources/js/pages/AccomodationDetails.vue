@@ -87,6 +87,21 @@
                         </button>
                     </div>
                 </div>
+                <!-- Terms and Conditions -->
+                <div class="my-6 md:my-8">
+                    <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
+                        <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
+                        <div>
+                            <div v-for="item in accordionItems" :key="item.title" class="mb-1 border-b border-gray-300 last:border-b-0">
+                                    <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
+                                <div class="px-2 text-xs text-gray-600 md:text-sm">
+                                    {{ item.content }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Info Row: Rating, Duration, Max -->
 
                 <!-- Description Box -->
@@ -186,21 +201,10 @@ const fetchUser = async () => {
 const openAccordion = ref<number | null>(null);
 // const accordionItems = [ ...old items... ];
 const accordionItems = [
-    {
-        title: 'Pick-up & Meet-up Instructions',
-        content: 'Detailed Information about pick-up locations and meet-up points will be provided after booking confirmation.',
-    },
-    {
-        title: 'Know before booking',
-        content: 'Please ensure you have read and understood all requirements, restrictions, and reccomendations before making your booking.',
-    },
-    {
-        title: 'Use Guide',
-        content: 'Instructions on how to use your booking confirmation, what to bring, and how to prepare for your tour experience.',
-    },
+    
     {
         title: 'Terms and Conditions',
-        content: 'By booking this tour, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
+        content: 'By booking this accomodation, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
     },
 ];
 
