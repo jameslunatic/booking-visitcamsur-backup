@@ -85,72 +85,82 @@ function badgeClass(status: string) {
 </script>
 
 <template>
-  <AppHeader :user="user" :isLoading="isLoadingUser" />
-  <main class="container mx-auto max-w-6xl px-4 py-6">
-    <div class="mb-5 flex items-center justify-between">
-      <div>
-        <h1 class="text-2xl font-bold text-gray-900">My Bookings</h1>
-        <p class="text-sm text-gray-500">Track your tours and accommodation reservations</p>
-      </div>
-      <div v-if="totalItems" class="rounded-full bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] text-xs font-semibold px-3 py-1">{{ totalItems }} total</div>
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <main class="container mx-auto max-w-6xl px-4 py-6">
+                <div class="mb-5 flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">My Bookings</h1>
+                    <p class="text-sm text-gray-500">Track your tours and accommodation reservations</p>
+                </div>
+                <div v-if="totalItems" class="rounded-full bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] text-xs font-semibold px-3 py-1">{{ totalItems }} total</div>
+                </div>
+                <div v-if="error" class="rounded-lg border border-red-200 bg-red-50 text-red-700 p-3 text-sm mb-4">{{ error }}</div>
+
+                <div v-if="loading" class="space-y-3">
+                <div v-for="i in 3" :key="i" class="animate-pulse rounded-xl border border-gray-200 bg-white p-4 md:p-5">
+                    <div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
+                    <div class="h-5 w-2/3 bg-gray-200 rounded"></div>
+                    <div class="mt-3 h-4 w-1/2 bg-gray-200 rounded"></div>
+                </div>
+                </div>
+
+                <div v-else>
+                <div v-if="bookings.length === 0" class="rounded-xl border border-gray-200 bg-white p-8 text-center">
+                    <div class="mx-auto mb-2 h-10 w-10 rounded-full bg-[var(--color-skyblue)]/10 flex items-center justify-center text-[var(--color-skyblue)]">📄</div>
+                    <div class="font-semibold text-gray-900">No bookings yet</div>
+                    <div class="text-sm text-gray-500">Start exploring and book your next adventure.</div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
+                    <div class="flex gap-4">
+                        <div class="hidden sm:flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
+                        {{ (b.booking_type?.display_name || b.booking_type?.name || 'B')[0] }}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-900 truncate">{{ b.bookable?.title || 'Booking' }}</h3>
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.status)">{{ b.status || '—' }}</span>
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.payment_status)">{{ b.payment_status || '—' }}</span>
+                        </div>
+                        <div class="mt-1 text-sm text-gray-600">
+                            <span class="font-medium">Ref:</span> {{ b.booking_reference || b.reference_number || b.id }}
+                            <span class="mx-2">•</span>
+                            <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
+                            <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
+                        </div>
+                        <div class="mt-1 text-sm text-gray-600">
+                            {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_',' ') || 'Package' }}
+                        </div>
+                        </div>
+                        <div class="text-right">
+                        <div class="text-xs text-gray-500">Amount</div>
+                        <div class="text-base md:text-lg font-bold text-[var(--color-skyblue)]">₱{{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}</div>
+                        <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" class="mt-2 inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50">View</Link>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div v-if="lastPage > 1" class="mt-4 flex items-center justify-between">
+                    <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===1" @click="goto(currentPage-1)">Prev</button>
+                    <div class="text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span></div>
+                    <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===lastPage" @click="goto(currentPage+1)">Next</button>
+                </div>
+                </div>
+            </main>
+        <AppFooter />
     </div>
-    <div v-if="error" class="rounded-lg border border-red-200 bg-red-50 text-red-700 p-3 text-sm mb-4">{{ error }}</div>
-
-    <div v-if="loading" class="space-y-3">
-      <div v-for="i in 3" :key="i" class="animate-pulse rounded-xl border border-gray-200 bg-white p-4 md:p-5">
-        <div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
-        <div class="h-5 w-2/3 bg-gray-200 rounded"></div>
-        <div class="mt-3 h-4 w-1/2 bg-gray-200 rounded"></div>
-      </div>
-    </div>
-
-    <div v-else>
-      <div v-if="bookings.length === 0" class="rounded-xl border border-gray-200 bg-white p-8 text-center">
-        <div class="mx-auto mb-2 h-10 w-10 rounded-full bg-[var(--color-skyblue)]/10 flex items-center justify-center text-[var(--color-skyblue)]">📄</div>
-        <div class="font-semibold text-gray-900">No bookings yet</div>
-        <div class="text-sm text-gray-500">Start exploring and book your next adventure.</div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4">
-        <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
-          <div class="flex gap-4">
-            <div class="hidden sm:flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
-              {{ (b.booking_type?.display_name || b.booking_type?.name || 'B')[0] }}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-base md:text-lg font-semibold text-gray-900 truncate">{{ b.bookable?.title || 'Booking' }}</h3>
-                <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.status)">{{ b.status || '—' }}</span>
-                <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.payment_status)">{{ b.payment_status || '—' }}</span>
-              </div>
-              <div class="mt-1 text-sm text-gray-600">
-                <span class="font-medium">Ref:</span> {{ b.booking_reference || b.reference_number || b.id }}
-                <span class="mx-2">•</span>
-                <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
-                <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
-              </div>
-              <div class="mt-1 text-sm text-gray-600">
-                {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_',' ') || 'Package' }}
-              </div>
-            </div>
-            <div class="text-right">
-              <div class="text-xs text-gray-500">Amount</div>
-              <div class="text-base md:text-lg font-bold text-[var(--color-skyblue)]">₱{{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}</div>
-              <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" class="mt-2 inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50">View</Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div v-if="lastPage > 1" class="mt-4 flex items-center justify-between">
-        <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===1" @click="goto(currentPage-1)">Prev</button>
-        <div class="text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span></div>
-        <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===lastPage" @click="goto(currentPage+1)">Next</button>
-      </div>
-    </div>
-  </main>
-  <AppFooter />
-  </template>
+</template>
 
 <style scoped>
 </style>

@@ -349,244 +349,254 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Booking Summary" />
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <Head title="Booking Summary" />
 
-    <AppHeader :user="user" :isLoading="isLoadingUser" />
-    <div class="mx-auto flex max-w-6xl flex-col bg-white">
-        <!-- Loading State -->
-        <div v-if="isLoading" class="flex min-h-screen items-center justify-center">
-            <div class="text-center">
-                <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
-                <p class="text-gray-600">Loading booking details...</p>
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <div class="mx-auto flex max-w-6xl flex-col bg-white">
+            <!-- Loading State -->
+            <div v-if="isLoading" class="flex min-h-screen items-center justify-center">
+                <div class="text-center">
+                    <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
+                    <p class="text-gray-600">Loading booking details...</p>
+                </div>
             </div>
-        </div>
 
-        <!-- Error State -->
-        <div v-else-if="error" class="flex min-h-screen items-center justify-center">
-            <div class="text-center">
-                <div class="mb-4 text-6xl text-red-600">⚠️</div>
-                <h2 class="mb-2 text-xl font-semibold text-gray-900">Unable to load booking</h2>
-                <p class="mb-4 text-gray-600">{{ error }}</p>
-                <button @click="fetchBookingData" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Try Again</button>
+            <!-- Error State -->
+            <div v-else-if="error" class="flex min-h-screen items-center justify-center">
+                <div class="text-center">
+                    <div class="mb-4 text-6xl text-red-600">⚠️</div>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">Unable to load booking</h2>
+                    <p class="mb-4 text-gray-600">{{ error }}</p>
+                    <button @click="fetchBookingData" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Try Again</button>
+                </div>
             </div>
-        </div>
 
-        <!-- Booking Summary Content -->
-        <div v-else-if="currentBooking" class="flex-1 bg-white">
-            <!-- Hero Section -->
-            <section class="relative h-80 overflow-hidden rounded-b-2xl">
-                <!-- Background Image -->
-                <div class="absolute inset-0">
-                    <template v-if="isBatch && batchImages.length">
-                        <img
-                            :src="batchImages[carouselIndex]"
-                            :alt="packageInfo?.title || 'Package'"
-                            class="h-full w-full bg-gray-200 object-cover"
-                            @error="
-                                (e: any) => {
-                                    if (e?.target) e.target.src = '/images/banners/Banner.jpg';
-                                }
-                            "
-                        />
-                    </template>
-                    <template v-else>
-                        <img
-                            :src="getFeaturedImage()"
-                            :alt="packageInfo?.title || 'Package'"
-                            class="h-full w-full bg-gray-200 object-cover"
-                            @error="
-                                (e: any) => {
-                                    if (e?.target) e.target.src = '/images/banners/Banner.jpg';
-                                }
-                            "
-                        />
-                    </template>
-                    <div class="absolute inset-0 bg-black/60"></div>
-                </div>
+            <!-- Booking Summary Content -->
+            <div v-else-if="currentBooking" class="flex-1 bg-white">
+                <!-- Hero Section -->
+                <section class="relative h-80 overflow-hidden rounded-b-2xl">
+                    <!-- Background Image -->
+                    <div class="absolute inset-0">
+                        <template v-if="isBatch && batchImages.length">
+                            <img
+                                :src="batchImages[carouselIndex]"
+                                :alt="packageInfo?.title || 'Package'"
+                                class="h-full w-full bg-gray-200 object-cover"
+                                @error="
+                                    (e: any) => {
+                                        if (e?.target) e.target.src = '/images/banners/Banner.jpg';
+                                    }
+                                "
+                            />
+                        </template>
+                        <template v-else>
+                            <img
+                                :src="getFeaturedImage()"
+                                :alt="packageInfo?.title || 'Package'"
+                                class="h-full w-full bg-gray-200 object-cover"
+                                @error="
+                                    (e: any) => {
+                                        if (e?.target) e.target.src = '/images/banners/Banner.jpg';
+                                    }
+                                "
+                            />
+                        </template>
+                        <div class="absolute inset-0 bg-black/60"></div>
+                    </div>
 
-                <!-- Header Content -->
-                <div class="relative z-10 flex h-full flex-col justify-between p-6">
-                    <!-- Top Bar -->
-                    <div class="flex items-center justify-between">
-                        <!-- Logo -->
-                        <div class="flex items-center">
-                            <img src="/images/logo_white.png" alt="Visit Camsur" class="h-20 w-auto" />
+                    <!-- Header Content -->
+                    <div class="relative z-10 flex h-full flex-col justify-between p-6">
+                        <!-- Top Bar -->
+                        <div class="flex items-center justify-between">
+                            <!-- Logo -->
+                            <div class="flex items-center">
+                                <img src="/images/logo_white.png" alt="Visit Camsur" class="h-20 w-auto" />
+                            </div>
+
+                            <!-- Date/Time -->
+                            <div class="text-right text-white">
+                                <div class="text-sm font-medium">{{ formatDate(currentBooking.travel_date || currentBooking.checkin_date) }}</div>
+                            </div>
                         </div>
 
-                        <!-- Date/Time -->
-                        <div class="text-right text-white">
-                            <div class="text-sm font-medium">{{ formatDate(currentBooking.travel_date || currentBooking.checkin_date) }}</div>
+                        <!-- Main Message -->
+                        <div class="text-center text-white">
+                            <h1 class="mb-4 text-3xl font-bold md:text-4xl">{{ timeRemaining.text }}</h1>
+                            <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
+                                Your adventure is almost here. Get ready for an unforgettable experience! We can't wait to welcome you. Start counting
+                                down... the thrill begins soon!
+                            </p>
+                        </div>
+
+                        <!-- Bottom spacing -->
+                        <div></div>
+                    </div>
+                </section>
+
+                <!-- Booking Details Section -->
+                <section class="bg-white px-6 py-8">
+                    <!-- Booking Details -->
+                    <div class="mb-8">
+                        <h2 class="mb-2 text-center text-lg font-bold text-gray-900">Booking Details</h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-3">
+                                <div v-if="!isBatch">
+                                    <div class="text-sm text-gray-500">Confirmation No.</div>
+                                    <div class="font-semibold text-gray-900">{{ currentBooking.booking_reference }}</div>
+                                </div>
+                                <div v-else>
+                                    <div class="text-sm text-gray-500">Batch Reference</div>
+                                    <div class="font-semibold text-gray-900">{{ batchReference }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Booking ID</div>
+                                    <div class="font-semibold text-gray-900">{{ currentBooking.id }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Book Date</div>
+                                    <div class="font-semibold text-gray-900">{{ formatDate(currentBooking.booking_date) }}</div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="text-sm text-gray-500">Transaction ID</div>
+                                    <div class="font-semibold text-gray-900">{{ paymentData?.id ?? 'N/A' }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Ref. No.</div>
+                                    <div class="font-semibold text-gray-900">{{ paymentReferenceNumber }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Booking Time</div>
+                                    <div class="font-semibold text-gray-900">{{ formatTime(currentBooking.booking_date) }}</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Main Message -->
-                    <div class="text-center text-white">
-                        <h1 class="mb-4 text-3xl font-bold md:text-4xl">{{ timeRemaining.text }}</h1>
-                        <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
-                            Your adventure is almost here. Get ready for an unforgettable experience! We can't wait to welcome you. Start counting
-                            down... the thrill begins soon!
-                        </p>
+                    <!-- broken lines -->
+                    <div class="mb-8">
+                        <div class="border-t-2 border-dashed border-gray-300"></div>
                     </div>
 
-                    <!-- Bottom spacing -->
-                    <div></div>
-                </div>
-            </section>
-
-            <!-- Booking Details Section -->
-            <section class="bg-white px-6 py-8">
-                <!-- Booking Details -->
-                <div class="mb-8">
-                    <h2 class="mb-2 text-center text-lg font-bold text-gray-900">Booking Details</h2>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="space-y-3">
-                            <div v-if="!isBatch">
-                                <div class="text-sm text-gray-500">Confirmation No.</div>
-                                <div class="font-semibold text-gray-900">{{ currentBooking.booking_reference }}</div>
-                            </div>
-                            <div v-else>
-                                <div class="text-sm text-gray-500">Batch Reference</div>
-                                <div class="font-semibold text-gray-900">{{ batchReference }}</div>
-                            </div>
-                            <div>
-                                <div class="text-sm text-gray-500">Booking ID</div>
-                                <div class="font-semibold text-gray-900">{{ currentBooking.id }}</div>
-                            </div>
-                            <div>
-                                <div class="text-sm text-gray-500">Book Date</div>
-                                <div class="font-semibold text-gray-900">{{ formatDate(currentBooking.booking_date) }}</div>
-                            </div>
-                        </div>
-                        <div class="space-y-3">
-                            <div>
-                                <div class="text-sm text-gray-500">Transaction ID</div>
-                                <div class="font-semibold text-gray-900">{{ paymentData?.id ?? 'N/A' }}</div>
-                            </div>
-                            <div>
-                                <div class="text-sm text-gray-500">Ref. No.</div>
-                                <div class="font-semibold text-gray-900">{{ paymentReferenceNumber }}</div>
-                            </div>
-                            <div>
-                                <div class="text-sm text-gray-500">Booking Time</div>
-                                <div class="font-semibold text-gray-900">{{ formatTime(currentBooking.booking_date) }}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- broken lines -->
-                <div class="mb-8">
-                    <div class="border-t-2 border-dashed border-gray-300"></div>
-                </div>
-
-                <!-- Guest Information -->
-                <div class="mb-8">
-                    <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Guest Information</h2>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="space-y-3">
-                            <div>
-                                <div class="text-sm text-gray-500">Lead Guest</div>
-                                <div class="font-semibold text-gray-900">{{ contactPerson?.fullname || 'N/A' }}</div>
-                            </div>
-                            <div>
-                                <div class="text-sm text-gray-500">Country</div>
-                                <div class="font-semibold text-gray-900">Philippines</div>
-                            </div>
-                        </div>
-                        <div class="space-y-3">
-                            <div>
-                                <div class="text-sm text-gray-500">Email</div>
-                                <div class="font-semibold text-gray-900">{{ contactPerson?.email || 'N/A' }}</div>
-                            </div>
-                            <div>
-                                <div class="text-sm text-gray-500">Contact No.</div>
-                                <div class="font-semibold text-gray-900">{{ contactPerson?.phone || 'N/A' }}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- broken lines -->
-                <div class="mb-8">
-                    <div class="border-t-2 border-dashed border-gray-300"></div>
-                </div>
-
-                <!-- Package Description -->
-                <div class="mb-8">
-                    <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Package Description</h2>
-                    <!-- Single booking summary -->
-                    <template v-if="!batchBookings || !batchBookings.length">
+                    <!-- Guest Information -->
+                    <div class="mb-8">
+                        <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Guest Information</h2>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-gray-500">Package</div>
-                                    <div class="font-semibold text-gray-900">{{ packageInfo?.title || 'N/A' }}</div>
+                                    <div class="text-sm text-gray-500">Lead Guest</div>
+                                    <div class="font-semibold text-gray-900">{{ contactPerson?.fullname || 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">No. of Guest</div>
-                                    <div class="font-semibold text-gray-900">{{ currentBooking.number_of_people }} Pax</div>
+                                    <div class="text-sm text-gray-500">Country</div>
+                                    <div class="font-semibold text-gray-900">Philippines</div>
                                 </div>
                             </div>
                             <div class="space-y-3">
-                                <div class="text-right">
-                                    <div class="text-sm text-gray-500">Total Price</div>
-                                    <div class="text-lg font-bold text-gray-900">{{ formatCurrency(currentBooking.final_amount) }}</div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Email</div>
+                                    <div class="font-semibold text-gray-900">{{ contactPerson?.email || 'N/A' }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Contact No.</div>
+                                    <div class="font-semibold text-gray-900">{{ contactPerson?.phone || 'N/A' }}</div>
                                 </div>
                             </div>
-                        </div>
-                    </template>
-
-                    <!-- Batch booking: follow previous design but list all items -->
-                    <template v-else>
-                        <div class="grid grid-cols-1 gap-4">
-                            <div class="space-y-3" v-for="b in batchBookings" :key="b.booking_reference">
-                                <div class="flex justify-between">
-                                    <div>
-                                        <div class="text-sm text-gray-500">Package</div>
-                                        <div class="font-semibold text-gray-900">{{ b.bookable.title || 'N/A' }}</div>
-                                    </div>
-                                    <div>
-                                        <div class="text-right text-sm text-gray-500">Booking Reference</div>
-                                        <div class="font-semibold text-gray-900">{{ b.booking_reference || 'N/A' }}</div>
-                                    </div>
-                                </div>
-                                <div class="flex justify-between">
-                                    <div>
-                                        <div class="text-sm text-gray-500">No. of Guest</div>
-                                        <div class="font-semibold text-gray-900">{{ b.number_of_people }} Pax</div>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm text-gray-500">Total Price</div>
-                                        <div class="text-right font-semibold text-gray-900">{{ formatCurrency(b.final_amount) }}</div>
-                                    </div>
-                                </div>
-                                <div v-if="b !== batchBookings[batchBookings.length - 1]" class="border-t-2 border-dashed border-gray-300"></div>
-                            </div>
-                        </div>
-                    </template>
-                </div>
-
-                <!-- broken lines -->
-                <div class="mb-8">
-                    <div class="border-t-2 border-dashed border-gray-300"></div>
-                </div>
-
-                <!-- Payment Status -->
-                <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <div class="text-sm text-gray-500">Payment Status</div>
-                            <div class="font-semibold text-gray-900">{{ paymentStatusText }}</div>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-sm text-gray-500">Amount</div>
-                            <div class="text-lg font-bold text-blue-600">{{ formatCurrency(paymentAmount) }}</div>
                         </div>
                     </div>
-                </div>
-            </section>
-        </div>
-    </div>
 
-    <AppFooter />
+                    <!-- broken lines -->
+                    <div class="mb-8">
+                        <div class="border-t-2 border-dashed border-gray-300"></div>
+                    </div>
+
+                    <!-- Package Description -->
+                    <div class="mb-8">
+                        <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Package Description</h2>
+                        <!-- Single booking summary -->
+                        <template v-if="!batchBookings || !batchBookings.length">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-3">
+                                    <div>
+                                        <div class="text-sm text-gray-500">Package</div>
+                                        <div class="font-semibold text-gray-900">{{ packageInfo?.title || 'N/A' }}</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-gray-500">No. of Guest</div>
+                                        <div class="font-semibold text-gray-900">{{ currentBooking.number_of_people }} Pax</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="text-right">
+                                        <div class="text-sm text-gray-500">Total Price</div>
+                                        <div class="text-lg font-bold text-gray-900">{{ formatCurrency(currentBooking.final_amount) }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Batch booking: follow previous design but list all items -->
+                        <template v-else>
+                            <div class="grid grid-cols-1 gap-4">
+                                <div class="space-y-3" v-for="b in batchBookings" :key="b.booking_reference">
+                                    <div class="flex justify-between">
+                                        <div>
+                                            <div class="text-sm text-gray-500">Package</div>
+                                            <div class="font-semibold text-gray-900">{{ b.bookable.title || 'N/A' }}</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-right text-sm text-gray-500">Booking Reference</div>
+                                            <div class="font-semibold text-gray-900">{{ b.booking_reference || 'N/A' }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <div>
+                                            <div class="text-sm text-gray-500">No. of Guest</div>
+                                            <div class="font-semibold text-gray-900">{{ b.number_of_people }} Pax</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm text-gray-500">Total Price</div>
+                                            <div class="text-right font-semibold text-gray-900">{{ formatCurrency(b.final_amount) }}</div>
+                                        </div>
+                                    </div>
+                                    <div v-if="b !== batchBookings[batchBookings.length - 1]" class="border-t-2 border-dashed border-gray-300"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- broken lines -->
+                    <div class="mb-8">
+                        <div class="border-t-2 border-dashed border-gray-300"></div>
+                    </div>
+
+                    <!-- Payment Status -->
+                    <div class="mb-8">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-sm text-gray-500">Payment Status</div>
+                                <div class="font-semibold text-gray-900">{{ paymentStatusText }}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-gray-500">Amount</div>
+                                <div class="text-lg font-bold text-blue-600">{{ formatCurrency(paymentAmount) }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <AppFooter />
+    </div>
 </template>
