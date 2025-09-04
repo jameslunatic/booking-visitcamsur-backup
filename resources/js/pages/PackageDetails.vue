@@ -17,7 +17,7 @@
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div class="flex items-center gap-1">
-                        <LocationIcon class="h-4 w-4 text-blue-500 md:h-5 md:w-5" />
+                        <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5" />
                         <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                     </div>
                     <div class="flex items-center gap-1">
@@ -139,7 +139,7 @@
                         </button>
                         <button
                             @click="navigateToBooking"
-                            class="flex-1 rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                            class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
                         >
                             Book Now
                         </button>
@@ -159,7 +159,7 @@
                                 class="flex items-center gap-3 rounded-lg border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 transition-colors hover:border-blue-200"
                             >
                                 <div class="flex-shrink-0">
-                                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500">
+                                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-skyblue)]">
                                         <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                         </svg>
