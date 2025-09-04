@@ -4,6 +4,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CardDescription from '@/components/ui/card/CardDescription.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 import { Link, router } from '@inertiajs/vue3';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -252,5 +253,8 @@ function addToTripCart(item: any) {
         </section>
 
         <AppFooter />
+
+        <!-- Toast Container -->
+        <ToastContainer />
     </div>
 </template>

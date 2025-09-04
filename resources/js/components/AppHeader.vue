@@ -145,13 +145,27 @@ function toggleMobileMenu() {
 }
 
 // Handle mouse leave with delay to allow moving to popup
+let mouseLeaveTimeout: NodeJS.Timeout | null = null;
+
 function handleMouseLeave() {
+    // Clear any existing timeout
+    if (mouseLeaveTimeout) {
+        clearTimeout(mouseLeaveTimeout);
+    }
+
     // Add a small delay to allow mouse to move to popup
-    setTimeout(() => {
-        if (!showCartPreview.value) {
-            showCartPreview.value = false;
-        }
-    }, 100);
+    mouseLeaveTimeout = setTimeout(() => {
+        showCartPreview.value = false;
+    }, 150);
+}
+
+function handleMouseEnter() {
+    // Clear any pending hide timeout when mouse enters
+    if (mouseLeaveTimeout) {
+        clearTimeout(mouseLeaveTimeout);
+        mouseLeaveTimeout = null;
+    }
+    showCartPreview.value = true;
 }
 
 // Remove item from cart
@@ -296,7 +310,7 @@ onUnmounted(() => {
 
                 <!-- Cart (always last, fixed size) -->
                 <div class="relative flex h-10 w-10 items-center justify-center"
-                @mouseenter="showCartPreview = true"
+                @mouseenter="handleMouseEnter"
                 @mouseleave="handleMouseLeave">
                     <a :href="route('trip-cart')" class="relative">
                         <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
@@ -311,8 +325,8 @@ onUnmounted(() => {
                     <!-- Cart Preview Popup -->
                     <div
                         v-if="showCartPreview"
-                        @mouseenter="showCartPreview = true"
-                        @mouseleave="showCartPreview = false"
+                        @mouseenter="handleMouseEnter"
+                        @mouseleave="handleMouseLeave"
                         class="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
                     >
                         <div class="p-4">
