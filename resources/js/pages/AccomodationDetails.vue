@@ -204,7 +204,7 @@ const accordionItems = [
     
     {
         title: 'Terms and Conditions',
-        content: 'By booking this tour, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
+        content: 'By booking this accomodation, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
     },
 ];
 
