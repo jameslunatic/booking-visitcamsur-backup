@@ -1,349 +1,359 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
-        <Head title="Trip Cart" />
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
+            <Head title="Trip Cart" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <!-- Main Content -->
-        <main class="flex-1">
-            <!-- Page Header -->
-            <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
-                <h1 class="mb-2 text-lg font-bold text-black md:text-xl">Trip Cart</h1>
-            </div>
+            <!-- Main Content -->
+            <main class="flex-1">
+                <!-- Page Header -->
+                <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                    <h1 class="mb-2 text-lg font-bold text-black md:text-xl">Trip Cart</h1>
+                </div>
 
-            <!-- Cart Content -->
-            <div class="mx-auto max-w-4xl px-4 pb-20">
-                <!-- Cart Items -->
-                <div v-if="cartItems.length > 0" class="mb-6">
-                    <div
-                        v-for="item in expandedItems"
-                        :key="`${item.id}-${item.date || ''}-${item._row}`"
-                        class="mb-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
-                    >
-                        <div class="flex items-start gap-3">
-                            <!-- Checkbox -->
-                            <div class="mt-1">
-                                <input
-                                    type="checkbox"
-                                    class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                    :checked="isSelected(itemKey(item))"
-                                    @change="toggleSelect(itemKey(item))"
-                                />
-                            </div>
-
-                            <!-- Item Image -->
-                            <div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-gray-200">
-                                <img :src="item.image" :alt="item.title" class="h-full w-full object-cover" />
-                            </div>
-
-                            <!-- Item Details -->
-                            <div class="min-w-0 flex-1">
-                                <h3 class="line-clamp-2 font-semibold text-gray-900">{{ item.title }}</h3>
-                                <div class="mt-2 space-y-1 text-sm text-gray-600">
-                                    <div class="flex items-center gap-2">
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                                            />
-                                        </svg>
-                                        <span>Group of {{ item.pax }}</span>
-                                    </div>
-                                    <div v-if="item.date" class="flex items-center gap-2">
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                                            />
-                                        </svg>
-                                        <span>{{ formatDate(item.date) }}</span>
-                                    </div>
+                <!-- Cart Content -->
+                <div class="mx-auto max-w-4xl px-4 pb-20">
+                    <!-- Cart Items -->
+                    <div v-if="cartItems.length > 0" class="mb-6">
+                        <div
+                            v-for="item in expandedItems"
+                            :key="`${item.id}-${item.date || ''}-${item._row}`"
+                            class="mb-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
+                        >
+                            <div class="flex items-start gap-3">
+                                <!-- Checkbox -->
+                                <div class="mt-1">
+                                    <input
+                                        type="checkbox"
+                                        class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                        :checked="isSelected(itemKey(item))"
+                                        @change="toggleSelect(itemKey(item))"
+                                    />
                                 </div>
-                                <div class="mt-2 text-lg font-bold text-blue-700">{{ formatPriceNoDecimals(item.price * item.pax) }}</div>
-                                <div class="text-xs text-gray-500">{{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}</div>
-                            </div>
 
-                            <!-- Action Buttons -->
-                            <div class="flex flex-col gap-2">
-                                <button @click="removeOne(item)" class="p-2 text-gray-400 hover:text-red-500">
-                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                        />
-                                    </svg>
-                                </button>
-                                <button @click="openEditModal(item)" class="p-2 text-gray-400 hover:text-blue-500">
-                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                        />
-                                    </svg>
+                                <!-- Item Image -->
+                                <div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-gray-200">
+                                    <img :src="item.image" :alt="item.title" class="h-full w-full object-cover" />
+                                </div>
+
+                                <!-- Item Details -->
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="line-clamp-2 font-semibold text-gray-900">{{ item.title }}</h3>
+                                    <div class="mt-2 space-y-1 text-sm text-gray-600">
+                                        <div class="flex items-center gap-2">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                                />
+                                            </svg>
+                                            <span>Group of {{ item.pax }}</span>
+                                        </div>
+                                        <div v-if="item.date" class="flex items-center gap-2">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                                />
+                                            </svg>
+                                            <span>{{ formatDate(item.date) }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-lg font-bold text-blue-700">{{ formatPriceNoDecimals(item.price * item.pax) }}</div>
+                                    <div class="text-xs text-gray-500">{{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}</div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="flex flex-col gap-2">
+                                    <button @click="removeOne(item)" class="p-2 text-gray-400 hover:text-red-500">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                            />
+                                        </svg>
+                                    </button>
+                                    <button @click="openEditModal(item)" class="p-2 text-gray-400 hover:text-blue-500">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                            />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Subtotal (moved into normal flow) -->
+                        <div class="mt-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <div class="text-sm text-gray-600">
+                                        Subtotal ({{ selectedCount }} item{{ selectedCount !== 1 ? 's' : '' }} selected)
+                                    </div>
+                                    <div class="text-xl font-bold text-black">{{ formatPriceNoDecimals(selectedTotal) }}</div>
+                                </div>
+                                <button
+                                    @click="proceedToBooking"
+                                    :disabled="selectedCount === 0"
+                                    class="mt-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:mt-0"
+                                >
+                                    Book now
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <!-- Subtotal (moved into normal flow) -->
-                    <div class="mt-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-                        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <div class="text-sm text-gray-600">
-                                    Subtotal ({{ selectedCount }} item{{ selectedCount !== 1 ? 's' : '' }} selected)
-                                </div>
-                                <div class="text-xl font-bold text-black">{{ formatPriceNoDecimals(selectedTotal) }}</div>
+
+                    <!-- Empty Cart State -->
+                    <div v-else class="mb-6 py-12 text-center">
+                        <div class="mx-auto mb-4 h-24 w-24 text-gray-300">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m6 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"
+                                />
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-lg font-medium text-gray-900">Your cart is empty</h3>
+                        <p class="mb-1 text-gray-600">Checkout some packages below</p>
+                        <p class="mb-4 text-gray-500">you might find just what you're looking for!</p>
+                        <Link
+                            :href="route('home')"
+                            class="inline-flex items-center rounded-md border border-transparent bg-[var(--color-skyblue)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-skyblue-dark)]"
+                        >
+                            Explore Packages
+                        </Link>
+                    </div>
+
+                    <!-- You might also like -->
+                    <div v-if="recommendations.length > 0" class="mb-6">
+                        <h2 class="mb-4 text-lg font-bold text-black">You might also like</h2>
+                        <div class="relative">
+                            <button
+                                class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                                @click="scrollRow(recRowRef, -1)"
+                                aria-label="Scroll left"
+                            >
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
+                                <Link
+                                    v-for="rec in recommendations"
+                                    :key="rec.id"
+                                    :href="route('packages.show', rec.id)"
+                                    :data="{ fallback: rec }"
+                                    class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
+                                >
+                                    <div class="h-32 bg-gray-200">
+                                        <img :src="getPackageImage(rec)" :alt="rec.title" class="h-full w-full object-cover" />
+                                    </div>
+                                    <div class="p-3">
+                                        <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ rec.title }}</h3>
+                                        <div class="mt-2 flex items-center gap-1 text-xs text-gray-600">
+                                            <svg class="h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                                <path
+                                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                                />
+                                            </svg>
+                                            <span>{{ rec.rating || '0.0' }} ({{ rec.reviews_count || 0 }}) {{ rec.booked || 0 }} Booked</span>
+                                        </div>
+                                        <div class="mt-2 text-sm font-bold">from {{ formatPriceNoDecimals(getLowestPrice(rec.pricing_tiers)) }}</div>
+                                    </div>
+                                </Link>
                             </div>
                             <button
-                                @click="proceedToBooking"
-                                :disabled="selectedCount === 0"
-                                class="mt-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:mt-0"
+                                class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                                @click="scrollRow(recRowRef, 1)"
+                                aria-label="Scroll right"
                             >
-                                Book now
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Featured Destinations -->
+                    <div v-if="featuredDestinations.length > 0" class="mb-6">
+                        <h2 class="mb-4 text-lg font-bold text-black">Featured Destinations</h2>
+                        <div class="relative">
+                            <button
+                                class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                                @click="scrollRow(destRowRef, -1)"
+                                aria-label="Scroll left"
+                            >
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <div ref="destRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
+                                <Link
+                                    v-for="dest in featuredDestinations"
+                                    :key="dest.id"
+                                    :href="route('destinations.show', dest.id)"
+                                    :data="{ fallback: dest }"
+                                    class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
+                                >
+                                    <div class="relative h-58 bg-gray-200">
+                                        <!-- Background Image -->
+                                        <img :src="getDestinationImage(dest)" :alt="dest.title" class="h-full w-full object-cover" />
+
+                                        <!-- Optional Logo -->
+                                        <!-- <div v-if="dest.logo"
+                                        class="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs font-medium text-gray-700 z-10">
+                                        {{ dest.logo }}
+                                    </div> -->
+
+                                        <!-- Title Over Image -->
+                                        <h3 class="absolute bottom-2 left-2 z-20 line-clamp-2 text-sm font-semibold drop-shadow-lg">
+                                            {{ dest.title }}
+                                        </h3>
+                                    </div>
+
+                                    <!-- <div class="p-3">
+                                        <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ dest.title }}</h3>
+                                        <div class="mt-2 text-sm font-bold">
+                                            from {{ formatPriceNoDecimals(getLowestPrice(dest.pricing_tiers)) }}
+                                        </div>
+                                    </div> -->
+                                </Link>
+                            </div>
+                            <button
+                                class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
+                                @click="scrollRow(destRowRef, 1)"
+                                aria-label="Scroll right"
+                            >
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
                             </button>
                         </div>
                     </div>
                 </div>
+            </main>
 
-                <!-- Empty Cart State -->
-                <div v-else class="mb-6 py-12 text-center">
-                    <div class="mx-auto mb-4 h-24 w-24 text-gray-300">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m6 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"
+            <!-- Edit Modal -->
+            <div v-if="isEditOpen" class="modal-overlay">
+                <div class="modal-card p-4 md:p-5">
+                    <div class="mb-3 text-base font-semibold text-gray-900">Booking Details</div>
+
+                    <!-- Package Title -->
+                    <div class="mb-4 rounded-lg bg-gray-50 p-3">
+                        <h3 class="font-medium text-gray-900">{{ editPkg?.title || 'Package' }}</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- Date -->
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-gray-700">Select check-in date</label>
+                            <!-- <input type="date" v-model="editDate" :min="todayStr" -->
+                            <input
+                                type="date"
+                                v-model="editDate"
+                                :min="dayAfterTomorrowStr"
+                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                             />
-                        </svg>
-                    </div>
-                    <h3 class="mb-2 text-lg font-medium text-gray-900">Your cart is empty</h3>
-                    <p class="mb-1 text-gray-600">Checkout some packages below</p>
-                    <p class="mb-4 text-gray-500">you might find just what you're looking for!</p>
-                    <Link
-                        :href="route('home')"
-                        class="inline-flex items-center rounded-md border border-transparent bg-[var(--color-skyblue)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-skyblue-dark)]"
-                    >
-                        Explore Packages
-                    </Link>
-                </div>
-
-                <!-- You might also like -->
-                <div v-if="recommendations.length > 0" class="mb-6">
-                    <h2 class="mb-4 text-lg font-bold text-black">You might also like</h2>
-                    <div class="relative">
-                        <button
-                            class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
-                            @click="scrollRow(recRowRef, -1)"
-                            aria-label="Scroll left"
-                        >
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                            </svg>
-                        </button>
-                        <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
-                            <Link
-                                v-for="rec in recommendations"
-                                :key="rec.id"
-                                :href="route('packages.show', rec.id)"
-                                :data="{ fallback: rec }"
-                                class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
-                            >
-                                <div class="h-32 bg-gray-200">
-                                    <img :src="getPackageImage(rec)" :alt="rec.title" class="h-full w-full object-cover" />
-                                </div>
-                                <div class="p-3">
-                                    <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ rec.title }}</h3>
-                                    <div class="mt-2 flex items-center gap-1 text-xs text-gray-600">
-                                        <svg class="h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                            />
-                                        </svg>
-                                        <span>{{ rec.rating || '0.0' }} ({{ rec.reviews_count || 0 }}) {{ rec.booked || 0 }} Booked</span>
-                                    </div>
-                                    <div class="mt-2 text-sm font-bold">from {{ formatPriceNoDecimals(getLowestPrice(rec.pricing_tiers)) }}</div>
-                                </div>
-                            </Link>
                         </div>
-                        <button
-                            class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
-                            @click="scrollRow(recRowRef, 1)"
-                            aria-label="Scroll right"
-                        >
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Featured Destinations -->
-                <div v-if="featuredDestinations.length > 0" class="mb-6">
-                    <h2 class="mb-4 text-lg font-bold text-black">Featured Destinations</h2>
-                    <div class="relative">
-                        <button
-                            class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
-                            @click="scrollRow(destRowRef, -1)"
-                            aria-label="Scroll left"
-                        >
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                            </svg>
-                        </button>
-                        <div ref="destRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
-                            <Link
-                                v-for="dest in featuredDestinations"
-                                :key="dest.id"
-                                :href="route('destinations.show', dest.id)"
-                                :data="{ fallback: dest }"
-                                class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
-                            >
-                                <div class="relative h-58 bg-gray-200">
-                                    <!-- Background Image -->
-                                    <img :src="getDestinationImage(dest)" :alt="dest.title" class="h-full w-full object-cover" />
-
-                                    <!-- Optional Logo -->
-                                    <!-- <div v-if="dest.logo"
-                                    class="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs font-medium text-gray-700 z-10">
-                                    {{ dest.logo }}
-                                </div> -->
-
-                                    <!-- Title Over Image -->
-                                    <h3 class="absolute bottom-2 left-2 z-20 line-clamp-2 text-sm font-semibold drop-shadow-lg">
-                                        {{ dest.title }}
-                                    </h3>
-                                </div>
-
-                                <!-- <div class="p-3">
-                                    <h3 class="line-clamp-2 text-sm font-semibold text-gray-900">{{ dest.title }}</h3>
-                                    <div class="mt-2 text-sm font-bold">
-                                        from {{ formatPriceNoDecimals(getLowestPrice(dest.pricing_tiers)) }}
-                                    </div>
-                                </div> -->
-                            </Link>
-                        </div>
-                        <button
-                            class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
-                            @click="scrollRow(destRowRef, 1)"
-                            aria-label="Scroll right"
-                        >
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- Edit Modal -->
-        <div v-if="isEditOpen" class="modal-overlay">
-            <div class="modal-card p-4 md:p-5">
-                <div class="mb-3 text-base font-semibold text-gray-900">Booking Details</div>
-
-                <!-- Package Title -->
-                <div class="mb-4 rounded-lg bg-gray-50 p-3">
-                    <h3 class="font-medium text-gray-900">{{ editPkg?.title || 'Package' }}</h3>
-                </div>
-                <div class="space-y-4">
-                    <!-- Date -->
-                    <div>
-                        <label class="mb-2 block text-sm font-medium text-gray-700">Select check-in date</label>
-                        <!-- <input type="date" v-model="editDate" :min="todayStr" -->
-                        <input
-                            type="date"
-                            v-model="editDate"
-                            :min="dayAfterTomorrowStr"
-                            class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                        />
-                    </div>
-                    <!-- Bed Type (accommodation only) -->
-                    <div
-                        v-if="
-                            editPkg?.type === 'accommodation' ||
-                            (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
-                        "
-                    >
-                        <div class="mb-2 text-sm font-medium text-gray-700">Bed type</div>
-                        <select
-                            v-model="editBedType"
-                            class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                        >
-                            <option value="queen">Queen</option>
-                            <option value="twin">Twin</option>
-                        </select>
-                    </div>
-                    <!-- Tiers (hidden for accommodation) -->
-                    <div
-                        v-if="
-                            !(
+                        <!-- Bed Type (accommodation only) -->
+                        <div
+                            v-if="
                                 editPkg?.type === 'accommodation' ||
                                 (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
-                            )
-                        "
-                    >
-                        <div class="mb-2 text-sm font-medium text-gray-700">Select package</div>
-                        <div class="space-y-2">
-                            <label
-                                v-for="tier in editTiers"
-                                :key="tier.pax"
-                                class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
+                            "
+                        >
+                            <div class="mb-2 text-sm font-medium text-gray-700">Bed type</div>
+                            <select
+                                v-model="editBedType"
+                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                             >
-                                <input type="radio" :value="tier.pax" v-model="editTier" class="peer hidden" />
-                                <div
-                                    class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500"
+                                <option value="queen">Queen</option>
+                                <option value="twin">Twin</option>
+                            </select>
+                        </div>
+                        <!-- Tiers (hidden for accommodation) -->
+                        <div
+                            v-if="
+                                !(
+                                    editPkg?.type === 'accommodation' ||
+                                    (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                                )
+                            "
+                        >
+                            <div class="mb-2 text-sm font-medium text-gray-700">Select package</div>
+                            <div class="space-y-2">
+                                <label
+                                    v-for="tier in editTiers"
+                                    :key="tier.pax"
+                                    class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
                                 >
-                                    <svg class="h-4 w-4" fill="white" stroke="gray" stroke-width="6" viewBox="0 0 24 24">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                            <path
-                                                d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"
-                                            />
+                                    <input type="radio" :value="tier.pax" v-model="editTier" class="peer hidden" />
+                                    <div
+                                        class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500"
+                                    >
+                                        <svg class="h-4 w-4" fill="white" stroke="gray" stroke-width="6" viewBox="0 0 24 24">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                <path
+                                                    d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"
+                                                />
+                                            </svg>
                                         </svg>
-                                    </svg>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
+                                    <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }} per person</span>
+                                </label>
+                                <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                    No packages available
                                 </div>
-                                <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
-                                <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }} per person</span>
-                            </label>
-                            <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
-                                No packages available
+                            </div>
+                        </div>
+
+                        <!-- Total Amount (hidden for accommodation) -->
+                        <div
+                            v-if="
+                                !(
+                                    editPkg?.type === 'accommodation' ||
+                                    (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                                )
+                            "
+                            class="rounded-lg border border-gray-200 bg-blue-50 p-3"
+                        >
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-700">Total Amount</span>
+                                <span class="text-lg font-bold text-blue-600">{{ formatPriceNoDecimals(editTotalAmount) }}</span>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Total Amount (hidden for accommodation) -->
-                    <div
-                        v-if="
-                            !(
-                                editPkg?.type === 'accommodation' ||
-                                (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
-                            )
-                        "
-                        class="rounded-lg border border-gray-200 bg-blue-50 p-3"
-                    >
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-medium text-gray-700">Total Amount</span>
-                            <span class="text-lg font-bold text-blue-600">{{ formatPriceNoDecimals(editTotalAmount) }}</span>
-                        </div>
+                    <div class="mt-4 flex justify-end gap-2">
+                        <button
+                            @click="closeEditModal"
+                            class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                        >
+                            Cancel
+                        </button>
+                        <button @click="saveEditChanges" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+                            Save changes
+                        </button>
                     </div>
-                </div>
-                <div class="mt-4 flex justify-end gap-2">
-                    <button
-                        @click="closeEditModal"
-                        class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
-                    >
-                        Cancel
-                    </button>
-                    <button @click="saveEditChanges" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-                        Save changes
-                    </button>
                 </div>
             </div>
         </div>
-    </div>
 
-    <AppFooter />
+        <AppFooter />
+    </div>
 </template>
 
 <script setup lang="ts">

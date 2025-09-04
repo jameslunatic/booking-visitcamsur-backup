@@ -109,7 +109,7 @@
                                             </span>
                                             <span class="flex gap-3.5 mr-auto">
                                                 <span v-for="i in tier.pax" :key="i" class="flex items-center -mx-3">
-                                                    <img src="/images/group.svg" alt="people icon"
+                                                    <img src="/images/Group.svg" alt="people icon"
                                                         class="h-4 w-4 md:h-5 md:w-5" @error="onImageError" />
                                                 </span>
                                             </span>
