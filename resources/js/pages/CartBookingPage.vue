@@ -333,7 +333,56 @@
 
                         <!-- Group Contact Person -->
                         <div class="rounded-lg border bg-white p-4">
-                            <h4 class="mb-3 font-semibold">Group Contact Person</h4>
+                            <div class="flex items-center justify-between">
+                                <h4 class="mb-3 font-semibold">Group Contact Person</h4>
+                                <div v-if="user">
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            class="h-4 w-4 rounded border-gray-300 text-[var(--color-skyblue)] focus:ring-blue-500"
+                                            @change="
+                                                (e) => {
+                                                    if (e.target.checked) {
+                                                        // build fullname from available name parts
+                                                        const parts = [
+                                                            user.first_name ?? user.firstName ?? user.first ?? '',
+                                                            user.middle_name ?? user.middleName ?? user.middle ?? '',
+                                                            user.last_name ?? user.lastName ?? user.last ?? '',
+                                                        ]
+                                                            .map((s) => String(s || '').trim())
+                                                            .filter(Boolean);
+                                                        const fullname = parts.join(' ') || user.full_name || user.fullName || user.name || '';
+                                                        modalGroupContact.fullname = fullname;
+
+                                                        modalGroupContact.email = user.email ?? user.email_address ?? user.emailAddress ?? '';
+
+                                                        // normalize phone to expected '9XXXXXXXXX' format (strip non-digits, country/leading zero)
+                                                        modalGroupContact.phone = String(
+                                                            user.phone ?? user.mobile_no ?? user.contact_number ?? user.contactNumber ?? '',
+                                                        )
+                                                            .replace(/\\D/g, '')
+                                                            .replace(/^63/, '')
+                                                            .replace(/^0/, '')
+                                                            .slice(-10);
+
+                                                        // keep existing relationship or set sensible default if desired
+                                                        if (!modalGroupContact.relationship) {
+                                                            modalGroupContact.relationship = '';
+                                                        }
+                                                    } else {
+                                                        modalGroupContact.fullname = '';
+                                                        modalGroupContact.email = '';
+                                                        modalGroupContact.phone = '';
+                                                        modalGroupContact.relationship = '';
+                                                    }
+                                                }
+                                            "
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700">Same As Account</span>
+                                    </label>
+                                </div>
+                            </div>
+
                             <p class="mb-2 text-xs text-gray-600">Emergency contact or group representative.</p>
                             <div class="flex flex-col gap-2 sm:flex-row">
                                 <input
@@ -884,7 +933,8 @@ const fetchUser = async () => {
 
     try {
         const res = await axios.get(`${API_BASE}/user`);
-        user.value = res.data;
+        // support API shapes like { data: { ...user... } } and { ...user... }
+        user.value = res.data?.data || res.data;
     } catch (err) {
         console.error('Invalid token or expired', err);
     } finally {
