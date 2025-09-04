@@ -43,9 +43,13 @@
                             <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
                             <span class="text-xs md:text-sm">1.1k</span>
                         </div> -->
-                        <div class="flex items-center gap-1">
+                        <div
+                            class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                            @click="incrementShare(pkg.id, $event)"
+                            :class="{ 'opacity-50': sharingPackages.has(pkg.id) }"
+                        >
                             <ShareIcon class="h-4 w-4 shrink-0 md:h-4 md:w-4" />
-                            <!-- <span class="text-xs md:text-sm">974</span> -->
+                            <span class="text-xs md:text-sm">{{ pkg.share_count ?? 0 }}</span>
                         </div>
                     </div>
                     <!-- Image Gallery -->
@@ -433,6 +437,15 @@ const isLoadingUser = ref(true);
 const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
+// Comment functionality state
+// const comments = ref<any[]>([]);
+// const commentInput = ref<string>('');
+// const isCommenting = ref<boolean>(false);
+// const loadingComments = ref<boolean>(false);
+
+// Share functionality state
+const sharingPackages = ref<Set<number>>(new Set());
+
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -587,6 +600,9 @@ async function fetchPackageDetails(updateCache = true) {
         // Fetch user's liked packages after loading package details
         await fetchUserLikedPackages();
 
+        // Fetch comments for this package
+        // await fetchComments();
+
         // Save to cache
         if (updateCache) {
             localStorage.setItem(
@@ -720,6 +736,133 @@ async function fetchUserLikedPackages() {
         }
     } catch (error) {
         console.error('Error fetching user liked packages:', error);
+    }
+}
+
+// Comment functionality
+// async function addComment() {
+//     const comment = commentInput.value?.trim();
+//     if (!comment || !pkg.value?.id) return;
+
+//     if (isCommenting.value) return; // Prevent multiple submissions
+
+//     const token = localStorage.getItem('token');
+//     if (!token) {
+//         alert('Please login to add comments');
+//         return;
+//     }
+
+//     isCommenting.value = true;
+
+//     try {
+//         await axios.post(`${API_BASE}/comments`, {
+//             type: 'tour_package',
+//             id: pkg.value.id,
+//             content: comment
+//         }, {
+//             headers: {
+//                 'Authorization': `Bearer ${token}`,
+//                 'Content-Type': 'application/json'
+//             }
+//         });
+
+//         // Clear the input
+//         commentInput.value = '';
+
+//         // Update the comment count
+//         if (pkg.value) {
+//             pkg.value.comments_count = (pkg.value.comments_count || 0) + 1;
+//         }
+
+//         // Refresh comments to show the new one
+//         await fetchComments();
+
+//         alert('Comment added successfully!');
+
+//     } catch (error) {
+//         console.error('Error adding comment:', error);
+//         alert('Failed to add comment. Please try again.');
+//     } finally {
+//         isCommenting.value = false;
+//     }
+// }
+
+// async function fetchComments() {
+//     if (!pkg.value?.id) return;
+
+//     loadingComments.value = true;
+
+//     try {
+//         const response = await axios.get(`${API_BASE}/comments/tour_package/${pkg.value.id}`, {
+//             headers: {
+//                 'Accept': 'application/json'
+//             }
+//         });
+
+//         if (response.data && Array.isArray(response.data)) {
+//             comments.value = response.data;
+//         } else if (response.data && response.data.data && Array.isArray(response.data.data)) {
+//             comments.value = response.data.data;
+//         }
+//     } catch (error) {
+//         console.error('Error fetching comments:', error);
+//     } finally {
+//         loadingComments.value = false;
+//     }
+// }
+
+// function formatDate(dateString: string) {
+//     if (!dateString) return '';
+//     const date = new Date(dateString);
+//     return date.toLocaleDateString('en-US', {
+//         year: 'numeric',
+//         month: 'short',
+//         day: 'numeric',
+//         hour: '2-digit',
+//         minute: '2-digit'
+//     });
+// }
+
+// Share functionality
+async function incrementShare(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (sharingPackages.value.has(packageId)) return; // Prevent multiple clicks
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Redirect to login or show login modal
+        alert('Please login to share packages');
+        return;
+    }
+
+    sharingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/shares/increment`, {
+            type: 'tour_package',
+            id: packageId
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Update the share count in the package
+        if (pkg.value) {
+            pkg.value.share_count = (pkg.value.share_count || 0) + 1;
+        }
+
+        // Show success message
+        alert('Package shared successfully!');
+
+    } catch (error) {
+        console.error('Error incrementing share:', error);
+        alert('Failed to share package. Please try again.');
+    } finally {
+        sharingPackages.value.delete(packageId);
     }
 }
 </script>

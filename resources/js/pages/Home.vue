@@ -455,7 +455,11 @@
                                         <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.comments_count ?? 0 }}
                                     </span>
-                                    <span class="flex items-center gap-1">
+                                    <span
+                                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                                        @click="incrementShare(pkg.id, $event)"
+                                        :class="{ 'opacity-50': sharingPackages.has(pkg.id) }"
+                                    >
                                         <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.share_count ?? 0 }}
                                     </span>
@@ -585,6 +589,9 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 // Like functionality state
 const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
+
+// Share functionality state
+const sharingPackages = ref<Set<number>>(new Set());
 
 const demoPackages = [
     {
@@ -1002,6 +1009,50 @@ async function fetchUserLikedPackages() {
         }
     } catch (error) {
         console.error('Error fetching user liked packages:', error);
+    }
+}
+
+// Share functionality
+async function incrementShare(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (sharingPackages.value.has(packageId)) return; // Prevent multiple clicks
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Redirect to login or show login modal
+        alert('Please login to share packages');
+        return;
+    }
+
+    sharingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/shares/increment`, {
+            type: 'tour_package',
+            id: packageId
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Update the share count in the packages array
+        const pkg = packages.value.find(p => p.id === packageId);
+        if (pkg) {
+            pkg.share_count = (pkg.share_count || 0) + 1;
+        }
+
+        // Show success message
+        alert('Package shared successfully!');
+
+    } catch (error) {
+        console.error('Error incrementing share:', error);
+        alert('Failed to share package. Please try again.');
+    } finally {
+        sharingPackages.value.delete(packageId);
     }
 }
 
