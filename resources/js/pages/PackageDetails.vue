@@ -1,367 +1,377 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
-        <Head />
-        <ToastContainer />
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <!-- <CategoryIcons /> -->
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
+            <Head />
+            <ToastContainer />
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <!-- <CategoryIcons /> -->
 
-        <!-- <CategoryIcons /> -->
-        <main class="flex-1">
-            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
-            <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-            <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
-                <!-- Breadcrumb -->
-                <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
-                <!-- Title -->
-                <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
+            <!-- <CategoryIcons /> -->
+            <main class="flex-1">
+                <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+                <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+                <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                    <!-- Breadcrumb -->
+                    <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
+                    <!-- Title -->
+                    <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
 
-                <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? 'Adventure' }}</span>
-                <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
-                    <div class="flex items-center gap-1">
-                        <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5 shrink-0" />
-                        <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <HeartIcon class="h-4 w-4 md:h-5 md:w-5 shrink-0" />
-                        <!-- <span class="text-xs md:text-sm">6.5k</span> -->
-                    </div>
-                    <!-- <div class="flex items-center gap-1">
-                        <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">1.1k</span>
-                    </div> -->
-                    <div class="flex items-center gap-1">
-                        <ShareIcon class="h-4 w-4 md:h-4 md:w-4 shrink-0" />
-                        <!-- <span class="text-xs md:text-sm">974</span> -->
-                    </div>
-                </div>
-                <!-- Image Gallery -->
-                <div class="mb-6 flex flex-col gap-3 md:flex-row md:gap-4">
-                    <div class="flex-1">
-                        <img
-                            :src="getImageUrl(pkg.images[0])"
-                            :alt="pkg.images[0]?.alt_text || pkg.title"
-                            class="h-48 w-full rounded-lg object-cover md:h-72 md:rounded-xl lg:h-96"
-                            @error="onImageError($event)"
-                        />
-                    </div>
-                    <div class="flex w-full flex-row gap-3 md:w-48 md:flex-col md:gap-4">
-                        <img
-                            v-if="pkg.images[1]"
-                            :src="getImageUrl(pkg.images[1])"
-                            :alt="pkg.images[1]?.alt_text || pkg.title"
-                            class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
-                            @error="onImageError($event)"
-                        />
-                        <img
-                            v-if="pkg.images[2]"
-                            :src="getImageUrl(pkg.images[2])"
-                            :alt="pkg.images[2]?.alt_text || pkg.title"
-                            class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
-                            @error="onImageError($event)"
-                        />
-                    </div>
-                </div>
-                <!-- Info Row: Rating, Duration, Max -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6">
-                    <!-- Rating hidden as requested -->
-                    <!-- <div class="flex items-center gap-1">
-                        <svg class="h-4 w-4 md:h-5 md:w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
-                        </svg>
-                        <span class="text-sm md:text-base font-semibold">{{ pkg.average_rating || '4.9' }}</span>
-                        <span class="text-xs md:text-sm text-gray-400">/ 5</span>
-                    </div> -->
-                    <div class="flex items-center gap-1">
-                        <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                            />
-                        </svg>
-                        <span class="text-sm md:text-base">1 Day</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0z"
-                            />
-                        </svg>
-                        <span class="text-sm md:text-base">Max {{ pkg.max_people || 8 }}</span>
-                    </div>
-                </div>
-                <!-- Description Box -->
-                <div class="mb-6 rounded-lg bg-blue-50 p-3 text-gray-700 md:rounded-xl md:p-4">
-                    <div class="text-sm md:text-base">
-                        <span v-if="!showFullDescription">
-                            {{ shortDescription }}
-                            <button
-                                v-if="isDescriptionLong"
-                                @click="showFullDescription = true"
-                                class="ml-2 text-sm font-semibold text-blue-600 md:text-base"
-                            >
-                                See More
-                            </button>
-                        </span>
-                        <span v-else>
-                            {{ pkg.description }}
-                            <button @click="showFullDescription = false" class="ml-2 text-sm font-semibold text-blue-600 md:text-base">
-                                See Less
-                            </button>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="my-6 md:my-8">
-                    <div class="flex flex-col gap-3 sm:flex-row">
-                        <button
-                            @click="addToTripCart"
-                            :disabled="isInCart"
-                            :class="[
-                                'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
-                                isInCart
-                                    ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
-                            ]"
-                        >
-                            <span v-if="isInCart" class="flex items-center justify-center gap-2">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                                Added to Cart
-                            </span>
-                            <span v-else>Add to Trip Cart</span>
-                        </button>
-                        <button
-                            @click="navigateToBooking"
-                            class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
-                        >
-                            Book Now
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Inclusions -->
-                <div class="my-6 md:my-8">
-                    <div v-if="pkg && pkg.inclusions">
-                        <div class="mb-3 flex items-center gap-2 md:mb-4">
-                            <!-- Plus Icon with Box Background -->
-                            <div class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke-width="2"
-                                    stroke="currentColor"
-                                    class="h-4 w-4 text-white"
-                                >
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                                </svg>
-                            </div>
-                            <span class="text-base font-semibold text-gray-900 md:text-lg">Inclusions</span>
+                    <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? 'Adventure' }}</span>
+                    <!-- Info Row: Location, Heart, Comment, Share -->
+                    <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
+                        <div class="flex items-center gap-1">
+                            <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5 shrink-0" />
+                            <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                         </div>
-                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
-                            <div
-                                v-for="inc in pkg.inclusions ?? []"
-                                :key="inc.id"
-                                class="flex items-center gap-3 rounded-lg border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 transition-colors hover:border-blue-200"
-                            >
-                                <div class="flex-shrink-0">
-                                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-skyblue)]">
-                                        <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <span class="text-sm font-medium text-gray-800 md:text-base">{{ inc.title }}</span>
-                            </div>
+                        <div class="flex items-center gap-1">
+                            <HeartIcon class="h-4 w-4 md:h-5 md:w-5 shrink-0" />
+                            <!-- <span class="text-xs md:text-sm">6.5k</span> -->
+                        </div>
+                        <!-- <div class="flex items-center gap-1">
+                            <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
+                            <span class="text-xs md:text-sm">1.1k</span>
+                        </div> -->
+                        <div class="flex items-center gap-1">
+                            <ShareIcon class="h-4 w-4 md:h-4 md:w-4 shrink-0" />
+                            <!-- <span class="text-xs md:text-sm">974</span> -->
                         </div>
                     </div>
-                    <div
-                        v-else
-                        class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
-                    >
-                        <div class="mb-3">
-                            <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="1.5"
-                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                                />
-                            </svg>
-                        </div>
-                        <h3 class="mb-1 text-sm font-medium text-gray-600">No Inclusions Listed</h3>
-                        <p class="max-w-xs text-center text-xs text-gray-500">
-                            Package inclusions and details will be provided upon booking confirmation.
-                        </p>
-                    </div>
-                </div>
-                <!-- Itinerary -->
-                <div class="my-6 md:my-8">
-                    <div v-if="pkg.itinerary_items && pkg.itinerary_items.length">
-                        <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Itinerary</div>
-                        <ul>
-                            <li
-                                v-for="item in pkg.itinerary_items"
-                                :key="item.time + item.activity"
-                                class="relative flex items-baseline gap-4 pb-4 md:gap-6 md:pb-5"
-                            >
-                                <div
-                                    :class="[
-                                        'relative',
-                                        item !== pkg.itinerary_items.length - 1
-                                            ? 'top-[40px] right-[-12px] before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
-                                            : '',
-                                    ]"
-                                >
-                                    <br />
-                                </div>
-                                <div
-                                    :class="[
-                                        'relative',
-                                        item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
-                                            ? 'custom-activity-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('assembly') ||
-                                        item.activity.toLowerCase().includes('arrival') ||
-                                        item.activity.toLowerCase().includes('cwc')
-                                            ? 'custom-assembly-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
-                                            ? 'custom-eat-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('departure') ||
-                                        item.activity.toLowerCase().includes('travel') ||
-                                        item.activity.toLowerCase().includes('return') ||
-                                        item.activity.toLowerCase().includes('pack')
-                                            ? 'custom-departure-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('wakeboarding') ? 'custom-wakeboard-icon' : '',
-                                        item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
-                                            ? 'custom-picture-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
-                                            ? 'custom-trekking-icon'
-                                            : '',
-                                        item.activity.toLowerCase().includes('snorkeling') ? 'custom-diving-icon' : '',
-                                        item.activity.toLowerCase().includes('pot making') ? 'custom-potmaking-icon' : '',
-                                    ]"
-                                ></div>
-                                <div class="flex-1">
-                                    <p class="text-xs text-gray-600 md:text-sm">{{ item.time }}</p>
-                                    <p class="mt-1 text-xs text-gray-600 md:mt-2 md:text-sm">{{ item.activity }}</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <!-- <div
-                        v-else
-                        class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
-                    >
-                        <div class="mb-3">
-                            <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="1.5"
-                                    d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                                />
-                            </svg>
-                        </div>
-                        <h3 class="mb-1 text-sm font-medium text-gray-600">No Itinerary Available</h3>
-                        <p class="max-w-xs text-center text-xs text-gray-500">
-                            Detailed itinerary information will be provided after booking confirmation.
-                        </p>
-                    </div> -->
-                </div>
-                <!-- Accordion -->
-                <div class="my-6 md:my-8">
-                    <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                        <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
-                        <div>
-                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b border-gray-300 last:border-b-0">
-                                <button
-                                    @click="openAccordion = openAccordion === idx ? null : idx"
-                                    class="flex w-full items-center justify-between py-2 text-left focus:outline-none md:py-3"
-                                >
-                                    <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
-                                    <svg
-                                        :class="[
-                                            openAccordion === idx ? 'rotate-180' : '',
-                                            'h-4 w-4 text-gray-400 transition-transform md:h-5 md:w-5',
-                                        ]"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                                <div v-if="openAccordion === idx" class="pb-3 text-xs text-gray-600 md:text-sm">
-                                    {{ item.content }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Here's what's ahead -->
-                <div class="my-6 md:my-8">
-                    <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                        <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Here's what's ahead</div>
-                        <div v-if="previewImages.length" class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-                            <div
-                                v-for="(img, idx) in previewImages"
-                                :key="idx"
-                                class="aspect-[4/3] overflow-hidden rounded-lg border-gray-300 bg-gray-100"
-                            >
-                                <img :src="getImageUrl(img)" alt="Preview image" class="h-full w-full object-cover" @error="onImageError($event)" />
-                            </div>
-                        </div>
-                        <div v-else class="text-sm text-gray-400 md:text-base">No preview images available.</div>
-                    </div>
-                </div>
-                <!-- Reviews (hidden as requested) -->
-                <!-- <div class="my-6 md:my-8"> ... </div> -->
-                <!-- Recommendations -->
-                <div v-if="recommendations.length" class="mt-8 md:mt-10">
-                    <h2 class="mb-3 text-base font-bold text-gray-900 md:mb-4 md:text-lg">Don't miss these</h2>
-                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-                        <div
-                            v-for="rec in recommendations"
-                            :key="rec.id"
-                            class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm md:gap-4 md:rounded-xl"
-                        >
+                    <!-- Image Gallery -->
+                    <div class="mb-6 flex flex-col gap-3 md:flex-row md:gap-4">
+                        <div class="flex-1">
                             <img
-                                :src="getRecommendationImage(rec)"
-                                :alt="rec.title"
-                                class="h-12 w-12 flex-shrink-0 rounded-lg object-cover md:h-16 md:w-16"
+                                :src="getImageUrl(pkg.images[0])"
+                                :alt="pkg.images[0]?.alt_text || pkg.title"
+                                class="h-48 w-full rounded-lg object-cover md:h-72 md:rounded-xl lg:h-96"
                                 @error="onImageError($event)"
                             />
-                            <div class="min-w-0 flex-1">
-                                <div class="truncate text-sm font-semibold text-gray-900 md:text-base">{{ rec.title }}</div>
-                                <div class="mt-1 flex items-center gap-2 text-xs text-gray-500 md:text-sm">
-                                    <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
+                        </div>
+                        <div class="flex w-full flex-row gap-3 md:w-48 md:flex-col md:gap-4">
+                            <img
+                                v-if="pkg.images[1]"
+                                :src="getImageUrl(pkg.images[1])"
+                                :alt="pkg.images[1]?.alt_text || pkg.title"
+                                class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
+                                @error="onImageError($event)"
+                            />
+                            <img
+                                v-if="pkg.images[2]"
+                                :src="getImageUrl(pkg.images[2])"
+                                :alt="pkg.images[2]?.alt_text || pkg.title"
+                                class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
+                                @error="onImageError($event)"
+                            />
+                        </div>
+                    </div>
+                    <!-- Info Row: Rating, Duration, Max -->
+                    <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6">
+                        <!-- Rating hidden as requested -->
+                        <!-- <div class="flex items-center gap-1">
+                            <svg class="h-4 w-4 md:h-5 md:w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
+                            </svg>
+                            <span class="text-sm md:text-base font-semibold">{{ pkg.average_rating || '4.9' }}</span>
+                            <span class="text-xs md:text-sm text-gray-400">/ 5</span>
+                        </div> -->
+                        <div class="flex items-center gap-1">
+                            <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                />
+                            </svg>
+                            <span class="text-sm md:text-base">1 Day</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0z"
+                                />
+                            </svg>
+                            <span class="text-sm md:text-base">Max {{ pkg.max_people || 8 }}</span>
+                        </div>
+                    </div>
+                    <!-- Description Box -->
+                    <div class="mb-6 rounded-lg bg-blue-50 p-3 text-gray-700 md:rounded-xl md:p-4">
+                        <div class="text-sm md:text-base">
+                            <span v-if="!showFullDescription">
+                                {{ shortDescription }}
+                                <button
+                                    v-if="isDescriptionLong"
+                                    @click="showFullDescription = true"
+                                    class="ml-2 text-sm font-semibold text-blue-600 md:text-base"
+                                >
+                                    See More
+                                </button>
+                            </span>
+                            <span v-else>
+                                {{ pkg.description }}
+                                <button @click="showFullDescription = false" class="ml-2 text-sm font-semibold text-blue-600 md:text-base">
+                                    See Less
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="my-6 md:my-8">
+                        <div class="flex flex-col gap-3 sm:flex-row">
+                            <button
+                                @click="addToTripCart"
+                                :disabled="isInCart"
+                                :class="[
+                                    'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
+                                    isInCart
+                                        ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
+                                        : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
+                                ]"
+                            >
+                                <span v-if="isInCart" class="flex items-center justify-center gap-2">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                     </svg>
-                                    <span>{{ rec.average_rating || '4.9' }}</span>
-                                    <span class="text-gray-400">|</span>
-                                    <span>₱ {{ getRecLowestPrice(rec.pricing_tiers).toLocaleString() }}</span>
-                                    <span class="text-xs text-gray-400">per person</span>
+                                    Added to Cart
+                                </span>
+                                <span v-else>Add to Trip Cart</span>
+                            </button>
+                            <button
+                                @click="navigateToBooking"
+                                class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
+                            >
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inclusions -->
+                    <div class="my-6 md:my-8">
+                        <div v-if="pkg && pkg.inclusions">
+                            <div class="mb-3 flex items-center gap-2 md:mb-4">
+                                <!-- Plus Icon with Box Background -->
+                                <div class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="2"
+                                        stroke="currentColor"
+                                        class="h-4 w-4 text-white"
+                                    >
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                </div>
+                                <span class="text-base font-semibold text-gray-900 md:text-lg">Inclusions</span>
+                            </div>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
+                                <div
+                                    v-for="inc in pkg.inclusions ?? []"
+                                    :key="inc.id"
+                                    class="flex items-center gap-3 rounded-lg border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 transition-colors hover:border-blue-200"
+                                >
+                                    <div class="flex-shrink-0">
+                                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-skyblue)]">
+                                            <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-800 md:text-base">{{ inc.title }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            v-else
+                            class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
+                        >
+                            <div class="mb-3">
+                                <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="1.5"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                            </div>
+                            <h3 class="mb-1 text-sm font-medium text-gray-600">No Inclusions Listed</h3>
+                            <p class="max-w-xs text-center text-xs text-gray-500">
+                                Package inclusions and details will be provided upon booking confirmation.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Itinerary -->
+                    <div class="my-6 md:my-8">
+                        <div v-if="pkg.itinerary_items && pkg.itinerary_items.length">
+                            <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Itinerary</div>
+                            <ul>
+                                <li
+                                    v-for="item in pkg.itinerary_items"
+                                    :key="item.time + item.activity"
+                                    class="relative flex items-baseline gap-4 pb-4 md:gap-6 md:pb-5"
+                                >
+                                    <div
+                                        :class="[
+                                            'relative',
+                                            item !== pkg.itinerary_items.length - 1
+                                                ? 'top-[40px] right-[-12px] before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
+                                                : '',
+                                        ]"
+                                    >
+                                        <br />
+                                    </div>
+                                    <div
+                                        :class="[
+                                            'relative',
+                                            item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
+                                                ? 'custom-activity-icon'
+                                                : '',
+                                            item.activity.toLowerCase().includes('assembly') ||
+                                            item.activity.toLowerCase().includes('arrival') ||
+                                            item.activity.toLowerCase().includes('cwc')
+                                                ? 'custom-assembly-icon'
+                                                : '',
+                                            item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
+                                                ? 'custom-eat-icon'
+                                                : '',
+                                            item.activity.toLowerCase().includes('departure') ||
+                                            item.activity.toLowerCase().includes('travel') ||
+                                            item.activity.toLowerCase().includes('return') ||
+                                            item.activity.toLowerCase().includes('pack')
+                                                ? 'custom-departure-icon'
+                                                : '',
+                                            item.activity.toLowerCase().includes('wakeboarding') ? 'custom-wakeboard-icon' : '',
+                                            item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
+                                                ? 'custom-picture-icon'
+                                                : '',
+                                            item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
+                                                ? 'custom-trekking-icon'
+                                                : '',
+                                            item.activity.toLowerCase().includes('snorkeling') ? 'custom-diving-icon' : '',
+                                            item.activity.toLowerCase().includes('pot making') ? 'custom-potmaking-icon' : '',
+                                        ]"
+                                    ></div>
+                                    <div class="flex-1">
+                                        <p class="text-xs text-gray-600 md:text-sm">{{ item.time }}</p>
+                                        <p class="mt-1 text-xs text-gray-600 md:mt-2 md:text-sm">{{ item.activity }}</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- <div
+                            v-else
+                            class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
+                        >
+                            <div class="mb-3">
+                                <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="1.5"
+                                        d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                    />
+                                </svg>
+                            </div>
+                            <h3 class="mb-1 text-sm font-medium text-gray-600">No Itinerary Available</h3>
+                            <p class="max-w-xs text-center text-xs text-gray-500">
+                                Detailed itinerary information will be provided after booking confirmation.
+                            </p>
+                        </div> -->
+                    </div>
+                    <!-- Accordion -->
+                    <div class="my-6 md:my-8">
+                        <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
+                            <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
+                            <div>
+                                <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b border-gray-300 last:border-b-0">
+                                    <button
+                                        @click="openAccordion = openAccordion === idx ? null : idx"
+                                        class="flex w-full items-center justify-between py-2 text-left focus:outline-none md:py-3"
+                                    >
+                                        <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
+                                        <svg
+                                            :class="[
+                                                openAccordion === idx ? 'rotate-180' : '',
+                                                'h-4 w-4 text-gray-400 transition-transform md:h-5 md:w-5',
+                                            ]"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+                                    <div v-if="openAccordion === idx" class="pb-3 text-xs text-gray-600 md:text-sm">
+                                        {{ item.content }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Here's what's ahead -->
+                    <div class="my-6 md:my-8">
+                        <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
+                            <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Here's what's ahead</div>
+                            <div v-if="previewImages.length" class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+                                <div
+                                    v-for="(img, idx) in previewImages"
+                                    :key="idx"
+                                    class="aspect-[4/3] overflow-hidden rounded-lg border-gray-300 bg-gray-100"
+                                >
+                                    <img :src="getImageUrl(img)" alt="Preview image" class="h-full w-full object-cover" @error="onImageError($event)" />
+                                </div>
+                            </div>
+                            <div v-else class="text-sm text-gray-400 md:text-base">No preview images available.</div>
+                        </div>
+                    </div>
+                    <!-- Reviews (hidden as requested) -->
+                    <!-- <div class="my-6 md:my-8"> ... </div> -->
+                    <!-- Recommendations -->
+                    <div v-if="recommendations.length" class="mt-8 md:mt-10">
+                        <h2 class="mb-3 text-base font-bold text-gray-900 md:mb-4 md:text-lg">Don't miss these</h2>
+                        <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+                            <div
+                                v-for="rec in recommendations"
+                                :key="rec.id"
+                                class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm md:gap-4 md:rounded-xl"
+                            >
+                                <img
+                                    :src="getRecommendationImage(rec)"
+                                    :alt="rec.title"
+                                    class="h-12 w-12 flex-shrink-0 rounded-lg object-cover md:h-16 md:w-16"
+                                    @error="onImageError($event)"
+                                />
+                                <div class="min-w-0 flex-1">
+                                    <div class="truncate text-sm font-semibold text-gray-900 md:text-base">{{ rec.title }}</div>
+                                    <div class="mt-1 flex items-center gap-2 text-xs text-gray-500 md:text-sm">
+                                        <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                            />
+                                        </svg>
+                                        <span>{{ rec.average_rating || '4.9' }}</span>
+                                        <span class="text-gray-400">|</span>
+                                        <span>₱ {{ getRecLowestPrice(rec.pricing_tiers).toLocaleString() }}</span>
+                                        <span class="text-xs text-gray-400">per person</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </main>
-        <AppFooter />
+            </main>
+            <AppFooter />
+        </div>
     </div>
 </template>
 

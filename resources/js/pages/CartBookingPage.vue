@@ -1,402 +1,412 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
-        <Head title="Complete Your Booking - Visit CamSur" />
-        <ToastContainer />
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
+            <Head title="Complete Your Booking - Visit CamSur" />
+            <ToastContainer />
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <main class="flex-1">
-            <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
-                <!-- Page Title -->
-                <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Complete Your Booking</h1>
+            <main class="flex-1">
+                <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
+                    <!-- Page Title -->
+                    <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Complete Your Booking</h1>
 
-                <!-- Cart Items -->
-                <div class="mb-6 space-y-4">
-                    <h2 class="text-lg font-semibold text-gray-900">Your Selected Packages</h2>
+                    <!-- Cart Items -->
+                    <div class="mb-6 space-y-4">
+                        <h2 class="text-lg font-semibold text-gray-900">Your Selected Packages</h2>
 
-                    <!-- <div v-for="item in cartItems" :key="`${item.id}-${item.date}`" class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"> -->
-                    <div
-                        v-for="item in selectedItems"
-                        :key="`${item.id}-${item.date}-${item._row || 1}`"
-                        class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
-                    >
-                        <div class="flex flex-col gap-4 md:flex-row">
-                            <!-- Package Image and Info -->
-                            <!-- Image -->
-                            <img
-                                :src="item.image"
-                                :alt="item.title"
-                                class="h-30 w-30 rounded-lg object-cover"
-                                @error="(e) => ((e.target as HTMLImageElement).src = '/images/logo_blue.png')"
-                            />
+                        <!-- <div v-for="item in cartItems" :key="`${item.id}-${item.date}`" class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"> -->
+                        <div
+                            v-for="item in selectedItems"
+                            :key="`${item.id}-${item.date}-${item._row || 1}`"
+                            class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
+                        >
+                            <div class="flex flex-col gap-4 md:flex-row">
+                                <!-- Package Image and Info -->
+                                <!-- Image -->
+                                <img
+                                    :src="item.image"
+                                    :alt="item.title"
+                                    class="h-30 w-30 rounded-lg object-cover"
+                                    @error="(e) => ((e.target as HTMLImageElement).src = '/images/logo_blue.png')"
+                                />
 
-                            <!-- Details -->
-                            <div class="flex flex-1 flex-col justify-between">
-                                <div>
-                                    <!-- Title -->
-                                    <h3 class="text-xl font-semibold text-gray-900">
-                                        {{ item.title }}
-                                    </h3>
-
-                                    <!-- Date -->
-                                    <div class="flex items-center gap-2 text-sm text-gray-500">
-                                        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                                            />
-                                        </svg>
-                                        <span>{{ formatDate(item.date) }}</span>
-                                    </div>
-
-                                    <!-- Pax & Quantity -->
-                                    <div class="text-sm text-gray-600">
-                                        {{ item.pax === 1 ? 'Solo' : `Group of ${item.pax}` }} • Qty: {{ item.quantity }}
-                                    </div>
-                                </div>
-                                <div>
-                                    <!-- Price -->
-                                    <div class="mt-2 flex flex-col">
-                                        <span class="text-lg font-bold">
-                                            {{ formatPriceNoDecimals(item.price * item.pax) }}
-                                        </span>
-                                        <span class="text-xs text-gray-500">
-                                            {{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Guest Information Status and Button -->
-                            <div class="flex flex-col justify-between md:items-end">
-                                <div v-if="getGuestInfo(item)" class="mb-2 min-w-60 rounded-lg bg-green-50 p-3 text-sm">
-                                    <div class="font-semibold text-green-800">Guest Information Complete</div>
-                                    <div class="text-green-700">Contact: {{ getGuestInfo(item)?.contactPerson.fullName }}</div>
-                                    <div class="text-green-700">Guests: {{ getGuestInfo(item)?.totalGuests }} people</div>
-                                </div>
-                                <div v-else class="mb-2 min-w-60 rounded-lg bg-orange-50 p-3 text-sm">
-                                    <div class="font-semibold text-orange-800">Guest Information Required</div>
-                                    <div class="text-orange-700">Please provide guest details</div>
-                                </div>
-
-                                <button
-                                    @click="openGuestModal(item)"
-                                    :class="[
-                                        'flex min-w-60 items-center gap-2 rounded-lg px-4 py-1 text-sm font-semibold transition-colors',
-                                        getGuestInfo(item)
-                                            ? 'border border-[var(--color-skyblue-dark)] bg-white text-[var(--color-skyblue-dark)] hover:bg-blue-100'
-                                            : 'border border-orange-500 bg-white text-orange-500 hover:bg-orange-100',
-                                    ]"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke-width="1.5"
-                                        stroke="currentColor"
-                                        class="h-5 w-5"
-                                    >
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                    </svg>
-
-                                    <span>{{ getGuestInfo(item) ? 'Edit Guest Information' : 'Enter Guest Information' }}</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Batch Booking Checklist - Hidden -->
-                <!-- <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-                    <h3 class="mb-3 text-sm font-semibold text-gray-900">Batch Booking Requirements</h3>
-                    <div class="space-y-2">
-                        <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
-                                 :class="checklistItems.hasSelectedPackages ? 'border-green-500 bg-green-500' : 'border-gray-300'">
-                                <svg v-if="checklistItems.hasSelectedPackages" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <span class="text-sm" :class="checklistItems.hasSelectedPackages ? 'text-green-700' : 'text-gray-600'">
-                                Selected packages ({{ cartItems.length }} items)
-                            </span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
-                                 :class="checklistItems.hasTravelDates ? 'border-green-500 bg-green-500' : 'border-gray-300'">
-                                <svg v-if="checklistItems.hasTravelDates" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <span class="text-sm" :class="checklistItems.hasTravelDates ? 'text-green-700' : 'text-gray-600'">
-                                Travel dates set for all packages
-                            </span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
-                                 :class="checklistItems.hasValidPax ? 'border-green-500 bg-green-500' : 'border-gray-300'">
-                                <svg v-if="checklistItems.hasValidPax" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <span class="text-sm" :class="checklistItems.hasValidPax ? 'text-green-700' : 'text-gray-600'">
-                                Number of people specified ({{ totalPeople }} total)
-                            </span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
-                                 :class="checklistItems.hasCustomerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
-                                <svg v-if="checklistItems.hasCustomerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <span class="text-sm" :class="checklistItems.hasCustomerDetails ? 'text-green-700' : 'text-gray-600'">
-                                Customer details & contact information
-                            </span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
-                                 :class="checklistItems.hasTravelerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
-                                <svg v-if="checklistItems.hasTravelerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <span class="text-sm" :class="checklistItems.hasTravelerDetails ? 'text-green-700' : 'text-gray-600'">
-                                Traveler details (names, ages, genders)
-                            </span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
-                                 :class="checklistItems.hasGroupContactDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
-                                <svg v-if="checklistItems.hasGroupContactDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <span class="text-sm" :class="checklistItems.hasGroupContactDetails ? 'text-green-700' : 'text-gray-600'">
-                                Group contact person details
-                            </span>
-                        </div>
-                    </div>
-
-                    <div v-if="!allChecklistItemsValid" class="mt-3 rounded-lg bg-amber-50 p-3">
-                        <div class="flex items-center gap-2">
-                            <svg class="h-4 w-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-sm font-medium text-amber-800">Complete the checked items to proceed with batch booking</span>
-                        </div>
-                    </div>
-
-                    <div v-if="allChecklistItemsValid" class="mt-3 rounded-lg bg-green-50 p-3">
-                        <div class="flex items-center gap-2">
-                            <svg class="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-sm font-medium text-green-800">All requirements met! Ready for batch booking.</span>
-                        </div>
-                    </div>
-                </div> -->
-
-                <!-- Discounts Section -->
-                <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-                    <h3 class="mb-4 text-lg font-semibold text-gray-900">Discounts</h3>
-                    <div class="space-y-2">
-                        <div class="flex justify-between text-sm">
-                            <span class="text-gray-600">Promo Codes</span>
-                            <span class="text-gray-500">Not Available</span>
-                        </div>
-                        <div class="flex justify-between text-sm">
-                            <span class="text-gray-600">Payment Disc.</span>
-                            <span class="text-gray-500">Not available</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Terms and Warning -->
-                <div class="mb-6 space-y-4">
-                    <div class="text-sm text-gray-600">
-                        By continuing, you acknowledge & agree to our
-                        <a href="#" class="text-blue-600 hover:underline">Terms of Use</a> &
-                        <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
-                    </div>
-
-                    <div class="rounded-lg bg-blue-50 p-4">
-                        <div class="text-sm text-blue-800">
-                            Once your info is submitted, it cannot be changed. Please double-check before proceeding.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Total and Payment -->
-                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                    <div class="mb-4 flex items-center justify-between">
-                        <span class="text-lg font-semibold text-gray-900">Total Amount</span>
-                        <span class="text-2xl font-bold">{{ formatPriceNoDecimals(cartTotal) }}</span>
-                    </div>
-
-                    <button
-                        @click="proceedToPayment"
-                        :disabled="!allGuestInfoComplete || isProcessing"
-                        :class="[
-                            'w-full rounded-lg px-6 py-4 text-lg font-semibold transition-colors',
-                            allGuestInfoComplete && !isProcessing
-                                ? 'bg-orange-600 text-white hover:bg-orange-700'
-                                : 'cursor-not-allowed bg-gray-300 text-gray-500',
-                        ]"
-                    >
-                        {{ isProcessing ? 'Processing...' : "I'm ready to pay" }}
-                    </button>
-                </div>
-            </div>
-        </main>
-
-        <!-- Guest Information Modal (Compact) -->
-        <div v-if="isGuestModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <!-- <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"> -->
-            <div
-                class="mx-2 max-h-[90vh] w-[calc(100%-1rem)] max-w-full overflow-y-auto rounded-lg bg-white p-4 sm:mx-4 sm:w-full sm:max-w-xl sm:p-6 md:max-w-2xl lg:max-w-3xl"
-            >
-                <div class="mb-4 flex items-center justify-between">
-                    <h3 class="text-lg font-semibold">Guest Information</h3>
-                    <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-                <div v-if="currentModalItem" class="space-y-6">
-                    <!-- Package Info -->
-                    <div class="rounded-lg bg-gray-50 p-4">
-                        <h4 class="font-semibold">{{ currentModalItem.title }}</h4>
-                        <p class="text-sm text-gray-600">{{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package</p>
-                    </div>
-                    <!-- Guest Selection -->
-                    <div>
-                        <h4 class="mb-3 font-semibold">Select Guests</h4>
-                        <p class="mb-4 text-sm text-gray-600">Choose exactly {{ currentModalItem.pax }} guests.</p>
-                        <div class="flex w-full flex-row gap-3">
-                            <template v-for="type in ['adult', 'child', 'senior'] as Array<'adult' | 'child' | 'senior'>" :key="type">
-                                <div class="flex flex-1 flex-col items-center justify-between rounded-lg border p-3">
+                                <!-- Details -->
+                                <div class="flex flex-1 flex-col justify-between">
                                     <div>
-                                        <span class="font-semibold">{{ type.charAt(0).toUpperCase() + type.slice(1) }}</span>
-                                        <span class="block text-xs text-gray-500">
-                                            {{ type === 'adult' ? '(13+)' : type === 'child' ? '(12 Below)' : '(60+)' }}
-                                        </span>
+                                        <!-- Title -->
+                                        <h3 class="text-xl font-semibold text-gray-900">
+                                            {{ item.title }}
+                                        </h3>
+
+                                        <!-- Date -->
+                                        <div class="flex items-center gap-2 text-sm text-gray-500">
+                                            <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                                />
+                                            </svg>
+                                            <span>{{ formatDate(item.date) }}</span>
+                                        </div>
+
+                                        <!-- Pax & Quantity -->
+                                        <div class="text-sm text-gray-600">
+                                            {{ item.pax === 1 ? 'Solo' : `Group of ${item.pax}` }} • Qty: {{ item.quantity }}
+                                        </div>
                                     </div>
-                                    <div class="flex items-center gap-2">
-                                        <button
-                                            @click="decrementGuest(type)"
-                                            :disabled="modalGuestCounts[type] === 0"
-                                            class="rounded-md bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                        >
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
-                                            </svg>
-                                        </button>
-                                        <span class="w-8 text-center font-semibold">{{ modalGuestCounts[type] }}</span>
-                                        <button
-                                            @click="incrementGuest(type)"
-                                            :disabled="modalTotalGuests >= currentModalItem.pax"
-                                            class="rounded-md bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
-                                        >
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                                            </svg>
-                                        </button>
+                                    <div>
+                                        <!-- Price -->
+                                        <div class="mt-2 flex flex-col">
+                                            <span class="text-lg font-bold">
+                                                {{ formatPriceNoDecimals(item.price * item.pax) }}
+                                            </span>
+                                            <span class="text-xs text-gray-500">
+                                                {{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
-                            </template>
-                        </div>
-                        <div v-if="guestSelectionError" class="mt-2 text-sm text-red-600">{{ guestSelectionError }}</div>
-                    </div>
-                    <!-- Group Contact Person -->
-                    <div>
-                        <h4 class="mb-3 font-semibold">Group Contact Person</h4>
-                        <p class="mb-2 text-xs text-gray-600">Emergency contact or group representative.</p>
-                        <div class="flex flex-col gap-2 sm:flex-row">
-                            <input
-                                type="text"
-                                v-model="modalGroupContact.fullname"
-                                class="rounded-lg border px-3 py-2 text-sm sm:flex-1"
-                                placeholder="Full Name"
-                            />
-                            <input
-                                type="email"
-                                v-model="modalGroupContact.email"
-                                class="rounded-lg border px-3 py-2 text-sm sm:flex-1"
-                                placeholder="Email"
-                            />
-                            <div class="flex sm:flex-1">
-                                <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
-                                <input
-                                    type="tel"
-                                    v-model="modalGroupContact.phone"
-                                    class="w-full rounded-r-lg border px-3 py-2 text-sm"
-                                    placeholder="9XXXXXXXXX"
-                                />
+                                <!-- Guest Information Status and Button -->
+                                <div class="flex flex-col justify-between md:items-end">
+                                    <div v-if="getGuestInfo(item)" class="mb-2 min-w-60 rounded-lg bg-green-50 p-3 text-sm">
+                                        <div class="font-semibold text-green-800">Guest Information Complete</div>
+                                        <div class="text-green-700">Contact: {{ getGuestInfo(item)?.contactPerson.fullName }}</div>
+                                        <div class="text-green-700">Guests: {{ getGuestInfo(item)?.totalGuests }} people</div>
+                                    </div>
+                                    <div v-else class="mb-2 min-w-60 rounded-lg bg-orange-50 p-3 text-sm">
+                                        <div class="font-semibold text-orange-800">Guest Information Required</div>
+                                        <div class="text-orange-700">Please provide guest details</div>
+                                    </div>
+
+                                    <button
+                                        @click="openGuestModal(item)"
+                                        :class="[
+                                            'flex min-w-60 items-center gap-2 rounded-lg px-4 py-1 text-sm font-semibold transition-colors',
+                                            getGuestInfo(item)
+                                                ? 'border border-[var(--color-skyblue-dark)] bg-white text-[var(--color-skyblue-dark)] hover:bg-blue-100'
+                                                : 'border border-orange-500 bg-white text-orange-500 hover:bg-orange-100',
+                                        ]"
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.5"
+                                            stroke="currentColor"
+                                            class="h-5 w-5"
+                                        >
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg>
+
+                                        <span>{{ getGuestInfo(item) ? 'Edit Guest Information' : 'Enter Guest Information' }}</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                        <div class="mt-2 flex gap-2">
-                            <select v-model="modalGroupContact.relationship" class="rounded-lg border px-3 py-2 text-sm">
-                                <option value="">Relationship</option>
-                                <option
-                                    v-for="r in ['Father', 'Mother', 'Brother', 'Sister', 'Spouse', 'Friend', 'Colleague', 'Tour Leader', 'Other']"
-                                    :key="r"
-                                    :value="r"
-                                >
-                                    {{ r }}
-                                </option>
-                            </select>
-                        </div>
-                        <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
                     </div>
-                    <!-- Guest Details -->
-                    <div>
-                        <h4 class="mb-3 font-semibold">Guest Details</h4>
-                        <div class="flex flex-col gap-2 sm:flex-row">
-                            <input
-                                type="text"
-                                v-model="modalContactPerson.fullName"
-                                class="rounded-lg border px-3 py-2 text-sm sm:w-1/3"
-                                placeholder="Full Name"
-                            />
-                            <input
-                                type="email"
-                                v-model="modalContactPerson.email"
-                                class="rounded-lg border px-3 py-2 text-sm sm:w-1/3"
-                                placeholder="Email"
-                            />
-                            <div class="flex sm:w-1/3">
-                                <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
-                                <input
-                                    type="tel"
-                                    v-model="modalContactPerson.phone"
-                                    class="w-full rounded-r-lg border px-3 py-2 text-sm"
-                                    placeholder="9XXXXXXXXX"
-                                />
+
+                    <!-- Batch Booking Checklist - Hidden -->
+                    <!-- <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                        <h3 class="mb-3 text-sm font-semibold text-gray-900">Batch Booking Requirements</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="flex h-5 w-5 items-center justify-center rounded border-2"
+                                    :class="checklistItems.hasSelectedPackages ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                    <svg v-if="checklistItems.hasSelectedPackages" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm" :class="checklistItems.hasSelectedPackages ? 'text-green-700' : 'text-gray-600'">
+                                    Selected packages ({{ cartItems.length }} items)
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <div class="flex h-5 w-5 items-center justify-center rounded border-2"
+                                    :class="checklistItems.hasTravelDates ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                    <svg v-if="checklistItems.hasTravelDates" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm" :class="checklistItems.hasTravelDates ? 'text-green-700' : 'text-gray-600'">
+                                    Travel dates set for all packages
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <div class="flex h-5 w-5 items-center justify-center rounded border-2"
+                                    :class="checklistItems.hasValidPax ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                    <svg v-if="checklistItems.hasValidPax" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm" :class="checklistItems.hasValidPax ? 'text-green-700' : 'text-gray-600'">
+                                    Number of people specified ({{ totalPeople }} total)
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <div class="flex h-5 w-5 items-center justify-center rounded border-2"
+                                    :class="checklistItems.hasCustomerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                    <svg v-if="checklistItems.hasCustomerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm" :class="checklistItems.hasCustomerDetails ? 'text-green-700' : 'text-gray-600'">
+                                    Customer details & contact information
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <div class="flex h-5 w-5 items-center justify-center rounded border-2"
+                                    :class="checklistItems.hasTravelerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                    <svg v-if="checklistItems.hasTravelerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm" :class="checklistItems.hasTravelerDetails ? 'text-green-700' : 'text-gray-600'">
+                                    Traveler details (names, ages, genders)
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <div class="flex h-5 w-5 items-center justify-center rounded border-2"
+                                    :class="checklistItems.hasGroupContactDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                    <svg v-if="checklistItems.hasGroupContactDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm" :class="checklistItems.hasGroupContactDetails ? 'text-green-700' : 'text-gray-600'">
+                                    Group contact person details
+                                </span>
                             </div>
                         </div>
-                        <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
+
+                        <div v-if="!allChecklistItemsValid" class="mt-3 rounded-lg bg-amber-50 p-3">
+                            <div class="flex items-center gap-2">
+                                <svg class="h-4 w-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="text-sm font-medium text-amber-800">Complete the checked items to proceed with batch booking</span>
+                            </div>
+                        </div>
+
+                        <div v-if="allChecklistItemsValid" class="mt-3 rounded-lg bg-green-50 p-3">
+                            <div class="flex items-center gap-2">
+                                <svg class="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="text-sm font-medium text-green-800">All requirements met! Ready for batch booking.</span>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- Discounts Section -->
+                    <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                        <h3 class="mb-4 text-lg font-semibold text-gray-900">Discounts</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Promo Codes</span>
+                                <span class="text-gray-500">Not Available</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Payment Disc.</span>
+                                <span class="text-gray-500">Not available</span>
+                            </div>
+                        </div>
                     </div>
-                    <!-- Save Button -->
-                    <div class="flex justify-end gap-3">
-                        <button @click="closeGuestModal" class="rounded-lg border px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-                            Cancel
-                        </button>
+
+                    <!-- Terms and Warning -->
+                    <div class="mb-6 space-y-4">
+                        <div class="text-sm text-gray-600">
+                            By continuing, you acknowledge & agree to our
+                            <a href="#" class="text-blue-600 hover:underline">Terms of Use</a> &
+                            <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+                        </div>
+
+                        <div class="rounded-lg bg-blue-50 p-4">
+                            <div class="text-sm text-blue-800">
+                                Once your info is submitted, it cannot be changed. Please double-check before proceeding.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total and Payment -->
+                    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                        <div class="mb-4 flex items-center justify-between">
+                            <span class="text-lg font-semibold text-gray-900">Total Amount</span>
+                            <span class="text-2xl font-bold">{{ formatPriceNoDecimals(cartTotal) }}</span>
+                        </div>
+
                         <button
-                            @click="saveGuestInfo"
-                            :disabled="!canSaveGuestInfo"
+                            @click="proceedToPayment"
+                            :disabled="!allGuestInfoComplete || isProcessing"
                             :class="[
-                                'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
-                                canSaveGuestInfo ? 'bg-blue-600 text-white hover:bg-blue-700' : 'cursor-not-allowed bg-gray-300 text-gray-500',
+                                'w-full rounded-lg px-6 py-4 text-lg font-semibold transition-colors',
+                                allGuestInfoComplete && !isProcessing
+                                    ? 'bg-orange-600 text-white hover:bg-orange-700'
+                                    : 'cursor-not-allowed bg-gray-300 text-gray-500',
                             ]"
                         >
-                            Save Updates
+                            {{ isProcessing ? 'Processing...' : "I'm ready to pay" }}
                         </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Guest Information Modal (Compact) -->
+            <div v-if="isGuestModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+                <!-- <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"> -->
+                <div
+                    class="mx-2 max-h-[90vh] w-[calc(100%-1rem)] max-w-full overflow-y-auto rounded-lg bg-white p-4 sm:mx-4 sm:w-full sm:max-w-xl sm:p-6 md:max-w-2xl lg:max-w-3xl"
+                >
+                    <div class="mb-4 flex items-center justify-between">
+                        <h3 class="text-lg font-semibold">Guest Information</h3>
+                        <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div v-if="currentModalItem" class="space-y-6">
+                        <!-- Package Info -->
+                        <div class="rounded-lg bg-gray-50 p-4">
+                            <h4 class="font-semibold">{{ currentModalItem.title }}</h4>
+                            <p class="text-sm text-gray-600">{{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package</p>
+                        </div>
+                        <!-- Guest Selection -->
+                        <div>
+                            <h4 class="mb-3 font-semibold">Select Guests</h4>
+                            <p class="mb-4 text-sm text-gray-600">Choose exactly {{ currentModalItem.pax }} guests.</p>
+                            <div class="flex w-full flex-row gap-3">
+                                <template v-for="type in ['adult', 'child', 'senior'] as Array<'adult' | 'child' | 'senior'>" :key="type">
+                                    <div class="flex flex-1 flex-col items-center justify-between rounded-lg border p-3">
+                                        <div>
+                                            <span class="font-semibold">{{ type.charAt(0).toUpperCase() + type.slice(1) }}</span>
+                                            <span class="block text-xs text-gray-500">
+                                                {{ type === 'adult' ? '(13+)' : type === 'child' ? '(12 Below)' : '(60+)' }}
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button
+                                                @click="decrementGuest(type)"
+                                                :disabled="modalGuestCounts[type] === 0"
+                                                class="rounded-md bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
+                                            >
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                                                </svg>
+                                            </button>
+                                            <span class="w-8 text-center font-semibold">{{ modalGuestCounts[type] }}</span>
+                                            <button
+                                                @click="incrementGuest(type)"
+                                                :disabled="modalTotalGuests >= currentModalItem.pax"
+                                                class="rounded-md bg-blue-100 p-2 text-blue-700 hover:bg-blue-200 disabled:opacity-50"
+                                            >
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <div v-if="guestSelectionError" class="mt-2 text-sm text-red-600">{{ guestSelectionError }}</div>
+                        </div>
+                        <!-- Group Contact Person -->
+                        <div>
+                            <h4 class="mb-3 font-semibold">Group Contact Person</h4>
+                            <p class="mb-2 text-xs text-gray-600">Emergency contact or group representative.</p>
+                            <div class="flex flex-col gap-2 sm:flex-row">
+                                <input
+                                    type="text"
+                                    v-model="modalGroupContact.fullname"
+                                    class="rounded-lg border px-3 py-2 text-sm sm:flex-1"
+                                    placeholder="Full Name"
+                                />
+                                <input
+                                    type="email"
+                                    v-model="modalGroupContact.email"
+                                    class="rounded-lg border px-3 py-2 text-sm sm:flex-1"
+                                    placeholder="Email"
+                                />
+                                <div class="flex sm:flex-1">
+                                    <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
+                                    <input
+                                        type="tel"
+                                        v-model="modalGroupContact.phone"
+                                        class="w-full rounded-r-lg border px-3 py-2 text-sm"
+                                        placeholder="9XXXXXXXXX"
+                                    />
+                                </div>
+                            </div>
+                            <div class="mt-2 flex gap-2">
+                                <select v-model="modalGroupContact.relationship" class="rounded-lg border px-3 py-2 text-sm">
+                                    <option value="">Relationship</option>
+                                    <option
+                                        v-for="r in ['Father', 'Mother', 'Brother', 'Sister', 'Spouse', 'Friend', 'Colleague', 'Tour Leader', 'Other']"
+                                        :key="r"
+                                        :value="r"
+                                    >
+                                        {{ r }}
+                                    </option>
+                                </select>
+                            </div>
+                            <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
+                        </div>
+                        <!-- Guest Details -->
+                        <div>
+                            <h4 class="mb-3 font-semibold">Guest Details</h4>
+                            <div class="flex flex-col gap-2 sm:flex-row">
+                                <input
+                                    type="text"
+                                    v-model="modalContactPerson.fullName"
+                                    class="rounded-lg border px-3 py-2 text-sm sm:w-1/3"
+                                    placeholder="Full Name"
+                                />
+                                <input
+                                    type="email"
+                                    v-model="modalContactPerson.email"
+                                    class="rounded-lg border px-3 py-2 text-sm sm:w-1/3"
+                                    placeholder="Email"
+                                />
+                                <div class="flex sm:w-1/3">
+                                    <div class="flex items-center rounded-l-lg border bg-gray-50 px-3 py-2 text-sm">+63</div>
+                                    <input
+                                        type="tel"
+                                        v-model="modalContactPerson.phone"
+                                        class="w-full rounded-r-lg border px-3 py-2 text-sm"
+                                        placeholder="9XXXXXXXXX"
+                                    />
+                                </div>
+                            </div>
+                            <!-- <p class="mt-1 text-xs text-gray-500">Start with 9 (e.g., 9171234567)</p> -->
+                        </div>
+                        <!-- Save Button -->
+                        <div class="flex justify-end gap-3">
+                            <button @click="closeGuestModal" class="rounded-lg border px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                                Cancel
+                            </button>
+                            <button
+                                @click="saveGuestInfo"
+                                :disabled="!canSaveGuestInfo"
+                                :class="[
+                                    'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
+                                    canSaveGuestInfo ? 'bg-blue-600 text-white hover:bg-blue-700' : 'cursor-not-allowed bg-gray-300 text-gray-500',
+                                ]"
+                            >
+                                Save Updates
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
