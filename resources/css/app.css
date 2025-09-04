@@ -8,6 +8,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    --color-skyblue: #2eb9f2;
+    --color-skyblue-dark:#1b9ccf;
+
     --font-sans: Instrument Sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --radius-lg: var(--radius);
