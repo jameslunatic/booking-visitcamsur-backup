@@ -207,7 +207,7 @@ function addToTripCart(item: any) {
 
                         <!-- Price Section -->
                         <div class="inline-flex gap-1 px-3">
-                            <p class="font-semibold text-[#2eb9f2]">{{ item.price_display }}</p>
+                            <p class="font-semibold text-[#2eb9f2]">$ {{ item.total_amount_usd }}</p>
                             per person
                         </div>
 
