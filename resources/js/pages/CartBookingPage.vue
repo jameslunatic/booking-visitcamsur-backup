@@ -95,8 +95,8 @@
                     </div>
                 </div>
 
-                <!-- Batch Booking Checklist -->
-                <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <!-- Batch Booking Checklist - Hidden -->
+                <!-- <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
                     <h3 class="mb-3 text-sm font-semibold text-gray-900">Batch Booking Requirements</h3>
                     <div class="space-y-2">
                         <div class="flex items-center gap-2">
@@ -189,7 +189,7 @@
                             <span class="text-sm font-medium text-green-800">All requirements met! Ready for batch booking.</span>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Discounts Section -->
                 <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
