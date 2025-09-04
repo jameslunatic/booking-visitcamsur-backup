@@ -16,29 +16,57 @@
                     <div v-for="item in cartItems" :key="`${item.id}-${item.date}`" class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
                         <div class="flex flex-col gap-4 md:flex-row">
                             <!-- Package Image and Info -->
-                            <div class="flex gap-4">
+                                <!-- Image -->
                                 <img
                                     :src="item.image"
                                     :alt="item.title"
-                                    class="h-20 w-20 rounded-lg object-cover"
+                                    class="h-30 w-30 rounded-lg object-cover"
                                     @error="(e) => (e.target as HTMLImageElement).src = '/images/logo_blue.png'"
                                 />
-                                <div class="flex-1">
-                                    <h3 class="font-semibold text-gray-900">{{ item.title }}</h3>
-                                    <div class="mt-1 flex items-center gap-2 text-sm text-gray-600">
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+
+                                <!-- Details -->
+                                <div class="flex flex-1 flex-col justify-between">
+                                    <div>
+                                        <!-- Title -->
+                                        <h3 class="text-xl font-semibold text-gray-900">
+                                        {{ item.title }}
+                                        </h3>
+
+                                        <!-- Date -->
+                                        <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <svg
+                                            class="h-4 w-4 text-gray-400"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                            />
                                         </svg>
                                         <span>{{ formatDate(item.date) }}</span>
-                                    </div>
-                                    <div class="mt-1 text-sm text-gray-600">
-                                        {{ item.pax === 1 ? 'Solo' : `Group of ${item.pax}` }} • Qty: {{ item.quantity }}
-                                    </div>
-                                    <div class="mt-2 text-lg font-bold text-blue-700">{{ formatPriceNoDecimals(item.price * item.pax) }}</div>
-                                    <div class="text-xs text-gray-500">{{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}</div>
-                                </div>
-                            </div>
+                                        </div>
 
+                                        <!-- Pax & Quantity -->
+                                        <div class="text-sm text-gray-600">
+                                        {{ item.pax === 1 ? 'Solo' : `Group of ${item.pax}` }} • Qty: {{ item.quantity }}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <!-- Price -->
+                                        <div class="mt-2 flex flex-col">
+                                        <span class="text-lg font-bold">
+                                            {{ formatPriceNoDecimals(item.price * item.pax) }}
+                                        </span>
+                                        <span class="text-xs text-gray-500">
+                                            {{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}
+                                        </span>
+                                        </div>
+                                    </div>
+                                </div>
                             <!-- Guest Information Status and Button -->
                             <div class="flex flex-col justify-between md:items-end">
                                 <div v-if="getGuestInfo(item)" class="mb-2 rounded-lg bg-green-50 p-3 text-sm">
@@ -56,7 +84,7 @@
                                     :class="[
                                         'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
                                         getGuestInfo(item) 
-                                            ? 'bg-blue-600 text-white hover:bg-blue-700'
+                                            ? 'bg-[var(--color-skyblue)] text-white hover:[var(--color-skyblue-dark)]'
                                             : 'bg-orange-600 text-white hover:bg-orange-700'
                                     ]"
                                 >
@@ -197,7 +225,7 @@
                 <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
                     <div class="mb-4 flex items-center justify-between">
                         <span class="text-lg font-semibold text-gray-900">Total Amount</span>
-                        <span class="text-2xl font-bold text-blue-700">{{ formatPriceNoDecimals(cartTotal) }}</span>
+                        <span class="text-2xl font-bold">{{ formatPriceNoDecimals(cartTotal) }}</span>
                     </div>
                     
                     <button
