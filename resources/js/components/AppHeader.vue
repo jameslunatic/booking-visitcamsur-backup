@@ -256,7 +256,7 @@ onUnmounted(() => {
             <nav class="hidden items-center gap-2 font-medium md:text-sm text-black md:flex md:gap-3 lg:gap-4">
                 <a href="#" class="transition-colors hover:text-[#2eb9f2] text-black">Winter Packages</a>
                 <a href="/tour-package" class="transition-colors hover:text-[#2eb9f2] text-black">Tour Packages</a>
-                <a href="/accomodations" class="transition-colors hover:text-[#2eb9f2] text-black">Accomodation Packages</a>
+                <a href="/accomodations" class="transition-colors hover:text-[#2eb9f2] text-black">Accommodation Packages</a>
                 <!-- <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a> -->
 
                 <!-- Loading State -->
@@ -514,7 +514,7 @@ onUnmounted(() => {
             <nav class="p-4">
                 <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Winter Packages</a>
                 <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Tour Packages</a>
-                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accomodation Packages</a>
+                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accommodation Packages</a>
 
                 <!-- <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
