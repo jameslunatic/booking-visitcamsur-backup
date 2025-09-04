@@ -718,6 +718,13 @@ const packageTime = computed(() => {
 });
 
 const totalPrice = computed(() => {
+    if (isAccommodation) {
+        const perPax = Number(packageData.value?.amount_per_pax || 0);
+        const pkgTotal = Number(packageData.value?.total_amount || 0);
+        const guests = Math.max(1, totalGuests.value);
+        if (perPax > 0) return perPax * guests;
+        return pkgTotal > 0 ? pkgTotal : 0;
+    }
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
     return tier ? tier.price * quantity.value : 0;
 });

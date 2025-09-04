@@ -262,7 +262,7 @@
                         </svg>
                     </button>
                     <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
-                        <Link v-for="item in accomodation" :href="route('accomodations.show', item.id)" class="w-[300px] flex-shrink-0 p-2">
+                        <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-[300px] flex-shrink-0 p-2">
                             <Card class="flex h-full w-full flex-col border-none bg-white transition-shadow hover:shadow-lg">
                                 <div class="h-45 w-full rounded-t-xl bg-gray-500">
                                     <div class="relative mx-3 h-full w-full overflow-hidden rounded-t-xl">
