@@ -18,7 +18,7 @@
             <main class="flex-1">
                 <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
                 <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-                <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                     <!-- Breadcrumb -->
                     <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                     <!-- Title -->
@@ -28,18 +28,15 @@
                     <!-- Info Row: Location, Heart, Comment, Share -->
                     <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                         <div class="flex items-center gap-1">
-                            <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5 shrink-0" />
+                            <LocationIcon class="h-4 w-4 shrink-0 text-[var(--color-skyblue)] md:h-5 md:w-5" />
                             <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                         </div>
                         <div
-                            class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                            class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
                             @click="toggleLike(pkg.id, $event)"
                             :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
                         >
-                            <HeartIcon
-                                class="h-4 w-4 md:h-5 md:w-5 shrink-0"
-                                :class="{ 'filter-red': isLiked(pkg.id) }"
-                            />
+                            <HeartIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" :class="{ 'filter-red': isLiked(pkg.id) }" />
                             <span class="text-xs md:text-sm">{{ pkg.likes_count ?? 0 }}</span>
                         </div>
                         <!-- <div class="flex items-center gap-1">
@@ -47,7 +44,7 @@
                             <span class="text-xs md:text-sm">1.1k</span>
                         </div> -->
                         <div class="flex items-center gap-1">
-                            <ShareIcon class="h-4 w-4 md:h-4 md:w-4 shrink-0" />
+                            <ShareIcon class="h-4 w-4 shrink-0 md:h-4 md:w-4" />
                             <!-- <span class="text-xs md:text-sm">974</span> -->
                         </div>
                     </div>
@@ -335,7 +332,12 @@
                                     :key="idx"
                                     class="aspect-[4/3] overflow-hidden rounded-lg border-gray-300 bg-gray-100"
                                 >
-                                    <img :src="getImageUrl(img)" alt="Preview image" class="h-full w-full object-cover" @error="onImageError($event)" />
+                                    <img
+                                        :src="getImageUrl(img)"
+                                        alt="Preview image"
+                                        class="h-full w-full object-cover"
+                                        @error="onImageError($event)"
+                                    />
                                 </div>
                             </div>
                             <div v-else class="text-sm text-gray-400 md:text-base">No preview images available.</div>
@@ -652,15 +654,19 @@ async function toggleLike(packageId: number, event: Event) {
     likingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/likes/toggle`, {
-            type: 'tour_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/likes/toggle`,
+            {
+                type: 'tour_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Toggle the liked state
         if (likedPackages.value.has(packageId)) {
@@ -676,7 +682,6 @@ async function toggleLike(packageId: number, event: Event) {
                 pkg.value.likes_count = (pkg.value.likes_count || 0) + 1;
             }
         }
-
     } catch (error) {
         console.error('Error toggling like:', error);
         alert('Failed to update like. Please try again.');
@@ -697,9 +702,9 @@ async function fetchUserLikedPackages() {
     try {
         const response = await axios.get(`${API_BASE}/likes/user/`, {
             headers: {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/json'
-            }
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && response.data.success && Array.isArray(response.data.data)) {

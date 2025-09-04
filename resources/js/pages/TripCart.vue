@@ -15,12 +15,12 @@
             <!-- Main Content -->
             <main class="flex-1">
                 <!-- Page Header -->
-                <div class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                <div class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                     <h1 class="mb-2 text-lg font-bold text-black md:text-xl">Trip Cart</h1>
                 </div>
 
                 <!-- Cart Content -->
-                <div class="mx-auto max-w-4xl px-4 pb-20">
+                <div class="mx-auto max-w-6xl px-4 pb-20">
                     <!-- Cart Items -->
                     <div v-if="cartItems.length > 0" class="mb-6">
                         <div
