@@ -119,61 +119,64 @@
 
                 <!-- Side Cards -->
                 <div class="md:flex md:w-64 md:flex-col md:gap-5" style="aspect-ratio: 16/9">
-                    <!-- Winter Weekly Package Card 1 -->
-                    <div class="flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 mb-3 shadow-sm">
-                        <div>
-                            <div class="mb-2 flex items-start justify-between">
-                                <div class="">
-                                    <h3 class="text-sm font-semibold text-gray-800">Winter Weekly Package</h3>
-                                    <p class="mt-1 text-xs text-gray-500">7 Nights - 8 Days</p>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            fill-rule="evenodd"
-                                            d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-                                            clip-rule="evenodd"
-                                        />
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="mb-2 flex items-center gap-1">
-                                <span class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">🔥 Hot Deal</span>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-xs text-gray-500">From</span>
-                            <span class="ml-1 text-lg font-bold text-[var(--color-skyblue)]">₱ 299</span>
-                        </div>
+                    <!-- Loading State -->
+                    <div v-if="loadingWinterPackages" class="flex flex-1 items-center justify-center">
+                        <div class="text-sm text-gray-500">Loading winter packages...</div>
                     </div>
 
-                    <!-- Winter Weekly Package Card 2 -->
-                    <div class="flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-                        <div>
-                            <div class="mb-2 flex items-start justify-between">
-                                <div>
-                                    <h3 class="text-sm font-semibold text-gray-800">Winter Weekly Package</h3>
-                                    <p class="mt-1 text-xs text-gray-500">7 Nights - 8 Days</p>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            fill-rule="evenodd"
-                                            d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-                                            clip-rule="evenodd"
-                                        />
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="mb-2 flex items-center gap-1">
-                                <span class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">🔥 Hot Deal</span>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-xs text-gray-500">From</span>
-                            <span class="ml-1 text-lg font-bold text-[var(--color-skyblue)]">₱ 299</span>
-                        </div>
+                    <!-- Error State -->
+                    <div v-else-if="winterPackagesError" class="flex flex-1 items-center justify-center">
+                        <div class="text-sm text-red-500">{{ winterPackagesError }}</div>
                     </div>
+
+                    <!-- Winter Package Cards -->
+                    <template v-else>
+                        <Link
+                            v-for="(pkg, index) in winterPackages.slice(0, 2)"
+                            :key="pkg.id"
+                            :href="route('accomodations.show', pkg.id)"
+                            :data="{ fallback: pkg }"
+                            :class="[
+                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
+                                index === 0 ? 'mb-3' : ''
+                            ]"
+                        >
+                            <div>
+                                <div class="mb-2 flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-gray-800">{{ pkg.title }}</h3>
+                                        <p class="mt-1 text-xs text-gray-500">{{ pkg.duration_text }}</p>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                                clip-rule="evenodd"
+                                            />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mb-2 flex items-center gap-1">
+                                    <span
+                                        v-if="pkg.seasonal_tags && pkg.seasonal_tags.length > 0"
+                                        class="rounded-full px-2 py-1 text-xs font-medium"
+                                        :style="{
+                                            backgroundColor: pkg.seasonal_tags[0].color + '20',
+                                            color: pkg.seasonal_tags[0].color
+                                        }"
+                                    >
+                                        {{ pkg.seasonal_tags[0].name }}
+                                    </span>
+                                    <span v-else class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">🔥 Hot Deal</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-gray-500">From</span>
+                                <span class="ml-1 text-lg font-bold text-[var(--color-skyblue)]">{{ pkg.price_display }}</span>
+                            </div>
+                        </Link>
+                    </template>
                 </div>
             </div>
         </section>
@@ -593,6 +596,11 @@ const likingPackages = ref<Set<number>>(new Set());
 // Share functionality state
 const sharingPackages = ref<Set<number>>(new Set());
 
+// Winter packages state
+const winterPackages = ref<any[]>([]);
+const loadingWinterPackages = ref<boolean>(false);
+const winterPackagesError = ref<string>('');
+
 const demoPackages = [
     {
         id: 1,
@@ -840,6 +848,7 @@ onMounted(() => {
     fetchUser();
     fetchPackages();
     fetchAccomodationPackages();
+    fetchWinterPackages();
 });
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -1053,6 +1062,31 @@ async function incrementShare(packageId: number, event: Event) {
         alert('Failed to share package. Please try again.');
     } finally {
         sharingPackages.value.delete(packageId);
+    }
+}
+
+// Winter packages functionality
+async function fetchWinterPackages() {
+    loadingWinterPackages.value = true;
+    winterPackagesError.value = '';
+
+    try {
+        const response = await axios.get(`${API_BASE}/accommodation-packages?seasonal=winter-package`, {
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.data && Array.isArray(response.data.data)) {
+            winterPackages.value = response.data.data;
+        } else if (response.data && Array.isArray(response.data)) {
+            winterPackages.value = response.data;
+        }
+    } catch (error) {
+        console.error('Error fetching winter packages:', error);
+        winterPackagesError.value = 'Failed to load winter packages';
+    } finally {
+        loadingWinterPackages.value = false;
     }
 }
 

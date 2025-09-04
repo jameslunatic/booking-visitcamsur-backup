@@ -253,7 +253,7 @@ onUnmounted(() => {
             <nav class="ml-auto flex items-center gap-6 font-medium text-black">
                 <!-- Menu Links -->
                 <div class="hidden items-center gap-6 md:flex">
-                    <a href="#" class="hover:text-gray-700">Winter Packages</a>
+                    <Link :href="route('winter-packages')" class="hover:text-gray-700">Winter Packages</Link>
                     <a href="/tour-package" class="hover:text-gray-700">Tour Packages</a>
                     <a href="/accomodations" class="hover:text-gray-700">Accommodation Packages</a>
                 </div>
@@ -364,7 +364,7 @@ onUnmounted(() => {
 
             <!-- Mobile Navigation -->
             <nav class="p-4">
-                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Winter Packages</a>
+                <Link :href="route('winter-packages')" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Winter Packages</Link>
                 <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Tour Packages</a>
                 <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accommodation Packages</a>
 
