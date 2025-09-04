@@ -15,7 +15,7 @@
                 <!-- Title -->
                 <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
                 
-                <span class="text-xs bg-purple-400/30 px-4 py-1 border border-purple-300 rounded-full">{{ pkg.activity ?? '' }}</span>
+                <span class="text-xs bg-purple-400/30 px-4 py-1 border border-purple-300 rounded-full">{{ pkg.activity ?? 'Adventure' }}</span>
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 mt-7 md:gap-6">
                     <div class="flex items-center gap-1">
