@@ -295,7 +295,9 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Cart (always last, fixed size) -->
-                <div class="relative flex h-10 w-10 items-center justify-center">
+                <div class="relative flex h-10 w-10 items-center justify-center"
+                @mouseenter="showCartPreview = true"
+                @mouseleave="handleMouseLeave">
                     <a :href="route('trip-cart')" class="relative">
                         <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
                         <span
@@ -305,6 +307,69 @@ onUnmounted(() => {
                             {{ cartItemCount > 99 ? '99+' : cartItemCount }}
                         </span>
                     </a>
+
+                    <!-- Cart Preview Popup -->
+                    <div
+                        v-if="showCartPreview"
+                        @mouseenter="showCartPreview = true"
+                        @mouseleave="showCartPreview = false"
+                        class="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
+                    >
+                        <div class="p-4">
+                            <div class="mb-3 flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-gray-900">Shopping Cart</h3>
+                                <span class="text-sm text-gray-500">{{ cartItemCount }} item{{ cartItemCount !== 1 ? 's' : '' }}</span>
+                            </div>
+
+                            <!-- Cart Items -->
+                            <div v-if="cartItems.length > 0" class="max-h-64 space-y-3 overflow-y-auto">
+                                <div
+                                    v-for="item in cartItems"
+                                    :key="`${item.id}-${item.date || 'default'}`"
+                                    class="flex items-center gap-3 border-b border-gray-100 pb-3 last:border-b-0"
+                                >
+                                    <img
+                                        :src="item.image || '/images/placeholder.jpg'"
+                                        :alt="item.title"
+                                        class="h-12 w-12 rounded-lg object-cover"
+                                    />
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="text-sm font-medium text-gray-900 truncate">{{ item.title }}</h4>
+                                        <p v-if="item.date" class="text-xs text-gray-500">{{ item.date }}</p>
+                                        <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
+                                    </div>
+                                    <button
+                                        @click="removeCartItem(item.id, item.date, item.cartItemId)"
+                                        class="text-red-500 hover:text-red-700"
+                                    >
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Empty Cart -->
+                            <div v-else class="py-8 text-center">
+                                <img src="/images/Cart.svg" alt="Empty Cart" class="mx-auto h-12 w-12 text-gray-300" />
+                                <p class="mt-2 text-sm text-gray-500">Your cart is empty</p>
+                            </div>
+
+                            <!-- Cart Footer -->
+                            <div v-if="cartItems.length > 0" class="mt-4 border-t border-gray-200 pt-4">
+                                <div class="mb-3 flex items-center justify-between">
+                                    <span class="text-lg font-semibold text-gray-900">Total:</span>
+                                    <span class="text-lg font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
+                                </div>
+                                <a
+                                    :href="route('trip-cart')"
+                                    class="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+                                >
+                                    View Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Mobile Menu Button -->
