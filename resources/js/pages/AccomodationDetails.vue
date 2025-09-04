@@ -1,61 +1,76 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
-        <Head :key="props.id" />
-        <ToastContainer />
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <!-- <CategoryIcons /> -->
-        <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
+            <Head :key="props.id" />
+            <ToastContainer />
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <!-- <CategoryIcons /> -->
+            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
                 <!-- Title -->
-                <Card class="h-full mb-5">
-                    <div class="bg-gray-500 w-full h-100 rounded-xl"></div>
-
+                <Card class="mb-5 h-full">
+                    <div class="h-100 w-full rounded-xl bg-gray-500"></div>
                 </Card>
                 <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.description }}</h1>
                 <p class="mb-1 text-gray-500">{{ pkg.title }}</p>
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div class="flex items-center gap-1">
-                        <LocationIcon class="h-4 w-4 text-blue-500 md:h-5 md:w-5" />
+                        <LocationIcon class="h-4 w-4 text-blue-500 md:h-5 md:w-5 shrink-0" />
                         <span class="text-xs text-gray-600 md:text-sm">Camarines Sur Watersports Complex</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <HeartIcon class="h-4 w-4 md:h-5 md:w-5 shrink-0" />
                         <span class="text-xs md:text-sm">6.5k</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <CommentIcon class="h-4 w-4 md:h-5 md:w-5 shrink-0" />
                         <span class="text-xs md:text-sm">1.1k</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <ShareIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <ShareIcon class="h-4 w-4 md:h-5 md:w-5 shrink-0" />
                         <span class="text-xs md:text-sm">974</span>
                     </div>
                 </div>
                 <!-- Image Gallery -->
                 <div>
                     <div class="flex">
-                    <div class="flex items-center justify-center h-6 w-6 rounded-md bg-black">
-                        <svg xmlns="http://www.w3.org/2000/svg" 
-                            fill="none" 
-                            viewBox="0 0 24 24" 
-                            stroke-width="2" 
-                            stroke="currentColor" 
-                            class="h-4 w-4 text-white">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                        </svg>
-                    </div>
+                        <div class="flex h-6 w-6 items-center justify-center rounded-md bg-black">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="2"
+                                stroke="currentColor"
+                                class="h-4 w-4 text-white"
+                            >
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </div>
 
-                    <div class="justify-center font-semibold mx-3 mt-0.5">Inclusions</div>
+                        <div class="mx-3 mt-0.5 justify-center font-semibold">Inclusions</div>
                     </div>
                     <div class="grid grid-cols-1">
-                        <div class="flex mt-3 mx-3" v-for="(item, idx) in pkg.inclusion" :key="item?.id || item?.title || idx">
-                            <svg class="w-5 h-5" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M33.5029 67C26.8773 67 20.4004 65.0353 14.8913 61.3542C9.3823 57.6732 5.08852 52.4412 2.55298 46.3199C0.0174439 40.1986 -0.645967 33.4629 0.646638 26.9645C1.93924 20.4661 5.12981 14.497 9.81487 9.81194C14.4999 5.12688 20.4691 1.93631 26.9674 0.643708C33.4658 -0.648896 40.2015 0.0145142 46.3228 2.55005C52.4442 5.08559 57.6762 9.37937 61.3572 14.8884C65.0382 20.3975 67.0029 26.8743 67.0029 33.5C67.0029 42.3848 63.4735 50.9056 57.191 57.1881C50.9086 63.4706 42.3877 67 33.5029 67ZM52.7359 21.856C52.3181 21.4382 51.822 21.1067 51.276 20.8805C50.7301 20.6544 50.1449 20.538 49.554 20.538C48.963 20.538 48.3778 20.6544 47.8319 20.8805C47.2859 21.1067 46.7898 21.4382 46.3719 21.856L27.344 40.886L19.1189 32.661C18.7011 32.2432 18.205 31.9117 17.659 31.6855C17.1131 31.4594 16.5279 31.343 15.937 31.343C15.346 31.343 14.7608 31.4594 14.2149 31.6855C13.6689 31.9117 13.1728 32.2432 12.7549 32.661C12.3371 33.0789 12.0056 33.575 11.7795 34.1209C11.5533 34.6669 11.4369 35.252 11.4369 35.843C11.4369 36.434 11.5533 37.0191 11.7795 37.5651C12.0056 38.1111 12.3371 38.6071 12.7549 39.025L24.069 50.339C25.0191 51.1462 26.2347 51.5726 27.4809 51.5357C28.7271 51.4987 29.9153 51.0011 30.816 50.139L52.7359 28.219C53.579 27.3752 54.0525 26.2313 54.0525 25.0385C54.0525 23.8458 53.579 22.7018 52.7359 21.858V21.856Z" fill="#2eb9f2"/>
+                        <div class="mx-3 mt-3 flex" v-for="(item, idx) in pkg.inclusion" :key="item?.id || item?.title || idx">
+                            <svg class="h-5 w-5 shrink-0 text-sky-500" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                    d="M33.5029 67C26.8773 67 20.4004 65.0353 14.8913 61.3542C9.3823 57.6732 5.08852 52.4412 2.55298 46.3199C0.0174439 40.1986 -0.645967 33.4629 0.646638 26.9645C1.93924 20.4661 5.12981 14.497 9.81487 9.81194C14.4999 5.12688 20.4691 1.93631 26.9674 0.643708C33.4658 -0.648896 40.2015 0.0145142 46.3228 2.55005C52.4442 5.08559 57.6762 9.37937 61.3572 14.8884C65.0382 20.3975 67.0029 26.8743 67.0029 33.5C67.0029 42.3848 63.4735 50.9056 57.191 57.1881C50.9086 63.4706 42.3877 67 33.5029 67ZM52.7359 21.856C52.3181 21.4382 51.822 21.1067 51.276 20.8805C50.7301 20.6544 50.1449 20.538 49.554 20.538C48.963 20.538 48.3778 20.6544 47.8319 20.8805C47.2859 21.1067 46.7898 21.4382 46.3719 21.856L27.344 40.886L19.1189 32.661C18.7011 32.2432 18.205 31.9117 17.659 31.6855C17.1131 31.4594 16.5279 31.343 15.937 31.343C15.346 31.343 14.7608 31.4594 14.2149 31.6855C13.6689 31.9117 13.1728 32.2432 12.7549 32.661C12.3371 33.0789 12.0056 33.575 11.7795 34.1209C11.5533 34.6669 11.4369 35.252 11.4369 35.843C11.4369 36.434 11.5533 37.0191 11.7795 37.5651C12.0056 38.1111 12.3371 38.6071 12.7549 39.025L24.069 50.339C25.0191 51.1462 26.2347 51.5726 27.4809 51.5357C28.7271 51.4987 29.9153 51.0011 30.816 50.139L52.7359 28.219C53.579 27.3752 54.0525 26.2313 54.0525 25.0385C54.0525 23.8458 53.579 22.7018 52.7359 21.858V21.856Z"
+                                    fill="#2eb9f2"
+                                />
                             </svg>
-                            <p class="mx-3 text-sm"> {{ item.title }} </p>
+                            <p class="mx-3 text-sm">{{ item.title }}</p>
                         </div>
                     </div>
                 </div>
@@ -67,8 +82,8 @@
                             :class="[
                                 'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
                                 isInCart
-                                    ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
-                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                                    ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
+                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
                             ]"
                         >
                             <span v-if="isInCart" class="flex items-center justify-center gap-2">
@@ -93,7 +108,7 @@
                         <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                         <div>
                             <div v-for="item in accordionItems" :key="item.title" class="mb-1 border-b border-gray-300 last:border-b-0">
-                                    <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
+                                <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
                                 <div class="px-2 text-xs text-gray-600 md:text-sm">
                                     {{ item.content }}
                                 </div>
@@ -105,7 +120,8 @@
                 <!-- Info Row: Rating, Duration, Max -->
 
                 <!-- Description Box -->
-        <AppFooter />
+                <AppFooter />
+            </div>
         </div>
     </div>
 </template>
@@ -114,6 +130,8 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
+import Card from '@/components/ui/card/Card.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
@@ -123,8 +141,6 @@ import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
-import ToastContainer from '@/components/ToastContainer.vue';
-import Card from '@/components/ui/card/Card.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
 // import CardDescription from '@/components/ui/card/CardDescription.vue';
 
@@ -148,14 +164,39 @@ const isInCart = computed(() => {
 function addToTripCart() {
     if (!pkg.value) return;
     if (isInCart.value) return;
-    addToCart({
+
+    // Resolve image
+    const image = pkg.value.featured_image || pkg.value.images?.[0]?.url || '/images/logo_blue.png';
+
+    // Resolve pax
+    const pax = Number(pkg.value.number_of_pax ?? 1) || 1;
+
+    // Resolve price per person from available fields
+    let pricePerPerson = Number(pkg.value.amount_per_pax ?? pkg.value.price_per_person ?? 0);
+    if (!pricePerPerson) {
+        const totalAmount = Number(pkg.value.total_amount ?? 0);
+        if (totalAmount && pax > 0) pricePerPerson = Math.round(totalAmount / pax);
+    }
+
+    // Booking must be made at least 1 day in advance → use day after tomorrow
+    const dayAfterTomorrow = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    // addToCart payload
+    const cartItem = {
         id: String(pkg.value.id),
-        type: 'accommodation',
-        title: pkg.value.title,
-        image: pkg.value.featured_image || '',
-        price: Number(pkg.value.price) || 0,
-        pax: 1,
-    });
+        type: 'accommodation' as const,
+        title: pkg.value.title || pkg.value.description || 'Accommodation Package',
+        image,
+        price: pricePerPerson || 0,
+        pax,
+        date: dayAfterTomorrow,
+        adult: pax,
+        child: 0,
+        senior: 0,
+    };
+
+    // addToCart({ ...old minimal payload... })
+    addToCart(cartItem);
     showSuccess('Added to Trip Cart');
 }
 
@@ -201,10 +242,10 @@ const fetchUser = async () => {
 const openAccordion = ref<number | null>(null);
 // const accordionItems = [ ...old items... ];
 const accordionItems = [
-    
     {
         title: 'Terms and Conditions',
-        content: 'By booking this accomodation, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
+        content:
+            'By booking this accomodation, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
     },
 ];
 
@@ -261,7 +302,6 @@ async function fetchPackageDetails(updateCache = true) {
         loading.value = false;
     }
 }
-
 </script>
 
 <style scoped></style>

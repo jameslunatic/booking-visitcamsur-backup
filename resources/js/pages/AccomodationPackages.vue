@@ -148,58 +148,68 @@ function addToTripCart(item: any) {
 }
 </script>
 <template>
-    <AppHeader :user="user" />
-    <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
-        <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
-        <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
-        <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
-                <Card class="h-full transition-shadow hover:shadow-lg">
-                    <!-- Image/Placeholder -->
-                    <div class="h-45 w-full rounded-t-xl bg-gray-500"></div>
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <AppHeader :user="user" />
+            <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+                <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
+                <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
+                <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
+                        <Card class="h-full transition-shadow hover:shadow-lg">
+                            <!-- Image/Placeholder -->
+                            <div class="h-45 w-full rounded-t-xl bg-gray-500"></div>
 
-                    <!-- Description and Title -->
-                    <div class="px-3">
-                        <CardTitle class="ml-auto">
-                            {{ item.description }}
-                        </CardTitle>
-                        <CardDescription>
-                            {{ item.title }}
-                        </CardDescription>
-                    </div>
+                            <!-- Description and Title -->
+                            <div class="px-3">
+                                <CardTitle class="ml-auto">
+                                    {{ item.description }}
+                                </CardTitle>
+                                <CardDescription>
+                                    {{ item.title }}
+                                </CardDescription>
+                            </div>
 
-                    <!-- Days, Nights, and Pax Information -->
-                    <div class="mb-3 px-3">
-                        <CardDescription> {{ item.number_of_days }} Days and {{ item.number_of_nights }} Nights </CardDescription>
-                        <CardDescription> Good for {{ item.number_of_pax }} Pax </CardDescription>
-                    </div>
+                            <!-- Days, Nights, and Pax Information -->
+                            <div class="mb-3 px-3">
+                                <CardDescription> {{ item.number_of_days }} Days and {{ item.number_of_nights }} Nights </CardDescription>
+                                <CardDescription> Good for {{ item.number_of_pax }} Pax </CardDescription>
+                            </div>
 
-                    <!-- Price Section -->
-                    <div class="inline-flex gap-1 px-3">
-                        <p class="font-semibold text-[#2eb9f2]">{{ item.price_display }}</p>
-                        per person
-                    </div>
+                            <!-- Price Section -->
+                            <div class="inline-flex gap-1 px-3">
+                                <p class="font-semibold text-[#2eb9f2]">{{ item.price_display }}</p>
+                                per person
+                            </div>
 
-                    <!-- Action Buttons (Add to Cart & Book Now) -->
-                    <div class="mx-2 my-2">
-                        <div class="flex flex-col gap-2 sm:flex-row">
-                            <button
-                                @click.stop.prevent="addToTripCart(item)"
-                                class="flex-1 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
-                            >
-                                Add to Trip Cart
-                            </button>
-                            <button
-                                @click.stop.prevent="router.visit(`${route('packages.book', item.id)}?type=accommodation`)"
-                                class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
-                            >
-                                Book Now
-                            </button>
-                        </div>
-                    </div>
-                </Card>
-            </Link>
-        </div>
-    </section>
-    <AppFooter />
+                            <!-- Action Buttons (Add to Cart & Book Now) -->
+                            <div class="mx-2 my-2">
+                                <div class="flex flex-col gap-2 sm:flex-row">
+                                    <button
+                                        @click.stop.prevent="addToTripCart(item)"
+                                        class="flex-1 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                                    >
+                                        Add to Trip Cart
+                                    </button>
+                                    <button
+                                        @click.stop.prevent="router.visit(`${route('packages.book', item.id)}?type=accommodation`)"
+                                        class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
+                                    >
+                                        Book Now
+                                    </button>
+                                </div>
+                            </div>
+                        </Card>
+                    </Link>
+                </div>
+            </section>
+        <AppFooter />
+    </div>
 </template>

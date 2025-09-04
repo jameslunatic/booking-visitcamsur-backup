@@ -19,11 +19,11 @@
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div class="flex items-center gap-1">
-                        <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5" />
+                        <LocationIcon class="h-4 w-4 text-[var(--color-skyblue)] md:h-5 md:w-5 shrink-0" />
                         <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <HeartIcon class="h-4 w-4 md:h-5 md:w-5 shrink-0" />
                         <!-- <span class="text-xs md:text-sm">6.5k</span> -->
                     </div>
                     <!-- <div class="flex items-center gap-1">
@@ -31,7 +31,7 @@
                         <span class="text-xs md:text-sm">1.1k</span>
                     </div> -->
                     <div class="flex items-center gap-1">
-                        <ShareIcon class="h-4 w-4 md:h-4 md:w-4" />
+                        <ShareIcon class="h-4 w-4 md:h-4 md:w-4 shrink-0" />
                         <!-- <span class="text-xs md:text-sm">974</span> -->
                     </div>
                 </div>
