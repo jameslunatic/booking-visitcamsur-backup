@@ -430,13 +430,28 @@ onUnmounted(() => {
                 </div>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button @click="toggleMobileMenu" class="rounded-lg p-2 transition-colors hover:bg-gray-100 md:hidden">
-                <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+            <div class="flex items-center gap-1">
+                <div class=" md:hidden lg:hidden">
+                    <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
+                        <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
+                        <!-- <span>Cart</span> -->
+                        <span
+                            v-if="cartItemCount > 0"
+                            class="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                        >
+                            {{ cartItemCount > 99 ? '99+' : cartItemCount }}
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="toggleMobileMenu" class="rounded-lg p-2 transition-colors hover:bg-gray-100 md:hidden">
+                    <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Menu -->
@@ -449,8 +464,10 @@ onUnmounted(() => {
                         @keyup.enter="handleSearch"
                         @keydown="handleSearchKeydown"
                         type="text"
-                        placeholder="Search for activities and destinations"
-                        class="w-full rounded-full border border-gray-200 bg-gray-100 py-2 pr-4 pl-10 text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                        placeholder="Wakeboarding?"
+                        class="rounded-full border border-gray-200 bg-gray-100 py-1.5 pr-4 pl-15
+                            text-sm text-black placeholder-gray-400 placeholder:text-left focus:ring-2 focus:ring-blue-400
+                            focus:outline-none w-full"
                     />
                     <button @click="handleSearch" class="absolute top-2.5 left-3 z-10">
                         <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -485,10 +502,12 @@ onUnmounted(() => {
             </div>
 
             <!-- Mobile Navigation -->
-            <nav class="space-y-4 p-4">
-                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Packages</a>
-                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Activities</a>
-                <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
+            <nav class="p-4">
+                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Winter Packages</a>
+                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Tour Packages</a>
+                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accomodation Packages</a>
+
+                <!-- <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
                     <span>Cart</span>
                     <span
@@ -497,7 +516,8 @@ onUnmounted(() => {
                     >
                         {{ cartItemCount > 99 ? '99+' : cartItemCount }}
                     </span>
-                </a>
+                </a> -->
+
                 <!-- Mobile Loading State -->
                 <div v-if="props.isLoading" class="space-y-2">
                     <div class="flex items-center gap-3 border-b border-gray-100 py-2">
@@ -544,7 +564,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Mobile Guest User Links -->
-                <div v-else class="space-y-2">
+                <div v-else class="space-y-0">
                     <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Sign Up</a>
                     <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Login</a>
                 </div>
