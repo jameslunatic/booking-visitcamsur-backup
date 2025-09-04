@@ -340,7 +340,16 @@ onMounted(() => {
 });
 </script>
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
+    <div 
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div 
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+
         <Head title="Tour Packages" />
         <ToastContainer />
 

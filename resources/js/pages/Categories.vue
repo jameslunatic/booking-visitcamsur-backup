@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import CategoryIcons from '@/components/CategoryIcons.vue';
-import { Link } from '@inertiajs/vue3';
 import { computed, onMounted, ref, watch } from 'vue';
 import axios from 'axios';
 import Destinations from './Destinations.vue';
@@ -93,8 +91,19 @@ const fetchUser = async () => {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-white">
+  <div
+    class="relative flex min-h-screen flex-col"
+    :class="props.slug !== 'tour-package' ? 'bg-white' : ''"
+    :style="props.slug === 'tour-package' ? 'background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)' : ''"
+  >
     <AppHeader :user="user" :isLoading="isLoadingUser"/>
+
+    <!-- Background Image Overlay for Tour Packages (to show under transparent header) -->
+    <div
+      v-if="props.slug === 'tour-package'"
+      class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+      style="background-image: url('/images/bgg.png')"
+    ></div>
 
     <!-- <CategoryIcons /> -->
     <div
