@@ -120,7 +120,7 @@ onMounted(() => {
     <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
         <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
         <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Link v-for="item in accomodation" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
             <Card class="h-full hover:shadow-lg transition-shadow">
               <!-- Image/Placeholder -->
@@ -152,10 +152,34 @@ onMounted(() => {
               </div>
 
               <!-- Action Buttons (Add to Cart & Book Now) -->
-              <div class="px-2 mb-3 inline-flex justify-center gap-3">
-                <div class="justify-center border font-medium text-sm p-3 hover:shadow-sm transition-shadow duration-300 hover:bg-gray-50 rounded-2xl">Add to Trip Cart</div>
-                <div class="justify-center border font-medium bg-[var(--color-skyblue)] hover:shadow-sm transition hover:bg-[var(--color-skyblue-dark)] duration-300 text-white text-sm p-3 rounded-2xl">Book Now</div>
-              </div>
+              <div class="my-2 mx-2 ">
+                    <div class="flex flex-col gap-2 sm:flex-row">
+                        <button
+                            @click="addToTripCart"
+                            :disabled="isInCart"
+                            :class="[
+                                'flex-1 rounded-lg text-sm font-semibold transition-colors',
+                                isInCart
+                                    ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
+                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                            ]"
+                        >
+                            <span v-if="isInCart" class="flex items-center justify-center gap-2">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Added to Cart
+                            </span>
+                            <span v-else>Add to Trip Cart</span>
+                        </button>
+                        <button
+                            @click="navigateToBooking"
+                            class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
+                        >
+                            Book Now
+                        </button>
+                    </div>
+                </div>
             </Card>
           </Link>
         </div>
