@@ -123,20 +123,22 @@
                                         </div>
                                         <div class="flex items-center gap-2">
                                             <button
-                                                @click="decrement('adult')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-blue-200"
-                                                :disabled="guestCounts.adult === 0"
+                                            @click="decrement('adult')"
+                                            class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                            :disabled="guestCounts.adult === 0"
                                             >
-                                                -
+                                            -
                                             </button>
                                             <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.adult }}</span>
-                                            <button
+                                                <button
                                                 @click="increment('adult')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-blue-200"
+                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                        disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
                                                 :disabled="totalGuests >= selectedTier"
-                                            >
+                                                >
                                                 +
-                                            </button>
+                                                </button>   
                                         </div>
                                     </div>
                                     <div class="flex items-center justify-between">
@@ -147,7 +149,8 @@
                                         <div class="flex items-center gap-2">
                                             <button
                                                 @click="decrement('child')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-blue-200"
+                                               class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
                                                 :disabled="guestCounts.child === 0"
                                             >
                                                 -
@@ -155,7 +158,8 @@
                                             <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.child }}</span>
                                             <button
                                                 @click="increment('child')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-blue-200"
+                                               class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
                                                 :disabled="totalGuests >= selectedTier"
                                             >
                                                 +
@@ -170,7 +174,8 @@
                                         <div class="flex items-center gap-2">
                                             <button
                                                 @click="decrement('senior')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-blue-200"
+                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                              disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
                                                 :disabled="guestCounts.senior === 0"
                                             >
                                                 -
@@ -178,7 +183,8 @@
                                             <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.senior }}</span>
                                             <button
                                                 @click="increment('senior')"
-                                                class="rounded-full bg-blue-100 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-blue-200"
+                                               class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
                                                 :disabled="totalGuests >= selectedTier"
                                             >
                                                 +
