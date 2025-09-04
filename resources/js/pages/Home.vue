@@ -438,8 +438,17 @@
                                 <div
                                     class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                                 >
-                                    <span class="flex items-center gap-1">
-                                        <img src="/images/heart.svg" alt="Vector" class="h-3 w-3" />
+                                    <span
+                                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                                        @click="toggleLike(pkg.id, $event)"
+                                        :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                                    >
+                                        <img
+                                            :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
+                                            alt="Vector"
+                                            class="h-3 w-3"
+                                            :class="{ 'filter-red': isLiked(pkg.id) }"
+                                        />
                                         {{ pkg.likes_count ?? 0 }}
                                     </span>
                                     <span class="flex items-center gap-1">
@@ -573,6 +582,10 @@ const recRowRef = ref<HTMLElement | null>(null);
 // Use Vite env base URL for external API
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
+// Like functionality state
+const likedPackages = ref<Set<number>>(new Set());
+const likingPackages = ref<Set<number>>(new Set());
+
 const demoPackages = [
     {
         id: 1,
@@ -698,9 +711,12 @@ async function fetchPackages(page = 1, useCache = true) {
                 packages.value = parsed.data;
                 currentPage.value = parsed.currentPage;
                 lastPage.value = parsed.lastPage;
+
                 loadingPackages.value = false;
                 // Fetch fresh in background
                 fetchPackages(page, false);
+                // Fetch user's liked packages
+                await fetchUserLikedPackages();
                 return;
             }
         }
@@ -720,6 +736,7 @@ async function fetchPackages(page = 1, useCache = true) {
         packages.value = Array.isArray(data.data) ? data.data : data;
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
+
         // Save to cache
         // localStorage.setItem('packageList', JSON.stringify({ ... })); // old cache key
         localStorage.setItem(
@@ -731,6 +748,9 @@ async function fetchPackages(page = 1, useCache = true) {
                 timestamp: Date.now(),
             }),
         );
+
+        // Fetch user's liked packages after loading packages
+        await fetchUserLikedPackages();
     } catch (e: any) {
         packagesError.value = e.message || 'Error loading tour packages';
         // Try cache as fallback
@@ -741,6 +761,9 @@ async function fetchPackages(page = 1, useCache = true) {
             packages.value = parsed.data;
             currentPage.value = parsed.currentPage;
             lastPage.value = parsed.lastPage;
+
+            // Fetch user's liked packages for fallback cache
+            await fetchUserLikedPackages();
         }
     } finally {
         loadingPackages.value = false;
@@ -827,6 +850,9 @@ const fetchUser = async () => {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value);
+
+        // Fetch user's liked packages after successful login
+        await fetchUserLikedPackages();
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -892,6 +918,91 @@ function scrollRow(rowRef: any, dir: number) {
     const card = el.querySelector('.w-64') as HTMLElement | null;
     const amount = (card?.offsetWidth || 280) + 16; // width + gap
     el.scrollBy({ left: amount * dir, behavior: 'smooth' });
+}
+
+// Like functionality
+async function toggleLike(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (likingPackages.value.has(packageId)) return; // Prevent multiple clicks
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Redirect to login or show login modal
+        alert('Please login to like packages');
+        return;
+    }
+
+    likingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/likes/toggle`, {
+            type: 'tour_package',
+            id: packageId
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Toggle the liked state
+        if (likedPackages.value.has(packageId)) {
+            likedPackages.value.delete(packageId);
+            // Update the like count in the packages array
+            const pkg = packages.value.find(p => p.id === packageId);
+            if (pkg) {
+                pkg.likes_count = Math.max(0, (pkg.likes_count || 0) - 1);
+            }
+        } else {
+            likedPackages.value.add(packageId);
+            // Update the like count in the packages array
+            const pkg = packages.value.find(p => p.id === packageId);
+            if (pkg) {
+                pkg.likes_count = (pkg.likes_count || 0) + 1;
+            }
+        }
+
+    } catch (error) {
+        console.error('Error toggling like:', error);
+        alert('Failed to update like. Please try again.');
+    } finally {
+        likingPackages.value.delete(packageId);
+    }
+}
+
+function isLiked(packageId: number): boolean {
+    return likedPackages.value.has(packageId);
+}
+
+// Fetch user's liked packages
+async function fetchUserLikedPackages() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+        const response = await axios.get(`${API_BASE}/likes/user/`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.data && response.data.success && Array.isArray(response.data.data)) {
+            // Clear existing liked packages
+            likedPackages.value.clear();
+
+            // Add tour packages that are liked
+            response.data.data.forEach((like: any) => {
+                if (like.type === 'tour_package' && like.resource_id) {
+                    likedPackages.value.add(like.resource_id);
+                }
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching user liked packages:', error);
+    }
 }
 
 // Fallback icon for missing SVGs (white icon)
@@ -1061,5 +1172,10 @@ onUnmounted(() => {
     .feature-card {
         min-height: 120px;
     }
+}
+
+/* Like functionality styles */
+.filter-red {
+    filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
 }
 </style>
