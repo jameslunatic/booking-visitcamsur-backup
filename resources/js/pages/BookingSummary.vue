@@ -9,17 +9,37 @@ defineOptions({
   name: "BookingSummary"
 });
 
+// Define the booking data type
+interface BookingData {
+  id: number;
+  booking_reference: string;
+  booking_date: string;
+  travel_date: string;
+  checkin_date: string;
+  number_of_people: number;
+  final_amount: string;
+  status: string;
+  confirmed_at: string;
+  bookable: {
+    title: string;
+    featured_image?: string;
+  };
+  group_contact_person: {
+    fullname: string;
+    email: string;
+    phone: string;
+  };
+}
+
 // Booking data state
-const bookingData = ref(null);
+const bookingData = ref<BookingData | null>(null);
 const isLoading = ref(true);
-const error = ref(null);
+const error = ref<string | null>(null);
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
-const booking = computed(() => bookingData.value?.payload?.data?.booking || {});
-const payment = computed(() => bookingData.value?.payload?.data?.payment || {});
-const packageInfo = computed(() => bookingData.value?.payload?.data?.bookable_snapshot || {});
-const contactPerson = computed(() => bookingData.value?.payload?.data?.group_contact_person || {});
+const packageInfo = computed(() => bookingData.value?.bookable || { title: '', featured_image: '' });
+const contactPerson = computed(() => bookingData.value?.group_contact_person || { fullname: '', email: '', phone: '' });
 
 function formatCurrency(amount: string | number): string {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -38,17 +58,28 @@ function formatDate(dateString: string): string {
   });
 }
 
-
+function formatTime(datetime: string): string {
+  if (!datetime) return 'N/A';
+  return new Date(datetime).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
 
 function getFeaturedImage(): string {
-  const featured = packageInfo.value.images?.find(img => img.is_featured);
-  return featured?.url || packageInfo.value.images?.[0]?.url || '/images/logo_blue.png';
+    console.log(packageInfo.value);
+  // Use featured_image from the API response or fallback to default
+  return packageInfo.value?.featured_image || '/images/logo_blue.png';
 }
 
 // Calculate time remaining until booking date
 const timeRemaining = computed(() => {
   const now = new Date();
-  const bookingDate = new Date(booking.value.checkin_date);
+  const travelDate = bookingData.value?.travel_date || bookingData.value?.checkin_date;
+  if (!travelDate) {
+    return { text: "Date not available", type: "unknown" };
+  }
+  const bookingDate = new Date(travelDate);
   const diffTime = bookingDate.getTime() - now.getTime();
 
   if (diffTime <= 0) {
@@ -93,12 +124,14 @@ const fetchUser = async () => {
     const res = await axios.get(`${API_BASE}/user`);
     user.value = res.data;
     console.log(user.value);
-  } catch (err) {s
+  } catch (err) {
     console.error('Invalid token or expired', err);
   } finally {
     isLoadingUser.value = false;
   }
 };
+
+const paymentReferenceNumber = ref<string>('');
 
 const fetchBookingData = async () => {
   try {
@@ -106,6 +139,7 @@ const fetchBookingData = async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const paymentReference = urlParams.get('reference_no') || localStorage.getItem('paymentReference');
     console.log(paymentReference);
+    paymentReferenceNumber.value = paymentReference || '';
     if (!paymentReference) {
       throw new Error('No payment reference found');
     }
@@ -168,8 +202,9 @@ onMounted(async () => {
   console.log('BookingSummary mounted');
   await Promise.all([
     fetchUser(),
-    fetchBookingData()
-  ]);
+    fetchBookingData(),
+]);
+console.log('va', bookingData.value);
 });
 </script>
 
@@ -207,7 +242,7 @@ onMounted(async () => {
       <div class="absolute inset-0">
         <img
           :src="getFeaturedImage()"
-          :alt="packageInfo.title"
+          :alt="packageInfo?.title || 'Package'"
           class="h-full w-full object-cover bg-gray-200"
           @error="(e: any) => { if(e?.target) e.target.src = '/images/banners/Banner.jpg' }"
         />
@@ -225,8 +260,7 @@ onMounted(async () => {
 
           <!-- Date/Time -->
           <div class="text-right text-white">
-            <div class="text-sm font-medium">{{ formatDate(booking.checkin_date) }}</div>
-            <div class="text-xs opacity-90">10:00 AM</div>
+            <div class="text-sm font-medium">{{ formatDate(bookingData.travel_date || bookingData.checkin_date) }}</div>
           </div>
         </div>
 
@@ -252,29 +286,29 @@ onMounted(async () => {
           <div class="space-y-3">
             <div>
               <div class="text-sm text-gray-500">Confirmation No.</div>
-              <div class="font-semibold text-gray-900">{{ booking.booking_reference }}</div>
+              <div class="font-semibold text-gray-900">{{ bookingData.booking_reference }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Booking ID</div>
-              <div class="font-semibold text-gray-900">{{ payment.payment_reference }}</div>
+              <div class="font-semibold text-gray-900">{{ bookingData.id }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Book Date</div>
-              <div class="font-semibold text-gray-900">{{ formatDate(booking.booking_date) }}</div>
+              <div class="font-semibold text-gray-900">{{ formatDate(bookingData.booking_date) }}</div>
             </div>
           </div>
           <div class="space-y-3">
             <div>
               <div class="text-sm text-gray-500">Transaction ID</div>
-              <div class="font-semibold text-gray-900">{{ payment.payment_reference }}</div>
+              <div class="font-semibold text-gray-900">{{ bookingData.booking_reference }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Ref. No.</div>
-              <div class="font-semibold text-gray-900">{{ booking.booking_reference }}</div>
+              <div class="font-semibold text-gray-900">{{ paymentReferenceNumber }}</div>
             </div>
             <div>
-              <div class="text-sm text-gray-500">Time</div>
-              <div class="font-semibold text-gray-900">6:00 AM - 6:00 PM</div>
+              <div class="text-sm text-gray-500">Booking Time</div>
+              <div class="font-semibold text-gray-900">{{ formatTime(bookingData.booking_date) }}</div>
             </div>
           </div>
         </div>
@@ -292,7 +326,7 @@ onMounted(async () => {
           <div class="space-y-3">
             <div>
               <div class="text-sm text-gray-500">Lead Guest</div>
-              <div class="font-semibold text-gray-900">{{ contactPerson.fullname }}</div>
+              <div class="font-semibold text-gray-900">{{ contactPerson?.fullname || 'N/A' }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Country</div>
@@ -302,11 +336,11 @@ onMounted(async () => {
           <div class="space-y-3">
             <div>
               <div class="text-sm text-gray-500">Email</div>
-              <div class="font-semibold text-gray-900">{{ contactPerson.email }}</div>
+              <div class="font-semibold text-gray-900">{{ contactPerson?.email || 'N/A' }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">Contact No.</div>
-              <div class="font-semibold text-gray-900">{{ contactPerson.phone }}</div>
+              <div class="font-semibold text-gray-900">{{ contactPerson?.phone || 'N/A' }}</div>
             </div>
           </div>
         </div>
@@ -324,17 +358,17 @@ onMounted(async () => {
           <div class="space-y-3">
             <div>
               <div class="text-sm text-gray-500">Package</div>
-              <div class="font-semibold text-gray-900">{{ packageInfo.title }}</div>
+              <div class="font-semibold text-gray-900">{{ packageInfo?.title || 'N/A' }}</div>
             </div>
             <div>
               <div class="text-sm text-gray-500">No. of Guest</div>
-              <div class="font-semibold text-gray-900">{{ booking.number_of_people }} Pax</div>
+              <div class="font-semibold text-gray-900">{{ bookingData.number_of_people }} Pax</div>
             </div>
           </div>
           <div class="space-y-3">
             <div class="text-right">
               <div class="text-sm text-gray-500">Price</div>
-              <div class="text-lg font-bold text-gray-900">{{ formatCurrency(booking.total_amount) }}</div>
+              <div class="text-lg font-bold text-gray-900">{{ formatCurrency(bookingData.final_amount) }}</div>
             </div>
           </div>
         </div>
@@ -350,11 +384,12 @@ onMounted(async () => {
         <div class="grid grid-cols-2 gap-4">
           <div>
             <div class="text-sm text-gray-500">Payment Status</div>
-            <div class="font-semibold text-gray-900">Online Payment Confirmed</div>
+            <div class="font-semibold text-gray-900" v-if="bookingData.status === 'confirmed'">Online Payment Confirmed</div>
+            <div class="font-semibold text-gray-900" v-else>Online Payment Pending</div>
           </div>
           <div class="text-right">
             <div class="text-sm text-gray-500">Amount</div>
-            <div class="text-lg font-bold text-blue-600">{{ formatCurrency(booking.total_amount) }}</div>
+            <div class="text-lg font-bold text-blue-600">{{ formatCurrency(bookingData.final_amount) }}</div>
           </div>
         </div>
       </div>
