@@ -37,16 +37,16 @@
                 <!-- Image Gallery -->
                 <div>
                     <div class="flex">
-                    <svg width="33" height="32" viewBox="0 0 65 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g clip-path="url(#clip0_663_414)">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M15.5 0H49.5C53.4782 0 57.2936 1.58026 60.1066 4.39331C62.9197 7.20636 64.5 11.0218 64.5 15V49C64.5 52.9782 62.9197 56.7936 60.1066 59.6067C57.2936 62.4197 53.4782 64 49.5 64H15.5C11.5218 64 7.70644 62.4197 4.8934 59.6067C2.08035 56.7936 0.5 52.9782 0.5 49V15C0.5 11.0218 2.08035 7.20636 4.8934 4.39331C7.70644 1.58026 11.5218 0 15.5 0ZM44.5 36H36.5V45C36.5 46.0609 36.0786 47.0782 35.3284 47.8284C34.5783 48.5785 33.5609 49 32.5 49C31.4391 49 30.4217 48.5785 29.6716 47.8284C28.9214 47.0782 28.5 46.0609 28.5 45V36H19.5C18.4391 36 17.4217 35.5785 16.6716 34.8284C15.9214 34.0782 15.5 33.0609 15.5 32C15.5 30.9391 15.9214 29.9218 16.6716 29.1716C17.4217 28.4215 18.4391 28 19.5 28H28.5V20C28.5 18.9391 28.9214 17.9218 29.6716 17.1716C30.4217 16.4215 31.4391 16 32.5 16C33.5609 16 34.5783 16.4215 35.3284 17.1716C36.0786 17.9218 36.5 18.9391 36.5 20V28H44.5C45.5609 28 46.5783 28.4215 47.3284 29.1716C48.0786 29.9218 48.5 30.9391 48.5 32C48.5 33.0609 48.0786 34.0782 47.3284 34.8284C46.5783 35.5785 45.5609 36 44.5 36Z" fill="#2eb9f2"/>
-                    </g>
-                    <defs>
-                    <clipPath id="clip0_663_414">
-                    <rect width="64" height="64" fill="white" transform="translate(0.5)"/>
-                    </clipPath>
-                    </defs>
-                    </svg>
+                    <div class="flex items-center justify-center h-6 w-6 rounded-md bg-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" 
+                            fill="none" 
+                            viewBox="0 0 24 24" 
+                            stroke-width="2" 
+                            stroke="currentColor" 
+                            class="h-4 w-4 text-white">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </div>
 
                     <div class="justify-center font-semibold mx-3 mt-0.5">Inclusions</div>
                     </div>
