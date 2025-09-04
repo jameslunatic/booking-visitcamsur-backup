@@ -178,13 +178,13 @@
                     @click="scrollRow(recRowRef, -1)"
                     aria-label="Scroll left"
                 >
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
                 <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto pb-2 scroll-smooth">
                     <Link v-for="item in accomodation" :href="route('accomodations.show', item.id)" class="w-[300px] p-2 flex-shrink-0">
-                         <Card class="flex flex-col h-full w-full">
+                         <Card class="flex flex-col h-full w-full bg-white border-none">
                         <div class="bg-gray-500 w-full rounded-t-xl h-45">
                         <div class="relative h-full w-full mx-3 overflow-hidden rounded-t-xl">
                             <svg class="absolute bottom-0 left-0 p-1 text-sm" width="20" height="30" viewBox="0 0 44 59" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -202,10 +202,10 @@
 
                         </div>
                         <div class="flex flex-1 flex-col py-2">
-                            <div class="flex-1 mx-3 text-md">
+                            <div class="flex-1 mx-3 text-md text-black">
                                 {{ item.title }}
                             </div>
-                            <div class="flex items-center gap-1 px-3">
+                            <div class="flex items-center gap-1 px-3 text-black">
                                 From<p class="font-bold">{{ item.price_display.toLocaleString() }}</p>
                             </div>
                         </div>
@@ -217,7 +217,7 @@
                     @click="scrollRow(recRowRef, 1)"
                     aria-label="Scroll right"
                 >
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
                 </button>
