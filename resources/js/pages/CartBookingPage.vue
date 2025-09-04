@@ -256,7 +256,8 @@
 
         <!-- Guest Information Modal (Compact) -->
         <div v-if="isGuestModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6">
+            <!-- <div class="mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"> -->
+            <div class="mx-4 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white p-6">
                 <div class="mb-4 flex items-center justify-between">
                     <h3 class="text-lg font-semibold">Guest Information</h3>
                     <button @click="closeGuestModal" class="text-gray-400 hover:text-gray-600">
