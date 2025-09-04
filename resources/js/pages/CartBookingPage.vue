@@ -406,23 +406,18 @@ import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 
 // Cart functionality
-const { getCartItems } = useCart();
+const { getCartItems, removeFromCart } = useCart();
 const cartItems = getCartItems;
 // const cartTotal = getCartTotal; // total of all items (ignore selection)
 
-// Selection-aware items and total
+// Selection-aware items and total (by cartItemId)
 const selectedItems = computed(() => {
     try {
-        const raw = localStorage.getItem('cartBookingSelection');
-        if (!raw) return cartItems.value;
-        const parsed: Array<{ key: string; count: number }> = JSON.parse(raw);
-        const map = new Map<string, number>(parsed.map((p) => [p.key, p.count]));
-        const rows: any[] = [];
-        for (const it of cartItems.value) {
-            const baseKey = `${it.id}-${it.date || ''}`;
-            const count = map.get(baseKey) || 0;
-            for (let i = 0; i < count; i++) rows.push({ ...it, _row: i + 1 });
-        }
+        const rawIds = localStorage.getItem('cartBookingSelectionIds');
+        if (!rawIds) return cartItems.value;
+        const ids: string[] = JSON.parse(rawIds);
+        const idSet = new Set(ids);
+        const rows = cartItems.value.filter((it: any) => idSet.has(it.cartItemId));
         return rows.length ? rows : cartItems.value;
     } catch {
         return cartItems.value;
@@ -644,9 +639,12 @@ async function proceedToPayment() {
                 travelers.push({ name: `Senior ${i + 1}`, age: 65, gender: 'senior' });
             }
 
+            const isAccommodation = item.type === 'accommodation';
             const singlePayload = {
-                booking_type: 'tour_package',
-                bookable_type: 'tour_package',
+                // booking_type: isAccommodation ? 'accommodation' : 'tour_package',
+                // bookable_type: isAccommodation ? 'accommodation' : 'tour_package',
+                booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
+                bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                 bookable_id: parseInt(item.id),
                 number_of_people: totalPeople,
                 travel_date: item.date,
@@ -656,6 +654,8 @@ async function proceedToPayment() {
                     phone: `+63${guestInfo.contactPerson.phone}`,
                     travelers,
                 },
+                // For accommodation include bed_type when present
+                ...(isAccommodation && item.bed_type ? { bed_type: item.bed_type } : {}),
                 group_contact_person: {
                     fullname: guestInfo.groupContact.fullname,
                     email: guestInfo.groupContact.email,
@@ -694,6 +694,14 @@ async function proceedToPayment() {
                 throw new Error('Payment URL not found in API response');
             }
 
+            // Remove booked item from cart before redirect (simpler: filter by cartItemId)
+            try {
+                // removeFromCart(item.id, item.date, item.cartItemId);
+                const toRemoveId = item.cartItemId;
+                // @ts-ignore - cartItems is a ref from useCart
+                cartItems.value = cartItems.value.filter((it: any) => it.cartItemId !== toRemoveId);
+                localStorage.removeItem('cartBookingSelectionIds');
+            } catch {}
             setTimeout(() => {
                 window.location.href = paymentUrl;
             }, 1500);
@@ -717,9 +725,12 @@ async function proceedToPayment() {
                         travelers.push({ name: `Senior ${i + 1}`, age: 65, gender: 'senior' });
                     }
 
+                    const isAccommodation = item.type === 'accommodation';
                     return {
-                        booking_type: 'tour_package',
-                        bookable_type: 'tour_package',
+                        // booking_type: isAccommodation ? 'accommodation' : 'tour_package',
+                        // bookable_type: isAccommodation ? 'accommodation' : 'tour_package',
+                        booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
+                        bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                         bookable_id: parseInt(item.id),
                         number_of_people: totalPeople,
                         travel_date: item.date,
@@ -729,6 +740,7 @@ async function proceedToPayment() {
                             phone: `+63${guestInfo.contactPerson.phone}`,
                             travelers,
                         },
+                        ...(isAccommodation && item.bed_type ? { bed_type: item.bed_type } : {}),
                         group_contact_person: {
                             fullname: guestInfo.groupContact.fullname,
                             email: guestInfo.groupContact.email,
@@ -771,6 +783,17 @@ async function proceedToPayment() {
                 throw new Error('Payment URL not found in API response');
             }
 
+            // Remove only the selected booked items from the cart before redirect (filter by ids)
+            try {
+                const rawIds = localStorage.getItem('cartBookingSelectionIds');
+                const ids: string[] = rawIds ? JSON.parse(rawIds) : [];
+                if (ids.length) {
+                    const idSet = new Set(ids);
+                    // @ts-ignore - cartItems is a ref from useCart
+                    cartItems.value = cartItems.value.filter((it: any) => !idSet.has(it.cartItemId));
+                }
+                localStorage.removeItem('cartBookingSelectionIds');
+            } catch {}
             setTimeout(() => {
                 window.location.href = paymentUrl;
             }, 1500);
