@@ -212,7 +212,7 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
             <nav class="hidden items-center gap-2 font-medium md:text-sm text-gray-700 md:flex md:gap-3 lg:gap-4">
                 <a href="#" class="transition-colors hover:text-blue-600">Winter Packages</a>
                 <a href="/tour-package" class="transition-colors hover:text-blue-600">Tour Packages</a>
-                <a href="#" class="transition-colors hover:text-blue-600">Accomodation Packages</a>
+                <a href="/accomodations" class="transition-colors hover:text-blue-600">Accomodation Packages</a>
                 <!-- <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a> -->
 
                 <!-- Loading State -->
