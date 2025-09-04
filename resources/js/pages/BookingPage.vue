@@ -242,7 +242,7 @@
                                         ref="firstNameInput"
                                         type="text"
                                         v-model="bookingForm.contactPerson.first_name"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                         placeholder="Enter your first name"
                                     />
                                     <a v-if="contactErrors.first_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.first_name }}</a>
@@ -255,7 +255,7 @@
                                         ref="lastNameInput"
                                         type="text"
                                         v-model="bookingForm.contactPerson.last_name"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                         placeholder="Enter your last name"
                                     />
                                     <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{ contactErrors.last_name }}</a>
@@ -266,7 +266,7 @@
                                         ref="emailInput"
                                         type="email"
                                         v-model="bookingForm.contactPerson.email"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                         placeholder="Enter your email address"
                                     />
                                     <a v-if="contactErrors.email" class="text-xs text-red-600 mt-1 block">{{ contactErrors.email }}</a>
@@ -282,7 +282,7 @@
                                             ref="mobileNoInput"
                                             type="tel"
                                             v-model="bookingForm.contactPerson.mobile_no"
-                                            class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                             placeholder=""
                                         />
                                     </div>
@@ -308,7 +308,7 @@
                                     <input
                                         type="text"
                                         v-model="bookingForm.guestDetails.fullName"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                         placeholder="Enter your first name"
                                     />
                                 </div>
@@ -317,7 +317,7 @@
                                     <input
                                         type="email"
                                         v-model="bookingForm.guestDetails.email"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                         placeholder="Enter your email address"
                                     />
                                 </div>
@@ -331,7 +331,7 @@
                                         <input
                                             type="tel"
                                             v-model="bookingForm.guestDetails.mobile_no"
-                                            class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                             placeholder=""
                                         />
                                     </div>
@@ -356,14 +356,14 @@
                                 >
                                     <input
                                         type="text"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                         :placeholder="`Traveler ${n} Name`"
                                         v-model="travelers[n-1].name"
                                     />
                                     <input
                                         type="number"
                                         min="0"
-                                        class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                         placeholder="Age"
                                         v-model="travelers[n-1].age"
                                     />
@@ -470,7 +470,7 @@
                         <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'gcash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]/20' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                :class="selectedPaymentMethodCode === 'gcash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
                                 @click="selectPaymentMethod('gcash')"
                             >
                                 <div class="text-center">
@@ -479,7 +479,7 @@
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'union_bank' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                :class="selectedPaymentMethodCode === 'union_bank' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
                                 @click="selectPaymentMethod('union_bank')"
                             >
                                 <div class="text-center">
@@ -488,7 +488,7 @@
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'credit_card' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                :class="selectedPaymentMethodCode === 'credit_card' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
                                 @click="selectPaymentMethod('credit_card')"
                             >
                                 <div class="text-center">
@@ -497,7 +497,7 @@
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'cash' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                :class="selectedPaymentMethodCode === 'cash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
                                 @click="selectPaymentMethod('cash')"
                             >
                                 <div class="text-center">
@@ -506,7 +506,7 @@
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
                                 @click="selectPaymentMethod('bank_transfer')"
                             >
                                 <div class="text-center">
@@ -515,7 +515,7 @@
                             </div>
                             <div
                                 class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'paymaya' ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300'"
+                                :class="selectedPaymentMethodCode === 'paymaya' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
                                 @click="selectPaymentMethod('paymaya')"
                             >
                                 <div class="text-center">
