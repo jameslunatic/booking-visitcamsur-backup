@@ -250,7 +250,7 @@
                 <div class="space-y-4">
                     <!-- Date -->
                     <div>
-                        <label class="mb-2 block text-sm font-medium text-gray-700">Select tour date</label>
+                        <label class="mb-2 block text-sm font-medium text-gray-700">Select check-in date</label>
                         <!-- <input type="date" v-model="editDate" :min="todayStr" -->
                         <input
                             type="date"
@@ -259,8 +259,31 @@
                             class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                     </div>
-                    <!-- Tiers -->
-                    <div>
+                    <!-- Bed Type (accommodation only) -->
+                    <div
+                        v-if="
+                            editPkg?.type === 'accommodation' ||
+                            (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                        "
+                    >
+                        <div class="mb-2 text-sm font-medium text-gray-700">Bed type</div>
+                        <select
+                            v-model="editBedType"
+                            class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                        >
+                            <option value="queen">Queen</option>
+                            <option value="twin">Twin</option>
+                        </select>
+                    </div>
+                    <!-- Tiers (hidden for accommodation) -->
+                    <div
+                        v-if="
+                            !(
+                                editPkg?.type === 'accommodation' ||
+                                (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                            )
+                        "
+                    >
                         <div class="mb-2 text-sm font-medium text-gray-700">Select package</div>
                         <div class="space-y-2">
                             <label
@@ -280,13 +303,7 @@
                                         </svg>
                                     </svg>
                                 </div>
-                                <span class="text-sm font-medium text-gray-900">{{
-                                    tier.pax === 1
-                                        ? 'Solo'
-                                        : `Group of
-                                    ${tier.pax}`
-                                }}</span>
-                                <!-- <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }}</span> -->
+                                <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
                                 <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }} per person</span>
                             </label>
                             <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
@@ -295,8 +312,16 @@
                         </div>
                     </div>
 
-                    <!-- Total Amount -->
-                    <div class="rounded-lg border border-gray-200 bg-blue-50 p-3">
+                    <!-- Total Amount (hidden for accommodation) -->
+                    <div
+                        v-if="
+                            !(
+                                editPkg?.type === 'accommodation' ||
+                                (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                            )
+                        "
+                        class="rounded-lg border border-gray-200 bg-blue-50 p-3"
+                    >
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-medium text-gray-700">Total Amount</span>
                             <span class="text-lg font-bold text-blue-600">{{ formatPriceNoDecimals(editTotalAmount) }}</span>
@@ -409,6 +434,7 @@ const editPkg = ref<any | null>(null);
 const editDate = ref<string>('');
 const editTier = ref<number | null>(null);
 const editTiers = ref<Array<{ pax: number; price: number }>>([]);
+const editBedType = ref<'queen' | 'twin'>('queen');
 
 const editTotalAmount = computed(() => {
     const tierInfo = editTiers.value.find((t) => t.pax === editTier.value) || ({ price: 0, pax: Number(editTier.value) || 1 } as any);
@@ -456,6 +482,10 @@ function saveEditChanges() {
     const updated = { ...cartItems.value[idx] };
     updated.date = editDate.value || undefined;
     if (editTier.value) updated.pax = Number(editTier.value);
+    // Persist bed type for accommodation
+    if (updated.type === 'accommodation') {
+        (updated as any).bed_type = editBedType.value;
+    }
     updated.price = Number(tierInfo.price) || updated.price;
     cartItems.value.splice(idx, 1, updated);
     isEditOpen.value = false;
@@ -467,21 +497,16 @@ function proceedToBooking() {
         return;
     }
 
-    // Build selection map: base item (id+date) -> selected row count
-    const selectionMap: Record<string, number> = {};
-    for (const row of expandedItems.value) {
-        const key = itemKey(row);
-        const baseKey = `${row.id}-${row.date || ''}`;
-        if (selectedKeys.value.has(key)) {
-            selectionMap[baseKey] = (selectionMap[baseKey] || 0) + 1;
-        }
-    }
-
-    // Persist selection to be used by the booking page
+    // Build selected row list by precise cartItemId (more robust than base id/date)
+    // const selectionMap: Record<string, number> = {}; // old grouped approach (by id+date)
+    // Persist exact selected rows instead
     try {
-        const selectionArray = Object.entries(selectionMap).map(([key, count]) => ({ key, count }));
+        const selectedIds: string[] = expandedItems.value
+            .filter((row) => selectedKeys.value.has(itemKey(row)))
+            .map((row) => row.cartItemId)
+            .filter((id) => !!id);
         // localStorage key to read on booking page
-        localStorage.setItem('cartBookingSelection', JSON.stringify(selectionArray));
+        localStorage.setItem('cartBookingSelectionIds', JSON.stringify(selectedIds));
     } catch (e) {
         console.warn('Failed to persist selection for booking:', e);
     }

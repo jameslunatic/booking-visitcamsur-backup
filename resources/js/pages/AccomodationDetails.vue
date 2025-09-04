@@ -87,30 +87,14 @@
                         </button>
                     </div>
                 </div>
-                <!-- Accordion -->
+                <!-- Terms and Conditions -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
                         <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                         <div>
-                            <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b border-gray-300 last:border-b-0">
-                                <button
-                                    @click="openAccordion = openAccordion === idx ? null : idx"
-                                    class="flex w-full items-center justify-between py-2 text-left focus:outline-none md:py-3"
-                                >
+                            <div v-for="item in accordionItems" :key="item.title" class="mb-1 border-b border-gray-300 last:border-b-0">
                                     <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
-                                    <svg
-                                        :class="[
-                                            openAccordion === idx ? 'rotate-180' : '',
-                                            'h-4 w-4 text-gray-400 transition-transform md:h-5 md:w-5',
-                                        ]"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                                <div v-if="openAccordion === idx" class="pb-3 text-xs text-gray-600 md:text-sm">
+                                <div class="px-2 text-xs text-gray-600 md:text-sm">
                                     {{ item.content }}
                                 </div>
                             </div>
@@ -217,21 +201,10 @@ const fetchUser = async () => {
 const openAccordion = ref<number | null>(null);
 // const accordionItems = [ ...old items... ];
 const accordionItems = [
-    {
-        title: 'Pick-up & Meet-up Instructions',
-        content: 'Detailed Information about pick-up locations and meet-up points will be provided after booking confirmation.',
-    },
-    {
-        title: 'Know before booking',
-        content: 'Please ensure you have read and understood all requirements, restrictions, and reccomendations before making your booking.',
-    },
-    {
-        title: 'Use Guide',
-        content: 'Instructions on how to use your booking confirmation, what to bring, and how to prepare for your tour experience.',
-    },
+    
     {
         title: 'Terms and Conditions',
-        content: 'By booking this tour, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
+        content: 'By booking this accomodation, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
     },
 ];
 
