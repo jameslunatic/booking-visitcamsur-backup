@@ -1,98 +1,108 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
-        <AppHeader :user="user" :isLoading="isLoadingUser"/>
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
+            <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
-        <!-- <CategoryIcons /> -->
-        <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
-        <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-        <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
-            <!-- Breadcrumb -->
-            <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
-            <!-- Title -->
-            <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
-            <!-- Location and Date -->
-            <!-- Info Row: Location, Heart, Comment, Share -->
-            <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
-                <div v-if="pkg.address" class="flex items-center gap-1">
-                    <LocationIcon class="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
-                    <span class="text-xs md:text-sm text-gray-600">{{ pkg.address }}</span>
+            <!-- <CategoryIcons /> -->
+            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+            <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
+                <!-- Breadcrumb -->
+                <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
+                <!-- Title -->
+                <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+                <!-- Location and Date -->
+                <!-- Info Row: Location, Heart, Comment, Share -->
+                <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
+                    <div v-if="pkg.address" class="flex items-center gap-1">
+                        <LocationIcon class="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
+                        <span class="text-xs md:text-sm text-gray-600">{{ pkg.address }}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs md:text-sm text-gray-600">Published:</span>
+                        <span class="text-xs md:text-sm text-gray-600 font-medium">
+                            {{ formatDate(pkg.created_at) }}
+                        </span>
+                    </div>
                 </div>
-                <div class="flex items-center gap-1">
-                    <span class="text-xs md:text-sm text-gray-600">Published:</span>
-                    <span class="text-xs md:text-sm text-gray-600 font-medium">
-                        {{ formatDate(pkg.created_at) }}
-                    </span>
+
+                <!-- Stats -->
+                <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
+                    <div class="flex items-center gap-1">
+                        <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <span class="text-xs md:text-sm">6.5k</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <span class="text-xs md:text-sm">1.1k</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <ShareIcon class="h-4 w-4 md:h-5 md:w-5" />
+                        <span class="text-xs md:text-sm">974</span>
+                    </div>
                 </div>
+
+                <!-- Image -->
+                <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
+                    <div class="flex-1">
+                        <img
+                            :src="getImageUrl(pkg.images[0])"
+                            :alt="pkg.images[0]?.alt_text || pkg.title"
+                            class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
+                            @error="onImageError($event)"
+                        />
+                    </div>
+                    <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
+                        <img
+                            v-if="pkg.images[1]"
+                            :src="getImageUrl(pkg.images[1])"
+                            :alt="pkg.images[1]?.alt_text || pkg.title"
+                            class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                            @error="onImageError($event)"
+                        />
+                        <img
+                            v-if="pkg.images[2]"
+                            :src="getImageUrl(pkg.images[2])"
+                            :alt="pkg.images[2]?.alt_text || pkg.title"
+                            class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                            @error="onImageError($event)"
+                        />
+                    </div>
+                </div>
+
+                <!-- Tags Section -->
+                <div v-if="pkg.tags && pkg.tags.length" class="mb-6">
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            v-for="tag in pkg.tags"
+                            :key="tag.id"
+                            class="px-3 py-1 rounded-full text-sm font-medium"
+                            :style="{ backgroundColor: tag.color || '#e0e7ef', color: '#fff' }"
+                            :title="tag.description || tag.name"
+                        >
+                            {{ tag.name }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="max-w-none">
+                    <div v-html="pkg.description" class="mb-4 text-gray-700"></div>
+                </div>
+
+                <!-- comments -->
+                <Comments :id="pkg.id" :type="'article'" :user="user ?? undefined" />
             </div>
-
-            <!-- Stats -->
-             <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
-                <div class="flex items-center gap-1">
-                    <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
-                    <span class="text-xs md:text-sm">6.5k</span>
-                </div>
-                <div class="flex items-center gap-1">
-                    <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
-                    <span class="text-xs md:text-sm">1.1k</span>
-                </div>
-                <div class="flex items-center gap-1">
-                    <ShareIcon class="h-4 w-4 md:h-5 md:w-5" />
-                    <span class="text-xs md:text-sm">974</span>
-                </div>
-            </div>
-
-            <!-- Image -->
-            <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
-                <div class="flex-1">
-                    <img
-                        :src="getImageUrl(pkg.images[0])"
-                        :alt="pkg.images[0]?.alt_text || pkg.title"
-                        class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
-                        @error="onImageError($event)"
-                    />
-                </div>
-                <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
-                    <img
-                        v-if="pkg.images[1]"
-                        :src="getImageUrl(pkg.images[1])"
-                        :alt="pkg.images[1]?.alt_text || pkg.title"
-                        class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
-                        @error="onImageError($event)"
-                    />
-                    <img
-                        v-if="pkg.images[2]"
-                        :src="getImageUrl(pkg.images[2])"
-                        :alt="pkg.images[2]?.alt_text || pkg.title"
-                        class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
-                        @error="onImageError($event)"
-                    />
-                </div>
-            </div>
-
-            <!-- Tags Section -->
-            <div v-if="pkg.tags && pkg.tags.length" class="mb-6">
-                <div class="flex flex-wrap gap-2">
-                    <span
-                        v-for="tag in pkg.tags"
-                        :key="tag.id"
-                        class="px-3 py-1 rounded-full text-sm font-medium"
-                        :style="{ backgroundColor: tag.color || '#e0e7ef', color: '#fff' }"
-                        :title="tag.description || tag.name"
-                    >
-                        {{ tag.name }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Content -->
-            <div class="max-w-none">
-                <div v-html="pkg.description" class="mb-4 text-gray-700"></div>
-            </div>
-
-            <!-- comments -->
-            <Comments :id="pkg.id" :type="'article'" :user="user ?? undefined" />
+            <AppFooter />
         </div>
-        <AppFooter />
     </div>
 </template>
 

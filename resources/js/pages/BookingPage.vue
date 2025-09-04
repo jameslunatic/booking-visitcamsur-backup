@@ -1,595 +1,605 @@
 <template>
-    <div class="flex min-h-screen flex-col bg-white">
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+    >
+        <!-- Background Image Overlay -->
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+        <div class="flex min-h-screen flex-col bg-white">
 
-        <Head title="Package Selection - Visit CamSur" />
+            <Head title="Package Selection - Visit CamSur" />
 
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <!-- <CategoryIcons /> -->
-        <main class="flex-1">
-            <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
-                <!-- Breadcrumb -->
-                <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" aria-label="Breadcrumb">
-                    <span>Tour Packages</span>
-                    <span class="mx-1">&gt;</span>
-                    <span>{{ packageData?.category || 'Falls' }}</span>
-                    <span class="mx-1">&gt;</span>
-                    <span>{{ packageData?.title || 'Nalalata Falls Day Tour Package' }}</span>
-                </nav>
+            <!-- <CategoryIcons /> -->
+            <main class="flex-1">
+                <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
+                    <!-- Breadcrumb -->
+                    <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" aria-label="Breadcrumb">
+                        <span>Tour Packages</span>
+                        <span class="mx-1">&gt;</span>
+                        <span>{{ packageData?.category || 'Falls' }}</span>
+                        <span class="mx-1">&gt;</span>
+                        <span>{{ packageData?.title || 'Nalalata Falls Day Tour Package' }}</span>
+                    </nav>
 
-                <!-- Page Title -->
-                <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Package Selection</h1>
+                    <!-- Page Title -->
+                    <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Package Selection</h1>
 
-                <!-- Package Image/Name and Booking Details Row -->
-                <div class="mb-4 grid grid-cols-1 gap-4 md:mb-6 md:gap-6 lg:grid-cols-2">
-                    <!-- Left Column: Package Image and Name -->
-                    <div class="h-full overflow-hidden rounded-lg border border-gray-200 bg-white md:rounded-xl">
-                        <img :src="getImageUrl(packageData?.images?.[0])" :alt="packageData?.title || 'Package Image'"
-                            class="h-40 w-full object-cover md:h-48" @error="onImageError" />
-                        <div class="p-4 md:p-6">
-                            <h3 class="text-sm font-medium text-gray-900 md:text-base">
-                                {{ packageData?.title || 'Nalalata falls day tour package' }}
-                            </h3>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Booking Details -->
-                    <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details</h2>
-                        <div class="space-y-3 md:space-y-4">
-                            <!-- Tour Date Selection -->
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700" v-if="!isAccommodation">Select Tour Date</label>
-                                <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label>
-                                <div class="relative">
-                                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                        <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none"
-                                            stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                    </div>
-                                    <input type="date" v-model="bookingForm.bookDate" :min="tomorrowDate"
-                                        class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
-                                        @change="checkAvailability" />
-                                </div>
+                    <!-- Package Image/Name and Booking Details Row -->
+                    <div class="mb-4 grid grid-cols-1 gap-4 md:mb-6 md:gap-6 lg:grid-cols-2">
+                        <!-- Left Column: Package Image and Name -->
+                        <div class="h-full overflow-hidden rounded-lg border border-gray-200 bg-white md:rounded-xl">
+                            <img :src="getImageUrl(packageData?.images?.[0])" :alt="packageData?.title || 'Package Image'"
+                                class="h-40 w-full object-cover md:h-48" @error="onImageError" />
+                            <div class="p-4 md:p-6">
+                                <h3 class="text-sm font-medium text-gray-900 md:text-base">
+                                    {{ packageData?.title || 'Nalalata falls day tour package' }}
+                                </h3>
                             </div>
+                        </div>
 
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">{{ isAccommodation ? 'Bed Type' : 'Package Type' }}</label>
-                                <div v-if="isAccommodation" class="space-y-2">
-                                    <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
-                                        <input type="radio" value="queen" v-model="bedType"
-                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
-                                        <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
-                                            <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                        <!-- Right Column: Booking Details -->
+                        <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details</h2>
+                            <div class="space-y-3 md:space-y-4">
+                                <!-- Tour Date Selection -->
+                                <div>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-if="!isAccommodation">Select Tour Date</label>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label>
+                                    <div class="relative">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                            <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none"
+                                                stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                             </svg>
                                         </div>
-                                        <span class="text-sm font-medium text-gray-900">Queen Sized Bed</span>
-                                    </label>
-                                    <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
-                                        <input type="radio" value="twin" v-model="bedType"
-                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
-                                        <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
-                                            <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
-                                            </svg>
-                                        </div>
-                                        <span class="text-sm font-medium text-gray-900">Twin Sized Bed</span>
-                                    </label>
+                                        <input type="date" v-model="bookingForm.bookDate" :min="tomorrowDate"
+                                            class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
+                                            @change="checkAvailability" />
+                                    </div>
                                 </div>
-                                <div v-else class="space-y-2">
-                                    <label v-for="tier in pricingTiers" :key="tier.pax"
-                                        class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
-                                        <input type="radio" :value="tier.pax" v-model="selectedTier"
-                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
-                                        <div
-                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
-                                            <svg class="h-4 w-4 transition-opacity duration-200" fill="white"
-                                                stroke="white" stroke-width="6" viewBox="0 0 24 24">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                                    <path
-                                                        d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" />
+
+                                <div>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">{{ isAccommodation ? 'Bed Type' : 'Package Type' }}</label>
+                                    <div v-if="isAccommodation" class="space-y-2">
+                                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                            <input type="radio" value="queen" v-model="bedType"
+                                                class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
+                                            <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
                                                 </svg>
-                                            </svg>
-                                        </div>
-                                        <span
-                                            class="text-[10px] font-medium text-gray-900 md:text-base md:mr-15 xl:mr-20 mr-auto">
-                                            {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
-                                        </span>
-                                        <span class="flex gap-3.5 mr-auto">
-                                            <span v-for="i in tier.pax" :key="i" class="flex items-center -mx-3">
-                                                <img src="/images/group.svg" alt="people icon"
-                                                    class="h-4 w-4 md:h-5 md:w-5" @error="onImageError" />
+                                            </div>
+                                            <span class="text-sm font-medium text-gray-900">Queen Sized Bed</span>
+                                        </label>
+                                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                            <input type="radio" value="twin" v-model="bedType"
+                                                class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
+                                            <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                                </svg>
+                                            </div>
+                                            <span class="text-sm font-medium text-gray-900">Twin Sized Bed</span>
+                                        </label>
+                                    </div>
+                                    <div v-else class="space-y-2">
+                                        <label v-for="tier in pricingTiers" :key="tier.pax"
+                                            class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                            <input type="radio" :value="tier.pax" v-model="selectedTier"
+                                                class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
+                                            <div
+                                                class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white"
+                                                    stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                        <path
+                                                            d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" />
+                                                    </svg>
+                                                </svg>
+                                            </div>
+                                            <span
+                                                class="text-[10px] font-medium text-gray-900 md:text-base md:mr-15 xl:mr-20 mr-auto">
+                                                {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                             </span>
-                                        </span>
-                                        <span class="ml-auto text-[10px] md:text-sm font-medium text-gray-600">
-                                            ₱ {{ tier.price?.toLocaleString() }} <span
-                                                class="text-[10px] md:text-sm text-gray-500">per
-                                                person</span>
-                                        </span>
-                                    </label>
-                                    <div v-if="pricingTiers.length === 0"
-                                        class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
-                                        No package options available
+                                            <span class="flex gap-3.5 mr-auto">
+                                                <span v-for="i in tier.pax" :key="i" class="flex items-center -mx-3">
+                                                    <img src="/images/group.svg" alt="people icon"
+                                                        class="h-4 w-4 md:h-5 md:w-5" @error="onImageError" />
+                                                </span>
+                                            </span>
+                                            <span class="ml-auto text-[10px] md:text-sm font-medium text-gray-600">
+                                                ₱ {{ tier.price?.toLocaleString() }} <span
+                                                    class="text-[10px] md:text-sm text-gray-500">per
+                                                    person</span>
+                                            </span>
+                                        </label>
+                                        <div v-if="pricingTiers.length === 0"
+                                            class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                            No package options available
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <!-- Age Selection -->
-                            <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
-                                <div v-if="isAccommodation">
-                                    <div class="text-sm text-gray-600 mb-3">
-                                        Selected:
-                                        <span class="font-bold text-[var(--color-skyblue)]">
-                                          {{ packageData?.number_of_days ?? 0 }} {{ (packageData?.number_of_days ?? 0) > 1 ? 'Days' : 'Day' }}, {{ packageData?.number_of_nights ?? 0 }} {{ (packageData?.number_of_nights ?? 0) > 1 ? 'Nights' : 'Night' }}
-                                        </span>
-                                        <span v-if="packageData?.number_of_pax"> | Max guests: {{ packageData?.number_of_pax }}</span>
-                                      </div>
-                                </div>
-                                <div v-else class="text-sm text-gray-600 mb-3">
-                                    Selected: <span class="font-bold text-[var(--color-skyblue)]">{{ selectedTier === 1
-                                        ? 'Solo' : selectedTier ?`Group of ${selectedTier}` : 'None' }}</span>
-                                    <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
-                                </div>
-                                <div
-                                    class="flex flex-col gap-4 rounded-xl border border-blue-100 bg-white p-4 shadow-lg">
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-base font-bold text-black md:text-lg">Adult</span>
-                                            <span class="block text-xs text-gray-500">(Age 13+)</span>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <button @click="decrement('adult')"
-                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
-                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="guestCounts.adult === 0">
-                                                -
-                                            </button>
-                                            <span class="w-8 text-center text-lg font-bold text-black">{{
-                                                guestCounts.adult }}</span>
-                                            <button @click="increment('adult')"
-                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
-                                                        disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
-                                                +
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-base font-bold text-black md:text-lg">Children</span>
-                                            <span class="block text-xs text-gray-500">(Age 12 Below)</span>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <button @click="decrement('child')"
-                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
-                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="guestCounts.child === 0">
-                                                -
-                                            </button>
-                                            <span class="w-8 text-center text-lg font-bold text-black">{{
-                                                guestCounts.child }}</span>
-                                            <button @click="increment('child')"
-                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
-                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
-                                                +
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-base font-bold text-black md:text-lg">Senior</span>
-                                            <span class="block text-xs text-gray-500">(Age 60+)</span>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <button @click="decrement('senior')" class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
-                                              disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="guestCounts.senior === 0">
-                                                -
-                                            </button>
-                                            <span class="w-8 text-center text-lg font-bold text-black">{{
-                                                guestCounts.senior }}</span>
-                                            <button @click="increment('senior')"
-                                                class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
-                                                    disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
-                                                +
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div v-if="guestError" class="mt-2 text-xs font-semibold text-red-600">{{ guestError
-                                        }}</div>
-                                </div>
-                            </div>
-                            <!-- Availability Status -->
-                            <div class="mt-3" v-if="bookingForm.bookDate">
-                                <div class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
-                                    :class="{
-                                        'border-green-200 bg-green-50': availabilityStatus === 'Available',
-                                        'border-red-200 bg-red-50': availabilityStatus === 'Unavailable',
-                                        'border-blue-200 bg-[var(--color-skyblue)]/10': availabilityStatus === 'Checking...'
-                                    }">
-                                    <div class="flex h-6 w-6 items-center justify-center rounded-full shadow"
-                                        :class="availabilityDotClass">
-                                        <svg class="h-3 w-3" fill="none" stroke="white" stroke-width="6"
-                                            viewBox="0 0 24 24">
-                                            <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
-                                            <path v-else d="M6 18L18 6M6 6l12 12" />
-                                        </svg>
-                                    </div>
-                                    <span class="text-sm font-medium" :class="{
-                                        'text-green-700': availabilityStatus === 'Available',
-                                        'text-red-700': availabilityStatus === 'Unavailable',
-                                        'text-[var(--color-skyblue)]': availabilityStatus === 'Checking...'
-                                    }">
-                                        {{ availabilityStatusDisplay }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contact Information Forms - Full Width Gray Background -->
-            <div class="mb-4 bg-gray-50 py-4 md:mb-6 md:py-6">
-                <div class="container mx-auto max-w-6xl px-4">
-                    <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-                        <!-- Group Contact Person -->
-                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Group Contact
-                                Person</h2>
-                            <div class="space-y-3 md:space-y-4">
-                                <!-- First Name -->
+                                <!-- Age Selection -->
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">First Name</label>
-                                    <input ref="firstNameInput" type="text"
-                                        v-model="bookingForm.contactPerson.first_name"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Enter your first name" />
-                                    <a v-if="contactErrors.first_name" class="text-xs text-red-600 mt-1 block">{{
-                                        contactErrors.first_name }}</a>
-                                </div>
-
-                                <!-- Last Name -->
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
-                                    <input ref="lastNameInput" type="text" v-model="bookingForm.contactPerson.last_name"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Enter your last name" />
-                                    <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{
-                                        contactErrors.last_name }}</a>
-                                </div>
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
-                                    <input ref="emailInput" type="email" v-model="bookingForm.contactPerson.email"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Enter your email address" />
-                                    <a v-if="contactErrors.email" class="text-xs text-red-600 mt-1 block">{{
-                                        contactErrors.email }}</a>
-                                </div>
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
-                                    <div class="flex">
-                                        <div
-                                            class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
-                                            <img src="/images/Flag.svg" alt="Philippines"
-                                                class="mr-2 h-3 w-5 md:h-4 md:w-6" @error="onImageError" />
-                                            <span class="text-xs text-gray-700 md:text-sm">+63</span>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
+                                    <div v-if="isAccommodation">
+                                        <div class="text-sm text-gray-600 mb-3">
+                                            Selected:
+                                            <span class="font-bold text-[var(--color-skyblue)]">
+                                            {{ packageData?.number_of_days ?? 0 }} {{ (packageData?.number_of_days ?? 0) > 1 ? 'Days' : 'Day' }}, {{ packageData?.number_of_nights ?? 0 }} {{ (packageData?.number_of_nights ?? 0) > 1 ? 'Nights' : 'Night' }}
+                                            </span>
+                                            <span v-if="packageData?.number_of_pax"> | Max guests: {{ packageData?.number_of_pax }}</span>
                                         </div>
-                                        <input ref="mobileNoInput" type="tel"
-                                            v-model="bookingForm.contactPerson.mobile_no"
-                                            class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="" />
                                     </div>
-                                    <a v-if="contactErrors.mobile_no" class="text-xs text-red-600 mt-1 block">{{
-                                        contactErrors.mobile_no }}</a>
-                                </div>
-                                <div class="flex items-center">
-                                    <input type="checkbox" v-model="bookingForm.sameAsAccount"
-                                        class="h-4 w-4 rounded border-gray-300 text-[var(--color-skyblue)] focus:ring-blue-500" />
-                                    <label class="ml-2 text-sm text-gray-700">Same As Account</label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Guest Details -->
-                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Details</h2>
-                            <div class="space-y-3 md:space-y-4">
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
-                                    <input type="text" v-model="bookingForm.guestDetails.fullName"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Enter your first name" />
-                                </div>
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
-                                    <input type="email" v-model="bookingForm.guestDetails.email"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                        placeholder="Enter your email address" />
-                                </div>
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
-                                    <div class="flex">
-                                        <div
-                                            class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
-                                            <img src="/images/Flag.svg" alt="Philippines"
-                                                class="mr-2 h-3 w-5 md:h-4 md:w-6" @error="onImageError" />
-                                            <span class="text-xs text-gray-700 md:text-sm">+63</span>
-                                        </div>
-                                        <input type="tel" v-model="bookingForm.guestDetails.mobile_no"
-                                            class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Guest Names & Ages Section -->
-            <div class="container mx-auto max-w-6xl px-4 mb-4">
-                <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
-                    <div class="space-y-6">
-                        <div>
-                            <div class="grid grid-cols-1 gap-4">
-                                <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex gap-2 items-center">
-                                    <input type="text"
-                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                        :placeholder="`Traveler ${n} Name`" v-model="travelers[n - 1].name" />
-                                    <input type="number" min="0"
-                                        class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                        placeholder="Age" v-model="travelers[n - 1].age" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container mx-auto max-w-6xl px-4">
-                <!-- Tour Package Summary & Mode of Payment -->
-                <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-                    <!-- Package Summary -->
-                    <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ isAccommodation ? 'Accommodation Package' : 'Tour Package' }}</h2>
-                        <div class="space-y-2 md:space-y-3">
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-600 md:text-base">Package:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">
-                                    {{ packageData?.title || 'Nalalata Falls Package' }}
-                                </span>
-                            </div>
-                            <template v-if="isAccommodation">
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Duration:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.duration_text || `${packageData?.number_of_days || 0} Days, ${packageData?.number_of_nights || 0} Nights` }}
-                                    </span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Max Pax:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.number_of_pax || '—' }}
-                                    </span>
-                                </div>
-                            </template>
-                            <div class="flex justify-between" v-if="!isAccommodation">
-                                <span class="text-sm text-gray-600 md:text-base">Location:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">
-                                    {{ packageData?.location || 'Bula, Camarines Sur' }}
-                                </span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">
-                                    {{ formatDate(bookingForm.bookDate) }}
-                                </span>
-                            </div>
-                            <div v-if="!isAccommodation" class="flex justify-between">
-                                <span class="text-sm text-gray-600 md:text-base">Time:</span>
-                                <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
-                            </div>
-
-                            <!-- Number of Guests Section -->
-                            <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Adults:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.adult
-                                        }}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Children:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.child
-                                        }}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Seniors:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.senior
-                                        }}</span>
-                                </div>
-                            </div>
-
-                            <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Lead Guest:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ contactPersonFullName || 'Dela Cruz, Juanito' }}
-                                    </span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Email:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ bookingForm.contactPerson.email || 'mail@gmail.com' }}
-                                    </span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Contact:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ bookingForm.contactPerson.mobile_no || '0999 897 5412' }}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
-                                <template v-if="isAccommodation">
-                                    <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Amount per pax:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ packageData?.price_display || (`₱ ${(Number(packageData?.amount_per_pax || 0)).toLocaleString()}`) }}
-                                        </span>
-                                    </div>
-                                    <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Total Package Amount:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            ₱ {{ Number(packageData?.total_amount || 0).toLocaleString() }}
-                                        </span>
-                                    </div>
-                                </template>
-                                <template v-else>
-                                    <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Description:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ packageData?.title || 'Nalalata Package' }}
-                                        </span>
-                                    </div>
-                                    <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">
-                                            {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
-                                        </span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            ₱ {{ totalPrice.toLocaleString() }}
-                                        </span>
+                                    <div v-else class="text-sm text-gray-600 mb-3">
+                                        Selected: <span class="font-bold text-[var(--color-skyblue)]">{{ selectedTier === 1
+                                            ? 'Solo' : selectedTier ?`Group of ${selectedTier}` : 'None' }}</span>
+                                        <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
                                     </div>
                                     <div
-                                        class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                        <span>Total Amount:</span>
-                                        <span>₱ {{ totalPrice.toLocaleString() }}</span>
+                                        class="flex flex-col gap-4 rounded-xl border border-blue-100 bg-white p-4 shadow-lg">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <span class="text-base font-bold text-black md:text-lg">Adult</span>
+                                                <span class="block text-xs text-gray-500">(Age 13+)</span>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button @click="decrement('adult')"
+                                                    class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                        disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                                    :disabled="guestCounts.adult === 0">
+                                                    -
+                                                </button>
+                                                <span class="w-8 text-center text-lg font-bold text-black">{{
+                                                    guestCounts.adult }}</span>
+                                                <button @click="increment('adult')"
+                                                    class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                            disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                                    :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <span class="text-base font-bold text-black md:text-lg">Children</span>
+                                                <span class="block text-xs text-gray-500">(Age 12 Below)</span>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button @click="decrement('child')"
+                                                    class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                        disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                                    :disabled="guestCounts.child === 0">
+                                                    -
+                                                </button>
+                                                <span class="w-8 text-center text-lg font-bold text-black">{{
+                                                    guestCounts.child }}</span>
+                                                <button @click="increment('child')"
+                                                    class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                        disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                                    :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <span class="text-base font-bold text-black md:text-lg">Senior</span>
+                                                <span class="block text-xs text-gray-500">(Age 60+)</span>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button @click="decrement('senior')" class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                                    :disabled="guestCounts.senior === 0">
+                                                    -
+                                                </button>
+                                                <span class="w-8 text-center text-lg font-bold text-black">{{
+                                                    guestCounts.senior }}</span>
+                                                <button @click="increment('senior')"
+                                                    class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                        disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
+                                                    :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div v-if="guestError" class="mt-2 text-xs font-semibold text-red-600">{{ guestError
+                                            }}</div>
                                     </div>
-                                </template>
+                                </div>
+                                <!-- Availability Status -->
+                                <div class="mt-3" v-if="bookingForm.bookDate">
+                                    <div class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
+                                        :class="{
+                                            'border-green-200 bg-green-50': availabilityStatus === 'Available',
+                                            'border-red-200 bg-red-50': availabilityStatus === 'Unavailable',
+                                            'border-blue-200 bg-[var(--color-skyblue)]/10': availabilityStatus === 'Checking...'
+                                        }">
+                                        <div class="flex h-6 w-6 items-center justify-center rounded-full shadow"
+                                            :class="availabilityDotClass">
+                                            <svg class="h-3 w-3" fill="none" stroke="white" stroke-width="6"
+                                                viewBox="0 0 24 24">
+                                                <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+                                                <path v-else d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </div>
+                                        <span class="text-sm font-medium" :class="{
+                                            'text-green-700': availabilityStatus === 'Available',
+                                            'text-red-700': availabilityStatus === 'Unavailable',
+                                            'text-[var(--color-skyblue)]': availabilityStatus === 'Checking...'
+                                        }">
+                                            {{ availabilityStatusDisplay }}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Mode of Payment -->
-                    <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payment</h2>
-                        <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
-                            <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'gcash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                @click="selectPaymentMethod('gcash')">
-                                <div class="text-center">
-                                    <img src="/images/paylogo_Gcash.png" alt="GCash"
-                                        class="h-12 object-contain md:h-16" />
-                                </div>
-                            </div>
-                            <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'union_bank' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                @click="selectPaymentMethod('union_bank')">
-                                <div class="text-center">
-                                    <img src="/images/paylogo_UB.png" alt="union_bank"
-                                        class="h-12 object-contain md:h-16" />
-                                </div>
-                            </div>
-                            <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'credit_card' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                @click="selectPaymentMethod('credit_card')">
-                                <div class="text-center">
-                                    <img src="/images/paylogo_VISAMS.png" alt="credit_card"
-                                        class="h-12 object-contain md:h-16" />
-                                </div>
-                            </div>
-                            <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'cash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                @click="selectPaymentMethod('cash')">
-                                <div class="text-center">
-                                    <img src="/images/paylogo_cash.png" alt="cash"
-                                        class="h-12 object-contain md:h-16" />
-                                </div>
-                            </div>
-                            <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                @click="selectPaymentMethod('bank_transfer')">
-                                <div class="text-center">
-                                    <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer"
-                                        class="h-12 object-contain md:h-16" />
-                                </div>
-                            </div>
-                            <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                :class="selectedPaymentMethodCode === 'paymaya' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                @click="selectPaymentMethod('paymaya')">
-                                <div class="text-center">
-                                    <img src="/images/paylogo_maya.png" alt="paymaya"
-                                        class="h-12 object-contain md:h-16" />
-                                </div>
-                            </div>
-
-                            <!-- Modal component -->
-                            <Teleport to="body">
-                                <Payment v-if="showModal" :show-modal="showModal" :step="modalStep"
-                                    :referenceNo="bookingReference" :bookingReference="bookingReference"
-                                    :paymentReference="paymentReference"
-                                    :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                    :package-price="totalPrice" :payment-method="selectedPaymentMethodCode"
-                                    :payment-type="'full'" :location="packageData?.location"
-                                    :date="formatDate(bookingForm.bookDate)" :time="packageTime"
-                                    :lead-guest="contactPersonFullName" :email="bookingForm.contactPerson.email"
-                                    :contact="bookingForm.contactPerson.mobile_no" :description="packageData?.title"
-                                    :pax="selectedTier" :amount="totalPrice" :selected-mode="selectedMode"
-                                    :booking-data="{
-                                        bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
-                                        bookable_id: props.id,
-                                        booking_date: new Date().toISOString().split('T')[0],
-                                        travel_date: bookingForm.bookDate,
-                                        booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
-                                        number_of_people: totalGuests,
-                                        contact_email: bookingForm.contactPerson.email,
-                                        group_contact_person: {
-                                            fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
-                                            phone: bookingForm.contactPerson.mobile_no,
-                                            email: bookingForm.contactPerson.email,
-                                        },
-                                        customer_details: {
-                                            contact_person: bookingForm.contactPerson,
-                                            travelers: travelers,
-                                        },
-                                        total_amount: totalPrice,
-                                        payment_method: selectedPaymentMethodCode,
-                                    }" @close-modal="handleCloseModal"
-                                    @book-package="handleBookPackage" />
-                            </Teleport>
-                        </div>
-
-                        <div class="mb-4 text-xs text-gray-600 md:mb-6">
-                            By clicking "Proceed to Payment", you have agreed, read and accepted our
-                            <a href="#" class="text-[var(--color-skyblue)] hover:underline">Terms and Conditions</a>
-                            and
-                            <a href="#" class="text-[var(--color-skyblue)] hover:underline">Reservation Policy</a>.
-                        </div>
-
-                        <button @click="proceedToPayment"
-                            :disabled="!bookingForm.bookDate || availabilityStatus !== 'Available'" :class="[
-                                'w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base',
-                                bookingForm.bookDate && availabilityStatus === 'Available'
-                                    ? 'bg-[var(--color-skyblue)] text-white hover:bg-[var(--color-skyblue-dark)]'
-                                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                            ]">
-                            {{ !bookingForm.bookDate ? 'Select Date First' : availabilityStatus === 'Available' ?
-                                'Proceed to Payment' : 'Date Not Available' }}
-                        </button>
                     </div>
                 </div>
-            </div>
-        </main>
 
-        <AppFooter />
+                <!-- Contact Information Forms - Full Width Gray Background -->
+                <div class="mb-4 bg-gray-50 py-4 md:mb-6 md:py-6">
+                    <div class="container mx-auto max-w-6xl px-4">
+                        <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
+                            <!-- Group Contact Person -->
+                            <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Group Contact
+                                    Person</h2>
+                                <div class="space-y-3 md:space-y-4">
+                                    <!-- First Name -->
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">First Name</label>
+                                        <input ref="firstNameInput" type="text"
+                                            v-model="bookingForm.contactPerson.first_name"
+                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            placeholder="Enter your first name" />
+                                        <a v-if="contactErrors.first_name" class="text-xs text-red-600 mt-1 block">{{
+                                            contactErrors.first_name }}</a>
+                                    </div>
+
+                                    <!-- Last Name -->
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
+                                        <input ref="lastNameInput" type="text" v-model="bookingForm.contactPerson.last_name"
+                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            placeholder="Enter your last name" />
+                                        <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{
+                                            contactErrors.last_name }}</a>
+                                    </div>
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
+                                        <input ref="emailInput" type="email" v-model="bookingForm.contactPerson.email"
+                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            placeholder="Enter your email address" />
+                                        <a v-if="contactErrors.email" class="text-xs text-red-600 mt-1 block">{{
+                                            contactErrors.email }}</a>
+                                    </div>
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
+                                        <div class="flex">
+                                            <div
+                                                class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
+                                                <img src="/images/Flag.svg" alt="Philippines"
+                                                    class="mr-2 h-3 w-5 md:h-4 md:w-6" @error="onImageError" />
+                                                <span class="text-xs text-gray-700 md:text-sm">+63</span>
+                                            </div>
+                                            <input ref="mobileNoInput" type="tel"
+                                                v-model="bookingForm.contactPerson.mobile_no"
+                                                class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                                placeholder="" />
+                                        </div>
+                                        <a v-if="contactErrors.mobile_no" class="text-xs text-red-600 mt-1 block">{{
+                                            contactErrors.mobile_no }}</a>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" v-model="bookingForm.sameAsAccount"
+                                            class="h-4 w-4 rounded border-gray-300 text-[var(--color-skyblue)] focus:ring-blue-500" />
+                                        <label class="ml-2 text-sm text-gray-700">Same As Account</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Guest Details -->
+                            <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Details</h2>
+                                <div class="space-y-3 md:space-y-4">
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
+                                        <input type="text" v-model="bookingForm.guestDetails.fullName"
+                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            placeholder="Enter your first name" />
+                                    </div>
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
+                                        <input type="email" v-model="bookingForm.guestDetails.email"
+                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                            placeholder="Enter your email address" />
+                                    </div>
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
+                                        <div class="flex">
+                                            <div
+                                                class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
+                                                <img src="/images/Flag.svg" alt="Philippines"
+                                                    class="mr-2 h-3 w-5 md:h-4 md:w-6" @error="onImageError" />
+                                                <span class="text-xs text-gray-700 md:text-sm">+63</span>
+                                            </div>
+                                            <input type="tel" v-model="bookingForm.guestDetails.mobile_no"
+                                                class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
+                                                placeholder="" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guest Names & Ages Section -->
+                <div class="container mx-auto max-w-6xl px-4 mb-4">
+                    <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="grid grid-cols-1 gap-4">
+                                    <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex gap-2 items-center">
+                                        <input type="text"
+                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                            :placeholder="`Traveler ${n} Name`" v-model="travelers[n - 1].name" />
+                                        <input type="number" min="0"
+                                            class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                            placeholder="Age" v-model="travelers[n - 1].age" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container mx-auto max-w-6xl px-4">
+                    <!-- Tour Package Summary & Mode of Payment -->
+                    <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
+                        <!-- Package Summary -->
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ isAccommodation ? 'Accommodation Package' : 'Tour Package' }}</h2>
+                            <div class="space-y-2 md:space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Package:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ packageData?.title || 'Nalalata Falls Package' }}
+                                    </span>
+                                </div>
+                                <template v-if="isAccommodation">
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Duration:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ packageData?.duration_text || `${packageData?.number_of_days || 0} Days, ${packageData?.number_of_nights || 0} Nights` }}
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Max Pax:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ packageData?.number_of_pax || '—' }}
+                                        </span>
+                                    </div>
+                                </template>
+                                <div class="flex justify-between" v-if="!isAccommodation">
+                                    <span class="text-sm text-gray-600 md:text-base">Location:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ packageData?.location || 'Bula, Camarines Sur' }}
+                                    </span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ formatDate(bookingForm.bookDate) }}
+                                    </span>
+                                </div>
+                                <div v-if="!isAccommodation" class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Time:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
+                                </div>
+
+                                <!-- Number of Guests Section -->
+                                <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Adults:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.adult
+                                            }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Children:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.child
+                                            }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Seniors:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.senior
+                                            }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Lead Guest:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ contactPersonFullName || 'Dela Cruz, Juanito' }}
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Email:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ bookingForm.contactPerson.email || 'mail@gmail.com' }}
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Contact:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ bookingForm.contactPerson.mobile_no || '0999 897 5412' }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
+                                    <template v-if="isAccommodation">
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600 md:text-base">Amount per pax:</span>
+                                            <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                {{ packageData?.price_display || (`₱ ${(Number(packageData?.amount_per_pax || 0)).toLocaleString()}`) }}
+                                            </span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600 md:text-base">Total Package Amount:</span>
+                                            <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                ₱ {{ Number(packageData?.total_amount || 0).toLocaleString() }}
+                                            </span>
+                                        </div>
+                                    </template>
+                                    <template v-else>
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600 md:text-base">Description:</span>
+                                            <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                {{ packageData?.title || 'Nalalata Package' }}
+                                            </span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600 md:text-base">
+                                                {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
+                                            </span>
+                                            <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                ₱ {{ totalPrice.toLocaleString() }}
+                                            </span>
+                                        </div>
+                                        <div
+                                            class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
+                                            <span>Total Amount:</span>
+                                            <span>₱ {{ totalPrice.toLocaleString() }}</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mode of Payment -->
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payment</h2>
+                            <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
+                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'gcash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                    @click="selectPaymentMethod('gcash')">
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_Gcash.png" alt="GCash"
+                                            class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'union_bank' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                    @click="selectPaymentMethod('union_bank')">
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_UB.png" alt="union_bank"
+                                            class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'credit_card' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                    @click="selectPaymentMethod('credit_card')">
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_VISAMS.png" alt="credit_card"
+                                            class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'cash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                    @click="selectPaymentMethod('cash')">
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_cash.png" alt="cash"
+                                            class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                    @click="selectPaymentMethod('bank_transfer')">
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer"
+                                            class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
+                                    :class="selectedPaymentMethodCode === 'paymaya' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
+                                    @click="selectPaymentMethod('paymaya')">
+                                    <div class="text-center">
+                                        <img src="/images/paylogo_maya.png" alt="paymaya"
+                                            class="h-12 object-contain md:h-16" />
+                                    </div>
+                                </div>
+
+                                <!-- Modal component -->
+                                <Teleport to="body">
+                                    <Payment v-if="showModal" :show-modal="showModal" :step="modalStep"
+                                        :referenceNo="bookingReference" :bookingReference="bookingReference"
+                                        :paymentReference="paymentReference"
+                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                        :package-price="totalPrice" :payment-method="selectedPaymentMethodCode"
+                                        :payment-type="'full'" :location="packageData?.location"
+                                        :date="formatDate(bookingForm.bookDate)" :time="packageTime"
+                                        :lead-guest="contactPersonFullName" :email="bookingForm.contactPerson.email"
+                                        :contact="bookingForm.contactPerson.mobile_no" :description="packageData?.title"
+                                        :pax="selectedTier" :amount="totalPrice" :selected-mode="selectedMode"
+                                        :booking-data="{
+                                            bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
+                                            bookable_id: props.id,
+                                            booking_date: new Date().toISOString().split('T')[0],
+                                            travel_date: bookingForm.bookDate,
+                                            booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
+                                            number_of_people: totalGuests,
+                                            contact_email: bookingForm.contactPerson.email,
+                                            group_contact_person: {
+                                                fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
+                                                phone: bookingForm.contactPerson.mobile_no,
+                                                email: bookingForm.contactPerson.email,
+                                            },
+                                            customer_details: {
+                                                contact_person: bookingForm.contactPerson,
+                                                travelers: travelers,
+                                            },
+                                            total_amount: totalPrice,
+                                            payment_method: selectedPaymentMethodCode,
+                                        }" @close-modal="handleCloseModal"
+                                        @book-package="handleBookPackage" />
+                                </Teleport>
+                            </div>
+
+                            <div class="mb-4 text-xs text-gray-600 md:mb-6">
+                                By clicking "Proceed to Payment", you have agreed, read and accepted our
+                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">Terms and Conditions</a>
+                                and
+                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">Reservation Policy</a>.
+                            </div>
+
+                            <button @click="proceedToPayment"
+                                :disabled="!bookingForm.bookDate || availabilityStatus !== 'Available'" :class="[
+                                    'w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base',
+                                    bookingForm.bookDate && availabilityStatus === 'Available'
+                                        ? 'bg-[var(--color-skyblue)] text-white hover:bg-[var(--color-skyblue-dark)]'
+                                        : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                ]">
+                                {{ !bookingForm.bookDate ? 'Select Date First' : availabilityStatus === 'Available' ?
+                                    'Proceed to Payment' : 'Date Not Available' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <AppFooter />
+        </div>
     </div>
 </template>
 
