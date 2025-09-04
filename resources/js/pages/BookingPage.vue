@@ -532,7 +532,7 @@
 
                             <!-- Modal component -->
                             <Teleport to="body">
-                                <Modal v-if="showModal" :show-modal="showModal" :step="modalStep"
+                                <Payment v-if="showModal" :show-modal="showModal" :step="modalStep"
                                     :referenceNo="bookingReference" :bookingReference="bookingReference"
                                     :paymentReference="paymentReference"
                                     :package-name="packageData?.title || 'Nalalata falls day tour package'"
@@ -598,7 +598,7 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import axios from 'axios';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import Modal from '../components/Payment.vue';
+import Payment from '@/components/Payment.vue';
 import { Head } from '@inertiajs/vue3';
 
 // --- Props ---
