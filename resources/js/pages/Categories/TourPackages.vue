@@ -374,7 +374,7 @@ onMounted(() => {
                                         }
                                     "
                                 />
-                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue-dark)] px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
+                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
                             </div>
                             <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
@@ -408,7 +408,7 @@ onMounted(() => {
                                 <span class="text-gray-400">|</span>
                                 <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                             </div>
-                            <div class="mt-auto text-base font-bold text-[var(--color-skyblue-dark)] md:text-lg">
+                            <div class="mt-auto text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                 from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                             </div>
                         </div>
@@ -468,7 +468,7 @@ onMounted(() => {
                                 </span>
                             </div>
                             <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
-                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue-dark)] px-2 py-1 text-xs font-semibold text-white capitalize">
+                                <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white capitalize">
                                     {{ pkg.status }}
                                 </div>
                             </template>
@@ -512,7 +512,7 @@ onMounted(() => {
                             <!-- Price and promo tag badge -->
                             <div class="mt-auto flex items-center justify-between">
                                 <div class="flex flex-col leading-tight">
-                                    <span class="text-base font-extrabold text-[var(--color-skyblue-dark)] md:text-lg">{{
+                                    <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
                                         formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
                                     }}</span>
                                     <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
@@ -575,7 +575,7 @@ onMounted(() => {
                                 </button>
                                 <button
                                     @click.stop.prevent="bookNow(pkg)"
-                                    class="flex-1 cursor-pointer rounded-lg bg-[var(--color-skyblue-dark)] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                                    class="flex-1 cursor-pointer rounded-lg bg-[var(--color-skyblue)] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue)]/90"
                                 >
                                     Book Now
                                 </button>
