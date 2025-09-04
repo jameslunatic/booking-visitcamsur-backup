@@ -25,7 +25,7 @@
                         <!-- <div v-for="item in cartItems" :key="`${item.id}-${item.date}`" class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"> -->
                         <div
                             v-for="item in selectedItems"
-                            :key="`${item.id}-${item.date}-${item._row || 1}`"
+                            :key="`${item.id}-${item.date}-${item.cartItemId || Math.random()}`"
                             class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
                         >
                             <div class="flex flex-col gap-4 md:flex-row">
@@ -424,8 +424,7 @@ import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 
 // Cart functionality
-const { getCartItems, removeFromCart } = useCart();
-const cartItems = getCartItems;
+const { cartItems } = useCart();
 // const cartTotal = getCartTotal; // total of all items (ignore selection)
 
 // Selection-aware items and total (by cartItemId)
@@ -635,8 +634,11 @@ async function proceedToPayment() {
     isProcessing.value = true;
 
     try {
+        // Determine if this is a single item booking (either from selection or direct cart booking)
+        const isSingleItemBooking = selectedItems.value.length === 1;
+
         // If exactly one package is selected, use single booking endpoint; else use batch booking
-        if (selectedItems.value.length === 1) {
+        if (isSingleItemBooking) {
             const item = selectedItems.value[0];
             const guestInfo = getGuestInfo(item);
             const totalPeople = guestInfo.guestCounts.adult + guestInfo.guestCounts.child + guestInfo.guestCounts.senior;
@@ -673,7 +675,7 @@ async function proceedToPayment() {
                     travelers,
                 },
                 // For accommodation include bed_type when present
-                ...(isAccommodation && item.bed_type ? { bed_type: item.bed_type } : {}),
+                ...(isAccommodation && (item as any).bed_type ? { bed_type: (item as any).bed_type } : {}),
                 group_contact_person: {
                     fullname: guestInfo.groupContact.fullname,
                     email: guestInfo.groupContact.email,
@@ -712,12 +714,11 @@ async function proceedToPayment() {
                 throw new Error('Payment URL not found in API response');
             }
 
-            // Remove booked item from cart before redirect (simpler: filter by cartItemId)
+            // Remove booked item from cart before redirect
             try {
-                // removeFromCart(item.id, item.date, item.cartItemId);
                 const toRemoveId = item.cartItemId;
-                // @ts-ignore - cartItems is a ref from useCart
                 cartItems.value = cartItems.value.filter((it: any) => it.cartItemId !== toRemoveId);
+                // Clear selection IDs if they exist (for selected items)
                 localStorage.removeItem('cartBookingSelectionIds');
             } catch {}
             setTimeout(() => {
@@ -801,14 +802,19 @@ async function proceedToPayment() {
                 throw new Error('Payment URL not found in API response');
             }
 
-            // Remove only the selected booked items from the cart before redirect (filter by ids)
+            // Remove booked items from cart before redirect
             try {
+                // For batch booking, remove all selected items
                 const rawIds = localStorage.getItem('cartBookingSelectionIds');
-                const ids: string[] = rawIds ? JSON.parse(rawIds) : [];
-                if (ids.length) {
+                if (rawIds) {
+                    // If there are selection IDs, remove only those items
+                    const ids: string[] = JSON.parse(rawIds);
                     const idSet = new Set(ids);
-                    // @ts-ignore - cartItems is a ref from useCart
                     cartItems.value = cartItems.value.filter((it: any) => !idSet.has(it.cartItemId));
+                } else {
+                    // If no selection IDs, remove all items that were in selectedItems
+                    const selectedIds = new Set(selectedItems.value.map((item: any) => item.cartItemId));
+                    cartItems.value = cartItems.value.filter((it: any) => !selectedIds.has(it.cartItemId));
                 }
                 localStorage.removeItem('cartBookingSelectionIds');
             } catch {}

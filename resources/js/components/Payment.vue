@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useCart } from '@/composables/useCart';
 
 const props = defineProps<{
   showModal: boolean;
@@ -66,6 +67,9 @@ const props = defineProps<{
 }>();
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
+// Cart functionality
+const { cartItems } = useCart();
 
 const emit = defineEmits(['close-modal', 'book-package']);
 
@@ -143,6 +147,18 @@ async function confirmPayment() {
       if (data.success && data.data?.payment_url) {
         const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
         localStorage.setItem('paymentReference', paymentReference);
+        // Clear involved cart items for single booking
+        try {
+          const targetType = props.bookingData.bookable_type === 'accommodation_package' ? 'accommodation' : 'tour_package';
+          const targetId = String(props.bookingData.bookable_id);
+          const targetDate = props.bookingData.travel_date;
+          cartItems.value = cartItems.value.filter((it: any) => {
+            const sameType = it?.type === targetType;
+            const sameId = String(it?.id) === targetId;
+            const sameDate = targetDate ? it?.date === targetDate : true;
+            return !(sameType && sameId && sameDate);
+          });
+        } catch {}
         window.location.href = data.data.payment_url;
       } else {
         console.error('Payment URL not found in response:', data);
@@ -165,6 +181,21 @@ async function confirmPayment() {
       if (data.success && data.data?.payment_url) {
         const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
         localStorage.setItem('paymentReference', paymentReference);
+        // Clear cart items if booked from cart
+        try {
+          const rawIds = localStorage.getItem('cartBookingSelectionIds');
+          if (rawIds) {
+            // If there are selection IDs, remove only those items
+            const ids: string[] = JSON.parse(rawIds);
+            const idSet = new Set(ids || []);
+            cartItems.value = cartItems.value.filter((it: any) => !idSet.has(it?.cartItemId));
+          } else {
+            // If no selection IDs, this might be a single item booking from cart
+            // The item should already be removed by CartBookingPage, but let's be safe
+            console.log('No selection IDs found, cart cleanup handled by CartBookingPage');
+          }
+          localStorage.removeItem('cartBookingSelectionIds');
+        } catch {}
         window.location.href = data.data.payment_url;
       } else {
         console.error('Payment URL not found in response:', data);
