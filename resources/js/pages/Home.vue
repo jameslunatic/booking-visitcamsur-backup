@@ -99,10 +99,10 @@
 
         <!-- New Static Banner Section -->
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="flex gap-4 md:gap-6">
+            <div class="flex flex-col sm:flex-row sm:gap-4 gap-4 md:gap-6">
                 <!-- Main Banner -->
                 <div class="flex-1">
-                    <div class="relative overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
+                    <div class="relative overflow-hidden rounded-xl md:rounded-2xl shrink-0" style="aspect-ratio: 16/9">
                         <img
                             src="/images/banner.png"
                             alt="Winter Package Wakeboarding 2025-2026"
@@ -118,12 +118,12 @@
                 </div>
 
                 <!-- Side Cards -->
-                <div class="hidden md:flex md:w-64 md:flex-col md:gap-4" style="aspect-ratio: 16/9">
+                <div class="md:flex md:w-64 md:flex-col md:gap-5" style="aspect-ratio: 16/9">
                     <!-- Winter Weekly Package Card 1 -->
-                    <div class="flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+                    <div class="flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 mb-3 shadow-sm">
                         <div>
                             <div class="mb-2 flex items-start justify-between">
-                                <div>
+                                <div class="">
                                     <h3 class="text-sm font-semibold text-gray-800">Winter Weekly Package</h3>
                                     <p class="mt-1 text-xs text-gray-500">7 Nights - 8 Days</p>
                                 </div>
