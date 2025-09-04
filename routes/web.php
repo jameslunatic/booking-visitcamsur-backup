@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 $pages = [
-        'tour-package' => 'TourPackages',
+        // 'tour-package' => 'TourPackages',
         'what-to-do' => 'WhatToDo',
         'experiences' => 'Experiences',
         'destination' => 'Destinations',
@@ -45,6 +45,10 @@ Route::get('/trip-cart', function () {
 Route::get('/cart-booking', function () {
     return Inertia::render('CartBookingPage');
 })->name('cart-booking');
+
+Route::get('/tour-package', function () {
+    return Inertia::render('TourPackages');
+})->name('tour-package');
 
 Route::get('/packages/{id}', function ($id) {
     $fallback = request()->input('fallback');
