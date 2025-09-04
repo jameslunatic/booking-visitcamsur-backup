@@ -168,7 +168,7 @@ async function cancelBooking() {
 
     <div v-else-if="booking" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- Left: Main details -->
-      <div :class="['space-y-4', (booking.payment_status||'').toLowerCase()==='paid' ? 'lg:col-span-3' : 'lg:col-span-2']">
+      <div :class="['space-y-4', (booking.payment_status||'').toLowerCase()==='paid' ? 'lg:col-span-2' : 'lg:col-span-2']">
         <div class="rounded-xl border border-gray-200 bg-white p-4 md:p-5">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -237,10 +237,10 @@ async function cancelBooking() {
         </div>
       </div>
 
-      <!-- Right: Status and contact -->
-      <div class="space-y-4" v-if="(booking.payment_status||'').toLowerCase() !== 'paid'">
-        <div class="rounded-xl border border-gray-200 bg-white p-4 md:p-5">
-          <div class="text-sm text-gray-600" v-if="booking.payment_deadline">
+      <!-- Right: Status, payment and actions -->
+      <div class="space-y-4">
+        <div class="rounded-xl border border-gray-200 bg-white p-4 md:p-5" v-if="booking.payment_deadline && (booking.payment_status||'').toLowerCase() !== 'paid'">
+          <div class="text-sm text-gray-600">
             <span class="font-medium">Payment deadline:</span> {{ formatDate(booking.payment_deadline) }}
           </div>
           <div class="mt-4 space-y-2" v-if="(booking.payment_status||'').toLowerCase() !== 'paid'">
@@ -274,7 +274,7 @@ async function cancelBooking() {
           </div>
         </div>
 
-        <div class="rounded-xl border border-red-200 bg-red-50 p-4 md:p-5" v-if="(booking.status||'').toLowerCase()==='pending'">
+        <div class="rounded-xl border border-red-200 bg-red-50 p-4 md:p-5">
           <div class="text-sm font-semibold text-red-700 mb-2">Cancel Booking</div>
           <p class="text-xs text-red-700 mb-3">This action cannot be undone. Are you sure you want to cancel this booking?</p>
           <div class="flex gap-2">
