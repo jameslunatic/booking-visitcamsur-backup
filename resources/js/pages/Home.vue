@@ -322,27 +322,15 @@
                         <div
                             class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow">
                             <span class="flex items-center gap-1">
-                                <svg class="h-3.5 w-3.5 text-gray-700" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.098 3.75 3 5.765 3 8.25c0 7.313 9 12 9 12s9-4.687 9-12Z" />
-                                </svg>
+                                <img src="/images/heart.svg" alt="Vector" class="h-3 w-3"/>
                                 {{ pkg.likes_count ?? 0 }}
                             </span>
                             <span class="flex items-center gap-1">
-                                <svg class="h-3.5 w-3.5 text-gray-700" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M8.25 9h7.5M8.25 12h4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0Z" />
-                                </svg>
+                                <img src="/images/comment.svg" alt="Vector" class="h-3 w-3"/>
                                 {{ pkg.comments_count ?? 0 }}
                             </span>
                             <span class="flex items-center gap-1">
-                                <svg class="h-3.5 w-3.5 text-gray-700" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M7.5 14.25l9-9m0 0H9.75m6.75 0v6.75" />
-                                </svg>
+                                <img src="/images/share.svg" alt="Vector" class="h-3 w-3"/>
                                 {{ pkg.share_count ?? 0 }}
                             </span>
                         </div>
@@ -359,13 +347,7 @@
                             pkg.name }}</div>
                         <!-- Location layout -->
                         <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                                stroke="currentColor" class="h-3.5 w-3.5 text-pink-500 md:h-4 md:w-4">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                            </svg>
+                            <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4"/>
                             <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || ''
                                 }}</span>
                         </div>
@@ -375,11 +357,9 @@
                         <div class="mb-3 flex items-center gap-2 text-xs">
                             <span
                                 :class="['flex items-center gap-1', isZeroRating(pkg.average_rating) ? 'text-black' : 'text-yellow-500']">
-                                <svg class="h-3.5 w-3.5 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                    <path
-                                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
-                                </svg>
-                                {{ formatRating(pkg.average_rating) }}
+                                <img src="/images/star.svg" alt="Vector" class="h-3 w-3"/>
+                                
+                                <span class="text-amber-500 font-bold">{{ formatRating(pkg.average_rating) }}</span>
                                 <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
                             </span>
                             <span class="text-gray-400">•</span>
@@ -388,7 +368,7 @@
                         <!-- Price and promo tag badge -->
                         <div class="mt-auto flex items-center justify-between">
                             <div class="flex flex-col leading-tight">
-                                <span class="text-base font-extrabold text-blue-700 md:text-lg">{{
+                                <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
                                     formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
                                 }}</span>
                                 <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
