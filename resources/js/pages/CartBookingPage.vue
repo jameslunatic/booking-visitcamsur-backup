@@ -63,12 +63,12 @@
                             </div>
                             <!-- Guest Information Status and Button -->
                             <div class="flex flex-col justify-between md:items-end">
-                                <div v-if="getGuestInfo(item)" class="mb-2 rounded-lg bg-green-50 p-3 text-sm">
+                                <div v-if="getGuestInfo(item)" class="mb-2 rounded-lg bg-green-50 p-3 text-sm min-w-60">
                                     <div class="font-semibold text-green-800">Guest Information Complete</div>
                                     <div class="text-green-700">Contact: {{ getGuestInfo(item)?.contactPerson.fullName }}</div>
                                     <div class="text-green-700">Guests: {{ getGuestInfo(item)?.totalGuests }} people</div>
                                 </div>
-                                <div v-else class="mb-2 rounded-lg bg-orange-50 p-3 text-sm">
+                                <div v-else class="mb-2 rounded-lg bg-orange-50 p-3 text-sm min-w-60">
                                     <div class="font-semibold text-orange-800">Guest Information Required</div>
                                     <div class="text-orange-700">Please provide guest details</div>
                                 </div>
@@ -76,13 +76,19 @@
                                 <button
                                     @click="openGuestModal(item)"
                                     :class="[
-                                        'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
-                                        getGuestInfo(item)
-                                            ? 'hover:[var(--color-skyblue-dark)] bg-[var(--color-skyblue)] text-white'
-                                            : 'bg-orange-600 text-white hover:bg-orange-700',
+                                        'flex items-center gap-2 rounded-lg px-4 py-1 text-sm font-semibold transition-colors min-w-60',
+                                        getGuestInfo(item) 
+                                        ? 'bg-white text-[var(--color-skyblue-dark)] hover:bg-blue-100 border-[var(--color-skyblue-dark)] border'
+                                        : 'bg-white text-orange-500 hover:bg-orange-100 border-orange-500 border',
                                     ]"
-                                >
-                                    {{ getGuestInfo(item) ? 'Edit Guest Information' : 'Enter Guest Information' }}
+                                    >
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" 
+                                        stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                        d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+
+                                    <span>{{ getGuestInfo(item) ? 'Edit Guest Information' : 'Enter Guest Information' }}</span>
                                 </button>
                             </div>
                         </div>
