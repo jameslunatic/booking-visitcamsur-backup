@@ -96,7 +96,7 @@ onMounted(() => {
         <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
         <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           <Link v-for="item in accomodation" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
-            <Card class="h-full">
+            <Card class="h-full hover:shadow-lg">
               <!-- Image/Placeholder -->
               <div class="bg-gray-500 w-full h-45 rounded-t-xl"></div>
               
@@ -127,8 +127,8 @@ onMounted(() => {
 
               <!-- Action Buttons (Add to Cart & Book Now) -->
               <div class="px-2 mb-3 inline-flex justify-center gap-3">
-                <div class="justify-center border text-sm p-3 rounded-2xl">Add to Trip Cart</div>
-                <div class="justify-center border text-sm p-3 rounded-2xl">Book Now</div>
+                <div class="justify-center border font-medium text-sm p-3 hover:shadow-sm transition-shadow duration-300 hover:bg-gray-50 rounded-2xl">Add to Trip Cart</div>
+                <div class="justify-center border font-medium bg-blue-600 hover:shadow-sm transition hover:bg-blue-700 duration-300 text-white text-sm p-3 rounded-2xl">Book Now</div>
               </div>
             </Card>
           </Link>
