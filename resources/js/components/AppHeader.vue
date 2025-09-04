@@ -210,9 +210,9 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
             <!-- Desktop Navigation -->
             <nav class="hidden items-center gap-2 font-medium md:text-sm text-gray-700 md:flex md:gap-3 lg:gap-4">
-                <a href="#" class="transition-colors hover:text-blue-600">Winter Packages</a>
-                <a href="/tour-package" class="transition-colors hover:text-blue-600">Tour Packages</a>
-                <a href="/accomodations" class="transition-colors hover:text-blue-600">Accomodation Packages</a>
+                <a href="#" class="transition-colors hover:text-[#2eb9f2]">Winter Packages</a>
+                <a href="/tour-package" class="transition-colors hover:text-[#2eb9f2]">Tour Packages</a>
+                <a href="/accomodations" class="transition-colors hover:text-[#2eb9f2]">Accomodation Packages</a>
                 <!-- <a href="/experiences" class="transition-colors hover:text-blue-600">Experiences</a> -->
 
                 <!-- Loading State -->
@@ -224,10 +224,10 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
                 <!-- Authenticated User -->
                 <div v-if="props.user" class="flex items-center gap-4 space-x-4">
                     <DropdownMenu>
-                        <DropdownMenuTrigger class="flex cursor-pointer items-center gap-2 transition-colors hover:text-blue-600">
+                        <DropdownMenuTrigger class="flex cursor-pointer items-center gap-2 transition-colors hover:text-[#2eb9f2]">
                             <div class="flex items-center gap-2">
                                 <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
-                                    <span class="text-sm font-medium text-blue-600">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>
+                                    <span class="text-sm font-medium text-[#2eb9f2]">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>
                                 </div>
                                 <span class="text-sm">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</span>
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -276,7 +276,7 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
                 <!-- Guest User Links -->
                 <div v-else class="flex items-center gap-4">
-                    <a href="/register" class="transition-colors hover:text-blue-600">Sign Up</a>
+                    <a href="/register" class="transition-colors hover:text-[#2eb9f2]">Sign Up</a>
                     <a href="/login" class="transition-colors hover:text-blue-600">Login</a>
                 </div>
 
