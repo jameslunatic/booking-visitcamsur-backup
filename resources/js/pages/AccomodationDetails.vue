@@ -29,17 +29,28 @@
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
                         <span class="text-xs text-gray-600 md:text-sm">Camarines Sur Watersports Complex</span>
                     </div>
-                    <div class="flex items-center gap-1">
-                        <HeartIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">6.5k</span>
+                    <div
+                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                        @click="toggleLike(pkg.id, $event)"
+                        :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                    >
+                        <HeartIcon
+                            class="h-4 w-4 shrink-0 md:h-5 md:w-5"
+                            :class="{ 'filter-red': isLiked(pkg.id) }"
+                        />
+                        <span class="text-xs md:text-sm">{{ pkg.likes_count ?? 0 }}</span>
                     </div>
                     <div class="flex items-center gap-1">
                         <CommentIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">1.1k</span>
+                        <span class="text-xs md:text-sm">{{ pkg.comments_count ?? 0 }}</span>
                     </div>
-                    <div class="flex items-center gap-1">
+                    <div
+                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                        @click="incrementShare(pkg.id, $event)"
+                        :class="{ 'opacity-50': sharingPackages.has(pkg.id) }"
+                    >
                         <ShareIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">974</span>
+                        <span class="text-xs md:text-sm">{{ pkg.share_count ?? 0 }}</span>
                     </div>
                 </div>
                 <!-- Image Gallery -->
@@ -102,6 +113,65 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Comment Section -->
+                <div class="my-6 md:my-8">
+                    <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
+                        <h3 class="mb-3 text-base font-semibold text-gray-900 md:text-lg">Comments ({{ comments.length }})</h3>
+
+                        <!-- Add Comment Form -->
+                        <div class="mb-4 flex gap-3">
+                            <input
+                                v-model="commentInput"
+                                @keyup.enter="addComment"
+                                type="text"
+                                placeholder="Share your thoughts about this accommodation..."
+                                class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                                :disabled="isCommenting"
+                            />
+                            <button
+                                @click="addComment"
+                                :disabled="!commentInput?.trim() || isCommenting"
+                                class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:bg-gray-300 disabled:cursor-not-allowed"
+                            >
+                                {{ isCommenting ? 'Posting...' : 'Post' }}
+                            </button>
+                        </div>
+
+                        <!-- Comments List -->
+                        <div v-if="loadingComments" class="flex items-center justify-center py-4">
+                            <div class="text-sm text-gray-500">Loading comments...</div>
+                        </div>
+                        <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-gray-500">
+                            No comments yet. Be the first to share your thoughts!
+                        </div>
+                        <div v-else class="space-y-3">
+                            <div
+                                v-for="comment in comments"
+                                :key="comment.id"
+                                class="rounded-lg border border-gray-100 bg-gray-50 p-3"
+                            >
+                                <div class="mb-2 flex items-center gap-2">
+                                    <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold">
+                                        {{ comment.user?.name?.charAt(0)?.toUpperCase() || 'U' }}
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-medium text-gray-900">
+                                            {{ comment.user?.name || 'Anonymous' }}
+                                        </div>
+                                        <div class="text-xs text-gray-500">
+                                            {{ formatDate(comment.created_at) }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-700">
+                                    {{ comment.content }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Terms and Conditions -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
@@ -217,6 +287,19 @@ onMounted(() => {
 const user = ref(null);
 const isLoadingUser = ref(true);
 
+// Like functionality state
+const likedPackages = ref<Set<number>>(new Set());
+const likingPackages = ref<Set<number>>(new Set());
+
+// Comment functionality state
+const comments = ref<any[]>([]);
+const commentInput = ref<string>('');
+const isCommenting = ref<boolean>(false);
+const loadingComments = ref<boolean>(false);
+
+// Share functionality state
+const sharingPackages = ref<Set<number>>(new Set());
+
 const fetchUser = async () => {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -230,6 +313,9 @@ const fetchUser = async () => {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value);
+
+        // Fetch user's liked packages after successful login
+        await fetchUserLikedPackages();
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -239,7 +325,7 @@ const fetchUser = async () => {
 };
 
 // Accordion state and items
-const openAccordion = ref<number | null>(null);
+// const openAccordion = ref<number | null>(null);
 // const accordionItems = [ ...old items... ];
 const accordionItems = [
     {
@@ -281,7 +367,13 @@ async function fetchPackageDetails(updateCache = true) {
             pkg.value = data.data || data;
         }
         console.log('package details', pkg.value);
-        // Pricing tiers will be handled by the watcher
+
+        // Fetch user's liked packages after loading package details
+        await fetchUserLikedPackages();
+
+        // Fetch comments for this package
+        await fetchComments();
+
         // Save to cache
         if (updateCache) {
             localStorage.setItem(
@@ -302,6 +394,221 @@ async function fetchPackageDetails(updateCache = true) {
         loading.value = false;
     }
 }
+
+// Like functionality
+async function toggleLike(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (likingPackages.value.has(packageId)) return; // Prevent multiple clicks
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Redirect to login or show login modal
+        alert('Please login to like packages');
+        return;
+    }
+
+    likingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/likes/toggle`, {
+            type: 'accommodation_package',
+            id: packageId
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Toggle the liked state
+        if (likedPackages.value.has(packageId)) {
+            likedPackages.value.delete(packageId);
+            // Update the like count in the package
+            if (pkg.value) {
+                pkg.value.likes_count = Math.max(0, (pkg.value.likes_count || 0) - 1);
+            }
+        } else {
+            likedPackages.value.add(packageId);
+            // Update the like count in the package
+            if (pkg.value) {
+                pkg.value.likes_count = (pkg.value.likes_count || 0) + 1;
+            }
+        }
+
+    } catch (error) {
+        console.error('Error toggling like:', error);
+        alert('Failed to update like. Please try again.');
+    } finally {
+        likingPackages.value.delete(packageId);
+    }
+}
+
+function isLiked(packageId: number): boolean {
+    return likedPackages.value.has(packageId);
+}
+
+// Fetch user's liked packages
+async function fetchUserLikedPackages() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+        const response = await axios.get(`${API_BASE}/likes/user/`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.data && response.data.success && Array.isArray(response.data.data)) {
+            // Clear existing liked packages
+            likedPackages.value.clear();
+
+            // Add accommodation packages that are liked
+            response.data.data.forEach((like: any) => {
+                if (like.type === 'accommodation_package' && like.resource_id) {
+                    likedPackages.value.add(like.resource_id);
+                }
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching user liked packages:', error);
+    }
+}
+
+// Comment functionality
+async function addComment() {
+    const comment = commentInput.value?.trim();
+    if (!comment || !pkg.value?.id) return;
+
+    if (isCommenting.value) return; // Prevent multiple submissions
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        alert('Please login to add comments');
+        return;
+    }
+
+    isCommenting.value = true;
+
+    try {
+        await axios.post(`${API_BASE}/comments`, {
+            type: 'accommodation_package',
+            id: pkg.value.id,
+            content: comment
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Clear the input
+        commentInput.value = '';
+
+        // Update the comment count
+        if (pkg.value) {
+            pkg.value.comments_count = (pkg.value.comments_count || 0) + 1;
+        }
+
+        // Refresh comments to show the new one
+        await fetchComments();
+
+        alert('Comment added successfully!');
+
+    } catch (error) {
+        console.error('Error adding comment:', error);
+        alert('Failed to add comment. Please try again.');
+    } finally {
+        isCommenting.value = false;
+    }
+}
+
+async function fetchComments() {
+    if (!pkg.value?.id) return;
+
+    loadingComments.value = true;
+
+    try {
+        const response = await axios.get(`${API_BASE}/comments/accommodation_package/${pkg.value.id}`, {
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.data && Array.isArray(response.data)) {
+            comments.value = response.data;
+        } else if (response.data && response.data.data && Array.isArray(response.data.data)) {
+            comments.value = response.data.data;
+        }
+    } catch (error) {
+        console.error('Error fetching comments:', error);
+    } finally {
+        loadingComments.value = false;
+    }
+}
+
+function formatDate(dateString: string) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+// Share functionality
+async function incrementShare(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (sharingPackages.value.has(packageId)) return; // Prevent multiple clicks
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Redirect to login or show login modal
+        alert('Please login to share packages');
+        return;
+    }
+
+    sharingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/shares/increment`, {
+            type: 'accommodation_package',
+            id: packageId
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Update the share count in the package
+        if (pkg.value) {
+            pkg.value.share_count = (pkg.value.share_count || 0) + 1;
+        }
+
+        // Show success message
+        alert('Package shared successfully!');
+
+    } catch (error) {
+        console.error('Error incrementing share:', error);
+        alert('Failed to share package. Please try again.');
+    } finally {
+        sharingPackages.value.delete(packageId);
+    }
+}
 </script>
 
-<style scoped></style>
+<style scoped>
+/* Like functionality styles */
+.filter-red {
+    filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
+}
+</style>
