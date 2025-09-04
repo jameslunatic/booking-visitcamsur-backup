@@ -11,7 +11,7 @@
                 <!-- Title -->
                 <Card class="h-full mb-5">
                     <div class="bg-gray-500 w-full h-100 rounded-xl"></div>
-                    
+
                 </Card>
                 <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.description }}</h1>
                 <p class="mb-1 text-gray-500">{{ pkg.title }}</p>
@@ -47,11 +47,11 @@
                     </clipPath>
                     </defs>
                     </svg>
-                    
+
                     <div class="justify-center font-semibold mx-3 mt-0.5">Inclusions</div>
                     </div>
                     <div class="grid grid-cols-1">
-                        <div class="flex mt-3 mx-3" v-for="item in pkg.inclusion">
+                        <div class="flex mt-3 mx-3" v-for="(item, idx) in pkg.inclusion" :key="item?.id || item?.title || idx">
                             <svg class="w-5 h-5" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M33.5029 67C26.8773 67 20.4004 65.0353 14.8913 61.3542C9.3823 57.6732 5.08852 52.4412 2.55298 46.3199C0.0174439 40.1986 -0.645967 33.4629 0.646638 26.9645C1.93924 20.4661 5.12981 14.497 9.81487 9.81194C14.4999 5.12688 20.4691 1.93631 26.9674 0.643708C33.4658 -0.648896 40.2015 0.0145142 46.3228 2.55005C52.4442 5.08559 57.6762 9.37937 61.3572 14.8884C65.0382 20.3975 67.0029 26.8743 67.0029 33.5C67.0029 42.3848 63.4735 50.9056 57.191 57.1881C50.9086 63.4706 42.3877 67 33.5029 67ZM52.7359 21.856C52.3181 21.4382 51.822 21.1067 51.276 20.8805C50.7301 20.6544 50.1449 20.538 49.554 20.538C48.963 20.538 48.3778 20.6544 47.8319 20.8805C47.2859 21.1067 46.7898 21.4382 46.3719 21.856L27.344 40.886L19.1189 32.661C18.7011 32.2432 18.205 31.9117 17.659 31.6855C17.1131 31.4594 16.5279 31.343 15.937 31.343C15.346 31.343 14.7608 31.4594 14.2149 31.6855C13.6689 31.9117 13.1728 32.2432 12.7549 32.661C12.3371 33.0789 12.0056 33.575 11.7795 34.1209C11.5533 34.6669 11.4369 35.252 11.4369 35.843C11.4369 36.434 11.5533 37.0191 11.7795 37.5651C12.0056 38.1111 12.3371 38.6071 12.7549 39.025L24.069 50.339C25.0191 51.1462 26.2347 51.5726 27.4809 51.5357C28.7271 51.4987 29.9153 51.0011 30.816 50.139L52.7359 28.219C53.579 27.3752 54.0525 26.2313 54.0525 25.0385C54.0525 23.8458 53.579 22.7018 52.7359 21.858V21.856Z" fill="#2eb9f2"/>
                             </svg>
@@ -80,7 +80,7 @@
                             <span v-else>Add to Trip Cart</span>
                         </button>
                         <button
-                            @click=""
+                            @click="bookNow"
                             class="flex-1 rounded-lg bg-[#2eb9f2] py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-500"
                         >
                             Book Now
@@ -117,9 +117,9 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Info Row: Rating, Duration, Max -->
-                
+
                 <!-- Description Box -->
         <AppFooter />
         </div>
@@ -129,7 +129,7 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import Breadcrumbs from '@/components/Breadcrumbs.vue';
+// import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
@@ -141,24 +141,49 @@ import LocationIcon from '../components/icons/LocationIcon.vue';
 import ShareIcon from '../components/icons/ShareIcon.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import Card from '@/components/ui/card/Card.vue';
-import CardContent from '@/components/ui/card/CardContent.vue';
-import CardDescription from '@/components/ui/card/CardDescription.vue';
+// import CardContent from '@/components/ui/card/CardContent.vue';
+// import CardDescription from '@/components/ui/card/CardDescription.vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
-const showFullDescription = ref(false);
-const recommendations = ref<any[]>([]);
+// const showFullDescription = ref(false);
+// const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 
-// Cart functionality
+// Cart functionality similar to Tour Packages
+const { addToCart, getCartItems } = useCart();
+const { showSuccess } = useToast();
 
-// Check if package is already in cart
+const isInCart = computed(() => {
+    if (!pkg.value) return false;
+    return !!getCartItems.value.find((item) => item.id === String(pkg.value.id) && item.type === 'accommodation');
+});
+
+function addToTripCart() {
+    if (!pkg.value) return;
+    if (isInCart.value) return;
+    addToCart({
+        id: String(pkg.value.id),
+        type: 'accommodation',
+        title: pkg.value.title,
+        image: pkg.value.featured_image || '',
+        price: Number(pkg.value.price) || 0,
+        pax: 1,
+    });
+    showSuccess('Added to Trip Cart');
+}
+
+function bookNow() {
+    if (!pkg.value) return;
+    // Navigate to booking page similar to tour packages
+    router.visit(`/packages/${pkg.value.id}/book?type=accommodation`);
+}
 
 // Use Vite env base URL for external API calls
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
-const todayStr = new Date().toISOString().slice(0, 10);
+// const todayStr = new Date().toISOString().slice(0, 10);
 
 onMounted(() => {
     fetchUser();
@@ -211,9 +236,6 @@ const accordionItems = [
 ];
 
 // Preview images for 'Here's what's ahead'
-
-
-
 onMounted(async () => {
     loading.value = true;
     error.value = '';

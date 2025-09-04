@@ -55,8 +55,30 @@
                             </div>
 
                             <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
-                                <div class="space-y-2">
+                                <label class="mb-2 block text-sm font-medium text-gray-700">{{ isAccommodation ? 'Bed Type' : 'Package Type' }}</label>
+                                <div v-if="isAccommodation" class="space-y-2">
+                                    <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                        <input type="radio" value="queen" v-model="bedType"
+                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
+                                        <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                            <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                            </svg>
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-900">Queen Sized Bed</span>
+                                    </label>
+                                    <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                        <input type="radio" value="twin" v-model="bedType"
+                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
+                                        <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                            <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                            </svg>
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-900">Twin Sized Bed</span>
+                                    </label>
+                                </div>
+                                <div v-else class="space-y-2">
                                     <label v-for="tier in pricingTiers" :key="tier.pax"
                                         class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
                                         <input type="radio" :value="tier.pax" v-model="selectedTier"
@@ -97,7 +119,16 @@
                             <!-- Age Selection -->
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
-                                <div class="text-sm text-gray-600 mb-3">
+                                <div v-if="isAccommodation">
+                                    <div class="text-sm text-gray-600 mb-3">
+                                        Selected:
+                                        <span class="font-bold text-[var(--color-skyblue)]">
+                                          {{ packageData?.number_of_days ?? 0 }} {{ (packageData?.number_of_days ?? 0) > 1 ? 'Days' : 'Day' }}, {{ packageData?.number_of_nights ?? 0 }} {{ (packageData?.number_of_nights ?? 0) > 1 ? 'Nights' : 'Night' }}
+                                        </span>
+                                        <span v-if="packageData?.number_of_pax"> | Max guests: {{ packageData?.number_of_pax }}</span>
+                                      </div>
+                                </div>
+                                <div v-else class="text-sm text-gray-600 mb-3">
                                     Selected: <span class="font-bold text-[var(--color-skyblue)]">{{ selectedTier === 1
                                         ? 'Solo' : selectedTier ?`Group of ${selectedTier}` : 'None' }}</span>
                                     <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
@@ -121,7 +152,7 @@
                                             <button @click="increment('adult')"
                                                 class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
                                                         disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="totalGuests >= selectedTier">
+                                                :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
                                                 +
                                             </button>
                                         </div>
@@ -143,7 +174,7 @@
                                             <button @click="increment('child')"
                                                 class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
                                                     disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="totalGuests >= selectedTier">
+                                                :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
                                                 +
                                             </button>
                                         </div>
@@ -164,7 +195,7 @@
                                             <button @click="increment('senior')"
                                                 class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
                                                     disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
-                                                :disabled="totalGuests >= selectedTier">
+                                                :disabled="(isAccommodation ? totalGuests >= (packageData?.number_of_pax || selectedTier) : totalGuests >= selectedTier)">
                                                 +
                                             </button>
                                         </div>
@@ -308,7 +339,7 @@
                     <div class="space-y-6">
                         <div>
                             <div class="grid grid-cols-1 gap-4">
-                                <div v-for="n in selectedTier" :key="'traveler-' + n" class="flex gap-2 items-center">
+                                <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex gap-2 items-center">
                                     <input type="text"
                                         class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                         :placeholder="`Traveler ${n} Name`" v-model="travelers[n - 1].name" />
@@ -325,9 +356,9 @@
             <div class="container mx-auto max-w-6xl px-4">
                 <!-- Tour Package Summary & Mode of Payment -->
                 <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-                    <!-- Tour Package Summary -->
+                    <!-- Package Summary -->
                     <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Tour Package</h2>
+                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ isAccommodation ? 'Accommodation Package' : 'Tour Package' }}</h2>
                         <div class="space-y-2 md:space-y-3">
                             <div class="flex justify-between">
                                 <span class="text-sm text-gray-600 md:text-base">Package:</span>
@@ -335,7 +366,21 @@
                                     {{ packageData?.title || 'Nalalata Falls Package' }}
                                 </span>
                             </div>
-                            <div class="flex justify-between">
+                            <template v-if="isAccommodation">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Duration:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ packageData?.duration_text || `${packageData?.number_of_days || 0} Days, ${packageData?.number_of_nights || 0} Nights` }}
+                                    </span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600 md:text-base">Max Pax:</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">
+                                        {{ packageData?.number_of_pax || '—' }}
+                                    </span>
+                                </div>
+                            </template>
+                            <div class="flex justify-between" v-if="!isAccommodation">
                                 <span class="text-sm text-gray-600 md:text-base">Location:</span>
                                 <span class="text-sm font-medium text-gray-400 md:text-base">
                                     {{ packageData?.location || 'Bula, Camarines Sur' }}
@@ -347,7 +392,7 @@
                                     {{ formatDate(bookingForm.bookDate) }}
                                 </span>
                             </div>
-                            <div class="flex justify-between">
+                            <div v-if="!isAccommodation" class="flex justify-between">
                                 <span class="text-sm text-gray-600 md:text-base">Time:</span>
                                 <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
                             </div>
@@ -393,25 +438,41 @@
                             </div>
 
                             <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Description:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.title || 'Nalalata Package' }}
-                                    </span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">
-                                        {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
-                                    </span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        ₱ {{ totalPrice.toLocaleString() }}
-                                    </span>
-                                </div>
-                                <div
-                                    class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                    <span>Total Amount:</span>
-                                    <span>₱ {{ totalPrice.toLocaleString() }}</span>
-                                </div>
+                                <template v-if="isAccommodation">
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Amount per pax:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ packageData?.price_display || (`₱ ${(Number(packageData?.amount_per_pax || 0)).toLocaleString()}`) }}
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Total Package Amount:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            ₱ {{ Number(packageData?.total_amount || 0).toLocaleString() }}
+                                        </span>
+                                    </div>
+                                </template>
+                                <template v-else>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">Description:</span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{ packageData?.title || 'Nalalata Package' }}
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600 md:text-base">
+                                            {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
+                                        </span>
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">
+                                            ₱ {{ totalPrice.toLocaleString() }}
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
+                                        <span>Total Amount:</span>
+                                        <span>₱ {{ totalPrice.toLocaleString() }}</span>
+                                    </div>
+                                </template>
                             </div>
                         </div>
                     </div>
@@ -482,11 +543,11 @@
                                     :contact="bookingForm.contactPerson.mobile_no" :description="packageData?.title"
                                     :pax="selectedTier" :amount="totalPrice" :selected-mode="selectedMode"
                                     :booking-data="{
-                                        bookable_type: 'tour_package',
+                                        bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                                         bookable_id: props.id,
                                         booking_date: new Date().toISOString().split('T')[0],
                                         travel_date: bookingForm.bookDate,
-                                        booking_type: 'tour_package',
+                                        booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                                         number_of_people: totalGuests,
                                         contact_email: bookingForm.contactPerson.email,
                                         group_contact_person: {
@@ -558,11 +619,14 @@ const isLoadingUser = ref(true);
 
 const packageData = ref<any>(null);
 const loading = ref(true);
+const isAccommodation = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('type') === 'accommodation';
+const bedType = ref<string>('');
 
 // --- Booking Form State ---
 const bookingForm = ref({
     bookDate: '',
     packageType: 'Solo',
+    bedType: '',
     contactPerson: {
         first_name: '',
         middle_name: '',
@@ -665,6 +729,7 @@ const contactPersonFullName = computed(() => {
 
 // Availability computed properties
 const availabilityStatus = computed(() => {
+    if (isAccommodation) return 'Available';
     if (!bookingForm.value.bookDate) return 'Select date';
     if (!availability.value) return 'Checking...';
     return availability.value.available ? 'Available' : 'Unavailable';
@@ -693,10 +758,12 @@ const availabilityDotClass = computed(() => {
 });
 
 const totalGuests = computed(() => guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
+const travelerCount = computed(() => isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value);
 
 const guestError = computed(() => {
-    if (totalGuests.value > selectedTier.value) return `No more than ${selectedTier.value} guests allowed for this package.`;
-    if (totalGuests.value < selectedTier.value) return `Please select ${selectedTier.value} guests for this package.`;
+    const maxGuests = isAccommodation ? ((packageData.value?.number_of_pax) || selectedTier.value) : selectedTier.value;
+    if (totalGuests.value > maxGuests) return `No more than ${maxGuests} guests allowed for this package.`;
+    if (!isAccommodation && totalGuests.value < selectedTier.value) return `Please select ${selectedTier.value} guests for this package.`;
     return '';
 });
 
@@ -707,7 +774,8 @@ const tomorrowDate = computed(() => {
 });
 
 function increment(type: 'adult' | 'child' | 'senior') {
-    if (totalGuests.value < selectedTier.value) {
+    const maxGuests = isAccommodation ? ((packageData.value?.number_of_pax) || selectedTier.value) : selectedTier.value;
+    if (totalGuests.value < maxGuests) {
         guestCounts.value[type]++;
     }
 }
@@ -720,6 +788,10 @@ function decrement(type: 'adult' | 'child' | 'senior') {
 
 // Check availability for specific date and guest count
 async function checkAvailability() {
+    if (isAccommodation) {
+        availability.value = { available: true };
+        return;
+    }
     if (!bookingForm.value.bookDate || !totalGuests.value) return;
 
     try {
@@ -756,6 +828,11 @@ watch(selectedTier, (newTier) => {
 watch(totalGuests, () => {
     if (bookingForm.value.bookDate) {
         checkAvailability();
+    }
+    if (isAccommodation) {
+        const count = Math.max(1, totalGuests.value);
+        const current = [...travelers.value];
+        travelers.value = Array.from({ length: count }, (_, index) => current[index] || { name: '', age: 0 });
     }
 });
 
@@ -851,7 +928,7 @@ async function proceedToPayment() {
         alert('Please select a tour date before proceeding.');
         return;
     }
-    if (availabilityStatus.value !== 'Available') {
+    if (!isAccommodation && availabilityStatus.value !== 'Available') {
         alert('Please select an available date before proceeding.');
         return;
     }
@@ -932,10 +1009,6 @@ async function proceedToPayment() {
     showModal.value = true;
 }
 
-
-
-
-
 function handleCloseModal() {
     showModal.value = false;
     selectedPaymentMethod.value = null;
@@ -947,10 +1020,16 @@ function handleBookPackage() {
 
 // --- Lifecycle ---
 onMounted(async () => {
+    console.log('props', props);
     loading.value = true;
     await fetchUser();
     try {
-        const res = await fetch(`${API_BASE}/tour-packages/${props.id}`, {
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        const endpoint = type === 'accommodation'
+            ? `${API_BASE}/accommodation-packages/${props.id}`
+            : `${API_BASE}/tour-packages/${props.id}`;
+        const res = await fetch(endpoint, {
             headers: { Accept: 'application/json' }
         });
         const data = await res.json();
@@ -960,6 +1039,10 @@ onMounted(async () => {
             : parsePricing(packageData.value.pricing_tiers || '[]');
         selectedTier.value = pricingTiers.value.find(t => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
         bookingForm.value.bookDate = bookingDate.value;
+        if (isAccommodation) {
+            bookingForm.value.bedType = bedType.value || 'queen';
+        }
+        console.log('packageData', packageData.value);
     } catch (error) {
         console.error(error);
         packageData.value = {
