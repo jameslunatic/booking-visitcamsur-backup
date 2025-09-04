@@ -250,7 +250,7 @@
                 </Card>
             </div>
             </div> -->
-            <SectionCard title="Accommodation Packages" subtitle="Comfortable stays for your CamSur Adventure" link-href="/accommodations">
+            <SectionCard title="Accommodation Packages" subtitle="Comfortable stays for your CamSur Adventure" link-href="/accomodations">
                 <div class="relative mt-3">
                     <button
                         class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
