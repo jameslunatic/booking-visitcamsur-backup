@@ -8,7 +8,7 @@
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
-        <div class="flex min-h-screen flex-col bg-white">
+        <div class="flex min-h-screen flex-col">
             <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
                 <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
                     <div>

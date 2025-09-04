@@ -8,7 +8,7 @@
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
-        <div class="flex min-h-screen flex-col bg-white">
+        <div class="flex min-h-screen flex-col">
             <Head :key="props.id" />
             <ToastContainer />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
@@ -32,7 +32,7 @@
                 <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.description }}</h1>
                 <p class="mb-1 text-gray-500">{{ pkg.title }}</p>
                 </div>
-                
+
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div class="flex items-center gap-1">

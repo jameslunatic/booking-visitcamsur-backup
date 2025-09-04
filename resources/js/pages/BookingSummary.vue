@@ -361,7 +361,7 @@ onUnmounted(() => {
         <Head title="Booking Summary" />
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <div class="mx-auto flex max-w-6xl flex-col bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col">
             <!-- Loading State -->
             <div v-if="isLoading" class="flex min-h-screen items-center justify-center">
                 <div class="text-center">
