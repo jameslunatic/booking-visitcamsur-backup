@@ -95,7 +95,7 @@ onMounted(async () => {
         <!-- Content -->
         <div class="relative z-10 min-h-screen flex">
             <!-- Left Side - Hero Content -->
-            <div class="hidden lg:flex lg:w-1/2 flex-col justify-center px-12 xl:px-64">
+            <div class="hidden lg:flex flex-col justify-center mx-auto px-12 ">
                 <div class="max-w-lg">
                     <div class="mb-8">
                         <div class="flex justify-center items-center">
