@@ -67,6 +67,102 @@
                     </div>
                 </div>
 
+                <!-- Batch Booking Checklist -->
+                <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                    <h3 class="mb-3 text-sm font-semibold text-gray-900">Batch Booking Requirements</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                                 :class="checklistItems.hasSelectedPackages ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                <svg v-if="checklistItems.hasSelectedPackages" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="text-sm" :class="checklistItems.hasSelectedPackages ? 'text-green-700' : 'text-gray-600'">
+                                Selected packages ({{ cartItems.length }} items)
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                                 :class="checklistItems.hasTravelDates ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                <svg v-if="checklistItems.hasTravelDates" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="text-sm" :class="checklistItems.hasTravelDates ? 'text-green-700' : 'text-gray-600'">
+                                Travel dates set for all packages
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                                 :class="checklistItems.hasValidPax ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                <svg v-if="checklistItems.hasValidPax" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="text-sm" :class="checklistItems.hasValidPax ? 'text-green-700' : 'text-gray-600'">
+                                Number of people specified ({{ totalPeople }} total)
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                                 :class="checklistItems.hasCustomerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                <svg v-if="checklistItems.hasCustomerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="text-sm" :class="checklistItems.hasCustomerDetails ? 'text-green-700' : 'text-gray-600'">
+                                Customer details & contact information
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                                 :class="checklistItems.hasTravelerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                <svg v-if="checklistItems.hasTravelerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="text-sm" :class="checklistItems.hasTravelerDetails ? 'text-green-700' : 'text-gray-600'">
+                                Traveler details (names, ages, genders)
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                                 :class="checklistItems.hasGroupContactDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
+                                <svg v-if="checklistItems.hasGroupContactDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="text-sm" :class="checklistItems.hasGroupContactDetails ? 'text-green-700' : 'text-gray-600'">
+                                Group contact person details
+                            </span>
+                        </div>
+                    </div>
+
+                    <div v-if="!allChecklistItemsValid" class="mt-3 rounded-lg bg-amber-50 p-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="h-4 w-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span class="text-sm font-medium text-amber-800">Complete the checked items to proceed with batch booking</span>
+                        </div>
+                    </div>
+
+                    <div v-if="allChecklistItemsValid" class="mt-3 rounded-lg bg-green-50 p-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <span class="text-sm font-medium text-green-800">All requirements met! Ready for batch booking.</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Discounts Section -->
                 <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
                     <h3 class="mb-4 text-lg font-semibold text-gray-900">Discounts</h3>
@@ -284,6 +380,70 @@
                         </div>
                     </div>
 
+                    <!-- Group Contact Person -->
+                    <div>
+                        <h4 class="mb-3 font-semibold text-gray-900">Group Contact Person</h4>
+                        <p class="mb-4 text-sm text-gray-600">
+                            Emergency contact or group representative for this booking.
+                        </p>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
+                                <input
+                                    type="text"
+                                    v-model="modalGroupContact.fullname"
+                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Enter group contact full name"
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
+                                <input
+                                    type="email"
+                                    v-model="modalGroupContact.email"
+                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Enter group contact email"
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Contact Number</label>
+                                <div class="flex">
+                                    <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
+                                        <span class="text-sm text-gray-700">+63</span>
+                                    </div>
+                                    <input
+                                        type="tel"
+                                        v-model="modalGroupContact.phone"
+                                        class="w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        placeholder="9XXXXXXXXX"
+                                    />
+                                </div>
+                                <p class="mt-1 text-xs text-gray-500">Please start with 9 (e.g., 9171234567)</p>
+                            </div>
+
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-gray-700">Relationship to Group</label>
+                                <select
+                                    v-model="modalGroupContact.relationship"
+                                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                >
+                                    <option value="">Select relationship</option>
+                                    <option value="Father">Father</option>
+                                    <option value="Mother">Mother</option>
+                                    <option value="Brother">Brother</option>
+                                    <option value="Sister">Sister</option>
+                                    <option value="Spouse">Spouse</option>
+                                    <option value="Friend">Friend</option>
+                                    <option value="Colleague">Colleague</option>
+                                    <option value="Tour Leader">Tour Leader</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Save Button -->
                     <div class="flex justify-end gap-3">
                         <button
@@ -351,6 +511,12 @@ const modalContactPerson = ref({
     email: '',
     phone: ''
 });
+const modalGroupContact = ref({
+    fullname: '',
+    email: '',
+    phone: '',
+    relationship: ''
+});
 
 // Payment processing
 const isProcessing = ref(false);
@@ -374,11 +540,56 @@ const canSaveGuestInfo = computed(() => {
     return modalTotalGuests.value === currentModalItem.value?.pax &&
            modalContactPerson.value.fullName.trim() &&
            modalContactPerson.value.email.trim() &&
-           modalContactPerson.value.phone.trim();
+           modalContactPerson.value.phone.trim() &&
+           modalGroupContact.value.fullname.trim() &&
+           modalGroupContact.value.email.trim() &&
+           modalGroupContact.value.phone.trim() &&
+           modalGroupContact.value.relationship.trim();
 });
 
 const allGuestInfoComplete = computed(() => {
     return cartItems.value.every(item => getGuestInfo(item) !== null);
+});
+
+// Batch booking validation
+const checklistItems = computed(() => {
+    return {
+        hasSelectedPackages: cartItems.value.length > 0,
+        hasTravelDates: cartItems.value.every(item => item.date && item.date.trim() !== ''),
+        hasValidPax: cartItems.value.every(item => item.pax && item.pax > 0),
+        hasCustomerDetails: cartItems.value.every(item => {
+            const guestInfo = getGuestInfo(item);
+            return guestInfo && guestInfo.contactPerson.fullName && guestInfo.contactPerson.email && guestInfo.contactPerson.phone;
+        }),
+        hasTravelerDetails: cartItems.value.every(item => {
+            const guestInfo = getGuestInfo(item);
+            return guestInfo && guestInfo.totalGuests > 0;
+        }),
+        hasGroupContactDetails: cartItems.value.every(item => {
+            const guestInfo = getGuestInfo(item);
+            return guestInfo && guestInfo.groupContact && 
+                   guestInfo.groupContact.fullname && 
+                   guestInfo.groupContact.email && 
+                   guestInfo.groupContact.phone && 
+                   guestInfo.groupContact.relationship;
+        })
+    };
+});
+
+const totalPeople = computed(() => {
+    return cartItems.value.reduce((total, item) => {
+        const guestInfo = getGuestInfo(item);
+        return total + (guestInfo ? guestInfo.totalGuests : 0);
+    }, 0);
+});
+
+const allChecklistItemsValid = computed(() => {
+    return checklistItems.value.hasSelectedPackages && 
+           checklistItems.value.hasTravelDates && 
+           checklistItems.value.hasValidPax &&
+           checklistItems.value.hasCustomerDetails &&
+           checklistItems.value.hasTravelerDetails &&
+           checklistItems.value.hasGroupContactDetails;
 });
 
 // Helper functions
@@ -409,10 +620,12 @@ function openGuestModal(item: any) {
     if (existingInfo) {
         modalGuestCounts.value = { ...existingInfo.guestCounts };
         modalContactPerson.value = { ...existingInfo.contactPerson };
+        modalGroupContact.value = existingInfo.groupContact ? { ...existingInfo.groupContact } : { fullname: '', email: '', phone: '', relationship: '' };
     } else {
         // Reset to defaults
         modalGuestCounts.value = { adult: 0, child: 0, senior: 0 };
         modalContactPerson.value = { fullName: '', email: '', phone: '' };
+        modalGroupContact.value = { fullname: '', email: '', phone: '', relationship: '' };
     }
     
     isGuestModalOpen.value = true;
@@ -442,6 +655,7 @@ function saveGuestInfo() {
     guestInformation.value[itemKey] = {
         guestCounts: { ...modalGuestCounts.value },
         contactPerson: { ...modalContactPerson.value },
+        groupContact: { ...modalGroupContact.value },
         totalGuests: modalTotalGuests.value
     };
     
@@ -496,20 +710,41 @@ async function proceedToPayment() {
                     bookable_type: "tour_package",
                     bookable_id: parseInt(item.id),
                     number_of_people: totalPeople,
-                    booking_date: item.date,
+                    travel_date: item.date,
                     contact_email: guestInfo.contactPerson.email,
                     customer_details: {
                         name: guestInfo.contactPerson.fullName,
                         phone: `+63${guestInfo.contactPerson.phone}`,
                         travelers: travelers
+                    },
+                    group_contact_person: {
+                        fullname: guestInfo.groupContact.fullname,
+                        email: guestInfo.groupContact.email,
+                        phone: `+63${guestInfo.groupContact.phone}`,
+                        relationship: guestInfo.groupContact.relationship
                     }
                 };
             })
         };
         
         // Create batch booking
+        console.log('Sending booking data:', bookingData);
         const batchResponse = await axios.post(`${API_BASE}/batch-bookings`, bookingData);
-        const batchReference = batchResponse.data.batch_reference;
+        
+        console.log('Full batch response:', batchResponse);
+        console.log('Batch booking response data:', batchResponse.data);
+        
+        // Try multiple possible paths for batch reference
+        const batchReference = batchResponse.data.data?.batch_reference || 
+                              batchResponse.data.batch_reference ||
+                              batchResponse.data.reference ||
+                              batchResponse.data.data?.reference;
+        
+        console.log('Extracted batch reference:', batchReference);
+        
+        if (!batchReference) {
+            throw new Error('Batch reference not found in API response');
+        }
         
         showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
         
@@ -518,9 +753,18 @@ async function proceedToPayment() {
             payment_method: 'online'
         });
         
+        console.log('Payment URL response:', paymentResponse.data);
+        
+        const paymentUrl = paymentResponse.data.data?.payment_url || paymentResponse.data.payment_url;
+        console.log('Payment URL:', paymentUrl);
+        
+        if (!paymentUrl) {
+            throw new Error('Payment URL not found in API response');
+        }
+        
         // Redirect to payment
         setTimeout(() => {
-            window.location.href = paymentResponse.data.payment_url;
+            window.location.href = paymentUrl;
         }, 1500); // Give time for toast to show
         
     } catch (error: any) {
