@@ -190,6 +190,7 @@ const props = defineProps<{
   step: number;
   referenceNo: string;
   paymentReference: string;
+  bookingData?: any;
 }>();
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -282,15 +283,8 @@ async function confirmReceipt() {
         payment_method: props.paymentMethod?.code || props.paymentMethod,
         payment_type: props.paymentType || 'full'
       })
-        });
+    });
 
-    const requestBody = {
-      amount: props.amount,
-      payment_method: props.paymentMethod?.code || props.paymentMethod,
-      payment_type: props.paymentType || 'full'
-    };
-    console.log('Request parameters:', requestBody);
-    console.log('props.paymentMethod:', props.paymentMethod);
     const data = await response.json();
     if (data.success) {
       alert('Payment confirmed!');
@@ -306,32 +300,80 @@ async function confirmReceipt() {
 
 async function confirmPayment() {
   try {
-    const response = await fetch(`${API_BASE}/payments/${props.referenceNo}/confirm`, {
+    // First create the booking
+    if (props.bookingData) {
+      console.log('Creating booking with data:', props.bookingData);
 
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${localStorage.getItem('token')}`,
-      },
-      body: JSON.stringify({
-        email: props.email
-      })
-    });
-    const data = await response.json();
-    if (data.success && data.data?.payment_url) {
-      window.location.href = data.data.payment_url;
+      const bookingResponse = await fetch(`${API_BASE}/bookings`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+        },
+        body: JSON.stringify(props.bookingData),
+      });
+
+      if (!bookingResponse.ok) {
+        const errorData = await bookingResponse.json();
+        throw new Error(errorData.message || `HTTP error! status: ${bookingResponse.status}`);
+      }
+
+      const bookingData = await bookingResponse.json();
+      console.log('Booking created:', bookingData);
+      console.log('Booking data structure:', JSON.stringify(bookingData, null, 2));
+
+      // Check if booking was created successfully - be more flexible with success indicators
+      if (bookingData.success === false || (!bookingData.data?.booking_reference && !bookingData.data?.reference_number && !bookingData.reference_number)) {
+        throw new Error(bookingData.message || 'Failed to create booking');
+      }
+
+      // Update the reference number for payment - handle multiple possible field names
+      const bookingReference = bookingData.data?.booking_reference || bookingData.data?.reference_number || bookingData.reference_number;
+      console.log('Booking reference set to:', bookingReference);
+
+      if (!bookingReference) {
+        throw new Error('No reference number found in booking response');
+      }
+
+      // Now proceed with payment confirmation
+      const response = await fetch(`${API_BASE}/bookings/${bookingReference}/payment-url`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+        body: JSON.stringify({
+          email: props.email
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log('Payment confirmation response:', data);
+
+      if (data.success && data.data?.payment_url) {
+        // Store payment reference for after payment redirect
+        const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH'; // fallback for testing
+        localStorage.setItem('paymentReference', paymentReference);
+
+        // Redirect to the payment URL
+        window.location.href = data.data.payment_url;
+      } else {
+        console.error('Payment URL not found in response:', data);
+        alert(data.message || 'Payment URL creation failed.');
+      }
     } else {
-      alert(data.message || 'Payment URL creation failed.');
+      alert('Booking data is missing. Please try again.');
     }
-    // if (data.success && data.data?.payment_reference) {
-    //   paymentReference.value = data.data.payment_reference; // <-- Save the reference
-    //   step.value = 3; // Move to confirmation step
-    // } else {
-    //   alert(data.message || 'Payment confirmation failed.');
-    // }
   } catch (err) {
-    alert('Payment confirmation failed.');
+    console.error('Payment confirmation error:', err);
+    const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
+    alert(errorMessage);
   }
 }
 

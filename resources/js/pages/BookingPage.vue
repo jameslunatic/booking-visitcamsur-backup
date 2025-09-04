@@ -57,6 +57,7 @@
                                     <input
                                         type="date"
                                         v-model="bookingForm.bookDate"
+                                        :min="tomorrowDate"
                                         class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
                                         @change="checkAvailability"
                                     />
@@ -138,7 +139,7 @@
                                                 :disabled="totalGuests >= selectedTier"
                                                 >
                                                 +
-                                                </button>   
+                                                </button>
                                         </div>
                                     </div>
                                     <div class="flex items-center justify-between">
@@ -546,6 +547,26 @@
                                                         :pax="selectedTier"
                                                         :amount="totalPrice"
                                                         :selected-mode="selectedMode"
+                                                        :booking-data="{
+                                                          bookable_type: 'tour_package',
+                                                          bookable_id: props.id,
+                                                          booking_date: new Date().toISOString().split('T')[0],
+                                                          travel_date: bookingForm.bookDate,
+                                                          booking_type: 'tour_package',
+                                                          number_of_people: totalGuests,
+                                                          contact_email: bookingForm.contactPerson.email,
+                                                          group_contact_person: {
+                                                            fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
+                                                            phone: bookingForm.contactPerson.mobile_no,
+                                                            email: bookingForm.contactPerson.email,
+                                                          },
+                                                          customer_details: {
+                                                            contact_person: bookingForm.contactPerson,
+                                                            travelers: travelers,
+                                                          },
+                                                          total_amount: totalPrice,
+                                                          payment_method: selectedPaymentMethodCode,
+                                                        }"
                                                         @close-modal="handleCloseModal"
                                                         @book-package="handleBookPackage"
                                                     />
@@ -591,6 +612,9 @@ import { Head } from '@inertiajs/vue3';
 
 // --- Props ---
 const props = defineProps<{ id: string; fallback?: any }>();
+
+// Debug props
+console.log('BookingPage props:', props);
 
 // --- State: User, Package, Loading ---
 const user = ref<{
@@ -746,6 +770,12 @@ const guestError = computed(() => {
   return '';
 });
 
+const tomorrowDate = computed(() => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return tomorrow.toISOString().split('T')[0];
+});
+
 function increment(type: 'adult' | 'child' | 'senior') {
   if (totalGuests.value < selectedTier.value) {
     guestCounts.value[type]++;
@@ -878,12 +908,12 @@ async function getPaymentMethodDetails(paymentCode: string) {
   }
 }
 
-
-
 // --- Booking & Payment Handlers ---
 function selectPaymentMethod(code: string) {
   selectedPaymentMethodCode.value = code;
 }
+
+
 
 async function proceedToPayment() {
   // Check availability first
@@ -967,6 +997,8 @@ async function proceedToPayment() {
   }
 
   await getPaymentMethodDetails(selectedPaymentMethodCode.value);
+
+  // Just show the modal - booking will be created in Payment.vue
   showModal.value = true;
 }
 

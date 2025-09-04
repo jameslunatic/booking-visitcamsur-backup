@@ -85,7 +85,7 @@ export function useCart() {
     });
 
     const getCartTotal = computed(() => {
-        return cartItems.value.reduce((total, item) => total + (item.price * item.pax * item.quantity), 0);
+        return cartItems.value.reduce((total, item) => total + item.price * item.quantity, 0);
     });
 
     const getCartItems = computed(() => cartItems.value);
