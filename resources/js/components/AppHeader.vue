@@ -268,8 +268,10 @@ onUnmounted(() => {
                 <!-- Menu Links -->
                 <div class="hidden items-center gap-6 md:flex">
                     <Link :href="route('winter-packages')" class="hover:text-gray-700">Winter Packages</Link>
-                    <a href="/tour-package" class="hover:text-gray-700">Tour Packages</a>
-                    <a href="/accomodations" class="hover:text-gray-700">Accommodation Packages</a>
+                    <Link :href="route('tour-package')" class="hover:text-gray-700">Tour Packages</Link>
+                    <Link :href="route('accomodations')" class="hover:text-gray-700">Accommodation Packages</Link>
+                    <!-- <a href="/tour-package" class="hover:text-gray-700">Tour Packages</a>
+                    <a href="/accomodations" class="hover:text-gray-700">Accommodation Packages</a> -->
                 </div>
 
                 <!-- Authenticated User -->
@@ -444,8 +446,10 @@ onUnmounted(() => {
             <!-- Mobile Navigation -->
             <nav class="p-4">
                 <Link :href="route('winter-packages')" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Winter Packages</Link>
-                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Tour Packages</a>
-                <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accommodation Packages</a>
+                <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Tour Packages</a> -->
+                <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accommodation Packages</a> -->
+                <Link :href="route('tour-package')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Tour Packages</Link>
+                <Link :href="route('accomodations')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Accommodation Packages</Link>
 
                 <!-- <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
