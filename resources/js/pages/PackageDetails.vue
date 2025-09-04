@@ -153,7 +153,7 @@
                     <div v-if="pkg && pkg.inclusions">
                         <div class="mb-3 flex items-center gap-2 md:mb-4">
                             <!-- Plus Icon with Box Background -->
-                            <div class="flex items-center justify-center h-6 w-6 rounded-md bg-black cursor-pointer">
+                            <div class="flex items-center justify-center h-6 w-6 rounded-md bg-[var(--color-skyblue)] cursor-pointer">
                                 <svg xmlns="http://www.w3.org/2000/svg" 
                                     fill="none" 
                                     viewBox="0 0 24 24" 
