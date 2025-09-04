@@ -148,6 +148,28 @@ async function confirmPayment() {
         console.error('Payment URL not found in response:', data);
         alert(data.message || 'Payment URL creation failed.');
       }
+    } else if (props.referenceNo) {
+      const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+        body: JSON.stringify({ email: props.email })
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data = await response.json();
+      if (data.success && data.data?.payment_url) {
+        const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
+        localStorage.setItem('paymentReference', paymentReference);
+        window.location.href = data.data.payment_url;
+      } else {
+        console.error('Payment URL not found in response:', data);
+        alert(data.message || 'Payment URL creation failed.');
+      }
     } else {
       alert('Booking data is missing. Please try again.');
     }

@@ -125,3 +125,11 @@ Route::get('/setting', function () {
 Route::get('/booking-summary', function () {
     return Inertia::render('BookingSummary');
 })->name('booking-summary');
+
+Route::get('/my-bookings', function () {
+    return Inertia::render('UserBookings');
+})->name('my-bookings');
+
+Route::get('/my-bookings/{reference}', function (string $reference) {
+    return Inertia::render('UserBookingDetails', ['reference' => $reference]);
+})->name('my-bookings.show');
