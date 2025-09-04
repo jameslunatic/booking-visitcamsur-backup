@@ -509,8 +509,10 @@ onUnmounted(() => {
 
                 <!-- Mobile Guest User Links -->
                 <div v-else class="space-y-0">
-                    <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Sign Up</a>
-                    <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Login</a>
+                    <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Sign Up</a> -->
+                    <!-- <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Login</a> -->
+                    <Link :href="route('register')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Sign Up</Link>
+                    <Link :href="route('login')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Login</Link>
                 </div>
             </nav>
         </div>
