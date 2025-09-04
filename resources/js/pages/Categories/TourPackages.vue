@@ -360,7 +360,7 @@ onMounted(() => {
             <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                 <div>
                     <h2 class="text-lg font-bold text-black md:text-xl">Tour Packages</h2>
-                    <p class="text-xs text-gray-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
+                    <p class="text-xs text-gray-700 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-gray-600 md:text-sm">
                     <label for="sortBy">Sort by</label>
@@ -449,7 +449,7 @@ onMounted(() => {
                         :data="{ fallback: pkg }"
                         class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                     >
-                        <div class="relative mb-3 flex  items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65">
+                        <div class="relative mb-3 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65">
                             <img
                                 :src="pkg._computedImage"
                                 :alt="pkg.title || pkg.name"
