@@ -70,16 +70,16 @@
                                     <label
                                         v-for="tier in pricingTiers"
                                         :key="tier.pax"
-                                        class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-[var(--color-skyblue)]/10"
+                                        class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40"
                                     >
                                         <input
                                             type="radio"
                                             :value="tier.pax"
                                             v-model="selectedTier"
-                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-blue-500 focus:ring-blue-500"
+                                            class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]"
                                         />
                                         <div
-                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-[var(--color-skyblue-dark)]"
+                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]"
                                         >
                                             <svg
                                                 class="h-4 w-4 transition-opacity duration-200"
