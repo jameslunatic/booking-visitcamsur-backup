@@ -3,7 +3,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, shallowRef } from 'vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 
 defineOptions({
@@ -51,7 +51,7 @@ type TourPackage = {
     status?: string;
 };
 
-const packages = ref<TourPackage[]>([]);
+const packages = shallowRef<TourPackage[]>([]);
 const loadingPackages = ref<boolean>(true);
 const packagesError = ref<string>('');
 const currentPage = ref<number>(1);
@@ -170,17 +170,28 @@ function packageRating(pkg: TourPackage): number {
     return (pkg.rating ?? pkg.average_rating ?? 0) as number;
 }
 
+// Memoized package data with computed prices and ratings for better performance
+const packageData = computed(() => {
+    return packages.value.map(pkg => ({
+        ...pkg,
+        _computedPrice: packagePrice(pkg),
+        _computedRating: packageRating(pkg),
+        _computedImage: getPackageImage(pkg),
+        _isInCart: isPackageInCart(pkg)
+    }));
+});
+
 const sortedPackages = computed(() => {
-    const list = [...packages.value];
+    const list = [...packageData.value];
     switch (sortBy.value) {
         case 'price-asc':
-            return list.sort((a, b) => packagePrice(a) - packagePrice(b));
+            return list.sort((a, b) => a._computedPrice - b._computedPrice);
         case 'price-desc':
-            return list.sort((a, b) => packagePrice(b) - packagePrice(a));
+            return list.sort((a, b) => b._computedPrice - a._computedPrice);
         case 'rating-asc':
-            return list.sort((a, b) => packageRating(a) - packageRating(b));
+            return list.sort((a, b) => a._computedRating - b._computedRating);
         case 'rating-desc':
-            return list.sort((a, b) => packageRating(b) - packageRating(a));
+            return list.sort((a, b) => b._computedRating - a._computedRating);
         default:
             return list; // recommended/default order from API
     }
@@ -427,9 +438,10 @@ onMounted(() => {
                     >
                         <div class="relative mb-3 flex h-28 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-32">
                             <img
-                                :src="getPackageImage(pkg)"
+                                :src="pkg._computedImage"
                                 :alt="pkg.title || pkg.name"
                                 class="h-full w-full object-cover"
+                                loading="lazy"
                                 @error="
                                     (event) => {
                                         const target = event.target as HTMLImageElement;
@@ -480,9 +492,7 @@ onMounted(() => {
                             <!-- Price and promo tag badge -->
                             <div class="mt-auto flex items-center justify-between">
                                 <div class="flex flex-col leading-tight">
-                                    <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
-                                        formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
-                                    }}</span>
+                                    <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{ formatPriceNoDecimals(pkg._computedPrice) }}</span>
                                     <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                 </div>
                                 <template v-if="getFirstPromoTag(pkg)">
@@ -525,15 +535,15 @@ onMounted(() => {
                             <div class="mt-3 flex gap-2">
                                 <button
                                     @click.stop.prevent="addToCart(pkg)"
-                                    :disabled="isPackageInCart(pkg)"
+                                    :disabled="pkg._isInCart"
                                     :class="[
                                         'flex-1 cursor-pointer px-3 py-2 text-xs font-semibold transition-colors rounded-lg',
-                                        isPackageInCart(pkg)
+                                        pkg._isInCart
                                             ? 'border border-green-300 bg-green-50 text-green-700 cursor-not-allowed'
                                             : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
                                     ]"
                                 >
-                                    <span v-if="isPackageInCart(pkg)" class="flex items-center justify-center gap-1">
+                                    <span v-if="pkg._isInCart" class="flex items-center justify-center gap-1">
                                         <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                         </svg>
