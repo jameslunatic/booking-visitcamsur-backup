@@ -104,7 +104,11 @@
                                             stroke="currentColor"
                                             class="h-5 w-5"
                                         >
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                            />
                                         </svg>
 
                                         <span>{{ getGuestInfo(item) ? 'Edit Guest Information' : 'Enter Guest Information' }}</span>
@@ -281,7 +285,9 @@
                         <!-- Package Info -->
                         <div class="rounded-lg bg-gray-50 p-4">
                             <h4 class="font-semibold">{{ currentModalItem.title }}</h4>
-                            <p class="text-sm text-gray-600">{{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package</p>
+                            <p class="text-sm text-gray-600">
+                                {{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package
+                            </p>
                         </div>
                         <!-- Guest Selection -->
                         <div>
@@ -353,7 +359,17 @@
                                 <select v-model="modalGroupContact.relationship" class="rounded-lg border px-3 py-2 text-sm">
                                     <option value="">Relationship</option>
                                     <option
-                                        v-for="r in ['Father', 'Mother', 'Brother', 'Sister', 'Spouse', 'Friend', 'Colleague', 'Tour Leader', 'Other']"
+                                        v-for="r in [
+                                            'Father',
+                                            'Mother',
+                                            'Brother',
+                                            'Sister',
+                                            'Spouse',
+                                            'Friend',
+                                            'Colleague',
+                                            'Tour Leader',
+                                            'Other',
+                                        ]"
                                         :key="r"
                                         :value="r"
                                     >
@@ -614,7 +630,22 @@ function decrementGuest(type: 'adult' | 'child' | 'senior') {
 }
 
 function saveGuestInfo() {
-    if (!canSaveGuestInfo.value || !currentModalItem.value) return;
+    if (!currentModalItem.value) return;
+
+    // Basic validation for emails and PH mobile numbers
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const isValidEmail = (e) => emailRegex.test(String(e || '').trim());
+    const isValidPhone = (p) => /^(9\d{9})$/.test(String(p || '').trim()); // expects '9XXXXXXXXX'
+
+    if (!isValidEmail(modalContactPerson.value.email) || !isValidEmail(modalGroupContact.value.email)) {
+        alert('Please provide valid email addresses for Contact Person and Group Contact.');
+        return;
+    }
+    if (!isValidPhone(modalContactPerson.value.phone) || !isValidPhone(modalGroupContact.value.phone)) {
+        alert('Please provide valid PH mobile numbers (format: 9XXXXXXXXX).');
+        return;
+    }
+    if (!canSaveGuestInfo.value) return;
 
     const itemKey = getItemKey(currentModalItem.value);
     guestInformation.value[itemKey] = {
