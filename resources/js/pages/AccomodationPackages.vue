@@ -94,11 +94,14 @@ onMounted(() => {
     <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
         <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
         <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
-        <div class="mt-4 grid grid-cols-4 gap-6">
-          <div v-for="item in accomodation" class="no-scrollbar">
-            <Card>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <Link v-for="item in accomodation" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
+            <Card class="h-full">
+              <!-- Image/Placeholder -->
               <div class="bg-gray-500 w-full h-45 rounded-t-xl"></div>
-              <div class="p-3 mb-2 -mt-5">
+              
+              <!-- Description and Title -->
+              <div class="px-3">
                 <CardTitle class="ml-auto">
                   {{ item.description }}
                 </CardTitle>
@@ -106,7 +109,9 @@ onMounted(() => {
                   {{ item.title }}
                 </CardDescription>
               </div>
-              <div class="p-3 mb-3 -mt-10">
+
+              <!-- Days, Nights, and Pax Information -->
+              <div class="px-3 mb-3">
                 <CardDescription>
                   {{ item.number_of_days }} Days and {{ item.number_of_nights }} Nights
                 </CardDescription>
@@ -114,15 +119,19 @@ onMounted(() => {
                   Good for {{ item.number_of_pax }} Pax
                 </CardDescription>
               </div>
-              <div class="p-3 inline-flex gap-1 -mt-6">
+
+              <!-- Price Section -->
+              <div class="px-3 inline-flex gap-1">
                 <p class="text-blue-700 font-semibold">{{ item.price_display }}</p> per person 
               </div>
+
+              <!-- Action Buttons (Add to Cart & Book Now) -->
               <div class="px-2 mb-3 inline-flex justify-center gap-3">
                 <div class="justify-center border text-sm p-3 rounded-2xl">Add to Trip Cart</div>
                 <div class="justify-center border text-sm p-3 rounded-2xl">Book Now</div>
               </div>
-            </Card>  
-          </div>
+            </Card>
+          </Link>
         </div>
    </section>
    <AppFooter />

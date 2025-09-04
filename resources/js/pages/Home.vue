@@ -206,7 +206,7 @@
                                 {{ item.title }}
                             </div>
                             <div class="flex items-center gap-1 px-3">
-                                From<p class="font-bold">₱{{ item.amount_per_pax.toLocaleString() }}</p>
+                                From<p class="font-bold">{{ item.price_display.toLocaleString() }}</p>
                             </div>
                         </div>
                     </Card>
