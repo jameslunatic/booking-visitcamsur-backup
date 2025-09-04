@@ -66,7 +66,7 @@
                             <!-- Package Type Selection -->
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Package Type</label>
-                                <div class="space-y-2">
+                                <div class="grid grid-cols-1 gap-3">
                                     <label
                                         v-for="tier in pricingTiers"
                                         :key="tier.pax"
@@ -79,7 +79,7 @@
                                             class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]"
                                         />
                                         <div
-                                            class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]"
+                                            class="flex h-6 w-6 items-center justify-evenly rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]"
                                         >
                                             <svg
                                                 class="h-4 w-4 transition-opacity duration-200"
@@ -95,19 +95,23 @@
                                                 </svg>
                                             </svg>
                                         </div>
-                                        <span class="text-sm font-medium text-gray-900 md:text-base">
-                                            {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
-                                        </span>
-                                        <span class="ml-auto flex gap-3">
-                                            <span v-for="i in tier.pax" :key="i" class="flex items-center -mx-3">
-                                                <img src="/images/group.svg" alt="people icon" class="h-4 w-4 md:h-5 md:w-5" @error="onImageError" />
+
+                                        <div class="grid grid-cols-3 w-full items-center">
+                                            <span class="text-sm font-medium text-gray-900 md:text-base">
+                                                {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
                                             </span>
-                                        </span>
-                                        <span class="ml-auto text-sm font-medium text-gray-600">
-                                            ₱ {{ tier.price?.toLocaleString() }} <span class="text-xs text-gray-500">per person</span>
-                                        </span>
+                                            <span class="flex items-start">
+                                                <span v-for="i in tier.pax" :key="i" class="flex items-center">
+                                                    <img src="/images/group.svg" alt="people icon" class="h-5 w-5" @error="onImageError" />
+                                                </span>
+                                            </span>
+                                            <span class="text-sm font-medium text-gray-600 text-right">
+                                                ₱ {{ tier.price?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                <span class="text-xs text-gray-500">per person</span>
+                                            </span>
+                                        </div>
                                     </label>
-                                    <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                    <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500 col-span-full">
                                         No package options available
                                     </div>
                                 </div>
