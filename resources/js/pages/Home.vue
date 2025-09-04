@@ -296,7 +296,7 @@
                                 </div>
                                 <div class="flex flex-1 flex-col py-2">
                                     <div class="text-md mx-3 flex-1 text-black">
-                                        {{ item.title }}
+                                        {{ item.description }}
                                     </div>
                                     <div class="flex items-center gap-1 px-3 text-black">
                                         From
