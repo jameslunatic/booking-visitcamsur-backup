@@ -12,61 +12,55 @@
                 <!-- Cart Items -->
                 <div class="mb-6 space-y-4">
                     <h2 class="text-lg font-semibold text-gray-900">Your Selected Packages</h2>
-                    
+
                     <div v-for="item in cartItems" :key="`${item.id}-${item.date}`" class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
                         <div class="flex flex-col gap-4 md:flex-row">
                             <!-- Package Image and Info -->
-                                <!-- Image -->
-                                <img
-                                    :src="item.image"
-                                    :alt="item.title"
-                                    class="h-30 w-30 rounded-lg object-cover"
-                                    @error="(e) => (e.target as HTMLImageElement).src = '/images/logo_blue.png'"
-                                />
+                            <!-- Image -->
+                            <img
+                                :src="item.image"
+                                :alt="item.title"
+                                class="h-30 w-30 rounded-lg object-cover"
+                                @error="(e) => ((e.target as HTMLImageElement).src = '/images/logo_blue.png')"
+                            />
 
-                                <!-- Details -->
-                                <div class="flex flex-1 flex-col justify-between">
-                                    <div>
-                                        <!-- Title -->
-                                        <h3 class="text-xl font-semibold text-gray-900">
+                            <!-- Details -->
+                            <div class="flex flex-1 flex-col justify-between">
+                                <div>
+                                    <!-- Title -->
+                                    <h3 class="text-xl font-semibold text-gray-900">
                                         {{ item.title }}
-                                        </h3>
+                                    </h3>
 
-                                        <!-- Date -->
-                                        <div class="flex items-center gap-2 text-sm text-gray-500">
-                                        <svg
-                                            class="h-4 w-4 text-gray-400"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            viewBox="0 0 24 24"
-                                        >
+                                    <!-- Date -->
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                                             />
                                         </svg>
                                         <span>{{ formatDate(item.date) }}</span>
-                                        </div>
-
-                                        <!-- Pax & Quantity -->
-                                        <div class="text-sm text-gray-600">
-                                        {{ item.pax === 1 ? 'Solo' : `Group of ${item.pax}` }} • Qty: {{ item.quantity }}
-                                        </div>
                                     </div>
-                                    <div>
-                                        <!-- Price -->
-                                        <div class="mt-2 flex flex-col">
+
+                                    <!-- Pax & Quantity -->
+                                    <div class="text-sm text-gray-600">
+                                        {{ item.pax === 1 ? 'Solo' : `Group of ${item.pax}` }} • Qty: {{ item.quantity }}
+                                    </div>
+                                </div>
+                                <div>
+                                    <!-- Price -->
+                                    <div class="mt-2 flex flex-col">
                                         <span class="text-lg font-bold">
                                             {{ formatPriceNoDecimals(item.price * item.pax) }}
                                         </span>
                                         <span class="text-xs text-gray-500">
                                             {{ formatPriceNoDecimals(item.price) }} per person × {{ item.pax }}
                                         </span>
-                                        </div>
                                     </div>
                                 </div>
+                            </div>
                             <!-- Guest Information Status and Button -->
                             <div class="flex flex-col justify-between md:items-end">
                                 <div v-if="getGuestInfo(item)" class="mb-2 rounded-lg bg-green-50 p-3 text-sm">
@@ -78,14 +72,14 @@
                                     <div class="font-semibold text-orange-800">Guest Information Required</div>
                                     <div class="text-orange-700">Please provide guest details</div>
                                 </div>
-                                
+
                                 <button
                                     @click="openGuestModal(item)"
                                     :class="[
                                         'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
-                                        getGuestInfo(item) 
-                                            ? 'bg-[var(--color-skyblue)] text-white hover:[var(--color-skyblue-dark)]'
-                                            : 'bg-orange-600 text-white hover:bg-orange-700'
+                                        getGuestInfo(item)
+                                            ? 'hover:[var(--color-skyblue-dark)] bg-[var(--color-skyblue)] text-white'
+                                            : 'bg-orange-600 text-white hover:bg-orange-700',
                                     ]"
                                 >
                                     {{ getGuestInfo(item) ? 'Edit Guest Information' : 'Enter Guest Information' }}
@@ -100,7 +94,7 @@
                     <h3 class="mb-3 text-sm font-semibold text-gray-900">Batch Booking Requirements</h3>
                     <div class="space-y-2">
                         <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
                                  :class="checklistItems.hasSelectedPackages ? 'border-green-500 bg-green-500' : 'border-gray-300'">
                                 <svg v-if="checklistItems.hasSelectedPackages" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -112,7 +106,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
                                  :class="checklistItems.hasTravelDates ? 'border-green-500 bg-green-500' : 'border-gray-300'">
                                 <svg v-if="checklistItems.hasTravelDates" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -124,7 +118,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
                                  :class="checklistItems.hasValidPax ? 'border-green-500 bg-green-500' : 'border-gray-300'">
                                 <svg v-if="checklistItems.hasValidPax" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -136,7 +130,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
                                  :class="checklistItems.hasCustomerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
                                 <svg v-if="checklistItems.hasCustomerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -148,7 +142,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
                                  :class="checklistItems.hasTravelerDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
                                 <svg v-if="checklistItems.hasTravelerDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -160,7 +154,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <div class="flex h-5 w-5 items-center justify-center rounded border-2" 
+                            <div class="flex h-5 w-5 items-center justify-center rounded border-2"
                                  :class="checklistItems.hasGroupContactDetails ? 'border-green-500 bg-green-500' : 'border-gray-300'">
                                 <svg v-if="checklistItems.hasGroupContactDetails" class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -209,11 +203,11 @@
                 <!-- Terms and Warning -->
                 <div class="mb-6 space-y-4">
                     <div class="text-sm text-gray-600">
-                        By continuing, you acknowledge & agree to our 
-                        <a href="#" class="text-blue-600 hover:underline">Terms of Use</a> & 
+                        By continuing, you acknowledge & agree to our
+                        <a href="#" class="text-blue-600 hover:underline">Terms of Use</a> &
                         <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
                     </div>
-                    
+
                     <div class="rounded-lg bg-blue-50 p-4">
                         <div class="text-sm text-blue-800">
                             Once your info is submitted, it cannot be changed. Please double-check before proceeding.
@@ -227,7 +221,7 @@
                         <span class="text-lg font-semibold text-gray-900">Total Amount</span>
                         <span class="text-2xl font-bold">{{ formatPriceNoDecimals(cartTotal) }}</span>
                     </div>
-                    
+
                     <button
                         @click="proceedToPayment"
                         :disabled="!allGuestInfoComplete || isProcessing"
@@ -235,7 +229,7 @@
                             'w-full rounded-lg px-6 py-4 text-lg font-semibold transition-colors',
                             allGuestInfoComplete && !isProcessing
                                 ? 'bg-orange-600 text-white hover:bg-orange-700'
-                                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                : 'cursor-not-allowed bg-gray-300 text-gray-500',
                         ]"
                     >
                         {{ isProcessing ? 'Processing...' : "I'm ready to pay" }}
@@ -260,9 +254,7 @@
                     <!-- Package Info -->
                     <div class="rounded-lg bg-gray-50 p-4">
                         <h4 class="font-semibold text-gray-900">{{ currentModalItem.title }}</h4>
-                        <p class="text-sm text-gray-600">
-                            {{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package
-                        </p>
+                        <p class="text-sm text-gray-600">{{ currentModalItem.pax === 1 ? 'Solo' : `Group of ${currentModalItem.pax}` }} package</p>
                     </div>
 
                     <!-- Guest Selection -->
@@ -271,7 +263,7 @@
                         <p class="mb-4 text-sm text-gray-600">
                             Please choose at least {{ currentModalItem.pax }} and no more than {{ currentModalItem.pax }} guests for this package.
                         </p>
-                        
+
                         <div class="space-y-4">
                             <!-- Adult -->
                             <div class="flex items-center justify-between rounded-lg border border-gray-200 p-4">
@@ -379,7 +371,7 @@
                                     placeholder="Enter full name"
                                 />
                             </div>
-                            
+
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
                                 <input
@@ -389,7 +381,7 @@
                                     placeholder="Enter email address"
                                 />
                             </div>
-                            
+
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Contact Number</label>
                                 <div class="flex">
@@ -411,9 +403,7 @@
                     <!-- Group Contact Person -->
                     <div>
                         <h4 class="mb-3 font-semibold text-gray-900">Group Contact Person</h4>
-                        <p class="mb-4 text-sm text-gray-600">
-                            Emergency contact or group representative for this booking.
-                        </p>
+                        <p class="mb-4 text-sm text-gray-600">Emergency contact or group representative for this booking.</p>
                         <div class="space-y-4">
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
@@ -424,7 +414,7 @@
                                     placeholder="Enter group contact full name"
                                 />
                             </div>
-                            
+
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
                                 <input
@@ -434,7 +424,7 @@
                                     placeholder="Enter group contact email"
                                 />
                             </div>
-                            
+
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">Contact Number</label>
                                 <div class="flex">
@@ -485,9 +475,7 @@
                             :disabled="!canSaveGuestInfo"
                             :class="[
                                 'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
-                                canSaveGuestInfo
-                                    ? 'bg-blue-600 text-white hover:bg-blue-700'
-                                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                canSaveGuestInfo ? 'bg-blue-600 text-white hover:bg-blue-700' : 'cursor-not-allowed bg-gray-300 text-gray-500',
                             ]"
                         >
                             Save Updates
@@ -500,10 +488,10 @@
 </template>
 
 <script setup lang="ts">
-import { useCart } from '@/composables/useCart';
-import { useToast } from '@/composables/useToast';
 import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
+import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
@@ -532,93 +520,96 @@ const currentModalItem = ref<any>(null);
 const modalGuestCounts = ref({
     adult: 0,
     child: 0,
-    senior: 0
+    senior: 0,
 });
 const modalContactPerson = ref({
     fullName: '',
     email: '',
-    phone: ''
+    phone: '',
 });
 const modalGroupContact = ref({
     fullname: '',
     email: '',
     phone: '',
-    relationship: ''
+    relationship: '',
 });
 
 // Payment processing
 const isProcessing = ref(false);
 
 // Computed properties
-const modalTotalGuests = computed(() => 
-    modalGuestCounts.value.adult + modalGuestCounts.value.child + modalGuestCounts.value.senior
-);
+const modalTotalGuests = computed(() => modalGuestCounts.value.adult + modalGuestCounts.value.child + modalGuestCounts.value.senior);
 
 const guestSelectionError = computed(() => {
     if (!currentModalItem.value) return '';
     const required = currentModalItem.value.pax;
     const total = modalTotalGuests.value;
-    
+
     if (total < required) return `Please select ${required} guests for this package.`;
     if (total > required) return `Maximum ${required} guests allowed for this package.`;
     return '';
 });
 
 const canSaveGuestInfo = computed(() => {
-    return modalTotalGuests.value === currentModalItem.value?.pax &&
-           modalContactPerson.value.fullName.trim() &&
-           modalContactPerson.value.email.trim() &&
-           modalContactPerson.value.phone.trim() &&
-           modalGroupContact.value.fullname.trim() &&
-           modalGroupContact.value.email.trim() &&
-           modalGroupContact.value.phone.trim() &&
-           modalGroupContact.value.relationship.trim();
+    return (
+        modalTotalGuests.value === currentModalItem.value?.pax &&
+        modalContactPerson.value.fullName.trim() &&
+        modalContactPerson.value.email.trim() &&
+        modalContactPerson.value.phone.trim() &&
+        modalGroupContact.value.fullname.trim() &&
+        modalGroupContact.value.email.trim() &&
+        modalGroupContact.value.phone.trim() &&
+        modalGroupContact.value.relationship.trim()
+    );
 });
 
 const allGuestInfoComplete = computed(() => {
-    return cartItems.value.every(item => getGuestInfo(item) !== null);
+    return cartItems.value.every((item) => getGuestInfo(item) !== null);
 });
 
 // Batch booking validation
-const checklistItems = computed(() => {
-    return {
-        hasSelectedPackages: cartItems.value.length > 0,
-        hasTravelDates: cartItems.value.every(item => item.date && item.date.trim() !== ''),
-        hasValidPax: cartItems.value.every(item => item.pax && item.pax > 0),
-        hasCustomerDetails: cartItems.value.every(item => {
-            const guestInfo = getGuestInfo(item);
-            return guestInfo && guestInfo.contactPerson.fullName && guestInfo.contactPerson.email && guestInfo.contactPerson.phone;
-        }),
-        hasTravelerDetails: cartItems.value.every(item => {
-            const guestInfo = getGuestInfo(item);
-            return guestInfo && guestInfo.totalGuests > 0;
-        }),
-        hasGroupContactDetails: cartItems.value.every(item => {
-            const guestInfo = getGuestInfo(item);
-            return guestInfo && guestInfo.groupContact && 
-                   guestInfo.groupContact.fullname && 
-                   guestInfo.groupContact.email && 
-                   guestInfo.groupContact.phone && 
-                   guestInfo.groupContact.relationship;
-        })
-    };
-});
+// const checklistItems = computed(() => {
+//     return {
+//         hasSelectedPackages: cartItems.value.length > 0,
+//         hasTravelDates: cartItems.value.every((item) => item.date && item.date.trim() !== ''),
+//         hasValidPax: cartItems.value.every((item) => item.pax && item.pax > 0),
+//         hasCustomerDetails: cartItems.value.every((item) => {
+//             const guestInfo = getGuestInfo(item);
+//             return guestInfo && guestInfo.contactPerson.fullName && guestInfo.contactPerson.email && guestInfo.contactPerson.phone;
+//         }),
+//         hasTravelerDetails: cartItems.value.every((item) => {
+//             const guestInfo = getGuestInfo(item);
+//             return guestInfo && guestInfo.totalGuests > 0;
+//         }),
+//         hasGroupContactDetails: cartItems.value.every((item) => {
+//             const guestInfo = getGuestInfo(item);
+//             return (
+//                 guestInfo &&
+//                 guestInfo.groupContact &&
+//                 guestInfo.groupContact.fullname &&
+//                 guestInfo.groupContact.email &&
+//                 guestInfo.groupContact.phone &&
+//                 guestInfo.groupContact.relationship
+//             );
+//         }),
+//     };
+// });
 
-const totalPeople = computed(() => {
-    return cartItems.value.reduce((total, item) => {
-        const guestInfo = getGuestInfo(item);
-        return total + (guestInfo ? guestInfo.totalGuests : 0);
-    }, 0);
-});
+// const totalPeople = computed(() => {
+//     return cartItems.value.reduce((total, item) => {
+//         const guestInfo = getGuestInfo(item);
+//         return total + (guestInfo ? guestInfo.totalGuests : 0);
+//     }, 0);
+// });
 
-const allChecklistItemsValid = computed(() => {
-    return checklistItems.value.hasSelectedPackages && 
-           checklistItems.value.hasTravelDates && 
-           checklistItems.value.hasValidPax &&
-           checklistItems.value.hasCustomerDetails &&
-           checklistItems.value.hasTravelerDetails &&
-           checklistItems.value.hasGroupContactDetails;
-});
+// const allChecklistItemsValid = computed(() => {
+//     return checklistItems.value.hasSelectedPackages &&
+//            checklistItems.value.hasTravelDates &&
+//            checklistItems.value.hasValidPax &&
+//            checklistItems.value.hasCustomerDetails &&
+//            checklistItems.value.hasTravelerDetails &&
+//            checklistItems.value.hasGroupContactDetails;
+// });
 
 // Helper functions
 function formatDate(dateStr?: string) {
@@ -642,20 +633,22 @@ function getGuestInfo(item: any) {
 // Modal functions
 function openGuestModal(item: any) {
     currentModalItem.value = item;
-    
+
     // Load existing guest info if available
     const existingInfo = getGuestInfo(item);
     if (existingInfo) {
         modalGuestCounts.value = { ...existingInfo.guestCounts };
         modalContactPerson.value = { ...existingInfo.contactPerson };
-        modalGroupContact.value = existingInfo.groupContact ? { ...existingInfo.groupContact } : { fullname: '', email: '', phone: '', relationship: '' };
+        modalGroupContact.value = existingInfo.groupContact
+            ? { ...existingInfo.groupContact }
+            : { fullname: '', email: '', phone: '', relationship: '' };
     } else {
         // Reset to defaults
         modalGuestCounts.value = { adult: 0, child: 0, senior: 0 };
         modalContactPerson.value = { fullName: '', email: '', phone: '' };
         modalGroupContact.value = { fullname: '', email: '', phone: '', relationship: '' };
     }
-    
+
     isGuestModalOpen.value = true;
 }
 
@@ -678,64 +671,64 @@ function decrementGuest(type: 'adult' | 'child' | 'senior') {
 
 function saveGuestInfo() {
     if (!canSaveGuestInfo.value || !currentModalItem.value) return;
-    
+
     const itemKey = getItemKey(currentModalItem.value);
     guestInformation.value[itemKey] = {
         guestCounts: { ...modalGuestCounts.value },
         contactPerson: { ...modalContactPerson.value },
         groupContact: { ...modalGroupContact.value },
-        totalGuests: modalTotalGuests.value
+        totalGuests: modalTotalGuests.value,
     };
-    
+
     closeGuestModal();
 }
 
 // Payment processing
 async function proceedToPayment() {
     if (!allGuestInfoComplete.value || isProcessing.value) return;
-    
+
     isProcessing.value = true;
-    
+
     try {
         // Prepare booking data to match API format
         const bookingData = {
-            bookings: cartItems.value.map(item => {
+            bookings: cartItems.value.map((item) => {
                 const guestInfo = getGuestInfo(item);
                 const totalPeople = guestInfo.guestCounts.adult + guestInfo.guestCounts.child + guestInfo.guestCounts.senior;
-                
+
                 // Create travelers array based on guest counts
                 const travelers = [];
-                
+
                 // Add adults
                 for (let i = 0; i < guestInfo.guestCounts.adult; i++) {
                     travelers.push({
                         name: `Adult ${i + 1}`,
                         age: 25, // Default adult age
-                        gender: "adult"
+                        gender: 'adult',
                     });
                 }
-                
+
                 // Add children
                 for (let i = 0; i < guestInfo.guestCounts.child; i++) {
                     travelers.push({
                         name: `Child ${i + 1}`,
                         age: 8, // Default child age
-                        gender: "child"
+                        gender: 'child',
                     });
                 }
-                
+
                 // Add seniors
                 for (let i = 0; i < guestInfo.guestCounts.senior; i++) {
                     travelers.push({
                         name: `Senior ${i + 1}`,
                         age: 65, // Default senior age
-                        gender: "senior"
+                        gender: 'senior',
                     });
                 }
-                
+
                 return {
-                    booking_type: "tour_package",
-                    bookable_type: "tour_package",
+                    booking_type: 'tour_package',
+                    bookable_type: 'tour_package',
                     bookable_id: parseInt(item.id),
                     number_of_people: totalPeople,
                     travel_date: item.date,
@@ -743,61 +736,61 @@ async function proceedToPayment() {
                     customer_details: {
                         name: guestInfo.contactPerson.fullName,
                         phone: `+63${guestInfo.contactPerson.phone}`,
-                        travelers: travelers
+                        travelers: travelers,
                     },
                     group_contact_person: {
                         fullname: guestInfo.groupContact.fullname,
                         email: guestInfo.groupContact.email,
                         phone: `+63${guestInfo.groupContact.phone}`,
-                        relationship: guestInfo.groupContact.relationship
-                    }
+                        relationship: guestInfo.groupContact.relationship,
+                    },
                 };
-            })
+            }),
         };
-        
+
         // Create batch booking
         console.log('Sending booking data:', bookingData);
         const batchResponse = await axios.post(`${API_BASE}/batch-bookings`, bookingData);
-        
+
         console.log('Full batch response:', batchResponse);
         console.log('Batch booking response data:', batchResponse.data);
-        
+
         // Try multiple possible paths for batch reference
-        const batchReference = batchResponse.data.data?.batch_reference || 
-                              batchResponse.data.batch_reference ||
-                              batchResponse.data.reference ||
-                              batchResponse.data.data?.reference;
-        
+        const batchReference =
+            batchResponse.data.data?.batch_reference ||
+            batchResponse.data.batch_reference ||
+            batchResponse.data.reference ||
+            batchResponse.data.data?.reference;
+
         console.log('Extracted batch reference:', batchReference);
-        
+
         if (!batchReference) {
             throw new Error('Batch reference not found in API response');
         }
-        
+
         showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
-        
+
         // Get payment URL
         const paymentResponse = await axios.post(`${API_BASE}/batch-bookings/${batchReference}/payment-url`, {
-            payment_method: 'online'
+            payment_method: 'online',
         });
-        
+
         console.log('Payment URL response:', paymentResponse.data);
-        
+
         const paymentUrl = paymentResponse.data.data?.payment_url || paymentResponse.data.payment_url;
         console.log('Payment URL:', paymentUrl);
-        
+
         if (!paymentUrl) {
             throw new Error('Payment URL not found in API response');
         }
-        
+
         // Redirect to payment
         setTimeout(() => {
             window.location.href = paymentUrl;
         }, 1500); // Give time for toast to show
-        
     } catch (error: any) {
         console.error('Payment processing error:', error);
-        
+
         // Show appropriate error message based on response
         if (error.response?.status === 422) {
             showError('Please check your booking details and try again.', 'Validation Error');
@@ -833,7 +826,7 @@ const fetchUser = async () => {
 
 onMounted(() => {
     fetchUser();
-    
+
     // Redirect if cart is empty
     if (cartItems.value.length === 0) {
         router.visit('/');
