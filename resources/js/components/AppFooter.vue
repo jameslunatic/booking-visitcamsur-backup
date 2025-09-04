@@ -15,17 +15,17 @@ import { Link } from '@inertiajs/vue3';
                         <div class="text-center sm:text-left">
                             <div class="mb-2 md:mb-1 font-semibold">About</div>
                             <ul>
-                                <div class="mb-1"><Link :href="route('privacy')"><p class="hover:text-blue-600 transition-colors">Privacy Policy</p></Link></div>
-                                <div class="mb-1"><Link :href="route('terms')"><p class="hover:text-blue-600 transition-colors">Terms of Use</p></Link></div>
+                                <div class="mb-1"><Link :href="route('privacy')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Privacy Policy</p></Link></div>
+                                <div class="mb-1"><Link :href="route('terms')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Terms of Use</p></Link></div>
                             </ul>
                         </div>
                         <div class="text-center sm:text-left">
                             <div class="mb-2 md:mb-1 font-semibold">Support</div>
                             <ul class="space-y-1">
-                                <div class="mb-1"><Link :href="route('help')"><p class="hover:text-blue-600 transition-colors">Help Center</p></Link></div>
-                                <div class="mb-1"><Link :href="route('contact')"><p class="hover:text-blue-600 transition-colors">Contact Us</p></Link></div>
-                                <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-blue-600 transition-colors">Chat with us</p></Link></div>
-                                <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-blue-600 transition-colors">Setting</p></Link></div>
+                                <div class="mb-1"><Link :href="route('help')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Help Center</p></Link></div>
+                                <div class="mb-1"><Link :href="route('contact')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Contact Us</p></Link></div>
+                                <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Chat with us</p></Link></div>
+                                <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Setting</p></Link></div>
                             </ul>
                         </div>
                     </div>
@@ -33,19 +33,19 @@ import { Link } from '@inertiajs/vue3';
                         <div class="mb-2 md:mb-1 font-semibold">Social Media</div>
                         <div class="mt-2 md:mt-1 flex gap-2 justify-center sm:justify-start">
                             <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/VisitCamsur/" aria-label="Facebook" class="hover:opacity-80 transition-opacity">
-                                <img src="/images/FB.svg" alt="Facebook" class="h-6 w-6 md:h-7 md:w-7" />
+                                <img src="/images/fbNew.svg" alt="Facebook" class="h-6 w-6 md:h-7 md:w-7" />
                             </a>
                             <a href="https://x.com/visitcamsur" target="_blank" rel="noopener noreferrer"  aria-label="X" class="hover:opacity-80 transition-opacity">
-                                <img src="/images/X Twitter.svg" alt="X" class="h-6 w-6 md:h-7 md:w-7" />
+                                <img src="/images/XNew.svg" alt="X" class="h-6 w-6 md:h-7 md:w-7" />
                             </a>
                             <a href="https://www.instagram.com/visitcamsur/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:opacity-80 transition-opacity">
-                                <img src="/images/Insta.svg" alt="Instagram" class="h-6 w-6 md:h-7 md:w-7" />
+                                <img src="/images/instaNew.svg" alt="Instagram" class="h-6 w-6 md:h-7 md:w-7" />
                             </a>
                             <a href="https://www.youtube.com/@VisitCamSurPH" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="hover:opacity-80 transition-opacity">
-                                <img src="/images/play youtube.svg" alt="YouTube" class="h-6 w-6 md:h-7 md:w-7" />
+                                <img src="/images/ytNew.svg" alt="YouTube" class="h-6 w-6 md:h-7 md:w-7" />
                             </a>
                             <a href="https://www.tiktok.com/@visitcamsurph" target="_blank" rel="noopener noreferrer" aria-label="Tiktok" class="hover:opacity-80 transition-opacity">
-                                <img src="/images/Tiktok.svg" alt="Tiktok" class="h-6 w-6 md:h-7 md:w-7" />
+                                <img src="/images/tiktokNew.svg" alt="Tiktok" class="h-6 w-6 md:h-7 md:w-7" />
                             </a>
                         </div>
                     </div>
