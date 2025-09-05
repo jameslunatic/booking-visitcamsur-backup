@@ -438,7 +438,7 @@
                                     "
                                 />
                                 <!-- Social counters: likes, comments, shares -->
-                                <div
+                                <!-- <div
                                     class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                                 >
                                     <span
@@ -466,7 +466,7 @@
                                         <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.share_count ?? 0 }}
                                     </span>
-                                </div>
+                                </div> -->
                                 <template
                                     v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
                                 >
@@ -485,13 +485,13 @@
                                 <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                                 <!-- Rating and booked -->
                                 <div class="mb-3 flex items-center gap-2 text-xs">
-                                    <span :class="['flex items-center gap-1', isZeroRating(pkg.average_rating) ? 'text-black' : 'text-yellow-500']">
+                                    <!-- <span :class="['flex items-center gap-1', isZeroRating(pkg.average_rating) ? 'text-black' : 'text-yellow-500']">
                                         <img src="/images/star.svg" alt="Vector" class="h-3 w-3" />
 
                                         <span class="font-bold text-amber-500">{{ formatRating(pkg.average_rating) }}</span>
                                         <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
                                     </span>
-                                    <span class="text-gray-400">•</span>
+                                    <span class="text-gray-400">•</span> -->
                                     <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                                 </div>
                                 <!-- Price and promo tag badge -->

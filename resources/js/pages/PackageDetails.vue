@@ -31,26 +31,26 @@
                             <LocationIcon class="h-4 w-4 shrink-0 text-[var(--color-skyblue)] md:h-5 md:w-5" />
                             <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                         </div>
-                        <div
+                        <!-- <div
                             class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
                             @click="toggleLike(pkg.id, $event)"
                             :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
                         >
                             <HeartIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" :class="{ 'filter-red': isLiked(pkg.id) }" />
                             <span class="text-xs md:text-sm">{{ pkg.likes_count ?? 0 }}</span>
-                        </div>
+                        </div> -->
                         <!-- <div class="flex items-center gap-1">
                             <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
                             <span class="text-xs md:text-sm">1.1k</span>
                         </div> -->
-                        <div
+                        <!-- <div
                             class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
                             @click="incrementShare(pkg.id, $event)"
                             :class="{ 'opacity-50': sharingPackages.has(pkg.id) }"
                         >
                             <ShareIcon class="h-4 w-4 shrink-0 md:h-4 md:w-4" />
                             <span class="text-xs md:text-sm">{{ pkg.share_count ?? 0 }}</span>
-                        </div>
+                        </div> -->
                     </div>
                     <!-- Image Gallery -->
                     <div class="mb-6 flex flex-col gap-3 md:flex-row md:gap-4">

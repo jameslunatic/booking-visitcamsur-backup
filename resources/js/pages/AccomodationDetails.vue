@@ -39,7 +39,7 @@
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
                         <span class="text-xs text-gray-600 md:text-sm">Camarines Sur Watersports Complex</span>
                     </div>
-                    <div
+                    <!-- <div
                         class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
                         @click="toggleLike(pkg.id, $event)"
                         :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
@@ -61,7 +61,7 @@
                     >
                         <ShareIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">{{ pkg.share_count ?? 0 }}</span>
-                    </div>
+                    </div> -->
                 </div>
                 <!-- Image Gallery -->
                 <div>

@@ -25,7 +25,7 @@
                         <LocationIcon class="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
                         <span class="text-xs md:text-sm text-gray-600">{{ pkg.address }}</span>
                     </div>
-                    <div class="flex items-center gap-1">
+                    <!-- <div class="flex items-center gap-1">
                         <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">6.5k</span>
                     </div>
@@ -36,7 +36,7 @@
                     <div class="flex items-center gap-1">
                         <ShareIcon class="h-4 w-4 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">974</span>
-                    </div>
+                    </div> -->
                 </div>
 
                 <!-- Image Gallery (3 images: 1 large left, 2 stacked right) -->
