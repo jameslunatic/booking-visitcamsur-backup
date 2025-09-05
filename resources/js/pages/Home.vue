@@ -99,7 +99,7 @@
 
         <!-- New Static Banner Section -->
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:gap-4 md:gap-6">
+            <div class="flex flex-col md:flex-row sm:gap-4 gap-4 md:gap-6">
                 <!-- Main Banner -->
                 <div class="flex-1">
                     <div class="relative shrink-0 overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
@@ -118,7 +118,7 @@
                 </div>
 
                 <!-- Side Cards -->
-                <div class="md:flex md:w-64 md:flex-col md:gap-5" style="aspect-ratio: 16/9">
+                <div class="flex md:w-64 justify-evenly max-h-48 min-w-64 md:max-h-full flex-1 md:flex-0 gap-5 md:flex-col" style="aspect-ratio: 16/9">
                     <!-- Loading State -->
                     <div v-if="loadingWinterPackages" class="flex flex-1 items-center justify-center">
                         <div class="text-sm text-gray-500">Loading winter packages...</div>
@@ -137,8 +137,8 @@
                             :href="route('accomodations.show', pkg.id)"
                             :data="{ fallback: pkg }"
                             :class="[
-                                'flex flex-1 cursor-pointer flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg',
-                                index === 0 ? 'mb-3' : '',
+                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
+                                // index === 0 ? 'mb-3' : ''
                             ]"
                         >
                             <div>
@@ -147,7 +147,8 @@
                                         <h3 class="text-sm font-semibold text-gray-800">{{ pkg.title }}</h3>
                                         <p class="mt-1 text-xs text-gray-500">{{ pkg.duration_text }}</p>
                                     </div>
-                                    <div class="flex items-center gap-1">
+                                    <!-- TODO: handle this like button -->
+                                    <!-- <div class="flex items-center gap-1">
                                         <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 fill-rule="evenodd"
@@ -155,7 +156,7 @@
                                                 clip-rule="evenodd"
                                             />
                                         </svg>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="mb-2 flex items-center gap-1">
                                     <span
