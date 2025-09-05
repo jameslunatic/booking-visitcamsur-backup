@@ -24,8 +24,8 @@ import { Link } from '@inertiajs/vue3';
                             <ul class="space-y-1">
                                 <div class="mb-1"><Link :href="route('help')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Help Center</p></Link></div>
                                 <div class="mb-1"><Link :href="route('contact')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Contact Us</p></Link></div>
-                                <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Chat with us</p></Link></div>
-                                <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Setting</p></Link></div>
+                                <!-- <div class="mb-1"><Link :href="route('chat')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Chat with us</p></Link></div>
+                                <div class="mb-1"><Link :href="route('setting')"><p class="hover:text-[var(--color-skyblue)] transition-colors">Setting</p></Link></div> -->
                             </ul>
                         </div>
                     </div>
