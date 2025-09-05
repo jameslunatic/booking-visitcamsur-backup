@@ -6,9 +6,9 @@
         <h2 class="vc-modal-card-title">Booking Summary</h2>
       </header>
       <section class="vc-modal-card-body">
-        <img v-if="paymentLogo" :src="paymentLogo" alt="Payment Logo" class="vc-payment-logo" @error="onImageError" />
+        <!-- <img v-if="paymentLogo" :src="paymentLogo" alt="Payment Logo" class="vc-payment-logo" @error="onImageError" />
         <h3 class="vc-payment-name">{{ paymentMethod?.name || 'Selected Payment' }}</h3>
-        <p class="vc-payment-desc" v-if="paymentMethod?.description">{{ paymentMethod?.description }}</p>
+        <p class="vc-payment-desc" v-if="paymentMethod?.description">{{ paymentMethod?.description }}</p> -->
 
         <div class="vc-payment-details bg-gray-50 rounded-lg p-4 border border-dashed border-gray-300">
           <div class="flex flex-col gap-2 text-sm text-gray-700">
