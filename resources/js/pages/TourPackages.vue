@@ -6,7 +6,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, ref, shallowRef } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 defineOptions({
     name: 'TourPackages',
@@ -289,9 +289,9 @@ async function fetchUserLikedPackages() {
     try {
         const response = await axios.get(`${API_BASE}/likes/user/`, {
             headers: {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/json'
-            }
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && response.data.success && Array.isArray(response.data.data)) {
@@ -390,33 +390,36 @@ async function toggleLike(packageId: number, event: Event) {
     likingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/likes/toggle`, {
-            type: 'tour_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/likes/toggle`,
+            {
+                type: 'tour_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Toggle the liked state
         if (likedPackages.value.has(packageId)) {
             likedPackages.value.delete(packageId);
             // Update the like count in the packages array
-            const pkg = packages.value.find(p => p.id === packageId);
+            const pkg = packages.value.find((p) => p.id === packageId);
             if (pkg) {
                 pkg.likes_count = Math.max(0, (pkg.likes_count || 0) - 1);
             }
         } else {
             likedPackages.value.add(packageId);
             // Update the like count in the packages array
-            const pkg = packages.value.find(p => p.id === packageId);
+            const pkg = packages.value.find((p) => p.id === packageId);
             if (pkg) {
                 pkg.likes_count = (pkg.likes_count || 0) + 1;
             }
         }
-
     } catch (error) {
         console.error('Error toggling like:', error);
         alert('Failed to update like. Please try again.');
@@ -661,31 +664,31 @@ onMounted(() => {
                                     }
                                 "
                             />
-                            <!-- <div
+                            <div
                                 class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                             >
                                 <span
-                                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
-                                        @click="toggleLike(pkg.id, $event)"
-                                        :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
-                                    >
-                                        <img
-                                            :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
-                                            alt="Vector"
-                                            class="h-3 w-3"
-                                            :class="{ 'filter-red': isLiked(pkg.id) }"
-                                        />
-                                        {{ pkg.likes_count ?? 0 }}
+                                    class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
+                                    @click="toggleLike(pkg.id, $event)"
+                                    :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                                >
+                                    <img
+                                        :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
+                                        alt="Vector"
+                                        class="h-3 w-3"
+                                        :class="{ 'filter-red': isLiked(pkg.id) }"
+                                    />
+                                    {{ pkg.likes_count ?? 0 }}
                                 </span>
-                                <span class="flex items-center gap-1">
+                                <!-- <span class="flex items-center gap-1">
                                     <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
                                     {{ pkg.comments_count ?? 0 }}
                                 </span>
                                 <span class="flex items-center gap-1">
                                     <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
                                     {{ pkg.share_count ?? 0 }}
-                                </span>
-                            </div> -->
+                                </span> -->
+                            </div>
                             <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
                                 <div
                                     class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white capitalize"

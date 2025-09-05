@@ -31,14 +31,14 @@
                             <LocationIcon class="h-4 w-4 shrink-0 text-[var(--color-skyblue)] md:h-5 md:w-5" />
                             <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
                         </div>
-                        <!-- <div
+                        <div
                             class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
                             @click="toggleLike(pkg.id, $event)"
                             :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
                         >
                             <HeartIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" :class="{ 'filter-red': isLiked(pkg.id) }" />
                             <span class="text-xs md:text-sm">{{ pkg.likes_count ?? 0 }}</span>
-                        </div> -->
+                        </div>
                         <!-- <div class="flex items-center gap-1">
                             <CommentIcon class="h-4 w-4 md:h-5 md:w-5" />
                             <span class="text-xs md:text-sm">1.1k</span>
@@ -400,7 +400,6 @@ import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
-import ShareIcon from '../components/icons/ShareIcon.vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
@@ -841,15 +840,19 @@ async function incrementShare(packageId: number, event: Event) {
     sharingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/shares/increment`, {
-            type: 'tour_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/shares/increment`,
+            {
+                type: 'tour_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Update the share count in the package
         if (pkg.value) {
@@ -858,7 +861,6 @@ async function incrementShare(packageId: number, event: Event) {
 
         // Show success message
         alert('Package shared successfully!');
-
     } catch (error) {
         console.error('Error incrementing share:', error);
         alert('Failed to share package. Please try again.');

@@ -23,14 +23,14 @@
                 </Card>
                 <!-- Seasonal Title & Description -->
                 <div v-if="pkg.id === 9 || pkg.id === 10">
-                <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
-                <p class="mb-1 text-gray-500">{{ pkg.description }}</p>
+                    <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
+                    <p class="mb-1 text-gray-500">{{ pkg.description }}</p>
                 </div>
 
                 <!-- Default Title and Description -->
                 <div v-else>
-                <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.description }}</h1>
-                <p class="mb-1 text-gray-500">{{ pkg.title }}</p>
+                    <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.description }}</h1>
+                    <p class="mb-1 text-gray-500">{{ pkg.title }}</p>
                 </div>
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
@@ -39,18 +39,15 @@
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
                         <span class="text-xs text-gray-600 md:text-sm">Camarines Sur Watersports Complex</span>
                     </div>
-                    <!-- <div
-                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                    <div
+                        class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
                         @click="toggleLike(pkg.id, $event)"
                         :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
                     >
-                        <HeartIcon
-                            class="h-4 w-4 shrink-0 md:h-5 md:w-5"
-                            :class="{ 'filter-red': isLiked(pkg.id) }"
-                        />
+                        <HeartIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" :class="{ 'filter-red': isLiked(pkg.id) }" />
                         <span class="text-xs md:text-sm">{{ pkg.likes_count ?? 0 }}</span>
                     </div>
-                    <div class="flex items-center gap-1">
+                    <!--<div class="flex items-center gap-1">
                         <CommentIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">{{ pkg.comments_count ?? 0 }}</span>
                     </div>
@@ -142,7 +139,7 @@
                             <button
                                 @click="addComment"
                                 :disabled="!commentInput?.trim() || isCommenting"
-                                class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:bg-gray-300 disabled:cursor-not-allowed"
+                                class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
                             >
                                 {{ isCommenting ? 'Posting...' : 'Post' }}
                             </button>
@@ -156,13 +153,9 @@
                             No comments yet. Be the first to share your thoughts!
                         </div>
                         <div v-else class="space-y-3">
-                            <div
-                                v-for="comment in comments"
-                                :key="comment.id"
-                                class="rounded-lg border border-gray-100 bg-gray-50 p-3"
-                            >
+                            <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-gray-100 bg-gray-50 p-3">
                                 <div class="mb-2 flex items-center gap-2">
-                                    <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-semibold">
+                                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-semibold text-white">
                                         {{ comment.user?.name?.charAt(0)?.toUpperCase() || 'U' }}
                                     </div>
                                     <div>
@@ -217,10 +210,8 @@ import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
-import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
-import ShareIcon from '../components/icons/ShareIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
 // import CardDescription from '@/components/ui/card/CardDescription.vue';
 
@@ -423,15 +414,19 @@ async function toggleLike(packageId: number, event: Event) {
     likingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/likes/toggle`, {
-            type: 'accommodation_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/likes/toggle`,
+            {
+                type: 'accommodation_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Toggle the liked state
         if (likedPackages.value.has(packageId)) {
@@ -447,7 +442,6 @@ async function toggleLike(packageId: number, event: Event) {
                 pkg.value.likes_count = (pkg.value.likes_count || 0) + 1;
             }
         }
-
     } catch (error) {
         console.error('Error toggling like:', error);
         alert('Failed to update like. Please try again.');
@@ -468,9 +462,9 @@ async function fetchUserLikedPackages() {
     try {
         const response = await axios.get(`${API_BASE}/likes/user/`, {
             headers: {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/json'
-            }
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && response.data.success && Array.isArray(response.data.data)) {
@@ -505,16 +499,20 @@ async function addComment() {
     isCommenting.value = true;
 
     try {
-        await axios.post(`${API_BASE}/comments`, {
-            type: 'accommodation_package',
-            id: pkg.value.id,
-            content: comment
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/comments`,
+            {
+                type: 'accommodation_package',
+                id: pkg.value.id,
+                content: comment,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Clear the input
         commentInput.value = '';
@@ -528,7 +526,6 @@ async function addComment() {
         await fetchComments();
 
         alert('Comment added successfully!');
-
     } catch (error) {
         console.error('Error adding comment:', error);
         alert('Failed to add comment. Please try again.');
@@ -545,8 +542,8 @@ async function fetchComments() {
     try {
         const response = await axios.get(`${API_BASE}/comments/accommodation_package/${pkg.value.id}`, {
             headers: {
-                'Accept': 'application/json'
-            }
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && Array.isArray(response.data)) {
@@ -569,7 +566,7 @@ function formatDate(dateString: string) {
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
     });
 }
 
@@ -590,15 +587,19 @@ async function incrementShare(packageId: number, event: Event) {
     sharingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/shares/increment`, {
-            type: 'accommodation_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/shares/increment`,
+            {
+                type: 'accommodation_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Update the share count in the package
         if (pkg.value) {
@@ -607,7 +608,6 @@ async function incrementShare(packageId: number, event: Event) {
 
         // Show success message
         alert('Package shared successfully!');
-
     } catch (error) {
         console.error('Error incrementing share:', error);
         alert('Failed to share package. Please try again.');

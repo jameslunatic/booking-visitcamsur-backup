@@ -99,10 +99,10 @@
 
         <!-- New Static Banner Section -->
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="flex flex-col sm:flex-row sm:gap-4 gap-4 md:gap-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:gap-4 md:gap-6">
                 <!-- Main Banner -->
                 <div class="flex-1">
-                    <div class="relative overflow-hidden rounded-xl md:rounded-2xl shrink-0" style="aspect-ratio: 16/9">
+                    <div class="relative shrink-0 overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
                         <img
                             src="/images/banner.png"
                             alt="Winter Package Wakeboarding 2025-2026"
@@ -137,8 +137,8 @@
                             :href="route('accomodations.show', pkg.id)"
                             :data="{ fallback: pkg }"
                             :class="[
-                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
-                                index === 0 ? 'mb-3' : ''
+                                'flex flex-1 cursor-pointer flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg',
+                                index === 0 ? 'mb-3' : '',
                             ]"
                         >
                             <div>
@@ -163,7 +163,7 @@
                                         class="rounded-full px-2 py-1 text-xs font-medium"
                                         :style="{
                                             backgroundColor: pkg.seasonal_tags[0].color + '20',
-                                            color: pkg.seasonal_tags[0].color
+                                            color: pkg.seasonal_tags[0].color,
                                         }"
                                     >
                                         {{ pkg.seasonal_tags[0].name }}
@@ -265,7 +265,12 @@
                         </svg>
                     </button>
                     <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
-                        <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-[300px] flex-shrink-0 p-2">
+                        <Link
+                            v-for="item in accomodation"
+                            :key="item.id"
+                            :href="route('accomodations.show', item.id)"
+                            class="w-[300px] flex-shrink-0 p-2"
+                        >
                             <Card class="flex h-full w-full flex-col border-none bg-white transition-shadow hover:shadow-lg">
                                 <div class="h-45 w-full rounded-t-xl bg-gray-500">
                                     <div class="relative mx-3 h-full w-full overflow-hidden rounded-t-xl">
@@ -438,11 +443,11 @@
                                     "
                                 />
                                 <!-- Social counters: likes, comments, shares -->
-                                <!-- <div
+                                <div
                                     class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                                 >
                                     <span
-                                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                                        class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
                                         @click="toggleLike(pkg.id, $event)"
                                         :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
                                     >
@@ -454,7 +459,7 @@
                                         />
                                         {{ pkg.likes_count ?? 0 }}
                                     </span>
-                                    <span class="flex items-center gap-1">
+                                    <!--<span class="flex items-center gap-1">
                                         <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.comments_count ?? 0 }}
                                     </span>
@@ -465,8 +470,8 @@
                                     >
                                         <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.share_count ?? 0 }}
-                                    </span>
-                                </div> -->
+                                    </span>-->
+                                </div>
                                 <template
                                     v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
                                 >
@@ -954,33 +959,36 @@ async function toggleLike(packageId: number, event: Event) {
     likingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/likes/toggle`, {
-            type: 'tour_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/likes/toggle`,
+            {
+                type: 'tour_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Toggle the liked state
         if (likedPackages.value.has(packageId)) {
             likedPackages.value.delete(packageId);
             // Update the like count in the packages array
-            const pkg = packages.value.find(p => p.id === packageId);
+            const pkg = packages.value.find((p) => p.id === packageId);
             if (pkg) {
                 pkg.likes_count = Math.max(0, (pkg.likes_count || 0) - 1);
             }
         } else {
             likedPackages.value.add(packageId);
             // Update the like count in the packages array
-            const pkg = packages.value.find(p => p.id === packageId);
+            const pkg = packages.value.find((p) => p.id === packageId);
             if (pkg) {
                 pkg.likes_count = (pkg.likes_count || 0) + 1;
             }
         }
-
     } catch (error) {
         console.error('Error toggling like:', error);
         alert('Failed to update like. Please try again.');
@@ -1001,9 +1009,9 @@ async function fetchUserLikedPackages() {
     try {
         const response = await axios.get(`${API_BASE}/likes/user/`, {
             headers: {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/json'
-            }
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && response.data.success && Array.isArray(response.data.data)) {
@@ -1039,25 +1047,28 @@ async function incrementShare(packageId: number, event: Event) {
     sharingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/shares/increment`, {
-            type: 'tour_package',
-            id: packageId
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/shares/increment`,
+            {
+                type: 'tour_package',
+                id: packageId,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Update the share count in the packages array
-        const pkg = packages.value.find(p => p.id === packageId);
+        const pkg = packages.value.find((p) => p.id === packageId);
         if (pkg) {
             pkg.share_count = (pkg.share_count || 0) + 1;
         }
 
         // Show success message
         alert('Package shared successfully!');
-
     } catch (error) {
         console.error('Error incrementing share:', error);
         alert('Failed to share package. Please try again.');
@@ -1074,8 +1085,8 @@ async function fetchWinterPackages() {
     try {
         const response = await axios.get(`${API_BASE}/accommodation-packages?seasonal=winter-package`, {
             headers: {
-                'Accept': 'application/json'
-            }
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && Array.isArray(response.data.data)) {
