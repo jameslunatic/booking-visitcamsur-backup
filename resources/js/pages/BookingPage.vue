@@ -489,51 +489,39 @@
 
                         <!-- Mode of Payment -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payment</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payments</h2>
                             <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
-                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'gcash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                    @click="selectPaymentMethod('gcash')">
+                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_Gcash.png" alt="GCash"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'union_bank' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                    @click="selectPaymentMethod('union_bank')">
+                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_UB.png" alt="union_bank"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'credit_card' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                    @click="selectPaymentMethod('credit_card')">
+                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_VISAMS.png" alt="credit_card"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'cash' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                    @click="selectPaymentMethod('cash')">
+                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_cash.png" alt="cash"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'bank_transfer' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                    @click="selectPaymentMethod('bank_transfer')">
+                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex cursor-pointer items-center justify-center rounded-lg border p-3 transition-colors md:p-4"
-                                    :class="selectedPaymentMethodCode === 'paymaya' ? 'border-[var(--color-skyblue)] ring-2 ring-[var(--color-skyblue)]' : 'border-gray-200 hover:border-[var(--color-skyblue)]'"
-                                    @click="selectPaymentMethod('paymaya')">
+                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_maya.png" alt="paymaya"
                                             class="h-12 object-contain md:h-16" />
@@ -1016,12 +1004,12 @@ async function proceedToPayment() {
         return;
     }
 
-    if (!selectedPaymentMethodCode.value) {
-        alert('Please select a payment method');
-        return;
-    }
+    // if (!selectedPaymentMethodCode.value) {
+    //     alert('Please select a payment method');
+    //     return;
+    // }
 
-    await getPaymentMethodDetails(selectedPaymentMethodCode.value);
+    // await getPaymentMethodDetails(selectedPaymentMethodCode.value);
 
     // Just show the modal - booking will be created in Payment.vue
     showModal.value = true;
