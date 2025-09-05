@@ -207,7 +207,7 @@ onUnmounted(() => {
                 <!-- Search -->
                 <div class="relative ml-4 flex items-center">
                     <!-- Search Input (desktop only) -->
-                    <div class="relative hidden w-60 lg:block">
+                    <div class="relative hidden w-60 lg:block md:flex">
                         <input
                             v-model="searchQuery"
                             @keyup.enter="handleSearch"
@@ -228,9 +228,9 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Search Icon (mobile / tablet) -->
-                    <button
+                    <!-- <button
                         @click="handleSearch"
-                        class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 focus:ring-2 focus:ring-blue-400 focus:outline-none md:flex lg:hidden"
+                        class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 focus:ring-2 focus:ring-blue-400 focus:outline-none lg:flex"
                     >
                         <svg class="h-5 w-5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path
@@ -239,7 +239,7 @@ onUnmounted(() => {
                                 d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
                             />
                         </svg>
-                    </button>
+                    </button> -->
 
                     <!-- Suggestions Dropdown -->
                     <div
@@ -266,16 +266,20 @@ onUnmounted(() => {
             <!-- Navigation + Cart (pushed to right) -->
             <nav class="ml-auto flex items-center gap-6 font-medium text-black">
                 <!-- Menu Links -->
-                <div class="hidden items-center gap-6 md:flex">
-                    <Link :href="route('winter-packages')" class="hover:text-gray-700">Winter Packages</Link>
-                    <Link :href="route('tour-package')" class="hover:text-gray-700">Tour Packages</Link>
-                    <Link :href="route('accomodations')" class="hover:text-gray-700">Accommodation Packages</Link>
-                    <!-- <a href="/tour-package" class="hover:text-gray-700">Tour Packages</a>
-                    <a href="/accomodations" class="hover:text-gray-700">Accommodation Packages</a> -->
-                </div>
+                    <div class="hidden items-center gap-6 lg:flex">
+                        <Link :href="route('winter-packages')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                            Winter Packages
+                        </Link>
+                        <Link :href="route('tour-package')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                            Tour Packages
+                        </Link>
+                        <Link :href="route('accomodations')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                            Accommodation Packages
+                        </Link>
+                    </div>                                                                  
 
                 <!-- Authenticated User -->
-                <div v-if="props.user" class="hidden items-center gap-4 md:flex">
+                <div v-if="props.user" class="hidden items-center gap-4 lg:flex">
                     <!-- Avatar dropdown -->
                     <DropdownMenu>
                         <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-blue-100">
@@ -305,7 +309,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Guest User -->
-                <div v-else class="hidden items-center gap-4 md:flex">
+                <div v-else class="hidden items-center gap-4 lg:flex">
                     <a href="/register" class="hover:text-gray-700">Sign Up</a>
                     <a href="/login" class="hover:text-gray-700">Login</a>
                 </div>
@@ -389,7 +393,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button @click="toggleMobileMenu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 md:hidden">
+                <button @click="toggleMobileMenu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden">
                     <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -399,9 +403,9 @@ onUnmounted(() => {
         </div>
 
         <!-- Mobile Menu -->
-        <div v-if="isMobileMenuOpen" class="border-t border-gray-200 bg-white md:hidden">
+        <div v-if="isMobileMenuOpen" class="border-t border-gray-200 bg-white lg:hidden">
             <!-- Mobile Search -->
-            <div class="border-b border-gray-100 p-4">
+            <div class="border-b border-gray-100 p-4 md:hidden">
                 <div class="relative">
                     <input
                         v-model="searchQuery"
