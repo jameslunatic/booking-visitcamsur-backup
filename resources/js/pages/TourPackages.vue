@@ -53,7 +53,7 @@ type TourPackage = {
     status?: string;
 };
 
-const packages = shallowRef<TourPackage[]>([]);
+const packages = ref<any[]>([]);
 const loadingPackages = ref<boolean>(true);
 const packagesError = ref<string>('');
 const currentPage = ref<number>(1);
@@ -61,6 +61,10 @@ const lastPage = ref<number>(1);
 const user = ref(null);
 const isLoadingUser = ref(true);
 const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 'rating-asc'>('recommended');
+
+// Like functionality state
+const likedPackages = ref<Set<number>>(new Set());
+const likingPackages = ref<Set<number>>(new Set());
 
 // Cart functionality
 const { addToCart: addToCartComposable, getCartItems } = useCart();
@@ -268,6 +272,7 @@ const fetchUser = async () => {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         console.log(user.value);
+        await fetchUserLikedPackages();
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -275,6 +280,35 @@ const fetchUser = async () => {
         isLoadingUser.value = false;
     }
 };
+
+// Fetch user's liked packages
+async function fetchUserLikedPackages() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+        const response = await axios.get(`${API_BASE}/likes/user/`, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.data && response.data.success && Array.isArray(response.data.data)) {
+            // Clear existing liked packages
+            likedPackages.value.clear();
+
+            // Add tour packages that are liked
+            response.data.data.forEach((like: any) => {
+                if (like.type === 'tour_package' && like.resource_id) {
+                    likedPackages.value.add(like.resource_id);
+                }
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching user liked packages:', error);
+    }
+}
 
 function addToCart(pkg: TourPackage) {
     console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
@@ -338,11 +372,173 @@ function bookNow(pkg: TourPackage) {
     window.location.href = `/packages/${pkg.id}/book`;
 }
 
+// Like functionality
+async function toggleLike(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (likingPackages.value.has(packageId)) return; // Prevent multiple clicks
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Redirect to login or show login modal
+        // alert('Please login to like packages');
+        // return;
+        window.location.href = '/login';
+    }
+
+    likingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/likes/toggle`, {
+            type: 'tour_package',
+            id: packageId
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Toggle the liked state
+        if (likedPackages.value.has(packageId)) {
+            likedPackages.value.delete(packageId);
+            // Update the like count in the packages array
+            const pkg = packages.value.find(p => p.id === packageId);
+            if (pkg) {
+                pkg.likes_count = Math.max(0, (pkg.likes_count || 0) - 1);
+            }
+        } else {
+            likedPackages.value.add(packageId);
+            // Update the like count in the packages array
+            const pkg = packages.value.find(p => p.id === packageId);
+            if (pkg) {
+                pkg.likes_count = (pkg.likes_count || 0) + 1;
+            }
+        }
+
+    } catch (error) {
+        console.error('Error toggling like:', error);
+        alert('Failed to update like. Please try again.');
+    } finally {
+        likingPackages.value.delete(packageId);
+    }
+}
+
+function isLiked(packageId: number): boolean {
+    return likedPackages.value.has(packageId);
+}
+
 onMounted(() => {
     fetchUser();
     fetchPackages();
 });
 </script>
+<style scoped>
+/* .fade-enter-active,
+.fade-leave-active {
+    transition: opacity 1s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+} */
+
+/* -------- Forward (normal slide) -------- */
+.slide-enter-active,
+.slide-leave-active {
+    transition:
+        transform 0.6s ease,
+        opacity 0.6s ease;
+    position: absolute;
+    inset: 0;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+/* entering from right */
+.slide-enter-from {
+    transform: translateX(100%);
+    opacity: 0.5;
+}
+
+.slide-enter-to {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* leaving to left */
+.slide-leave-from {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.slide-leave-to {
+    transform: translateX(-100%);
+    opacity: 0.5;
+}
+
+.feature-card {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.feature-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.feature-card-overlay {
+    position: relative;
+    z-index: 1;
+    width: 50%;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.feature-card-cwc {
+    background: linear-gradient(120deg, #ffd600 70%, rgba(255, 214, 0, 0) 100%);
+    clip-path: ellipse(90% 100% at 0% 50%);
+}
+
+.feature-card-pili {
+    background: linear-gradient(120deg, #13704b 70%, rgba(19, 112, 75, 0) 100%);
+    clip-path: ellipse(90% 100% at 0% 50%);
+}
+
+@media (max-width: 768px) {
+    .feature-card-overlay {
+        width: 70%;
+        min-width: 120px;
+        padding: 1.25rem;
+    }
+
+    .feature-card {
+        min-height: 120px;
+    }
+}
+
+/* Like functionality styles */
+.filter-red {
+    filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
+}
+</style>
 <template>
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
@@ -468,9 +664,18 @@ onMounted(() => {
                             <div
                                 class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                             >
-                                <span class="flex items-center gap-1">
-                                    <img src="/images/heart.svg" alt="Vector" class="h-3 w-3" />
-                                    {{ pkg.likes_count ?? 0 }}
+                                <span
+                                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
+                                        @click="toggleLike(pkg.id, $event)"
+                                        :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                                    >
+                                        <img
+                                            :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
+                                            alt="Vector"
+                                            class="h-3 w-3"
+                                            :class="{ 'filter-red': isLiked(pkg.id) }"
+                                        />
+                                        {{ pkg.likes_count ?? 0 }}
                                 </span>
                                 <span class="flex items-center gap-1">
                                     <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />

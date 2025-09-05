@@ -663,8 +663,9 @@ async function toggleLike(packageId: number, event: Event) {
     const token = localStorage.getItem('token');
     if (!token) {
         // Redirect to login or show login modal
-        alert('Please login to like packages');
-        return;
+        // alert('Please login to like packages');
+        // return;
+        window.location.href = '/login';
     }
 
     likingPackages.value.add(packageId);
