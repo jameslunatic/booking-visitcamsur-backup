@@ -244,18 +244,14 @@ async function cancelBooking() {
             <span class="font-medium">Payment deadline:</span> {{ formatDate(booking.payment_deadline) }}
           </div>
           <div class="mt-4 space-y-2" v-if="(booking.payment_status||'').toLowerCase() !== 'paid'">
-            <div class="text-sm font-semibold text-gray-900">Select Payment Method</div>
+            <div class="text-sm font-semibold text-gray-900">Mode of Payments</div>
             <div class="grid grid-cols-2 gap-2 sm:gap-3">
               <button
                 v-for="m in paymentMethods"
                 :key="m.code"
                 type="button"
-                @click="selectedPaymentMethodCode = m.code"
                 :class="[
-                  'flex w-full items-center justify-center rounded-md border px-3 py-2 h-14 md:h-16',
-                  selectedPaymentMethodCode===m.code
-                    ? 'ring-2 ring-[var(--color-skyblue)] border-[var(--color-skyblue)] bg-[var(--color-skyblue)]/5'
-                    : 'border-gray-200 hover:bg-gray-50'
+                  'flex w-full items-center justify-center rounded-md border px-3 py-2 h-14 md:h-16'
                 ]"
               >
                 <img :src="getPaymentLogo(m.code)" :alt="m.name" class="h-7 md:h-8 w-auto shrink-0" @error="onImageError" />
