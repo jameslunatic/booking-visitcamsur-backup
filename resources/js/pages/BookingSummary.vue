@@ -239,7 +239,6 @@ const fetchUser = async () => {
     try {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
-        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
     } finally {
@@ -254,13 +253,10 @@ const fetchBookingData = async () => {
         // Get payment reference from URL params or localStorage
         const urlParams = new URLSearchParams(window.location.search);
         const paymentReference = urlParams.get('reference_no') || localStorage.getItem('paymentReference');
-        console.log(paymentReference);
         paymentReferenceNumber.value = paymentReference || '';
         if (!paymentReference) {
             throw new Error('No payment reference found');
         }
-
-        console.log('Fetching booking data for payment reference:', paymentReference);
 
         // Step 1: Confirm payment and get booking reference
         const confirmResponse = await fetch(`${API_BASE}/payments/${paymentReference}`, {
@@ -279,7 +275,6 @@ const fetchBookingData = async () => {
         // Derive bookings from confirmData (single booking or batch booking)
         const single = confirmData?.data?.booking;
         const batch = Array.isArray(confirmData?.data?.batch_booking?.bookings) ? confirmData.data.batch_booking.bookings : null;
-
         const mapToBookingData = (raw: any): BookingData => ({
             id: raw.id,
             booking_reference: raw.booking_reference,
@@ -339,7 +334,6 @@ const fetchBookingData = async () => {
 onMounted(async () => {
     console.log('BookingSummary mounted');
     await Promise.all([fetchUser(), fetchBookingData()]);
-    console.log('va', bookingData.value);
     startCarousel();
 });
 
@@ -350,7 +344,7 @@ onUnmounted(() => {
 
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        class="bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
     >
         <!-- Background Image Overlay -->
