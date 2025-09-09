@@ -45,6 +45,7 @@ interface BookingData {
 
 interface PaymentData {
     id: number;
+    status: string;
 }
 
 // Booking data state
@@ -269,7 +270,6 @@ const fetchBookingData = async () => {
 
         const confirmData = await confirmResponse.json();
         const paymentPayload = confirmData?.data?.payment;
-
         paymentData.value = paymentPayload || null;
 
         // Derive bookings from confirmData (single booking or batch booking)
@@ -423,11 +423,21 @@ onUnmounted(() => {
                         </div>
 
                         <!-- Main Message -->
-                        <div class="text-center text-white">
-                            <h1 class="mb-4 text-3xl font-bold md:text-4xl">{{ timeRemaining.text }}</h1>
+                        <div class="text-center text-white" v-if="paymentData?.status === 'completed'">
+                            <h1 class="mb-4 text-3xl font-bold md:text-4xl uppercase">{{ timeRemaining.text }}</h1>
                             <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
                                 Your adventure is almost here. Get ready for an unforgettable experience! We can't wait to welcome you. Start counting
                                 down... the thrill begins soon!
+                            </p>
+                        </div>
+                        <!-- pending (awaiting for payment) -->
+                        <div class="text-center text-white" v-else>
+                            <h1 class="mb-4 text-3xl font-bold md:text-4xl uppercase">Booking Pending</h1>
+                            <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
+                                We will confirm your booking soon.
+                                Please check back later.
+                                Thank you for your patience.
+                                If you have any questions, please contact us at <a href="mailto:info@visitcamsur.com" class="text-blue-300">info@visitcamsur.com</a>.
                             </p>
                         </div>
 
