@@ -248,8 +248,8 @@
             </main>
 
             <!-- Edit Modal -->
-            <div v-if="isEditOpen" class="modal-overlay">
-                <div class="modal-card p-4 md:p-5">
+            <div v-if="isEditOpen" class="modal-overlay overflow-hidden overflow-y-auto">
+                <div class="modal-card p-4 md:p-5 m-5">
                     <div class="mb-3 text-base font-semibold text-gray-900">Booking Details</div>
 
                     <!-- Package Title -->
@@ -257,66 +257,102 @@
                         <h3 class="font-medium text-gray-900">{{ editPkg?.title || 'Package' }}</h3>
                     </div>
                     <div class="space-y-4">
-                        <!-- Date -->
-                        <div>
-                            <label class="mb-2 block text-sm font-medium text-gray-700">Select check-in date</label>
-                            <!-- <input type="date" v-model="editDate" :min="todayStr" -->
-                            <input
-                                type="date"
-                                v-model="editDate"
-                                :min="dayAfterTomorrowStr"
-                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                            />
-                        </div>
-                        <!-- Bed Type (accommodation only) -->
-                        <div
-                            v-if="
-                                editPkg?.type === 'accommodation' ||
-                                (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
-                            "
-                        >
-                            <div class="mb-2 text-sm font-medium text-gray-700">Bed type</div>
-                            <select
-                                v-model="editBedType"
-                                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                            >
-                                <option value="queen">Queen</option>
-                                <option value="twin">Twin</option>
-                            </select>
-                        </div>
-                        <!-- Tiers (hidden for accommodation) -->
-                        <div
-                            v-if="
-                                !(
-                                    editPkg?.type === 'accommodation' ||
-                                    (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
-                                )
-                            "
-                        >
-                            <div class="mb-2 text-sm font-medium text-gray-700">Select package</div>
-                            <div class="space-y-2">
-                                <label
-                                    v-for="tier in editTiers"
-                                    :key="tier.pax"
-                                    class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div class="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4">
+                                <!-- Date -->
+                                <div>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">Select check-in date</label>
+                                    <!-- <input type="date" v-model="editDate" :min="todayStr" -->
+                                    <input
+                                        type="date"
+                                        v-model="editDate"
+                                        :min="dayAfterTomorrowStr"
+                                        class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                                    />
+                                </div>
+                                <!-- Bed Type (accommodation only) -->
+                                <div
+                                    v-if="
+                                        editPkg?.type === 'accommodation' ||
+                                        (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                                    "
                                 >
-                                    <input type="radio" :value="tier.pax" v-model="editTier" class="peer hidden" />
-                                    <div
-                                        class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500"
+                                    <div class="mb-2 text-sm font-medium text-gray-700">Bed type</div>
+                                    <select
+                                        v-model="editBedType"
+                                        class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                                     >
-                                        <svg class="h-4 w-4" fill="white" stroke="gray" stroke-width="6" viewBox="0 0 24 24">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                                <path
-                                                    d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"
-                                                />
-                                            </svg>
-                                        </svg>
+                                        <option value="queen">Queen</option>
+                                        <option value="twin">Twin</option>
+                                    </select>
+                                </div>
+                                <!-- Tiers (hidden for accommodation) -->
+                                <div
+                                    v-if="
+                                        !(
+                                            editPkg?.type === 'accommodation' ||
+                                            (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
+                                        )
+                                    "
+                                >
+                                    <div class="mb-2 text-sm font-medium text-gray-700">Select package</div>
+                                    <div class="space-y-2">
+                                        <label
+                                            v-for="tier in editTiers"
+                                            :key="tier.pax"
+                                            class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50"
+                                        >
+                                            <input type="radio" :value="tier.pax" v-model="editTier" class="peer hidden" />
+                                            <div
+                                                class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-blue-500 peer-checked:bg-blue-500"
+                                            >
+                                                <svg class="h-4 w-4" fill="white" stroke="gray" stroke-width="6" viewBox="0 0 24 24">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                        <path
+                                                            d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"
+                                                        />
+                                                    </svg>
+                                                </svg>
+                                            </div>
+                                            <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
+                                            <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }} per person</span>
+                                        </label>
+                                        <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
+                                            No packages available
+                                        </div>
                                     </div>
-                                    <span class="text-sm font-medium text-gray-900">{{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}</span>
-                                    <span class="ml-auto text-sm font-medium text-gray-600">{{ formatPriceNoDecimals(tier.price) }} per person</span>
-                                </label>
-                                <div v-if="!editTiers.length" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
-                                    No packages available
+                                </div>
+                            </div>
+
+                            <!-- Guest Names & Ages Section -->
+                            <div class="rounded-lg border border-gray-200 bg-white p-4">
+                                <h4 class="mb-3 text-sm font-medium text-gray-900">Guest Information</h4>
+                                <div class="space-y-4">
+                                    <div v-for="n in editGuestCount" :key="'guest-' + n" class="flex flex-col gap-2 mb-5 md:mb-3 md:gap-3 md:flex-row">
+                                        <div class="w-full md:flex-1">
+                                            <label :for="'guest-name-' + n" class="mb-1 block text-xs text-gray-500">Guest {{ n }} Name</label>
+                                            <input
+                                                :id="'guest-name-' + n"
+                                                type="text"
+                                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                                v-model="editGuests[n - 1].name"
+                                                :placeholder="'Guest ' + n + ' Name'"
+                                                required
+                                            />
+                                        </div>
+                                        <div class="w-full md:w-24">
+                                            <label :for="'guest-age-' + n" class="mb-1 block text-xs text-gray-500">Age</label>
+                                            <input
+                                                :id="'guest-age-' + n"
+                                                type="number"
+                                                min="0"
+                                                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                                v-model.number="editGuests[n - 1].age"
+                                                placeholder="Age"
+                                                required
+                                            />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -437,7 +473,7 @@ function goBack() {
     window.history.back();
 }
 
-// Edit modal state
+// Edit modal states
 const isEditOpen = ref(false);
 const editOriginal = ref<{ id: string; date?: string } | null>(null);
 const editPkg = ref<any | null>(null);
@@ -445,6 +481,8 @@ const editDate = ref<string>('');
 const editTier = ref<number | null>(null);
 const editTiers = ref<Array<{ pax: number; price: number }>>([]);
 const editBedType = ref<'queen' | 'twin'>('queen');
+const editGuestCount = ref(1);
+const editGuests = ref<Array<{ name: string; age: number | null }>>([{ name: '', age: null }]);
 
 const editTotalAmount = computed(() => {
     const tierInfo = editTiers.value.find((t) => t.pax === editTier.value) || ({ price: 0, pax: Number(editTier.value) || 1 } as any);
@@ -454,6 +492,31 @@ const editTotalAmount = computed(() => {
     return perPerson * pax;
 });
 
+// async function openEditModal(item: any) {
+//     editOriginal.value = { id: item.id, date: item.date };
+//     editDate.value = item.date || '';
+//     editTier.value = item.pax || null;
+//     isEditOpen.value = true;
+//     try {
+//         const res = await fetch(`${API_BASE}/tour-packages/${item.id}`, { headers: { Accept: 'application/json' } });
+//         if (res.ok) {
+//             const data = await res.json();
+//             editPkg.value = data?.data || data;
+//             const tiers = editPkg.value?.pricing_tiers || [];
+//             const normalized = (Array.isArray(tiers) ? tiers : [])
+//                 .map((t: any) => ({ pax: Number(t.pax), price: Number(t.price) }))
+//                 .filter((t: any) => !isNaN(t.pax) && !isNaN(t.price));
+//             editTiers.value = normalized;
+//             // Default to current tier or lowest price
+//             if (!editTier.value && normalized.length) {
+//                 const lowest = [...normalized].sort((a, b) => a.price - b.price)[0];
+//                 editTier.value = lowest.pax;
+//             }
+//         }
+//     } catch (e) {
+//         console.error('Failed to load package for edit:', e);
+//     }
+// }
 async function openEditModal(item: any) {
     editOriginal.value = { id: item.id, date: item.date };
     editDate.value = item.date || '';
@@ -469,10 +532,29 @@ async function openEditModal(item: any) {
                 .map((t: any) => ({ pax: Number(t.pax), price: Number(t.price) }))
                 .filter((t: any) => !isNaN(t.pax) && !isNaN(t.price));
             editTiers.value = normalized;
+
+            // Set guest count based on selected tier or default to current pax
+            const guestCount = editTier.value || (normalized[0]?.pax || 1);
+            editGuestCount.value = guestCount;
+
+            // Initialize guests array
+            if (item.guests && Array.isArray(item.guests)) {
+                editGuests.value = [...item.guests];
+                // Fill in any missing guests up to the guest count
+                while (editGuests.value.length < guestCount) {
+                    editGuests.value.push({ name: '', age: null });
+                }
+            } else {
+                editGuests.value = Array(guestCount).fill(null).map(() => ({ name: '', age: null }));
+            }
+
             // Default to current tier or lowest price
             if (!editTier.value && normalized.length) {
                 const lowest = [...normalized].sort((a, b) => a.price - b.price)[0];
                 editTier.value = lowest.pax;
+                // Update guest count if we changed the tier
+                editGuestCount.value = lowest.pax;
+                editGuests.value = Array(lowest.pax).fill(null).map(() => ({ name: '', age: null }));
             }
         }
     } catch (e) {
@@ -484,22 +566,83 @@ function closeEditModal() {
     isEditOpen.value = false;
 }
 
+// function saveEditChanges() {
+//     if (!editOriginal.value) return;
+//     const idx = cartItems.value.findIndex((it) => it.id === editOriginal.value!.id && (it.date || '') === (editOriginal.value!.date || ''));
+//     if (idx === -1) return;
+//     const tierInfo = editTiers.value.find((t) => t.pax === editTier.value) || { price: cartItems.value[idx].price };
+//     const updated = { ...cartItems.value[idx] };
+//     updated.date = editDate.value || undefined;
+//     if (editTier.value) updated.pax = Number(editTier.value);
+//     // Persist bed type for accommodation
+//     if (updated.type === 'accommodation') {
+//         (updated as any).bed_type = editBedType.value;
+//     }
+//     updated.price = Number(tierInfo.price) || updated.price;
+//     cartItems.value.splice(idx, 1, updated);
+//     isEditOpen.value = false;
+// }
 function saveEditChanges() {
     if (!editOriginal.value) return;
+
+    // Validate all guest names
+    for (let i = 0; i < editGuestCount.value; i++) {
+        const guest = editGuests.value[i];
+        if (!guest.name || guest.name.trim() === '') {
+            alert(`Please enter a name for Guest ${i + 1}`);
+            return;
+        }
+        if (!guest.age || isNaN(guest.age) || guest.age < 0) {
+            alert(`Please enter a valid age for ${guest.name || `Guest ${i + 1}`}`);
+            return;
+        }
+    }
+
     const idx = cartItems.value.findIndex((it) => it.id === editOriginal.value!.id && (it.date || '') === (editOriginal.value!.date || ''));
     if (idx === -1) return;
     const tierInfo = editTiers.value.find((t) => t.pax === editTier.value) || { price: cartItems.value[idx].price };
-    const updated = { ...cartItems.value[idx] };
-    updated.date = editDate.value || undefined;
-    if (editTier.value) updated.pax = Number(editTier.value);
+
+    // //log data before saving.
+    // console.log('Original Item:', JSON.parse(JSON.stringify(cartItems.value[idx])));
+    // console.log('Edit Date:', editDate.value);
+    // console.log('Edit Tier:', editTier.value);
+    // console.log('Edit Guests:', JSON.parse(JSON.stringify(editGuests.value.slice(0, editGuestCount.value))));
+    // console.log('Tier Info:', tierInfo);
+    // console.log('Edit Bed Type:', editBedType.value);
+
+    const updated = {
+        ...cartItems.value[idx],
+        date: editDate.value || undefined,
+        guests: [...editGuests.value].slice(0, editGuestCount.value), // Save only the relevant guests
+        price: Number(tierInfo.price) || cartItems.value[idx].price,
+    };
+
+    if (editTier.value) {
+        updated.pax = Number(editTier.value);
+    }
+
     // Persist bed type for accommodation
     if (updated.type === 'accommodation') {
         (updated as any).bed_type = editBedType.value;
     }
-    updated.price = Number(tierInfo.price) || updated.price;
+
     cartItems.value.splice(idx, 1, updated);
     isEditOpen.value = false;
 }
+
+// Add a watcher for when the tier changes
+watch(editTier, (newTier) => {
+    if (newTier) {
+        const guestCount = Number(newTier) || 1;
+        editGuestCount.value = guestCount;
+
+        // Ensure we have the right number of guest entries
+        while (editGuests.value.length < guestCount) {
+            editGuests.value.push({ name: '', age: null });
+        }
+        editGuests.value = editGuests.value.slice(0, guestCount);
+    }
+});
 
 function proceedToBooking() {
     if (selectedCount.value === 0) {
@@ -634,6 +777,20 @@ function scrollRow(rowRef: any, dir: number) {
     const amount = (card?.offsetWidth || 280) + 16; // width + gap
     el.scrollBy({ left: amount * dir, behavior: 'smooth' });
 }
+
+watch(
+  () => isEditOpen.value,
+  (open) => {
+    if (open) {
+      document.body.classList.add("overflow-hidden");
+      document.documentElement.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+      document.documentElement.classList.remove("overflow-hidden");
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>
@@ -664,11 +821,14 @@ function scrollRow(rowRef: any, dir: number) {
     align-items: center;
     justify-content: center;
     z-index: 50;
+    overflow: hidden;
 }
 
 .modal-card {
     width: 100%;
-    max-width: 28rem;
+    max-width: 75rem;
+    max-height: 90vh;
+    overflow-y: auto;
     background: white;
     border-radius: 0.75rem;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
