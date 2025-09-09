@@ -135,7 +135,8 @@ async function confirmPayment() {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
         body: JSON.stringify({
-          email: props.email
+          email: props.email,
+          payment_method: props.paymentMethod,
         })
       });
 
