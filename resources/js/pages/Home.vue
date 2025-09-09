@@ -135,10 +135,8 @@
                             v-for="(pkg, index) in winterPackages.slice(0, 2)"
                             :key="pkg.id"
                             :href="route('accomodations.show', pkg.id)"
-                            :data="{ fallback: pkg }"
                             :class="[
                                 'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
-                                // index === 0 ? 'mb-3' : ''
                             ]"
                         >
                             <div>
@@ -428,7 +426,6 @@
                             v-for="pkg in packages"
                             :key="pkg.id"
                             :href="route('packages.show', pkg.id)"
-                            :data="{ fallback: pkg }"
                             class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
@@ -599,8 +596,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
-// Share functionality state
-const sharingPackages = ref<Set<number>>(new Set());
+// Share functionality state (removed unused sharingPackages ref)
 
 // Winter packages state
 const winterPackages = ref<any[]>([]);
@@ -916,11 +912,6 @@ function formatPriceNoDecimals(value: number) {
     return `₱ ${amount.toLocaleString('en-PH', { maximumFractionDigits: 0, minimumFractionDigits: 0 })}`;
 }
 
-function formatRating(avg: number | null | undefined) {
-    const n = Number(avg);
-    const val = Number.isFinite(n) ? n : 0;
-    return val.toFixed(1);
-}
 function isZeroRating(value: number | null | undefined) {
     const n = Number(value);
     if (!Number.isFinite(n)) return true;
@@ -1031,52 +1022,7 @@ async function fetchUserLikedPackages() {
     }
 }
 
-// Share functionality
-async function incrementShare(packageId: number, event: Event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    if (sharingPackages.value.has(packageId)) return; // Prevent multiple clicks
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-        // Redirect to login or show login modal
-        alert('Please login to share packages');
-        return;
-    }
-
-    sharingPackages.value.add(packageId);
-
-    try {
-        await axios.post(
-            `${API_BASE}/shares/increment`,
-            {
-                type: 'tour_package',
-                id: packageId,
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                },
-            },
-        );
-
-        // Update the share count in the packages array
-        const pkg = packages.value.find((p) => p.id === packageId);
-        if (pkg) {
-            pkg.share_count = (pkg.share_count || 0) + 1;
-        }
-
-        // Show success message
-        alert('Package shared successfully!');
-    } catch (error) {
-        console.error('Error incrementing share:', error);
-        alert('Failed to share package. Please try again.');
-    } finally {
-        sharingPackages.value.delete(packageId);
-    }
-}
+// Share functionality (incrementShare removed because it's currently unused)
 
 // Winter packages functionality
 async function fetchWinterPackages() {
