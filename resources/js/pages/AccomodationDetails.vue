@@ -26,7 +26,7 @@
                         <div
                             v-for="(image, index) in pkg.images"
                             :key="index"
-                            class="min-w-full h-100"
+                            class="min-w-full h-100 "
                         >
                             <img
                             :src="image.url"
