@@ -155,12 +155,9 @@
                                                 packageData?.number_of_pax }}</span>
                                         </div>
                                     </div>
-                                    <div v-else class="text-sm text-gray-600 mb-3">
-                                        Selected: <span class="font-bold text-[var(--color-skyblue)]">{{ selectedTier
-                                            === 1
-                                            ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}</span>
-                                        <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
-                                    </div>
+                                        <div v-else class="text-sm text-gray-600 mb-3">
+                                            {{ ageSelectionDisplay }}
+                                        </div>
                                     <div
                                         class="flex flex-col gap-4 rounded-xl border border-blue-100 bg-white p-4 shadow-lg">
                                         <div class="flex items-center justify-between">
@@ -235,30 +232,44 @@
                                     </div>
                                 </div>
                                 <!-- Availability Status -->
-                                <div class="mt-3" v-if="bookingForm.bookDate">
-                                    <div class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
-                                        :class="{
-                                            'border-green-200 bg-green-50': availabilityStatus === 'Available',
-                                            'border-red-200 bg-red-50': availabilityStatus === 'Unavailable',
-                                            'border-blue-200 bg-[var(--color-skyblue)]/10': availabilityStatus === 'Checking...'
-                                        }">
-                                        <div class="flex h-6 w-6 items-center justify-center rounded-full shadow"
-                                            :class="availabilityDotClass">
-                                            <svg class="h-3 w-3" fill="none" stroke="white" stroke-width="6"
-                                                viewBox="0 0 24 24">
-                                                <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
-                                                <path v-else d="M6 18L18 6M6 6l12 12" />
-                                            </svg>
-                                        </div>
-                                        <span class="text-sm font-medium" :class="{
-                                            'text-green-700': availabilityStatus === 'Available',
-                                            'text-red-700': availabilityStatus === 'Unavailable',
-                                            'text-[var(--color-skyblue)]': availabilityStatus === 'Checking...'
-                                        }">
-                                            {{ availabilityStatusDisplay }}
-                                        </span>
+                                    <div class="mt-3" v-if="bookingForm.bookDate">
+<div class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
+    :class="{
+        // Age selection error takes priority
+        'border-red-250 bg-red-50': totalGuests === 0,
+        'border-green-200 bg-green-50': availabilityStatus === 'Available' && totalGuests !== 0,
+        'border-red-200 bg-red-50': availabilityStatus === 'Unavailable' && totalGuests !== 0,
+        'border-blue-200 bg-[var(--color-skyblue)]/10': availabilityStatus === 'Checking...' && totalGuests !== 0
+    }">
+    <div class="flex h-6 w-6 items-center justify-center rounded-full shadow"
+        :class="{
+            'bg-red-550': totalGuests === 0,
+            'bg-green-500': availabilityStatus === 'Available' && totalGuests !== 0,
+            'bg-red-500': availabilityStatus === 'Unavailable' && totalGuests !== 0,
+            'bg-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && totalGuests !== 0,
+            'bg-gray-300': !['Available', 'Unavailable', 'Checking...'].includes(availabilityStatus) && totalGuests !== 0
+        }">
+        <!-- Icon: show warning for age selection error, else check/x -->
+        <svg v-if="totalGuests === 0" class="h-3 w-3" fill="red" stroke="red" stroke-width="6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <svg v-else class="h-3 w-3" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+            <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
+            <path v-else d="M6 18L18 6M6 6l12 12" />
+        </svg>
+    </div>
+    <span class="text-sm font-medium"
+        :class="{
+            'text-red-600': totalGuests === 0,
+            'text-green-700': availabilityStatus === 'Available' && totalGuests !== 0,
+            'text-red-700': availabilityStatus === 'Unavailable' && totalGuests !== 0,
+            'text-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && totalGuests !== 0
+        }">
+        {{ availabilityStatusDisplay }}
+    </span>
+</div>
+
                                     </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -314,7 +325,9 @@
                                             <input ref="mobileNoInput" type="tel"
                                                 v-model="bookingForm.contactPerson.mobile_no"
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                                placeholder="" />
+                                                placeholder="9XXXXXXXXX"
+                                                pattern="9[0-9]{9}"
+                                                maxlength="10" />
                                         </div>
                                         <a v-if="contactErrors.mobile_no" class="text-xs text-red-600 mt-1 block">{{
                                             contactErrors.mobile_no }}</a>
@@ -355,7 +368,9 @@
                                             </div>
                                             <input type="tel" v-model="bookingForm.guestDetails.mobile_no"
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                                placeholder="" />
+                                                    placeholder="9XXXXXXXXX"
+                                                    pattern="9[0-9]{9}"
+                                                    maxlength="10" />
                                         </div>
                                     </div>
                                 </div>
@@ -824,6 +839,10 @@ const availabilityStatus = computed(() => {
 });
 
 const availabilityStatusDisplay = computed(() => {
+    // Age selection error takes priority
+    if (totalGuests.value === 0) {
+        return 'Age Selection not yet selected. Please select at least one guest.';
+    }
     if (availabilityStatus.value === 'Available') return 'Date is available for booking';
     if (availabilityStatus.value === 'Unavailable') {
         return 'Date is not available for booking';
@@ -873,6 +892,24 @@ function decrement(type: 'adult' | 'child' | 'senior') {
         guestCounts.value[type]--;
     }
 }
+
+const ageSelectionDisplay = computed(() => {
+    const groupText = selectedTier.value === 1
+        ? 'Solo'
+        : selectedTier.value
+            ? `Group of ${selectedTier.value}`
+            : 'None';
+    const maxGuests = isAccommodation
+        ? packageData.value?.number_of_pax || selectedTier.value
+        : selectedTier.value;
+
+    // Show error if no guests selected
+    if (totalGuests.value === 0) {
+        return 'Age Selection not yet selected';
+    }
+
+    return `Selected: ${groupText} | Max guests: ${maxGuests}`;
+});
 
 // Check availability for specific date and guest count
 async function checkAvailability() {
