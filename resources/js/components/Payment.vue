@@ -22,6 +22,7 @@
             <div class="flex justify-between" v-if="contact"><span class="font-medium">Contact:</span><span class="text-gray-900">{{ contact }}</span></div>
             <div class="flex justify-between" v-if="description"><span class="font-medium">Description:</span><span class="text-gray-900">{{ description }}</span></div>
             <div class="flex justify-between" v-if="referenceNo"><span class="font-medium">Reference No.:</span><span class="text-gray-900 font-mono">{{ referenceNo }}</span></div>
+            <div class="flex justify-between" v-if="paymentMethod"><span class="font-medium">Payment Method:</span><span class="text-gray-900 font-mono">{{ paymentMethod.charAt(0).toUpperCase() + paymentMethod.slice(1) }}</span></div>
             <div class="flex justify-between items-center">
               <span class="font-semibold text-gray-900">Amount:</span>
               <span>
