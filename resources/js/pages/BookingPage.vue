@@ -984,12 +984,26 @@ function formatDate(dateString: string) {
 // --- Watchers ---
 watch(() => bookingForm.value.sameAsAccount, (checked) => {
     if (checked && user.value) {
+        let mobile = user.value.mobile_no || '';
+        // Remove non-digits, country code, leading zero
+        mobile = String(mobile)
+            .replace(/\D/g, '')
+            .replace(/^63/, '')
+            .replace(/^0/, '')
+            .slice(-10);
+
+        // Only set if starts with 9 and is 10 digits
+        if (/^9\d{9}$/.test(mobile)) {
+            bookingForm.value.contactPerson.mobile_no = mobile;
+        } else {
+            bookingForm.value.contactPerson.mobile_no = '';
+        }
+
         Object.assign(bookingForm.value.contactPerson, {
             first_name: user.value.first_name || '',
             middle_name: user.value.middle_name || '',
             last_name: user.value.last_name || '',
             email: user.value.email || '',
-            mobile_no: user.value.mobile_no || '',
         });
     } else {
         Object.assign(bookingForm.value.contactPerson, {
@@ -1106,6 +1120,10 @@ async function proceedToPayment() {
         hasError = true;
     } else if (contact.mobile_no.length !== 10) {
         contactErrors.value.mobile_no = 'Contact number must be exactly 10 digits.';
+        if (!hasError) firstErrorField = 'mobileNoInput';
+        hasError = true;
+    } else if (!/^9\d{9}$/.test(contact.mobile_no)) {
+        contactErrors.value.mobile_no = 'Contact number must start with 9 and be 10 digits.';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
     }
