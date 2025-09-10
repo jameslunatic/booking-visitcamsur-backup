@@ -19,18 +19,50 @@
                 <!-- Breadcrumb -->
                 <!-- Title -->
                 <Card class="mb-5 h-full">
-                    <div class="h-100 w-full rounded-xl">
-                        <img
-                            :src=pkg.featured_image.url
+                    <div v-if="pkg?.images?.length" class="relative h-100 w-full rounded-xl overflow-hidden">
+                        <!-- Images -->
+                        <div class="flex transition-transform duration-500 ease-in-out"
+                            :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
+                        <div
+                            v-for="(image, index) in pkg.images"
+                            :key="index"
+                            class="min-w-full h-100"
+                        >
+                            <img
+                            :src="image.url"
                             :alt="pkg.title"
                             class="h-full w-full rounded-xl object-cover"
-                            @error="
-                                (event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }
-                            "
-                        />
+                            @error="onImageError"
+                            />
+                        </div>
+                        </div>
+
+                        <!-- Prev Button -->
+                        <button
+                        @click="currentIndex < pkg.images.length && currentIndex > 0 ? currentIndex-- : null"
+                        class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
+                        >
+                        ‹
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                        @click="pkg.images.length > 0 && currentIndex < pkg.images.length-1 ? currentIndex++ : null"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
+                        >
+                        ›
+                        </button>
+
+                        <!-- Indicators -->
+                        <div class="absolute bottom-2 w-full flex justify-center space-x-2">
+                        <span
+                            v-for="(image, index) in pkg.images"
+                            :key="index"
+                            class="w-3 h-3 rounded-full cursor-pointer"
+                            :class="index === currentIndex ? 'bg-white' : 'bg-gray-400'"
+                            @click="currentIndex = index"
+                        ></span>
+                        </div>
                     </div>
                 </Card>
                 <!-- Seasonal Title & Description -->
@@ -226,14 +258,28 @@ import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
 // import CardDescription from '@/components/ui/card/CardDescription.vue';
+interface PackageImage {
+  url: string;
+}
+interface Package {
+  title: string;
+  images: PackageImage[];
+}
 
-const props = defineProps<{ id: string; fallback?: any }>();
+const props = defineProps<{ id: string; fallback?: any; pkg: Package}>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 // const showFullDescription = ref(false);
 // const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
+const currentIndex = ref(0);
+
+
+function onImageError(event: Event) {
+  const target = event.target as HTMLImageElement;
+  if (target) target.src = "/images/logo_blue.png";
+}
 
 // Cart functionality similar to Tour Packages
 const { addToCart, getCartItems } = useCart();
@@ -243,6 +289,7 @@ const isInCart = computed(() => {
     if (!pkg.value) return false;
     return !!getCartItems.value.find((item) => item.id === String(pkg.value.id) && item.type === 'accommodation');
 });
+
 
 function addToTripCart() {
     if (!pkg.value) return;
