@@ -1071,8 +1071,8 @@ async function proceedToPayment() {
         contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
-    } else if (contact.mobile_no.length !== 11) {
-        contactErrors.value.mobile_no = 'Contact number must be exactly 11 digits.';
+    } else if (contact.mobile_no.length !== 10) {
+        contactErrors.value.mobile_no = 'Contact number must be exactly 10 digits.';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
     }
