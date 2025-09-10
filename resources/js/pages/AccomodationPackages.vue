@@ -169,7 +169,7 @@ function addToTripCart(item: any) {
                                 <img
                                     :src="item.featured_image.url"
                                     :alt="item.title || item.name"
-                                    class="h-full w-full object-cover rounded-md"
+                                    class="h-full w-full object-cover rounded-t-xl"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
