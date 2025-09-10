@@ -53,32 +53,53 @@
                         </div> -->
                     </div>
                     <!-- Image Gallery -->
-                    <div class="mb-6 flex flex-col gap-3 md:flex-row md:gap-4">
-                        <div class="flex-1">
-                            <img
-                                :src="getImageUrl(pkg.images[0])"
-                                :alt="pkg.images[0]?.alt_text || pkg.title"
-                                class="h-48 w-full rounded-lg object-cover md:h-72 md:rounded-xl lg:h-96"
-                                @error="onImageError($event)"
-                            />
+                    <Card class="mb-5 h-full">
+                        <div v-if="pkg?.images?.length" class="relative h-100 w-full rounded-xl overflow-hidden">
+                            <!-- Images -->
+                            <div class="flex transition-transform duration-500 ease-in-out"
+                                :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
+                            <div
+                                v-for="(image, index) in pkg.images"
+                                :key="index"
+                                class="min-w-full h-100"
+                            >
+                                <img
+                                :src="image.url"
+                                :alt="pkg.title"
+                                class="h-full w-full rounded-xl object-cover"
+                                @error="onImageError"
+                                />
+                            </div>
+                            </div>
+
+                            <!-- Prev Button -->
+                            <button
+                            @click="currentIndex < pkg.images.length && currentIndex > 0 ? currentIndex-- : currentIndex = pkg.images.length-1"
+                            class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
+                            >
+                            ‹
+                            </button>
+
+                            <!-- Next Button -->
+                            <button
+                            @click="pkg.images.length > 0 && currentIndex < pkg.images.length-1 ? currentIndex++ : currentIndex = 0"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
+                            >
+                            ›
+                            </button>
+
+                            <!-- Indicators -->
+                            <div class="absolute bottom-2 w-full flex justify-center space-x-2">
+                            <span
+                                v-for="(image, index) in pkg.images"
+                                :key="index"
+                                class="w-3 h-3 rounded-full cursor-pointer"
+                                :class="index === currentIndex ? 'bg-white' : 'bg-gray-400'"
+                                @click="currentIndex = index"
+                            ></span>
+                            </div>
                         </div>
-                        <div class="flex w-full flex-row gap-3 md:w-48 md:flex-col md:gap-4">
-                            <img
-                                v-if="pkg.images[1]"
-                                :src="getImageUrl(pkg.images[1])"
-                                :alt="pkg.images[1]?.alt_text || pkg.title"
-                                class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
-                                @error="onImageError($event)"
-                            />
-                            <img
-                                v-if="pkg.images[2]"
-                                :src="getImageUrl(pkg.images[2])"
-                                :alt="pkg.images[2]?.alt_text || pkg.title"
-                                class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
-                                @error="onImageError($event)"
-                            />
-                        </div>
-                    </div>
+                    </Card>
                     <!-- Info Row: Rating, Duration, Max -->
                     <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6">
                         <!-- Rating hidden as requested -->
@@ -412,6 +433,10 @@ const cacheKey = `packageDetails_${props.id}`;
 // Cart functionality
 const { addToCart, getCartItems } = useCart();
 const { showSuccess } = useToast();
+
+const currentIndex = ref(0);
+
+
 
 // Check if package is already in cart
 const isInCart = computed(() => {
