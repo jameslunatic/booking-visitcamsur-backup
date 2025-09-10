@@ -165,16 +165,28 @@ function addToTripCart(item: any) {
                     <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
                         <Card class="h-full transition-shadow hover:shadow-lg">
                             <!-- Image/Placeholder -->
-                            <div class="h-45 w-full rounded-t-xl bg-gray-500"></div>
+                            <div class="h-45 w-full rounded-t-xl bg-gray-500">
+                                <img
+                                    :src="item.featured_image.url"
+                                    :alt="item.title || item.name"
+                                    class="h-full w-full object-cover rounded-md"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                />
+                            </div>
 
                             <!-- Description and Title -->
                             <div class="px-3">
                                 <CardTitle class="ml-auto">
-                                    {{ item.description }}
-                                </CardTitle>
-                                <CardDescription>
                                     {{ item.title }}
-                                </CardDescription>
+                                </CardTitle>
+                                <!-- <CardDescription class="my-3">
+                                    {{ item.description }}
+                                </CardDescription> -->
                             </div>
 
                             <!-- Days, Nights, and Pax Information -->
