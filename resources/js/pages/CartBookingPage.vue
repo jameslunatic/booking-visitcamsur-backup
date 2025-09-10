@@ -244,6 +244,62 @@
                         </div>
                     </div>
 
+                    <!-- Payment Method Title and Buttons -->
+
+                                    <div class="mb-4">
+
+                                    <h3 class="mb-2 text-base font-semibold text-gray-900">Select Payment Method</h3>
+
+                                    <div class="flex gap-3">
+
+                                        <button
+
+                                        @click="selectedMode = 'qr'"
+
+                                        :class="[
+
+                                            'flex-1 rounded-lg px-4 py-2 font-semibold transition-colors border',
+
+                                            selectedMode === 'qr'
+
+                                            ? 'bg-[var(--color-skyblue)] text-white border-[var(--color-skyblue-dark)]'
+
+                                            : 'bg-white text-[var(--color-skyblue-dark)] border-gray-200 hover:bg-[var(--color-skyblue)]/10'
+
+                                        ]"
+
+                                        >
+
+                                        QR Code
+
+                                        </button>
+
+                                        <button
+
+                                        @click="selectedMode = 'online'"
+
+                                        :class="[
+
+                                            'flex-1 rounded-lg px-4 py-2 font-semibold transition-colors border',
+
+                                            selectedMode === 'online'
+
+                                            ? 'bg-[var(--color-skyblue)] text-white border-[var(--color-skyblue-dark)]'
+
+                                            : 'bg-white text-[var(--color-skyblue-dark)] border-gray-200 hover:bg-[var(--color-skyblue)]/10'
+
+                                        ]"
+
+                                        >
+
+                                        Online Payment
+
+                                        </button>
+
+                                    </div>
+
+                                    </div>
+
                     <!-- Total and Payment -->
                     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
                         <div class="mb-4 flex items-center justify-between">
@@ -490,6 +546,8 @@ import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
+
+const selectedMode = ref<'qr' | 'online'>('qr');
 
 // Cart functionality
 const { cartItems } = useCart();
@@ -781,16 +839,23 @@ async function proceedToPayment() {
                 throw new Error('Booking reference not found in API response');
             }
 
-            showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
+            // showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
 
             // Request payment URL for single booking
             // const paymentResponse = await axios.post(`${API_BASE}/bookings/${singleReference}/payment-url`, {
             //     payment_method: 'online',
             // });
+            
             const paymentResponse = await axios.post(`${API_BASE}/bookings/${singleReference}/payment-url`, {
-                payment_method: 'online',
+                payment_method: selectedMode.value,
                 email: guestInfo.contactPerson.email,
             });
+
+            if (!paymentResponse || !paymentResponse.data) {
+                showError(paymentResponse.data.message);
+            }else{
+                showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
+            }
 
             const paymentUrl = paymentResponse.data.data?.payment_url || paymentResponse.data.payment_url;
             if (!paymentUrl) {
@@ -876,7 +941,7 @@ async function proceedToPayment() {
             // });
             const firstGuestInfo = selectedItems.value.length ? getGuestInfo(selectedItems.value[0]) : null;
             const paymentResponse = await axios.post(`${API_BASE}/batch-bookings/${batchReference}/payment-url`, {
-                payment_method: 'online',
+                payment_method: 'qr',
                 email: firstGuestInfo?.contactPerson?.email || firstGuestInfo?.groupContact?.email || undefined,
             });
 
@@ -910,7 +975,7 @@ async function proceedToPayment() {
 
         // Show appropriate error message based on response
         if (error.response?.status === 422) {
-            showError('Please check your booking details and try again.', 'Validation Error');
+            showError(error.response.data.message);
         } else if (error.response?.status === 500) {
             showError('Server error occurred. Please try again later.', 'Server Error');
         } else {

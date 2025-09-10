@@ -43,6 +43,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useCart } from '@/composables/useCart';
+import axios from 'axios';
+import { useToast } from '@/composables/useToast';
+
+const { showSuccess, showError } = useToast();
 
 const props = defineProps<{
   showModal: boolean;
@@ -116,10 +120,10 @@ async function confirmPayment() {
         body: JSON.stringify(props.bookingData),
       });
 
-      if (!bookingResponse.ok) {
-        const errorData = await bookingResponse.json();
-        throw new Error(errorData.message || `HTTP error! status: ${bookingResponse.status}`);
-      }
+      // if (!bookingResponse.ok) {
+      //   const errorData = await bookingResponse.json();
+      //   throw new Error(errorData.message || `HTTP error! status: ${bookingResponse.status}`);
+      // }
 
       const bookingData = await bookingResponse.json();
       const bookingReference = bookingData.data?.booking_reference || bookingData.data?.reference_number || bookingData.reference_number;
@@ -127,21 +131,15 @@ async function confirmPayment() {
         throw new Error('No reference number found in booking response');
       }
 
-      const response = await fetch(`${API_BASE}/bookings/${bookingReference}/payment-url`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
-        body: JSON.stringify({
-          email: props.email,
-          payment_method: props.paymentMethod,
-        })
+      const response = await axios.post(`${API_BASE}/bookings/${bookingReference}/payment-url`, {
+        payment_method: props.paymentMethod,
+        email: props.email,
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+      console.log('Payment URL response status:', response);
+
+      if (!response.data) {
+        showError(response.data.message);
       }
 
       const data = await response.json();
@@ -175,9 +173,6 @@ async function confirmPayment() {
         },
         body: JSON.stringify({ email: props.email })
       });
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
       const data = await response.json();
       if (data.success && data.data?.payment_url) {
         const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
@@ -207,8 +202,8 @@ async function confirmPayment() {
     }
   } catch (err) {
     console.error('Payment confirmation error:', err);
-    const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
-    alert(errorMessage);
+    const errorMessage = err instanceof Error ? err.response?.data.message : 'Payment confirmation failed. Please check your connection and try again.';
+    showError(errorMessage);
   }
 }
 </script>

@@ -1,13 +1,9 @@
 <template>
-    <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
-    >
+    <div class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)">
         <!-- Background Image Overlay -->
-        <div
-            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
-            style="background-image: url('/images/bgg.png')"
-        ></div>
+        <div class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"></div>
         <div class="flex min-h-screen flex-col">
 
             <Head title="Package Selection - Visit CamSur" />
@@ -33,8 +29,9 @@
                     <div class="mb-4 grid grid-cols-1 gap-4 md:mb-6 md:gap-6 lg:grid-cols-2">
                         <!-- Left Column: Package Image and Name -->
                         <div class="h-full overflow-hidden rounded-lg border border-gray-200 bg-white md:rounded-xl">
-                            <img :src="getImageUrl(packageData?.images?.[0])" :alt="packageData?.title || 'Package Image'"
-                                class="h-40 w-full object-cover md:h-48" @error="onImageError" />
+                            <img :src="getImageUrl(packageData?.images?.[0])"
+                                :alt="packageData?.title || 'Package Image'" class="h-40 w-full object-cover md:h-48"
+                                @error="onImageError" />
                             <div class="p-4 md:p-6">
                                 <h3 class="text-sm font-medium text-gray-900 md:text-base">
                                     {{ packageData?.title || 'Nalalata falls day tour package' }}
@@ -44,14 +41,18 @@
 
                         <!-- Right Column: Booking Details -->
                         <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details
+                            </h2>
                             <div class="space-y-3 md:space-y-4">
                                 <!-- Tour Date Selection -->
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-if="!isAccommodation">Select Tour Date</label>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700"
+                                        v-if="!isAccommodation">Select Tour Date</label>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in
+                                        Date</label>
                                     <div class="relative">
-                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                        <div
+                                            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                             <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none"
                                                 stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -65,24 +66,37 @@
                                 </div>
 
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">{{ isAccommodation ? 'Bed Type' : 'Package Type' }}</label>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">{{ isAccommodation ?
+                                        'Bed Type' : 'Package Type' }}</label>
                                     <div v-if="isAccommodation" class="space-y-2">
-                                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                        <label
+                                            class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
                                             <input type="radio" value="queen" v-model="bedType"
                                                 class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
-                                            <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
-                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                            <div
+                                                class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white"
+                                                    stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                        <path
+                                                            d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" />
+                                                    </svg>
                                                 </svg>
                                             </div>
                                             <span class="text-sm font-medium text-gray-900">Queen Sized Bed</span>
                                         </label>
-                                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
+                                        <label
+                                            class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40">
                                             <input type="radio" value="twin" v-model="bedType"
                                                 class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]" />
-                                            <div class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
-                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white" stroke="white" stroke-width="6" viewBox="0 0 24 24">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z"/></svg>
+                                            <div
+                                                class="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 peer-checked:border-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue-dark)]">
+                                                <svg class="h-4 w-4 transition-opacity duration-200" fill="white"
+                                                    stroke="white" stroke-width="6" viewBox="0 0 24 24">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                        <path
+                                                            d="M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" />
+                                                    </svg>
                                                 </svg>
                                             </div>
                                             <span class="text-sm font-medium text-gray-900">Twin Sized Bed</span>
@@ -133,14 +147,18 @@
                                         <div class="text-sm text-gray-600 mb-3">
                                             Selected:
                                             <span class="font-bold text-[var(--color-skyblue)]">
-                                            {{ packageData?.number_of_days ?? 0 }} {{ (packageData?.number_of_days ?? 0) > 1 ? 'Days' : 'Day' }}, {{ packageData?.number_of_nights ?? 0 }} {{ (packageData?.number_of_nights ?? 0) > 1 ? 'Nights' : 'Night' }}
+                                                {{ packageData?.number_of_days ?? 0 }} {{ (packageData?.number_of_days
+                                                    ?? 0) > 1 ? 'Days' : 'Day' }}, {{ packageData?.number_of_nights ?? 0 }}
+                                                {{ (packageData?.number_of_nights ?? 0) > 1 ? 'Nights' : 'Night' }}
                                             </span>
-                                            <span v-if="packageData?.number_of_pax"> | Max guests: {{ packageData?.number_of_pax }}</span>
+                                            <span v-if="packageData?.number_of_pax"> | Max guests: {{
+                                                packageData?.number_of_pax }}</span>
                                         </div>
                                     </div>
                                     <div v-else class="text-sm text-gray-600 mb-3">
-                                        Selected: <span class="font-bold text-[var(--color-skyblue)]">{{ selectedTier === 1
-                                            ? 'Solo' : selectedTier ?`Group of ${selectedTier}` : 'None' }}</span>
+                                        Selected: <span class="font-bold text-[var(--color-skyblue)]">{{ selectedTier
+                                            === 1
+                                            ? 'Solo' : selectedTier ? `Group of ${selectedTier}` : 'None' }}</span>
                                         <span v-if="selectedTier"> | Max guests: {{ selectedTier }}</span>
                                     </div>
                                     <div
@@ -195,7 +213,8 @@
                                                 <span class="block text-xs text-gray-500">(Age 60+)</span>
                                             </div>
                                             <div class="flex items-center gap-2">
-                                                <button @click="decrement('senior')" class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
+                                                <button @click="decrement('senior')"
+                                                    class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20
                                                 disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed"
                                                     :disabled="guestCounts.senior === 0">
                                                     -
@@ -210,7 +229,8 @@
                                                 </button>
                                             </div>
                                         </div>
-                                        <div v-if="guestError" class="mt-2 text-xs font-semibold text-red-600">{{ guestError
+                                        <div v-if="guestError" class="mt-2 text-xs font-semibold text-red-600">{{
+                                            guestError
                                             }}</div>
                                     </div>
                                 </div>
@@ -267,7 +287,8 @@
                                     <!-- Last Name -->
                                     <div>
                                         <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
-                                        <input ref="lastNameInput" type="text" v-model="bookingForm.contactPerson.last_name"
+                                        <input ref="lastNameInput" type="text"
+                                            v-model="bookingForm.contactPerson.last_name"
                                             class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                             placeholder="Enter your last name" />
                                         <a v-if="contactErrors.last_name" class="text-xs text-red-600 mt-1 block">{{
@@ -308,7 +329,8 @@
 
                             <!-- Guest Details -->
                             <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Details</h2>
+                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Details
+                                </h2>
                                 <div class="space-y-3 md:space-y-4">
                                     <div>
                                         <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
@@ -345,11 +367,13 @@
                 <!-- Guest Names & Ages Section -->
                 <div class="container mx-auto max-w-6xl px-4 mb-4">
                     <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages
+                        </h2>
                         <div class="space-y-6">
                             <div>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex gap-2 items-center">
+                                    <div v-for="n in travelerCount" :key="'traveler-' + n"
+                                        class="flex gap-2 items-center">
                                         <input type="text"
                                             class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                             :placeholder="`Traveler ${n} Name`" v-model="travelers[n - 1].name" />
@@ -368,7 +392,8 @@
                     <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
                         <!-- Package Summary -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ isAccommodation ? 'Accommodation Package' : 'Tour Package' }}</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ isAccommodation
+                                ? 'Accommodation Package' : 'Tour Package' }}</h2>
                             <div class="space-y-2 md:space-y-3">
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Package:</span>
@@ -380,7 +405,8 @@
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Duration:</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ packageData?.duration_text || `${packageData?.number_of_days || 0} Days, ${packageData?.number_of_nights || 0} Nights` }}
+                                            {{ packageData?.duration_text || `${packageData?.number_of_days || 0} Days,
+                                            ${packageData?.number_of_nights || 0} Nights` }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
@@ -404,24 +430,28 @@
                                 </div>
                                 <div v-if="!isAccommodation" class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">Time:</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime
+                                        }}</span>
                                 </div>
 
                                 <!-- Number of Guests Section -->
                                 <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Adults:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.adult
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{
+                                            guestCounts.adult
                                             }}</span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Children:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.child
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{
+                                            guestCounts.child
                                             }}</span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Seniors:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.senior
+                                        <span class="text-sm font-medium text-gray-400 md:text-base">{{
+                                            guestCounts.senior
                                             }}</span>
                                     </div>
                                 </div>
@@ -452,11 +482,13 @@
                                         <div class="flex justify-between">
                                             <span class="text-sm text-gray-600 md:text-base">Amount per pax:</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
-                                                {{ packageData?.price_display || (`₱ ${(Number(packageData?.amount_per_pax || 0)).toLocaleString()}`) }}
+                                                {{ packageData?.price_display || (`₱
+                                                ${(Number(packageData?.amount_per_pax || 0)).toLocaleString()}`) }}
                                             </span>
                                         </div>
                                         <div class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Total Package Amount:</span>
+                                            <span class="text-sm text-gray-600 md:text-base">Total Package
+                                                Amount:</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
                                                 ₱ {{ Number(packageData?.total_amount || 0).toLocaleString() }}
                                             </span>
@@ -489,39 +521,46 @@
 
                         <!-- Mode of Payment -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payments</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payments
+                            </h2>
                             <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div
+                                    class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_Gcash.png" alt="GCash"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div
+                                    class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_UB.png" alt="union_bank"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div
+                                    class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_VISAMS.png" alt="credit_card"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div
+                                    class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_cash.png" alt="cash"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div
+                                    class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer"
                                             class="h-12 object-contain md:h-16" />
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div
+                                    class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
                                     <div class="text-center">
                                         <img src="/images/paylogo_maya.png" alt="paymaya"
                                             class="h-12 object-contain md:h-16" />
@@ -534,7 +573,7 @@
                                         :referenceNo="bookingReference" :bookingReference="bookingReference"
                                         :paymentReference="paymentReference"
                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                        :package-price="totalPrice" :payment-method="selectedPaymentMethodCode"
+                                        :package-price="totalPrice" :payment-method="selectedMode"
                                         :payment-type="'full'" :location="packageData?.location"
                                         :date="formatDate(bookingForm.bookDate)" :time="packageTime"
                                         :lead-guest="contactPersonFullName" :email="bookingForm.contactPerson.email"
@@ -558,10 +597,53 @@
                                                 travelers: travelers,
                                             },
                                             total_amount: totalPrice,
-                                            payment_method: selectedPaymentMethodCode,
-                                        }" @close-modal="handleCloseModal"
-                                        @book-package="handleBookPackage" />
+                                            payment_method: selectedMode,
+                                        }" @close-modal="handleCloseModal" @book-package="handleBookPackage" />
                                 </Teleport>
+                            </div>
+
+                            <!-- Payment Method Title and Buttons -->
+
+                            <div class="mb-4">
+
+                                <h3 class="mb-2 text-base font-semibold text-gray-900">Select Payment Method</h3>
+
+                                <div class="flex gap-3">
+
+                                    <button @click="selectedMode = 'qr'" :class="[
+
+                                        'flex-1 rounded-lg px-4 py-2 font-semibold transition-colors border',
+
+                                        selectedMode === 'qr'
+
+                                            ? 'bg-[var(--color-skyblue)] text-white border-[var(--color-skyblue-dark)]'
+
+                                            : 'bg-white text-[var(--color-skyblue-dark)] border-gray-200 hover:bg-[var(--color-skyblue)]/10'
+
+                                    ]">
+
+                                        QR Code
+
+                                    </button>
+
+                                    <button @click="selectedMode = 'online'" :class="[
+
+                                        'flex-1 rounded-lg px-4 py-2 font-semibold transition-colors border',
+
+                                        selectedMode === 'online'
+
+                                            ? 'bg-[var(--color-skyblue)] text-white border-[var(--color-skyblue-dark)]'
+
+                                            : 'bg-white text-[var(--color-skyblue-dark)] border-gray-200 hover:bg-[var(--color-skyblue)]/10'
+
+                                    ]">
+
+                                        Online Payment
+
+                                    </button>
+
+                                </div>
+
                             </div>
 
                             <div class="mb-4 text-xs text-gray-600 md:mb-6">
@@ -659,7 +741,7 @@ const selectedPaymentMethod = ref<any>(null);
 const paymentReference = ref('');
 const bookingReference = ref('');
 
-const selectedMode = ref(''); // or set a default value, e.g. 'online'
+const selectedMode = ref<'qr' | 'online'>('qr'); // or set a default value, e.g. 'online'
 
 // --- Pricing & Guest State ---
 const pricingTiers = ref<any[]>([]);
@@ -952,7 +1034,7 @@ async function proceedToPayment() {
     // Log the data being sent
     console.log('Proceed to Payment - Form Data:', {
         contactPerson: contact,
-        selectedPaymentMethod: selectedPaymentMethodCode.value,
+        selectedPaymentMethod: selectedMode.value,
         selectedTier: selectedTier.value,
         guestCounts: guestCounts.value,
         totalPrice: totalPrice.value,
