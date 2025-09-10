@@ -271,7 +271,18 @@
                             class="w-[300px] flex-shrink-0 p-2"
                         >
                             <Card class="flex h-full w-full flex-col border-none bg-white transition-shadow hover:shadow-lg">
-                                <div class="h-45 w-full rounded-t-xl bg-gray-500">
+                                <div class="h-45 w-full rounded-t-xl">
+                                    <img
+                                    :src="getPackageImage(item)"
+                                    class="h-full w-full object-cover rounded-t-xl"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                    />
+
                                     <div class="relative mx-3 h-full w-full overflow-hidden rounded-t-xl">
                                         <svg
                                             class="absolute bottom-0 left-0 p-1 text-sm"
@@ -300,7 +311,7 @@
                                 </div>
                                 <div class="flex flex-1 flex-col py-2">
                                     <div class="text-md mx-3 flex-1 text-black">
-                                        {{ item.description }}
+                                        {{ item.title }}
                                     </div>
                                     <div class="flex items-center gap-1 px-3 text-black">
                                         From

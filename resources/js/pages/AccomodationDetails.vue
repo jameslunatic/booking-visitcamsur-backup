@@ -19,7 +19,19 @@
                 <!-- Breadcrumb -->
                 <!-- Title -->
                 <Card class="mb-5 h-full">
-                    <div class="h-100 w-full rounded-xl bg-gray-500"></div>
+                    <div class="h-100 w-full rounded-xl bg-gray-500">
+                        <img
+                            :src=pkg.featured_image.url
+                            :alt="pkg.title"
+                            class="h-full w-full object-cover"
+                            @error="
+                                (event) => {
+                                    const target = event.target as HTMLImageElement;
+                                    if (target) target.src = '/images/logo_blue.png';
+                                }
+                            "
+                        />
+                    </div>
                 </Card>
                 <!-- Seasonal Title & Description -->
                 <div v-if="pkg.id === 9 || pkg.id === 10">
