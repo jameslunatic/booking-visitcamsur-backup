@@ -226,32 +226,29 @@
                                                 </button>
                                             </div>
                                         </div>
-                                        <div v-if="guestError" class="mt-2 text-xs font-semibold text-red-600">{{
-                                            guestError
-                                            }}</div>
                                     </div>
                                 </div>
                                 <!-- Availability Status -->
                                     <div class="mt-3" v-if="bookingForm.bookDate">
-<div class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
+                                   <div class="flex items-center gap-3 rounded-lg border p-3 font-semibold shadow-sm"
     :class="{
         // Age selection error takes priority
-        'border-red-250 bg-red-50': totalGuests === 0,
-        'border-green-200 bg-green-50': availabilityStatus === 'Available' && totalGuests !== 0,
-        'border-red-200 bg-red-50': availabilityStatus === 'Unavailable' && totalGuests !== 0,
-        'border-blue-200 bg-[var(--color-skyblue)]/10': availabilityStatus === 'Checking...' && totalGuests !== 0
+        'border-red-250 bg-red-50': totalGuests === 0 || guestError,
+        'border-green-200 bg-green-50': availabilityStatus === 'Available' && !guestError && totalGuests !== 0,
+        'border-red-200 bg-red-50': availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0,
+        'border-blue-200 bg-[var(--color-skyblue)]/10': availabilityStatus === 'Checking...' && !guestError && totalGuests !== 0
     }">
     <div class="flex h-6 w-6 items-center justify-center rounded-full shadow"
         :class="{
-            'bg-red-550': totalGuests === 0,
-            'bg-green-500': availabilityStatus === 'Available' && totalGuests !== 0,
-            'bg-red-500': availabilityStatus === 'Unavailable' && totalGuests !== 0,
-            'bg-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && totalGuests !== 0,
-            'bg-gray-300': !['Available', 'Unavailable', 'Checking...'].includes(availabilityStatus) && totalGuests !== 0
+            'bg-red-600': totalGuests === 0 || guestError,
+            'bg-green-500': availabilityStatus === 'Available' && !guestError && totalGuests !== 0,
+            'bg-red-500': availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0,
+            'bg-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && !guestError && totalGuests !== 0,
+            'bg-gray-300': !['Available', 'Unavailable', 'Checking...'].includes(availabilityStatus) && !guestError && totalGuests !== 0
         }">
-        <!-- Icon: show warning for age selection error, else check/x -->
-        <svg v-if="totalGuests === 0" class="h-3 w-3" fill="red" stroke="red" stroke-width="6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        <!-- Icon: show warning for age selection error, guest error, else check/x -->
+        <svg v-if="totalGuests === 0 || guestError" class="h-3 w-3" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
+            <path  d="M6 18L18 6M6 6l12 12" />
         </svg>
         <svg v-else class="h-3 w-3" fill="none" stroke="white" stroke-width="6" viewBox="0 0 24 24">
             <path v-if="availabilityStatus === 'Available'" d="M5 13l4 4L19 7" />
@@ -260,15 +257,14 @@
     </div>
     <span class="text-sm font-medium"
         :class="{
-            'text-red-600': totalGuests === 0,
-            'text-green-700': availabilityStatus === 'Available' && totalGuests !== 0,
-            'text-red-700': availabilityStatus === 'Unavailable' && totalGuests !== 0,
-            'text-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && totalGuests !== 0
+            'text-red-600': totalGuests === 0 || guestError,
+            'text-green-700': availabilityStatus === 'Available' && !guestError && totalGuests !== 0,
+            'text-red-700': availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0,
+            'text-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && !guestError && totalGuests !== 0
         }">
-        {{ availabilityStatusDisplay }}
+        {{ guestError || availabilityStatusDisplay }}
     </span>
 </div>
-
                                     </div>
                             </div>
                         </div>
