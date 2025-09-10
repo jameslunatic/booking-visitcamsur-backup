@@ -176,6 +176,17 @@ function addToTripCart(item: any) {
                     <Card class="h-full transition-shadow hover:shadow-lg">
                         <!-- Image/Placeholder -->
                         <div class="h-45 w-full rounded-t-xl bg-gray-500 relative">
+                            <img
+                                    :src="item.featured_image.url"
+                                    :alt="item.title || item.name"
+                                    class="h-full w-full object-cover"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                />
                             <!-- Seasonal Tag -->
                             <div
                                 v-if="item.seasonal_tags && item.seasonal_tags.length > 0"
