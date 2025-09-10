@@ -1,5 +1,6 @@
 <template>
   <div class="vc-modal" :class="{ 'is-active': showModal }">
+    <ToastContainer />
     <div class="vc-modal-background" @click="closeModal"></div>
     <div class="vc-modal-card">
       <header class="vc-modal-card-head">
@@ -46,6 +47,7 @@ import { computed } from 'vue';
 import { useCart } from '@/composables/useCart';
 import axios from 'axios';
 import { useToast } from '@/composables/useToast';
+import ToastContainer from '@/components/ToastContainer.vue';
 
 const { showSuccess, showError } = useToast();
 
@@ -158,7 +160,7 @@ async function confirmPayment() {
             const sameDate = targetDate ? it?.date === targetDate : true;
             return !(sameType && sameId && sameDate);
           });
-        } catch {}
+        } catch { }
         window.location.href = data.data.payment_url;
       } else {
         console.error('Payment URL not found in response:', data);
@@ -192,7 +194,7 @@ async function confirmPayment() {
             console.log('No selection IDs found, cart cleanup handled by CartBookingPage');
           }
           localStorage.removeItem('cartBookingSelectionIds');
-        } catch {}
+        } catch { }
         window.location.href = data.data.payment_url;
       } else {
         console.error('Payment URL not found in response:', data);
@@ -203,14 +205,13 @@ async function confirmPayment() {
     }
   } catch (err) {
     console.error('Payment confirmation error:', err);
-    const errorMessage = err instanceof Error ? err.response?.data.message : 'Payment confirmation failed. Please check your connection and try again.';
+    const errorMessage = err instanceof Error ? err.response.data.message : 'Payment confirmation failed. Please check your connection and try again.';
     showError(errorMessage);
   }
 }
 </script>
 
 <style scoped>
-
 .vc-modal {
   display: none;
   position: fixed;
@@ -219,14 +220,17 @@ async function confirmPayment() {
   background: rgba(30, 64, 175, 0.08);
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
+
 .vc-modal.is-active {
   display: flex;
 }
+
 .vc-modal-background {
   position: absolute;
   inset: 0;
   background: rgba(30, 64, 175, 0.12);
 }
+
 .vc-modal-card {
   position: absolute;
   top: 50%;
@@ -240,10 +244,19 @@ async function confirmPayment() {
   overflow: hidden;
   animation: fadeIn 0.2s;
 }
+
 @keyframes fadeIn {
-  from { opacity: 0; transform: translate(-50%, -60%);}
-  to { opacity: 1; transform: translate(-50%, -50%);}
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
 }
+
 .vc-modal-card-head {
   display: flex;
   align-items: center;
@@ -252,12 +265,14 @@ async function confirmPayment() {
   border-bottom: 1px solid #e5e7eb;
   background: #f8fafc;
 }
+
 .vc-modal-card-title {
   font-size: 1.15rem;
   font-weight: 700;
   color: #1e40af;
   letter-spacing: 0.01em;
 }
+
 .vc-close {
   background: none;
   border: none;
@@ -267,16 +282,20 @@ async function confirmPayment() {
   line-height: 1;
   transition: color 0.15s;
 }
+
 .vc-close:hover {
   color: #1e40af;
 }
+
 .vc-modal-card-body {
   padding: 1.5rem;
   text-align: center;
 }
+
 .vc-payment-icon {
   margin-bottom: 0.5rem;
 }
+
 .vc-payment-logo {
   height: 48px;
   width: auto;
@@ -286,28 +305,33 @@ async function confirmPayment() {
   background: #f1f5f9;
   object-fit: contain;
 }
+
 .vc-payment-name {
   font-size: 2.1rem;
   font-weight: 600;
   color: #1e293b;
   margin-bottom: 0.25rem;
 }
+
 .vc-payment-desc {
   color: #64748b;
   font-size: 0.98rem;
   margin-bottom: 0.5rem;
 }
+
 .vc-payment-fee {
   color: #1e40af;
   font-size: 0.98rem;
   margin-bottom: 0.5rem;
 }
+
 .vc-payment-details {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   text-align: left;
 }
+
 .vc-modal-card-foot {
   display: flex;
   justify-content: flex-end;
@@ -316,6 +340,7 @@ async function confirmPayment() {
   border-top: 1px solid #e5e7eb;
   background: #f8fafc;
 }
+
 .vc-btn {
   padding: 0.55rem 1.3rem;
   border-radius: 8px;
@@ -325,17 +350,21 @@ async function confirmPayment() {
   cursor: pointer;
   transition: background 0.18s, color 0.18s;
 }
+
 .vc-btn-primary {
   background: #2563eb;
   color: #fff;
 }
+
 .vc-btn-primary:hover {
   background: #1e40af;
 }
+
 .vc-btn-secondary {
   background: #e0e7ef;
   color: #1e40af;
 }
+
 .vc-btn-secondary:hover {
   background: #c7d2fe;
 }
@@ -351,6 +380,7 @@ async function confirmPayment() {
   background: #22c55e;
   color: #fff;
 }
+
 .vc-btn-success:hover {
   background: #16a34a;
 }
