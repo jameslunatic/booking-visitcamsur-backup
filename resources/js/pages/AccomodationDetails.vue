@@ -19,11 +19,11 @@
                 <!-- Breadcrumb -->
                 <!-- Title -->
                 <Card class="mb-5 h-full">
-                    <div class="h-100 w-full rounded-xl bg-gray-500">
+                    <div class="h-100 w-full rounded-xl">
                         <img
                             :src=pkg.featured_image.url
                             :alt="pkg.title"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full rounded-xl object-cover"
                             @error="
                                 (event) => {
                                     const target = event.target as HTMLImageElement;
