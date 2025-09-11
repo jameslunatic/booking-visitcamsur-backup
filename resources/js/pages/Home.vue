@@ -263,7 +263,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                         </svg>
                     </button>
-                    <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
+                    <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-2">
                         <Link
                             v-for="item in accomodation"
                             :key="item.id"
