@@ -64,6 +64,19 @@
                         ></span>
                         </div>
                     </div>
+                    <div v-else class="relative h-100 w-full rounded-xl overflow-hidden">
+                        <!-- Images -->
+                        <div class="flex transition-transform duration-500 ease-in-out" :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
+                            <div class="min-w-full h-100">
+                                <img
+                                :src="'/images/logo_blue.png'"
+                                :alt="pkg.title"
+                                class="h-full w-full rounded-xl object-cover"
+                                @error="onImageError"
+                                />
+                            </div>
+                        </div>
+                    </div>
                 </Card>
                 <!-- Seasonal Title & Description -->
                 <div v-if="pkg.id === 9 || pkg.id === 10">
