@@ -29,7 +29,7 @@
                             class="min-w-full h-100 "
                         >
                             <img
-                            :src="image.full_url"
+                            :src="pkg.featured_image?.full_url || '/images/logo_blue.png'"
                             :alt="pkg.title"
                             class="h-full w-full rounded-xl object-cover"
                             @error="onImageError"
