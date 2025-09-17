@@ -29,7 +29,7 @@
                             class="min-w-full h-100 "
                         >
                             <img
-                            :src="image.url"
+                            :src="image.full_url"
                             :alt="pkg.title"
                             class="h-full w-full rounded-xl object-cover"
                             @error="onImageError"
