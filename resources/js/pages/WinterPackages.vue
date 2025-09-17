@@ -177,7 +177,7 @@ function addToTripCart(item: any) {
                         <!-- Image/Placeholder -->
                         <div class="h-45 w-full rounded-t-xl bg-gray-500 relative">
                             <img
-                                    :src="item.featured_image.url"
+                                    :src="item.featured_image?.url || '/images/logo_blue.png'"
                                     :alt="item.title || item.name"
                                     class="h-full w-full object-cover rounded-t-xl"
                                     @error="
