@@ -136,7 +136,7 @@
                             :key="pkg.id"
                             :href="route('accomodations.show', pkg.id)"
                             :class="[
-                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
+                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-lg cursor-pointer opacity-90',
                             ]"
                         >
                             <div>
