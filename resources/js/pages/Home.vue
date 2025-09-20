@@ -136,7 +136,7 @@
                             :key="pkg.id"
                             :href="route('accomodations.show', pkg.id)"
                             :class="[
-                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
+                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-lg cursor-pointer',
                             ]"
                         >
                             <div>
@@ -263,7 +263,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                         </svg>
                     </button>
-                    <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-2">
+                    <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-0">
                         <Link
                             v-for="item in accomodation"
                             :key="item.id"
@@ -309,11 +309,11 @@
                                         <p class="text-md absolute bottom-0 left-0 mx-6 py-1 text-white">CWC</p>
                                     </div>
                                 </div>
-                                <div class="flex flex-1 flex-col py-2">
-                                    <div class="text-md mx-3 flex-1 text-black">
+                                <div class="flex flex-1 flex-col py-0 px-5 pb-5">
+                                    <div class="text-md mx-0 flex-1 text-black">
                                         {{ item.title }}
                                     </div>
-                                    <div class="flex items-center gap-1 px-3 text-black">
+                                    <div class="flex items-center gap-1 px-0 text-black">
                                         From
                                         <p class="font-bold text-[#2eb9f2]">{{ item.price_display.toLocaleString() }}</p>
                                     </div>

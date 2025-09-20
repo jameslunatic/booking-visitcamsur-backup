@@ -16,7 +16,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-    <div class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+    <div class="overflow-hidden rounded-xl border-gray-100 bg-white shadow-sm">
         <!-- Header -->
         <div class="flex items-center justify-between bg-[var(--color-skyblue)] px-6 py-4">
             <div>
