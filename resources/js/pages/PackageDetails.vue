@@ -101,7 +101,7 @@
                         </div>
                     </Card>
                     <!-- Info Row: Rating, Duration, Max -->
-                    <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6">
+                    <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6 mt-3">
                         <!-- Rating hidden as requested -->
                         <!-- <div class="flex items-center gap-1">
                             <svg class="h-4 w-4 md:h-5 md:w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">

@@ -651,7 +651,7 @@ onMounted(() => {
                         :data="{ fallback: pkg }"
                         class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                     >
-                        <div class="relative mb-3 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65">
+                        <div class="relative mb-0 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65">
                             <img
                                 :src="pkg._computedImage"
                                 :alt="pkg.title || pkg.name"
