@@ -201,29 +201,29 @@ function addToTripCart(item: any) {
                         </div>
 
                         <!-- Description and Title -->
-                        <div class="px-3">
+                        <div class="px-5">
                             <CardTitle class="ml-auto">
                                 {{ item.title }}
                             </CardTitle>
-                            <CardDescription>
+                            <CardDescription class="mt-2">
                                 {{ item.description }}
                             </CardDescription>
                         </div>
 
                         <!-- Days, Nights, and Pax Information -->
-                        <div class="mb-3 px-3">
+                        <div class="px-5">
                             <CardDescription>{{ item.duration_text }}</CardDescription>
                             <CardDescription>Good for {{ item.number_of_pax }} Pax</CardDescription>
                         </div>
 
                         <!-- Price Section -->
-                        <div class="inline-flex gap-1 px-3">
+                        <div class="inline-flex gap-1 px-5">
                             <p class="font-semibold text-[#2eb9f2]">$ {{ item.total_amount_usd }}</p>
                             per person
                         </div>
 
                         <!-- Action Buttons (Add to Cart & Book Now) -->
-                        <div class="mx-2 my-2">
+                        <div class="mx-5 my-2 mb-6">
                             <div class="flex flex-col gap-2 sm:flex-row">
                                 <button
                                     @click.stop.prevent="addToTripCart(item)"
