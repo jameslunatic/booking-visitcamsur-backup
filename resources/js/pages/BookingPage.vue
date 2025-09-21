@@ -28,7 +28,7 @@
                     <!-- Package Image/Name and Booking Details Row -->
                     <div class="mb-4 grid grid-cols-1 gap-4 md:mb-6 md:gap-6 lg:grid-cols-2">
                         <!-- Left Column: Package Image and Name -->
-                        <div class="h-full overflow-hidden rounded-lg border border-gray-200 bg-white md:rounded-xl">
+                        <div class="h-full overflow-hidden rounded-lg border-gray-200 bg-white md:rounded-xl">
                             <img :src="getImageUrl(packageData?.images?.[0])"
                                 :alt="packageData?.title || 'Package Image'" class="h-40 w-full object-cover md:h-48"
                                 @error="onImageError" />
@@ -272,7 +272,7 @@
                 </div>
 
                 <!-- Contact Information Forms - Full Width Gray Background -->
-                <div class="mb-4 bg-gray-50 py-4 md:mb-6 md:py-6">
+                <div class="mb-4 py-4 md:mb-6 md:py-6">
                     <div class="container mx-auto max-w-6xl px-4">
                         <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
                             <!-- Group Contact Person -->
