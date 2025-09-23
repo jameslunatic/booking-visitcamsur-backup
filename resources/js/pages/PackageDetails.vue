@@ -418,7 +418,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 
@@ -429,7 +429,7 @@ const error = ref('');
 const showFullDescription = ref(false);
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
-
+let intervalId: number | null | undefined = null;
 // Cart functionality
 const { addToCart, getCartItems } = useCart();
 const { showSuccess } = useToast();
@@ -521,6 +521,7 @@ function getRecLowestPrice(pricingTiers: string | null | undefined) {
     return 0;
 }
 
+
 const shortDescription = computed(() => {
     if (!pkg.value?.description) return '';
     return pkg.value.description.length > 180 ? pkg.value.description.slice(0, 180) + '...' : pkg.value.description;
@@ -604,6 +605,21 @@ onMounted(async () => {
         }
     }
     await fetchPackageDetails(true);
+});
+
+onMounted(() => {
+  if (pkg.value?.images?.length > 1) {
+    intervalId = setInterval(() => {
+      currentIndex.value =
+        (currentIndex.value + 1) % pkg.value.images.length;
+    }, 4500);
+  }
+});
+
+onBeforeUnmount(() => {
+  if (intervalId) {
+    clearInterval(intervalId);
+  }
 });
 
 async function fetchPackageDetails(updateCache = true) {
