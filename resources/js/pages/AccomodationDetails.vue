@@ -433,7 +433,7 @@ onMounted(() => {
     intervalId = setInterval(() => {
       currentIndex.value =
         (currentIndex.value + 1) % pkg.value.images.length;
-    }, 5000);
+    }, 4500);
   }
 });
 
