@@ -38,20 +38,20 @@
                         </div>
 
                         <!-- Prev Button -->
-                        <button
+                        <!-- <button
                         @click="currentIndex < pkg.images.length && currentIndex > 0 ? currentIndex-- : currentIndex = pkg.images.length-1"
                         class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
                         >
                         ‹
-                        </button>
+                        </button> -->
 
                         <!-- Next Button -->
-                        <button
+                        <!-- <button
                         @click="pkg.images.length > 0 && currentIndex < pkg.images.length-1 ? currentIndex++ : currentIndex = 0"
                         class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
                         >
                         ›
-                        </button>
+                        </button> -->
 
                         <!-- Indicators -->
                         <div class="absolute bottom-2 w-full flex justify-center space-x-2">
@@ -266,7 +266,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
@@ -287,7 +287,7 @@ const error = ref('');
 // const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const currentIndex = ref(0);
-
+let intervalId: number | null | undefined = null;
 
 function onImageError(event: Event) {
   const target = event.target as HTMLImageElement;
@@ -428,6 +428,20 @@ onMounted(async () => {
     await fetchPackageDetails(true);
 });
 
+onMounted(() => {
+  if (pkg.value?.images?.length > 1) {
+    intervalId = setInterval(() => {
+      currentIndex.value =
+        (currentIndex.value + 1) % pkg.value.images.length;
+    }, 5000);
+  }
+});
+
+onBeforeUnmount(() => {
+  if (intervalId) {
+    clearInterval(intervalId);
+  }
+});
 async function fetchPackageDetails(updateCache = true) {
     try {
         const res = await fetch(`${API_BASE}/accommodation-packages/${props.id}`, {
