@@ -73,20 +73,20 @@
                             </div>
 
                             <!-- Prev Button -->
-                            <button
+                            <!-- <button
                             @click="currentIndex < pkg.images.length && currentIndex > 0 ? currentIndex-- : currentIndex = pkg.images.length-1"
                             class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
                             >
                             ‹
-                            </button>
+                            </button> -->
 
                             <!-- Next Button -->
-                            <button
+                            <!-- <button
                             @click="pkg.images.length > 0 && currentIndex < pkg.images.length-1 ? currentIndex++ : currentIndex = 0"
                             class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
                             >
                             ›
-                            </button>
+                            </button> -->
 
                             <!-- Indicators -->
                             <div class="absolute bottom-2 w-full flex justify-center space-x-2">
