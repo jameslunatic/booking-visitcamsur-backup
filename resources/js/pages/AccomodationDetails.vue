@@ -26,7 +26,8 @@
                         <div
                             v-for="(image, index) in pkg.images"
                             :key="index"
-                            class="min-w-full h-100 "
+                            class="min-w-full h-100 transition-transform duration-[4500ms] ease-in-out"
+                            :class="index === currentIndex ? 'scale-110' : 'scale-100'"
                         >
                             <img
                             :src="image?.full_url || '/images/logo_blue.png'"

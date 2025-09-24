@@ -66,7 +66,8 @@
                                 <img
                                 :src="image.url"
                                 :alt="pkg.title"
-                                class="h-full w-full rounded-xl object-cover"
+                                class="h-full w-full rounded-xl object-cover transition-transform duration-[4500ms] ease-in-out"
+                                :class="index === currentIndex ? 'scale-110' : 'scale-100'"
                                 @error="onImageError"
                                 />
                             </div>

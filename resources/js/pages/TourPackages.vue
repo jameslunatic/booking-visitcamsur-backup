@@ -590,7 +590,7 @@ onMounted(() => {
                                 <img
                                     :src="pkg.image"
                                     :alt="pkg.title"
-                                    class="h-full w-full object-cover"
+                                    class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
@@ -655,7 +655,7 @@ onMounted(() => {
                             <img
                                 :src="pkg._computedImage"
                                 :alt="pkg.title || pkg.name"
-                                class="h-full w-full object-cover"
+                                class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
                                 loading="lazy"
                                 @error="
                                     (event) => {

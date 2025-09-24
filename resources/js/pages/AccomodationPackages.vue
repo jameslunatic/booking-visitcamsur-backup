@@ -165,11 +165,11 @@ function addToTripCart(item: any) {
                     <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
                         <Card class="h-full transition-shadow hover:shadow-lg">
                             <!-- Image/Placeholder -->
-                            <div class="h-45 w-full rounded-t-xl bg-gray-500">
+                            <div class="h-45 w-full rounded-t-xl bg-gray-500 overflow-hidden">
                                 <img
                                     :src="item.featured_image?.full_url || '/images/logo_blue.png'"
                                     :alt="item.title || item.name"
-                                    class="h-full w-full object-cover rounded-t-xl"
+                                    class="h-full w-full object-cover rounded-t-xl hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;

@@ -107,6 +107,7 @@
                             src="/images/banner.png"
                             alt="Winter Package Wakeboarding 2025-2026"
                             class="h-full w-full object-cover"
+                            :class="'animate-zoom'"
                             @error="
                                 (event) => {
                                     const target = event.target as HTMLImageElement;
@@ -270,11 +271,11 @@
                             :href="route('accomodations.show', item.id)"
                             class="w-[300px] flex-shrink-0 p-2"
                         >
-                            <Card class="flex h-full w-full flex-col border-none bg-white transition-shadow hover:shadow-lg">
-                                <div class="h-45 w-full rounded-t-xl">
+                            <Card class="flex h-full w-full flex-col border-none bg-white transition-shadow hover:shadow-lg ">
+                                <div class="h-45 w-full rounded-t-xl overflow-hidden">
                                     <img
                                     :src="getPackageImage(item)"
-                                    class="h-full w-full object-cover rounded-t-xl"
+                                    class="h-full w-full object-cover rounded-t-xl hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
@@ -443,7 +444,7 @@
                                 <img
                                     :src="getPackageImage(pkg)"
                                     :alt="pkg.title || pkg.name"
-                                    class="h-full w-full object-cover"
+                                    class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
@@ -1140,6 +1141,13 @@ onUnmounted(() => {
 } */
 
 /* -------- Forward (normal slide) -------- */
+@keyframes zoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+.animate-zoom {
+    animation: zoom 4.5s ease-in-out infinite;
+  }
 .slide-enter-active,
 .slide-leave-active {
     transition:
