@@ -104,13 +104,13 @@
                     <!-- Info Row: Rating, Duration, Max -->
                     <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6 mt-3">
                         <!-- Rating hidden as requested -->
-                        <!-- <div class="flex items-center gap-1">
+                        <div class="flex items-center gap-1">
                             <svg class="h-4 w-4 md:h-5 md:w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
                             </svg>
                             <span class="text-sm md:text-base font-semibold">{{ pkg.average_rating || '4.9' }}</span>
                             <span class="text-xs md:text-sm text-gray-400">/ 5</span>
-                        </div> -->
+                        </div>
                         <div class="flex items-center gap-1">
                             <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path
@@ -375,9 +375,10 @@
                     <div v-if="recommendations.length" class="mt-8 md:mt-10">
                         <h2 class="mb-3 text-base font-bold text-gray-900 md:mb-4 md:text-lg">Don't miss these</h2>
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-                            <div
+                            <Link
                                 v-for="rec in recommendations"
                                 :key="rec.id"
+                                :href="route('packages.show', rec.id)"
                                 class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm md:gap-4 md:rounded-xl"
                             >
                                 <img
@@ -396,11 +397,12 @@
                                         </svg>
                                         <span>{{ rec.average_rating || '4.9' }}</span>
                                         <span class="text-gray-400">|</span>
-                                        <span>₱ {{ getRecLowestPrice(rec.pricing_tiers).toLocaleString() }}</span>
+                                        <!-- Set rec as price_per_person -->
+                                        <span>{{ rec.formatted_price }}</span>
                                         <span class="text-xs text-gray-400">per person</span>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -415,6 +417,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
+import { Link } from '@inertiajs/vue3';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, router } from '@inertiajs/vue3';
