@@ -249,7 +249,39 @@
                 </div>
 
                 <!-- Info Row: Rating, Duration, Max -->
-
+                <div v-if="recommendations.length" class="mt-8 md:mt-10">
+                    <h2 class="mb-3 text-base font-bold text-gray-900 md:mb-4 md:text-lg">Don't miss these</h2>
+                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+                        <Link
+                            v-for="rec in recommendations"
+                            :key="rec.id"
+                            :href="route('accomodations.show', rec.id)"
+                            class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm md:gap-4 md:rounded-xl"
+                        >
+                            <img
+                                :src="getRecommendationImage(rec)"
+                                :alt="rec.title"
+                                class="h-12 w-12 flex-shrink-0 rounded-lg object-cover md:h-16 md:w-16"
+                                @error="onImageError($event)"
+                            />
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate text-sm font-semibold text-gray-900 md:text-base">{{ rec.title }}</div>
+                                <div class="mt-1 flex items-center gap-2 text-xs text-gray-500 md:text-sm">
+                                    <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                        />
+                                    </svg>
+                                    <span>{{ rec.average_rating || '4.9' }}</span>
+                                    <span class="text-gray-400">|</span>
+                                    <!-- Set rec as price_per_person -->
+                                    <span>{{ rec.price_display }}</span>
+                                    <span class="text-xs text-gray-400">per person</span>
+                                </div>
+                            </div>
+                        </Link>
+                    </div>
+                </div>
                 <!-- Description Box -->
                 <AppFooter />
             </div>
@@ -262,6 +294,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
+import { Link } from '@inertiajs/vue3';
 import Card from '@/components/ui/card/Card.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -285,7 +318,7 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 // const showFullDescription = ref(false);
-// const recommendations = ref<any[]>([]);
+const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const currentIndex = ref(0);
 let intervalId: number | null | undefined = null;
@@ -409,6 +442,22 @@ const accordionItems = [
     },
 ];
 
+function getRecommendationImage(rec: any) {
+    if (rec.images && rec.images.length && rec.images[0].url) return rec.images[0].url;
+    return '/images/logo_blue.png';
+}
+
+async function fetchRecommendations() {
+    try {
+        const res = await fetch(`${API_BASE}/accommodation-packages`, { headers: { Accept: 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        let recs = Array.isArray(data.data) ? data.data : data;
+        recs = recs.filter((p: any) => p.id !== pkg.value?.id).slice(0, 5);
+        recommendations.value = recs;
+    } catch {}
+}
+
 // Preview images for 'Here's what's ahead'
 onMounted(async () => {
     loading.value = true;
@@ -455,7 +504,7 @@ async function fetchPackageDetails(updateCache = true) {
             pkg.value = data.data || data;
         }
         console.log('package details', pkg.value);
-
+        fetchRecommendations();
         // Fetch user's liked packages after loading package details
         await fetchUserLikedPackages();
 
