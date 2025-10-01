@@ -348,6 +348,61 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Comment Section -->
+                    <div class="my-6 md:my-8">
+                        <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
+                            <h3 class="mb-3 text-base font-semibold text-gray-900 md:text-lg">Comments ({{ comments.length }})</h3>
+
+                            <!-- Add Comment Form -->
+                            <div class="mb-4 flex gap-3">
+                                <input
+                                    v-model="commentInput"
+                                    @keyup.enter="addComment"
+                                    type="text"
+                                    placeholder="Share your thoughts about this accommodation..."
+                                    class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                                    :disabled="isCommenting"
+                                />
+                                <button
+                                    @click="addComment"
+                                    :disabled="!commentInput?.trim() || isCommenting"
+                                    class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
+                                >
+                                    {{ isCommenting ? 'Posting...' : 'Post' }}
+                                </button>
+                            </div>
+
+                            <!-- Comments List -->
+                            <div v-if="loadingComments" class="flex items-center justify-center py-4">
+                                <div class="text-sm text-gray-500">Loading comments...</div>
+                            </div>
+                            <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-gray-500">
+                                No comments yet. Be the first to share your thoughts!
+                            </div>
+                            <div v-else class="space-y-3">
+                                <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                                    <div class="mb-2 flex items-center gap-2">
+                                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-semibold text-white">
+                                            {{ comment.user?.name?.charAt(0)?.toUpperCase() || 'U' }}
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-medium text-gray-900">
+                                                {{ comment.user?.name || 'Anonymous' }}
+                                            </div>
+                                            <div class="text-xs text-gray-500">
+                                                {{ formatDate(comment.created_at) }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        {{ comment.content }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Here's what's ahead -->
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
@@ -466,10 +521,10 @@ const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
 // Comment functionality state
-// const comments = ref<any[]>([]);
-// const commentInput = ref<string>('');
-// const isCommenting = ref<boolean>(false);
-// const loadingComments = ref<boolean>(false);
+const comments = ref<any[]>([]);
+const commentInput = ref<string>('');
+const isCommenting = ref<boolean>(false);
+const loadingComments = ref<boolean>(false);
 
 // Share functionality state
 const sharingPackages = ref<Set<number>>(new Set());
@@ -645,7 +700,7 @@ async function fetchPackageDetails(updateCache = true) {
         await fetchUserLikedPackages();
 
         // Fetch comments for this package
-        // await fetchComments();
+        await fetchComments();
 
         // Save to cache
         if (updateCache) {
@@ -785,88 +840,92 @@ async function fetchUserLikedPackages() {
 }
 
 // Comment functionality
-// async function addComment() {
-//     const comment = commentInput.value?.trim();
-//     if (!comment || !pkg.value?.id) return;
+async function addComment() {
+    const comment = commentInput.value?.trim();
+    if (!comment || !pkg.value?.id) return;
 
-//     if (isCommenting.value) return; // Prevent multiple submissions
+    if (isCommenting.value) return; // Prevent multiple submissions
 
-//     const token = localStorage.getItem('token');
-//     if (!token) {
-//         alert('Please login to add comments');
-//         return;
-//     }
+    const token = localStorage.getItem('token');
+    if (!token) {
+        alert('Please login to add comments');
+        return;
+    }
 
-//     isCommenting.value = true;
+    isCommenting.value = true;
 
-//     try {
-//         await axios.post(`${API_BASE}/comments`, {
-//             type: 'tour_package',
-//             id: pkg.value.id,
-//             content: comment
-//         }, {
-//             headers: {
-//                 'Authorization': `Bearer ${token}`,
-//                 'Content-Type': 'application/json'
-//             }
-//         });
+    try {
+        await axios.post(`${API_BASE}/comments`, {
+            type: 'tour_package',
+            id: pkg.value.id,
+            content: comment
+        }, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
 
-//         // Clear the input
-//         commentInput.value = '';
+        // Clear the input
+        commentInput.value = '';
 
-//         // Update the comment count
-//         if (pkg.value) {
-//             pkg.value.comments_count = (pkg.value.comments_count || 0) + 1;
-//         }
+        // Update the comment count
+        if (pkg.value) {
+            pkg.value.comments_count = (pkg.value.comments_count || 0) + 1;
+        }
 
-//         // Refresh comments to show the new one
-//         await fetchComments();
+        // Refresh comments to show the new one
+        await fetchComments();
 
-//         alert('Comment added successfully!');
+        alert('Comment added successfully!');
 
-//     } catch (error) {
-//         console.error('Error adding comment:', error);
-//         alert('Failed to add comment. Please try again.');
-//     } finally {
-//         isCommenting.value = false;
-//     }
+    } catch (error) {
+        console.error('Error adding comment:', error);
+        alert('Failed to add comment. Please try again.');
+    } finally {
+        isCommenting.value = false;
+    }
+}
+
+async function fetchComments() {
+    if (!pkg.value?.id) return;
+
+    loadingComments.value = true;
+
+    try {
+        const response = await axios.get(`${API_BASE}/comments/tour_package/${pkg.value.id}`, {
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.data && Array.isArray(response.data)) {
+            comments.value = response.data;
+        } else if (response.data && response.data.data && Array.isArray(response.data.data)) {
+            comments.value = response.data.data;
+        }
+    } catch (error) {
+        console.error('Error fetching comments:', error);
+    } finally {
+        loadingComments.value = false;
+    }
+}
+
+// async function updateComments()(params:type) {
+    
 // }
 
-// async function fetchComments() {
-//     if (!pkg.value?.id) return;
-
-//     loadingComments.value = true;
-
-//     try {
-//         const response = await axios.get(`${API_BASE}/comments/tour_package/${pkg.value.id}`, {
-//             headers: {
-//                 'Accept': 'application/json'
-//             }
-//         });
-
-//         if (response.data && Array.isArray(response.data)) {
-//             comments.value = response.data;
-//         } else if (response.data && response.data.data && Array.isArray(response.data.data)) {
-//             comments.value = response.data.data;
-//         }
-//     } catch (error) {
-//         console.error('Error fetching comments:', error);
-//     } finally {
-//         loadingComments.value = false;
-//     }
-// }
-
-// function formatDate(dateString: string) {
-//     if (!dateString) return '';
-//     const date = new Date(dateString);
-//     return date.toLocaleDateString('en-US', {
-//         year: 'numeric',
-//         month: 'short',
-//         day: 'numeric',
-//         hour: '2-digit',
-//         minute: '2-digit'
-//     });
-// }
+function formatDate(dateString: string) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
 
 // Share functionality
 async function incrementShare(packageId: number, event: Event) {
