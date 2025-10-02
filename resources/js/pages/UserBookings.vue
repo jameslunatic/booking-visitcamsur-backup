@@ -122,32 +122,40 @@ function badgeClass(status: string) {
 
                 <div class="grid grid-cols-1 gap-4">
                     <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
-                    <div class="flex gap-4">
-                        <div class="hidden sm:flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
+                    <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
+                      <div class="flex gap-4">
+                        <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
                         {{ (b.booking_type?.display_name || b.booking_type?.name || 'B')[0] }}
                         </div>
                         <div class="flex-1 min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                            <h3 class="text-base md:text-lg font-semibold text-gray-900 truncate">{{ b.bookable?.title || 'Booking' }}</h3>
-                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.status)">{{ b.status || '—' }}</span>
-                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.payment_status)">{{ b.payment_status || '—' }}</span>
+                            <h3 class="text-base md:text-lg font-semibold text-[var(--color-skyblue)] truncate">{{ b.booking_reference }}</h3>
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1 ml-auto" :class="badgeClass(b.status)">{{ b.status || '—' }}</span>
+                             
                         </div>
-                        <div class="mt-1 text-sm text-gray-600">
-                            <span class="font-medium">Ref:</span> {{ b.booking_reference || b.reference_number || b.id }}
-                            <span class="mx-2">•</span>
+                        <div>
+                            <h3 class="text-base md:text-lg font-semibold text-gray-900 truncate">{{ b.bookable?.title || 'Booking' }}</h3>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_',' ') || 'Package' }}
+                        </div>
+                        <div class="my-1 text-sm text-gray-600">
                             <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
                             <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
                         </div>
-                        <div class="mt-1 text-sm text-gray-600">
-                            {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_',' ') || 'Package' }}
+                        <div class="border-t border-gray-300 flex items-center pt-2 mt-2">
+                          <div>
+                            <div class="mt-1 text-xs text-gray-500">Total Amount</div>
+                            <div class="text-base md:text-lg font-bold text-[var(--color-skyblue)]">PHP {{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}.00</div>
+                          </div>
+                          <div class="ml-auto">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.payment_status)">{{ b.payment_status || '—' }}</span>
+
+                          </div>
                         </div>
-                        </div>
-                        <div class="text-right">
-                        <div class="text-xs text-gray-500">Amount</div>
-                        <div class="text-base md:text-lg font-bold text-[var(--color-skyblue)]">₱{{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}</div>
-                        <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" class="mt-2 inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50">View</Link>
                         </div>
                     </div>
+                    </Link> 
                     </div>
                 </div>
 

@@ -14,7 +14,7 @@
 
         <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
-        <!-- <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex h-80 items-center overflow-hidden rounded-xl bg-gray-200 md:h-[500px] md:rounded-2xl">
                 <img
                     src="/images/banners/Banner.jpg"
@@ -76,7 +76,7 @@
                 </div>
                 <div class="absolute inset-0 bg-black/30" />
             </div>
-        </section> -->
+        </section>
 
         <!-- Commented out sliding banner
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
@@ -98,9 +98,8 @@
         -->
 
         <!-- New Static Banner Section -->
-        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+        <!-- <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="flex flex-col md:flex-row sm:gap-4 gap-4 md:gap-6">
-                <!-- Main Banner -->
                 <div class="flex-1">
                     <div class="relative shrink-0 overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
                         <img
@@ -118,19 +117,15 @@
                     </div>
                 </div>
 
-                <!-- Side Cards -->
                 <div class="flex md:w-64 justify-evenly max-h-48 min-w-64 md:max-h-full flex-1 md:flex-0 gap-5 md:flex-col" style="aspect-ratio: 16/9">
-                    <!-- Loading State -->
                     <div v-if="loadingWinterPackages" class="flex flex-1 items-center justify-center">
                         <div class="text-sm text-gray-500">Loading winter packages...</div>
                     </div>
 
-                    <!-- Error State -->
                     <div v-else-if="winterPackagesError" class="flex flex-1 items-center justify-center">
                         <div class="text-sm text-red-500">{{ winterPackagesError }}</div>
                     </div>
 
-                    <!-- Winter Package Cards -->
                     <template v-else>
                         <Link
                             v-for="(pkg, index) in winterPackages.slice(0, 2)"
@@ -155,7 +150,7 @@
                                                 clip-rule="evenodd"
                                             />
                                         </svg>
-                                    </div> -->
+                                    </div>
                                 </div>
                                 <div class="mb-2 flex items-center gap-1">
                                     <span
@@ -179,7 +174,7 @@
                     </template>
                 </div>
             </div>
-        </section>
+        </section> -->
 
         <!-- Feature Cards -->
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
