@@ -23,9 +23,9 @@ withDefaults(defineProps<Props>(), {
                 <h2 class="text-lg font-bold text-white md:text-xl">{{ title }}</h2>
                 <p v-if="subtitle" class="mt-1 text-sm text-white/90">{{ subtitle }}</p>
             </div>
-            <Link v-if="linkText && linkHref" :href="linkHref" class="text-sm font-medium text-white transition-colors hover:text-white/80">
+            <!-- <Link v-if="linkText && linkHref" :href="linkHref" class="text-sm font-medium text-white transition-colors hover:text-white/80">
                 {{ linkText }}
-            </Link>
+            </Link> -->
         </div>
 
         <!-- Content Slot -->

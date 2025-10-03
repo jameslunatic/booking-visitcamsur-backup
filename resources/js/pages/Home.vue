@@ -15,7 +15,7 @@
         <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
         <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="relative flex h-80 items-center overflow-hidden rounded-xl bg-gray-200 md:h-[500px] md:rounded-2xl">
+            <div class="relative flex h-80 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
                 <img
                     src="/images/banners/Banner.jpg"
                     alt="Camsur Landscape"
@@ -329,16 +329,16 @@
                 </div> -->
                  <div class="mx-auto max-w-6xl">
 
-                    <Card class="relative h-96 w-full rounded-xl overflow-hidden">
-                        <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
-                        <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-                        <div v-else class="relative h-96 w-full overflow-hidden" style="aspect-ratio: 16/9">
+                    <Card class="relative h-125 w-full rounded-xl overflow-hidden">
+                        <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
+                        <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
+                        <div v-else class="relative h-125 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                         <Transition name="fade">
                             <img
                                     :key="bannerIndex"
                                     :src="banners[bannerIndex]"
                                     alt="Pili Grove Golf"
-                                    class="feature-card-img transition-transform duration-[4500ms] ease-in-out"
+                                    class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
                                     :class="isZoomed ? 'scale-110': 'scale-100'"
                                     @error="
                                         (event) => {
