@@ -50,10 +50,10 @@
                                 <div>Only in CamSur</div>
                             </p>
                         </div>
-                        <div class="w-60 mb-12">
+                        <!-- <div class="w-60 mb-12">
                             <div class="bg-white rounded-3xl mt-4 justify-center space-x-4 text-sm p-2">Tour Packages</div>
                             <div class="bg-white rounded-3xl mt-4 justify-center space-x-4 text-sm p-2">Accommodation Packages</div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="grid-cols-1 hidden md:grid">
