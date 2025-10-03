@@ -248,8 +248,8 @@
                 </Card>
             </div>
             </div> -->
-            <SectionCard title="Accommodation Packages" subtitle="Comfortable stays for your CamSur Adventure" link-href="/accomodations">
-                <div class="relative mt-3">
+            <SectionCard title="Winter Packages" subtitle="Comfortable stays for your CamSur Adventure" link-href="/winter-packages">
+                <!-- <div class="relative mt-3">
                     <button
                         class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                         @click="scrollRow(recRowRef, -1)"
@@ -326,6 +326,30 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
                     </button>
+                </div> -->
+                 <div class="mx-auto max-w-6xl">
+
+                    <Card class="relative h-96 w-full rounded-xl overflow-hidden">
+                        <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+                        <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+                        <div v-else class="relative h-96 w-full overflow-hidden" style="aspect-ratio: 16/9">
+                        <Transition name="fade">
+                            <img
+                                    :key="bannerIndex"
+                                    :src="banners[bannerIndex]"
+                                    alt="Pili Grove Golf"
+                                    class="feature-card-img transition-transform duration-[4500ms] ease-in-out"
+                                    :class="isZoomed ? 'scale-110': 'scale-100'"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                />
+                        </Transition>
+                        </div>
+                    </Card>
                 </div>
             </SectionCard>
         </section>
@@ -589,13 +613,15 @@ import Card from '@/components/ui/card/Card.vue';
 import { Head, Link } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
 
 const packages = ref<any[]>([]);
 const accomodation = ref<any[]>([]);
 const loadingPackages = ref(true);
 const packagesError = ref('');
 const recRowRef = ref<HTMLElement | null>(null);
+const loading = ref(true);
+const error = ref('');
 // Use Vite env base URL for external API
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
@@ -932,13 +958,13 @@ function getFirstPromoTag(pkg: any) {
     return null;
 }
 
-function scrollRow(rowRef: any, dir: number) {
-    const el: HTMLElement | null = rowRef?.value ?? rowRef ?? null;
-    if (!el) return;
-    const card = el.querySelector('.w-64') as HTMLElement | null;
-    const amount = (card?.offsetWidth || 280) + 16; // width + gap
-    el.scrollBy({ left: amount * dir, behavior: 'smooth' });
-}
+// function scrollRow(rowRef: any, dir: number) {
+//     const el: HTMLElement | null = rowRef?.value ?? rowRef ?? null;
+//     if (!el) return;
+//     const card = el.querySelector('.w-64') as HTMLElement | null;
+//     const amount = (card?.offsetWidth || 280) + 16; // width + gap
+//     el.scrollBy({ left: amount * dir, behavior: 'smooth' });
+// }
 
 // Like functionality
 async function toggleLike(packageId: number, event: Event) {
@@ -1096,8 +1122,38 @@ const bannerImages = [
 // let cwcInterval: any = null;
 // let piliGroveInterval: any = null;
 const bannerIndex = ref(0);
+const isZoomed = ref(false);
 let bannerInterval: any = null;
-const transitionName = ref('slide');
+const banners = ref<string[]>([]);
+
+async function getBannerImages() {
+    const loadedBanners = ref(false);
+    try {
+        const response = await axios.get(`${API_BASE}/banners/active`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+
+        if (response.data && Array.isArray(response.data.data)) {
+            loading.value = loadedBanners.value;
+            return response.data.data.map((banner: any) => banner.image_url);
+        }
+    } catch (error) {
+        console.error('Error fetching banner images:', error);
+    }
+    return [];
+}
+onMounted(async () => {
+    const images = await getBannerImages();
+    if (images.length > 0) {
+        banners.value = images;
+    } else {
+        // Fallback to default banners if API fails or returns empty
+        banners.value = bannerImages;
+    }
+});
+
 
 onMounted(() => {
     // cwcInterval = setInterval(() => {
@@ -1110,30 +1166,30 @@ onMounted(() => {
     bannerInterval = setInterval(() => {
         if (bannerIndex.value === bannerImages.length - 1) {
             // last → first should play reverse animation
-            transitionName.value = 'slide';
             bannerIndex.value = 0;
         } else {
-            transitionName.value = 'slide';
-            bannerIndex.value++;
+            bannerIndex.value = (bannerIndex.value + 1) % bannerImages.length;
         }
-    }, 3000);
+    }, 5000);
+    // Zoom effect interval
 });
 onUnmounted(() => {
     // clearInterval(cwcInterval);
     // clearInterval(piliGroveInterval);
     clearInterval(bannerInterval);
 });
+
 </script>
 
 <style scoped>
-/* .fade-enter-active,
+.fade-enter-active,
 .fade-leave-active {
     transition: opacity 1s ease;
 }
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
-} */
+}
 
 /* -------- Forward (normal slide) -------- */
 @keyframes zoom {

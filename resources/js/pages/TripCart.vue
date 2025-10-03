@@ -161,7 +161,6 @@
                                     v-for="rec in recommendations"
                                     :key="rec.id"
                                     :href="route('packages.show', rec.id)"
-                                    :data="{ fallback: rec }"
                                     class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
                                 >
                                     <div class="h-32 bg-gray-200">
@@ -211,7 +210,6 @@
                                     v-for="dest in featuredDestinations"
                                     :key="dest.id"
                                     :href="route('destinations.show', dest.id)"
-                                    :data="{ fallback: dest }"
                                     class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
                                 >
                                     <div class="relative h-58 bg-gray-200">
