@@ -247,13 +247,13 @@ async function fetchPackages(page = 1, useCache = true) {
     } catch (e: any) {
         packagesError.value = e.message || 'Error loading tour packages';
         // Try cache as fallback
-        const cache = localStorage.getItem('packageList');
-        if (cache) {
-            const parsed = JSON.parse(cache);
-            packages.value = parsed.data;
-            currentPage.value = parsed.currentPage;
-            lastPage.value = parsed.lastPage;
-        }
+        // const cache = localStorage.getItem('packageList');
+        // if (cache) {
+        //     const parsed = JSON.parse(cache);
+        //     packages.value = parsed.data;
+        //     currentPage.value = parsed.currentPage;
+        //     lastPage.value = parsed.lastPage;
+        // }
     } finally {
         loadingPackages.value = false;
     }
@@ -648,7 +648,6 @@ onMounted(() => {
                         v-for="pkg in sortedPackages"
                         :key="pkg.id"
                         :href="route('packages.show', pkg.id)"
-                        :data="{ fallback: pkg }"
                         class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                     >
                         <div class="relative mb-0 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65 hover:shadow-3xl">
