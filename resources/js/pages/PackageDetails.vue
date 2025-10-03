@@ -761,9 +761,9 @@ async function fetchPackageDetails(updateCache = true) {
         }
     } catch (e: any) {
         // If fetch fails, use fallback if available
-        if (props.fallback) {
-            pkg.value = props.fallback;
-        }
+        // if (props.fallback) {
+        //     pkg.value = props.fallback;
+        // }
         error.value = e.message || 'Error loading package';
     } finally {
         loading.value = false;
