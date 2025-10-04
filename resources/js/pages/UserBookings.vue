@@ -82,6 +82,21 @@ function badgeClass(status: string) {
   if (s === 'cancelled' || s === 'failed') return 'bg-red-100 text-red-700 ring-red-200';
   return 'bg-gray-100 text-gray-700 ring-gray-200';
 }
+
+const tabs = ref([
+ { name: 'All', href: '#', current: true, count: 7 }, // Added mock count for demonstration
+ { name: 'Previous', href: '#', current: false, count: 2 },
+ { name: 'Upcoming', href: '#', current: false, count: 5 },
+]);
+const currentTabFilter = ref('all'); 
+// UPDATED FUNCTION: Updates state and triggers new API call
+function switchTab(tab: { name: string; href: string; current: boolean }) {
+ // 1. Update the UI state
+ tabs.value.forEach(t => t.current = (t.name === tab.name));
+currentTabFilter.value = tab.name; 
+
+ fetchBookings(1);
+}
 </script>
 
 <template>
@@ -119,10 +134,40 @@ function badgeClass(status: string) {
                     <div class="font-semibold text-gray-900">No bookings yet</div>
                     <div class="text-sm text-gray-500">Start exploring and book your next adventure.</div>
                 </div>
+                <div class="border bg-white rounded-xl border-gray-300 my-3">
+                  <div class="ml-3 flex space-x-2 overflow-x-auto">
+                    <button 
+                        v-for="tab in tabs"
+                        :key="tab.name"
+                        @click.prevent="switchTab(tab)"
+                        class="px-4 py-3 text-sm sm:text-base font-semibold transition-all duration-200 whitespace-nowrap"
+                        :class="[
+                            tab.current
+                                ? 'text-[var(--color-skyblue)] border-b-2 border-[var(--color-skyblue)]'
+                                : 'text-gray-600 hover:border-b-2 hover:border-gray-300 hover:text-gray-900'
+                        ]"
+                    >
+                        {{ tab.name }}
+                        <span 
+                            v-if="tab.count > 0"
+                            class="ml-2 inline-flex items-center justify-center h-5 w-5 rounded-full text-xs font-medium"
+                            :class="[
+                                tab.current 
+                                    ? 'bg-[var(--color-skyblue)] text-white' 
+                                    : 'bg-gray-100 text-gray-700'
+                            ]"
+                        >
+                            {{ tab.count }}
+                        </span>
+                    </button>
+                  </div> 
+                </div>
+
 
                 <div class="grid grid-cols-1 gap-4">
                     <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
-                    <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
+                      
+                      <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
                       <div class="flex gap-4">
                         <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
                         {{ (b.booking_type?.display_name || b.booking_type?.name || 'B')[0] }}
