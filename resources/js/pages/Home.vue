@@ -14,7 +14,7 @@
 
         <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
-        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+        <section class="container font-sans mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
                 <img
                     src="/images/banners/Banner.jpg"
