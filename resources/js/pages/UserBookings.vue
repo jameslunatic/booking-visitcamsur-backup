@@ -183,11 +183,6 @@ currentTabFilter.value = tab.name;
                 </div>
 
                 <div v-else>
-                <div v-if="bookings.length === 0" class="rounded-xl border border-gray-200 bg-white p-8 text-center">
-                    <div class="mx-auto mb-2 h-10 w-10 rounded-full bg-[var(--color-skyblue)]/10 flex items-center justify-center text-[var(--color-skyblue)]">📄</div>
-                    <div class="font-semibold text-gray-900">No bookings yet</div>
-                    <div class="text-sm text-gray-500">Start exploring and book your next adventure.</div>
-                </div>
                 <div class="border bg-white rounded-xl border-gray-300 my-3">
                   <div class="ml-3 flex space-x-2 overflow-x-auto">
                     <button 
@@ -216,7 +211,11 @@ currentTabFilter.value = tab.name;
                     </button>
                   </div> 
                 </div>
-
+                <div v-if="bookings.length === 0" class="rounded-xl border border-gray-200 bg-white p-8 text-center">
+                    <div class="mx-auto mb-2 h-10 w-10 rounded-full bg-[var(--color-skyblue)]/10 flex items-center justify-center text-[var(--color-skyblue)]">📄</div>
+                    <div class="font-semibold text-gray-900">No bookings yet</div>
+                    <div class="text-sm text-gray-500">Start exploring and book your next adventure.</div>
+                </div>
 
                 <div v-if="currentTabFilter === 'All'" class="grid grid-cols-1 gap-4">
                     <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
