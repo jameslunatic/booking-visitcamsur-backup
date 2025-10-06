@@ -101,7 +101,7 @@ async function setConfirmedCount() {
     const data = await res.json();
 
     const pg = data.pagination || {};
-    totalConfirmedCount.value += pg.total || 0;
+    totalConfirmedCount.value = pg.total || 0;
 }
 
 async function setCancelledCount() {
@@ -140,7 +140,7 @@ function badgeClass(status: string) {
 const tabs = ref([
  { name: 'All', href: '#', current: true, count: totalItems }, // Added mock count for demonstration
  { name: 'Previous', href: '#', current: false, count: totalPreviousCount },
- { name: 'Upcoming', href: '#', current: false, count: totalPendingCount },
+ { name: 'Upcoming', href: '#', current: false, count: totalConfirmedCount },
 ]);
 const currentTabFilter = ref('All'); 
 
@@ -257,7 +257,7 @@ currentTabFilter.value = tab.name;
                 </div>
 
                 <div v-if="currentTabFilter === 'Upcoming'" class="grid grid-cols-1 gap-4">
-                    <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
+                    <div v-for="b in bookings.filter(b => ['confirmed'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
                       <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
                       <div class="flex gap-4">
                         <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
