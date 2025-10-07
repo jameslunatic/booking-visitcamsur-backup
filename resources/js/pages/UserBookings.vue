@@ -21,7 +21,7 @@ const totalItems = ref(0);
 const totalPendingCount = ref(0);
 const totalConfirmedCount = ref(0);
 const totalCancelledCount = ref(0);
-const totalPreviousCount = ref(0);
+
 
 async function fetchUser() {
   const token = localStorage.getItem('token');
@@ -44,6 +44,7 @@ async function fetchBookings(page = 1) {
   error.value = '';
   try {
     const token = localStorage.getItem('token');
+
     const res = await fetch(`${API_BASE}/bookings?page=${page}`, {
       headers: {
         Accept: 'application/json',
@@ -60,7 +61,6 @@ async function fetchBookings(page = 1) {
     totalItems.value = pg.total || 0;
     setPendingCount();
     setConfirmedCount();
-    setCancelledCount();
     // Update tab counts
   } catch (e: any) {
     error.value = e.message || 'Error loading bookings';
@@ -114,9 +114,11 @@ async function setCancelledCount() {
     });
     if (!res.ok) throw new Error('Failed to load bookings');
     const data = await res.json();
-
+    bookings.value = Array.isArray(data.data) ? data.data : [];
     const pg = data.pagination || {};
-    totalCancelledCount.value = pg.total || 0;
+    currentPage.value = pg.current_page || data.current_page || 1;
+    lastPage.value = pg.last_page || data.last_page || 1;
+    totalItems.value = pg.total || 0;
 }
 
 onMounted(async () => {
@@ -139,7 +141,7 @@ function badgeClass(status: string) {
 
 const tabs = ref([
  { name: 'All', href: '#', current: true, count: totalItems }, // Added mock count for demonstration
- { name: 'Previous', href: '#', current: false, count: totalPreviousCount },
+ { name: 'Previous', href: '#', current: false, count: totalCancelledCount },
  { name: 'Upcoming', href: '#', current: false, count: totalConfirmedCount },
 ]);
 const currentTabFilter = ref('All'); 
@@ -147,9 +149,12 @@ const currentTabFilter = ref('All');
 function switchTab(tab: { name: string; href: string; current: boolean }) {
 
  tabs.value.forEach(t => t.current = (t.name === tab.name));
-currentTabFilter.value = tab.name; 
-
- fetchBookings(1);
+  currentTabFilter.value = tab.name; 
+ 
+ if(currentTabFilter.value ==="Previous"){
+    setCancelledCount();
+ }
+  fetchBookings();
 }
 </script>
 
@@ -211,12 +216,6 @@ currentTabFilter.value = tab.name;
                     </button>
                   </div> 
                 </div>
-                <div v-if="bookings.length === 0" class="rounded-xl border border-gray-200 bg-white p-8 text-center">
-                    <div class="mx-auto mb-2 h-10 w-10 rounded-full bg-[var(--color-skyblue)]/10 flex items-center justify-center text-[var(--color-skyblue)]">📄</div>
-                    <div class="font-semibold text-gray-900">No bookings yet</div>
-                    <div class="text-sm text-gray-500">Start exploring and book your next adventure.</div>
-                </div>
-
                 <div v-if="currentTabFilter === 'All'" class="grid grid-cols-1 gap-4">
                     <div v-for="b in bookings" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
                       <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
@@ -254,10 +253,15 @@ currentTabFilter.value = tab.name;
                     </div>
                     </Link> 
                     </div>
+                    <div v-if="lastPage > 1" class="mt-4 flex items-center justify-between">
+                      <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===1" @click="goto(currentPage-1)">Prev</button>
+                      <div class="text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span></div>
+                      <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===lastPage" @click="goto(currentPage+1)">Next</button>
+                    </div>
                 </div>
 
-                <div v-if="currentTabFilter === 'Upcoming'" class="grid grid-cols-1 gap-4">
-                    <div v-for="b in bookings.filter(b => ['confirmed'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
+                <div v-else-if="currentTabFilter === 'Previous'" class="grid grid-cols-1 gap-4">
+                    <div v-for="b in bookings.filter(b => ['cancelled'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
                       <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
                       <div class="flex gap-4">
                         <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
@@ -293,13 +297,57 @@ currentTabFilter.value = tab.name;
                     </div>
                     </Link> 
                     </div>
+                    <div v-if="lastPage > 1" class="mt-4 flex items-center justify-between">
+                      <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===1" @click="goto(currentPage-1)">Prev</button>
+                      <div class="text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span></div>
+                      <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===lastPage" @click="goto(currentPage+1)">Next</button>
+                    </div>
                 </div>
 
-                <div v-if="lastPage > 1" class="mt-4 flex items-center justify-between">
-                    <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===1" @click="goto(currentPage-1)">Prev</button>
-                    <div class="text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span></div>
-                    <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===lastPage" @click="goto(currentPage+1)">Next</button>
+                <div v-else-if="currentTabFilter === 'Upcoming'" class="grid grid-cols-1 gap-4">
+                    <div v-for="b in bookings.filter(b => ['pending','confirmed'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
+                      <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
+                      <div class="flex gap-4">
+                        <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
+                        {{ (b.booking_type?.display_name || b.booking_type?.name || 'B')[0] }}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base md:text-lg font-semibold text-[var(--color-skyblue)] truncate">{{ b.booking_reference }}</h3>
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1 ml-auto" :class="badgeClass(b.status)">{{ b.status || '—' }}</span>
+                             
+                        </div>
+                        <div>
+                            <h3 class="text-base md:text-lg font-semibold text-gray-900 truncate">{{ b.bookable?.title || 'Booking' }}</h3>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_',' ') || 'Package' }}
+                        </div>
+                        <div class="my-1 text-sm text-gray-600">
+                            <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
+                            <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
+                        </div>
+                        <div class="border-t border-gray-300 flex items-center pt-2 mt-2">
+                          <div>
+                            <div class="mt-1 text-xs text-gray-500">Total Amount</div>
+                            <div class="text-base md:text-lg font-bold text-[var(--color-skyblue)]">PHP {{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}.00</div>
+                          </div>
+                          <div class="ml-auto">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full ring-1" :class="badgeClass(b.payment_status)">{{ b.payment_status || '—' }}</span>
+
+                          </div>
+                        </div>
+                        </div>
+                    </div>
+                    </Link> 
+                    </div>
+                    <div v-if="lastPage > 1" class="mt-4 flex items-center justify-between">
+                      <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===1" @click="goto(currentPage-1)">Prev</button>
+                      <div class="text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span></div>
+                      <button class="px-3 py-1.5 rounded-md border text-sm hover:bg-gray-50 disabled:opacity-50" :disabled="currentPage===lastPage" @click="goto(currentPage+1)">Next</button>
+                    </div>
                 </div>
+                
                 </div>
             </main>
         <AppFooter />
