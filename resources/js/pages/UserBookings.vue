@@ -15,6 +15,8 @@ const isLoadingUser = ref(true);
 const loading = ref(true);
 const error = ref('');
 const bookings = ref<any[]>([]);
+const previousBookings = ref<any[]>([]);
+const upcomingBookings = ref<any[]>([]);
 const currentPage = ref(1);
 const lastPage = ref(1);
 const totalItems = ref(0);
@@ -51,15 +53,56 @@ async function fetchBookings(page = 1) {
         Authorization: token ? `Bearer ${token}` : ''
       }
     });
+
+    const prevRes = await fetch(`${API_BASE}/bookings?status=cancelled`, {
+      headers: {
+        Accept: 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      }
+    });
+
+    const upcomingRes = await fetch(`${API_BASE}/bookings?status=confirmed`, {
+      headers: {
+        Accept: 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      }
+    });
     if (!res.ok) throw new Error('Failed to load bookings');
     const data = await res.json();
+    const prevData = await prevRes.json();
+    const upcomingData = await upcomingRes.json();
+
     // API shape: { success, data: [], pagination: { current_page, last_page, total, ... } }
     bookings.value = Array.isArray(data.data) ? data.data : [];
+    previousBookings.value = Array.isArray(prevData.data) ? prevData.data : [];
+    upcomingBookings.value = Array.isArray(upcomingData.data) ? upcomingData.data : [];
+    
     const pg = data.pagination || {};
-    currentPage.value = pg.current_page || data.current_page || 1;
-    lastPage.value = pg.last_page || data.last_page || 1;
-    totalItems.value = pg.total || 0;
+    const pgPrev = prevData.pagination || {};
+    const pgUpcoming = upcomingData.pagination || {};
+
+    // ALL DATA
+    if(currentTabFilter.value === 'All'){
+      currentPage.value = pg.current_page || data.current_page || 1;
+      lastPage.value = pg.last_page || data.last_page || 1;
+      totalItems.value = pg.total || 0;
+    }
+    else if(currentTabFilter.value === 'Previous'){
+      // PREVIOUS DATA
+      currentPage.value = pg.current_page || data.current_page || 1;
+      lastPage.value = pg.last_page || data.last_page || 1;
+      totalItems.value = pg.total || 0;
+    }
+    else if(currentTabFilter.value === 'Upcoming'){
+      // UPCOMING DATA
+      currentPage.value = pg.current_page || data.current_page || 1;
+      lastPage.value = pg.last_page || data.last_page || 1;
+      totalItems.value = pg.total || 0;
+    }
+    console.log(currentTabFilter.value);
+    
     setPendingCount();
+    setCancelledCount();
     setConfirmedCount();
     // Update tab counts
   } catch (e: any) {
@@ -114,11 +157,9 @@ async function setCancelledCount() {
     });
     if (!res.ok) throw new Error('Failed to load bookings');
     const data = await res.json();
-    bookings.value = Array.isArray(data.data) ? data.data : [];
+
     const pg = data.pagination || {};
-    currentPage.value = pg.current_page || data.current_page || 1;
-    lastPage.value = pg.last_page || data.last_page || 1;
-    totalItems.value = pg.total || 0;
+    totalCancelledCount.value = pg.total || 0;
 }
 
 onMounted(async () => {
@@ -151,9 +192,6 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
  tabs.value.forEach(t => t.current = (t.name === tab.name));
   currentTabFilter.value = tab.name; 
  
- if(currentTabFilter.value ==="Previous"){
-    setCancelledCount();
- }
   fetchBookings();
 }
 </script>
@@ -261,7 +299,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                 </div>
 
                 <div v-else-if="currentTabFilter === 'Previous'" class="grid grid-cols-1 gap-4">
-                    <div v-for="b in bookings.filter(b => ['cancelled'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
+                    <div v-for="b in previousBookings.filter(b => ['cancelled'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
                       <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
                       <div class="flex gap-4">
                         <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">
@@ -305,7 +343,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                 </div>
 
                 <div v-else-if="currentTabFilter === 'Upcoming'" class="grid grid-cols-1 gap-4">
-                    <div v-for="b in bookings.filter(b => ['pending','confirmed'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
+                    <div v-for="b in upcomingBookings.filter(b => ['pending','confirmed'].includes(b.status))" :key="b.id" class="rounded-xl border border-gray-200 bg-white p-4 md:p-5 hover:shadow-md transition-shadow">
                       <Link :href="route('my-bookings.show', b.booking_reference || b.reference_number || b.id)" >
                       <div class="flex gap-4">
                         <div class="hidden sm:flex h-40 w-40 items-center justify-center rounded-xl bg-[var(--color-skyblue)]/10 text-[var(--color-skyblue)] font-bold">

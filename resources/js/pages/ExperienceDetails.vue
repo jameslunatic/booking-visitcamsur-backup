@@ -65,28 +65,28 @@
                         <Comments :id="pkg.articles[0].id" :type="'article'"  :user="user ?? undefined" />
                     </div>
                     <!-- Sidebar Articles (1/3 width) -->
-                    <div class="md:col-span-1">
-                        <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
-                        <div v-if="(pkg.articles.length - 1) >= 1 ">
-                            <Link
-                                v-for="item in pkg.articles.slice(1)"
-                                :key="item.id"
-                                class="flex items-center gap-3 mb-4 p-2 rounded hover:bg-gray-50 transition"
-                                :href="route('articles.show', item.id)"
-                            >
-                                <img
-                                    :src="getImageUrl(item.images[0])"
-                                    alt="Thumbnail"
-                                    class="w-16 h-16 object-cover rounded"
-                                    @error="onImageError"
-                                />
-                                <div>
-                                    <div class="font-medium text-gray-900">{{ item.title }}</div>
-                                </div>
-                            </Link>
-                        </div>
-                        <div v-else class="text-gray-400">No related articles found.</div>
+                    <div class="md:col-span-1 max-h-screen overflow-y-auto overflow-x-hidden">
+                    <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
+                    <div v-if="(pkg.articles.length - 1) >= 1 ">
+                        <Link
+                            v-for="item in pkg.articles.slice(1)"
+                            :key="item.id"
+                            class="flex items-center gap-3 mb-4 p-2 rounded hover:bg-gray-50 transition"
+                            :href="route('articles.show', item.id)"
+                        >
+                            <img
+                                :src="getImageUrl(item.images[0])"
+                                alt="Thumbnail"
+                                class="w-16 h-16 object-cover rounded"
+                                @error="onImageError"
+                            />
+                            <div>
+                                <div class="font-medium text-gray-900">{{ item.title }}</div>
+                            </div>
+                        </Link>
                     </div>
+                    <div v-else class="text-gray-400">No related articles found.</div>
+                </div>
                 </div>
             </div>
             <AppFooter />

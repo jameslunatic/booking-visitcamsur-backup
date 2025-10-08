@@ -267,14 +267,14 @@ onUnmounted(() => {
             <nav class="ml-auto flex items-center gap-6 font-medium text-black">
                 <!-- Menu Links -->
                     <div class="hidden items-center gap-6 lg:flex">
-                        <Link :href="route('winter-packages')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
-                            Winter Packages
-                        </Link>
                         <Link :href="route('tour-package')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
                             Tour Packages
                         </Link>
                         <Link :href="route('accomodations')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
                             Accommodation Packages
+                        </Link>
+                        <Link :href="route('experiences')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                            Experiences
                         </Link>
                     </div>                                                                  
 

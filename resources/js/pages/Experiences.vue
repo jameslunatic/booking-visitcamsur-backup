@@ -3,11 +3,13 @@
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
     >
+        
         <!-- Background Image Overlay -->
         <div
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
         <div class="flex min-h-screen flex-col">
             <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
                 <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
@@ -85,15 +87,17 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref } from 'vue';
+import AppHeader from '@/components/AppHeader.vue';
 import axios from 'axios';
 
 const experiences = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
-
+const isLoadingUser = ref(true);
 const currentPage = ref(1);
 const lastPage = ref(1);
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
 async function fetchExperiences(page = 1, useCache = true) {
     loadingExperiences.value = true;
     experiencesError.value = '';

@@ -98,7 +98,7 @@ const fetchUser = async () => {
                 : ''
         "
     >
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <!-- <AppHeader :user="user" :isLoading="isLoadingUser" /> -->
 
         <!-- Background Image Overlay for Tour Packages (to show under transparent header) -->
         <div
