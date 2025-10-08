@@ -28,7 +28,7 @@
                         <Link
                             v-for="pkg in experiences"
                             :key="pkg.id"
-                            :href="route('experiences.show', pkg.id)"
+                            :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
                             :data="{ fallback: pkg }"
                             class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
                         >
@@ -91,6 +91,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import axios from 'axios';
 
 const experiences = ref<any[]>([]);
+const articles = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
 const isLoadingUser = ref(true);
@@ -127,6 +128,7 @@ async function fetchExperiences(page = 1, useCache = true) {
         if (!res.ok) throw new Error('Failed to fetch experiences');
         const data = await res.json();
         experiences.value = Array.isArray(data.data) ? data.data : data;
+
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
         // Save to cache

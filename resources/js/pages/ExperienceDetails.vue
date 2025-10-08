@@ -29,53 +29,56 @@
                         <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
                             <div class="flex-1">
                                 <img
-                                    :src="getImageUrl(pkg.articles[0].images[0])"
-                                    :alt="pkg.articles[0].images[0]?.alt_text || pkg.articles[0].title"
+                                    :src="getImageUrl(pkg.articles[currentArticle].images[0])"
+                                    :alt="pkg.articles[currentArticle].images[0]?.alt_text || pkg.articles[currentArticle].title"
                                     class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
                                     @error="onImageError($event)"
                                 />
                             </div>
                             <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
                                 <img
-                                    v-if="pkg.articles[0].images[1]"
-                                    :src="getImageUrl(pkg.articles[0].images[1])"
-                                    :alt="pkg.articles[0].images[1]?.alt_text || pkg.articles[0].title"
+                                    v-if="pkg.articles[currentArticle].images[1]"
+                                    :src="getImageUrl(pkg.articles[currentArticle].images[1])"
+                                    :alt="pkg.articles[currentArticle].images[1]?.alt_text || pkg.articles[currentArticle].title"
                                     class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
                                     @error="onImageError($event)"
                                 />
                                 <img
-                                    v-if="pkg.articles[0].images[2]"
-                                    :src="getImageUrl(pkg.articles[0].images[2])"
-                                    :alt="pkg.articles[0].images[2]?.alt_text || pkg.articles[0].title"
+                                    v-if="pkg.articles[currentArticle].images[2]"
+                                    :src="getImageUrl(pkg.articles[currentArticle].images[2])"
+                                    :alt="pkg.articles[currentArticle].images[2]?.alt_text || pkg.articles[currentArticle].title"
                                     class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
                                     @error="onImageError($event)"
                                 />
                             </div>
                         </div>
                         <!-- Title -->
-                        <h1 class="mb-2 text-2xl font-bold text-gray-900">{{ pkg.articles[0].title }}</h1>
+                        <h1 class="mb-2 text-2xl font-bold text-gray-900">{{ pkg.articles[currentArticle].title }}</h1>
                         <!-- Content -->
-                        <div class="mb-4 text-gray-700" v-html="pkg.articles[0].description"></div>
+                        <div class="mb-4 text-gray-700" v-html="pkg.articles[currentArticle].description"></div>
 
                         <!-- TODO: does not work, maybe experiences don't support comments. An alternative is to use the comments from the article-->
                         <!-- Comments Section -->
                         <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
 
                         <!-- Comments Section For Main Article-->
-                        <Comments :id="pkg.articles[0].id" :type="'article'"  :user="user ?? undefined" />
+                        <Comments :id="pkg.articles[currentArticle].id" :type="'article'"  :user="user ?? undefined" />
                     </div>
                     <!-- Sidebar Articles (1/3 width) -->
                     <div class="md:col-span-1 max-h-screen overflow-y-auto overflow-x-hidden">
                     <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
                     <div v-if="(pkg.articles.length - 1) >= 1 ">
                         <Link
-                            v-for="item in pkg.articles.slice(1)"
+                            v-for="(item, index) in pkg.articles"
                             :key="item.id"
                             class="flex items-center gap-3 mb-4 p-2 rounded hover:bg-gray-50 transition"
-                            :href="route('articles.show', item.id)"
+                            :href="route('experiences.show', [props.id, item.id])"
+                            @click="currentArticle = index"
+                            preserve-state
+                            preserve-scroll
                         >
                             <img
-                                :src="getImageUrl(item.images[0])"
+                                :src="getImageUrl(item.images[currentArticle])"
                                 alt="Thumbnail"
                                 class="w-16 h-16 object-cover rounded"
                                 @error="onImageError"
@@ -136,7 +139,8 @@ const fetchUser = async () => {
     }
 };
 
-const props = defineProps<{ id: string; fallback?: any }>();
+const props = defineProps<{ id: [String, Number]; fallback?: any ; articleID: [String, Number] }>();
+
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
@@ -144,6 +148,9 @@ const galleryIndex = ref(0);
 const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
+const currentArticle = ref(0);
+
+
 const cacheKey = `experienceDetails_${props.id}`;
 
 function formatDate(dateString: string): string {

@@ -69,13 +69,16 @@ Route::get('/accomodations/{id}', function ($id) {
 })->name('accomodations.show');
 
 Route::get('/destinations/{id}', function ($id) {
-    $fallback = request()->input('fallback');
-    return Inertia::render('DestinationDetails', ['id' => $id, 'fallback' => $fallback]);
+    return Inertia::render('DestinationDetails', ['id' => $id]);
 })->name('destinations.show');
 
-Route::get('/experiences/{id}', function ($id) {
-    $fallback = request()->input('fallback');
-    return Inertia::render('ExperienceDetails', ['id' => $id, 'fallback' => $fallback]);
+// Route::get('/experiences/{id}', function ($id) {
+//     $fallback = request()->input('fallback');
+//     return Inertia::render('ExperienceDetails', ['id' => $id, 'fallback' => $fallback]);
+// })->name('experiences.show');
+
+Route::get('/experiences/{id}/articles/{articleID}', function ($id, $articleID){
+    return Inertia::render('ExperienceDetails', ['id' => $id, 'articleID' => $articleID]);
 })->name('experiences.show');
 
 Route::get('/articles/{id}', action: function ($id) {
