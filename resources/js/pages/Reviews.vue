@@ -17,7 +17,7 @@
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
                         <h2 class="text-lg font-bold text-black md:text-xl">CamSur Reviews</h2>
-                        <p class="text-xs text-gray-500 md:text-sm">Curated reviews for the perfect CamSur adventure</p>
+                        <p class="text-xs text-slate-700 md:text-sm">Curated reviews for the perfect CamSur adventure</p>
                     </div>
                 </div>
                 <template v-if="loadingReviews">

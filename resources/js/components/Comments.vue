@@ -171,7 +171,7 @@ async function updateComment(idx: number, comment: any) {
 <template>
 <div class="rounded-lg md:rounded-xl bg-white p-3 md:p-4">
     <div v-if="loadingComments">
-        <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">
+        <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">
             &nbsp;
         </div>
         <div>
@@ -190,7 +190,7 @@ async function updateComment(idx: number, comment: any) {
     </div>
     <div v-else>
         
-        <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">{{ comments.length }} {{ comments.length === 1 ? 'Comment' : 'Comments' }}</div>
+    <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">{{ comments.length }} {{ comments.length === 1 ? 'Comment' : 'Comments' }}</div>
         <!-- Submit Comment Section -->
         <div class="mb-4" v-if="props.user">
             <form @submit.prevent="submitComment" class="flex gap-3 items-start">
@@ -232,8 +232,8 @@ async function updateComment(idx: number, comment: any) {
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-2">
-                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ comment.user.name }}</span>
-                        <span class="text-xs text-gray-400">{{ formatDate(comment.updated_at) }}</span>
+                        <span class="font-semibold text-slate-900 text-sm md:text-base">{{ comment.user.name }}</span>
+                        <span class="text-xs text-slate-400">{{ formatDate(comment.updated_at) }}</span>
                     </div>
                     <div v-if="editingIdx === idx">
                         <textarea
@@ -260,7 +260,7 @@ async function updateComment(idx: number, comment: any) {
                         </div>
                         <div v-if="editingError" class="text-red-500 text-xs mt-1">{{ editingError }}</div>
                     </div>
-                    <div v-else class="text-gray-700 text-xs md:text-sm">{{ comment.content }}</div>
+                        <div v-else class="text-slate-700 text-xs md:text-sm">{{ comment.content }}</div>
                 </div>
                 <!-- Delete/Edit buttons if current user is the commenter -->
                 <div v-if="props.user && comment.user && props.user.id === comment.user.id" class="flex flex-col gap-1 items-stretch">
@@ -283,7 +283,7 @@ async function updateComment(idx: number, comment: any) {
                 </div>
             </div>
         </div>
-        <div v-else class="text-gray-400 text-sm md:text-base">No comments</div>
+    <div v-else class="text-slate-400 text-sm md:text-base">No comments</div>
     </div>
 </div>
 

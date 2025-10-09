@@ -18,24 +18,24 @@
                 <!-- Breadcrumb -->
                 <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                 <!-- Title -->
-                <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
+                <h1 class="mb-2 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
                 <!-- Location and Date -->
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
                     <div v-if="pkg.address" class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 text-blue-500 md:h-5 md:w-5" />
-                        <span class="text-xs text-gray-600 md:text-sm">{{ pkg.address }}</span>
+                        <span class="text-xs text-slate-600 md:text-sm">{{ pkg.address }}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <span class="text-xs text-gray-600 md:text-sm">Published:</span>
-                        <span class="text-xs font-medium text-gray-600 md:text-sm">
+                        <span class="text-xs text-slate-600 md:text-sm">Published:</span>
+                        <span class="text-xs font-medium text-slate-600 md:text-sm">
                             {{ formatDate(pkg.created_at) }}
                         </span>
                     </div>
                 </div>
 
                 <!-- Stats -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
                     <div class="flex items-center gap-1">
                         <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">6.5k</span>
@@ -95,7 +95,7 @@
 
                 <!-- Content -->
                 <div class="max-w-none">
-                    <div v-html="pkg.description" class="mb-4 text-gray-700"></div>
+                    <div v-html="pkg.description" class="mb-4 text-slate-700"></div>
                 </div>
 
                 <!-- comments -->

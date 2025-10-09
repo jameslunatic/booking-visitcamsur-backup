@@ -101,23 +101,23 @@ function onImageError(event: Event) {
             </div>
         </div>
     </div>
-    <div v-else class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
-        <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Rating & Reviews</div>
+        <div v-else class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
+    <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Rating & Reviews</div>
         <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
             <div class="flex items-center gap-2">
                 <span class="text-2xl md:text-3xl font-bold text-yellow-500">{{ (reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length).toFixed(2) }}</span>
                 <!-- TODO: set star count -->
-                <svg v-for="i in 5" :key="i" class="h-5 w-5 md:h-6 md:w-6" :class="[(reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length) >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
+                <svg v-for="i in 5" :key="i" class="h-5 w-5 md:h-6 md:w-6" :class="[(reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length) >= i ? 'text-yellow-400' : 'text-slate-200']" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
                 </svg>
             </div>
             <!-- TODO: set review count -->
-            <div class="text-gray-500 text-xs md:text-sm">({{ reviews.length }} reviews)</div>
+                <div class="text-slate-500 text-xs md:text-sm">({{ reviews.length }} reviews)</div>
         </div>
         <!-- Rating distribution (placeholder) -->
-        <div class="mb-3 md:mb-4">
-            <div v-for="i in 5" :key="i" class="flex items-center gap-2 mb-1">
-                <span class="text-xs md:text-sm text-gray-600">{{ 6 - i }}</span>
+                <div class="mb-3 md:mb-4">
+                <div v-for="i in 5" :key="i" class="flex items-center gap-2 mb-1">
+                <span class="text-xs md:text-sm text-slate-600">{{ 6 - i }}</span>
                 <div class="flex-1 h-2 bg-gray-200 rounded">
                     <div
                         class="h-2 bg-yellow-400 rounded"
@@ -129,7 +129,7 @@ function onImageError(event: Event) {
                         }"
                     ></div>
                 </div>
-                <span class="text-xs text-gray-500 ml-2">
+                <span class="text-xs text-slate-500 ml-2">
                     {{ reviews.filter(r => r.rating === 6 - i).length }}
                 </span>
             </div>
@@ -145,19 +145,19 @@ function onImageError(event: Event) {
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-2">
-                        <span class="font-semibold text-gray-900 text-sm md:text-base">{{ review.user.first_name + " " + review.user.last_name }}</span>
-                        <span class="text-xs text-gray-400">{{ formatDate(review.updated_at) }}</span>
+                        <span class="font-semibold text-slate-900 text-sm md:text-base">{{ review.user.first_name + " " + review.user.last_name }}</span>
+                        <span class="text-xs text-slate-400">{{ formatDate(review.updated_at) }}</span>
                     </div>
                     <div class="flex items-center gap-1 mb-1">
-                        <svg v-for="i in 5" :key="i" class="h-3 w-3 md:h-4 md:w-4" :class="[review.rating >= i ? 'text-yellow-400' : 'text-gray-200']" fill="currentColor" viewBox="0 0 20 20">
+                        <svg v-for="i in 5" :key="i" class="h-3 w-3 md:h-4 md:w-4" :class="[review.rating >= i ? 'text-yellow-400' : 'text-slate-200']" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
                         </svg>
                     </div>
-                    <div class="text-gray-700 text-xs md:text-sm">{{ review.description }}</div>
+                    <div class="text-slate-700 text-xs md:text-sm">{{ review.description }}</div>
                 </div>
             </div>
         </div>
-        <div v-else class="text-gray-400 text-sm md:text-base">No reviews yet.</div>
+    <div v-else class="text-slate-400 text-sm md:text-base">No reviews yet.</div>
     </div>
 </div>
 

@@ -33,7 +33,7 @@ const hotspring = computed(() => {
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
                         <h2 class="text-lg font-bold text-black md:text-xl">Hotspring</h2>
-                        <p class="text-xs text-gray-500 md:text-sm">Taste the best of CamSur, from local favorites to iconic dishes.</p>
+                        <p class="text-xs text-slate-700 md:text-sm">Taste the best of CamSur, from local favorites to iconic dishes.</p>
                     </div>
                 </div>
                 <div v-for="item in hotspring" class="mt-5">

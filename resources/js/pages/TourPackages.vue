@@ -562,7 +562,7 @@ onMounted(() => {
             <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                 <div>
                     <h2 class="text-lg font-bold text-black md:text-xl">Tour Packages</h2>
-                    <p class="text-xs text-gray-700 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
+                    <p class="text-xs text-slate-700 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-gray-600 md:text-sm">
                     <label for="sortBy">Sort by</label>
@@ -581,7 +581,7 @@ onMounted(() => {
             </div>
             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-3">
                 <template v-if="loadingPackages">
-                    <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
+                    <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-slate-100 md:h-56"></div>
                 </template>
                 <template v-else-if="packagesError">
                     <template v-if="demoPackages.length">
@@ -602,15 +602,15 @@ onMounted(() => {
                                     Special Offer
                                 </div>
                             </div>
-                            <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
-                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                            <div class="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 md:text-base">{{ pkg.title }}</div>
+                            <div class="mb-2 flex items-center gap-1 text-xs text-slate-700">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke-width="1.5"
                                     stroke="currentColor"
-                                    class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
+                                    class="h-3 w-3 text-slate-700 md:h-4 md:w-4"
                                 >
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path
@@ -621,7 +621,7 @@ onMounted(() => {
                                 </svg>
                                 <span class="line-clamp-1">{{ pkg.location }}</span>
                             </div>
-                            <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
+                            <div class="mb-2 line-clamp-2 text-xs text-slate-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
                                 <span class="flex items-center gap-0.5 text-yellow-500">
                                     <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
@@ -631,11 +631,11 @@ onMounted(() => {
                                     </svg>
                                     {{ pkg.rating }}
                                 </span>
-                                <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                                <span class="text-slate-400">|</span>
+                                <span class="text-slate-500">{{ pkg.booked }} Booked</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-slate-500 md:text-sm">per person</span>
                             </div>
                         </div>
                     </template>
@@ -664,7 +664,7 @@ onMounted(() => {
                                 "
                             />
                             <div
-                                class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
+                                class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-slate-700 shadow"
                             >
                                 <span
                                     class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
@@ -697,13 +697,13 @@ onMounted(() => {
                             </template>
                         </div>
                         <div class="flex flex-1 flex-col p-3 md:p-4">
-                            <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
+                            <div class="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                             <!-- Location layout -->
-                            <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
+                            <div class="mb-2 flex items-center gap-1 text-xs text-slate-700">
                                 <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
                                 <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
                             </div>
-                            <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                            <div class="mb-2 line-clamp-3 text-xs text-slate-600">{{ pkg.description || pkg.summary || '' }}</div>
                             <!-- Rating and booked -->
                             <div class="mb-3 flex items-center gap-2 text-xs">
                                 <!-- <span class="flex items-center gap-1 text-yellow-500">
@@ -712,7 +712,7 @@ onMounted(() => {
                                     <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
                                 </span>
                                 <span class="text-gray-400">•</span> -->
-                                <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
+                                <span class="text-slate-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                             </div>
                             <!-- Price and promo tag badge -->
                             <div class="mt-auto flex items-center justify-between">
@@ -720,7 +720,7 @@ onMounted(() => {
                                     <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
                                         formatPriceNoDecimals(pkg._computedPrice)
                                     }}</span>
-                                    <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                    <span class="text-xs font-normal text-slate-500 md:text-sm">per person</span>
                                 </div>
                                 <template v-if="getFirstPromoTag(pkg)">
                                     <div
@@ -771,7 +771,7 @@ onMounted(() => {
                                         'flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-colors',
                                         pkg._isInCart
                                             ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                            : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
+                                            : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                                     ]"
                                 >
                                     <span v-if="pkg._isInCart" class="flex items-center justify-center gap-1">
@@ -794,16 +794,10 @@ onMounted(() => {
                 </template>
             </div>
             <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingPackages" @click="fetchPackages(currentPage - 1)">Previous</button>
+                <span class="flex items-center text-sm text-slate-600">Page {{ currentPage }} of {{ lastPage }}</span>
                 <button
-                    class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
-                    :disabled="currentPage === 1 || loadingPackages"
-                    @click="fetchPackages(currentPage - 1)"
-                >
-                    Previous
-                </button>
-                <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
-                <button
-                    class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
+                    class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                     :disabled="currentPage === lastPage || loadingPackages"
                     @click="fetchPackages(currentPage + 1)"
                 >

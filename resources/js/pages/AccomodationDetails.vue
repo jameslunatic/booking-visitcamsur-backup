@@ -59,7 +59,7 @@
                                 v-for="(image, index) in pkg.images"
                                 :key="index"
                                 class="h-3 w-3 cursor-pointer rounded-full"
-                                :class="index === currentIndex ? 'bg-white' : 'bg-gray-400'"
+                                :class="index === currentIndex ? 'bg-white' : 'bg-slate-400'"
                                 @click="currentIndex = index"
                             ></span>
                         </div>
@@ -80,21 +80,21 @@
                 </Card>
                 <!-- Seasonal Title & Description -->
                 <div v-if="pkg.id === 9 || pkg.id === 10">
-                    <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
-                    <p class="mb-1 text-gray-500">{{ pkg.description }}</p>
+                    <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
+                    <p class="mb-1 text-slate-500">{{ pkg.description }}</p>
                 </div>
 
                 <!-- Default Title and Description -->
                 <div v-else>
-                    <h1 class="mb-1 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.description }}</h1>
-                    <p class="mb-1 text-gray-500">{{ pkg.title }}</p>
+                    <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.description }}</h1>
+                    <p class="mb-1 text-slate-500">{{ pkg.title }}</p>
                 </div>
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
                     <div class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
-                        <span class="text-xs text-gray-600 md:text-sm">Camarines Sur Watersports Complex</span>
+                        <span class="text-xs text-slate-600 md:text-sm">Camarines Sur Watersports Complex</span>
                     </div>
                     <div
                         class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
@@ -158,7 +158,7 @@
                                 'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
                                 isInCart
                                     ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                    : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
+                                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                             ]"
                         >
                             <span v-if="isInCart" class="flex items-center justify-center gap-2">
@@ -181,7 +181,7 @@
                 <!-- Comment Section -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                        <h3 class="mb-3 text-base font-semibold text-gray-900 md:text-lg">Comments ({{ comments.length }})</h3>
+                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">Comments ({{ comments.length }})</h3>
 
                         <!-- Add Comment Form -->
                         <div class="mb-4 flex gap-3">
@@ -196,7 +196,7 @@
                             <button
                                 @click="addComment"
                                 :disabled="!commentInput?.trim() || isCommenting"
-                                class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
+                                class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
                                 {{ isCommenting ? 'Posting...' : 'Post' }}
                             </button>
@@ -204,23 +204,23 @@
 
                         <!-- Comments List -->
                         <div v-if="loadingComments" class="flex items-center justify-center py-4">
-                            <div class="text-sm text-gray-500">Loading comments...</div>
+                            <div class="text-sm text-slate-500">Loading comments...</div>
                         </div>
-                        <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-gray-500">
+                        <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-slate-500">
                             No comments yet. Be the first to share your thoughts!
                         </div>
                         <div v-else class="space-y-3">
-                            <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                            <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-slate-100 bg-slate-50 p-3">
                                 <div class="mb-2 flex items-center gap-2">
                                     <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-semibold text-white">
                                         {{ comment.user?.name?.charAt(0)?.toUpperCase() || 'U' }}
                                     </div>
                                     <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                                         <div>
-                                            <div class="text-sm font-medium text-gray-900">
+                                            <div class="text-sm font-medium text-slate-900">
                                                 {{ comment.user?.name || 'Anonymous' }}
                                             </div>
-                                            <div class="text-xs text-gray-500">
+                                            <div class="text-xs text-slate-500">
                                                 {{ formatDate(comment.created_at) }}
                                             </div>
                                         </div>
@@ -268,7 +268,7 @@
                                         {{ isCommenting ? 'Editing...' : 'Edit' }}
                                     </button>
                                 </div>
-                                <div v-else class="text-sm text-gray-700">
+                                <div v-else class="text-sm text-slate-700">
                                     {{ comment.content }}
                                 </div>
                             </div>
@@ -279,11 +279,11 @@
                 <!-- Terms and Conditions -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                        <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
+                        <!-- <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                         <div>
                             <div v-for="item in accordionItems" :key="item.title" class="mb-1 border-b border-gray-300 last:border-b-0">
-                                <span class="text-sm font-medium text-gray-800 md:text-base">{{ item.title }}</span>
-                                <div class="px-2 text-xs text-gray-600 md:text-sm">
+                                <span class="text-sm font-medium text-slate-800 md:text-base">{{ item.title }}</span>
+                                <div class="px-2 text-xs text-slate-600 md:text-sm">
                                     {{ item.content }}
                                 </div>
                             </div>
@@ -293,7 +293,7 @@
 
                 <!-- Info Row: Rating, Duration, Max -->
                 <div v-if="recommendations.length" class="mt-8 md:mt-10">
-                    <h2 class="mb-3 text-base font-bold text-gray-900 md:mb-4 md:text-lg">Don't miss these</h2>
+                    <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">Don't miss these</h2>
                     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
                         <Link
                             v-for="rec in recommendations"
@@ -308,18 +308,18 @@
                                 @error="onImageError($event)"
                             />
                             <div class="min-w-0 flex-1">
-                                <div class="truncate text-sm font-semibold text-gray-900 md:text-base">{{ rec.title }}</div>
-                                <div class="mt-1 flex items-center gap-2 text-xs text-gray-500 md:text-sm">
+                                <div class="truncate text-sm font-semibold text-slate-900 md:text-base">{{ rec.title }}</div>
+                                <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm">
                                     <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path
                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                         />
                                     </svg>
                                     <span>{{ rec.average_rating || '4.9' }}</span>
-                                    <span class="text-gray-400">|</span>
+                                    <span class="text-slate-400">|</span>
                                     <!-- Set rec as price_per_person -->
                                     <span>{{ rec.price_display }}</span>
-                                    <span class="text-xs text-gray-400">per person</span>
+                                    <span class="text-xs text-slate-400">per person</span>
                                 </div>
                             </div>
                         </Link>

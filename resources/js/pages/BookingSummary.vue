@@ -360,7 +360,7 @@ onUnmounted(() => {
             <div v-if="isLoading" class="flex min-h-screen items-center justify-center">
                 <div class="text-center">
                     <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
-                    <p class="text-gray-600">Loading booking details...</p>
+                    <p class="text-slate-600">Loading booking details...</p>
                 </div>
             </div>
 
@@ -368,8 +368,8 @@ onUnmounted(() => {
             <div v-else-if="error" class="flex min-h-screen items-center justify-center">
                 <div class="text-center">
                     <div class="mb-4 text-6xl text-red-600">⚠️</div>
-                    <h2 class="mb-2 text-xl font-semibold text-gray-900">Unable to load booking</h2>
-                    <p class="mb-4 text-gray-600">{{ error }}</p>
+                    <h2 class="mb-2 text-xl font-semibold text-slate-900">Unable to load booking</h2>
+                    <p class="mb-4 text-slate-600">{{ error }}</p>
                     <button @click="fetchBookingData" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Try Again</button>
                 </div>
             </div>
@@ -448,38 +448,38 @@ onUnmounted(() => {
                 <section class="bg-white px-6 py-8">
                     <!-- Booking Details -->
                     <div class="mb-8">
-                        <h2 class="mb-2 text-center text-lg font-bold text-gray-900">Booking Details</h2>
+                        <h2 class="mb-2 text-center text-lg font-bold text-slate-900">Booking Details</h2>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="space-y-3">
                                 <div v-if="!isBatch">
-                                    <div class="text-sm text-gray-500">Confirmation No.</div>
-                                    <div class="font-semibold text-gray-900">{{ currentBooking.booking_reference }}</div>
+                                    <div class="text-sm text-slate-500">Confirmation No.</div>
+                                    <div class="font-semibold text-slate-900">{{ currentBooking.booking_reference }}</div>
                                 </div>
                                 <div v-else>
-                                    <div class="text-sm text-gray-500">Batch Reference</div>
-                                    <div class="font-semibold text-gray-900">{{ batchReference }}</div>
+                                    <div class="text-sm text-slate-500">Batch Reference</div>
+                                    <div class="font-semibold text-slate-900">{{ batchReference }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">Booking ID</div>
-                                    <div class="font-semibold text-gray-900">{{ currentBooking.id }}</div>
+                                    <div class="text-sm text-slate-500">Booking ID</div>
+                                    <div class="font-semibold text-slate-900">{{ currentBooking.id }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">Book Date</div>
-                                    <div class="font-semibold text-gray-900">{{ formatDate(currentBooking.booking_date) }}</div>
+                                    <div class="text-sm text-slate-500">Book Date</div>
+                                    <div class="font-semibold text-slate-900">{{ formatDate(currentBooking.booking_date) }}</div>
                                 </div>
                             </div>
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-gray-500">Transaction ID</div>
-                                    <div class="font-semibold text-gray-900">{{ paymentData?.id ?? 'N/A' }}</div>
+                                    <div class="text-sm text-slate-500">Transaction ID</div>
+                                    <div class="font-semibold text-slate-900">{{ paymentData?.id ?? 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">Ref. No.</div>
-                                    <div class="font-semibold text-gray-900">{{ paymentReferenceNumber }}</div>
+                                    <div class="text-sm text-slate-500">Ref. No.</div>
+                                    <div class="font-semibold text-slate-900">{{ paymentReferenceNumber }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">Booking Time</div>
-                                    <div class="font-semibold text-gray-900">{{ formatTime(currentBooking.booking_date) }}</div>
+                                    <div class="text-sm text-slate-500">Booking Time</div>
+                                    <div class="font-semibold text-slate-900">{{ formatTime(currentBooking.booking_date) }}</div>
                                 </div>
                             </div>
                         </div>
@@ -487,31 +487,31 @@ onUnmounted(() => {
 
                     <!-- broken lines -->
                     <div class="mb-8">
-                        <div class="border-t-2 border-dashed border-gray-300"></div>
+                        <div class="border-t-2 border-dashed border-slate-300"></div>
                     </div>
 
                     <!-- Guest Information -->
                     <div class="mb-8">
-                        <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Guest Information</h2>
+                        <h2 class="mb-6 text-center text-lg font-bold text-slate-900">Guest Information</h2>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-gray-500">Lead Guest</div>
-                                    <div class="font-semibold text-gray-900">{{ contactPerson?.fullname || 'N/A' }}</div>
+                                    <div class="text-sm text-slate-500">Lead Guest</div>
+                                    <div class="font-semibold text-slate-900">{{ contactPerson?.fullname || 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">Country</div>
-                                    <div class="font-semibold text-gray-900">Philippines</div>
+                                    <div class="text-sm text-slate-500">Country</div>
+                                    <div class="font-semibold text-slate-900">Philippines</div>
                                 </div>
                             </div>
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-gray-500">Email</div>
-                                    <div class="font-semibold text-gray-900">{{ contactPerson?.email || 'N/A' }}</div>
+                                    <div class="text-sm text-slate-500">Email</div>
+                                    <div class="font-semibold text-slate-900">{{ contactPerson?.email || 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-gray-500">Contact No.</div>
-                                    <div class="font-semibold text-gray-900">{{ contactPerson?.phone || 'N/A' }}</div>
+                                    <div class="text-sm text-slate-500">Contact No.</div>
+                                    <div class="font-semibold text-slate-900">{{ contactPerson?.phone || 'N/A' }}</div>
                                 </div>
                             </div>
                         </div>
@@ -519,29 +519,29 @@ onUnmounted(() => {
 
                     <!-- broken lines -->
                     <div class="mb-8">
-                        <div class="border-t-2 border-dashed border-gray-300"></div>
+                        <div class="border-t-2 border-dashed border-slate-300"></div>
                     </div>
 
                     <!-- Package Description -->
                     <div class="mb-8">
-                        <h2 class="mb-6 text-center text-lg font-bold text-gray-900">Package Description</h2>
+                        <h2 class="mb-6 text-center text-lg font-bold text-slate-900">Package Description</h2>
                         <!-- Single booking summary -->
                         <template v-if="!batchBookings || !batchBookings.length">
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="space-y-3">
                                     <div>
-                                        <div class="text-sm text-gray-500">Package</div>
-                                        <div class="font-semibold text-gray-900">{{ packageInfo?.title || 'N/A' }}</div>
+                                        <div class="text-sm text-slate-500">Package</div>
+                                        <div class="font-semibold text-slate-900">{{ packageInfo?.title || 'N/A' }}</div>
                                     </div>
                                     <div>
-                                        <div class="text-sm text-gray-500">No. of Guest</div>
-                                        <div class="font-semibold text-gray-900">{{ currentBooking.number_of_people }} Pax</div>
+                                        <div class="text-sm text-slate-500">No. of Guest</div>
+                                        <div class="font-semibold text-slate-900">{{ currentBooking.number_of_people }} Pax</div>
                                     </div>
                                 </div>
                                 <div class="space-y-3">
                                     <div class="text-right">
-                                        <div class="text-sm text-gray-500">Total Price</div>
-                                        <div class="text-lg font-bold text-gray-900">{{ formatCurrency(currentBooking.final_amount) }}</div>
+                                        <div class="text-sm text-slate-500">Total Price</div>
+                                        <div class="text-lg font-bold text-slate-900">{{ formatCurrency(currentBooking.final_amount) }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -553,25 +553,25 @@ onUnmounted(() => {
                                 <div class="space-y-3" v-for="b in batchBookings" :key="b.booking_reference">
                                     <div class="flex justify-between">
                                         <div>
-                                            <div class="text-sm text-gray-500">Package</div>
-                                            <div class="font-semibold text-gray-900">{{ b.bookable.title || 'N/A' }}</div>
+                                            <div class="text-sm text-slate-500">Package</div>
+                                            <div class="font-semibold text-slate-900">{{ b.bookable.title || 'N/A' }}</div>
                                         </div>
                                         <div>
-                                            <div class="text-right text-sm text-gray-500">Booking Reference</div>
-                                            <div class="font-semibold text-gray-900">{{ b.booking_reference || 'N/A' }}</div>
+                                            <div class="text-right text-sm text-slate-500">Booking Reference</div>
+                                            <div class="font-semibold text-slate-900">{{ b.booking_reference || 'N/A' }}</div>
                                         </div>
                                     </div>
                                     <div class="flex justify-between">
                                         <div>
-                                            <div class="text-sm text-gray-500">No. of Guest</div>
-                                            <div class="font-semibold text-gray-900">{{ b.number_of_people }} Pax</div>
+                                            <div class="text-sm text-slate-500">No. of Guest</div>
+                                            <div class="font-semibold text-slate-900">{{ b.number_of_people }} Pax</div>
                                         </div>
                                         <div>
-                                            <div class="text-sm text-gray-500">Total Price</div>
-                                            <div class="text-right font-semibold text-gray-900">{{ formatCurrency(b.final_amount) }}</div>
+                                            <div class="text-sm text-slate-500">Total Price</div>
+                                            <div class="text-right font-semibold text-slate-900">{{ formatCurrency(b.final_amount) }}</div>
                                         </div>
                                     </div>
-                                    <div v-if="b !== batchBookings[batchBookings.length - 1]" class="border-t-2 border-dashed border-gray-300"></div>
+                                    <div v-if="b !== batchBookings[batchBookings.length - 1]" class="border-t-2 border-dashed border-slate-300"></div>
                                 </div>
                             </div>
                         </template>
@@ -579,18 +579,18 @@ onUnmounted(() => {
 
                     <!-- broken lines -->
                     <div class="mb-8">
-                        <div class="border-t-2 border-dashed border-gray-300"></div>
+                        <div class="border-t-2 border-dashed border-slate-300"></div>
                     </div>
 
                     <!-- Payment Status -->
                     <div class="mb-8">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <div class="text-sm text-gray-500">Payment Status</div>
-                                <div class="font-semibold text-gray-900">{{ paymentStatusText }}</div>
+                                <div class="text-sm text-slate-500">Payment Status</div>
+                                <div class="font-semibold text-slate-900">{{ paymentStatusText }}</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm text-gray-500">Amount</div>
+                                <div class="text-sm text-slate-500">Amount</div>
                                 <div class="text-lg font-bold text-blue-600">{{ formatCurrency(paymentAmount) }}</div>
                             </div>
                         </div>

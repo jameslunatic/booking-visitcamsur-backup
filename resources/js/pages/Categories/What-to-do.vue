@@ -33,7 +33,7 @@ const activities = computed(() => {
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
                         <h1 class="text-lg font-bold text-black md:text-xl">What to Do?</h1>
-                        <p class="text-xs text-gray-500 md:text-sm">From relaxing at the pristine beaches to extreme sports</p>
+                        <p class="text-xs text-slate-700 md:text-sm">From relaxing at the pristine beaches to extreme sports</p>
                     </div>
                 </div>
                 <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

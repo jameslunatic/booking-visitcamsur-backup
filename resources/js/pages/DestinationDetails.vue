@@ -187,7 +187,7 @@
                                         />
                                     </svg>
                                 </div>
-                                <div class="text-xs text-gray-500 md:text-sm">({{ pkg.value?.total_reviews || reviews.length }} reviews)</div>
+                                <div class="text-xs text-slate-700 md:text-sm">({{ pkg.value?.total_reviews || reviews.length }} reviews)</div>
                             </div>
                             <!-- Rating distribution (placeholder) -->
                             <div class="mb-3 md:mb-4">

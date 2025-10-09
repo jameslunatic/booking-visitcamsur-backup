@@ -160,7 +160,7 @@ function addToTripCart(item: any) {
         <AppHeader :user="user" />
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
             <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
-            <p class="text-xs text-gray-500 md:text-sm">Comfortable stays for your CamSur Adventure</p>
+            <p class="text-xs text-slate-700 md:text-sm">Comfortable stays for your CamSur Adventure</p>
             <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
                     <Card class="h-full transition-shadow hover:shadow-lg">
@@ -206,7 +206,7 @@ function addToTripCart(item: any) {
                             <div class="flex flex-col gap-2 sm:flex-row">
                                 <button
                                     @click.stop.prevent="addToTripCart(item)"
-                                    class="flex-1 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                                    class="flex-1 rounded-lg border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
                                 >
                                     Add to Trip Cart
                                 </button>

@@ -15,12 +15,12 @@
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
                         <h2 class="text-lg font-bold text-black md:text-xl">CamSur Destinations</h2>
-                        <p class="text-xs text-gray-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
+                        <p class="text-xs text-slate-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                     </div>
                 </div>
                 <template v-if="loadingDestinations">
                     <div class="flex flex-col gap-6 md:gap-8">
-                        <div v-for="n in 4" :key="n" class="h-96 animate-pulse rounded-xl bg-gray-100 md:h-112"></div>
+                        <div v-for="n in 4" :key="n" class="h-96 animate-pulse rounded-xl bg-slate-100 md:h-112"></div>
                     </div>
                 </template>
                 <template v-else>
@@ -32,7 +32,7 @@
                             :data="{ fallback: pkg }"
                             class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
-                            <div class="relative mb-3 flex h-88 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-96">
+                            <div class="relative mb-3 flex h-88 items-center justify-center overflow-hidden rounded bg-slate-200 md:h-96">
                                 <img
                                     :src="getPackageImage(pkg)"
                                     :alt="pkg.title || pkg.name"
@@ -55,16 +55,16 @@
                                 </template>
                             </div>
                             <div class="flex flex-1 flex-col p-3 md:p-4">
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                                 <!-- address -->
-                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                <div class="mb-2 flex items-center gap-1 text-xs text-slate-500">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke-width="1.5"
                                         stroke="currentColor"
-                                        class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
+                                        class="h-3 w-3 text-slate-700 md:h-4 md:w-4"
                                     >
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         <path
@@ -76,7 +76,7 @@
                                     <span class="line-clamp-1">{{ pkg.address || '' }}</span>
                                 </div>
                                 <!-- description -->
-                                <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                                <div class="mb-2 line-clamp-3 text-xs text-slate-600">{{ pkg.description || pkg.summary || '' }}</div>
                                 <!-- socials stats -->
                                 <div class="mb-2 flex items-center gap-2 text-xs">
                                     <span class="flex items-center gap-0.5 text-yellow-500">
@@ -87,28 +87,24 @@
                                         </svg>
                                         {{ pkg.rating || pkg.average_rating || '4.9' }}
                                     </span>
-                                    <span class="text-gray-400">|</span>
-                                    <HeartIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
-                                    <span class="text-gray-500">{{ pkg.likes_count || '0' }}</span>
-                                    <span class="text-gray-400">|</span>
-                                    <CommentIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
-                                    <span class="text-gray-500">{{ pkg.comments_count || '0' }}</span>
+                                    <span class="text-slate-400">|</span>
+                                    <HeartIcon class="h-4 w-4 text-slate-400 md:h-5 md:w-5" />
+                                    <span class="text-slate-500">{{ pkg.likes_count || '0' }}</span>
+                                    <span class="text-slate-400">|</span>
+                                    <CommentIcon class="h-4 w-4 text-slate-400 md:h-5 md:w-5" />
+                                    <span class="text-slate-500">{{ pkg.comments_count || '0' }}</span>
                                 </div>
                             </div>
                         </Link>
                     </div>
                     <!-- Pagination Controls -->
                     <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                        <button
-                            class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
-                            :disabled="currentPage === 1 || loadingDestinations"
-                            @click="fetchDestinations(currentPage - 1)"
-                        >
+                        <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingDestinations" @click="fetchDestinations(currentPage - 1)">
                             Previous
                         </button>
-                        <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                        <span class="flex items-center text-sm text-slate-600">Page {{ currentPage }} of {{ lastPage }}</span>
                         <button
-                            class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
+                            class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === lastPage || loadingDestinations"
                             @click="fetchDestinations(currentPage + 1)"
                         >

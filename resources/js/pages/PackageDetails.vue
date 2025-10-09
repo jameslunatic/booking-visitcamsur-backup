@@ -22,14 +22,14 @@
                     <!-- Breadcrumb -->
                     <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                     <!-- Title -->
-                    <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
+                    <h1 class="mb-2 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
 
                     <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? 'Adventure' }}</span>
                     <!-- Info Row: Location, Heart, Comment, Share -->
-                    <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
+                    <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
                         <div class="flex items-center gap-1">
                             <LocationIcon class="h-4 w-4 shrink-0 text-[var(--color-skyblue)] md:h-5 md:w-5" />
-                            <span class="text-xs text-gray-600 md:text-sm">{{ pkg.location }}</span>
+                            <span class="text-xs text-slate-600 md:text-sm">{{ pkg.location }}</span>
                         </div>
                         <div
                             class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
@@ -100,7 +100,7 @@
                         </div>
                     </Card>
                     <!-- Info Row: Rating, Duration, Max -->
-                    <div class="mt-3 mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6">
+                    <div class="mt-3 mb-4 flex flex-wrap items-center gap-3 text-slate-700 md:gap-6">
                         <!-- Rating hidden as requested -->
                         <div class="flex items-center gap-1">
                             <svg class="h-4 w-4 text-yellow-400 md:h-5 md:w-5" fill="currentColor" viewBox="0 0 20 20">
@@ -109,10 +109,10 @@
                                 />
                             </svg>
                             <span class="text-sm font-semibold md:text-base">{{ pkg.average_rating || '4.9' }}</span>
-                            <span class="text-xs text-gray-400 md:text-sm">/ 5</span>
+                                <span class="text-xs text-slate-400 md:text-sm">/ 5</span>
                         </div>
                         <div class="flex items-center gap-1">
-                            <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="h-4 w-4 text-slate-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -122,7 +122,7 @@
                             <span class="text-sm md:text-base">1 Day</span>
                         </div>
                         <div class="flex items-center gap-1">
-                            <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="h-4 w-4 text-slate-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -133,7 +133,7 @@
                         </div>
                     </div>
                     <!-- Description Box -->
-                    <div class="mb-6 rounded-lg bg-blue-50 p-3 text-gray-700 md:rounded-xl md:p-4">
+                    <div class="mb-6 rounded-lg bg-blue-50 p-3 text-slate-700 md:rounded-xl md:p-4">
                         <div class="text-sm md:text-base">
                             <span v-if="!showFullDescription">
                                 {{ shortDescription }}
@@ -164,7 +164,7 @@
                                     'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
                                     isInCart
                                         ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                        : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
+                                        : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                                 ]"
                             >
                                 <span v-if="isInCart" class="flex items-center justify-center gap-2">
@@ -201,7 +201,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                     </svg>
                                 </div>
-                                <span class="text-base font-semibold text-gray-900 md:text-lg">Inclusions</span>
+                                    <span class="text-base font-semibold text-slate-900 md:text-lg">Inclusions</span>
                             </div>
                             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
                                 <div
@@ -216,16 +216,16 @@
                                             </svg>
                                         </div>
                                     </div>
-                                    <span class="text-sm font-medium text-gray-800 md:text-base">{{ inc.title }}</span>
+                                    <span class="text-sm font-medium text-slate-800 md:text-base">{{ inc.title }}</span>
                                 </div>
                             </div>
                         </div>
                         <div
                             v-else
-                            class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
+                            class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8"
                         >
                             <div class="mb-3">
-                                <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
@@ -234,8 +234,8 @@
                                     />
                                 </svg>
                             </div>
-                            <h3 class="mb-1 text-sm font-medium text-gray-600">No Inclusions Listed</h3>
-                            <p class="max-w-xs text-center text-xs text-gray-500">
+                            <h3 class="mb-1 text-sm font-medium text-slate-600">No Inclusions Listed</h3>
+                            <p class="max-w-xs text-center text-xs text-slate-500">
                                 Package inclusions and details will be provided upon booking confirmation.
                             </p>
                         </div>
@@ -243,7 +243,7 @@
                     <!-- Itinerary -->
                     <div class="my-6 md:my-8">
                         <div v-if="pkg.itinerary_items && pkg.itinerary_items.length">
-                            <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Itinerary</div>
+                            <div class="mb-3 text-base font-semibold text-slate-900 md:mb-4 md:text-lg">Itinerary</div>
                             <ul>
                                 <li
                                     v-for="item in pkg.itinerary_items"
@@ -292,8 +292,8 @@
                                         ]"
                                     ></div>
                                     <div class="flex-1">
-                                        <p class="text-xs text-gray-600 md:text-sm">{{ item.time }}</p>
-                                        <p class="mt-1 text-xs text-gray-600 md:mt-2 md:text-sm">{{ item.activity }}</p>
+                                        <p class="text-xs text-slate-600 md:text-sm">{{ item.time }}</p>
+                                        <p class="mt-1 text-xs text-slate-600 md:mt-2 md:text-sm">{{ item.activity }}</p>
                                     </div>
                                 </li>
                             </ul>
@@ -321,7 +321,7 @@
                     <!-- Accordion -->
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                            <!-- <div class="font-semibold text-gray-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
+                            <!-- <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                             <div>
                                 <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b border-gray-300 last:border-b-0">
                                     <button
@@ -332,7 +332,7 @@
                                         <svg
                                             :class="[
                                                 openAccordion === idx ? 'rotate-180' : '',
-                                                'h-4 w-4 text-gray-400 transition-transform md:h-5 md:w-5',
+                                                'h-4 w-4 text-slate-400 transition-transform md:h-5 md:w-5',
                                             ]"
                                             fill="none"
                                             viewBox="0 0 24 24"
@@ -341,11 +341,16 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                         </svg>
                                     </button>
+<<<<<<< Updated upstream
                                     <div v-if="openAccordion === idx " class="pb-3 text-xs text-gray-600 md:text-sm">
                                         <div v-if="item.title === 'Pick-up & Meet-up Instructions'" v-html="pkg.pickup_meetup_instructions"></div>
                                         <div v-else-if="item.title === 'Know before booking'" v-html="pkg.know_before_booking"></div>
                                         <div v-else-if="item.title === 'Use Guide'" v-html="pkg.use_guide"></div>
                                         <div v-else-if="item.title === 'Terms and Conditions'" v-html="pkg.terms_conditions"></div>
+=======
+                                    <div v-if="openAccordion === idx" class="pb-3 text-xs text-slate-600 md:text-sm">
+                                        {{ item.content }}
+>>>>>>> Stashed changes
                                     </div>
                                 </div>
                             </div>
@@ -355,7 +360,7 @@
                     <!-- Comment Section -->
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                            <h3 class="mb-3 text-base font-semibold text-gray-900 md:text-lg">Comments ({{ comments.length }})</h3>
+                            <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">Comments ({{ comments.length }})</h3>
 
                             <!-- Add Comment Form -->
                             <div class="mb-4 flex gap-3">
@@ -364,7 +369,7 @@
                                     @keyup.enter="addComment"
                                     type="text"
                                     placeholder="Share your thoughts about this accommodation..."
-                                    class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                                    class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                     :disabled="isCommenting"
                                 />
                                 <button
@@ -378,13 +383,13 @@
 
                             <!-- Comments List -->
                             <div v-if="loadingComments" class="flex items-center justify-center py-4">
-                                <div class="text-sm text-gray-500">Loading comments...</div>
+                                <div class="text-sm text-slate-500">Loading comments...</div>
                             </div>
-                            <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-gray-500">
+                            <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-slate-500">
                                 No comments yet. Be the first to share your thoughts!
                             </div>
                             <div v-else class="space-y-3">
-                                <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                                <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-slate-100 bg-gray-50 p-3">
                                     <div class="mb-2 flex items-center gap-2">
                                         <div
                                             class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-semibold text-white"
@@ -393,10 +398,10 @@
                                         </div>
                                         <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                                             <div>
-                                                <div class="text-sm font-medium text-gray-900">
+                                                <div class="text-sm font-medium text-slate-900">
                                                     {{ comment.user?.name || 'Anonymous' }}
                                                 </div>
-                                                <div class="text-xs text-gray-500">
+                                                <div class="text-xs text-slate-500">
                                                     {{ formatDate(comment.created_at) }}
                                                 </div>
                                             </div>
@@ -433,7 +438,7 @@
                                             @keyup.enter="editComment"
                                             type="text"
                                             placeholder="Share your thoughts about this accommodation..."
-                                            class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                                            class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                             :disabled="isCommenting"
                                         />
                                         <button
@@ -444,7 +449,7 @@
                                             {{ isCommenting ? 'Editing...' : 'Edit' }}
                                         </button>
                                     </div>
-                                    <div v-else class="text-sm text-gray-700">
+                                    <div v-else class="text-sm text-slate-700">
                                         {{ comment.content }}
                                     </div>
                                 </div>
@@ -455,7 +460,7 @@
                     <!-- Here's what's ahead -->
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                            <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Here's what's ahead</div>
+                            <div class="mb-3 text-base font-semibold text-slate-900 md:mb-4 md:text-lg">Here's what's ahead</div>
                             <div v-if="previewImages.length" class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
                                 <div
                                     v-for="(img, idx) in previewImages"
@@ -470,14 +475,14 @@
                                     />
                                 </div>
                             </div>
-                            <div v-else class="text-sm text-gray-400 md:text-base">No preview images available.</div>
+                            <div v-else class="text-sm text-slate-400 md:text-base">No preview images available.</div>
                         </div>
                     </div>
                     <!-- Reviews (hidden as requested) -->
                     <!-- <div class="my-6 md:my-8"> ... </div> -->
                     <!-- Recommendations -->
                     <div v-if="recommendations.length" class="mt-8 md:mt-10">
-                        <h2 class="mb-3 text-base font-bold text-gray-900 md:mb-4 md:text-lg">Don't miss these</h2>
+                        <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">Don't miss these</h2>
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
                             <Link
                                 v-for="rec in recommendations"
@@ -492,18 +497,18 @@
                                     @error="onImageError($event)"
                                 />
                                 <div class="min-w-0 flex-1">
-                                    <div class="truncate text-sm font-semibold text-gray-900 md:text-base">{{ rec.title }}</div>
-                                    <div class="mt-1 flex items-center gap-2 text-xs text-gray-500 md:text-sm">
+                                    <div class="truncate text-sm font-semibold text-slate-900 md:text-base">{{ rec.title }}</div>
+                                    <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm">
                                         <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                             />
                                         </svg>
                                         <span>{{ rec.average_rating || '4.9' }}</span>
-                                        <span class="text-gray-400">|</span>
+                                        <span class="text-slate-400">|</span>
                                         <!-- Set rec as price_per_person -->
                                         <span>{{ rec.formatted_price }}</span>
-                                        <span class="text-xs text-gray-400">per person</span>
+                                        <span class="text-xs text-slate-400">per person</span>
                                     </div>
                                 </div>
                             </Link>
@@ -831,288 +836,4 @@ async function toggleLike(packageId: number, event: Event) {
                 id: packageId,
             },
             {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                },
-            },
-        );
-
-        // Toggle the liked state
-        if (likedPackages.value.has(packageId)) {
-            likedPackages.value.delete(packageId);
-            // Update the like count in the package
-            if (pkg.value) {
-                pkg.value.likes_count = Math.max(0, (pkg.value.likes_count || 0) - 1);
-            }
-        } else {
-            likedPackages.value.add(packageId);
-            // Update the like count in the package
-            if (pkg.value) {
-                pkg.value.likes_count = (pkg.value.likes_count || 0) + 1;
-            }
-        }
-    } catch (error) {
-        console.error('Error toggling like:', error);
-        alert('Failed to update like. Please try again.');
-    } finally {
-        likingPackages.value.delete(packageId);
-    }
-}
-
-function isLiked(packageId: number): boolean {
-    return likedPackages.value.has(packageId);
-}
-
-// Fetch user's liked packages
-async function fetchUserLikedPackages() {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
-    try {
-        const response = await axios.get(`${API_BASE}/likes/user/`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-                Accept: 'application/json',
-            },
-        });
-
-        if (response.data && response.data.success && Array.isArray(response.data.data)) {
-            // Clear existing liked packages
-            likedPackages.value.clear();
-
-            // Add tour packages that are liked
-            response.data.data.forEach((like: any) => {
-                if (like.type === 'tour_package' && like.resource_id) {
-                    likedPackages.value.add(like.resource_id);
-                }
-            });
-        }
-    } catch (error) {
-        console.error('Error fetching user liked packages:', error);
-    }
-}
-
-// Comment functionality
-async function addComment() {
-    const comment = commentInput.value?.trim();
-    if (!comment || !pkg.value?.id) return;
-
-    if (isCommenting.value) return; // Prevent multiple submissions
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-        alert('Please login to add comments');
-        return;
-    }
-
-    isCommenting.value = true;
-
-    try {
-        await axios.post(
-            `${API_BASE}/comments`,
-            {
-                type: 'tour_package',
-                id: pkg.value.id,
-                content: comment,
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                },
-            },
-        );
-
-        // Clear the input
-        commentInput.value = '';
-
-        // Update the comment count
-        if (pkg.value) {
-            pkg.value.comments_count = (pkg.value.comments_count || 0) + 1;
-        }
-
-        // Refresh comments to show the new one
-        await fetchComments();
-
-        alert('Comment added successfully!');
-    } catch (error) {
-        console.error('Error adding comment:', error);
-        alert('Failed to add comment. Please try again.');
-    } finally {
-        isCommenting.value = false;
-    }
-}
-
-async function fetchComments() {
-    if (!pkg.value?.id) return;
-
-    loadingComments.value = true;
-
-    try {
-        const response = await axios.get(`${API_BASE}/comments/tour_package/${pkg.value.id}`, {
-            headers: {
-                Accept: 'application/json',
-            },
-        });
-
-        if (response.data && Array.isArray(response.data)) {
-            comments.value = response.data;
-        } else if (response.data && response.data.data && Array.isArray(response.data.data)) {
-            comments.value = response.data.data;
-        }
-    } catch (error) {
-        console.error('Error fetching comments:', error);
-    } finally {
-        loadingComments.value = false;
-    }
-}
-
-async function deleteComment() {
-    if (!pkg.value?.id) return;
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-        alert('Please login to delete comments');
-        return;
-    }
-
-    const confirmed = confirm('Are you sure you want to delete this comment?');
-    if (!confirmed) return;
-
-    try {
-        await axios.delete(
-            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming deleting the first comment for demo; adjust as needed
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                },
-            },
-        );
-
-        alert('Comment deleted successfully!');
-        await fetchComments(); // refresh list
-    } catch (error) {
-        console.error('Error deleting comment:', error);
-        alert('Failed to delete comment. Please try again.');
-    }
-}
-
-async function editComment() {
-    if (!pkg.value?.id) return;
-
-    const comment = commentEditInput.value?.trim();
-    if (!comment) return;
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-        alert('Please login to edit comments');
-        return;
-    }
-
-    try {
-        await axios.put(
-            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming editing the first comment for demo; adjust as needed
-            {
-                content: comment,
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                },
-            },
-        );
-
-        alert('Comment edited successfully!');
-        commentEditInput.value = '';
-        isEditingComment.value = false;
-        await fetchComments(); // refresh list
-    } catch (error) {
-        console.error('Error editing comment:', error);
-        alert('Failed to edit comment. Please try again.');
-    }
-}
-
-function commentActions(value: commentValue, commentId: number) {
-    if (!pkg.value?.id) return;
-
-    if (value === 'edit') {
-        editComment();
-        isEditingComment.value = true;
-        editCommentId.value = commentId;
-        const target = comments.value.find((c) => c.id === commentId);
-        commentEditInput.value = target?.content || '';
-    } else if (value === 'delete') {
-        deleteComment();
-    }
-    openCommentId.value = null;
-    isCommentOpen.value = false;
-}
-
-function formatDate(dateString: string) {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-}
-
-// Share functionality
-async function incrementShare(packageId: number, event: Event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    if (sharingPackages.value.has(packageId)) return; // Prevent multiple clicks
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-        // Redirect to login or show login modal
-        alert('Please login to share packages');
-        return;
-    }
-
-    sharingPackages.value.add(packageId);
-
-    try {
-        await axios.post(
-            `${API_BASE}/shares/increment`,
-            {
-                type: 'tour_package',
-                id: packageId,
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                },
-            },
-        );
-
-        // Update the share count in the package
-        if (pkg.value) {
-            pkg.value.share_count = (pkg.value.share_count || 0) + 1;
-        }
-
-        // Show success message
-        alert('Package shared successfully!');
-    } catch (error) {
-        console.error('Error incrementing share:', error);
-        alert('Failed to share package. Please try again.');
-    } finally {
-        sharingPackages.value.delete(packageId);
-    }
-}
-</script>
-
-<style scoped>
-/* Like functionality styles */
-.filter-red {
-    filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
-}
-</style>
+                headers:

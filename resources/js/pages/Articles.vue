@@ -17,7 +17,7 @@
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
                         <h2 class="text-lg font-bold text-black md:text-xl">CamSur Articles</h2>
-                        <p class="text-xs text-gray-500 md:text-sm">Curated articles for the perfect CamSur adventure</p>
+                        <p class="text-xs text-slate-500 md:text-sm">Curated articles for the perfect CamSur adventure</p>
                     </div>
                 </div>
                 <div class="relative mb-4 w-full max-w-md">
@@ -25,9 +25,9 @@
                         v-model="searchQuery"
                         type="text"
                         placeholder="Search articles..."
-                        class="w-full rounded-lg border border-gray-300 bg-gray-50 py-2 pr-4 pl-10 text-black transition focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        class="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pr-4 pl-10 text-black transition focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     />
-                    <span class="absolute top-1/2 left-3 -translate-y-1/2 transform text-gray-400">
+                    <span class="absolute top-1/2 left-3 -translate-y-1/2 transform text-slate-400">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path
                                 stroke-linecap="round"
@@ -40,7 +40,7 @@
                 </div>
                 <template v-if="loadingArticles">
                     <div class="flex flex-col gap-6 md:gap-8">
-                        <div v-for="n in 4" :key="n" class="h-96 animate-pulse rounded-xl bg-gray-100 md:h-112"></div>
+                        <div v-for="n in 4" :key="n" class="h-96 animate-pulse rounded-xl bg-slate-100 md:h-112"></div>
                     </div>
                 </template>
                 <template v-else>
@@ -56,14 +56,14 @@
                             <!-- Left: Details -->
                             <div class="flex flex-1 flex-col justify-between p-4 md:p-6">
                                 <div>
-                                    <div v-if="pkg.location" class="mb-1 flex items-center gap-1 text-xs text-gray-500">
+                                    <div v-if="pkg.location" class="mb-1 flex items-center gap-1 text-xs text-slate-500">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke-width="1.5"
                                             stroke="currentColor"
-                                            class="h-4 w-4 text-gray-700"
+                                            class="h-4 w-4 text-slate-700"
                                         >
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                             <path
@@ -74,23 +74,12 @@
                                         </svg>
                                         <span class="line-clamp-1">{{ pkg.location || '' }}</span>
                                     </div>
-                                    <div class="mb-2 line-clamp-2 text-lg font-semibold text-gray-800 md:text-xl">{{ pkg.title || pkg.name }}</div>
-                                    <div class="mb-2 line-clamp-3 text-sm text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                                    <div class="mb-2 line-clamp-2 text-lg font-semibold text-slate-800 md:text-xl">{{ pkg.title || pkg.name }}</div>
+                                    <div class="mb-2 line-clamp-3 text-sm text-slate-600">{{ pkg.description || pkg.summary || '' }}</div>
                                 </div>
-                                <div class="mt-2 flex items-center gap-4 text-xs text-gray-500">
+                                <div class="mt-2 flex items-center gap-4 text-xs text-slate-500">
                                     <div class="flex items-center gap-1">
-                                        <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="1.5"
-                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"
-                                            />
-                                        </svg>
-                                        <span>{{ pkg.created_at ? new Date(pkg.created_at).toLocaleDateString() : '' }}</span>
-                                    </div>
-                                    <div class="flex items-center gap-1">
-                                        <svg class="h-4 w-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg class="h-4 w-4 text-slate-400" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656l-7.071 7.071a1 1 0 01-1.414 0l-7.071-7.07a4 4 0 010-5.657z"
                                             />
@@ -98,7 +87,7 @@
                                         <span>{{ pkg.likes || pkg.like_count || 0 }} Likes</span>
                                     </div>
                                     <div class="flex items-center gap-1">
-                                        <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path
                                                 stroke-linecap="round"
                                                 stroke-linejoin="round"

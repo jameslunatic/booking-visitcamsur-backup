@@ -267,13 +267,13 @@ onUnmounted(() => {
             <nav class="ml-auto flex items-center gap-6 font-medium text-black">
                 <!-- Menu Links -->
                     <div class="hidden items-center gap-6 lg:flex">
-                        <Link :href="route('tour-package')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                        <Link :href="route('tour-package')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
                             Tour Packages
                         </Link>
-                        <Link :href="route('accomodations')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                        <Link :href="route('accomodations')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
                             Accommodation Packages
                         </Link>
-                        <Link :href="route('experiences')" class="text-sm lg:text-md xl:text-base hover:text-gray-700">
+                        <Link :href="route('experiences')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
                             Experiences
                         </Link>
                     </div>                                                                  
@@ -290,7 +290,7 @@ onUnmounted(() => {
                         <DropdownMenuContent class="mt-2 w-56">
                             <div class="border-b border-gray-100 px-3 py-2">
                                 <div class="text-sm font-medium">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</div>
-                                <div class="text-xs text-gray-500">{{ props.user.email || 'user@example.com' }}</div>
+                                <div class="text-xs text-slate-500">{{ props.user.email || 'user@example.com' }}</div>
                             </div>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
@@ -309,9 +309,9 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Guest User -->
-                <div v-else class="hidden items-center gap-4 lg:flex">
-                    <a href="/register" class="hover:text-gray-700">Sign Up</a>
-                    <a href="/login" class="hover:text-gray-700">Login</a>
+                    <div v-else class="hidden items-center gap-4 lg:flex">
+                    <a href="/register" class="hover:text-slate-700">Sign Up</a>
+                    <a href="/login" class="hover:text-slate-700">Login</a>
                 </div>
 
                 <!-- Cart (always last, fixed size) -->
@@ -337,8 +337,8 @@ onUnmounted(() => {
                     >
                         <div class="p-4">
                             <div class="mb-3 flex items-center justify-between">
-                                <h3 class="text-lg font-semibold text-gray-900">Shopping Cart</h3>
-                                <span class="text-sm text-gray-500">{{ cartItemCount }} item{{ cartItemCount !== 1 ? 's' : '' }}</span>
+                                <h3 class="text-lg font-semibold text-slate-900">Shopping Cart</h3>
+                                <span class="text-sm text-slate-500">{{ cartItemCount }} item{{ cartItemCount !== 1 ? 's' : '' }}</span>
                             </div>
 
                             <!-- Cart Items -->
@@ -354,8 +354,8 @@ onUnmounted(() => {
                                         class="h-12 w-12 rounded-lg object-cover"
                                     />
                                     <div class="flex-1 min-w-0">
-                                        <h4 class="text-sm font-medium text-gray-900 truncate">{{ item.title }}</h4>
-                                        <p v-if="item.date" class="text-xs text-gray-500">{{ item.date }}</p>
+                                        <h4 class="text-sm font-medium text-slate-900 truncate">{{ item.title }}</h4>
+                                        <p v-if="item.date" class="text-xs text-slate-500">{{ item.date }}</p>
                                         <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
                                     </div>
                                     <button
@@ -371,14 +371,14 @@ onUnmounted(() => {
 
                             <!-- Empty Cart -->
                             <div v-else class="py-8 text-center">
-                                <img src="/images/Cart.svg" alt="Empty Cart" class="mx-auto h-12 w-12 text-gray-300" />
-                                <p class="mt-2 text-sm text-gray-500">Your cart is empty</p>
+                                <img src="/images/Cart.svg" alt="Empty Cart" class="mx-auto h-12 w-12 text-slate-300" />
+                                <p class="mt-2 text-sm text-slate-500">Your cart is empty</p>
                             </div>
 
                             <!-- Cart Footer -->
                             <div v-if="cartItems.length > 0" class="mt-4 border-t border-gray-200 pt-4">
                                 <div class="mb-3 flex items-center justify-between">
-                                    <span class="text-lg font-semibold text-gray-900">Total:</span>
+                                    <span class="text-lg font-semibold text-slate-900">Total:</span>
                                     <span class="text-lg font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
                                 </div>
                                 <a
@@ -449,11 +449,11 @@ onUnmounted(() => {
 
             <!-- Mobile Navigation -->
             <nav class="p-4">
-                <Link :href="route('winter-packages')" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Winter Packages</Link>
-                <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Tour Packages</a> -->
-                <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Accommodation Packages</a> -->
-                <Link :href="route('tour-package')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Tour Packages</Link>
-                <Link :href="route('accomodations')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Accommodation Packages</Link>
+                <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link>
+                <!-- <a href="#" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Tour Packages</a> -->
+                <!-- <a href="#" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Accommodation Packages</a> -->
+                <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Tour Packages</Link>
+                <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Accommodation Packages</Link>
 
                 <!-- <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
@@ -488,7 +488,7 @@ onUnmounted(() => {
                             <div class="text-xs text-gray-500">{{ props.user.email || 'user@example.com' }}</div>
                         </div>
                     </div>
-                    <Link :href="route('profile.edit')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
+                    <Link :href="route('profile.edit')" class="flex items-center gap-2 py-2 text-slate-700 transition-colors hover:text-blue-600">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path
                                 stroke-linecap="round"
@@ -515,8 +515,8 @@ onUnmounted(() => {
                 <div v-else class="space-y-0">
                     <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Sign Up</a> -->
                     <!-- <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Login</a> -->
-                    <Link :href="route('register')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Sign Up</Link>
-                    <Link :href="route('login')" class="block py-2 text-gray-700 transition-colors hover:text-gray-700">Login</Link>
+                    <Link :href="route('register')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Sign Up</Link>
+                    <Link :href="route('login')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Login</Link>
                 </div>
             </nav>
         </div>

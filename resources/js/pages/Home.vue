@@ -15,7 +15,7 @@
         <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
         <section class="container font-sans mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
+                        <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-slate-200 md:rounded-2xl">
                 <img
                     src="../../img/new_cover.jpeg"
                     alt="Camsur Landscape"
@@ -27,7 +27,7 @@
                         }
                     "
                 />
-                <div class="relative z-10 flex h-full w-full items-center justify-center px-4 md:px-8">
+                        <div class="relative z-10 flex h-full w-full items-center justify-center px-4 md:px-8">
 
                     <div class="flex flex-col items-center text-center md:hidden">
                         <div>
@@ -44,13 +44,13 @@
                             />
                         </div>
                         <div class="max-w-lg text-center text-white -mt-6">
-                            <p class="text-sm italic font-medium drop-shadow-lg lg:text-xl">
+                            <div class="text-sm italic font-medium drop-shadow-lg lg:text-xl">
                                 <div>Find your calm.</div>
                                 <div>Chase your thrill.</div>
                                 <div>Only in CamSur</div>
-                            </p>
+                            </div>
                         </div>
-                        <div class="w-60 mb-12">
+                            <div class="w-60 mb-12">
                             <div class="bg-white rounded-3xl mt-4 justify-center space-x-4 text-sm p-2">Tour Packages</div>
                             <div class="bg-white rounded-3xl mt-4 justify-center space-x-4 text-sm p-2">Accommodation Packages</div>
                         </div>
@@ -72,11 +72,11 @@
                                 />
                             </div>
                             <div class="max-w-lg text-white text-left">
-                                <p class="text-lg font-medium drop-shadow-lg lg:text-xl">
+                                <div class="text-lg font-medium drop-shadow-lg lg:text-xl">
                                     <div>Find your calm.</div>
                                     <div>Chase your thrill.</div>
                                     <div>Only in CamSur</div>
-                                </p>
+                                </div>
                             </div>
                         </div>
                         <!-- <div class="flex gap-10 mx-auto -mb-5">
@@ -131,7 +131,7 @@
 
                 <div class="flex md:w-64 justify-evenly max-h-48 min-w-64 md:max-h-full flex-1 md:flex-0 gap-5 md:flex-col" style="aspect-ratio: 16/9">
                     <div v-if="loadingWinterPackages" class="flex flex-1 items-center justify-center">
-                        <div class="text-sm text-gray-500">Loading winter packages...</div>
+                        <div class="text-sm text-slate-500">Loading winter packages...</div>
                     </div>
 
                     <div v-else-if="winterPackagesError" class="flex flex-1 items-center justify-center">
@@ -150,8 +150,8 @@
                             <div>
                                 <div class="mb-2 flex items-start justify-between">
                                     <div>
-                                        <h3 class="text-sm font-semibold text-gray-800">{{ pkg.title }}</h3>
-                                        <p class="mt-1 text-xs text-gray-500">{{ pkg.duration_text }}</p>
+                                        <h3 class="text-sm font-semibold text-slate-800">{{ pkg.title }}</h3>
+                                        <p class="mt-1 text-xs text-slate-500">{{ pkg.duration_text }}</p>
                                     </div>
                                     <!-- TODO: handle this like button -->
                                     <!-- <div class="flex items-center gap-1">
@@ -322,8 +322,7 @@
                                         {{ item.title }}
                                     </div>
                                     <div class="flex items-center gap-1 px-0 text-black">
-                                        From
-                                        <p class="font-bold text-[#2eb9f2]">{{ item.price_display.toLocaleString() }}</p>
+                                        From <span class="font-bold text-[#2eb9f2]">{{ item.price_display.toLocaleString() }}</span>
                                     </div>
                                 </div>
                             </Card>
@@ -374,7 +373,7 @@
                     <div></div>
                     <div class="relative">
                         <button
-                            class="flex items-center gap-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium text-gray-600 sm:self-auto md:py-1 md:text-sm"
+                            class="flex items-center gap-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium text-slate-600 sm:self-auto md:py-1 md:text-sm"
                             @click="isSortOpen = !isSortOpen"
                         >
                             <svg class="h-3 w-3 md:h-4 md:w-4" viewBox="0 0 161 134" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -401,12 +400,12 @@
                 </div>
                 <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-3">
                     <template v-if="loadingPackages">
-                        <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
+                        <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-slate-100 md:h-56"></div>
                     </template>
                     <template v-else-if="packagesError">
                         <template v-if="demoPackages.length">
                             <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
-                                <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                                <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-slate-200 md:h-48">
                                     <img
                                         :src="pkg.image"
                                         :alt="pkg.title"
@@ -422,15 +421,15 @@
                                         Special Offer
                                     </div>
                                 </div>
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
-                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 md:text-base">{{ pkg.title }}</div>
+                                <div class="mb-2 flex items-center gap-1 text-xs text-slate-500">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke-width="1.5"
                                         stroke="currentColor"
-                                        class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
+                                        class="h-3 w-3 text-slate-700 md:h-4 md:w-4"
                                     >
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         <path
@@ -441,7 +440,7 @@
                                     </svg>
                                     <span class="line-clamp-1">{{ pkg.location }}</span>
                                 </div>
-                                <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
+                                <div class="mb-2 line-clamp-2 text-xs text-slate-600">{{ pkg.description }}</div>
                                 <div class="mb-2 flex items-center gap-2 text-xs">
                                     <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
                                         <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
@@ -451,12 +450,12 @@
                                         </svg>
                                         {{ pkg.rating }}
                                     </span>
-                                    <span class="text-gray-400">|</span>
-                                    <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                                    <span class="text-slate-400">|</span>
+                                    <span class="text-slate-500">{{ pkg.booked }} Booked</span>
                                 </div>
                                 <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
                                     from ₱ {{ pkg.price.toLocaleString() }}
-                                    <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                    <span class="text-xs font-normal text-slate-500 md:text-sm">per person</span>
                                 </div>
                             </div>
                         </template>
@@ -471,7 +470,7 @@
                             :href="route('packages.show', pkg.id)"
                             class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
-                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-slate-200 md:h-48">
                                 <img
                                     :src="getPackageImage(pkg)"
                                     :alt="pkg.title || pkg.name"
@@ -485,7 +484,7 @@
                                 />
                                 <!-- Social counters: likes, comments, shares -->
                                 <div
-                                    class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
+                                    class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-slate-700 shadow"
                                 >
                                     <span
                                         class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
@@ -522,13 +521,13 @@
                                 </template>
                             </div>
                             <div class="flex flex-1 flex-col p-3 md:p-4">
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                                 <!-- Location layout -->
-                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
+                                <div class="mb-2 flex items-center gap-1 text-xs text-slate-700">
                                     <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
                                     <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
                                 </div>
-                                <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                                <div class="mb-2 line-clamp-3 text-xs text-slate-600">{{ pkg.description || pkg.summary || '' }}</div>
                                 <!-- Rating and booked -->
                                 <div class="mb-3 flex items-center gap-2 text-xs">
                                     <!-- <span :class="['flex items-center gap-1', isZeroRating(pkg.average_rating) ? 'text-black' : 'text-yellow-500']">
@@ -538,7 +537,7 @@
                                         <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
                                     </span>
                                     <span class="text-gray-400">•</span> -->
-                                    <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
+                                    <span class="text-slate-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                                 </div>
                                 <!-- Price and promo tag badge -->
                                 <div class="mt-auto flex items-center justify-between">
@@ -546,7 +545,7 @@
                                         <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
                                             formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
                                         }}</span>
-                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                        <span class="text-xs font-normal text-slate-500 md:text-sm">per person</span>
                                     </div>
                                     <template v-if="getFirstPromoTag(pkg)">
                                         <div
@@ -574,7 +573,7 @@
                                                                       ? 'bg-yellow-100 text-[#FFC107]'
                                                                       : getFirstPromoTag(pkg)?.name === 'Best Price'
                                                                         ? 'bg-cyan-100 text-[#009688]'
-                                                                        : 'bg-gray-100 text-gray-700',
+                                                                        : 'bg-slate-100 text-slate-700',
                                             ]"
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
@@ -595,15 +594,15 @@
                 </div>
                 <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <button
-                        class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
+                        class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                         :disabled="currentPage === 1 || loadingPackages"
                         @click="fetchPackages(currentPage - 1)"
                     >
                         Previous
                     </button>
-                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                    <span class="flex items-center text-sm text-slate-600">Page {{ currentPage }} of {{ lastPage }}</span>
                     <button
-                        class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
+                        class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                         :disabled="currentPage === lastPage || loadingPackages"
                         @click="fetchPackages(currentPage + 1)"
                     >
@@ -1047,261 +1046,48 @@ async function fetchUserLikedPackages() {
         const response = await axios.get(`${API_BASE}/likes/user/`, {
             headers: {
                 Authorization: `Bearer ${token}`,
-                Accept: 'application/json',
+                'Content-Type': 'application/json',
             },
         });
-
-        if (response.data && response.data.success && Array.isArray(response.data.data)) {
-            // Clear existing liked packages
-            likedPackages.value.clear();
-
-            // Add tour packages that are liked
-            response.data.data.forEach((like: any) => {
-                if (like.type === 'tour_package' && like.resource_id) {
-                    likedPackages.value.add(like.resource_id);
-                }
-            });
-        }
+        const liked = response.data.data || [];
+        likedPackages.value = new Set(liked.map((pkg: any) => pkg.id));
     } catch (error) {
         console.error('Error fetching user liked packages:', error);
     }
 }
 
-// Share functionality (incrementShare removed because it's currently unused)
-
-// Winter packages functionality
+// Winter packages
 async function fetchWinterPackages() {
     loadingWinterPackages.value = true;
     winterPackagesError.value = '';
 
     try {
-        const response = await axios.get(`${API_BASE}/accommodation-packages?seasonal=winter-package`, {
+        const res = await fetch(`${API_BASE}/winter-packages`, {
             headers: {
                 Accept: 'application/json',
             },
         });
-
-        if (response.data && Array.isArray(response.data.data)) {
-            winterPackages.value = response.data.data;
-        } else if (response.data && Array.isArray(response.data)) {
-            winterPackages.value = response.data;
-        }
-    } catch (error) {
-        console.error('Error fetching winter packages:', error);
-        winterPackagesError.value = 'Failed to load winter packages';
+        if (!res.ok) throw new Error('Failed to fetch winter packages');
+        const data = await res.json();
+        winterPackages.value = Array.isArray(data.data) ? data.data : data;
+    } catch (e: any) {
+        winterPackagesError.value = e.message || 'Error loading winter packages';
     } finally {
         loadingWinterPackages.value = false;
     }
 }
-
-// Fallback icon for missing SVGs (white icon)
-// const fallbackIcon = '/images/More.svg';
-
-// function getCategoryIcon(icon: string) {
-//     return icon || fallbackIcon;
-// }
-
-// CWC and Pili Grove banner images
-// const cwcImages = ['/images/banners/CWC 1.png', '/images/banners/CWC 2.png', '/images/banners/CWC 3.png', '/images/banners/CWC 4.png'];
-// const piliGroveImages = [
-//     '/images/banners/Pili Grove 1.png',
-//     '/images/banners/Pili Grove 2.png',
-//     '/images/banners/Pili Grove 3.png',
-//     '/images/banners/Pili Grove 4.png',
-//     '/images/banners/Pili Grove 5.png',
-//     '/images/banners/Pili Grove 6.png',
-//     '/images/banners/Pili Grove 7.png',
-// ];
-
-// Banner images
-const bannerImages = [
-    '/images/banners/1.jpg',
-    '/images/banners/2.jpg',
-    '/images/banners/3.jpg',
-    '/images/banners/4.jpg',
-    '/images/banners/5.jpg',
-    '/images/banners/6.jpg',
-    '/images/banners/7.jpg',
-    '/images/banners/8.jpg',
-    '/images/banners/9.jpg',
-    '/images/banners/10.jpg',
-    '/images/banners/11.jpg',
-    '/images/banners/12.jpg',
-];
-
-// const cwcIndex = ref(0);
-// const piliGroveIndex = ref(0);
-// let cwcInterval: any = null;
-// let piliGroveInterval: any = null;
-const bannerIndex = ref(0);
-const isZoomed = ref(false);
-let bannerInterval: any = null;
-const banners = ref<string[]>([]);
-
-async function getBannerImages() {
-    const loadedBanners = ref(false);
-    try {
-        const response = await axios.get(`${API_BASE}/banners/active`, {
-            headers: {
-                Accept: 'application/json',
-            },
-        });
-
-        if (response.data && Array.isArray(response.data.data)) {
-            loading.value = loadedBanners.value;
-            return response.data.data.map((banner: any) => banner.image_url);
-        }
-    } catch (error) {
-        console.error('Error fetching banner images:', error);
-    }
-    return [];
-}
-onMounted(async () => {
-    const images = await getBannerImages();
-    if (images.length > 0) {
-        banners.value = images;
-    } else {
-        // Fallback to default banners if API fails or returns empty
-        banners.value = bannerImages;
-    }
-});
-
-
-onMounted(() => {
-    // cwcInterval = setInterval(() => {
-    //     cwcIndex.value = (cwcIndex.value + 1) % cwcImages.length;
-    // }, 6000); // 6 seconds
-    // piliGroveInterval = setInterval(() => {
-    //     piliGroveIndex.value = (piliGroveIndex.value + 1) % piliGroveImages.length;
-    // }, 7000); // 7 seconds
-
-    bannerInterval = setInterval(() => {
-        if (bannerIndex.value === bannerImages.length - 1) {
-            // last → first should play reverse animation
-            bannerIndex.value = 0;
-        } else {
-            bannerIndex.value = (bannerIndex.value + 1) % bannerImages.length;
-        }
-    }, 5000);
-    // Zoom effect interval
-});
-onUnmounted(() => {
-    // clearInterval(cwcInterval);
-    // clearInterval(piliGroveInterval);
-    clearInterval(bannerInterval);
-});
-
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity 1s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-    opacity: 0;
+/* Custom scrollbar styles */
+.scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
 }
 
-/* -------- Forward (normal slide) -------- */
-@keyframes zoom {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-.animate-zoom {
-    animation: zoom 4.5s ease-in-out infinite;
-  }
-.slide-enter-active,
-.slide-leave-active {
-    transition:
-        transform 0.6s ease,
-        opacity 0.6s ease;
-    position: absolute;
-    inset: 0;
+.scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
 }
 
-.no-scrollbar {
-    -ms-overflow-style: none;
-    /* IE and Edge */
-    scrollbar-width: none;
-    /* Firefox */
-}
-
-/* entering from right */
-.slide-enter-from {
-    transform: translateX(100%);
-    opacity: 0.5;
-}
-
-.slide-enter-to {
-    transform: translateX(0);
-    opacity: 1;
-}
-
-/* leaving to left */
-.slide-leave-from {
-    transform: translateX(0);
-    opacity: 1;
-}
-
-.slide-leave-to {
-    transform: translateX(-100%);
-    opacity: 0.5;
-}
-
-.feature-card {
-    position: relative;
-    display: flex;
-    align-items: stretch;
-    border-radius: 1rem;
-    overflow: hidden;
-}
-
-.feature-card-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-}
-
-.feature-card-overlay {
-    position: relative;
-    z-index: 1;
-    width: 50%;
-    min-width: 160px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    height: 100%;
-}
-
-.feature-card-cwc {
-    background: linear-gradient(120deg, #ffd600 70%, rgba(255, 214, 0, 0) 100%);
-    clip-path: ellipse(90% 100% at 0% 50%);
-}
-
-.feature-card-pili {
-    background: linear-gradient(120deg, #13704b 70%, rgba(19, 112, 75, 0) 100%);
-    clip-path: ellipse(90% 100% at 0% 50%);
-}
-
-@media (max-width: 768px) {
-    .feature-card-overlay {
-        width: 70%;
-        min-width: 120px;
-        padding: 1.25rem;
-    }
-
-    .feature-card {
-        min-height: 120px;
-    }
-}
-
-/* Like functionality styles */
-.filter-red {
-    filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
-}
+/* Add any additional global styles here */
 </style>
