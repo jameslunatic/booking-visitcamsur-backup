@@ -78,7 +78,7 @@
                                 preserve-scroll
                             >
                                 <img
-                                    :src="getImageUrl(item.images[currentArticle])"
+                                    :src="getImageUrl(item.images[0])"
                                     alt="Thumbnail"
                                     class="h-16 w-16 rounded object-cover"
                                     @error="onImageError"
