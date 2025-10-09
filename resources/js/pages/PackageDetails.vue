@@ -341,8 +341,11 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                         </svg>
                                     </button>
-                                    <div v-if="openAccordion === idx" class="pb-3 text-xs text-gray-600 md:text-sm">
-                                        {{ item.content }}
+                                    <div v-if="openAccordion === idx " class="pb-3 text-xs text-gray-600 md:text-sm">
+                                        <div v-if="item.title === 'Pick-up & Meet-up Instructions'" v-html="pkg.pickup_meetup_instructions"></div>
+                                        <div v-else-if="item.title === 'Know before booking'" v-html="pkg.know_before_booking"></div>
+                                        <div v-else-if="item.title === 'Use Guide'" v-html="pkg.use_guide"></div>
+                                        <div v-else-if="item.title === 'Terms and Conditions'" v-html="pkg.terms_conditions"></div>
                                     </div>
                                 </div>
                             </div>
@@ -664,7 +667,7 @@ const openAccordion = ref<number | null>(null);
 const accordionItems = [
     {
         title: 'Pick-up & Meet-up Instructions',
-        content: 'Detailed Information about pick-up locations and meet-up points will be provided after booking confirmation.',
+        content: '',
     },
     {
         title: 'Know before booking',
