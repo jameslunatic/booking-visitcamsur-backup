@@ -361,7 +361,7 @@ const commentOptions: { value: commentValue; label: string }[] = [
 ];
 
 const props = defineProps<{ id: string; fallback?: any; pkg: Package }>();
-const pkg = ref<any | null>(props.fallback || null);
+const pkg = ref<any | null>();
 const loading = ref(true);
 const error = ref('');
 // const showFullDescription = ref(false);
