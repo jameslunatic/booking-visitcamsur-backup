@@ -23,7 +23,7 @@
                     </div>
                 </template>
                 <template v-else>
-                    <div class="flex flex-col gap-6 md:gap-8">
+                    <div class="mt-4 flex flex-col gap-6 md:gap-8">
                         <Link
                             v-for="pkg in experiences"
                             :key="pkg.id"
