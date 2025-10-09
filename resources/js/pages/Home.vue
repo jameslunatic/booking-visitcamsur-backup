@@ -17,9 +17,9 @@
         <section class="container font-sans mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
                 <img
-                    src="/images/banners/Banner.jpg"
+                    src="../../img/new_cover.jpeg"
                     alt="Camsur Landscape"
-                    class="absolute inset-0 h-full w-full object-cover"
+                    class="absolute inset-0 h-full w-full object-cover object-[50%_calc(40%-10px)]"
                     @error="
                         (event) => {
                             const target = event.target as HTMLImageElement;
