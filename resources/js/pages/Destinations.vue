@@ -1,7 +1,7 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -9,18 +9,18 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <AppHeader :user="user" :isLoading="isLoadingUser"/>
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
             <CategoryIcons />
-            <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
-                <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+            <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+                <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
-                        <h2 class="text-lg md:text-xl font-bold text-black">CamSur Destinations</h2>
-                        <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">CamSur Destinations</h2>
+                        <p class="text-xs text-gray-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                     </div>
                 </div>
                 <template v-if="loadingDestinations">
                     <div class="flex flex-col gap-6 md:gap-8">
-                        <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
+                        <div v-for="n in 4" :key="n" class="h-96 animate-pulse rounded-xl bg-gray-100 md:h-112"></div>
                     </div>
                 </template>
                 <template v-else>
@@ -30,28 +30,32 @@
                             :key="pkg.id"
                             :href="route('destinations.show', pkg.id)"
                             :data="{ fallback: pkg }"
-                            class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                            class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
-                            <div class="relative mb-3 flex h-88 md:h-96 items-center justify-center overflow-hidden rounded bg-gray-200">
+                            <div class="relative mb-3 flex h-88 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-96">
                                 <img
                                     :src="getPackageImage(pkg)"
                                     :alt="pkg.title || pkg.name"
                                     class="h-full w-full object-cover"
-                                    @error="(event) => {
-                                        const target = event.target as HTMLImageElement;
-                                        if (target) target.src = '/images/logo_blue.png';
-                                    }"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
                                 />
 
                                 <!-- TODO: discover what statuses are possible for destinations -->
-                                <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
+                                <template
+                                    v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
+                                >
                                     <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
                                         {{ pkg.status }}
                                     </div>
                                 </template>
                             </div>
                             <div class="flex flex-1 flex-col p-3 md:p-4">
-                                <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                                 <!-- address -->
                                 <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
                                     <svg
@@ -60,7 +64,7 @@
                                         viewBox="0 0 24 24"
                                         stroke-width="1.5"
                                         stroke="currentColor"
-                                        class="h-3 w-3 md:h-4 md:w-4 text-gray-700"
+                                        class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
                                     >
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         <path
@@ -84,10 +88,10 @@
                                         {{ pkg.rating || pkg.average_rating || '4.9' }}
                                     </span>
                                     <span class="text-gray-400">|</span>
-                                    <HeartIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                    <HeartIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
                                     <span class="text-gray-500">{{ pkg.likes_count || '0' }}</span>
                                     <span class="text-gray-400">|</span>
-                                    <CommentIcon class="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
+                                    <CommentIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
                                     <span class="text-gray-500">{{ pkg.comments_count || '0' }}</span>
                                 </div>
                             </div>
@@ -96,7 +100,7 @@
                     <!-- Pagination Controls -->
                     <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                         <button
-                            class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                            class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === 1 || loadingDestinations"
                             @click="fetchDestinations(currentPage - 1)"
                         >
@@ -104,7 +108,7 @@
                         </button>
                         <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
                         <button
-                            class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                            class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === lastPage || loadingDestinations"
                             @click="fetchDestinations(currentPage + 1)"
                         >
@@ -123,10 +127,10 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Link } from '@inertiajs/vue3';
-import { onMounted, ref } from 'vue';
 import axios from 'axios';
-import HeartIcon from '../components/icons/HeartIcon.vue';
+import { onMounted, ref } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
+import HeartIcon from '../components/icons/HeartIcon.vue';
 
 const destinations = ref<any[]>([]);
 const loadingDestinations = ref(true);
@@ -210,7 +214,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();

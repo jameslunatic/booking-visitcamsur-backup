@@ -344,8 +344,8 @@ onUnmounted(() => {
 
 <template>
     <div
-        class="bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -424,7 +424,7 @@ onUnmounted(() => {
 
                         <!-- Main Message -->
                         <div class="text-center text-white" v-if="paymentData?.status === 'completed'">
-                            <h1 class="mb-4 text-3xl font-bold md:text-4xl uppercase">{{ timeRemaining.text }}</h1>
+                            <h1 class="mb-4 text-3xl font-bold uppercase md:text-4xl">{{ timeRemaining.text }}</h1>
                             <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
                                 Your adventure is almost here. Get ready for an unforgettable experience! We can't wait to welcome you. Start counting
                                 down... the thrill begins soon!
@@ -432,12 +432,10 @@ onUnmounted(() => {
                         </div>
                         <!-- pending (awaiting for payment) -->
                         <div class="text-center text-white" v-else>
-                            <h1 class="mb-4 text-3xl font-bold md:text-4xl uppercase">Booking Pending</h1>
+                            <h1 class="mb-4 text-3xl font-bold uppercase md:text-4xl">Booking Pending</h1>
                             <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
-                                We will confirm your booking soon.
-                                Please check back later.
-                                Thank you for your patience.
-                                If you have any questions, please contact us at <a href="mailto:info@visitcamsur.com" class="text-blue-300">info@visitcamsur.com</a>.
+                                We will confirm your booking soon. Please check back later. Thank you for your patience. If you have any questions,
+                                please contact us at <a href="mailto:info@visitcamsur.com" class="text-blue-300">info@visitcamsur.com</a>.
                             </p>
                         </div>
 

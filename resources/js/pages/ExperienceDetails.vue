@@ -1,7 +1,7 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -9,7 +9,7 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <AppHeader :user="user" :isLoading="isLoadingUser"/>
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
@@ -19,35 +19,35 @@
                 <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
 
                 <!-- Title -->
-                <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+                <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
                     <!-- Main Article (2/3 width) -->
                     <div class="md:col-span-2">
                         <!-- Thumbnail -->
                         <!-- Image -->
-                        <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
+                        <div class="mb-6 flex flex-col gap-3 md:flex-row md:gap-4">
                             <div class="flex-1">
                                 <img
                                     :src="getImageUrl(pkg.articles[currentArticle].images[0])"
                                     :alt="pkg.articles[currentArticle].images[0]?.alt_text || pkg.articles[currentArticle].title"
-                                    class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
+                                    class="h-48 w-full rounded-lg object-cover md:h-72 md:rounded-xl lg:h-96"
                                     @error="onImageError($event)"
                                 />
                             </div>
-                            <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
+                            <div class="flex w-full flex-row gap-3 md:w-48 md:flex-col md:gap-4">
                                 <img
                                     v-if="pkg.articles[currentArticle].images[1]"
                                     :src="getImageUrl(pkg.articles[currentArticle].images[1])"
                                     :alt="pkg.articles[currentArticle].images[1]?.alt_text || pkg.articles[currentArticle].title"
-                                    class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                                    class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
                                     @error="onImageError($event)"
                                 />
                                 <img
                                     v-if="pkg.articles[currentArticle].images[2]"
                                     :src="getImageUrl(pkg.articles[currentArticle].images[2])"
                                     :alt="pkg.articles[currentArticle].images[2]?.alt_text || pkg.articles[currentArticle].title"
-                                    class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                                    class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
                                     @error="onImageError($event)"
                                 />
                             </div>
@@ -62,34 +62,34 @@
                         <!-- <Comments :id="pkg.id" :type="'experience'" /> -->
 
                         <!-- Comments Section For Main Article-->
-                        <Comments :id="pkg.articles[currentArticle].id" :type="'article'"  :user="user ?? undefined" />
+                        <Comments :id="pkg.articles[currentArticle].id" :type="'article'" :user="user ?? undefined" />
                     </div>
                     <!-- Sidebar Articles (1/3 width) -->
-                    <div class="md:col-span-1 max-h-screen overflow-y-auto overflow-x-hidden">
-                    <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
-                    <div v-if="(pkg.articles.length - 1) >= 1 ">
-                        <Link
-                            v-for="(item, index) in pkg.articles"
-                            :key="item.id"
-                            class="flex items-center gap-3 mb-4 p-2 rounded hover:bg-gray-50 transition"
-                            :href="route('experiences.show', [props.id, item.id])"
-                            @click="currentArticle = index"
-                            preserve-state
-                            preserve-scroll
-                        >
-                            <img
-                                :src="getImageUrl(item.images[currentArticle])"
-                                alt="Thumbnail"
-                                class="w-16 h-16 object-cover rounded"
-                                @error="onImageError"
-                            />
-                            <div>
-                                <div class="font-medium text-gray-900">{{ item.title }}</div>
-                            </div>
-                        </Link>
+                    <div class="max-h-screen overflow-x-hidden overflow-y-auto md:col-span-1">
+                        <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
+                        <div v-if="pkg.articles.length - 1 >= 1">
+                            <Link
+                                v-for="(item, index) in pkg.articles"
+                                :key="item.id"
+                                class="mb-4 flex items-center gap-3 rounded p-2 transition hover:bg-gray-50"
+                                :href="route('experiences.show', [props.id, item.id])"
+                                @click="currentArticle = index"
+                                preserve-state
+                                preserve-scroll
+                            >
+                                <img
+                                    :src="getImageUrl(item.images[currentArticle])"
+                                    alt="Thumbnail"
+                                    class="h-16 w-16 rounded object-cover"
+                                    @error="onImageError"
+                                />
+                                <div>
+                                    <div class="font-medium text-gray-900">{{ item.title }}</div>
+                                </div>
+                            </Link>
+                        </div>
+                        <div v-else class="text-gray-400">No related articles found.</div>
                     </div>
-                    <div v-else class="text-gray-400">No related articles found.</div>
-                </div>
                 </div>
             </div>
             <AppFooter />
@@ -101,15 +101,10 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import CategoryIcons from '../components/CategoryIcons.vue';
-import LocationIcon from '../components/icons/LocationIcon.vue';
-import HeartIcon from '../components/icons/HeartIcon.vue';
-import CommentIcon from '../components/icons/CommentIcon.vue';
-import ShareIcon from '../components/icons/ShareIcon.vue';
-import { computed, onMounted, ref, watch } from 'vue';
-import { Link, router } from '@inertiajs/vue3';
-import axios from 'axios';
 import Comments from '@/components/Comments.vue';
+import { Link } from '@inertiajs/vue3';
+import axios from 'axios';
+import { computed, onMounted, ref } from 'vue';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 onMounted(() => {
@@ -130,7 +125,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -139,7 +134,7 @@ const fetchUser = async () => {
     }
 };
 
-const props = defineProps<{ id: [String, Number]; fallback?: any ; articleID: [String, Number] }>();
+const props = defineProps<{ id: [String, Number]; fallback?: any; articleID: [String, Number] }>();
 
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
@@ -149,7 +144,6 @@ const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
 const currentArticle = ref(0);
-
 
 const cacheKey = `experienceDetails_${props.id}`;
 
@@ -177,7 +171,7 @@ function onImageError(event: Event) {
 
 const breadcrumbItems = computed(() => [
     { title: 'Experiences', href: '/experiences' },
-    { title: pkg.value?.title || 'Experience Details', href: '#' }
+    { title: pkg.value?.title || 'Experience Details', href: '#' },
 ]);
 
 onMounted(async () => {

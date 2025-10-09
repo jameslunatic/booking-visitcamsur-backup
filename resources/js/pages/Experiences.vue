@@ -1,9 +1,8 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
-        
         <!-- Background Image Overlay -->
         <div
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
@@ -11,16 +10,16 @@
         ></div>
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <div class="flex min-h-screen flex-col">
-            <section class="container mx-auto mt-8 md:mt-10 max-w-6xl flex-1 px-4">
-                <div class="mb-4 md:mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+            <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+                <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
-                        <h2 class="text-lg md:text-xl font-bold text-black">CamSur Experiences</h2>
-                        <p class="text-xs md:text-sm text-gray-500">Curated experiences for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">CamSur Experiences</h2>
+                        <p class="text-xs text-gray-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
                     </div>
                 </div>
                 <template v-if="loadingExperiences">
                     <div class="flex flex-col gap-6 md:gap-8">
-                        <div v-for="n in 4" :key="n" class="h-96 md:h-112 animate-pulse rounded-xl bg-gray-100"></div>
+                        <div v-for="n in 4" :key="n" class="h-96 animate-pulse rounded-xl bg-gray-100 md:h-112"></div>
                     </div>
                 </template>
                 <template v-else>
@@ -30,32 +29,30 @@
                             :key="pkg.id"
                             :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
                             :data="{ fallback: pkg }"
-                            class="relative flex h-full min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg"
+                            class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
                             <div class="flex flex-1 flex-col p-3 md:p-4">
-                                <div class="mb-1 font-semibold text-sm md:text-base text-gray-800 line-clamp-2">{{ pkg.title || pkg.name }}</div>
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                                 <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.excerpt || pkg.description || '' }}</div>
                             </div>
-                            <div class="flex gap-3 md:gap-6 px-3 py-4">
-                                <div
-                                    v-for="(item, idx) in pkg.articles"
-                                    :key="idx"
-                                    class="flex flex-col items-center flex-1"
-                                >
-                                    <div class="w-full aspect-square flex items-center justify-center mb-2">
+                            <div class="flex gap-3 px-3 py-4 md:gap-6">
+                                <div v-for="(item, idx) in pkg.articles" :key="idx" class="flex flex-1 flex-col items-center">
+                                    <div class="mb-2 flex aspect-square w-full items-center justify-center">
                                         <img
                                             :src="getExperienceImage(item)"
                                             alt="Experience Image"
-                                            class="w-full h-full object-cover rounded-lg"
-                                            style="aspect-ratio: 1 / 1;"
+                                            class="h-full w-full rounded-lg object-cover"
+                                            style="aspect-ratio: 1 / 1"
                                         />
                                     </div>
-                                    <div class="text-xs md:text-sm font-medium text-center text-gray-700 mt-1">
+                                    <div class="mt-1 text-center text-xs font-medium text-gray-700 md:text-sm">
                                         {{ item.title || item.name }}
                                     </div>
                                 </div>
-                                <div class="flex flex-col items-center justify-center flex-1 bg-gray-100 rounded-lg cursor-pointer hover:bg-gray-200 transition">
-                                    <span class="text-xs md:text-sm font-semibold text-gray-600">See more</span>
+                                <div
+                                    class="flex flex-1 cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-100 transition hover:bg-gray-200"
+                                >
+                                    <span class="text-xs font-semibold text-gray-600 md:text-sm">See more</span>
                                 </div>
                             </div>
                         </Link>
@@ -63,7 +60,7 @@
                     <!-- Pagination Controls -->
                     <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                         <button
-                            class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                            class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === 1 || loadingExperiences"
                             @click="fetchExperiences(currentPage - 1)"
                         >
@@ -71,7 +68,7 @@
                         </button>
                         <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
                         <button
-                            class="rounded bg-gray-200 px-3 md:px-4 py-2 font-semibold text-sm text-gray-700 disabled:opacity-50"
+                            class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === lastPage || loadingExperiences"
                             @click="fetchExperiences(currentPage + 1)"
                         >
@@ -85,10 +82,10 @@
 </template>
 
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref } from 'vue';
 import AppHeader from '@/components/AppHeader.vue';
+import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
+import { onMounted, ref } from 'vue';
 
 const experiences = ref<any[]>([]);
 const articles = ref<any[]>([]);
@@ -171,7 +168,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();

@@ -1,7 +1,7 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -54,23 +54,21 @@
                     </div>
                     <!-- Image Gallery -->
                     <Card class="mb-5 h-full">
-                        <div v-if="pkg?.images?.length" class="relative h-100 w-full rounded-xl overflow-hidden">
+                        <div v-if="pkg?.images?.length" class="relative h-100 w-full overflow-hidden rounded-xl">
                             <!-- Images -->
-                            <div class="flex transition-transform duration-500 ease-in-out"
-                                :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
                             <div
-                                v-for="(image, index) in pkg.images"
-                                :key="index"
-                                class="min-w-full h-100"
+                                class="flex transition-transform duration-500 ease-in-out"
+                                :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
                             >
-                                <img
-                                :src="image.url"
-                                :alt="pkg.title"
-                                class="h-full w-full rounded-xl object-cover transition-transform duration-[4500ms] ease-in-out"
-                                :class="index === currentIndex ? 'scale-110' : 'scale-100'"
-                                @error="onImageError"
-                                />
-                            </div>
+                                <div v-for="(image, index) in pkg.images" :key="index" class="h-100 min-w-full">
+                                    <img
+                                        :src="image.url"
+                                        :alt="pkg.title"
+                                        class="h-full w-full rounded-xl object-cover transition-transform duration-[4500ms] ease-in-out"
+                                        :class="index === currentIndex ? 'scale-110' : 'scale-100'"
+                                        @error="onImageError"
+                                    />
+                                </div>
                             </div>
 
                             <!-- Prev Button -->
@@ -90,26 +88,28 @@
                             </button> -->
 
                             <!-- Indicators -->
-                            <div class="absolute bottom-2 w-full flex justify-center space-x-2">
-                            <span
-                                v-for="(image, index) in pkg.images"
-                                :key="index"
-                                class="w-3 h-3 rounded-full cursor-pointer"
-                                :class="index === currentIndex ? 'bg-white' : 'bg-gray-400'"
-                                @click="currentIndex = index"
-                            ></span>
+                            <div class="absolute bottom-2 flex w-full justify-center space-x-2">
+                                <span
+                                    v-for="(image, index) in pkg.images"
+                                    :key="index"
+                                    class="h-3 w-3 cursor-pointer rounded-full"
+                                    :class="index === currentIndex ? 'bg-white' : 'bg-gray-400'"
+                                    @click="currentIndex = index"
+                                ></span>
                             </div>
                         </div>
                     </Card>
                     <!-- Info Row: Rating, Duration, Max -->
-                    <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6 mt-3">
+                    <div class="mt-3 mb-4 flex flex-wrap items-center gap-3 text-gray-700 md:gap-6">
                         <!-- Rating hidden as requested -->
                         <div class="flex items-center gap-1">
-                            <svg class="h-4 w-4 md:h-5 md:w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
+                            <svg class="h-4 w-4 text-yellow-400 md:h-5 md:w-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                />
                             </svg>
-                            <span class="text-sm md:text-base font-semibold">{{ pkg.average_rating || '4.9' }}</span>
-                            <span class="text-xs md:text-sm text-gray-400">/ 5</span>
+                            <span class="text-sm font-semibold md:text-base">{{ pkg.average_rating || '4.9' }}</span>
+                            <span class="text-xs text-gray-400 md:text-sm">/ 5</span>
                         </div>
                         <div class="flex items-center gap-1">
                             <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -383,7 +383,9 @@
                             <div v-else class="space-y-3">
                                 <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-gray-100 bg-gray-50 p-3">
                                     <div class="mb-2 flex items-center gap-2">
-                                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-semibold text-white">
+                                        <div
+                                            class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-semibold text-white"
+                                        >
                                             {{ comment.user?.name?.charAt(0)?.toUpperCase() || 'U' }}
                                         </div>
                                         <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
@@ -396,21 +398,29 @@
                                                 </div>
                                             </div>
                                             <div class="relative ml-auto">
-                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" class="mb-5 mx-1">
-                                                <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M6 0C7.18669 0 8.34674 0.343157 9.33344 0.986046C10.3201 1.62893 11.0892 2.54268 11.5433 3.61177C11.9974 4.68085 12.1162 5.85724 11.8847 6.99218C11.6532 8.12711 11.0818 9.16961 10.2426 9.98785C9.40353 10.8061 8.33443 11.3633 7.17055 11.5891C6.00666 11.8148 4.80026 11.699 3.7039 11.2561C2.60755 10.8133 1.67049 10.0634 1.0112 9.10126C0.351911 8.13911 0 7.00791 0 5.85075C0 4.29903 0.632136 2.81087 1.75735 1.71364C2.88257 0.616412 4.4087 0 6 0ZM6 18.2836C7.18669 18.2836 8.34674 18.6267 9.33344 19.2696C10.3201 19.9125 11.0892 20.8263 11.5433 21.8953C11.9974 22.9644 12.1162 24.1408 11.8847 25.2758C11.6532 26.4107 11.0818 27.4532 10.2426 28.2714C9.40353 29.0897 8.33443 29.6469 7.17055 29.8726C6.00666 30.0984 4.80026 29.9826 3.7039 29.5397C2.60755 29.0969 1.67049 28.347 1.0112 27.3848C0.351911 26.4227 0 25.2915 0 24.1343C0 22.5826 0.632136 21.0944 1.75735 19.9972C2.88257 18.9 4.4087 18.2836 6 18.2836ZM6 37.2985C7.18669 37.2985 8.34674 37.6417 9.33344 38.2846C10.3201 38.9274 11.0892 39.8412 11.5433 40.9103C11.9974 41.9794 12.1162 43.1558 11.8847 44.2907C11.6532 45.4256 11.0818 46.4681 10.2426 47.2864C9.40353 48.1046 8.33443 48.6618 7.17055 48.8876C6.00666 49.1133 4.80026 48.9975 3.7039 48.5546C2.60755 48.1118 1.67049 47.3619 1.0112 46.3998C0.351911 45.4376 0 44.3064 0 43.1493C0 41.5975 0.632136 40.1094 1.75735 39.0121C2.88257 37.9149 4.4087 37.2985 6 37.2985Z" fill="black"/>
-                                                </svg>
-                                            </button>
-                                            <div v-if="openCommentId === comment.id" class="absolute right-0 z-10 w-32 rounded-2xl border bg-white p-2 shadow-lg">
+                                                <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" class="mx-1 mb-5">
+                                                    <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            fill-rule="evenodd"
+                                                            clip-rule="evenodd"
+                                                            d="M6 0C7.18669 0 8.34674 0.343157 9.33344 0.986046C10.3201 1.62893 11.0892 2.54268 11.5433 3.61177C11.9974 4.68085 12.1162 5.85724 11.8847 6.99218C11.6532 8.12711 11.0818 9.16961 10.2426 9.98785C9.40353 10.8061 8.33443 11.3633 7.17055 11.5891C6.00666 11.8148 4.80026 11.699 3.7039 11.2561C2.60755 10.8133 1.67049 10.0634 1.0112 9.10126C0.351911 8.13911 0 7.00791 0 5.85075C0 4.29903 0.632136 2.81087 1.75735 1.71364C2.88257 0.616412 4.4087 0 6 0ZM6 18.2836C7.18669 18.2836 8.34674 18.6267 9.33344 19.2696C10.3201 19.9125 11.0892 20.8263 11.5433 21.8953C11.9974 22.9644 12.1162 24.1408 11.8847 25.2758C11.6532 26.4107 11.0818 27.4532 10.2426 28.2714C9.40353 29.0897 8.33443 29.6469 7.17055 29.8726C6.00666 30.0984 4.80026 29.9826 3.7039 29.5397C2.60755 29.0969 1.67049 28.347 1.0112 27.3848C0.351911 26.4227 0 25.2915 0 24.1343C0 22.5826 0.632136 21.0944 1.75735 19.9972C2.88257 18.9 4.4087 18.2836 6 18.2836ZM6 37.2985C7.18669 37.2985 8.34674 37.6417 9.33344 38.2846C10.3201 38.9274 11.0892 39.8412 11.5433 40.9103C11.9974 41.9794 12.1162 43.1558 11.8847 44.2907C11.6532 45.4256 11.0818 46.4681 10.2426 47.2864C9.40353 48.1046 8.33443 48.6618 7.17055 48.8876C6.00666 49.1133 4.80026 48.9975 3.7039 48.5546C2.60755 48.1118 1.67049 47.3619 1.0112 46.3998C0.351911 45.4376 0 44.3064 0 43.1493C0 41.5975 0.632136 40.1094 1.75735 39.0121C2.88257 37.9149 4.4087 37.2985 6 37.2985Z"
+                                                            fill="black"
+                                                        />
+                                                    </svg>
+                                                </button>
                                                 <div
-                                                    v-for="opt in commentOptions"
-                                                    :key="opt.value"
-                                                    class="cursor-pointer rounded-xl px-3 py-2 text-sm hover:bg-gray-100"
-                                                    @click="commentActions(opt.value, comment.id)"
+                                                    v-if="openCommentId === comment.id"
+                                                    class="absolute right-0 z-10 w-32 rounded-2xl border bg-white p-2 shadow-lg"
                                                 >
-                                                    {{ opt.label }}
+                                                    <div
+                                                        v-for="opt in commentOptions"
+                                                        :key="opt.value"
+                                                        class="cursor-pointer rounded-xl px-3 py-2 text-sm hover:bg-gray-100"
+                                                        @click="commentActions(opt.value, comment.id)"
+                                                    >
+                                                        {{ opt.label }}
+                                                    </div>
                                                 </div>
-                                            </div>
                                             </div>
                                         </div>
                                     </div>
@@ -425,16 +435,15 @@
                                         />
                                         <button
                                             @click="editComment"
-                                                :disabled="!commentEditInput?.trim() || isCommenting"
-                                                class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
-                                            >
+                                            :disabled="!commentEditInput?.trim() || isCommenting"
+                                            class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
+                                        >
                                             {{ isCommenting ? 'Editing...' : 'Edit' }}
                                         </button>
                                     </div>
                                     <div v-else class="text-sm text-gray-700">
                                         {{ comment.content }}
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -509,12 +518,11 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
-import { Link } from '@inertiajs/vue3';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 
@@ -531,8 +539,6 @@ const { addToCart, getCartItems } = useCart();
 const { showSuccess } = useToast();
 
 const currentIndex = ref(0);
-
-
 
 // Check if package is already in cart
 const isInCart = computed(() => {
@@ -570,7 +576,7 @@ const editCommentId = ref<number | null>(null);
 const commentInput = ref<string>('');
 const commentEditInput = ref<string>('');
 const isCommenting = ref<boolean>(false);
-const isEditingComment = ref<boolean|number>(false);
+const isEditingComment = ref<boolean | number>(false);
 const loadingComments = ref<boolean>(false);
 
 // Share functionality state
@@ -626,7 +632,6 @@ function getRecLowestPrice(pricingTiers: string | null | undefined) {
     } catch {}
     return 0;
 }
-
 
 const shortDescription = computed(() => {
     if (!pkg.value?.description) return '';
@@ -714,18 +719,17 @@ onMounted(async () => {
 });
 
 onMounted(() => {
-  if (pkg.value?.images?.length > 1) {
-    intervalId = setInterval(() => {
-      currentIndex.value =
-        (currentIndex.value + 1) % pkg.value.images.length;
-    }, 4500);
-  }
+    if (pkg.value?.images?.length > 1) {
+        intervalId = setInterval(() => {
+            currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
+        }, 4500);
+    }
 });
 
 onBeforeUnmount(() => {
-  if (intervalId) {
-    clearInterval(intervalId);
-  }
+    if (intervalId) {
+        clearInterval(intervalId);
+    }
 });
 
 async function fetchPackageDetails(updateCache = true) {
@@ -902,16 +906,20 @@ async function addComment() {
     isCommenting.value = true;
 
     try {
-        await axios.post(`${API_BASE}/comments`, {
-            type: 'tour_package',
-            id: pkg.value.id,
-            content: comment
-        }, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+        await axios.post(
+            `${API_BASE}/comments`,
+            {
+                type: 'tour_package',
+                id: pkg.value.id,
+                content: comment,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
+        );
 
         // Clear the input
         commentInput.value = '';
@@ -925,7 +933,6 @@ async function addComment() {
         await fetchComments();
 
         alert('Comment added successfully!');
-
     } catch (error) {
         console.error('Error adding comment:', error);
         alert('Failed to add comment. Please try again.');
@@ -942,8 +949,8 @@ async function fetchComments() {
     try {
         const response = await axios.get(`${API_BASE}/comments/tour_package/${pkg.value.id}`, {
             headers: {
-                'Accept': 'application/json'
-            }
+                Accept: 'application/json',
+            },
         });
 
         if (response.data && Array.isArray(response.data)) {
@@ -972,24 +979,24 @@ async function deleteComment() {
 
     try {
         await axios.delete(
-        `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming deleting the first comment for demo; adjust as needed
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-                'Content-Type': 'application/json',
+            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming deleting the first comment for demo; adjust as needed
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
             },
-        }
-    );
+        );
 
-    alert('Comment deleted successfully!');
-    await fetchComments(); // refresh list
+        alert('Comment deleted successfully!');
+        await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error deleting comment:', error);
         alert('Failed to delete comment. Please try again.');
     }
 }
 
-async function editComment(){
+async function editComment() {
     if (!pkg.value?.id) return;
 
     const comment = commentEditInput.value?.trim();
@@ -1012,7 +1019,7 @@ async function editComment(){
                     Authorization: `Bearer ${token}`,
                     'Content-Type': 'application/json',
                 },
-            }
+            },
         );
 
         alert('Comment edited successfully!');
@@ -1032,8 +1039,8 @@ function commentActions(value: commentValue, commentId: number) {
         editComment();
         isEditingComment.value = true;
         editCommentId.value = commentId;
-        const target = comments.value.find(c => c.id === commentId);
-        commentEditInput.value = target?.content || "";
+        const target = comments.value.find((c) => c.id === commentId);
+        commentEditInput.value = target?.content || '';
     } else if (value === 'delete') {
         deleteComment();
     }
@@ -1049,7 +1056,7 @@ function formatDate(dateString: string) {
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
     });
 }
 

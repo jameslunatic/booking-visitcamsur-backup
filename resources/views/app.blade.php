@@ -25,11 +25,11 @@
     {{-- Inline style to set the HTML background color based on our theme in app.css --}}
     <style>
         html {
-            background-color: oklch(1 0 0);
+            background-color: transparent;
         }
 
         html.dark {
-            background-color: oklch(0.145 0 0);
+            background-color: transparent;
         }
     </style>
 
@@ -51,6 +51,7 @@
 </head>
 
 <body class="font-sans antialiased">
+    <div class="global-bg" aria-hidden="true"></div>
     @inertia
 </body>
 

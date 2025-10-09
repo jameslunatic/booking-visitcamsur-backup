@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CardDescription from '@/components/ui/card/CardDescription.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
-import ToastContainer from '@/components/ToastContainer.vue';
-import { Link, router } from '@inertiajs/vue3';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
+import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -146,8 +146,8 @@ function addToTripCart(item: any) {
 
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -172,28 +172,34 @@ function addToTripCart(item: any) {
 
             <!-- Packages Grid -->
             <div v-else class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <Link v-for="item in winterPackages" :key="item.id" :href="route('accomodations.show', item.id)" :data="{ fallback: item }" class="w-full flex-shrink-0">
+                <Link
+                    v-for="item in winterPackages"
+                    :key="item.id"
+                    :href="route('accomodations.show', item.id)"
+                    :data="{ fallback: item }"
+                    class="w-full flex-shrink-0"
+                >
                     <Card class="h-full transition-shadow hover:shadow-lg">
                         <!-- Image/Placeholder -->
-                        <div class="h-45 w-full rounded-t-xl overflow-hidden bg-gray-500 relative">
+                        <div class="relative h-45 w-full overflow-hidden rounded-t-xl bg-gray-500">
                             <img
-                                    :src="item.featured_image?.url || '/images/logo_blue.png'"
-                                    :alt="item.title || item.name"
-                                    class="h-full w-full object-cover rounded-t-xl hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
-                                    @error="
-                                        (event) => {
-                                            const target = event.target as HTMLImageElement;
-                                            if (target) target.src = '/images/logo_blue.png';
-                                        }
-                                    "
-                                />
+                                :src="item.featured_image?.url || '/images/logo_blue.png'"
+                                :alt="item.title || item.name"
+                                class="h-full w-full rounded-t-xl object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
+                                @error="
+                                    (event) => {
+                                        const target = event.target as HTMLImageElement;
+                                        if (target) target.src = '/images/logo_blue.png';
+                                    }
+                                "
+                            />
                             <!-- Seasonal Tag -->
                             <div
                                 v-if="item.seasonal_tags && item.seasonal_tags.length > 0"
                                 class="absolute top-2 left-2 rounded-full px-2 py-1 text-xs font-medium"
                                 :style="{
                                     backgroundColor: item.seasonal_tags[0].color + '20',
-                                    color: item.seasonal_tags[0].color
+                                    color: item.seasonal_tags[0].color,
                                 }"
                             >
                                 {{ item.seasonal_tags[0].name }}

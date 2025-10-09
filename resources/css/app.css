@@ -11,8 +11,8 @@
 
 @theme inline {
     --color-skyblue: #2eb9f2;
-    --color-skyblue-dark:#1b9ccf;
-    --color-skyblue-light:#d5f1fc;
+    --color-skyblue-dark: #1b9ccf;
+    --color-skyblue-light: #d5f1fc;
 
     --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
@@ -82,9 +82,31 @@
     }
 }
 
+/* Global fixed background used across the site. Placed behind app content.
+       This uses two layered backgrounds: a gradient (on top) and a PNG underneath.
+       The gradient is fixed so it doesn't move when page content scrolls. */
+.global-bg {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    z-index: 0; /* sit behind app content but above the root background */
+    /* layered backgrounds: gradient on top, PNG underneath */
+    background-image: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%), url('/images/bgg.png');
+    background-repeat: no-repeat, no-repeat;
+    background-position:
+        center top,
+        center top;
+    background-size: cover, cover;
+    pointer-events: none; /* allow clicks through */
+}
+
+/* Ensure page content stacks above the fixed background */
 body {
+    position: relative;
+    z-index: 1;
     font-family: 'Poppins', sans-serif;
 }
+
+/* body moved above so global-bg (z-index:0) is visible underneath */
 
 @layer utilities {
     body,

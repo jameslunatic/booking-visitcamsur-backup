@@ -1,7 +1,7 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -246,59 +246,37 @@
 
                     <!-- Payment Method Title and Buttons -->
 
-                                    <div class="mb-4">
+                    <div class="mb-4">
+                        <h3 class="mb-2 text-base font-semibold text-gray-900">Select Payment Method</h3>
 
-                                    <h3 class="mb-2 text-base font-semibold text-gray-900">Select Payment Method</h3>
+                        <div class="flex gap-3">
+                            <button
+                                @click="selectedMode = 'qr'"
+                                :class="[
+                                    'flex-1 rounded-lg border px-4 py-2 font-semibold transition-colors',
 
-                                    <div class="flex gap-3">
+                                    selectedMode === 'qr'
+                                        ? 'border-[var(--color-skyblue-dark)] bg-[var(--color-skyblue)] text-white'
+                                        : 'border-gray-200 bg-white text-[var(--color-skyblue-dark)] hover:bg-[var(--color-skyblue)]/10',
+                                ]"
+                            >
+                                QR Code
+                            </button>
 
-                                        <button
+                            <button
+                                @click="selectedMode = 'online'"
+                                :class="[
+                                    'flex-1 rounded-lg border px-4 py-2 font-semibold transition-colors',
 
-                                        @click="selectedMode = 'qr'"
-
-                                        :class="[
-
-                                            'flex-1 rounded-lg px-4 py-2 font-semibold transition-colors border',
-
-                                            selectedMode === 'qr'
-
-                                            ? 'bg-[var(--color-skyblue)] text-white border-[var(--color-skyblue-dark)]'
-
-                                            : 'bg-white text-[var(--color-skyblue-dark)] border-gray-200 hover:bg-[var(--color-skyblue)]/10'
-
-                                        ]"
-
-                                        >
-
-                                        QR Code
-
-                                        </button>
-
-                                        <button
-
-                                        @click="selectedMode = 'online'"
-
-                                        :class="[
-
-                                            'flex-1 rounded-lg px-4 py-2 font-semibold transition-colors border',
-
-                                            selectedMode === 'online'
-
-                                            ? 'bg-[var(--color-skyblue)] text-white border-[var(--color-skyblue-dark)]'
-
-                                            : 'bg-white text-[var(--color-skyblue-dark)] border-gray-200 hover:bg-[var(--color-skyblue)]/10'
-
-                                        ]"
-
-                                        >
-
-                                        Online Payment
-
-                                        </button>
-
-                                    </div>
-
-                                    </div>
+                                    selectedMode === 'online'
+                                        ? 'border-[var(--color-skyblue-dark)] bg-[var(--color-skyblue)] text-white'
+                                        : 'border-gray-200 bg-white text-[var(--color-skyblue-dark)] hover:bg-[var(--color-skyblue)]/10',
+                                ]"
+                            >
+                                Online Payment
+                            </button>
+                        </div>
+                    </div>
 
                     <!-- Total and Payment -->
                     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
@@ -845,7 +823,7 @@ async function proceedToPayment() {
             // const paymentResponse = await axios.post(`${API_BASE}/bookings/${singleReference}/payment-url`, {
             //     payment_method: 'online',
             // });
-            
+
             const paymentResponse = await axios.post(`${API_BASE}/bookings/${singleReference}/payment-url`, {
                 payment_method: selectedMode.value,
                 email: guestInfo.contactPerson.email,
@@ -853,7 +831,7 @@ async function proceedToPayment() {
 
             if (!paymentResponse || !paymentResponse.data) {
                 showError(paymentResponse.data.message);
-            }else{
+            } else {
                 showSuccess('Booking created successfully! Redirecting to payment...', 'Booking Created');
             }
 

@@ -544,8 +544,8 @@ onMounted(() => {
 </style>
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -590,7 +590,7 @@ onMounted(() => {
                                 <img
                                     :src="pkg.image"
                                     :alt="pkg.title"
-                                    class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                    class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
@@ -650,11 +650,11 @@ onMounted(() => {
                         :href="route('packages.show', pkg.id)"
                         class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                     >
-                        <div class="relative mb-0 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65 hover:shadow-3xl">
+                        <div class="hover:shadow-3xl relative mb-0 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65">
                             <img
                                 :src="pkg._computedImage"
                                 :alt="pkg.title || pkg.name"
-                                class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
                                 loading="lazy"
                                 @error="
                                     (event) => {

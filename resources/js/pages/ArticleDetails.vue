@@ -1,7 +1,7 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-white"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, white 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -9,7 +9,7 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <AppHeader :user="user" :isLoading="isLoadingUser"/>
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
@@ -18,24 +18,24 @@
                 <!-- Breadcrumb -->
                 <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mb-4" />
                 <!-- Title -->
-                <h1 class="mb-2 text-xl md:text-2xl font-bold text-gray-900">{{ pkg.title }}</h1>
+                <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ pkg.title }}</h1>
                 <!-- Location and Date -->
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div v-if="pkg.address" class="flex items-center gap-1">
-                        <LocationIcon class="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
-                        <span class="text-xs md:text-sm text-gray-600">{{ pkg.address }}</span>
+                        <LocationIcon class="h-4 w-4 text-blue-500 md:h-5 md:w-5" />
+                        <span class="text-xs text-gray-600 md:text-sm">{{ pkg.address }}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <span class="text-xs md:text-sm text-gray-600">Published:</span>
-                        <span class="text-xs md:text-sm text-gray-600 font-medium">
+                        <span class="text-xs text-gray-600 md:text-sm">Published:</span>
+                        <span class="text-xs font-medium text-gray-600 md:text-sm">
                             {{ formatDate(pkg.created_at) }}
                         </span>
                     </div>
                 </div>
 
                 <!-- Stats -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 md:gap-6 text-gray-500">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-gray-500 md:gap-6">
                     <div class="flex items-center gap-1">
                         <HeartIcon class="h-4 w-4 md:h-5 md:w-5" />
                         <span class="text-xs md:text-sm">6.5k</span>
@@ -51,28 +51,28 @@
                 </div>
 
                 <!-- Image -->
-                <div class="mb-6 flex flex-col md:flex-row gap-3 md:gap-4">
+                <div class="mb-6 flex flex-col gap-3 md:flex-row md:gap-4">
                     <div class="flex-1">
                         <img
                             :src="getImageUrl(pkg.images[0])"
                             :alt="pkg.images[0]?.alt_text || pkg.title"
-                            class="h-48 md:h-72 lg:h-96 w-full rounded-lg md:rounded-xl object-cover"
+                            class="h-48 w-full rounded-lg object-cover md:h-72 md:rounded-xl lg:h-96"
                             @error="onImageError($event)"
                         />
                     </div>
-                    <div class="flex flex-row md:flex-col gap-3 md:gap-4 w-full md:w-48">
+                    <div class="flex w-full flex-row gap-3 md:w-48 md:flex-col md:gap-4">
                         <img
                             v-if="pkg.images[1]"
                             :src="getImageUrl(pkg.images[1])"
                             :alt="pkg.images[1]?.alt_text || pkg.title"
-                            class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                            class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
                             @error="onImageError($event)"
                         />
                         <img
                             v-if="pkg.images[2]"
                             :src="getImageUrl(pkg.images[2])"
                             :alt="pkg.images[2]?.alt_text || pkg.title"
-                            class="h-24 md:h-32 w-1/2 md:w-full rounded-lg md:rounded-xl object-cover"
+                            class="h-24 w-1/2 rounded-lg object-cover md:h-32 md:w-full md:rounded-xl"
                             @error="onImageError($event)"
                         />
                     </div>
@@ -84,7 +84,7 @@
                         <span
                             v-for="tag in pkg.tags"
                             :key="tag.id"
-                            class="px-3 py-1 rounded-full text-sm font-medium"
+                            class="rounded-full px-3 py-1 text-sm font-medium"
                             :style="{ backgroundColor: tag.color || '#e0e7ef', color: '#fff' }"
                             :title="tag.description || tag.name"
                         >
@@ -110,15 +110,13 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import CategoryIcons from '../components/CategoryIcons.vue';
-import LocationIcon from '../components/icons/LocationIcon.vue';
-import HeartIcon from '../components/icons/HeartIcon.vue';
-import CommentIcon from '../components/icons/CommentIcon.vue';
-import ShareIcon from '../components/icons/ShareIcon.vue';
-import { computed, onMounted, ref, watch } from 'vue';
-import { router } from '@inertiajs/vue3';
-import axios from 'axios';
 import Comments from '@/components/Comments.vue';
+import axios from 'axios';
+import { computed, onMounted, ref } from 'vue';
+import CommentIcon from '../components/icons/CommentIcon.vue';
+import HeartIcon from '../components/icons/HeartIcon.vue';
+import LocationIcon from '../components/icons/LocationIcon.vue';
+import ShareIcon from '../components/icons/ShareIcon.vue';
 
 onMounted(() => {
     fetchUser();
@@ -138,7 +136,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -182,12 +180,12 @@ function onImageError(event: Event) {
 const wtdBreadcrumbs = [
     { title: 'Experiences', href: '/experiences' },
     { title: 'What to do', href: '/what-to-do' },
-    { title: pkg.value?.title || 'Article Details', href: '#' }
+    { title: pkg.value?.title || 'Article Details', href: '#' },
 ];
 
 const breadcrumbItems = computed(() => [
     { title: 'Experiences', href: '/experiences' },
-    { title: pkg.value?.title || 'Article Details', href: '#' }
+    { title: pkg.value?.title || 'Article Details', href: '#' },
 ]);
 
 onMounted(async () => {
