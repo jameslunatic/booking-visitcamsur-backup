@@ -341,16 +341,11 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                         </svg>
                                     </button>
-<<<<<<< Updated upstream
-                                    <div v-if="openAccordion === idx " class="pb-3 text-xs text-gray-600 md:text-sm">
+                                    <div v-if="openAccordion === idx" class="pb-3 text-xs text-slate-600 md:text-sm">
                                         <div v-if="item.title === 'Pick-up & Meet-up Instructions'" v-html="pkg.pickup_meetup_instructions"></div>
                                         <div v-else-if="item.title === 'Know before booking'" v-html="pkg.know_before_booking"></div>
                                         <div v-else-if="item.title === 'Use Guide'" v-html="pkg.use_guide"></div>
                                         <div v-else-if="item.title === 'Terms and Conditions'" v-html="pkg.terms_conditions"></div>
-=======
-                                    <div v-if="openAccordion === idx" class="pb-3 text-xs text-slate-600 md:text-sm">
-                                        {{ item.content }}
->>>>>>> Stashed changes
                                     </div>
                                 </div>
                             </div>
@@ -836,4 +831,156 @@ async function toggleLike(packageId: number, event: Event) {
                 id: packageId,
             },
             {
-                headers:
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            }
+        );
+
+        // Refresh liked packages after toggle
+        await fetchUserLikedPackages();
+    } catch (error) {
+        console.error('Failed to toggle like:', error);
+    } finally {
+        likingPackages.value.delete(packageId);
+    }
+}
+
+function isLiked(packageId: number): boolean {
+    return likedPackages.value.has(packageId);
+}
+
+async function fetchUserLikedPackages() {
+    if (!user.value) return;
+
+    try {
+        const res = await axios.get(`${API_BASE}/likes`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        const liked = res.data?.data || [];
+        likedPackages.value = new Set(liked.map((item: any) => item.id));
+    } catch (error) {
+        console.error('Failed to fetch liked packages:', error);
+    }
+}
+
+async function fetchComments() {
+    try {
+        const res = await axios.get(`${API_BASE}/tour-packages/${props.id}/comments`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        comments.value = res.data?.data || [];
+    } catch (error) {
+        console.error('Failed to fetch comments:', error);
+    }
+}
+
+async function addComment() {
+    if (!commentInput.value?.trim()) return;
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        window.location.href = '/login';
+        return;
+    }
+
+    isCommenting.value = true;
+    try {
+        const res = await axios.post(`${API_BASE}/tour-packages/${props.id}/comments`,
+            { content: commentInput.value },
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+        comments.value.unshift(res.data?.data);
+        commentInput.value = '';
+    } catch (error) {
+        console.error('Failed to add comment:', error);
+    } finally {
+        isCommenting.value = false;
+    }
+}
+
+function formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+async function commentActions(action: commentValue, commentId: number) {
+    if (action === 'delete') {
+        await deleteComment(commentId);
+    } else if (action === 'edit') {
+        const comment = comments.value.find(c => c.id === commentId);
+        if (comment) {
+            editCommentId.value = commentId;
+            commentEditInput.value = comment.content;
+            isEditingComment.value = true;
+        }
+    }
+}
+
+async function deleteComment(commentId: number) {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+        await axios.delete(`${API_BASE}/comments/${commentId}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        comments.value = comments.value.filter(c => c.id !== commentId);
+    } catch (error) {
+        console.error('Failed to delete comment:', error);
+    }
+}
+
+async function editComment() {
+    if (!commentEditInput.value?.trim() || !editCommentId.value) return;
+
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    isCommenting.value = true;
+    try {
+        const res = await axios.put(`${API_BASE}/comments/${editCommentId.value}`,
+            { content: commentEditInput.value },
+            { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const index = comments.value.findIndex(c => c.id === editCommentId.value);
+        if (index !== -1) {
+            comments.value[index] = res.data?.data;
+        }
+        editCommentId.value = null;
+        commentEditInput.value = '';
+        isEditingComment.value = false;
+    } catch (error) {
+        console.error('Failed to edit comment:', error);
+    } finally {
+        isCommenting.value = false;
+    }
+}
+
+async function incrementShare(packageId: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (sharingPackages.value.has(packageId)) return;
+
+    sharingPackages.value.add(packageId);
+
+    try {
+        await axios.post(`${API_BASE}/shares/toggle`, {
+            type: 'tour_package',
+            id: packageId,
+        }, {
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+    } catch (error) {
+        console.error('Failed to increment share:', error);
+    } finally {
+        sharingPackages.value.delete(packageId);
+    }
+}
+</script>
