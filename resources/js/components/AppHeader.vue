@@ -333,7 +333,7 @@ onUnmounted(() => {
                         v-if="showCartPreview"
                         @mouseenter="handleMouseEnter"
                         @mouseleave="handleMouseLeave"
-                        class="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
+                        class="absolute right-0 top-full z-40 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
                     >
                         <div class="p-4">
                             <div class="mb-3 flex items-center justify-between">

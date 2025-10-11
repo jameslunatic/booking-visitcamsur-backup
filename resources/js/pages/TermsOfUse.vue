@@ -36,7 +36,7 @@ const fetchUser = async () => {
 <template>
   <div class="bg-white">
   <AppHeader :user="user" :isLoading="isLoadingUser"/>
-  <div class="flex min-h-screen flex-col bg-white">
+  <div class="flex min-h-screen flex-col bg-white relative z-10">
     <div class="max-w-3xl mx-auto py-12 px-6">
       <h1 class="text-3xl font-bold text-gray-900 mb-6">Terms of Use</h1>
       <p class="text-gray-700 mb-6">

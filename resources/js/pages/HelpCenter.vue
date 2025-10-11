@@ -38,7 +38,7 @@ const fetchUser = async () => {
   <div class="bg-white">
     <Head title="Help Center - Visit CamSur" />
   <AppHeader :user="user" :isLoading="isLoadingUser"/>
-  <div class="flex min-h-screen flex-col bg-white px-4 py-8 md:px-16">
+  <div class="flex min-h-screen flex-col bg-white px-4 py-8 md:px-16 relative z-10">
     <div class="max-w-3xl mx-auto py-12 px-6">
       <h1 class="text-3xl font-bold mb-4 text-gray-900">Help Center</h1>
       <section class="mb-8">

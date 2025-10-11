@@ -34,10 +34,10 @@ const fetchUser = async () => {
 </script>
 
 <template>
-    <div class="bg-white">
+  <div class="bg-white">
         <Head title="Privacy Policy - Visit CamSur" />
   <AppHeader :user="user" :isLoading="isLoadingUser"/>
-  <div class="flex min-h-screen flex-col bg-white">
+  <div class="flex min-h-screen flex-col bg-white relative z-10">
     <div class="max-w-3xl mx-auto py-12 px-6">
       <h1 class="text-3xl font-bold text-gray-900 mb-6">Privacy Policy</h1>
       <p class="text-gray-700 mb-6">
