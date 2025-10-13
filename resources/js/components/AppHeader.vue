@@ -196,13 +196,13 @@ onUnmounted(() => {
         <div class="container mx-auto flex max-w-6xl items-center px-4 py-4">
             <!-- Logo + Search -->
             <div class="flex items-center gap-4">
-                <Link :href="route('home')">
+                <a href="https://visitcamsur.com">
                     <img
                         :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
                         alt="Visit CamSur Logo"
                         class="relative z-10 h-10 w-auto cursor-pointer transition-all duration-300 md:h-14"
                     />
-                </Link>
+                </a>
 
                 <!-- Search -->
                 <div class="relative ml-4 flex items-center">
