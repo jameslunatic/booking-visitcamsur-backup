@@ -11,6 +11,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const user = ref<any>(null);
 const isLoadingUser = ref(true);
+const userEmail = ref<any>(null);
 const loading = ref(true);
 const error = ref('');
 const bookings = ref<any[]>([]);
@@ -33,6 +34,9 @@ async function fetchUser() {
     try {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
+        userEmail.value = res.data.email;
+        console.log(userEmail.value);
+        
     } catch {
     } finally {
         isLoadingUser.value = false;
@@ -44,22 +48,22 @@ async function fetchBookings(page = 1) {
     error.value = '';
     try {
         const token = localStorage.getItem('token');
-
-        const res = await fetch(`${API_BASE}/bookings?page=${page}`, {
+        
+        const res = await fetch(`${API_BASE}/bookings?email=${userEmail.value}&page=${page}`, {
             headers: {
                 Accept: 'application/json',
                 Authorization: token ? `Bearer ${token}` : '',
             },
         });
 
-        const prevRes = await fetch(`${API_BASE}/bookings?status=cancelled`, {
+        const prevRes = await fetch(`${API_BASE}/bookings?email=${userEmail.value}&status=cancelled`, {
             headers: {
                 Accept: 'application/json',
                 Authorization: token ? `Bearer ${token}` : '',
             },
         });
 
-        const upcomingRes = await fetch(`${API_BASE}/bookings?status=confirmed`, {
+        const upcomingRes = await fetch(`${API_BASE}/bookings?email=${userEmail.value}&status=confirmed`, {
             headers: {
                 Accept: 'application/json',
                 Authorization: token ? `Bearer ${token}` : '',
@@ -75,6 +79,7 @@ async function fetchBookings(page = 1) {
         previousBookings.value = Array.isArray(prevData.data) ? prevData.data : [];
         upcomingBookings.value = Array.isArray(upcomingData.data) ? upcomingData.data : [];
 
+        
         const pg = data.pagination || {};
         const pgPrev = prevData.pagination || {};
         const pgUpcoming = upcomingData.pagination || {};
@@ -86,14 +91,14 @@ async function fetchBookings(page = 1) {
             totalItems.value = pg.total || 0;
         } else if (currentTabFilter.value === 'Previous') {
             // PREVIOUS DATA
-            currentPage.value = pg.current_page || data.current_page || 1;
-            lastPage.value = pg.last_page || data.last_page || 1;
-            totalItems.value = pg.total || 0;
+            currentPage.value = pgPrev.current_page || data.current_page || 1;
+            lastPage.value = pgPrev.last_page || data.last_page || 1;
+            totalItems.value = pgPrev.total || 0;
         } else if (currentTabFilter.value === 'Upcoming') {
             // UPCOMING DATA
-            currentPage.value = pg.current_page || data.current_page || 1;
-            lastPage.value = pg.last_page || data.last_page || 1;
-            totalItems.value = pg.total || 0;
+            currentPage.value = pgUpcoming.current_page || data.current_page || 1;
+            lastPage.value = pgUpcoming.last_page || data.last_page || 1;
+            totalItems.value = pgUpcoming.total || 0;
         }
         console.log(currentTabFilter.value);
 
@@ -115,7 +120,7 @@ function goto(page: number) {
 
 async function setPendingCount() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`${API_BASE}/bookings?status=pending`, {
+    const res = await fetch(`${API_BASE}/bookings?email=${userEmail.value}&status=pending`, {
         headers: {
             Accept: 'application/json',
             Authorization: token ? `Bearer ${token}` : '',
@@ -130,7 +135,7 @@ async function setPendingCount() {
 
 async function setConfirmedCount() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`${API_BASE}/bookings?status=confirmed`, {
+    const res = await fetch(`${API_BASE}/bookings?email=${userEmail.value}&status=confirmed`, {
         headers: {
             Accept: 'application/json',
             Authorization: token ? `Bearer ${token}` : '',
@@ -145,7 +150,7 @@ async function setConfirmedCount() {
 
 async function setCancelledCount() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`${API_BASE}/bookings?status=cancelled`, {
+    const res = await fetch(`${API_BASE}/bookings?email=${userEmail.value}&status=cancelled`, {
         headers: {
             Accept: 'application/json',
             Authorization: token ? `Bearer ${token}` : '',
@@ -456,7 +461,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                         >
                             Prev
                         </button>
-                        <div class="text-sm text-gray-600">
+                        <div v-if="currentTabFilter === 'Upcoming'" class="text-sm text-gray-600">
                             Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span>
                         </div>
                         <button

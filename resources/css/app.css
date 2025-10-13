@@ -88,7 +88,7 @@
 .global-bg {
     position: fixed;
     inset: 0; /* top:0; right:0; bottom:0; left:0; */
-    z-index: 0; /* sit behind app content but above the root background */
+    z-index: -10; /* sit behind app content but above the root background */
     /* layered backgrounds: gradient on top, PNG underneath */
     background-image: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%), url('/images/bgg.png');
     background-repeat: no-repeat, no-repeat;
