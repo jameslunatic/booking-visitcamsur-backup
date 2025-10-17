@@ -12,6 +12,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const user = ref<any>(null);
 const isLoadingUser = ref(true);
+const userEmail = ref<any>(null);
 const loading = ref(true);
 const error = ref('');
 const booking = ref<any>(null);
@@ -31,6 +32,7 @@ async function fetchUser() {
   try {
     const res = await axios.get(`${API_BASE}/user`);
     user.value = res.data;
+    userEmail.value = res.data.email;
   } catch {
   } finally {
     isLoadingUser.value = false;
@@ -42,7 +44,7 @@ async function fetchBooking() {
   error.value = '';
   try {
     const token = localStorage.getItem('token');
-    const res = await fetch(`${API_BASE}/bookings/${props.reference}`, {
+    const res = await fetch(`${API_BASE}/bookings/${props.reference}?email=${userEmail.value}`, {
       headers: {
         Accept: 'application/json',
         Authorization: token ? `Bearer ${token}` : ''
@@ -131,12 +133,16 @@ async function cancelBooking() {
     // Update local state
     showCancelConfirm.value = false;
     booking.value.status = (data.data?.status) || 'cancelled';
-    booking.value.payment_status = (data.data?.payment_status) || booking.value.payment_status;
+    booking.value.payment_status = "unpaid";
     alert('Your booking has been cancelled.');
   } catch (err) {
     console.error(err);
     alert(err instanceof Error ? err.message : 'Unable to cancel booking.');
   }
+}
+
+async function setUnpaid() {
+  
 }
 </script>
 

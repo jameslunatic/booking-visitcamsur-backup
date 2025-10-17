@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import InputError from '@/components/InputError.vue';
+import { initializeApp } from "firebase/app";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -50,10 +52,43 @@ const submit = async () => {
         isLoading.value = false;
     }
 };
-
-const loginWithGoogle = async () => {
-    // const res = await axios.get(`${API_BASE}/google-auth`);
+const firebaseConfig = {
+  apiKey: "AIzaSyC1BztU_7i7hYSqumKdbAkPKDhNhrHkugA",
+  authDomain: "visit-camsur-fb423.firebaseapp.com",
+  projectId: "visit-camsur-fb423",
+  storageBucket: "visit-camsur-fb423.firebasestorage.app",
+  messagingSenderId: "169423623556",
+  appId: "1:169423623556:web:644c68d2b4d0617e9a79d1",
+  measurementId: "G-P1QFD219BQ"
 };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+provider.addScope('https://www.googleapis.com/auth/contacts.readonly');
+auth.languageCode = 'it';
+const loginWithGoogle = async () => {
+    // const res = await axios.get(`${API_BASE}/google-auth`);\
+    signInWithPopup(auth, provider)
+    .then((result) => {
+        // This gives you a Google Access Token. You can use it to access the Google API.
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        const token = credential?.accessToken;
+        // The signed-in user info
+        const user = result.user;
+        // IdP data available using getAdditionalUserInfo(result)
+        // ...
+    }).catch((error) => {
+        // Handle Errors here.
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        // The email of the user's account used.
+        const email = error.customData.email;
+        // The AuthCredential type that was used.
+        const credential = GoogleAuthProvider.credentialFromError(error);
+        // ...
+    });
+};
+
 
 const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;

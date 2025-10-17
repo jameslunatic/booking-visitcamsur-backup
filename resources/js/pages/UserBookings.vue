@@ -35,7 +35,6 @@ async function fetchUser() {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
         userEmail.value = res.data.email;
-        console.log(userEmail.value);
         
     } catch {
     } finally {
@@ -73,13 +72,11 @@ async function fetchBookings(page = 1) {
         const data = await res.json();
         const prevData = await prevRes.json();
         const upcomingData = await upcomingRes.json();
-
         // API shape: { success, data: [], pagination: { current_page, last_page, total, ... } }
         bookings.value = Array.isArray(data.data) ? data.data : [];
         previousBookings.value = Array.isArray(prevData.data) ? prevData.data : [];
         upcomingBookings.value = Array.isArray(upcomingData.data) ? upcomingData.data : [];
 
-        
         const pg = data.pagination || {};
         const pgPrev = prevData.pagination || {};
         const pgUpcoming = upcomingData.pagination || {};
@@ -91,6 +88,7 @@ async function fetchBookings(page = 1) {
             totalItems.value = pg.total || 0;
         } else if (currentTabFilter.value === 'Previous') {
             // PREVIOUS DATA
+            
             currentPage.value = pgPrev.current_page || data.current_page || 1;
             lastPage.value = pgPrev.last_page || data.last_page || 1;
             totalItems.value = pgPrev.total || 0;
