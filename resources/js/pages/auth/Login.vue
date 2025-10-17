@@ -110,6 +110,8 @@ onMounted(() => {
         redirectIfAuthenticated();
       } else {
         console.log('No redirect result — probably first visit or already processed.');
+        console.log(result);
+        
       }
     })
     .catch((error) => {
