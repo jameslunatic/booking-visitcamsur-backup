@@ -102,36 +102,43 @@ async function redirectIfAuthenticated() {
     }
 }
 
-async function redirectGoogleAuth(){
+import { getIdToken } from "firebase/auth";
+
+async function redirectGoogleAuth() {
     const token = localStorage.getItem('token');
+
     onAuthStateChanged(auth, async (user) => {
         if (user) {
-        console.log("✅ User is logged in:", user);
-        const email = user.email;
-        try {
-            const res = await axios.get(`${API_BASE}/user?email=${email}`);
-            if (res && res.status === 200) {
-                window.location.href = '/';
-            }
-        }
-        catch {
-            
-        }
-        
-        // Optionally store user or token in localStorage
-        localStorage.setItem("firebaseUser", JSON.stringify(user));
-        window.location.href = '/';
-        // Or redirect to a protected route
-        // router.push("/dashboard"); // if using Vue Router
+            console.log("✅ User is logged in:", user);
+            const email = user.email;
 
+            try {
+                // Get the Firebase ID token
+                const idToken = await getIdToken(user, true);
+
+                // Send request with Authorization header
+                const res = await axios.get(`${API_BASE}/user?email=${email}`, {
+                    headers: {
+                        Authorization: `Bearer ${idToken}`
+                    }
+                });
+
+                if (res && res.status === 200) {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error("❌ Backend error:", error);
+            }
+
+            localStorage.setItem("firebaseUser", JSON.stringify(user));
         } else {
-        console.log("🚫 No user is logged in.");
-        localStorage.removeItem("firebaseUser");
-        localStorage.removeItem("googleAccessToken");
+            console.log("🚫 No user is logged in.");
+            localStorage.removeItem("firebaseUser");
+            localStorage.removeItem("googleAccessToken");
         }
     });
-    
 }
+
 
 
 onMounted(() => {
