@@ -69,7 +69,7 @@ auth.languageCode = 'it';
 const loginWithGoogle = async () => {
     // const res = await axios.get(`${API_BASE}/google-auth`);\
     signInWithRedirect(auth, provider);
-
+    
     getRedirectResult(auth)
         .then((result) => {
             if (result) {
@@ -82,26 +82,6 @@ const loginWithGoogle = async () => {
         .catch((error) => {
             console.error("Redirect error:", error);
         });
-    // signInWithPopup(auth, provider)
-    // .then((result) => {
-    //     // This gives you a Google Access Token. You can use it to access the Google API.
-    //     const credential = GoogleAuthProvider.credentialFromResult(result);
-    //     const token = credential?.accessToken;
-    //     // The signed-in user info
-    //     const user = result.user;
-    //     // IdP data available using getAdditionalUserInfo(result)
-    //     // ...
-    //     redirectIfAuthenticated();
-    // }).catch((error) => {
-    //     // Handle Errors here.
-    //     const errorCode = error.code;
-    //     const errorMessage = error.message;
-    //     // The email of the user's account used.
-    //     const email = error.customData.email;
-    //     // The AuthCredential type that was used.
-    //     const credential = GoogleAuthProvider.credentialFromError(error);
-    //     // ...
-    // });
 };
 
 
@@ -115,10 +95,14 @@ async function redirectIfAuthenticated() {
     try {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
         const res = await axios.get(`${API_BASE}/user`);
+        console.log("Redirected");
+        
         if (res && res.status === 200) {
             window.location.href = '/';
         }
-    } catch {}
+    } catch {
+        console.log("Nastuck");
+    }
 }
 
 onMounted(async () => {
