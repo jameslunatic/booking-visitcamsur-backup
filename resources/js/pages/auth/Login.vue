@@ -52,6 +52,8 @@ const submit = async () => {
         isLoading.value = false;
     }
 };
+
+
 const firebaseConfig = {
   apiKey: "AIzaSyC1BztU_7i7hYSqumKdbAkPKDhNhrHkugA",
   authDomain: "visit-camsur-fb423.firebaseapp.com",
@@ -67,9 +69,12 @@ const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 provider.addScope('https://www.googleapis.com/auth/contacts.readonly');
 auth.languageCode = 'it';
+
 const loginWithGoogle = async () => {
-    // const res = await axios.get(`${API_BASE}/google-auth`);
     signInWithRedirect(auth, provider);
+    // const res = await axios.post(`${API_BASE}/google-auth`, {
+        
+    // });
 };
 
  
@@ -82,6 +87,7 @@ const togglePasswordVisibility = () => {
 
 async function redirectIfAuthenticated() {
     const token = localStorage.getItem('token');
+    console.log(token);
     if (!token) return;
     try {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -96,24 +102,40 @@ async function redirectIfAuthenticated() {
     }
 }
 
-onMounted(() => {
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      console.log("✅ User is logged in:", user);
+async function redirectGoogleAuth(){
+    const token = localStorage.getItem('token');
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+        console.log("✅ User is logged in:", user);
+        const email = user.email;
+        try {
+            const res = await axios.get(`${API_BASE}/user?email=${email}`);
+            if (res && res.status === 200) {
+                window.location.href = '/';
+            }
+        }
+        catch {
+            
+        }
+        
+        // Optionally store user or token in localStorage
+        localStorage.setItem("firebaseUser", JSON.stringify(user));
+        window.location.href = '/';
+        // Or redirect to a protected route
+        // router.push("/dashboard"); // if using Vue Router
 
-      // Optionally store user or token in localStorage
-      localStorage.setItem("firebaseUser", JSON.stringify(user));
-
-      // Or redirect to a protected route
-      // router.push("/dashboard"); // if using Vue Router
-
-    } else {
-      console.log("🚫 No user is logged in.");
-      localStorage.removeItem("firebaseUser");
-      localStorage.removeItem("googleAccessToken");
-    }
-  });
+        } else {
+        console.log("🚫 No user is logged in.");
+        localStorage.removeItem("firebaseUser");
+        localStorage.removeItem("googleAccessToken");
+        }
+    });
     
+}
+
+
+onMounted(() => {
+    redirectGoogleAuth();
   getRedirectResult(auth)
     .then((result) => {
       if (result) {
