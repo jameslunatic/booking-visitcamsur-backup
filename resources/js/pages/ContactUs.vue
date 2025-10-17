@@ -55,7 +55,7 @@ const fetchUser = async () => {
                         <div class="mb-4">
                             <p class="font-medium mb-3 mt-3 text-lg">Phone:</p>
                             <ul class="ml-6 list-disc text-lg">
-                                <li>(+63) 999 889 3697</li>
+                                <!-- <li>(+63) 999 889 3697</li> -->
                                 <li>(+63) 917 895 4156</li>
                             </ul>
                         </div>
@@ -71,23 +71,23 @@ const fetchUser = async () => {
                         <h2 class="text-2xl font-semibold mb-7">Connect with us</h2>
                         <div class="grid grid-cols-2 gap-x-12 gap-y-10 mt-4">
                             <a href="https://www.facebook.com/VisitCamsur/" target="_blank" aria-label="Facebook" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
-                                <img src="/images/FB.svg" alt="Facebook" class="h-8 w-8 md:h-10 md:w-10" />
+                                <img src="/images/fbNew.svg" alt="Facebook" class="h-8 w-8 md:h-10 md:w-10" />
                                 <span class="hidden sm:inline">Facebook</span>
                             </a>
                             <a href="https://x.com/visitcamsur" target="_blank" aria-label="X" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
-                                <img src="/images/X Twitter.svg" alt="X" class="h-8 w-8 md:h-10 md:w-10" />
+                                <img src="/images/XNew.svg" alt="X" class="h-8 w-8 md:h-10 md:w-10" />
                                 <span class="hidden sm:inline">X</span>
                             </a>
                             <a href="https://www.instagram.com/visitcamsur/" target="_blank" aria-label="Instagram" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
-                                <img src="/images/Insta.svg" alt="Instagram" class="h-8 w-8 md:h-10 md:w-10" />
+                                <img src="/images/InstaNew.svg" alt="Instagram" class="h-8 w-8 md:h-10 md:w-10" />
                                 <span class="hidden sm:inline">Instagram</span>
                             </a>
                             <a href="https://www.youtube.com/@VisitCamSurPH" target="_blank" aria-label="YouTube" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
-                                <img src="/images/play youtube.svg" alt="YouTube" class="h-8 w-8 md:h-10 md:w-10" />
+                                <img src="/images/ytNew.svg" alt="YouTube" class="h-8 w-8 md:h-10 md:w-10" />
                                 <span class="hidden sm:inline">YouTube</span>
                             </a>
                             <a href="https://www.tiktok.com/@visitcamsurph" target="_blank" aria-label="TikTok" class="flex items-center space-x-4 hover:text-blue-600 transition-colors text-xl">
-                                <img src="/images/Tiktok.svg" alt="Tiktok" class="h-8 w-8 md:h-10 md:w-10" />
+                                <img src="/images/tiktokNew.svg" alt="Tiktok" class="h-8 w-8 md:h-10 md:w-10" />
                                 <span class="hidden sm:inline">TikTok</span>
                             </a>
                         </div>

@@ -7,7 +7,7 @@ import { Link } from '@inertiajs/vue3';
         <div class="container mx-auto max-w-6xl px-4">
             <div class="mb-6 border-t border-gray-200/40 pt-4 text-left text-xs text-gray-400 md:mb-8"></div>
             <div class="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-12 lg:gap-36">
-                <img src="/images/logo_black.png" alt="Visit CamSur Logo" class="mr-0 mb-4 h-16 md:mr-12 md:h-24" />
+                <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="mr-0 mb-4 h-16 md:mr-12 md:h-24" />
                 <div class="flex w-full flex-col gap-12 text-sm text-gray-600 sm:flex-row md:w-auto md:gap-24 lg:gap-36">
                     <div class="grid w-full grid-cols-2 gap-6 sm:flex sm:w-auto sm:flex-row md:gap-24 lg:gap-36">
                         <div class="text-center sm:text-left">
