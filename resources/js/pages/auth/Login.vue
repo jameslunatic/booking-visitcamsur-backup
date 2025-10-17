@@ -106,12 +106,10 @@ onMounted(() => {
 
         if (token) localStorage.setItem('googleAccessToken', token);
         if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
-
-        redirectIfAuthenticated();
       } else {
         console.log('No redirect result — probably first visit or already processed.');
         console.log(result);
-        
+        redirectIfAuthenticated();
       }
     })
     .catch((error) => {
