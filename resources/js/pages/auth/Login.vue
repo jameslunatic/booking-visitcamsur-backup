@@ -77,6 +77,7 @@ const loginWithGoogle = async () => {
         const user = result.user;
         // IdP data available using getAdditionalUserInfo(result)
         // ...
+        redirectIfAuthenticated();
     }).catch((error) => {
         // Handle Errors here.
         const errorCode = error.code;
