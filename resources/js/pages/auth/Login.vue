@@ -100,6 +100,8 @@ onMounted(async () => {
             if (result) {
             const credential = GoogleAuthProvider.credentialFromResult(result);
             const token = credential?.accessToken;
+            console.log(token);
+            
             const user = result.user;
             redirectIfAuthenticated(); // Your custom redirect
             console.log("User logged in:", user);
