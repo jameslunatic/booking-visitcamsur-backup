@@ -72,21 +72,10 @@ const loginWithGoogle = async () => {
     signInWithRedirect(auth, provider);
 };
 
-getRedirectResult(auth)
-    .then((result) => {
-        if (result) {
-        const credential = GoogleAuthProvider.credentialFromResult(result);
-        const token = credential?.accessToken;
-        console.log(token);
-        
-        const user = result.user;
-        redirectIfAuthenticated(); // Your custom redirect
-        console.log("User logged in:", user);
-        }
-    })
-    .catch((error) => {
-        console.error("Redirect error:", error);
-    });
+ 
+
+console.log(getRedirectResult(auth));
+
 const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;
 };
@@ -109,6 +98,27 @@ async function redirectIfAuthenticated() {
 
 onMounted(async () => {
     redirectIfAuthenticated();
+    getRedirectResult(auth)
+    .then((result) => {
+        if (result) {
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        const token = credential?.accessToken;
+        const user = result.user;
+         if (token) {
+          localStorage.setItem('googleAccessToken', token);
+        }
+        if (user) {
+          localStorage.setItem('firebaseUser', JSON.stringify(user));
+        }
+        
+
+        redirectIfAuthenticated(); // Your custom redirect
+        console.log("User logged in:", user);
+        }
+    })
+    .catch((error) => {
+        console.error("Redirect error:", error);
+    });
 });
 </script>
 
