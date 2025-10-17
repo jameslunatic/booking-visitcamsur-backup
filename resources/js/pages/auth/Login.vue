@@ -110,7 +110,7 @@ onMounted(async () => {
         if (user) {
           localStorage.setItem('firebaseUser', JSON.stringify(user));
         }
-        
+        console.log(localStorage.getItem('token'));
 
         redirectIfAuthenticated(); // Your custom redirect
         console.log("User logged in:", user);
