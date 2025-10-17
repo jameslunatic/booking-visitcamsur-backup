@@ -61,6 +61,7 @@ const firebaseConfig = {
   appId: "1:169423623556:web:644c68d2b4d0617e9a79d1",
   measurementId: "G-P1QFD219BQ"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
@@ -69,19 +70,6 @@ auth.languageCode = 'it';
 const loginWithGoogle = async () => {
     // const res = await axios.get(`${API_BASE}/google-auth`);\
     signInWithRedirect(auth, provider);
-    
-    getRedirectResult(auth)
-        .then((result) => {
-            if (result) {
-            const credential = GoogleAuthProvider.credentialFromResult(result);
-            const token = credential?.accessToken;
-            const user = result.user;
-            redirectIfAuthenticated(); // Your custom redirect
-            }
-        })
-        .catch((error) => {
-            console.error("Redirect error:", error);
-        });
 };
 
 
@@ -107,6 +95,19 @@ async function redirectIfAuthenticated() {
 
 onMounted(async () => {
     redirectIfAuthenticated();
+    getRedirectResult(auth)
+        .then((result) => {
+            if (result) {
+            const credential = GoogleAuthProvider.credentialFromResult(result);
+            const token = credential?.accessToken;
+            const user = result.user;
+            redirectIfAuthenticated(); // Your custom redirect
+            console.log("User logged in:", user);
+            }
+        })
+        .catch((error) => {
+            console.error("Redirect error:", error);
+        });
 });
 </script>
 
