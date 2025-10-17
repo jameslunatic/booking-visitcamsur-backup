@@ -97,6 +97,23 @@ async function redirectIfAuthenticated() {
 }
 
 onMounted(() => {
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("✅ User is logged in:", user);
+
+      // Optionally store user or token in localStorage
+      localStorage.setItem("firebaseUser", JSON.stringify(user));
+
+      // Or redirect to a protected route
+      // router.push("/dashboard"); // if using Vue Router
+
+    } else {
+      console.log("🚫 No user is logged in.");
+      localStorage.removeItem("firebaseUser");
+      localStorage.removeItem("googleAccessToken");
+    }
+  });
+    
   getRedirectResult(auth)
     .then((result) => {
       if (result) {
@@ -106,10 +123,12 @@ onMounted(() => {
 
         if (token) localStorage.setItem('googleAccessToken', token);
         if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
+
+        redirectIfAuthenticated();
       } else {
         console.log('No redirect result — probably first visit or already processed.');
         console.log(result);
-        redirectIfAuthenticated();
+        
       }
     })
     .catch((error) => {
