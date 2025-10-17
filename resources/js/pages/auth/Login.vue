@@ -96,30 +96,27 @@ async function redirectIfAuthenticated() {
     }
 }
 
-onMounted(async () => {
-    redirectIfAuthenticated();
-    getRedirectResult(auth)
+onMounted(() => {
+  getRedirectResult(auth)
     .then((result) => {
-        if (result) {
+      if (result) {
         const credential = GoogleAuthProvider.credentialFromResult(result);
         const token = credential?.accessToken;
         const user = result.user;
-         if (token) {
-          localStorage.setItem('googleAccessToken', token);
-        }
-        if (user) {
-          localStorage.setItem('firebaseUser', JSON.stringify(user));
-        }
-        console.log(localStorage.getItem('token'));
 
-        redirectIfAuthenticated(); // Your custom redirect
-        console.log("User logged in:", user);
-        }
+        if (token) localStorage.setItem('googleAccessToken', token);
+        if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
+
+        redirectIfAuthenticated();
+      } else {
+        console.log('No redirect result — probably first visit or already processed.');
+      }
     })
     .catch((error) => {
-        console.error("Redirect error:", error);
+      console.error("Redirect error:", error);
     });
 });
+
 </script>
 
 <template>
