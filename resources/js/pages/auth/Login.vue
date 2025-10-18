@@ -142,7 +142,10 @@ async function redirectGoogleAuth() {
 
 
 onMounted(() => {
+<<<<<<< HEAD
     redirectGoogleAuth();
+=======
+>>>>>>> parent of c3418d3 (test: onAuthStateChanged)
   getRedirectResult(auth)
     .then((result) => {
       if (result) {
@@ -152,12 +155,10 @@ onMounted(() => {
 
         if (token) localStorage.setItem('googleAccessToken', token);
         if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
-
-        redirectIfAuthenticated();
       } else {
         console.log('No redirect result — probably first visit or already processed.');
         console.log(result);
-        
+        redirectIfAuthenticated();
       }
     })
     .catch((error) => {
