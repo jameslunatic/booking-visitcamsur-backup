@@ -54,7 +54,7 @@ const submit = async () => {
 };
 const firebaseConfig = {
   apiKey: "AIzaSyC1BztU_7i7hYSqumKdbAkPKDhNhrHkugA",
-  authDomain: "book.visitcamsur.com",
+  authDomain: "visit-camsur-fb423.firebaseapp.com",
   projectId: "visit-camsur-fb423",
   storageBucket: "visit-camsur-fb423.firebasestorage.app",
   messagingSenderId: "169423623556",
