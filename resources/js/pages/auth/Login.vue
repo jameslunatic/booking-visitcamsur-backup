@@ -73,8 +73,10 @@ const loginWithGoogle = async () => {
     signInWithRedirect(auth, provider);
 };
 
-console.log(getRedirectResult(auth));
-
+async function checkRedirect() {
+  const result = await getRedirectResult(auth);
+  console.log("Redirect result:", result);
+}
 // console.log(getRedirectResult(auth));
 
 const togglePasswordVisibility = () => {
@@ -98,6 +100,7 @@ async function redirectIfAuthenticated() {
 }
 onMounted(() => {
     redirectIfAuthenticated();
+    checkRedirect();
 })
 // onMounted(() => {
 //   getRedirectResult(auth)
