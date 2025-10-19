@@ -66,15 +66,16 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 provider.addScope('https://www.googleapis.com/auth/contacts.readonly');
-auth.languageCode = 'it';
+auth.useDeviceLanguage();
+
 const loginWithGoogle = async () => {
     // const res = await axios.get(`${API_BASE}/google-auth`);
     signInWithRedirect(auth, provider);
 };
 
- 
-
 console.log(getRedirectResult(auth));
+
+// console.log(getRedirectResult(auth));
 
 const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;
@@ -95,29 +96,31 @@ async function redirectIfAuthenticated() {
         console.log("Nastuck");
     }
 }
-
 onMounted(() => {
-  getRedirectResult(auth)
-    .then((result) => {
-      if (result) {
-        const credential = GoogleAuthProvider.credentialFromResult(result);
-        const token = credential?.accessToken;
-        const user = result.user;
+    redirectIfAuthenticated();
+})
+// onMounted(() => {
+//   getRedirectResult(auth)
+//     .then((result) => {
+//         // result can be null according to types; ensure it's present before using it
+//         if (!result) {
+//             redirectIfAuthenticated();
+//             return;
+//         }
 
-        if (token) localStorage.setItem('googleAccessToken', token);
-        if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
+//         const credential = GoogleAuthProvider.credentialFromResult(result);
+//         const token = credential?.accessToken;
+//         const user = result.user;
 
-        redirectIfAuthenticated();
-      } else {
-        console.log('No redirect result — probably first visit or already processed.');
-        console.log(result);
-        
-      }
-    })
-    .catch((error) => {
-      console.error("Redirect error:", error);
-    });
-});
+//         if (token) localStorage.setItem('googleAccessToken', token);
+//         if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
+
+//         redirectIfAuthenticated();
+//     })
+//     .catch((error) => {
+//       console.error("Redirect error:", error);
+//     });
+// });
 
 </script>
 
