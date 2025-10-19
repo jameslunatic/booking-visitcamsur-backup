@@ -52,8 +52,6 @@ const submit = async () => {
         isLoading.value = false;
     }
 };
-
-
 const firebaseConfig = {
   apiKey: "AIzaSyC1BztU_7i7hYSqumKdbAkPKDhNhrHkugA",
   authDomain: "visit-camsur-fb423.firebaseapp.com",
@@ -69,8 +67,8 @@ const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 provider.addScope('https://www.googleapis.com/auth/contacts.readonly');
 auth.languageCode = 'it';
-
 const loginWithGoogle = async () => {
+    // const res = await axios.get(`${API_BASE}/google-auth`);
     signInWithRedirect(auth, provider);
 };
 
@@ -82,38 +80,8 @@ const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;
 };
 
-async function handleFirebaseUser(user: any) {
-    if (!user) return;
-
-    try {
-        // Force refresh to get a fresh ID token
-        const idToken = await getIdToken(user, true);
-
-        // POST the Firebase ID token to backend to exchange for app token
-        const res = await axios.post(`${API_BASE}/google-auth`, {
-            id_token: idToken,
-            email: user.email,
-        });
-
-        if (res && res.status === 200) {
-            const appToken = res.data.token || res.data.access_token || res.data.data?.token;
-            if (appToken) {
-                localStorage.setItem('token', appToken);
-                axios.defaults.headers.common['Authorization'] = `Bearer ${appToken}`;
-                window.location.href = '/';
-                return;
-            }
-        }
-
-        console.error('Unexpected response from google-auth:', res?.data);
-    } catch (err: any) {
-        console.error('Error exchanging Firebase token with backend:', err?.response || err);
-    }
-}
-
 async function redirectIfAuthenticated() {
     const token = localStorage.getItem('token');
-    console.log(token);
     if (!token) return;
     try {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -128,46 +96,23 @@ async function redirectIfAuthenticated() {
     }
 }
 
-import { getIdToken } from "firebase/auth";
-
-async function redirectGoogleAuth() {
-    const token = localStorage.getItem('token');
-
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            console.log("✅ User is logged in:", user);
-            // Handle exchanging token with backend and redirect
-            await handleFirebaseUser(user);
-
-            localStorage.setItem("firebaseUser", JSON.stringify(user));
-        } else {
-            console.log("🚫 No user is logged in.");
-            localStorage.removeItem("firebaseUser");
-            localStorage.removeItem("googleAccessToken");
-        }
-    });
-}
-
 onMounted(() => {
-    redirectGoogleAuth();
   getRedirectResult(auth)
     .then((result) => {
-            if (result) {
-                const credential = GoogleAuthProvider.credentialFromResult(result);
-                const token = credential?.accessToken;
-                const user = result.user;
+      if (result) {
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        const token = credential?.accessToken;
+        const user = result.user;
 
-                if (token) localStorage.setItem('googleAccessToken', token);
-                if (user) {
-                        localStorage.setItem('firebaseUser', JSON.stringify(user));
-                        // Exchange token with backend and redirect
-                        handleFirebaseUser(user);
-                }
-            } else {
-                console.log('No redirect result — probably first visit or already processed.');
-                console.log(result);
-                redirectIfAuthenticated();
-            }
+        if (token) localStorage.setItem('googleAccessToken', token);
+        if (user) localStorage.setItem('firebaseUser', JSON.stringify(user));
+
+        redirectIfAuthenticated();
+      } else {
+        console.log('No redirect result — probably first visit or already processed.');
+        console.log(result);
+        
+      }
     })
     .catch((error) => {
       console.error("Redirect error:", error);
