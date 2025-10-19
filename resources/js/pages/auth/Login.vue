@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import InputError from '@/components/InputError.vue';
 import { initializeApp } from "firebase/app";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, getRedirectResult} from "firebase/auth";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult} from "firebase/auth";
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -75,7 +75,7 @@ const loginWithGoogle = async () => {
         // The result is available immediately in the same function
         const user = result.user;
         
-        console.log("Sign-in successful via Popup!", user.email);
+        console.log("Sign-in successful via Popup!", user);
 };
 
 async function checkRedirect() {
