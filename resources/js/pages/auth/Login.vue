@@ -74,8 +74,19 @@ const loginWithGoogle = async () => {
 };
 
 async function checkRedirect() {
-  const result = await getRedirectResult(auth);
-  console.log("Redirect result:", result);
+    onAuthStateChanged(auth, (user) => {
+    if (user) {
+        // User is signed in, see docs for a list of available properties
+        // https://firebase.google.com/docs/reference/js/firebase.User
+        const uid = user.uid;
+        // ... Update your Vue/app state with the user object
+        console.log("User is signed in:", user.email);
+    } else {
+        // User is signed out
+        // ... Clear your Vue/app state
+        console.log("User is signed out.");
+    }
+    });
 }
 // console.log(getRedirectResult(auth));
 
