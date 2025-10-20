@@ -21,6 +21,7 @@ const selectedPaymentMethodCode = ref('');
 const paymentMethods = ref<Array<{ code: string; name: string; description?: string; type?: string; available?: boolean }>>([]);
 const loadingPaymentMethods = ref(false);
 const showCancelConfirm = ref(false);
+const selectedRating = ref(0);
 
 async function fetchUser() {
   const token = localStorage.getItem('token');
@@ -70,6 +71,9 @@ function formatDate(value?: string) {
   });
 }
 
+function setRating(ratingValue: any){
+  selectedRating.value = ratingValue;
+}
 
 onMounted(async () => {
   await fetchUser();
@@ -141,9 +145,6 @@ async function cancelBooking() {
   }
 }
 
-async function setUnpaid() {
-  
-}
 </script>
 
 <template>
@@ -287,7 +288,13 @@ async function setUnpaid() {
           <div class="text-sm font-semibold text-sky-700 mb-2">Leave a Rating</div>
           <p class="text-xs text-sky-700 mb-3">We encourage you to leave a rating and share your feedback to help us improve your future experiences.</p>
           <div class="flex gap-2">
-            <div v-for="rating in 5" :key="rating" class="mx-auto opacity-20 hover:opacity-100">
+            <div v-for="rating in 5" :key="rating" @click="setRating(rating)"
+                class="mx-auto opacity-20 hover:opacity-100"
+                :class="{
+                  'opacity-20 hover:opacity-100': selectedRating === 0,
+                  'opacity-100': rating <= selectedRating,
+                  'opacity-20 ': rating > selectedRating && selectedRating > 0
+                }">
               <svg width="46" height="44" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M20.2476 1.72417C20.4932 1.20172 20.8824 0.759966 21.3698 0.450538C21.8572 0.141111 22.4226 -0.0231934 23 -0.0231934C23.5773 -0.0231934 24.1427 0.141111 24.6301 0.450538C25.1175 0.759966 25.5067 1.20172 25.7523 1.72417L31.026 12.9488L43.3327 14.4953C43.9056 14.5672 44.4463 14.8008 44.8913 15.1687C45.3363 15.5366 45.6674 16.0235 45.8459 16.5726C46.0244 17.1217 46.0428 17.7103 45.8991 18.2695C45.7554 18.8287 45.4554 19.3354 45.0343 19.7305L35.9879 28.2151L38.3191 40.3962C38.4276 40.9633 38.3726 41.5496 38.1602 42.0865C37.9478 42.6235 37.5868 43.0889 37.1196 43.4282C36.6524 43.7676 36.0983 43.967 35.5219 44.0031C34.9456 44.0392 34.371 43.9104 33.8651 43.6319L23 37.6501L12.1348 43.6319C11.629 43.9104 11.0543 44.0392 10.478 44.0031C9.90165 43.967 9.34747 43.7676 8.88029 43.4282C8.41311 43.0889 8.05216 42.6235 7.83976 42.0865C7.62735 41.5496 7.57229 40.9633 7.68086 40.3962L10.012 28.2151L0.965594 19.7305C0.544479 19.3354 0.244562 18.8287 0.100848 18.2695C-0.0428652 17.7103 -0.0244455 17.1217 0.154031 16.5726C0.332507 16.0235 0.663577 15.5366 1.10862 15.1687C1.55366 14.8008 2.09433 14.5672 2.66724 14.4953L14.9739 12.9488L20.2476 1.72417Z" fill="url(#paint0_linear_663_84)"/>
                 <defs>

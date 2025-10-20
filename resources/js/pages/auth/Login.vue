@@ -65,17 +65,23 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
-provider.addScope('https://www.googleapis.com/auth/contacts.readonly');
+
 auth.useDeviceLanguage();
 
 const loginWithGoogle = async () => {
-    // const res = await axios.get(`${API_BASE}/google-auth`);
     const result = await signInWithPopup(auth, provider); 
+    const res = await axios.post(`${API_BASE}/google-auth`, {
+        headers: { Accept: 'application/json' },
+        
+        'data': result,
+    });
+    console.log(res);
+    
         
         // The result is available immediately in the same function
         const user = result.user;
         
-        console.log("Sign-in successful via Popup!", user);
+        console.log("Sign-in successful via Popup!", result);
 };
 
 async function checkRedirect() {
