@@ -20,6 +20,7 @@ const upcomingBookings = ref<any[]>([]);
 const currentPage = ref(1);
 const lastPage = ref(1);
 const totalItems = ref(0);
+const totalAllItems = ref(0);
 const totalPendingCount = ref(0);
 const totalConfirmedCount = ref(0);
 const totalCancelledCount = ref(0);
@@ -103,6 +104,7 @@ async function fetchBookings(page = 1) {
         setPendingCount();
         setCancelledCount();
         setConfirmedCount();
+        setAllStatusCount();
         // Update tab counts
     } catch (e: any) {
         error.value = e.message || 'Error loading bookings';
@@ -114,6 +116,21 @@ async function fetchBookings(page = 1) {
 function goto(page: number) {
     if (page < 1 || page > lastPage.value) return;
     fetchBookings(page);
+}
+
+async function setAllStatusCount() {
+    const token = localStorage.getItem('token');
+    const res = await fetch(`${API_BASE}/bookings?email=${userEmail.value}`, {
+        headers: {
+            Accept: 'application/json',
+            Authorization: token ? `Bearer ${token}` : '',
+        },
+    });
+    if (!res.ok) throw new Error('Failed to load bookings');
+    const data = await res.json();
+
+    const pg = data.pagination || {};
+    totalAllItems.value = pg.total || 0;
 }
 
 async function setPendingCount() {
@@ -180,7 +197,7 @@ function badgeClass(status: string) {
 }
 
 const tabs = ref([
-    { name: 'All', href: '#', current: true, count: totalItems }, // Added mock count for demonstration
+    { name: 'All', href: '#', current: true, count: totalAllItems }, // Added mock count for demonstration
     { name: 'Previous', href: '#', current: false, count: totalCancelledCount },
     { name: 'Upcoming', href: '#', current: false, count: totalConfirmedCount },
 ]);
@@ -241,7 +258,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                         >
                             {{ tab.name }}
                             <span
-                                v-if="tab.count > 0"
+                                v-if="tab.count !== undefined"
                                 class="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium"
                                 :class="[tab.current ? 'bg-[var(--color-skyblue)] text-white' : 'bg-gray-100 text-gray-700']"
                             >
@@ -251,6 +268,15 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                     </div>
                 </div>
                 <div v-if="currentTabFilter === 'All'" class="grid grid-cols-1 gap-4">
+                    <div v-if="totalAllItems === 0" class="rounded-xl border border-gray-200 bg-white p-4 transition-shadow hover:shadow-md md:p-5 flex flex-col items-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">No Bookings Found</h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            You currently don't have any tour or accommodation reservations.
+                        </p>
+                    </div>
                     <div
                         v-for="b in bookings"
                         :key="b.id"
@@ -325,6 +351,15 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                 </div>
 
                 <div v-else-if="currentTabFilter === 'Previous'" class="grid grid-cols-1 gap-4">
+                    <div v-if="totalCancelledCount === 0" class="rounded-xl border border-gray-200 bg-white p-4 transition-shadow hover:shadow-md md:p-5 flex flex-col items-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">No Bookings Found</h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            You currently don't have any tour or accommodation reservations.
+                        </p>
+                    </div>
                     <div
                         v-for="b in previousBookings.filter((b) => ['cancelled'].includes(b.status))"
                         :key="b.id"
@@ -399,6 +434,15 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                 </div>
 
                 <div v-else-if="currentTabFilter === 'Upcoming'" class="grid grid-cols-1 gap-4">
+                    <div v-if="totalConfirmedCount === 0" class="rounded-xl border border-gray-200 bg-white p-4 transition-shadow hover:shadow-md md:p-5 flex flex-col items-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">No Bookings Found</h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            You currently don't have upcoming tour or accommodation reservations.
+                        </p>
+                    </div>
                     <div
                         v-for="b in upcomingBookings.filter((b) => ['pending', 'confirmed'].includes(b.status))"
                         :key="b.id"
