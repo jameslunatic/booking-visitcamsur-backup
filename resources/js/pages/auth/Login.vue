@@ -178,7 +178,6 @@ onMounted(() => {
                         <div class="flex justify-center items-center">
                             <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="w-96 h-96" />
                         </div>
-                        <h1 class="text-2xl">THIS IS A TEST</h1>
                         <p class="text-md text-white/90 mb-8 leading-relaxed">
                             From pristine beaches to thrilling adventures, experience the natural beauty and rich culture of CamSur. Book your perfect getaway today.
                         </p>
