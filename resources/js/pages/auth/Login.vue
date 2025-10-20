@@ -70,14 +70,18 @@ auth.useDeviceLanguage();
 
 const loginWithGoogle = async () => {
     const result = await signInWithPopup(auth, provider); 
+    const idToken = await result.user.getIdToken();
     const res = await axios.post(`${API_BASE}/google-auth`, {
-        headers: { Accept: 'application/json' },
-        
-        'data': result,
+        headers: {Accept: 'application/json'},
+        'id_token': idToken,
+        'is_web': 1,
     });
-    console.log(res);
-    
-        
+    if(res.status === 200 || res.statusText === "OK"){
+        localStorage.setItem('token', res.data.token);
+        axios.defaults.headers.common['Authorization'] = `Bearer ${res.data.token}`;
+        window.location.href = '/';
+    }
+
         // The result is available immediately in the same function
         const user = result.user;
         
@@ -91,7 +95,7 @@ async function checkRedirect() {
         // https://firebase.google.com/docs/reference/js/firebase.User
         const uid = user.uid;
         // ... Update your Vue/app state with the user object
-        console.log("User is signed in:", user.email);
+        console.log("User is signed in:", user);
     } else {
         // User is signed out
         // ... Clear your Vue/app state
