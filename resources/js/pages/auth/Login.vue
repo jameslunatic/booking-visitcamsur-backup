@@ -71,6 +71,7 @@ auth.useDeviceLanguage();
 const loginWithGoogle = async () => {
     const result = await signInWithPopup(auth, provider); 
     const idToken = await result.user.getIdToken();
+    
     const res = await axios.post(`${API_BASE}/google-auth`, {
         headers: {Accept: 'application/json'},
         'id_token': idToken,
