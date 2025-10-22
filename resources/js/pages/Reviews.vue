@@ -147,6 +147,10 @@ function getInitials(name: string) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+function getBookingImage(url:string) {
+    
+}
+
 async function fetchReviews(page = 1, useCache = true) {
     loadingReviews.value = true;
     reviewsError.value = '';

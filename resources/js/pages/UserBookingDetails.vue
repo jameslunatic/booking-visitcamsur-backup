@@ -96,12 +96,15 @@ const submitReview = async () => {
       description: reviewform.value.description,
       rating: selectedRating.value,
       booking_id: booking.value?.id,
-      bookable_id: booking.value?.bookable?.id,
+      bookable_id: booking.value?.booking_type?.id,
       user_id: user.value?.id,
+      reviewable_type: 'booking.value?.bookable?.type',
+      reviewable_id: booking.value?.bookable?.id,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
     }
-
+    console.log(payload);
+    
     const res = await axios.post(`${API_BASE}/reviews`, payload, {
       headers: {
         'Accept': 'application/json',

@@ -17,7 +17,7 @@
         <section class="container font-sans mx-auto mt-4 max-w-6xl px-4 md:mt-6">
             <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
                 <img
-                    src="../../img/new_cover.jpeg"
+                    src="../../img/new-cover.jpg"
                     alt="Camsur Landscape"
                     class="absolute inset-0 h-full w-full object-cover object-[50%_calc(40%-10px)]"
                     @error="
@@ -260,7 +260,7 @@
                 </Card>
             </div>
             </div> -->
-            <SectionCard title="Winter Packages" subtitle="Comfortable stays for your CamSur Adventure" link-href="/winter-packages">
+            <SectionCard title="Winter Packages" subtitle="Forget the Frost; find your fire in CamSur" link-href="/winter-packages">
                 <!-- <div class="relative mt-3">
                     <button
                         class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
