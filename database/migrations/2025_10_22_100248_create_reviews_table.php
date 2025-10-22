@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->tinyInteger('rating');
+            $table->foreignId('booking_id')->constrained();
+            $table->foreignId('user_id')->constrained();
+            $table->unsignedBigInteger('reviewable_id');
+            $table->string('reviewable_type');
             $table->timestamps();
         });
     }

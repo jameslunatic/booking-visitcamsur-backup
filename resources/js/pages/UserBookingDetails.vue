@@ -86,42 +86,41 @@ const setRating = (rating: any) => {
   emit('update:rating', selectedRating.value)
 }
 
+const reviewForm = ref({
+  title: '',
+  description: '',
+  rating: 0,
+  booking_id: null,
+  reviewable_id: null,
+  type: 'tour' // 'tour' or 'accommodation'
+})
+
 const submitReview = async () => {
+  const token = localStorage.getItem('token')
+
   try {
-    console.log('Submitting review:', reviewform.value)
-    
-    // Data from review form
-    const payload = {
-      title: reviewform.value.title,
-      description: reviewform.value.description,
-      rating: selectedRating.value,
-      booking_id: booking.value?.id,
-      bookable_id: booking.value?.booking_type?.id,
-      user_id: user.value?.id,
-      reviewable_type: 'booking.value?.bookable?.type',
-      reviewable_id: booking.value?.bookable?.id,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    }
-    console.log(payload);
-    
-    const res = await axios.post(`${API_BASE}/reviews`, payload, {
-      headers: {
-        'Accept': 'application/json',
-        Authorization: `Bearer ${localStorage.getItem('token')}`
+    const response = await axios.post(
+      `${API_BASE}/reviews`, // your Laravel route
+      {
+        title: reviewForm.value.title,
+        description: reviewForm.value.description,
+        rating: reviewForm.value.rating,
+        booking_id: reviewForm.value.booking_id,
+        reviewable_id: reviewForm.value.reviewable_id, // ID of tour/accommodation
+        type: reviewForm.value.type // determines which model to attach to
+      },
+      {
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: token ? `Bearer ${token}` : ''
+        }
       }
-    })
+    )
 
-    console.log('✅ Review submitted:', res.data)
-    alert('Review submitted successfully!')
-
-    // Optionally reset form after successful submit:
-    reviewform.value = { title: '', description: '', rating: 0 }
-    selectedRating.value = 0
-
+    console.log('✅ Review submitted:', response.data)
   } catch (error) {
-    console.error('❌ Error submitting review:', error)
-    alert('There was a problem submitting your review.')
+    console.error('❌ Error submitting review:', error || error)
   }
 }
 
@@ -383,13 +382,13 @@ async function cancelBooking() {
           <p class="text-xs text-sky-700 mt-6 mb-3">Tell us about your experience!</p>
           <!-- Title input -->
           <input
-            v-model="reviewform.title"
+            v-model="reviewForm.title"
             type="text"
             placeholder="Enter review title"
             class="w-full border rounded-lg p-2  focus:outline-none focus:ring focus:ring-yellow-400"
           />
           <textarea
-            v-model="reviewform.description"
+            v-model="reviewForm.description"
             placeholder="Write your review..."
             class="w-full h-44 border rounded-lg mt-3 text-xs p-2 focus:outline-none focus:ring focus:ring-yellow-400 resize-none overflow-y-auto align-top"
           ></textarea>

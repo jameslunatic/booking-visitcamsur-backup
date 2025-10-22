@@ -56,7 +56,7 @@
                         <!-- Indicators -->
                         <div class="absolute bottom-2 flex w-full justify-center space-x-2">
                             <span
-                                v-for="(image, index) in pkg.images"
+                                v-for="(image, index) in pkg.images, pkg.videos"
                                 :key="index"
                                 class="h-3 w-3 cursor-pointer rounded-full"
                                 :class="index === currentIndex ? 'bg-white' : 'bg-slate-400'"
