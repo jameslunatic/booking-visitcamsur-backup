@@ -73,10 +73,53 @@ function formatDate(value?: string) {
 
 const emit = defineEmits(['update:rating'])
 
+const reviewform = ref({
+  title: '',
+  description: '',
+  rating: 0
+})
+
 const setRating = (rating: any) => {
   // If clicking the same rating, reset to 0
   selectedRating.value = selectedRating.value === rating ? 0 : rating
+  reviewform.value.rating = selectedRating.value
   emit('update:rating', selectedRating.value)
+}
+
+const submitReview = async () => {
+  try {
+    console.log('Submitting review:', reviewform.value)
+    
+    // Data from review form
+    const payload = {
+      title: reviewform.value.title,
+      description: reviewform.value.description,
+      rating: selectedRating.value,
+      booking_id: booking.value?.id,
+      bookable_id: booking.value?.bookable?.id,
+      user_id: user.value?.id,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    }
+
+    const res = await axios.post(`${API_BASE}/reviews`, payload, {
+      headers: {
+        'Accept': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    })
+
+    console.log('✅ Review submitted:', res.data)
+    alert('Review submitted successfully!')
+
+    // Optionally reset form after successful submit:
+    reviewform.value = { title: '', description: '', rating: 0 }
+    selectedRating.value = 0
+
+  } catch (error) {
+    console.error('❌ Error submitting review:', error)
+    alert('There was a problem submitting your review.')
+  }
 }
 
 onMounted(async () => {
@@ -337,22 +380,24 @@ async function cancelBooking() {
           <p class="text-xs text-sky-700 mt-6 mb-3">Tell us about your experience!</p>
           <!-- Title input -->
           <input
+            v-model="reviewform.title"
             type="text"
             placeholder="Enter review title"
             class="w-full border rounded-lg p-2  focus:outline-none focus:ring focus:ring-yellow-400"
           />
           <textarea
+            v-model="reviewform.description"
             placeholder="Write your review..."
             class="w-full h-44 border rounded-lg mt-3 text-xs p-2 focus:outline-none focus:ring focus:ring-yellow-400 resize-none overflow-y-auto align-top"
           ></textarea>
           <div class="flex items-center mx-auto w-full mt-3 gap-3">
             <div class="border rounded-xl w-full p-3 border-red-100">
-              <button>
+              <button class="w-full text-sm font-semibold">
                   Reset Form
               </button>
             </div>
             <div class="border rounded-xl w-full p-3">
-              <button>
+              <button @click="submitReview" class="w-full text-sm font-semibold">
                   Submit
               </button>
             </div>
