@@ -260,7 +260,7 @@
                 </Card>
             </div>
             </div> -->
-            <SectionCard title="Winter Packages" subtitle="Forget the Frost; find your fire in CamSur" link-href="/winter-packages">
+            <SectionCard title="Winter Package" subtitle="Forget the Frost; find your fire in CamSur" link-href="/winter-packages">
                 <!-- <div class="relative mt-3">
                     <button
                         class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
