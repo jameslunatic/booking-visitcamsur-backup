@@ -720,7 +720,7 @@ function navigateToBooking() {
 onMounted(async () => {
     fetchUser();
     isVideoModalOpen.value = true;
-    console.log("is modal open?:" + isVideoModalOpen.value);
+    // console.log("is modal open?:" + isVideoModalOpen.value);
     
     loading.value = true;
     error.value = '';
