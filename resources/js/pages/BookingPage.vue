@@ -721,8 +721,8 @@
                             </div>
 
                             <!-- Payment Method Title and Buttons -->
-
-                            <div class="mb-4">
+                            <!-- COMMENTED OUT: 10/25/2025 -->
+                            <!-- <div class="mb-4">
                                 <h3 class="mb-2 text-base font-semibold text-gray-900">Select Payment Method</h3>
 
                                 <div class="flex gap-3">
@@ -752,7 +752,7 @@
                                         Online Payment
                                     </button>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <div class="mb-4 text-xs text-gray-600 md:mb-6">
                                 By clicking "Proceed to Payment", you have agreed, read and accepted our
@@ -1210,19 +1210,20 @@ async function proceedToPayment() {
         if (!hasError) firstErrorField = 'emailInput';
         hasError = true;
     }
-    if (!contact.mobile_no) {
-        contactErrors.value.mobile_no = 'Contact number is required.';
-        if (!hasError) firstErrorField = 'mobileNoInput';
-        hasError = true;
-    } else if (!/^\d+$/.test(contact.mobile_no)) {
+    // if (!contact.mobile_no) {
+    //     contactErrors.value.mobile_no = 'Contact number is required.';
+    //     if (!hasError) firstErrorField = 'mobileNoInput';
+    //     hasError = true;
+    // } else 
+    if (contact.mobile_no && !/^\d+$/.test(contact.mobile_no)) {
         contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
-    } else if (contact.mobile_no.length !== 10) {
+    } else if (contact.mobile_no && contact.mobile_no.length !== 10) {
         contactErrors.value.mobile_no = 'Contact number must be exactly 10 digits.';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
-    } else if (!/^9\d{9}$/.test(contact.mobile_no)) {
+    } else if (contact.mobile_no && !/^9\d{9}$/.test(contact.mobile_no)) {
         contactErrors.value.mobile_no = 'Contact number must start with 9 and be 10 digits.';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
