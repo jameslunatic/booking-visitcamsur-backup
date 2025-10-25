@@ -119,7 +119,7 @@ body {
 /* Translucent, modern footer styles */
 .app-footer {
     /* a slightly lighter tint so the background shows more */
-    @apply bg-white/40 dark:bg-[rgba(8,8,10,0.35)];
+    @apply bg-white/40 dark:bg-white/40;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
