@@ -145,7 +145,7 @@ async function confirmPayment() {
         showError(response.data.message);
       }
 
-      const data = await response.json();
+      const data = await response.data;
       if (data.success && data.data?.payment_url) {
         const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
         localStorage.setItem('paymentReference', paymentReference);
@@ -205,7 +205,7 @@ async function confirmPayment() {
     }
   } catch (err) {
     console.error('Payment confirmation error:', err);
-    const errorMessage = err instanceof Error ? err.response.data.message : 'Payment confirmation failed. Please check your connection and try again.';
+    const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
     showError(errorMessage);
   }
 }
