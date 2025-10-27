@@ -857,7 +857,7 @@ const selectedPaymentMethod = ref<any>(null);
 const paymentReference = ref('');
 const bookingReference = ref('');
 
-const selectedMode = ref<'qr' | 'online'>('qr'); // or set a default value, e.g. 'online'
+const selectedMode = ref<'qr' | 'online'>('online'); // or set a default value, e.g. 'online'
 
 // --- Pricing & Guest State ---
 const pricingTiers = ref<any[]>([]);
