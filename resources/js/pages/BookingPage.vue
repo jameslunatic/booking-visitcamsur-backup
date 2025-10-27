@@ -35,7 +35,7 @@
                             <img
                                 :src="getImageUrl(packageData?.images?.[0])"
                                 :alt="packageData?.title || 'Package Image'"
-                                class="h-40 w-full object-cover md:h-48"
+                                class="h-40 w-full object-cover md:h-75"
                                 @error="onImageError"
                             />
                             <div class="p-4 md:p-6">
