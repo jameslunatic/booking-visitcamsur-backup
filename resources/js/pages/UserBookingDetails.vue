@@ -23,6 +23,7 @@ const loadingPaymentMethods = ref(false);
 const showCancelConfirm = ref(false);
 const selectedRating = ref(0);
 const hoverRating = ref(0);
+
 async function fetchUser() {
   const token = localStorage.getItem('token');
   if (!token) {
@@ -33,11 +34,37 @@ async function fetchUser() {
   try {
     const res = await axios.get(`${API_BASE}/user`);
     user.value = res.data;
-    userEmail.value = res.data.email;
+    // userEmail.value = res.data.email;
   } catch {
   } finally {
     isLoadingUser.value = false;
   }
+}
+
+async function getContactEmail(){
+   try {
+    const token = localStorage.getItem('token');
+    const res = await fetch(`${API_BASE}/bookings?email=${userEmail.value}`, {
+      headers: {
+        Accept: 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      }
+    });
+    if (!res.ok) throw new Error('Failed to load booking');
+    const data = await res.json();
+    if(data.data && data.data.length > 0){
+      for(let b of data.data){
+        if(b.booking_reference === props.reference){
+          userEmail.value = b.group_contact_person.email;
+          break;
+        }
+      }
+    }
+    } catch (e: any) {
+    error.value = e.message || 'Error loading booking';
+    } finally {
+      loading.value = false;
+    }
 }
 
 async function fetchBooking() {
@@ -125,6 +152,7 @@ const submitReview = async () => {
 }
 
 onMounted(async () => {
+  await getContactEmail();
   await fetchUser();
   await fetchBooking();
   await fetchPaymentMethods();
