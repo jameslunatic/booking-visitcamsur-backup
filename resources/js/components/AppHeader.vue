@@ -288,17 +288,17 @@ onUnmounted(() => {
                             </span>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent class="mt-2 w-56">
-                            <div class="border-b border-gray-100 px-3 py-2">
+                            <div class="px-3 py-2">
                                 <div class="text-sm font-medium">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</div>
                                 <div class="text-xs text-slate-500">{{ props.user.email || 'user@example.com' }}</div>
                             </div>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <Link :href="route('my-bookings')" class="px-3 py-2 text-sm">My Bookings</Link>
+                                <Link :href="route('profile.edit')" class="px-3 py-2 text-sm">Profile</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <Link :href="route('profile.edit')" class="px-3 py-2 text-sm">Profile</Link>
+                                <Link :href="route('my-bookings')" class="px-3 py-2 text-sm">My Bookings</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
