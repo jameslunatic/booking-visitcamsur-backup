@@ -20,7 +20,7 @@
                 </div>
 
                 <!-- Cart Content -->
-                <div class="mx-auto max-w-6xl px-4 pb-20">
+                <div class="mx-auto max-w-6xl bg-white rounded-lg shadow-sm px-4 pb-3">
                     <!-- Cart Items -->
                     <div v-if="cartItems.length > 0" class="mb-6">
                         <div
@@ -117,7 +117,7 @@
                     </div>
 
                     <!-- Empty Cart State -->
-                    <div v-else class="text-center bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <div v-else class="text-center p-6 mb-6">
                         <div class="flex justify-center ">
                             <svg width="400" height="300" viewBox="0 0 1748 1107" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <g clip-path="url(#clip0_1700_5)">
@@ -176,7 +176,7 @@
                     <div v-if="recommendations.length > 0" class="mb-6">
                         <h2 class="mb-4 text-lg font-bold text-black">You might also like</h2>
                         <div class="relative">
-                            <button
+                            <!-- <button
                                 class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(recRowRef, -1)"
                                 aria-label="Scroll left"
@@ -184,8 +184,8 @@
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                                 </svg>
-                            </button>
-                            <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
+                            </button> -->
+                            <div class="flex gap-4 overflow-x-auto scroll-smooth pb-2">
                                 <Link
                                     v-for="rec in recommendations"
                                     :key="rec.id"
@@ -209,7 +209,7 @@
                                     </div>
                                 </Link>
                             </div>
-                            <button
+                            <!-- <button
                                 class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(recRowRef, 1)"
                                 aria-label="Scroll right"
@@ -217,7 +217,7 @@
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                                 </svg>
-                            </button>
+                            </button> -->
                         </div>
                     </div>
 
@@ -225,7 +225,7 @@
                     <div v-if="featuredDestinations.length > 0" class="mb-6">
                         <h2 class="mb-4 text-lg font-bold text-black">Featured Destinations</h2>
                         <div class="relative">
-                            <button
+                            <!-- <button
                                 class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(destRowRef, -1)"
                                 aria-label="Scroll left"
@@ -233,8 +233,8 @@
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                                 </svg>
-                            </button>
-                            <div ref="destRowRef" class="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth pb-2">
+                            </button> -->
+                            <div class="flex gap-4 overflow-x-auto scroll-smooth pb-2">
                                 <Link
                                     v-for="dest in featuredDestinations"
                                     :key="dest.id"
@@ -265,7 +265,7 @@
                                     </div> -->
                                 </Link>
                             </div>
-                            <button
+                            <!-- <button
                                 class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(destRowRef, 1)"
                                 aria-label="Scroll right"
@@ -273,7 +273,7 @@
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                                 </svg>
-                            </button>
+                            </button> -->
                         </div>
                     </div>
                 </div>
