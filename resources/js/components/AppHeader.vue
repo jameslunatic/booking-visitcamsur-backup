@@ -294,6 +294,10 @@ onUnmounted(() => {
                             </div>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
+                                <Link :href="route('home')" class="px-3 py-2 text-sm">Home</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
                                 <Link :href="route('profile.edit')" class="px-3 py-2 text-sm">Profile</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />

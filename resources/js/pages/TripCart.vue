@@ -22,7 +22,7 @@
                 <!-- Cart Content -->
                 <div class="mx-auto max-w-6xl bg-white rounded-lg shadow-sm px-4 pb-3">
                     <!-- Cart Items -->
-                    <div v-if="cartItems.length > 0" class="mb-6">
+                    <div v-if="cartItems.length > 0" class="mb-6 pt-6">
                         <div
                             v-for="item in expandedItems"
                             :key="`${item.id}-${item.date || ''}-${item._row}`"
@@ -117,7 +117,7 @@
                     </div>
 
                     <!-- Empty Cart State -->
-                    <div v-else class="text-center p-6 mb-6">
+                    <div v-else class="text-center p-6 mb-6 border-border border-b">
                         <div class="flex justify-center ">
                             <svg width="400" height="300" viewBox="0 0 1748 1107" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <g clip-path="url(#clip0_1700_5)">
@@ -166,7 +166,7 @@
                         <p class="mb-4 text-slate-500">you might find just what you're looking for!</p>
                         <Link
                             :href="route('home')"
-                            class="inline-flex items-center rounded-md border border-transparent bg-[var(--color-skyblue)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-skyblue-dark)]"
+                            class="inline-flex items-center rounded-md border border-transparent bg-[var(--color-skyblue)] px-4 py-2 mb-3 text-sm font-medium text-white hover:bg-[var(--color-skyblue-dark)]"
                         >
                             Explore Packages
                         </Link>

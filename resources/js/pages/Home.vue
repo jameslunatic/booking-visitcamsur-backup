@@ -474,6 +474,7 @@
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
                                 <img
                                     :src="getPackageImage(pkg)"
+            
                                     :alt="pkg.title || pkg.name"
                                     class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
                                     @error="

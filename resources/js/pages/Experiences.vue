@@ -28,15 +28,14 @@
                             v-for="pkg in experiences"
                             :key="pkg.id"
                             :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
-                            :data="{ fallback: pkg }"
-                            class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
+                            class="relative flex h-full min-h-[10rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[10rem]"
                         >
                             <div class="flex flex-1 flex-col p-3 md:p-4">
                                 <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
                                 <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.excerpt || pkg.description || '' }}</div>
                             </div>
                             <div class="flex gap-3 px-3 py-4 md:gap-6">
-                                <div v-for="(item, idx) in pkg.articles" :key="idx" class="flex flex-1 flex-col items-center">
+                                <div v-for="item in pkg.articles" :key="item.id" class="flex flex-1 flex-col items-center">
                                     <div class="mb-2 flex aspect-square w-full items-center justify-center">
                                         <img
                                             :src="getExperienceImage(item)"
@@ -49,16 +48,16 @@
                                         {{ item.title || item.name }}
                                     </div>
                                 </div>
-                                <div
+                                <!-- <div
                                     class="flex flex-1 cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-100 transition hover:bg-gray-200"
                                 >
                                     <span class="text-xs font-semibold text-gray-600 md:text-sm">See more</span>
-                                </div>
+                                </div> -->
                             </div>
                         </Link>
                     </div>
                     <!-- Pagination Controls -->
-                    <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <!-- <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                         <button
                             class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === 1 || loadingExperiences"
@@ -74,7 +73,7 @@
                         >
                             Next
                         </button>
-                    </div>
+                    </div> -->
                 </template>
             </section>
         </div>
