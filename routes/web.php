@@ -114,6 +114,18 @@ Route::get('profile', function () {
     return Inertia::render('UserProfile');
 })->name('profile.edit');
 
+Route::get('profile/liked-packages', function () {
+    return Inertia::render('UserLikedPackages');
+})->name('profile.liked-packages');
+
+Route::get('profile/favorite-activities', function () {
+    return Inertia::render('UserFavoriteActivities');
+})->name('profile.favorite-activities');
+
+Route::get('profile/liked-destinations', function () {
+    return Inertia::render('UserLikedDestinations');
+})->name('profile.liked-destinations');
+
 Route::get('/privacy-policy', function () {
     return Inertia::render('PrivacyPolicy');
 })->name('privacy');
