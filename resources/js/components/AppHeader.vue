@@ -453,9 +453,8 @@ onUnmounted(() => {
 
             <!-- Mobile Navigation -->
             <nav class="p-4">
+                <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Home</Link>
                 <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link>
-                <!-- <a href="#" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Tour Packages</a> -->
-                <!-- <a href="#" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Accommodation Packages</a> -->
                 <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Tour Packages</Link>
                 <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Accommodation Packages</Link>
 

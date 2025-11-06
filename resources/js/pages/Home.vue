@@ -27,7 +27,7 @@
                         }
                     "
                 />
-                <div class="relative z-10 flex h-full w-full items-center justify-center px-4 md:px-8">
+                <div class="relative z-10 flex h-full w-full items-center justify-center">
 
                     <div class="flex flex-col items-center text-center md:hidden">
                         <div>
@@ -57,7 +57,7 @@
                     </div>
 
                     <div class="grid-cols-1 hidden md:grid">
-                        <div class="hidden w-full items-center justify-between md:flex gap-125 -mb-3 overflow-hidden">
+                        <div class="hidden w-full items-center justify-between md:flex lg:gap-125 md:gap-75 -mb-3 overflow-hidden">
                             <div>
                                 <img
                                     src="/images/logo_white.png"

@@ -25,6 +25,16 @@
                 <template v-else>
                     <div class="mt-4 flex flex-col gap-6 md:gap-8">
                         <Link
+                            :href="route('experiences.show', { id: 0, articleID: 0 })"
+                            class="relative flex h-125 items-center aspect-video overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl"
+                        >
+                            <img
+                                src="https://d39671ltvq7nin.cloudfront.net/cwc_banner.jpeg"
+                                alt="Coming Soon"
+                                class="absolute inset-0 w-full h-full object-cover"
+                            />
+                        </Link>
+                        <Link
                             v-for="pkg in experiences"
                             :key="pkg.id"
                             :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"

@@ -11,7 +11,7 @@
 
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
-        <div class="flex min-h-screen flex-col bg-white py-16 px-4 md:px-0 text-gray-900 relative z-10">
+        <div class="flex min-h-screen flex-col py-16 px-4 md:px-0 text-gray-900 relative z-10">
             <div class="max-w-3xl mx-auto">
                 <h1 class="text-3xl font-bold mb-9 text-gray-900">User Liked Packages</h1>
                 <p>This is the User Liked Packages page.</p>

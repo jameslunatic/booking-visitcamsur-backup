@@ -82,18 +82,18 @@ onMounted(() => {
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
     <div
-        class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+        class="pointer-events-none absolute top-0 left-0 h-96 w-full sm:max-w-fit bg-cover bg-center bg-no-repeat opacity-30"
         style="background-image: url('/images/bgg.png')"
     ></div>
     <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-    <div class="flex min-h-screen w-full items-center flex-col py-16 px-4 md:px-0 text-gray-900 relative z-10">
-        <div class="max-w-6xl w-full">
+    <div class="flex min-h-screen w-full items-center flex-col py-16 mx-4 md:mx-0 text-gray-900 relative z-10">
+        <div class="w-full">
             <div v-if="isLoadingUser" class="text-center">
                 <p>Loading user data...</p>
             </div>
             <div v-else-if="user" >
-                <div class="flex flex-col">
+                <div class="flex flex-col w-full max-w-6xl mx-auto">
                     <div class="flex gap-6 items-center">
                         <div class="mb-4 flex h-32 w-32 items-center justify-center rounded-2xl bg-gray-200">
                             <div class="text-4xl font-medium text-[#2eb9f2]">
@@ -125,15 +125,12 @@ onMounted(() => {
                                     Edit Profile
                                 </div>
                             </div>
-                            
-
-                                
                             </button>
                         </div>
                         
                     </div>
                     <div>
-                        <div class="rounded-2xl bg-white flex gap-70 p-6 mt-3 shadow-md">
+                        <div class="rounded-2xl bg-white lg:grid lg:grid-cols-3 md:flex p-6 mt-3 shadow-md">
                             <Link :href="route('profile.liked-packages')" class="flex flex-col gap-2">
                                 <div class="flex items-center gap-4">
                                     <svg width="40" height="40" viewBox="0 0 275 227" fill="none" xmlns="http://www.w3.org/2000/svg">
