@@ -87,50 +87,52 @@ onMounted(() => {
     ></div>
     <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-    <div class="flex min-h-screen w-full items-center flex-col my-16 mx-4 md:mx-0 text-gray-900 relative z-10">
+    <div class="container flex min-h-screen w-full items-center flex-col mx-auto my-16 text-gray-900 relative z-10">
         <div class="w-full">
             <div v-if="isLoadingUser" class="text-center">
                 <p>Loading user data...</p>
             </div>
             <div v-else-if="user" >
                 <div class="flex flex-col w-full max-w-6xl mx-auto">
-                    <div class="flex gap-6 items-center">
-                        <div class="mb-4 flex h-32 w-32 items-center justify-center rounded-2xl bg-gray-200">
-                            <div class="text-4xl font-medium text-[#2eb9f2]">
-                                    {{ user.first_name?.charAt(0).toUpperCase() || 'U' }}
-                            </div>
-                        </div>
-                        <div>
-                            <div>
-                                <p class="text-3xl"><strong>{{ user.first_name + " " + user.last_name }}</strong> </p>
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex gap-6 items-center">
+                            <div class="mb-4 flex h-32 w-32 items-center justify-center rounded-2xl bg-gray-200">
+                                <div class="text-4xl font-medium text-[#2eb9f2]">
+                                        {{ user.first_name?.charAt(0).toUpperCase() || 'U' }}
+                                </div>
                             </div>
                             <div>
-                                <p class="text-lg">{{ user.email }}</p>
-                            </div>
-                            <div>
-                                <p class="text-lg">Joined on: {{ new Date(user.created_at).toLocaleDateString() }}</p>
-                            </div>
-                        </div>
-                        <div class="ml-auto">
-                            <button
-                                class="rounded-lg bg-[#2eb9f2] px-8 py-4 text-xl text-white hover:bg-[#28a9e0] transition"
-                            >
-                            <div class="flex items-center gap-3">   
                                 <div>
-                                    <svg width="30" height="30" viewBox="0 0 58 59" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M55.7786 20.662L21.1057 54.3994L0 58.9999C0.200443 58.2383 3.01512 39.0638 3.01512 39.0638L39.196 2.26022C39.196 2.26022 46.876 -3.73054 54.2715 3.79224C61.667 11.315 55.7786 20.662 55.7786 20.662ZM9.04538 49.7989L16.583 48.2647L41.2647 24.2994L33.9197 16.8276L10.5538 40.5981C10.5538 40.5981 9.30176 49.3827 9.04538 49.7989ZM49.7501 8.3927C45.7456 4.31915 42.2122 8.3927 42.2122 8.3927L39.1971 11.4611L46.6649 19.057L49.7501 16.0616C49.7501 16.0616 53.7528 12.4662 49.7501 8.3927Z" fill="white"/>
-                                    </svg>
+                                    <p class="text-3xl"><strong>{{ user.first_name + " " + user.last_name }}</strong> </p>
                                 </div>
-                                <div class="text-white mt-2">
-                                    Edit Profile
+                                <div>
+                                    <p class="text-lg">{{ user.email }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-lg">Joined on: {{ new Date(user.created_at).toLocaleDateString() }}</p>
                                 </div>
                             </div>
+                        </div>
+                        <div class="ml-auto w-full md:w-auto">
+                            <button
+                                class="rounded-lg bg-[#2eb9f2] justify-center px-5 py-3 md:px-8 md:py-4 text-xl text-white hover:bg-[#28a9e0] transition"
+                            >
+                                <div class="flex items-center gap-3">   
+                                    <div>
+                                        <svg width="30" height="30" viewBox="0 0 58 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M55.7786 20.662L21.1057 54.3994L0 58.9999C0.200443 58.2383 3.01512 39.0638 3.01512 39.0638L39.196 2.26022C39.196 2.26022 46.876 -3.73054 54.2715 3.79224C61.667 11.315 55.7786 20.662 55.7786 20.662ZM9.04538 49.7989L16.583 48.2647L41.2647 24.2994L33.9197 16.8276L10.5538 40.5981C10.5538 40.5981 9.30176 49.3827 9.04538 49.7989ZM49.7501 8.3927C45.7456 4.31915 42.2122 8.3927 42.2122 8.3927L39.1971 11.4611L46.6649 19.057L49.7501 16.0616C49.7501 16.0616 53.7528 12.4662 49.7501 8.3927Z" fill="white"/>
+                                        </svg>
+                                    </div>
+                                    <div class="text-white mt-2">
+                                        Edit Profile
+                                    </div>
+                                </div>
                             </button>
                         </div>
                         
                     </div>
                     <div>
-                        <div class="rounded-2xl bg-white lg:grid lg:grid-cols-3 md:flex p-6 mt-3 shadow-md">
+                        <div class="rounded-2xl bg-white lg:grid lg:grid-cols-3 md:flex md:gap-20 p-6 mt-3 shadow-md">
                             <Link :href="route('profile.liked-packages')" class="flex flex-col gap-2">
                                 <div class="flex items-center gap-4">
                                     <svg width="40" height="40" viewBox="0 0 275 227" fill="none" xmlns="http://www.w3.org/2000/svg">
