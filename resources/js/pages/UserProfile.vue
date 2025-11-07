@@ -87,7 +87,7 @@ onMounted(() => {
     ></div>
     <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-    <div class="flex min-h-screen w-full items-center flex-col py-16 mx-4 md:mx-0 text-gray-900 relative z-10">
+    <div class="flex min-h-screen w-full items-center flex-col my-16 mx-4 md:mx-0 text-gray-900 relative z-10">
         <div class="w-full">
             <div v-if="isLoadingUser" class="text-center">
                 <p>Loading user data...</p>
