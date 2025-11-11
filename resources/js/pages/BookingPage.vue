@@ -45,7 +45,7 @@
                                 <div class="mb-2 flex items-center gap-1 text-xs text-slate-700">
                                     <div v-if="!isAccommodation" class="flex gap-2">
                                         <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
-                                        <span class="line-clamp-1">{{ packageData.location || packageData.address || packageData.destination_name || '' }}</span>
+                                        <!-- <span class="line-clamp-1">{{ packageData.location || packageData.address || packageData.destination_name || '' }}</span> -->
                                     </div>
                                 </div>
 
@@ -463,14 +463,47 @@
                                     <div>
                                         <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
                                         <div class="flex">
-                                            <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
-                                                <img
-                                                    src="/images/Flag.svg"
-                                                    alt="Philippines"
-                                                    class="mr-2 h-3 w-5 md:h-4 md:w-6"
-                                                    @error="onImageError"
-                                                />
-                                                <span class="text-xs text-gray-700 md:text-sm">+63</span>
+                                            <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-6 py-2">
+                                                <DropdownMenu>
+                                                    <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center">
+                                                        <img
+                                                            :src="`https://flagcdn.com/w20/${selectCountryCode.code.toLowerCase()}.png`"
+                                                            alt="Philippines"
+                                                            class="mr-2 h-2 w-4 md:h-4 md:w-6"
+                                                            @error="onImageError"  
+                                                        />
+                                                        <span class="text-xs text-gray-700 md:text-sm">+{{ selectCountryCode.dial }}</span>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent class="w-40">
+                                                        <div class="sticky top-0 z-10 bg-white">
+                                                            <input
+                                                                type="text"
+                                                                v-model="countryCodeSearch"
+                                                                placeholder="Search Country"
+                                                                class="w-full rounded border border-gray-300 h-full px-2 py-1 text-sm focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                        <DropdownMenuItem
+                                                            v-for="area in filteredCountryCodes"
+                                                            :key="area.code"
+                                                            class="cursor-pointer hover:bg-gray-50"
+                                                            @click="selectCountry(area)"
+                                                            >
+                                                            <div class="flex items-center gap-3 my-2">
+                                                                <img
+                                                                :src="`https://flagcdn.com/w20/${area.code.toLowerCase()}.png`"
+                                                                :alt="area.name"
+                                                                class="h-3 w-5 md:h-4 md:w-6"
+                                                                @error="onImageError"
+                                                                />
+                                                                <span class="text-xs text-gray-700">+{{ area.dial }}</span>
+                                                                <span class="text-xs text-gray-700 truncate">{{ area.name }}</span>
+                                                            </div>
+                                                            </DropdownMenuItem>
+                                                        </div>
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
                                             </div>
                                             <input
                                                 type="tel"
@@ -478,7 +511,7 @@
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                                 placeholder="9XXXXXXXXX"
                                                 pattern="9[0-9]{9}"
-                                                maxlength="10"
+                                                maxlength="15"
                                             />
                                         </div>
                                     </div>
@@ -806,9 +839,52 @@ import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import TourPackages from './TourPackages.vue';
+import * as countryCodes from "country-codes-list";
+import countryFlagEmoji from "country-flag-emoji";
+import DropdownMenu from '@/components/ui/dropdown-menu/DropdownMenu.vue';
+import DropdownMenuTrigger from '@/components/ui/dropdown-menu/DropdownMenuTrigger.vue';
+import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuContent.vue';
+import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
 
+
+const myCountryCodesObject = countryCodes.customList(
+  "countryCode",
+  "[{countryCode}] {countryNameEn}: +{countryCallingCode}"
+);
+
+const myCountryCodesArray = Object.entries(myCountryCodesObject).map(([key, value]) => {
+  const match = value.match(/\[([A-Z]{2})\]\s(.+):\s\+(\d+)/);
+  return {
+    code: match ? match[1] : key,
+    name: match ? match[2] : '',
+    dial: match ? match[3] : ''
+  };
+});
+
+const selectCountryCode = ref({
+  code: 'PH',
+  dial: 63,
+  name: 'Philippines'
+})
+
+const filteredCountryCodes = computed(() => {
+  if (!countryCodeSearch.value) return myCountryCodesArray
+  return myCountryCodesArray.filter(area =>
+    area.name.toLowerCase().includes(countryCodeSearch.value.toLowerCase())
+  )
+})
+
+function selectCountry(area: any) {
+  selectCountryCode.value = area
+  countryCodeSearch.value = '' // optional: clear search
+}
+
+console.log(myCountryCodesObject);
+
+const countryCodeSearch = ref('');
 // --- Props ---
 const props = defineProps<{ id: string; fallback?: any }>();
+
 
 // Debug props
 console.log('BookingPage props:', props);
