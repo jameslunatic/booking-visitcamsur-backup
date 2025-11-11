@@ -450,7 +450,7 @@
                                             </div>
                                             <input
                                                 type="tel"
-                                                v-model="bookingForm.guestDetails.mobile_no"
+                                                v-model="bookingForm.contactPerson.mobile_no"
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                                 placeholder="9XXXXXXXXX"
                                                 pattern="9[0-9]{9}"
