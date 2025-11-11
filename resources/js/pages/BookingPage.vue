@@ -406,26 +406,57 @@
                                     <div>
                                         <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
                                         <div class="flex">
-                                            <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 py-2">
-                                                <img
-                                                    src="/images/Flag.svg"
-                                                    alt="Philippines"
-                                                    class="mr-2 h-3 w-5 md:h-4 md:w-6"
-                                                    @error="onImageError"
-                                                />
-                                                <span class="text-xs text-gray-700 md:text-sm">+63</span>
+                                            <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-6 py-2">
+                                                <DropdownMenu>
+                                                    <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center">
+                                                        <img
+                                                            :src="`https://flagcdn.com/w20/${selectCountryCode.code.toLowerCase()}.png`"
+                                                            alt="Philippines"
+                                                            class="mr-2 h-2 w-4 md:h-4 md:w-6"
+                                                            @error="onImageError"  
+                                                        />
+                                                        <span class="text-xs text-gray-700 md:text-sm">+{{ selectCountryCode.dial }}</span>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent class="w-40">
+                                                        <div class="sticky top-0 z-10 bg-white">
+                                                            <input
+                                                                type="text"
+                                                                v-model="countryCodeSearch"
+                                                                placeholder="Search Country"
+                                                                class="w-full rounded border border-gray-300 h-full px-2 py-1 text-sm focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                        <DropdownMenuItem
+                                                            v-for="area in filteredCountryCodes"
+                                                            :key="area.code"
+                                                            class="cursor-pointer hover:bg-gray-50"
+                                                            @click="selectCountry(area)"
+                                                            >
+                                                            <div class="flex items-center gap-3 my-2">
+                                                                <img
+                                                                :src="`https://flagcdn.com/w20/${area.code.toLowerCase()}.png`"
+                                                                :alt="area.name"
+                                                                class="h-3 w-5 md:h-4 md:w-6"
+                                                                @error="onImageError"
+                                                                />
+                                                                <span class="text-xs text-gray-700">+{{ area.dial }}</span>
+                                                                <span class="text-xs text-gray-700 truncate">{{ area.name }}</span>
+                                                            </div>
+                                                            </DropdownMenuItem>
+                                                        </div>
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
                                             </div>
                                             <input
-                                                ref="mobileNoInput"
                                                 type="tel"
-                                                v-model="bookingForm.contactPerson.mobile_no"
+                                                v-model="bookingForm.guestDetails.mobile_no"
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                                 placeholder="9XXXXXXXXX"
                                                 pattern="9[0-9]{9}"
-                                                maxlength="10"
+                                                maxlength="15"
                                             />
                                         </div>
-                                        <a v-if="contactErrors.mobile_no" class="mt-1 block text-xs text-red-600">{{ contactErrors.mobile_no }}</a>
                                     </div>
                                     <div class="flex items-center">
                                         <input
@@ -467,28 +498,28 @@
                                                 <DropdownMenu>
                                                     <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center">
                                                         <img
-                                                            :src="`https://flagcdn.com/w20/${selectCountryCode.code.toLowerCase()}.png`"
+                                                            :src="`https://flagcdn.com/w20/${guestSelectCountryCode.code.toLowerCase()}.png`"
                                                             alt="Philippines"
                                                             class="mr-2 h-2 w-4 md:h-4 md:w-6"
                                                             @error="onImageError"  
                                                         />
-                                                        <span class="text-xs text-gray-700 md:text-sm">+{{ selectCountryCode.dial }}</span>
+                                                        <span class="text-xs text-gray-700 md:text-sm">+{{ guestSelectCountryCode.dial }}</span>
                                                     </DropdownMenuTrigger>
                                                     <DropdownMenuContent class="w-40">
                                                         <div class="sticky top-0 z-10 bg-white">
                                                             <input
                                                                 type="text"
-                                                                v-model="countryCodeSearch"
+                                                                v-model="guestCountryCodeSearch"
                                                                 placeholder="Search Country"
                                                                 class="w-full rounded border border-gray-300 h-full px-2 py-1 text-sm focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                                             />
                                                         </div>
                                                         <div>
                                                         <DropdownMenuItem
-                                                            v-for="area in filteredCountryCodes"
+                                                            v-for="area in guestFilteredCountryCodes"
                                                             :key="area.code"
                                                             class="cursor-pointer hover:bg-gray-50"
-                                                            @click="selectCountry(area)"
+                                                            @click="guestSelectCountry(area)"
                                                             >
                                                             <div class="flex items-center gap-3 my-2">
                                                                 <img
@@ -867,6 +898,12 @@ const selectCountryCode = ref({
   name: 'Philippines'
 })
 
+const guestSelectCountryCode = ref({
+  code: 'PH',
+  dial: 63,
+  name: 'Philippines'
+})
+
 const filteredCountryCodes = computed(() => {
   if (!countryCodeSearch.value) return myCountryCodesArray
   return myCountryCodesArray.filter(area =>
@@ -874,6 +911,17 @@ const filteredCountryCodes = computed(() => {
   )
 })
 
+const guestFilteredCountryCodes = computed(() => {
+  if (!guestCountryCodeSearch.value) return myCountryCodesArray
+  return myCountryCodesArray.filter(area =>
+    area.name.toLowerCase().includes(guestCountryCodeSearch.value.toLowerCase())
+  )
+})
+
+function guestSelectCountry(area: any) {
+  guestSelectCountryCode.value = area
+  guestCountryCodeSearch.value = '' // optional: clear search
+}
 function selectCountry(area: any) {
   selectCountryCode.value = area
   countryCodeSearch.value = '' // optional: clear search
@@ -882,6 +930,7 @@ function selectCountry(area: any) {
 console.log(myCountryCodesObject);
 
 const countryCodeSearch = ref('');
+const guestCountryCodeSearch = ref('');
 // --- Props ---
 const props = defineProps<{ id: string; fallback?: any }>();
 
