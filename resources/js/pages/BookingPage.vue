@@ -449,12 +449,13 @@
                                                 </DropdownMenu>
                                             </div>
                                             <input
+                                                ref="mobileNoInput"
                                                 type="tel"
                                                 v-model="bookingForm.contactPerson.mobile_no"
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                                 placeholder="9XXXXXXXXX"
                                                 pattern="9[0-9]{9}"
-                                                maxlength="15"
+                                                :maxlength="maxInputLength"
                                             />
                                         </div>
                                     </div>
@@ -542,7 +543,7 @@
                                                 class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
                                                 placeholder="9XXXXXXXXX"
                                                 pattern="9[0-9]{9}"
-                                                maxlength="15"
+                                                :maxlength="guestMaxInputLength"
                                             />
                                         </div>
                                     </div>
@@ -871,12 +872,12 @@ import axios from 'axios';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import TourPackages from './TourPackages.vue';
 import * as countryCodes from "country-codes-list";
-import countryFlagEmoji from "country-flag-emoji";
 import DropdownMenu from '@/components/ui/dropdown-menu/DropdownMenu.vue';
 import DropdownMenuTrigger from '@/components/ui/dropdown-menu/DropdownMenuTrigger.vue';
 import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuContent.vue';
 import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
-
+import areaCode from '../json/areacode.json'
+import { set } from '@vueuse/core';
 
 const myCountryCodesObject = countryCodes.customList(
   "countryCode",
@@ -927,7 +928,44 @@ function selectCountry(area: any) {
   countryCodeSearch.value = '' // optional: clear search
 }
 
-console.log(myCountryCodesObject);
+// function setPhoneLength(code: any){
+//     let phoneLength = "";
+//     for (const c in areaCode){
+//         if (code === areaCode[c].code)
+//         {
+//             console.log(areaCode[c].phoneLength);
+//             phoneLength = areaCode[c].phoneLength;
+//         }
+//     }
+// }
+
+const createLengthMap = (countryList) => {
+    return countryList.reduce((acc, country) => {
+        // Handling the case where phoneLength might be an array (like AR: [6, 7, 8])
+        const length = Array.isArray(country.phoneLength) 
+            ? country.phoneLength[country.phoneLength.length - 1] // Use the max length
+            : country.phoneLength;
+
+        acc[country.code] = length;
+        return acc;
+    }, {});
+};
+const areaCodeMap = createLengthMap(areaCode);
+const maxInputLength = computed(() => {
+    const code = selectCountryCode.value.code;
+    
+    // 2. Look up the length using the efficient map
+    //    Default to 15 if the code isn't found
+    return areaCodeMap[code] || 15;
+})
+
+const guestMaxInputLength = computed(() => {
+    const code = guestSelectCountryCode.value.code;
+    
+    // 2. Look up the length using the efficient map
+    //    Default to 15 if the code isn't found
+    return areaCodeMap[code] || 15;
+})
 
 const countryCodeSearch = ref('');
 const guestCountryCodeSearch = ref('');
@@ -1353,15 +1391,16 @@ async function proceedToPayment() {
         contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
-    } else if (contact.mobile_no && contact.mobile_no.length !== 10) {
-        contactErrors.value.mobile_no = 'Contact number must be exactly 10 digits.';
-        if (!hasError) firstErrorField = 'mobileNoInput';
-        hasError = true;
-    } else if (contact.mobile_no && !/^9\d{9}$/.test(contact.mobile_no)) {
-        contactErrors.value.mobile_no = 'Contact number must start with 9 and be 10 digits.';
-        if (!hasError) firstErrorField = 'mobileNoInput';
-        hasError = true;
-    }
+    } 
+    // else if (contact.mobile_no && contact.mobile_no.length !== 10) {
+    //     contactErrors.value.mobile_no = 'Contact number must be exactly 10 digits.';
+    //     if (!hasError) firstErrorField = 'mobileNoInput';
+    //     hasError = true;
+    // } else if (contact.mobile_no && !/^9\d{9}$/.test(contact.mobile_no)) {
+    //     contactErrors.value.mobile_no = 'Contact number must start with 9 and be 10 digits.';
+    //     if (!hasError) firstErrorField = 'mobileNoInput';
+    //     hasError = true;
+    // }
 
     if (hasError) {
         await nextTick();
