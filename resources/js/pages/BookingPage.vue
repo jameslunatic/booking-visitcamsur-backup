@@ -662,8 +662,11 @@
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Contact:</span>
-                                        <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ bookingForm.contactPerson.mobile_no || '0999 897 5412' }}
+                                        <span v-if="bookingForm.contactPerson.mobile_no === ''" class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{'+' + selectCountryCode.dial + ' 999 897 5412' }}
+                                        </span>
+                                        <span v-else class="text-sm font-medium text-gray-400 md:text-base">
+                                            {{'+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no}}
                                         </span>
                                     </div>
                                 </div>
@@ -762,7 +765,7 @@
                                         :time="packageTime"
                                         :lead-guest="contactPersonFullName"
                                         :email="bookingForm.contactPerson.email"
-                                        :contact="bookingForm.contactPerson.mobile_no"
+                                        :contact="'+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no"
                                         :description="packageData?.title"
                                         :pax="selectedTier"
                                         :amount="totalPrice"
@@ -777,7 +780,7 @@
                                             contact_email: bookingForm.contactPerson.email,
                                             group_contact_person: {
                                                 fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
-                                                phone: bookingForm.contactPerson.mobile_no,
+                                                phone: selectCountryCode.dial + bookingForm.contactPerson.mobile_no,
                                                 email: bookingForm.contactPerson.email,
                                             },
                                             customer_details: {
@@ -925,6 +928,7 @@ function guestSelectCountry(area: any) {
 }
 function selectCountry(area: any) {
   selectCountryCode.value = area
+  
   countryCodeSearch.value = '' // optional: clear search
 }
 
@@ -954,16 +958,12 @@ const areaCodeMap = createLengthMap(areaCode);
 const maxInputLength = computed(() => {
     const code = selectCountryCode.value.code;
     
-    // 2. Look up the length using the efficient map
-    //    Default to 15 if the code isn't found
     return areaCodeMap[code] || 15;
 })
 
 const guestMaxInputLength = computed(() => {
     const code = guestSelectCountryCode.value.code;
     
-    // 2. Look up the length using the efficient map
-    //    Default to 15 if the code isn't found
     return areaCodeMap[code] || 15;
 })
 
@@ -1264,10 +1264,10 @@ watch(
             let mobile = user.value.mobile_no || '';
             // Remove non-digits, country code, leading zero
             mobile = String(mobile).replace(/\D/g, '').replace(/^63/, '').replace(/^0/, '').slice(-10);
-
+           
             // Only set if starts with 9 and is 10 digits
             if (/^9\d{9}$/.test(mobile)) {
-                bookingForm.value.contactPerson.mobile_no = mobile;
+                bookingForm.value.contactPerson.mobile_no = selectCountryCode.value.dial + mobile;
             } else {
                 bookingForm.value.contactPerson.mobile_no = '';
             }
