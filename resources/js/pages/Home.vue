@@ -5,21 +5,21 @@
     >
         <!-- Background Image Overlay -->
         <div
-            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            class="pointer-events-none absolute top-0 left-0 w-full h-66 bg-cover bg-center bg-no-repeat opacity-70  md:opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
 
         <Head title="Visit CamSur" />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <!-- <CategoryIcons /> -->
+        <CategoryIcons />
         <!-- Hero Banner -->
-        <section class="container font-sans mx-auto mt-4 max-w-6xl px-4 md:mt-6">
+        <section class="container font-sans mx-auto max-w-6xl px-4 md:mt-3">
             <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
                 <img
                     src="../../img/new-cover.jpg"
                     alt="Camsur Landscape"
-                    class="absolute inset-0 h-full w-full object-cover object-[50%_calc(40%-10px)]"
+                    class="absolute inset-0 h-full w-full object-cover object-[50%_calc(40%-0px)]"
                     @error="
                         (event) => {
                             const target = event.target as HTMLImageElement;
@@ -44,10 +44,10 @@
                             />
                         </div>
                         <div class="max-w-lg text-center text-white -mt-6">
-                            <p class="text-sm italic font-medium drop-shadow-lg lg:text-xl">
-                                <div>Find your calm.</div>
-                                <div>Chase your thrill.</div>
-                                <div>Only in CamSur</div>
+                            <p class="flex flex-col text-sm italic font-medium drop-shadow-lg lg:text-xl">
+                                <i>Find your calm.</i>
+                                <i>Chase your thrill.</i>
+                                <i>Only in CamSur</i>
                             </p>
                         </div>
                         <div class="w-60 mb-12">
@@ -72,275 +72,23 @@
                                 />
                             </div>
                             <div class="max-w-lg text-white text-left">
-                                <p class="text-lg font-medium drop-shadow-lg lg:text-xl">
-                                    <div>Find your calm.</div>
-                                    <div>Chase your thrill.</div>
-                                    <div>Only in CamSur</div>
+                                <p class="flex flex-col text-lg font-medium drop-shadow-lg lg:text-xl">
+                                    <i>Find your calm.</i>
+                                    <i>Chase your thrill.</i>
+                                    <i>Only in CamSur</i>
                                 </p>
                             </div>
                         </div>
-                        <!-- <div class="flex gap-10 mx-auto -mb-5">
-                            <div class="bg-white rounded-3xl space-x-4 text-sm px-4 py-2">Tour Packages</div>
-                            <div class="bg-white rounded-3xl space-x-4 text-sm px-4 py-2">Accommodation Packages</div>
-                        </div> -->
                     </div>
                 </div>
 
                 <div class="absolute inset-0 bg-black/30" />
             </div>
         </section>
-
-        <!-- Commented out sliding banner
-        <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="relative flex items-center overflow-hidden rounded-xl md:rounded-2xl">
-                <div class="relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
-                    style="aspect-ratio: 16/9">
-                    <transition :name="transitionName">
-                        <img :key="bannerIndex" :src="bannerImages[bannerIndex]" alt="Banner Images"
-                            class="absolute inset-0 object-cover rounded-xl md:rounded-2xl" @error="
-                                (event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }
-                            " />
-                    </transition>
-                </div>
-            </div>
-        </section>
-        -->
-
-        <!-- New Static Banner Section -->
-        <!-- <section class="container mx-auto mt-4 max-w-6xl px-4 md:mt-6">
-            <div class="flex flex-col md:flex-row sm:gap-4 gap-4 md:gap-6">
-                <div class="flex-1">
-                    <div class="relative shrink-0 overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
-                        <img
-                            src="/images/banner.png"
-                            alt="Winter Package Wakeboarding 2025-2026"
-                            class="h-full w-full object-cover"
-                            :class="'animate-zoom'"
-                            @error="
-                                (event) => {
-                                    const target = event.target as HTMLImageElement;
-                                    if (target) target.src = '/images/logo_blue.png';
-                                }
-                            "
-                        />
-                    </div>
-                </div>
-
-                <div class="flex md:w-64 justify-evenly max-h-48 min-w-64 md:max-h-full flex-1 md:flex-0 gap-5 md:flex-col" style="aspect-ratio: 16/9">
-                    <div v-if="loadingWinterPackages" class="flex flex-1 items-center justify-center">
-                        <div class="text-sm text-gray-500">Loading winter packages...</div>
-                    </div>
-
-                    <div v-else-if="winterPackagesError" class="flex flex-1 items-center justify-center">
-                        <div class="text-sm text-red-500">{{ winterPackagesError }}</div>
-                    </div>
-
-                    <template v-else>
-                        <Link
-                            v-for="(pkg, index) in winterPackages.slice(0, 2)"
-                            :key="pkg.id"
-                            :href="route('accomodations.show', pkg.id)"
-                            :class="[
-                                'flex flex-1 flex-col justify-between rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-lg cursor-pointer opacity-90',
-                            ]"
-                        >
-                            <div>
-                                <div class="mb-2 flex items-start justify-between">
-                                    <div>
-                                        <h3 class="text-sm font-semibold text-gray-800">{{ pkg.title }}</h3>
-                                        <p class="mt-1 text-xs text-gray-500">{{ pkg.duration_text }}</p>
-                                    </div>
-                                    <!-- TODO: handle this like button -->
-                                    <!-- <div class="flex items-center gap-1">
-                                        <svg class="h-4 w-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-                                                clip-rule="evenodd"
-                                            />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="mb-2 flex items-center gap-1">
-                                    <span
-                                        v-if="pkg.seasonal_tags && pkg.seasonal_tags.length > 0"
-                                        class="rounded-full px-2 py-1 text-xs font-medium"
-                                        :style="{
-                                            backgroundColor: pkg.seasonal_tags[0].color + '20',
-                                            color: pkg.seasonal_tags[0].color,
-                                        }"
-                                    >
-                                        {{ pkg.seasonal_tags[0].name }}
-                                    </span>
-                                    <span v-else class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">🔥 Hot Deal</span>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs text-gray-500">From</span>
-                                <span class="ml-1 text-lg font-bold text-[var(--color-skyblue)]">$ {{ pkg.total_amount_usd }}</span>
-                            </div>
-                        </Link>
-                    </template>
-                </div>
-            </div>
-        </section> -->
-
         <!-- Feature Cards -->
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
-            <!-- CWC Card
-            <div
-                class="feature-card relative mb-3 flex flex-1 items-stretch overflow-hidden rounded-xl md:mb-0 md:rounded-2xl"
-                style="aspect-ratio: 16/9"
-            >
-                <transition name="fade">
-                    <img
-                        :key="cwcIndex"
-                        :src="cwcImages[cwcIndex]"
-                        alt="CWC Wakepark"
-                        class="feature-card-img"
-                        @error="
-                            (event) => {
-                                const target = event.target as HTMLImageElement;
-                                if (target) target.src = '/images/logo_blue.png';
-                            }
-                        "
-                    />
-                </transition>
-            </div>
-            -->
-            <!-- Pili Grove Card
-            <div class="feature-card relative flex flex-1 items-stretch overflow-hidden rounded-xl md:rounded-2xl" style="aspect-ratio: 16/9">
-                <transition name="fade">
-                    <img
-                        :key="piliGroveIndex"
-                        :src="piliGroveImages[piliGroveIndex]"
-                        alt="Pili Grove Golf"
-                        class="feature-card-img"
-                        @error="
-                            (event) => {
-                                const target = event.target as HTMLImageElement;
-                                if (target) target.src = '/images/logo_blue.png';
-                            }
-                        "
-                    />
-                </transition>
-            </div>
-            -->
-            <!--
-            <div class="flex justify-between overflow-x-auto space-x-4 scrollbar-hide mt-4">
-            <div v-for="item in accomodation" :key="item.id" class="w-[300px] p-2 flex-shrink-0">
-                <Card class="flex flex-col h-full w-full">
-                <div class="bg-gray-500 w-full rounded-t-xl h-45">
-                    <div class="relative h-full w-full mx-3 overflow-hidden rounded-t-xl">
-                        <svg class="absolute bottom-0 left-0 p-1 text-sm" width="20" height="30" viewBox="0 0 44 59" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <g clip-path="url(#clip0_663_22)">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M42.1563 31.0117C36.4192 46.3077 22.0648 59.0579 21.9996 58.9999C7.41009 46.0074 2.42933 32.7282 1.79355 30.9021C0.348138 27.5295 -0.240614 23.8481 0.0803361 20.1896C0.401286 16.531 1.62185 13.0103 3.63207 9.94461C5.64228 6.87892 8.37898 4.36458 11.5956 2.62815C14.8122 0.891706 18.4077 -0.0122788 22.058 -0.00236067C25.7083 0.00755752 29.2989 0.931067 32.5061 2.68496C35.7134 4.43885 38.4365 6.96802 40.4303 10.0446C42.424 13.1212 43.6256 16.6485 43.9269 20.3087C44.2283 23.9689 43.6197 27.6471 42.1563 31.0117ZM21.9996 11.9333C24.0049 11.9333 25.9653 12.5316 27.6327 13.6526C29.3001 14.7735 30.5997 16.3668 31.3672 18.2309C32.1346 20.095 32.3354 22.1462 31.9441 24.1252C31.5529 26.1041 30.5872 27.9218 29.1692 29.3486C27.7512 30.7753 25.9445 31.7469 23.9777 32.1405C22.0108 32.5342 19.9721 32.3321 18.1194 31.56C16.2666 30.7879 14.6831 29.4803 13.5689 27.8026C12.4548 26.125 11.8601 24.1526 11.8601 22.1349C11.8601 19.4293 12.9284 16.8344 14.8299 14.9213C16.7314 13.0081 19.3104 11.9333 21.9996 11.9333Z" fill="white"/>
-                            </g>
-                            <defs>
-                            <clipPath id="clip0_663_22">
-                            <rect width="44" height="59" fill="white"/>
-                            </clipPath>
-                            </defs>
-                        </svg>
-                        <p class="absolute bottom-0 left-0 py-1 mx-6 text-md text-white">CWC</p>
-                    </div>
-
-                </div>
-                <div class="flex flex-1 flex-col py-2">
-                    <div class="flex-1 mx-3 text-md">
-                        {{ item.title }}
-                    </div>
-                    <div class="flex items-center gap-1 px-3">
-                        From<p class="font-bold">₱{{ item.amount_per_pax.toLocaleString() }}</p>
-                    </div>
-                </div>
-                </Card>
-            </div>
-            </div> -->
             <SectionCard title="Winter Package" subtitle="Forget the Frost; find your fire in CamSur" link-href="/winter-packages">
-                <!-- <div class="relative mt-3">
-                    <button
-                        class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
-                        @click="scrollRow(recRowRef, -1)"
-                        aria-label="Scroll left"
-                    >
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <div ref="recRowRef" class="no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-0">
-                        <Link
-                            v-for="item in accomodation"
-                            :key="item.id"
-                            :href="route('accomodations.show', item.id)"
-                            class="w-[300px] flex-shrink-0 p-2"
-                        >
-                            <Card class="flex h-full w-full flex-col border-none bg-white transition-shadow hover:shadow-lg ">
-                                <div class="h-45 w-full rounded-t-xl overflow-hidden">
-                                    <img
-                                    :src="getPackageImage(item)"
-                                    class="h-full w-full object-cover rounded-t-xl hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
-                                    @error="
-                                        (event) => {
-                                            const target = event.target as HTMLImageElement;
-                                            if (target) target.src = '/images/logo_blue.png';
-                                        }
-                                    "
-                                    />
-
-                                    <div class="relative mx-3 h-full w-full overflow-hidden rounded-t-xl">
-                                        <svg
-                                            class="absolute bottom-0 left-0 p-1 text-sm"
-                                            width="20"
-                                            height="30"
-                                            viewBox="0 0 44 59"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
-                                            <g clip-path="url(#clip0_663_22)">
-                                                <path
-                                                    fill-rule="evenodd"
-                                                    clip-rule="evenodd"
-                                                    d="M42.1563 31.0117C36.4192 46.3077 22.0648 59.0579 21.9996 58.9999C7.41009 46.0074 2.42933 32.7282 1.79355 30.9021C0.348138 27.5295 -0.240614 23.8481 0.0803361 20.1896C0.401286 16.531 1.62185 13.0103 3.63207 9.94461C5.64228 6.87892 8.37898 4.36458 11.5956 2.62815C14.8122 0.891706 18.4077 -0.0122788 22.058 -0.00236067C25.7083 0.00755752 29.2989 0.931067 32.5061 2.68496C35.7134 4.43885 38.4365 6.96802 40.4303 10.0446C42.424 13.1212 43.6256 16.6485 43.9269 20.3087C44.2283 23.9689 43.6197 27.6471 42.1563 31.0117ZM21.9996 11.9333C24.0049 11.9333 25.9653 12.5316 27.6327 13.6526C29.3001 14.7735 30.5997 16.3668 31.3672 18.2309C32.1346 20.095 32.3354 22.1462 31.9441 24.1252C31.5529 26.1041 30.5872 27.9218 29.1692 29.3486C27.7512 30.7753 25.9445 31.7469 23.9777 32.1405C22.0108 32.5342 19.9721 32.3321 18.1194 31.56C16.2666 30.7879 14.6831 29.4803 13.5689 27.8026C12.4548 26.125 11.8601 24.1526 11.8601 22.1349C11.8601 19.4293 12.9284 16.8344 14.8299 14.9213C16.7314 13.0081 19.3104 11.9333 21.9996 11.9333Z"
-                                                    fill="white"
-                                                />
-                                            </g>
-                                            <defs>
-                                                <clipPath id="clip0_663_22">
-                                                    <rect width="44" height="59" fill="white" />
-                                                </clipPath>
-                                            </defs>
-                                        </svg>
-                                        <p class="text-md absolute bottom-0 left-0 mx-6 py-1 text-white">CWC</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-1 flex-col py-0 px-5 pb-5">
-                                    <div class="text-md mx-0 flex-1 text-black">
-                                        {{ item.title }}
-                                    </div>
-                                    <div class="flex items-center gap-1 px-0 text-black">
-                                        From
-                                        <p class="font-bold text-[#2eb9f2]">{{ item.price_display.toLocaleString() }}</p>
-                                    </div>
-                                </div>
-                            </Card>
-                        </Link>
-                    </div>
-                    <button
-                        class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
-                        @click="scrollRow(recRowRef, 1)"
-                        aria-label="Scroll right"
-                    >
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                </div> -->
                  <div class="mx-auto max-w-6xl">
-
                     <Card class="relative h-125 w-full rounded-xl overflow-hidden">
                         <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
                         <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
@@ -501,18 +249,6 @@
                                         />
                                         {{ pkg.likes_count ?? 0 }}
                                     </span>
-                                    <!--<span class="flex items-center gap-1">
-                                        <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
-                                        {{ pkg.comments_count ?? 0 }}
-                                    </span>
-                                    <span
-                                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
-                                        @click="incrementShare(pkg.id, $event)"
-                                        :class="{ 'opacity-50': sharingPackages.has(pkg.id) }"
-                                    >
-                                        <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
-                                        {{ pkg.share_count ?? 0 }}
-                                    </span>-->
                                 </div>
                                 <template
                                     v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
@@ -623,6 +359,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import SectionCard from '@/components/SectionCard.vue';
 import Card from '@/components/ui/card/Card.vue';
+import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Head, Link } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';
@@ -853,11 +590,6 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
         }
     }
     try {
-        // const res = await fetch(`https://qa.admin.visitcamsur.com/api/tour-packages?page=${page}`, {
-        //     headers: {
-        //         Accept: 'application/json',
-        //     },
-        // });
         const res = await fetch(`${API_BASE}/accommodation-packages?page=${page}`, {
             headers: {
                 Accept: 'application/json',
@@ -971,14 +703,6 @@ function getFirstPromoTag(pkg: any) {
     return null;
 }
 
-// function scrollRow(rowRef: any, dir: number) {
-//     const el: HTMLElement | null = rowRef?.value ?? rowRef ?? null;
-//     if (!el) return;
-//     const card = el.querySelector('.w-64') as HTMLElement | null;
-//     const amount = (card?.offsetWidth || 280) + 16; // width + gap
-//     el.scrollBy({ left: amount * dir, behavior: 'smooth' });
-// }
-
 // Like functionality
 async function toggleLike(packageId: number, event: Event) {
     event.preventDefault();
@@ -988,9 +712,6 @@ async function toggleLike(packageId: number, event: Event) {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        // Redirect to login or show login modal
-        // alert('Please login to like packages');
-        // return;
         window.location.href = '/login';
     }
 
@@ -1095,25 +816,6 @@ async function fetchWinterPackages() {
     }
 }
 
-// Fallback icon for missing SVGs (white icon)
-// const fallbackIcon = '/images/More.svg';
-
-// function getCategoryIcon(icon: string) {
-//     return icon || fallbackIcon;
-// }
-
-// CWC and Pili Grove banner images
-// const cwcImages = ['/images/banners/CWC 1.png', '/images/banners/CWC 2.png', '/images/banners/CWC 3.png', '/images/banners/CWC 4.png'];
-// const piliGroveImages = [
-//     '/images/banners/Pili Grove 1.png',
-//     '/images/banners/Pili Grove 2.png',
-//     '/images/banners/Pili Grove 3.png',
-//     '/images/banners/Pili Grove 4.png',
-//     '/images/banners/Pili Grove 5.png',
-//     '/images/banners/Pili Grove 6.png',
-//     '/images/banners/Pili Grove 7.png',
-// ];
-
 // Banner images
 const bannerImages = [
     '/images/banners/1.jpg',
@@ -1130,10 +832,7 @@ const bannerImages = [
     '/images/banners/12.jpg',
 ];
 
-// const cwcIndex = ref(0);
-// const piliGroveIndex = ref(0);
-// let cwcInterval: any = null;
-// let piliGroveInterval: any = null;
+
 const bannerIndex = ref(0);
 const isZoomed = ref(false);
 let bannerInterval: any = null;
@@ -1169,13 +868,6 @@ onMounted(async () => {
 
 
 onMounted(() => {
-    // cwcInterval = setInterval(() => {
-    //     cwcIndex.value = (cwcIndex.value + 1) % cwcImages.length;
-    // }, 6000); // 6 seconds
-    // piliGroveInterval = setInterval(() => {
-    //     piliGroveIndex.value = (piliGroveIndex.value + 1) % piliGroveImages.length;
-    // }, 7000); // 7 seconds
-
     bannerInterval = setInterval(() => {
         if (bannerIndex.value === bannerImages.length - 1) {
             // last → first should play reverse animation
@@ -1187,8 +879,6 @@ onMounted(() => {
     // Zoom effect interval
 });
 onUnmounted(() => {
-    // clearInterval(cwcInterval);
-    // clearInterval(piliGroveInterval);
     clearInterval(bannerInterval);
 });
 

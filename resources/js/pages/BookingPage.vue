@@ -29,7 +29,7 @@
                     <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Package Selection</h1>
 
                     <!-- Package Image/Name and Booking Details Row -->
-                    <div class="mb-4 grid grid-cols-1 gap-4 md:mb-6 md:gap-6 lg:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-4 md:mb-4 md:gap-6 lg:grid-cols-2">
                         <!-- Left Column: Package Image and Name -->
                         <div class="h-full overflow-hidden rounded-lg border-gray-200 bg-white md:rounded-xl">
                             <img
@@ -39,16 +39,9 @@
                                 @error="onImageError"
                             />
                             <div class="p-4 md:p-6">
-                                <h3 class="text-lg mb-1 font-medium text-gray-900 md:text-lg">
-                                    {{ packageData?.title || 'Nalalata falls day tour package' }}
+                                <h3 class="text-lg font-medium text-gray-900 md:text-2xl">
+                                    <strong>{{ packageData?.title || 'Nalalata falls day tour package' }}</strong>
                                 </h3>
-                                <div class="mb-2 flex items-center gap-1 text-xs text-slate-700">
-                                    <div v-if="!isAccommodation" class="flex gap-2">
-                                        <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
-                                        <!-- <span class="line-clamp-1">{{ packageData.location || packageData.address || packageData.destination_name || '' }}</span> -->
-                                    </div>
-                                </div>
-
                             </div>
                             
                         </div>

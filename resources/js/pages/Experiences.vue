@@ -78,11 +78,6 @@
                                         {{ item.title || item.name }}
                                     </div>
                                 </div>
-                                <!-- <div
-                                    class="flex flex-1 cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-100 transition hover:bg-gray-200"
-                                >
-                                    <span class="text-xs font-semibold text-gray-600 md:text-sm">See more</span>
-                                </div> -->
                             </div>
                         </Link>
                     </div>

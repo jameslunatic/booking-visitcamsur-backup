@@ -36,23 +36,6 @@
                                 />
                             </div>
                         </div>
-
-                        <!-- Prev Button -->
-                        <!-- <button
-                        @click="currentIndex < pkg.images.length && currentIndex > 0 ? currentIndex-- : currentIndex = pkg.images.length-1"
-                        class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
-                        >
-                        ‹
-                        </button> -->
-
-                        <!-- Next Button -->
-                        <!-- <button
-                        @click="pkg.images.length > 0 && currentIndex < pkg.images.length-1 ? currentIndex++ : currentIndex = 0"
-                        class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
-                        >
-                        ›
-                        </button> -->
-
                         <!-- Indicators -->
                         <div class="absolute bottom-2 flex w-full justify-center space-x-2">
                             <span
@@ -104,18 +87,6 @@
                         <HeartIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" :class="{ 'filter-red': isLiked(pkg.id) }" />
                         <span class="text-xs md:text-sm">{{ pkg.likes_count ?? 0 }}</span>
                     </div>
-                    <!--<div class="flex items-center gap-1">
-                        <CommentIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">{{ pkg.comments_count ?? 0 }}</span>
-                    </div>
-                    <div
-                        class="flex items-center gap-1 cursor-pointer hover:scale-110 transition-transform"
-                        @click="incrementShare(pkg.id, $event)"
-                        :class="{ 'opacity-50': sharingPackages.has(pkg.id) }"
-                    >
-                        <ShareIcon class="h-4 w-4 shrink-0 md:h-5 md:w-5" />
-                        <span class="text-xs md:text-sm">{{ pkg.share_count ?? 0 }}</span>
-                    </div> -->
                 </div>
                 <!-- Image Gallery -->
                 <div>
@@ -483,8 +454,6 @@ const fetchUser = async () => {
 };
 
 // Accordion state and items
-// const openAccordion = ref<number | null>(null);
-// const accordionItems = [ ...old items... ];
 const accordionItems = [
     {
         title: 'Terms and Conditions',
@@ -592,8 +561,6 @@ async function toggleLike(packageId: number, event: Event) {
     const token = localStorage.getItem('token');
     if (!token) {
         // Redirect to login or show login modal
-        // alert('Please login to like packages');
-        // return;
         window.location.href = '/login';
     }
 
