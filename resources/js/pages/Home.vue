@@ -14,7 +14,7 @@
         <Head title="Visit CamSur" />
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <CategoryIcons />
+        <!-- <CategoryIcons /> -->
         <!-- Hero Banner -->
         <section class="container font-sans mx-auto max-w-6xl px-4 md:mt-3">
             <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
