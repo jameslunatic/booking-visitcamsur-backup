@@ -88,7 +88,7 @@
             </div>
         </section>
         <!-- Feature Cards -->
-        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10 z-10">
             <SectionCard title="Winter Package" subtitle="Forget the Frost; find your fire in CamSur" link-href="/winter-packages">
                  <div class="mx-auto max-w-6xl">
                     <Card class="relative h-125 w-full rounded-xl overflow-hidden">
