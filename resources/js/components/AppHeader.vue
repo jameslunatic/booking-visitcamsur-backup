@@ -200,7 +200,7 @@ onUnmounted(() => {
                     <img
                         :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
                         alt="Visit CamSur Logo"
-                        class="relative z-10 h-10 w-auto cursor-pointer transition-all duration-300 md:h-14"
+                        class="relative hidden md:flex z-10 h-10 w-auto cursor-pointer transition-all duration-300 md:h-14"
                     />
                 </a>
 
@@ -228,19 +228,26 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Search Icon (mobile / tablet) -->
-                    <!-- <button
-                        @click="handleSearch"
-                        class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 focus:ring-2 focus:ring-blue-400 focus:outline-none lg:flex"
-                    >
-                        <svg class="h-5 w-5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
-                            />
-                        </svg>
-                    </button> -->
-
+                    <div class="relative flex md:hidden w-60 border-gray-200 bg-gray-100 rounded-full">
+                    <button @click="handleSearch" class="absolute top-1/2 left-3 flex h-6 w-6 -translate-y-1/2 items-center justify-center">
+                            <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                                />
+                            </svg>
+                        </button>
+                        <input
+                            v-model="searchQuery"
+                            @keyup.enter="handleSearch"
+                            @keydown="handleSearchKeydown"
+                            type="text"
+                            placeholder="Nalalata Falls?"
+                            class="w-full rounded-full border py-1.5 pr-4 pl-10 text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                        />
+                    
+                    </div>
                     <!-- Suggestions Dropdown -->
                     <div
                         v-if="suggestions.length && searchQuery"

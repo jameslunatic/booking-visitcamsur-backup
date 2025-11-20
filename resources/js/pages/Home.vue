@@ -5,8 +5,10 @@
     >
         <!-- Background Image Overlay -->
         <div
-            class="pointer-events-none absolute top-0 left-0 w-full h-66 bg-cover bg-center bg-no-repeat opacity-70  md:opacity-30"
-            style="background-image: url('/images/bgg.png')"
+            class="pointer-events-none absolute top-0 left-0 w-full h-250 bg-cover bg-center bg-no-repeat opacity-70  md:opacity-70"
+            style="background-image: url('/images/bgg.png');
+                   /* background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%) */
+            "
         ></div>
 
         <Head title="Visit CamSur" />
