@@ -12,7 +12,7 @@ const categories = [
     // { label: 'Islands', icon: '/images/Islands.svg', bg: 'bg-blue-400', slug: 'islands' },
     // { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400', slug: 'beaches' }, // typo in file, use Beches.svg
     { label: 'Pili Grove', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'more' },
-    { label: 'CWC', icon: '/images/Home Assets/CWC SVG.svg', bg: 'bg-[#fadc3f]', slug: 'hotspring' },
+    { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'hotspring' },
     { label: 'Villa Del Rey', icon: 'images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'mountains' },
 ];
 
@@ -38,7 +38,6 @@ function getCategoryIcon(icon: string) {
                             :src="getCategoryIcon(cat.icon)"
                             :alt="cat.label"
                             class="h-10 w-auto items-center justify-center md:h-14"
-                            style="filter: brightness(0) invert(1)"
                             @error="
                                 (event) => {
                                     const t = event.target as HTMLImageElement;

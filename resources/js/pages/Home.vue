@@ -4,7 +4,7 @@
     >
         <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
         <!-- Hero -->
-        <div class="relative max-w-full overflow-hidden h-screen -mt-220 md:-mt-32 lg:-mt-22">
+        <div class="relative max-w-full overflow-hidden h-screen -mt-230 md:-mt-32 lg:-mt-22">
             <Transition name="fade">
             <img
                 :key="bannerIndex"
@@ -23,9 +23,9 @@
                 <img 
                 src="/images/logo_white.png" 
                 alt="Camsur Logo"  
-                class="absolute left-1/2 -translate-x-1/2 mt-10 h-24 md:h-32 lg:h-72 w-auto"
+                class="absolute left-1/2 -translate-x-1/2 mt-10 h-24 md:h-32 lg:h-100 w-auto"
                 />
-                <div class="absolute inset-0 z-10 flex flex-col items-center justify-center mt-40 px-4 text-center">
+                <div class="absolute inset-0 z-10 flex flex-col items-center justify-center mt-80 px-4 text-center">
                     <div class="flex flex-col gap-6">
                     <i class="mb-4 text-3xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
                     <div class="relative hidden w-auto mx-30 items-center justify-center lg:block md:flex">
@@ -53,12 +53,12 @@
                     </div>
                 </div>
             
-                <div class="absolute inset-x-0 top-[800px] z-0 h-[160px] overflow-hidden">
-                    <img src="/images/Home Assets/line.svg" alt="Waves" class="h-full w-full object-cover" />
+                <div class="absolute inset-x-0 top-[730px] z-0 h-[240px] overflow-hidden">
+                    <img src="/images/Home Assets/line-2.svg" alt="Waves" class="h-full w-full object-cover" />
                 </div>
             </div>
         </div>
-        <section class="relative mt-20 mb-6 z-10">
+        <section class="relative mt-10 mb-6 z-10">
            <CategoryIcons />
         </section>
 
