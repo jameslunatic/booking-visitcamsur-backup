@@ -85,19 +85,18 @@
 /* Global fixed background used across the site. Placed behind app content.
        This uses two layered backgrounds: a gradient (on top) and a PNG underneath.
        The gradient is fixed so it doesn't move when page content scrolls. */
-.global-bg {
+/* .global-bg {
     position: fixed;
-    inset: 0; /* top:0; right:0; bottom:0; left:0; */
-    z-index: -10; /* sit behind app content but above the root background */
-    /* layered backgrounds: gradient on top, PNG underneath */
+    inset: 0; 
+    z-index: -10; 
     background-image: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%), url('/images/bgg.png');
     background-repeat: no-repeat, no-repeat;
     background-position:
         center top,
         center top;
     background-size: cover, cover;
-    pointer-events: none; /* allow clicks through */
-}
+    pointer-events: none; 
+} */
 
 /* Ensure page content stacks above the fixed background */
 body {
@@ -123,6 +122,14 @@ body {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-transparency: reduce) {

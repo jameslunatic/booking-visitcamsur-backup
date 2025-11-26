@@ -1,0 +1,9 @@
+diff a/resources/js/components/CategoryIcons.vue b/resources/js/components/CategoryIcons.vue	(rejected hunks)
+@@ -34,7 +34,6 @@
+             <div class="flex gap-3 justify-center md:gap-6 overflow-x-auto scrollbar-hide md:pb-0">
+                 <div v-for="cat in categories" :key="cat.label"  class="flex w-full max-w-[60px] md:min-w-[70px] md:max-w-[260px] flex-col items-center justify-center flex-shrink-0">
+                     <div :class="['flex h-12 w-12 md:h-12 md:w-65 items-center justify-center md:justify-normal rounded-full md:rounded-2xl', cat.bg]">
+-                        <Link :href="route('categories.show', { slug: cat.slug })" preserve-scroll preserve-state>
+                         <Link href="#" preserve-scroll preserve-state>
+                         <img
+                             :src="getCategoryIcon(cat.icon)"

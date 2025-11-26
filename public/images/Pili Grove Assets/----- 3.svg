@@ -1,0 +1,19 @@
+<svg id="_-----_3" data-name="----- 3" xmlns="http://www.w3.org/2000/svg" width="946" height="392" viewBox="0 0 946 392">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #67bb65;
+      }
+
+      .cls-1, .cls-2 {
+        fill-rule: evenodd;
+      }
+
+      .cls-2 {
+        fill: #b2db5f;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M710,4682.88s228.383-33.6,265-61.98c9.006-6.98,215-311.9,215-311.9s-206.277,404.44-692,357.88" transform="translate(0 -4309)"/>
+  <path id="_._._._._." data-name=". . . . ." class="cls-2" d="M-46,4636.89s395.994,124.1,868,26.99c8.067-1.66-667.225,77.92-944-244.92" transform="translate(0 -4309)"/>
+</svg>
