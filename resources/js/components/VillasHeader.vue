@@ -1,0 +1,285 @@
+<script setup lang="ts">
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useCart } from '@/composables/useCart';
+import { Link, usePage } from '@inertiajs/vue3';
+import axios from 'axios';
+import { onMounted, onUnmounted, ref } from 'vue';
+
+const page = usePage();
+
+// Cart functionality
+const { getCartItemCount, getCartItems, getCartTotal, removeFromCart } = useCart();
+const cartItemCount = getCartItemCount;
+const cartItems = getCartItems;
+const cartTotal = getCartTotal;
+const showCartPreview = ref(false);
+const isScrolled = ref(false);
+
+const isMobileMenuOpen = ref(false);
+
+const props = defineProps<{
+    user: any;
+    // Note: Removed 'packages' and 'isLoading' props as they were only used for search/loading state which is being removed.
+}>();
+
+console.log(props.user);
+
+const logout = async () => {
+    try {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        delete axios.defaults.headers.common['Authorization'];
+
+        console.log('Deleted token and user');
+        // window.location.href = '/login'; // OLD: redirecting to login
+        window.location.href = '/'; // NEW: redirecting to home
+    } catch {
+        console.log('Logout failed');
+    }
+};
+
+function toggleMobileMenu() {
+    isMobileMenuOpen.value = !isMobileMenuOpen.value;
+}
+
+// Handle mouse leave with delay to allow moving to popup
+let mouseLeaveTimeout: NodeJS.Timeout | null = null;
+
+function handleMouseLeave() {
+    // Clear any existing timeout
+    if (mouseLeaveTimeout) {
+        clearTimeout(mouseLeaveTimeout);
+    }
+
+    // Add a small delay to allow mouse to move to popup
+    mouseLeaveTimeout = setTimeout(() => {
+        showCartPreview.value = false;
+    }, 150);
+}
+
+function handleMouseEnter() {
+    // Clear any pending hide timeout when mouse enters
+    if (mouseLeaveTimeout) {
+        clearTimeout(mouseLeaveTimeout);
+        mouseLeaveTimeout = null;
+    }
+    showCartPreview.value = true;
+}
+
+// Remove item from cart
+function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
+    removeFromCart(itemId, date, cartItemId);
+}
+
+// Handle scroll for header transparency
+function handleScroll() {
+    isScrolled.value = window.scrollY > 50;
+}
+
+onMounted(() => {
+    window.addEventListener('scroll', handleScroll);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('scroll', handleScroll);
+});
+</script>
+
+<template>
+
+    <header
+        :style="{ backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
+        class="sticky top-0 z-30 transition-all duration-300"
+        :class="isScrolled ? 'shadow-sm' : ''"
+    >
+        <div class="container mx-auto flex max-w-6xl items-center px-4 py-4">
+            <div class="flex items-center gap-4">
+                <a href="https://visitcamsur.com">
+                    <img
+                        :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_black.png'"
+                        alt="Visit CamSur Logo"
+                        class="relative z-10 h-10 w-auto cursor-pointer transition-all duration-300 md:h-14"
+                    />
+                </a>
+                </div>
+
+            <nav class="ml-auto flex items-center gap-6 font-medium text-black">
+                <div class="hidden items-center gap-6 lg:flex">
+                    <Link :href="route('tour-package')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
+                        Tour Packages
+                    </Link>
+                    <Link :href="route('accomodations')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
+                        Accommodation Packages
+                    </Link>
+                    <Link :href="route('experiences')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
+                        Experiences
+                    </Link>
+                </div>
+
+                <div v-if="props.user" class="hidden items-center gap-4 lg:flex">
+                    <DropdownMenu>
+                        <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-blue-100">
+                            <span class="text-sm font-medium text-[#2eb9f2]">
+                                {{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}
+                            </span>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent class="mt-2 w-56">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</div>
+                                <div class="text-xs text-slate-500">{{ props.user.email || 'user@example.com' }}</div>
+                            </div>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
+                                <Link :href="route('home')" class="px-3 py-2 text-sm">Home</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
+                                <Link :href="route('profile.edit')" class="px-3 py-2 text-sm">Profile</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
+                                <Link :href="route('my-bookings')" class="px-3 py-2 text-sm">My Bookings</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem as-child>
+                                <button @click="logout" class="w-full px-3 py-2 text-left text-sm text-red-600">Logout</button>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+
+                <div v-else class="hidden items-center gap-4 lg:flex">
+                    <a href="/register" class="hover:text-slate-700">Sign Up</a>
+                    <a href="/login" class="hover:text-slate-700">Login</a>
+                </div>
+
+                <div class="relative flex h-10 w-10 items-center justify-center"
+                @mouseenter="handleMouseEnter"
+                @mouseleave="handleMouseLeave">
+                    <a :href="route('trip-cart')" class="relative">
+                        <img src="/images/Cart.svg" alt="Cart" class="h-7 w-7" />
+                        <span
+                            v-if="cartItemCount > 0"
+                            class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white"
+                        >
+                            {{ cartItemCount > 99 ? '99+' : cartItemCount }}
+                        </span>
+                    </a>
+
+                    <div
+                        v-if="showCartPreview"
+                        @mouseenter="handleMouseEnter"
+                        @mouseleave="handleMouseLeave"
+                        class="absolute right-0 top-full z-40 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg"
+                    >
+                        <div class="p-4">
+                            <div class="mb-3 flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-slate-900">Shopping Cart</h3>
+                                <span class="text-sm text-slate-500">{{ cartItemCount }} item{{ cartItemCount !== 1 ? 's' : '' }}</span>
+                            </div>
+
+                            <div v-if="cartItems.length > 0" class="max-h-64 space-y-3 overflow-y-auto">
+                                <div
+                                    v-for="item in cartItems"
+                                    :key="`${item.id}-${item.date || 'default'}`"
+                                    class="flex items-center gap-3 border-b border-gray-100 pb-3 last:border-b-0"
+                                >
+                                    <img
+                                        :src="item.image || '/images/placeholder.jpg'"
+                                        :alt="item.title"
+                                        class="h-12 w-12 rounded-lg object-cover"
+                                    />
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="text-sm font-medium text-slate-900 truncate">{{ item.title }}</h4>
+                                        <p v-if="item.date" class="text-xs text-slate-500">{{ item.date }}</p>
+                                        <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
+                                    </div>
+                                    <button
+                                        @click="removeCartItem(item.id, item.date, item.cartItemId)"
+                                        class="text-red-500 hover:text-red-700"
+                                    >
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div v-else class="py-8 text-center">
+                                <img src="/images/Cart.svg" alt="Empty Cart" class="mx-auto h-12 w-12 text-slate-300" />
+                                <p class="mt-2 text-sm text-slate-500">Your cart is empty</p>
+                            </div>
+
+                            <div v-if="cartItems.length > 0" class="mt-4 border-t border-gray-200 pt-4">
+                                <div class="mb-3 flex items-center justify-between">
+                                    <span class="text-lg font-semibold text-slate-900">Total:</span>
+                                    <span class="text-lg font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
+                                </div>
+                                <a
+                                    :href="route('trip-cart')"
+                                    class="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+                                >
+                                    View Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button @click="toggleMobileMenu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden">
+                    <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </nav>
+        </div>
+
+        <div v-if="isMobileMenuOpen" class="border-t border-gray-200 bg-white lg:hidden">
+            <nav class="p-4">
+                <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Home</Link>
+                <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link>
+                <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Tour Packages</Link>
+                <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Accommodation Packages</Link>
+
+                <div v-if="props.user" class="space-y-2">
+                    <div class="flex items-center gap-3 border-b border-gray-100 py-2">
+                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
+                            <span class="text-sm font-medium text-blue-600">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium">{{ props.user.first_name || 'User' }}</div>
+                            <div class="text-xs text-gray-500">{{ props.user.email || 'user@example.com' }}</div>
+                        </div>
+                    </div>
+                    <Link :href="route('profile.edit')" class="flex items-center gap-2 py-2 text-slate-700 transition-colors hover:text-blue-600">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                            />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Profile
+                    </Link>
+                    <button @click="logout" class="flex w-full items-center gap-2 py-2 text-left text-red-600 transition-colors hover:text-red-700">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                            />
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+
+                <div v-else class="space-y-0">
+                    <Link :href="route('register')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Sign Up</Link>
+                    <Link :href="route('login')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Login</Link>
+                </div>
+            </nav>
+        </div>
+    </header>
+</template>
