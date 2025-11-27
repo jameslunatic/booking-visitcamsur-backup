@@ -10,7 +10,7 @@ import Hotels from './Categories/Hotels.vue';
 import Hotspring from './Categories/Hotspring.vue';
 import Islands from './Categories/Islands.vue';
 import Lake from './Categories/Lake.vue';
-import More from './Categories/More.vue';
+import PiliGrove from './Categories/PiliGrove.vue';
 import Mountains from './Categories/Mountains.vue';
 import TourPackages from './Categories/TourPackages_old.vue';
 import Waterfalls from './Categories/Waterfalls.vue';
@@ -44,7 +44,7 @@ const slugMap: Record<string, string> = {
     waterfalls: 'Waterfalls',
     mountains: 'Mountains',
     hotspring: 'Hot Spring',
-    more: 'More',
+    'pili-grove': 'Pili Grove',
 };
 
 const wtdBreadcrumbs = [
@@ -108,7 +108,7 @@ const fetchUser = async () => {
         ></div>
 
         <!-- <CategoryIcons /> -->
-        <div
+        <!-- <div
             v-if="
                 props.slug === 'foods' ||
                 props.slug === 'lake' ||
@@ -121,7 +121,7 @@ const fetchUser = async () => {
             class="container mx-auto max-w-6xl"
         >
             <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mt-5 ml-4 flex min-w-screen" />
-        </div>
+        </div> -->
         <div v-else-if="props.slug === 'what-to-do'" class="container mx-auto max-w-6xl">
             <Breadcrumbs :breadcrumbs="wtdBreadcrumbs" class="mt-5 ml-4 flex min-w-screen" />
         </div>
@@ -151,8 +151,8 @@ const fetchUser = async () => {
                                         ? Mountains
                                         : props.slug === 'hotspring'
                                           ? Hotspring
-                                          : props.slug === 'more'
-                                            ? More
+                                          : props.slug === 'pili-grove'
+                                            ? PiliGrove
                                             : null
             "
             :category-data="categoryData"
