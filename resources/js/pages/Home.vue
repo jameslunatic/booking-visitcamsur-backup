@@ -690,6 +690,29 @@ const likingPackages = ref<Set<number>>(new Set());
 
 // Share functionality state (removed unused sharingPackages ref)
 
+// disable responsive
+document.addEventListener('wheel', (e) => {
+  if (e.ctrlKey) {
+    e.preventDefault();
+  }
+}, { passive: false });
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) &&
+      (e.key === '+' || e.key === '-' || e.key === '=')) {
+    e.preventDefault();
+  }
+});
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.onkeydown = (e) => {
+  if (e.key === "F12" || 
+      (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) ||
+      (e.ctrlKey && e.key === "U")) {
+    e.preventDefault();
+    return false;
+  }
+};
+
 // Winter packages state
 const winterPackages = ref<any[]>([]);
 const loadingWinterPackages = ref<boolean>(false);
