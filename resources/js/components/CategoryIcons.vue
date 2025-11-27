@@ -11,9 +11,9 @@ const categories = [
     // { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600', slug: 'lake' },
     // { label: 'Islands', icon: '/images/Islands.svg', bg: 'bg-blue-400', slug: 'islands' },
     // { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400', slug: 'beaches' }, // typo in file, use Beches.svg
-    { label: 'Pili Grove', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'more' },
-    { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'hotspring' },
-    { label: 'Villa Del Rey', icon: 'images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'mountains' },
+    { label: 'Pili Grove', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
+    { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
+    { label: 'Villa Del Rey', icon: 'images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
 ];
 
 categories.forEach(cat => {

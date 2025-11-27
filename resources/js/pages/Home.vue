@@ -258,7 +258,7 @@
                                     </div>
                                     <div class="mt-auto flex items-center justify-between">
                                         <div class="flex flex-col leading-tight">
-                                            <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
+                                            <span class="text-base font-extrabold md:text-lg">{{
                                                 formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
                                             }}</span>
                                             <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
@@ -390,7 +390,7 @@
                                     <span class="text-gray-400">|</span>
                                     <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                                 </div>
-                                <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
+                                <div class="mt-auto text-base font-bold md:text-lg">
                                     from ₱ {{ pkg.price.toLocaleString() }}
                                     <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                 </div>
@@ -450,7 +450,6 @@
                                 <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
 
                                 <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
-                                    <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
                                     <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
                                 </div>
                                 <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
@@ -459,8 +458,8 @@
                                 </div>
                                 <div class="mt-auto flex items-center justify-between">
                                     <div class="flex flex-col leading-tight">
-                                        <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
-                                            formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
+                                        <span class="text-base font-extrabold  md:text-lg">{{
+                                            pkg.price_display
                                         }}</span>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                     </div>

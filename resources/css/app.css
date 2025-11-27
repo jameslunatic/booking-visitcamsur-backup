@@ -98,6 +98,20 @@
     pointer-events: none; 
 } */
 
+@font-face {
+    font-family: 'potatoLite';
+    src: url('fonts/Potato Lite.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MyFont';
+    src: url('/fonts/MyFont-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+}
+
 /* Ensure page content stacks above the fixed background */
 body {
     position: relative;
@@ -113,6 +127,16 @@ body {
         --font-sans:
             'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     }
+}
+
+@font-face {
+    font-family: 'Potato Lite';
+    src: url('../fonts/Potato Lite.ttf') ;
+}
+
+.font-potato {
+    font-family: 'Potato Lite';
+
 }
 
 /* Translucent, modern footer styles */
@@ -391,4 +415,3 @@ input[type='date'].custom-placeholder {
 *:focus {
     outline-offset: 2px;
 }
-

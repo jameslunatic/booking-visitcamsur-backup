@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <footer class="app-footer mt-8 md:mt-10">
+    <footer class="app-footer">
         <div class="container bg-[#4b8dea] mx-auto max-w-full px-4">
             <div class="mb-6 border-t border-gray-200/40 pt-4 text-left text-xs text-white md:mb-8"></div>
             <div class="flex flex-col items-center gap-8 md:flex-row justify-center md:gap-12 lg:gap-36">
