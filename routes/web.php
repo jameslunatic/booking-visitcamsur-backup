@@ -165,3 +165,8 @@ Route::get('/my-bookings/{reference}', function (string $reference) {
 Route::get('/villas', function () {
     return Inertia::render('Villas/Villas');
 })->name('villas');
+
+Route::get('/cwc', function () {
+    return Inertia::render('CWC');
+})->name('cwc');
+
