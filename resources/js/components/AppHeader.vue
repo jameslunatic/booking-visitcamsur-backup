@@ -193,9 +193,9 @@ onUnmounted(() => {
         :style="{ backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
         :class="isScrolled ? 'shadow-sm' : ''"
     >
-        <div class="container mx-auto flex max-w-6xl items-center px-4 py-4">
+        <div class="container mx-auto flex max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
-            <button @click="toggleMobileMenu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-5">
+            <button @click="toggleMobileMenu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-2">
                 <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -207,7 +207,7 @@ onUnmounted(() => {
                     <img
                         :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
                         alt="Visit CamSur Logo"
-                        class="relative z-10 h-8 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer transition-all duration-300"
+                        class="relative z-10 h-10 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer transition-all duration-300"
                     />
                 </a>
 
