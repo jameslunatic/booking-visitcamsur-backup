@@ -67,17 +67,19 @@ const zeachImages = [
                 src="images/Pili Grove Assets/PILI BG.png"
                 :alt="categoryData?.name || ''"
                 class="absolute z-10 inset-0 w-screen h-full object-cover"
+                loading="lazy"
             />
             <img
                 src="images/Pili Grove Assets/logo.png"
                 :alt="categoryData?.name || ''"
                 class="absolute z-10 inset-0 w-auto h-lg self-center place-self-center object-cover"
+                loading="lazy"
             />
         </div>
 
 
         <div class="relative max-w-full overflow-hidden h-screen md:-mt-16">
-            <img src="/images/Pili Grove Assets/PILI BG 2.png" alt="Waves" class="absolute h-screen w-full object-cover object-bottom" />
+            <img src="/images/Pili Grove Assets/PILI BG 2.png" alt="Waves" class="absolute h-screen w-full object-cover object-bottom" loading="lazy" />
             <div class="flex flex-col w-full items-center gap-6">
                     <div class="relative w-auto text-center items-center justify-center mt-60 lg:block text-white">
                         <p class="text-7xl font-potato">THE NEWEST GOLF COURSE SOUTH OF LUZON</p>
@@ -94,7 +96,7 @@ const zeachImages = [
         <div class="relative mx-auto max-w-8xl -mt-75 z-20">
             <div class="flex flex-wrap gap-3 justify-center px-4">
                 <div v-for="(image, index) in piliGroveImages" :key="index" class=" rounded-lg overflow-hidden">
-                    <img :src="image" alt="Pili Grove Image" class="w-[200px] h-full object-cover" />
+                    <img :src="image" alt="Pili Grove Image" class="w-[200px] h-full object-cover" loading="lazy"/>
                 </div> 
             </div>
             <div class="flex justify-center mt-6 mb-30 text-green-600 hover:text-green-800 cursor-pointer gap-6">
@@ -112,7 +114,7 @@ const zeachImages = [
         <div class="relative flex max-w-full overflow-hidden h-screen z-30 md:-mt-40">
             <!-- Golf -->
             <div class="absolute z-20 left-0 h-screen w-1/2 object-cover overflow-hidden">
-                <img src="/images/Pili Grove Assets/bgg.png" alt="" class="" />
+                <img src="/images/Pili Grove Assets/bgg.png" alt="" class="" loading="lazy"/>
                 <section class="absolute left-35 top-0 h-full w-full">
                     <div class="flex flex-col text-white gap-6 text-xl justify-center items-center h-full">
                         <div>
@@ -158,10 +160,10 @@ const zeachImages = [
 
                             <div class="flex gap-2">
                                 <div>
-                                    <img src="/images/Pili Grove Assets/c.png" alt="" class="inline h-auto w-[190px]"/>
+                                    <img src="/images/Pili Grove Assets/c.png" alt="" class="inline h-auto w-[190px]" loading="lazy"/>
                                 </div>
                                 <div>
-                                    <img src="/images/Pili Grove Assets/d.png" alt="" class="inline h-auto w-[190px]"/>
+                                    <img src="/images/Pili Grove Assets/d.png" alt="" class="inline h-auto w-[190px]" loading="lazy"/>
                                 </div>
                                 <div class="ml-3 flex flex-col gap-3 text-center">
                                     <div class="flex flex-col py-3 bg-[#004735] text-lg rounded-2xl">
@@ -195,18 +197,18 @@ const zeachImages = [
 
             <!-- Driving -->
             <div class="absolute right-0 h-screen w-1/2 object-cover overflow-hidden ">
-                <img src="/images/Pili Grove Assets/bgg.png" alt="" class="rotate-y-180" />
+                <img src="/images/Pili Grove Assets/bgg.png" alt="" class="rotate-y-180" loading="lazy" />
                 <section class="absolute top-37 ml-3 h-full w-full">
                     <div class="flex flex-col text-white text-xl h-full">
                         <div>
                             <div class="p-2 flex gap-3 w-[200px] text-white text-sm font-semibold bg-executive-golf-radial items-center justify-center rounded-full mb-4">
-                                <img src="images/Pili Grove Assets/22.png" class="w-auto h-[30px]"/>
+                                <img src="images/Pili Grove Assets/22.png" class="w-auto h-[30px]" loading="lazy"/>
                                 <p>DRIVING RANGE</p>
                                 
                             </div>
                             <div class="flex gap-2">
                                 <div>
-                                    <img src="/images/Pili Grove Assets/e.png" alt="" class="inline h-auto w-[400px]"/>
+                                    <img src="/images/Pili Grove Assets/e.png" alt="" class="inline h-auto w-[400px]" loading="lazy"/>
                                 </div>
                                 <div class="ml-3 flex flex-col gap-5 text-center">
                                     <div>
@@ -243,20 +245,20 @@ const zeachImages = [
                     </div>
                 </section>
             </div>
-            <img src="/images/Pili Grove Assets/PILI ZEACH LINE.png" alt="" class="absolute w-full bottom-0 z-0 h-auto" />
+            <img src="/images/Pili Grove Assets/PILI ZEACH LINE.png" alt="" class="absolute w-full bottom-0 z-0 h-auto" loading="lazy"/>
         </div>
         
         <div class="relative max-w-full overflow-hidden h-[800px] -mt-10 bg-black">
             <div class="flex">
                 <section class="absolute">
-                    <img src="/images/Pili Grove Assets/bggg.png" alt="Waves" class="w-auto top-30" />
-                    <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute w-auto top-30 left-120" />
+                    <img src="/images/Pili Grove Assets/bggg.png" alt="Waves" class="w-auto top-30" loading="lazy"/>
+                    <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute w-auto top-30 left-120" loading="lazy"/>
                 </section>
                 <section>
-                    <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="absolute right-0 h-full w-1/2" />
+                    <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="absolute right-0 h-full w-1/2" loading="lazy"/>
                     <section class="absolute grid grid-cols-3 top-40 right-35 space-x-2 space-y-2">
                         <div v-for="image in zeachImages" class="" >
-                            <img :src=image class="w-[200px] h-auto"/>
+                            <img :src=image class="w-[200px] h-auto" loading="lazy"/>
                         </div>
                     </section>
                     <div class="absolute text-center right-50 bottom-[90px] ">
