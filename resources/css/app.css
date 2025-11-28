@@ -15,7 +15,7 @@
 
     --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --font-a4speed: 'A4Speed', sans-serif;
+    --font-a4speed: A4Speed, sans-serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -389,6 +389,7 @@ input[type='date'].custom-placeholder {
 @font-face {
     font-family: 'A4Speed';
     src: url('/images/CWC Assets/A4SPEED-Bold.ttf') format('truetype');
-    font-weight: 700;
+    font-weight: bold;
     font-style: normal;
-  }
+    font-display: swap;
+}

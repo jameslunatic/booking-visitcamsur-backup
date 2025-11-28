@@ -1,0 +1,81 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+</script>
+
+<template>
+    <footer class="bg-[#338cea] pt-6 md:pt-12 lg:pt-16">
+        <div class="flex flex-col lg:flex-row items-center justify-center px-4 gap-6 md:gap-8 lg:gap-24">
+            <img src="/images/logo_yellow.png" alt="Visit CamSur Logo" class="h-auto w-auto max-w-32 md:max-w-36 lg:max-w-40 mb-4 lg:mb-0" />
+            <div class="flex flex-col sm:flex-row items-start justify-center px-2 sm:px-4 gap-6 md:gap-8 lg:gap-34">
+
+                <div class="flex flex-col gap-y-2 md:gap-y-3">
+                    <h2 class="text-lg md:text-xl lg:text-2xl font-semibold text-slate-100">About</h2>
+                    <Link :href="route('privacy')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">Privacy Policy</p></Link>
+                    <Link :href="route('terms')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">Terms of Use</p></Link>
+                </div>
+
+                <div class="flex flex-col gap-y-2 md:gap-y-3">
+                    <h2 class="text-lg md:text-xl lg:text-2xl font-semibold text-slate-100">Support</h2>
+                    <Link :href="route('help')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">Help Center</p></Link>
+                    <Link :href="route('contact')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">Contact Us</p></Link>
+                </div>
+
+                <div class="flex flex-col gap-y-2 md:gap-y-3">
+                    <h2 class="text-lg md:text-xl lg:text-2xl font-semibold text-slate-100">Social Media</h2>
+                    <div class="flex flex-row gap-x-2 md:gap-x-3">
+                        <a
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href="https://www.facebook.com/VisitCamsur/"
+                            aria-label="Facebook"
+                            class="transition-opacity hover:opacity-80"
+                        >
+                            <img src="/images/fbNew.svg" alt="Facebook" class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10" />
+                        </a>
+                        <a
+                            href="https://x.com/visitcamsur"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="X"
+                            class="transition-opacity hover:opacity-80"
+                        >
+                            <img src="/images/XNew.svg" alt="X" class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10" />
+                        </a>
+                        <a
+                            href="https://www.instagram.com/visitcamsur/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                            class="transition-opacity hover:opacity-80"
+                        >
+                            <img src="/images/instaNew.svg" alt="Instagram" class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10" />
+                        </a>
+                        <a
+                            href="https://www.youtube.com/@VisitCamSurPH"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="YouTube"
+                            class="transition-opacity hover:opacity-80"
+                        >
+                            <img src="/images/ytNew.svg" alt="YouTube" class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10" />
+                        </a>
+                        <a
+                            href="https://www.tiktok.com/@visitcamsurph"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Tiktok"
+                            class="transition-opacity hover:opacity-80"
+                        >
+                            <img src="/images/tiktokNew.svg" alt="Tiktok" class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-row items-center justify-center px-4 gap-24 border-t border-slate-100/20 py-4 md:py-6 max-w-5xl mx-auto mt-6 md:mt-8 lg:mt-10">
+            <p class="text-slate-100 text-xs md:text-sm text-center">© 2025 Visit CamSur. All rights reserved.</p>
+        </div>
+    </footer>
+</template>
+
+<script setup lang="ts"></script>
