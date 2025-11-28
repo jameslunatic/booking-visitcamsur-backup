@@ -2,6 +2,10 @@
 import { Head } from '@inertiajs/vue3'
 import VillasHeader from '../../components/VillasHeader.vue';
 import VillasFooter from '../../components/VillasFooter.vue';
+
+defineOptions({
+    name: 'VillaDelRey',
+});
 </script>
 
 <template>
