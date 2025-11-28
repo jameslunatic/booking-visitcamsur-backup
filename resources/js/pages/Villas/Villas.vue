@@ -2,6 +2,8 @@
 import { Head } from '@inertiajs/vue3'
 import VillasHeader from '../../components/VillasHeader.vue';
 import VillasFooter from '../../components/VillasFooter.vue';
+import AppFooter from '../../components/AppFooter.vue';
+import AppHeader from '../../components/AppHeader.vue';
 </script>
 
 <template>
@@ -11,38 +13,47 @@ import VillasFooter from '../../components/VillasFooter.vue';
 
         <!-- section 1 -->
         <section
-            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-[50%_0%] md:bg-[50%_5%] xl:bg-[50%_15%] overflow-hidden"
-            style="background-image: url('/images/Villas/bg1.png');"
+            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-[45%_0%] md:bg-[45%_5%] xl:bg-[45%_15%] overflow-hidden"
+            style="background-image: url('/images/Villas/Villa BG.png');"
         >
+            <div
+                class="absolute inset-x-0 top-0 h-1/3 z-20"
+                style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));"
+            ></div>
 
-            <VillasHeader/>
+            <AppHeader/>
 
-            <div class="relative z-10 flex flex-col items-center lg:pt-5">
+            <div class="relative z-10 flex flex-col items-center lg:pt-5 xl:pt-10 2xl:pr-6">
 
-                <!-- Logo -->
                 <img
                     src="/images/Villas/logo.png"
                     alt="Logo"
-                    class="w-24 h-24 lg:w-32 lg:h-32 xl:w-48 xl:h-48 2xl:w-64 2xl:h-64 object-contain"
+                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-72 xl:h-72 object-contain"
                 />
 
             </div>
         </section>
 
         <!-- section 2 -->
-        <section class="w-full relative overflow-hidden">
+        <section class="w-full relative">
+
+            <div
+                class="absolute inset-0 w-full h-[20vh] bg-cover bg-[50%_100%] z-50 pointer-events-none mt-[47vh] xl:mt-[63vh] 2xl:mt-[62vh]
+                    hidden md:block 2xl:bg-[length:100%_100%]"
+                style="background-image: url('/images/Villas/villa line.png');"
+            ></div>
 
             <!-- Two-column grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 overflow-hidden">
                 <!-- Column 1 -->
                 <div
-                    class="w-full h-[50vh] md:h-[600px] bg-cover bg-[50%_40%] xl:bg-[50%_50%] 2xl:bg-[50%_55%]"
-                    style="background-image: url('/images/Villas/bg2.png');"
+                    class="w-full h-[50vh] md:h-[500px] xl:h-[600px] xl:h-[650px] 2xl:h-[700px] bg-cover bg-[50%_15%] md:bg-[50%_20%] xl:bg-[50%_28%]"
+                    style="background-image: url('/images/Villas/bg2-2.png');"
                 ></div>
 
                 <!-- Column 2 -->
                 <div
-                    class="h-[50vh] md:h-[600px] relative bg-cover bg-center"
+                    class="h-[50vh] md:h-[500px] xl:h-[600px] xl:h-[650px] 2xl:h-[700px] relative bg-cover bg-center"
                     style="background-image: url('/images/Villas/bg3.png');"
                 >
                     <!-- Text -->
@@ -68,6 +79,7 @@ import VillasFooter from '../../components/VillasFooter.vue';
                         </button>
                     </div>
                 </div>
+
             </div>
 
         </section>
@@ -270,14 +282,15 @@ import VillasFooter from '../../components/VillasFooter.vue';
 
             <!-- Overlay image -->
             <img
-                src="/images/Villas/bg5.png"
+                src="/images/Villas/bg5-2.png"
                 alt="Overlay"
                 class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[150vh] object-cover object-[50%_70%]"
             />
         </section>
 
 
-        <VillasFooter />
+        <!-- <VillasFooter /> -->
+        <AppFooter />
     </div>
 
 </template>
