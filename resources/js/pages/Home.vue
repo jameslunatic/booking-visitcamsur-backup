@@ -53,13 +53,13 @@
                     </div>
                 </div>
             
-                <div class="absolute inset-x-0 top-[730px] z-0 h-[240px] overflow-hidden">
-                    <img src="/images/Home Assets/line-2.svg" alt="Waves" class="h-full w-full object-cover" />
+                <div class="absolute inset-x-0 bottom-0 z-0 h-[240px] overflow-hidden">
+                    <img src="/images/Home Assets/Home Line.png" alt="Waves" class="h-full w-full object-cover" />
                 </div>
             </div>
         </div>
         <section class="relative mt-10 mb-6 z-10">
-           <!-- <CategoryIcons /> -->
+           <CategoryIcons />
         </section>
 
         <section class="max-w-7xl mx-auto mb-10 px-4 w-full">
