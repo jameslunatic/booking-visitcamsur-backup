@@ -58,7 +58,7 @@ const zeachBarImages = [
 <template>
     <Head title="CWC" />
     <div class="relative">
-        <div class="relative h-[35vh] md:h-[100vh]">
+        <div class="relative min-h-screen">
             <img
                 src="/images/CWC Assets/bgx.jpg"
                 alt="CWC"
@@ -66,11 +66,11 @@ const zeachBarImages = [
                 loading="lazy"
             />
     <AppHeader :user="user" :isLoading="isLoadingUser" />
-            <div class="absolute inset-0 flex items-center justify-center z-10">
+            <div class="absolute bottom-0 inset-0 flex items-center justify-center z-10">
                 <img
                     src="/images/CWC Assets/CWC copy.png"
                     alt="CWC"
-                    class="h-32 w-32 md:h-72 md:w-72 object-contain z-10 mt-64 md:mt-180"
+                    class="h-32 w-32 md:h-72 md:w-72 object-contain z-10 mt-170 md:mt-230"
                     loading="lazy"
                 />
             </div>
@@ -113,12 +113,12 @@ const zeachBarImages = [
                 <div class="relative py-12 md:py-16">
                     <div class="absolute left-0 top-[-8vh] bottom-0">
                         <div class="relative h-[84vh] w-auto">
-                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[0.8] md:scale-y-[1] md:h-[84vh] w-auto object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[1.1] md:scale-y-[1] h-[95vh] md:h-[84vh] w-auto object-contain" loading="lazy" />
                             <div class="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent hidden md:block"></div>
                         </div>
                     </div>
 
-                    <div class="relative z-10 mx-auto">
+                    <div class="relative z-10 mx-auto px-2 md:px-0">
                         <div class="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
                             <img src="/images/CWC Assets/THIS IS WHERE THE ACTION IS.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1]" loading="lazy" />
                         </div>
@@ -172,11 +172,11 @@ const zeachBarImages = [
             <div class="container max-w-9xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-10 px-4 py-6 md:py-8 lg:py-12">
                 <div class="flex flex-row items-center justify-center gap-2 md:gap-4">
                     <img src="/images/CWC Assets/( _ ).png" alt="info" class="w-6 h-6 md:w-auto md:h-auto object-cover flex-shrink-0" loading="lazy" />
-                    <p class="text-slate-900 text-sm md:text-base lg:text-lg font-normal text-center lg:whitespace-nowrap">Not inclusive of rental gear and equipment</p>
+                    <p class="text-slate-900 text-xs md:text-base lg:text-lg font-normal text-center whitespace-nowrap">Not inclusive of rental gear and equipment</p>
                 </div>
                 <div class="flex flex-row items-center justify-center gap-2 md:gap-4">
                     <img src="/images/CWC Assets/( _ ).png" alt="info" class="w-6 h-6 md:w-auto md:h-auto object-cover flex-shrink-0" loading="lazy" />
-                    <p class="text-slate-900 text-sm md:text-base lg:text-lg font-normal text-center lg:whitespace-nowrap">Not transferable and non-refundable</p>
+                    <p class="text-slate-900 text-xs md:text-base lg:text-lg font-normal text-center whitespace-nowrap">Not transferable and non-refundable</p>
                 </div>
             </div>
 
@@ -203,7 +203,7 @@ const zeachBarImages = [
                         <div>
                             <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">Whole day</div>
                             <div class="flex flex-col items-center justify-center mt-1">
-                                <p class="text-slate-900 text-sm md:text-lg lg:text-xl text-center lg:whitespace-nowrap">( 8:00 AM - 6:00 PM )</p>
+                                <p class="text-slate-900 text-sm md:text-lg lg:text-xl text-center whitespace-nowrap">( 8:00 AM - 6:00 PM )</p>
                                 <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 1,250.<sup class="text-xs text-slate-900">00</sup></p>
                             </div>
                         </div>
@@ -227,7 +227,7 @@ const zeachBarImages = [
                                 <span class="block -mt-1">rental</span>
                             </p>
                         </div>
-                        <p class="text-[#213142] text-base md:text-lg lg:text-xl font-normal text-center lg:whitespace-nowrap px-2">Lifevest and helmet with 500 deposit + ID</p>
+                        <p class="text-[#213142] text-sm md:text-lg lg:text-xl font-normal text-center lg:whitespace-nowrap px-2">Lifevest and helmet with 500 deposit + ID</p>
                     </div>
                     <div class="grid grid-cols-3 gap-x-2 md:gap-x-3 lg:gap-x-4 gap-y-4 md:gap-y-6 lg:gap-y-8">
                         <div>
@@ -246,7 +246,7 @@ const zeachBarImages = [
                         <div>
                             <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">Whole day</div>
                             <div class="flex flex-col items-center justify-center mt-1">
-                                <p class="text-slate-900 text-sm md:text-lg lg:text-xl text-center lg:whitespace-nowrap">( 8:00 AM - 6:00 PM )</p>
+                                <p class="text-slate-900 text-sm md:text-lg lg:text-xl text-center whitespace-nowrap">( 8:00 AM - 6:00 PM )</p>
                                 <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 1,250.<sup class="text-xs text-slate-900">00</sup></p>
                             </div>
                         </div>
@@ -307,7 +307,7 @@ const zeachBarImages = [
         </section>
 
         <section class="w-full min-h-screen bg-white" style="background-image: url('/images/CWC Assets/bgggg.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;">
-            <p class="text-[#4b5f7a] text-md md:text-2xl font-normal text-center lg:whitespace-nowrap py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
+            <p class="text-[#4b5f7a] text-sm md:text-2xl font-normal text-center lg:whitespace-nowrap py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
 
             <div class="container mx-auto px-4 py-2 md:py-12">
                 <div class="flex flex-col md:flex-row items-center justify-center gap-10 w-full mb-10">
@@ -317,32 +317,32 @@ const zeachBarImages = [
                     </div>
                     <div class="flex flex-row md:flex-col items-center justify-center gap-5 md:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
-                        <div class="px-9 py-2 bg-[#eaa700] rounded-full">
+                        <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
                         </div>
-                        <p class="text-[#504320] text-sm md:text-xl font-normal text-center lg:whitespace-nowrap">Level Terrain, <br>Slightly Muddy</p>
+                        <p class="text-[#504320] text-sm md:text-xl font-normal text-center whitespace-nowrap">Level Terrain, <br>Slightly Muddy</p>
                     </div>
                     <div class="flex flex-col gap-2 md:gap-6">
-                        <div class="flex flex-row items-center justify-center gap-6 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
                             <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
+                                <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 130.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-9 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
+                                <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 199.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
 
-                        <div class="flex flex-row items-center justify-center gap-6 md:gap-10 ">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10 ">
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
+                                <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-9 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
+                                <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 350.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
@@ -356,32 +356,32 @@ const zeachBarImages = [
                     </div>
                     <div class="flex flex-row md:flex-col items-center justify-center gap-5 md:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
-                        <div class="px-9 py-2 bg-[#eaa700] rounded-full">
+                        <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
                         </div>
-                        <p class="text-[#504320] text-sm md:text-xl font-normal text-center lg:whitespace-nowrap">Level Terrain, <br>Slightly Muddy</p>
+                        <p class="text-[#504320] text-sm md:text-xl font-normal text-center whitespace-nowrap">Level Terrain, <br>Slightly Muddy</p>
                     </div>
                     <div class="flex flex-col gap-2 md:gap-6">
-                        <div class="flex flex-row items-center justify-center gap-6 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
                             <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
+                                <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-9 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
+                                <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 199.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
 
-                        <div class="flex flex-row items-center justify-center gap-6 md:gap-10">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
+                                <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-9 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
+                                <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 350.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
@@ -395,32 +395,32 @@ const zeachBarImages = [
                     </div>
                     <div class="flex flex-row md:flex-col items-center justify-center gap-5 md:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
-                        <div class="px-9 py-2 bg-[#eaa700] rounded-full">
+                        <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
                         </div>
-                        <p class="text-[#504320] text-sm md:text-xl font-normal text-center lg:whitespace-nowrap">Level Terrain, <br>Slightly Muddy</p>
+                        <p class="text-[#504320] text-sm md:text-xl font-normal text-center whitespace-nowrap">Level Terrain, <br>Slightly Muddy</p>
                     </div>
                     <div class="flex flex-col gap-2 md:gap-6">
-                        <div class="flex flex-row items-center justify-center gap-6 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
                             <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-9 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
+                                <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 199.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
 
-                        <div class="flex flex-row items-center justify-center gap-6 md:gap-10">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
+                                <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
-                                <div class="text-white text-xl px-9 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
+                                <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">+Backride</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 350.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
