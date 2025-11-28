@@ -281,7 +281,7 @@ defineOptions({
         </section>
 
 
-        <VillasFooter />
+        <!-- <VillasFooter /> -->
     </div>
 
 </template>
