@@ -62,7 +62,7 @@ import VillasFooter from '../../components/VillasFooter.vue';
 
                         <!-- Button -->
                         <button
-                            class="px-6 py-3 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0"
+                            class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 hover:from-blue-700 hover:via-blue-400 hover:to-blue-700 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0 cursor-pointer"
                         >
                             Book Now!
                         </button>
@@ -83,18 +83,18 @@ import VillasFooter from '../../components/VillasFooter.vue';
             <div class="absolute inset-0 bg-white/50 z-10"></div>
 
             <!-- Contents (above background & overlay) -->
-            <div class="relative z-20 w-full h-full flex items-center justify-center px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 md:gap-4 w-full">
+            <div class="relative z-20 w-full h-full flex items-center justify-center mt-8 md:mt-10 lg:mt-15">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-15 w-full">
                     <!-- Villas -->
                     <div class="rounded-lg flex flex-col items-center justify-center">
                         <div>
-                            <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-full transition w-40 text-center mb-6 text-xl">
+                            <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 VILLAS
                             </p>
                         </div>
 
                         <!-- Grand Wakecation -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5 mt-2">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Grand Wakecation</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -103,7 +103,7 @@ import VillasFooter from '../../components/VillasFooter.vue';
                         </p>
 
                         <!-- Signature Grove Escape -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
                             <span>Signature Grove Escape</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -129,13 +129,13 @@ import VillasFooter from '../../components/VillasFooter.vue';
                     <!-- Cabins -->
                     <div class="rounded-lg flex flex-col items-center justify-center">
                         <div>
-                            <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-full transition w-40 text-center mb-6 text-xl">
+                            <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 CABINS
                             </p>
                         </div>
 
                         <!-- Glide & Hide: Cabin Edition -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5 mt-2">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Glide & Hide: Cabin Edition</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -143,9 +143,9 @@ import VillasFooter from '../../components/VillasFooter.vue';
                             </svg>
                         </p>
 
-                        <!-- CabinFairways Escape -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5">
-                            <span>CabinFairways Escape</span>
+                        <!-- Cabin Fairways Escape -->
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
+                            <span>Cabin Fairways Escape</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -170,13 +170,13 @@ import VillasFooter from '../../components/VillasFooter.vue';
                     <!-- Dwell -->
                     <div class="rounded-lg flex flex-col items-center justify-center">
                         <div>
-                            <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-full transition w-40 text-center mb-6 text-xl">
+                            <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 DWELL
                             </p>
                         </div>
 
                         <!-- Luxe Wakecation -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5 mt-2">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Luxe Wakecation</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -185,7 +185,7 @@ import VillasFooter from '../../components/VillasFooter.vue';
                         </p>
 
                         <!-- Luxe Grove Escape -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
                             <span>Luxe Grove Escape</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -213,13 +213,13 @@ import VillasFooter from '../../components/VillasFooter.vue';
                     <!-- Cabana -->
                     <div class="rounded-lg flex flex-col items-center justify-center">
                         <div>
-                            <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-full transition w-40 text-center mb-6 text-xl">
+                            <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 CABANA
                             </p>
                         </div>
 
                         <!-- Wakecation Gateway -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5 mt-2">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Wakecation Gateway</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -228,7 +228,7 @@ import VillasFooter from '../../components/VillasFooter.vue';
                         </p>
 
                         <!-- Grove Retreat Stay + Play -->
-                        <p class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl transition w-full flex items-center justify-between mb-5">
+                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
                             <span>Grove Retreat Stay + Play</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
