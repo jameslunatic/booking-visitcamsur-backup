@@ -152,7 +152,7 @@ const zeachBarImages = [
             <div class="container mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 lg:gap-6 px-4 pt-12 md:pt-20 lg:pt-24 pb-6">
                 <div>
                     <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">1 WEEK</div>
-                    <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 1,000.<sup class="text-xs text-slate-900">00</sup></p>
+                    <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 6,000.<sup class="text-xs text-slate-900">00</sup></p>
                 </div>
                 <div>
                     <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">2 WEEKs</div>
