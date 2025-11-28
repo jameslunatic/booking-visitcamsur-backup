@@ -66,11 +66,11 @@ const zeachBarImages = [
                 loading="lazy"
             />
     <AppHeader :user="user" :isLoading="isLoadingUser" />
-            <div class="relative h-full flex items-center justify-center">
+            <div class="absolute inset-0 flex items-center justify-center z-10">
                 <img
                     src="/images/CWC Assets/CWC copy.png"
                     alt="CWC"
-                    class="h-32 w-32 md:h-72 md:w-72 object-contain z-10 mt-28 md:mt-180"
+                    class="h-32 w-32 md:h-72 md:w-72 object-contain z-10 mt-64 md:mt-180"
                     loading="lazy"
                 />
             </div>
