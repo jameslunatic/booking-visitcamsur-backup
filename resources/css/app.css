@@ -16,11 +16,8 @@
 
     --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-<<<<<<< HEAD
     --font-a4speed: A4Speed, sans-serif;
 
-=======
->>>>>>> 8640e8303ce9a3a9f1c93d4f3603b16e87b1d29b
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
@@ -92,15 +89,15 @@
        The gradient is fixed so it doesn't move when page content scrolls. */
 /* .global-bg {
     position: fixed;
-    inset: 0; 
-    z-index: -10; 
+    inset: 0;
+    z-index: -10;
     background-image: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%), url('/images/bgg.png');
     background-repeat: no-repeat, no-repeat;
     background-position:
         center top,
         center top;
     background-size: cover, cover;
-    pointer-events: none; 
+    pointer-events: none;
 } */
 
 @font-face {
@@ -419,7 +416,6 @@ input[type='date'].custom-placeholder {
 /* Focus outline for keyboard users when scrolling elements receive focus */
 *:focus {
     outline-offset: 2px;
-<<<<<<< HEAD
 }
 
 @font-face {
@@ -429,6 +425,3 @@ input[type='date'].custom-placeholder {
     font-style: normal;
     font-display: swap;
 }
-=======
-}
->>>>>>> 8640e8303ce9a3a9f1c93d4f3603b16e87b1d29b
