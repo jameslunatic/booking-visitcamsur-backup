@@ -70,7 +70,7 @@ const zeachBarImages = [
                 <img
                     src="/images/CWC Assets/CWC copy.png"
                     alt="CWC"
-                    class="h-32 w-32 md:h-72 md:w-72 object-contain z-10 mt-170 md:mt-230"
+                    class="h-32 w-32 md:h-56 md:w-56 lg:h-72 lg:w-72 object-contain z-10 mt-170 md:mt-130 lg:mt-230"
                     loading="lazy"
                 />
             </div>
@@ -84,10 +84,10 @@ const zeachBarImages = [
 
                     <div class="relative z-10 sm:max-w-4xl md:max-w-none lg:max-w-6xl mx-auto">
                         <div class="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
-                            <img src="/images/CWC Assets/WAKEBOARDING.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1]" loading="lazy" />
+                            <img src="/images/CWC Assets/WAKEBOARDING.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[0.95] lg:scale-x-[1]" loading="lazy" />
                         </div>
 
-                        <p class="text-center text-md md:text-lg lg:text-xl text-[#445c76] leading-relaxed whitespace-normal">
+                        <p class="max-w-2xl mx-auto text-center text-md md:text-lg lg:text-xl text-[#445c76] leading-relaxed whitespace-normal">
                             The world-class cable park is the largest in the country, sprawling over 6 hectares of land. With its state-of-the-art
                             facilities, the cable park has become a favorite among international wakeboarders and wakeskaters.
                         </p>
@@ -109,11 +109,11 @@ const zeachBarImages = [
         </section>
 
         <section class="bg-white">
-            <div class="mx-auto py-8 md:py-36">
+            <div class="mx-auto md:pt-28 lg:py-36">
                 <div class="relative py-12 md:py-16">
                     <div class="absolute left-0 top-[-8vh] bottom-0">
                         <div class="relative h-[84vh] w-auto">
-                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[1.1] md:scale-y-[1] h-[95vh] md:h-[84vh] w-auto object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[1] md:scale-y-[1.2] lg:scale-y-[1] h-[95vh] md:h-[84vh] w-auto object-contain" loading="lazy" />
                             <div class="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent hidden md:block"></div>
                         </div>
                     </div>
@@ -123,7 +123,7 @@ const zeachBarImages = [
                             <img src="/images/CWC Assets/THIS IS WHERE THE ACTION IS.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1]" loading="lazy" />
                         </div>
 
-                        <p class="text-center text-base md:text-xl text-[#445c76] leading-relaxed whitespace-normal">
+                        <p class="max-w-2xl mx-auto text-center text-base md:text-xl text-[#445c76] leading-relaxed whitespace-normal">
                             The park offers an action-filled vacation for thrill-seekers of all skill levels, with a variety of obstacles, jumps, and rails to
                             conquer. Despite its world-class reputation, the cable park offers friendly prices, making it an affordable destination for
                             wakeboarding and wakeskating enthusiasts. Whether you're a beginner or a pro, the cable park is the ultimate destination
@@ -169,7 +169,7 @@ const zeachBarImages = [
                 </div>
             </div>
 
-            <div class="container max-w-9xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-10 px-4 py-6 md:py-8 lg:py-12">
+            <div class="container max-w-9xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 lg:gap-10 px-4 py-6 md:py-8 lg:py-12">
                 <div class="flex flex-row items-center justify-center gap-2 md:gap-4">
                     <img src="/images/CWC Assets/( _ ).png" alt="info" class="w-6 h-6 md:w-auto md:h-auto object-cover flex-shrink-0" loading="lazy" />
                     <p class="text-slate-900 text-xs md:text-base lg:text-lg font-normal text-center whitespace-nowrap">Not inclusive of rental gear and equipment</p>
@@ -310,12 +310,12 @@ const zeachBarImages = [
             <p class="text-[#4b5f7a] text-sm md:text-2xl font-normal text-center lg:whitespace-nowrap py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
 
             <div class="container mx-auto px-4 py-2 md:py-12">
-                <div class="flex flex-col md:flex-row items-center justify-center gap-10 w-full mb-10">
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed">Fun Trail</span></p>
                         <img src="/images/CWC Assets/8.png" alt="ATV" class="w-auto h-auto object-cover" loading="lazy" />
                     </div>
-                    <div class="flex flex-row md:flex-col items-center justify-center gap-5 md:gap-2">
+                    <div class="flex flex-row lg:flex-col items-center justify-center gap-5 lg:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
                         <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
@@ -349,12 +349,12 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">snake Trail</span></p>
                         <img src="/images/CWC Assets/11.png" alt="snake-trail" class="w-auto h-auto object-cover" loading="lazy" />
                     </div>
-                    <div class="flex flex-row md:flex-col items-center justify-center gap-5 md:gap-2">
+                    <div class="flex flex-row lg:flex-col items-center justify-center gap-5 lg:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
                         <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
@@ -388,12 +388,12 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">enduro Trail</span></p>
                         <img src="/images/CWC Assets/12.png" alt="enduro-trail" class="w-auto h-auto object-cover" loading="lazy" />
                     </div>
-                    <div class="flex flex-row md:flex-col items-center justify-center gap-5 md:gap-2">
+                    <div class="flex flex-row lg:flex-col items-center justify-center gap-5 lg:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
                         <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
@@ -432,21 +432,21 @@ const zeachBarImages = [
         <!-- Zeach Bar -->
         <section class="bg-[#f5f6f8]">
             <!-- section background image -->
-            <img src="/images/CWC Assets/CWC ZEACH LINE 1.png" alt="Zeach Bar illustration" class="w-full object-contain hidden md:block" loading="lazy" />
+            <img src="/images/CWC Assets/CWC ZEACH LINE 1.png" alt="Zeach Bar illustration" class="w-full object-contain hidden lg:block" loading="lazy" />
 
             <!-- background for mobile -->
-            <img src="/images/CWC Assets/bggg.png" alt="Zeach Bar illustration" class="w-full object-contain block md:hidden" loading="lazy" />
+            <img src="/images/CWC Assets/bggg.png" alt="Zeach Bar illustration" class="w-full object-contain block lg:hidden" loading="lazy" />
 
-            <div class="relative lg:absolute bottom-5 lg:bottom-50 lg:right-0 w-full lg:w-1/2 flex flex-col items-center gap-4 md:gap-6 md:px-0 -mt-8 md:-mt-12 lg:mt-0">
-                <div class="bg-[#193d4c] px-3 pt-4 pb-10 md:px-2 md:pt-2 md:pb-16 w-full max-w-2xl rounded-b-2xl">
-                    <div class="grid grid-cols-4 md:grid-cols-4 gap-2 md:gap-3 lg:gap-1">
+            <div class="relative lg:absolute bottom-5 md:bottom-10 lg:bottom-50 lg:right-0 w-full lg:w-1/2 flex flex-col items-center gap-4 md:gap-6 md:px-0 -mt-8 md:-mt-12 lg:mt-0">
+                <div class="bg-[#193d4c] px-3 pt-4 pb-10 md:px-2 md:pt-2 md:pb-16 w-full max-w-2xl md:max-w-3xl rounded-b-2xl">
+                    <div class="grid grid-cols-4 gap-2 lg:gap-1">
                         <div v-for="image in zeachBarImages" :key="image" class="overflow-hidden bg-white/5 rounded-sm md:rounded-none">
                             <img :src="image" alt="Zeach Bar dish" class="w-full lg:aspect-square object-cover" loading="lazy" />
                         </div>
                     </div>
                 </div>
 
-                <a href="#" class="relative lg:absolute bottom-10 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-md">
+                <a href="#" class="relative lg:absolute bottom-10 md:bottom-15 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-md">
                     Zeach Bar Menu <br> <span class="text-xs md:text-sm text-[#fecb90]">See Full Menu ></span>
                 </a>
 
