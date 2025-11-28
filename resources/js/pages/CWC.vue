@@ -28,6 +28,10 @@ const fetchUser = async () => {
     }
 };
 
+defineOptions({
+    name: 'CWC',
+});
+
 const zeachBarImages = [
     '/images/CWC Assets/.png.png',
     '/images/CWC Assets/.png-1.png',

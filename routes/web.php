@@ -4,18 +4,9 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 $pages = [
         // 'tour-package' => 'TourPackages',
-        'what-to-do' => 'WhatToDo',
-        'experiences' => 'Experiences',
-        'destination' => 'Destinations',
-        'hotels' => 'Hotels',
-        'foods' => 'Foods',
-        'lake' => 'Lake',
-        'islands' => 'Islands',
-        'beaches' => 'Beaches',
-        'waterfalls' => 'Waterfalls',
-        'mountains' => 'Mountains',
-        'hotspring' => 'Hotspring',
-        'more' => 'MoreCategories',
+        'cwc' => 'CWC',
+        'pili-grove' => 'PiliGrove',
+        'villa-del-rey' => 'VillaDelRey',
     ];
 
 Route::get('/', function () {
@@ -162,6 +153,11 @@ Route::get('/my-bookings/{reference}', function (string $reference) {
     return Inertia::render('UserBookingDetails', ['reference' => $reference]);
 })->name('my-bookings.show');
 
-Route::get('/cwc', function () {
-    return Inertia::render('CWC');
-})->name('cwc');
+Route::get('/villas', function () {
+    return Inertia::render('Villas/Villas');
+})->name('villas');
+
+// Route::get('/cwc', function () {
+//     return Inertia::render('CWC');
+// })->name('cwc');
+

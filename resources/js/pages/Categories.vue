@@ -10,13 +10,15 @@ import Hotels from './Categories/Hotels.vue';
 import Hotspring from './Categories/Hotspring.vue';
 import Islands from './Categories/Islands.vue';
 import Lake from './Categories/Lake.vue';
-import More from './Categories/More.vue';
+import PiliGrove from './Categories/PiliGrove.vue';
 import Mountains from './Categories/Mountains.vue';
 import TourPackages from './Categories/TourPackages_old.vue';
 import Waterfalls from './Categories/Waterfalls.vue';
 import WhatToDo from './Categories/What-to-do.vue';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
+import CWC from './CWC.vue';
+import VillaDelRey from './Villas/Villas.vue'
 
 const props = defineProps<{
     slug: string;
@@ -44,7 +46,9 @@ const slugMap: Record<string, string> = {
     waterfalls: 'Waterfalls',
     mountains: 'Mountains',
     hotspring: 'Hot Spring',
-    more: 'More',
+    'pili-grove': 'Pili Grove',
+    cwc: 'CWC',
+    'villa-del-rey': 'Villa Del Rey',
 };
 
 const wtdBreadcrumbs = [
@@ -108,7 +112,7 @@ const fetchUser = async () => {
         ></div>
 
         <!-- <CategoryIcons /> -->
-        <div
+        <!-- <div
             v-if="
                 props.slug === 'foods' ||
                 props.slug === 'lake' ||
@@ -121,7 +125,7 @@ const fetchUser = async () => {
             class="container mx-auto max-w-6xl"
         >
             <Breadcrumbs :breadcrumbs="breadcrumbItems" class="mt-5 ml-4 flex min-w-screen" />
-        </div>
+        </div> -->
         <div v-else-if="props.slug === 'what-to-do'" class="container mx-auto max-w-6xl">
             <Breadcrumbs :breadcrumbs="wtdBreadcrumbs" class="mt-5 ml-4 flex min-w-screen" />
         </div>
@@ -151,8 +155,12 @@ const fetchUser = async () => {
                                         ? Mountains
                                         : props.slug === 'hotspring'
                                           ? Hotspring
-                                          : props.slug === 'more'
-                                            ? More
+                                          : props.slug === 'pili-grove'
+                                            ? PiliGrove
+                                            : props.slug === 'cwc'
+                                            ? CWC
+                                            : props.slug === 'villa-del-rey'
+                                            ? VillaDelRey
                                             : null
             "
             :category-data="categoryData"

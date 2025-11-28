@@ -1,42 +1,97 @@
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
+        class="relative flex min-h-screen flex-col"
     >
-        <!-- Background Image Overlay -->
-        <div
-            class="pointer-events-none absolute top-0 left-0 w-full h-250 bg-cover bg-center bg-no-repeat opacity-70  md:opacity-70"
-            style="background-image: url('/images/bgg.png');
-                   /* background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%) */
-            "
-        ></div>
-
-        <Head title="Visit CamSur" />
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
-
-        <!-- <CategoryIcons /> -->
-        <!-- Hero Banner -->
-        <section class="container font-sans mx-auto max-w-6xl px-4 md:mt-3">
-            <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
-                <img
-                    src="../../img/new-cover.jpg"
-                    alt="Camsur Landscape"
-                    class="absolute inset-0 h-full w-full object-cover object-[50%_calc(40%-0px)]"
-                    @error="
-                        (event) => {
-                            const target = event.target as HTMLImageElement;
-                            if (target) target.src = '/images/logo_blue.png';
-                        }
-                    "
+        <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
+        <!-- Hero -->
+        <div class="relative max-w-full overflow-hidden h-screen -mt-230 md:-mt-32 lg:-mt-22">
+            <Transition name="fade">
+            <img
+                :key="bannerIndex"
+                :src="bgImages[bannerIndex]"
+                alt="Camsur Landscape"
+                class="absolute inset-0 h-full w-full object-cover"
+                @error="
+                    (event) => {
+                        const target = event.target as HTMLImageElement;
+                        if (target) target.src = '/images/logo_blue.png';
+                    }
+                "
+            />
+            </Transition>
+            <div class="mt-40">
+                <img 
+                src="/images/logo_white.png" 
+                alt="Camsur Logo"  
+                class="absolute left-1/2 -translate-x-1/2 mt-10 h-24 md:h-32 lg:h-100 w-auto"
                 />
-                <div class="relative z-10 flex h-full w-full items-center justify-center">
+                <div class="absolute inset-0 z-10 flex flex-col items-center justify-center mt-80 px-4 text-center">
+                    <div class="flex flex-col gap-6">
+                    <i class="mb-4 text-3xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
+                    <div class="relative hidden w-auto mx-30 items-center justify-center lg:block md:flex">
+                        <p class="text-white text-xl mb-6">Let's get Started!</p>
+                            <div class="relative hidden w-auto lg:block md:flex">
+                            <input
+                                v-model="searchQuery"
+                                @keyup.enter="handleSearch"
+                                @keydown="handleSearchKeydown"
+                                type="text"
+                                placeholder="Where to go"
+                                class="w-full rounded-full border text-center py-2.5 border-gray-200 bg-gray-100 text-sm text-black placeholder-gray-400 placeholder:text-center focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            />
+                            <button @click="handleSearch" class="absolute top-1/2 right-3 flex h-6 w-6 -translate-y-1/2 items-center justify-center">
+                                <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="absolute inset-x-0 top-[730px] z-0 h-[240px] overflow-hidden">
+                    <img src="/images/Home Assets/line-2.svg" alt="Waves" class="h-full w-full object-cover" />
+                </div>
+            </div>
+        </div>
+        <section class="relative mt-10 mb-6 z-10">
+           <!-- <CategoryIcons /> -->
+        </section>
 
-                    <div class="flex flex-col items-center text-center md:hidden">
-                        <div>
+        <section class="max-w-7xl mx-auto mb-10 px-4 w-full">
+             <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
+                <div class="flex gap-6"> 
+                    <Card class="relative h-100 w-full rounded-xl overflow-hidden">
+                        <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
+                        <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
+                        <div v-else class="relative h-100 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
+                            <Transition name="fade">
+                                <img
+                                        :key="bannerIndex"
+                                        :src="banners[bannerIndex]"
+                                        alt="Pili Grove Golf"
+                                        class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
+                                        :class="isZoomed ? 'scale-110': 'scale-100'"
+                                        @error="
+                                            (event) => {
+                                                const target = event.target as HTMLImageElement;
+                                                if (target) target.src = '/images/logo_blue.png';
+                                            }
+                                        "
+                                    />
+                            </Transition>
+                            </div>
+                    </Card>
+                    <Card class="relative h-100 w-full rounded-xl overflow-hidden">
+                         <div class="relative h-full w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                             <img
-                                src="/images/logo_white.png"
-                                alt="Visit CamSur Logo"
-                                class="h-50 w-auto drop-shadow-lg"
+                                src="/images/Home Assets/ads.png"
+                                alt="Pili Grove Golf"
+                                class="feature-card-img transition-transform duration-[4500ms] ease-in-out"
                                 @error="
                                     (event) => {
                                         const target = event.target as HTMLImageElement;
@@ -44,119 +99,449 @@
                                     }
                                 "
                             />
-                        </div>
-                        <div class="max-w-lg text-center text-white -mt-6">
-                            <p class="flex flex-col text-sm italic font-medium drop-shadow-lg lg:text-xl">
-                                <i>Find your calm.</i>
-                                <i>Chase your thrill.</i>
-                                <i>Only in CamSur</i>
-                            </p>
-                        </div>
-                        <div class="w-60 mb-12">
-                            <div class="bg-white rounded-3xl mt-4 justify-center space-x-4 text-sm p-2">Tour Packages</div>
-                            <div class="bg-white rounded-3xl mt-4 justify-center space-x-4 text-sm p-2">Accommodation Packages</div>
-                        </div>
-                    </div>
-
-                    <div class="grid-cols-1 hidden md:grid">
-                        <div class="hidden w-full items-center justify-between md:flex lg:gap-125 md:gap-75 -mb-3 overflow-hidden">
-                            <div>
-                                <img
-                                    src="/images/logo_white.png"
-                                    alt="Visit CamSur Logo"
-                                    class="h-60 w-auto drop-shadow-lg "
-                                    @error="
-                                        (event) => {
-                                            const target = event.target as HTMLImageElement;
-                                            if (target) target.src = '/images/logo_blue.png';
-                                        }
-                                    "
-                                />
+                            <div class="absolute inset-0 bg-opacity-30 flex m-15">
+                                <div class="flex flex-col gap-3">
+                                <span class="text-white text-4xl font-bold">HOT DEALS<br>ON TOURS AND<br>ACCOMODATIONS</span>
+                                <span class="text-white text-2xl">Book top tours and <br> stays at special prices!</span>
+                                </div>
+                                <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-6 py-3 mt-3 rounded-full text-sm">
+                                    See Packages
+                                    <img src="/images/Home Assets/Next.svg" alt="Arrow Right" class="inline h-2 w-2 ml-2"/>
+                                </span>
                             </div>
-                            <div class="max-w-lg text-white text-left">
-                                <p class="flex flex-col text-lg font-medium drop-shadow-lg lg:text-xl">
-                                    <i>Find your calm.</i>
-                                    <i>Chase your thrill.</i>
-                                    <i>Only in CamSur</i>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="absolute inset-0 bg-black/30" />
-            </div>
-        </section>
-        <!-- Feature Cards -->
-        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10 z-10">
-            <SectionCard title="Winter Package" subtitle="Forget the Frost; find your fire in CamSur" link-href="/winter-packages">
-                 <div class="mx-auto max-w-6xl">
-                    <Card class="relative h-125 w-full rounded-xl overflow-hidden">
-                        <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
-                        <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
-                        <div v-else class="relative h-125 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
-                        <Transition name="fade">
-                            <img
-                                    :key="bannerIndex"
-                                    :src="banners[bannerIndex]"
-                                    alt="Pili Grove Golf"
-                                    class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
-                                    :class="isZoomed ? 'scale-110': 'scale-100'"
-                                    @error="
-                                        (event) => {
-                                            const target = event.target as HTMLImageElement;
-                                            if (target) target.src = '/images/logo_blue.png';
-                                        }
-                                    "
-                                />
-                        </Transition>
-                        </div>
+                         </div>
                     </Card>
                 </div>
-            </SectionCard>
         </section>
 
-        <!-- Tour Packages -->
+        <!-- Tour Packages Carousel -->
+        <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
+            <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
+            <p></p>
+            <div class="relative h-full gap-60 items-center">
+                <button
+                    @click="scrollLeft"
+                    class="absolute left-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                >
+                    ←
+                </button>
 
-        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
-            <SectionCard title="Tour Packages" subtitle="Comfortable stays for your CamSur Adventure" link-href="">
-                <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
-                    <div></div>
-                    <div class="relative">
-                        <button
-                            class="flex items-center gap-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium text-gray-600 sm:self-auto md:py-1 md:text-sm"
-                            @click="isSortOpen = !isSortOpen"
-                        >
-                            <svg class="h-3 w-3 md:h-4 md:w-4" viewBox="0 0 161 134" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    fill-rule="evenodd"
-                                    clip-rule="evenodd"
-                                    d="M59.6259 133C57.761 133.018 55.9644 132.299 54.6259 131C54.6259 131 33.6459 109.039 38.5589 114.079L4.11691 78.7434C1.43252 75.9895 -0.0479495 72.282 0.00118509 68.4366C0.0503197 64.5912 1.62504 60.9227 4.37891 58.2384C7.13279 55.554 10.8402 54.0735 14.6857 54.1226C18.5311 54.1718 22.1995 55.7465 24.8839 58.5004L36.6259 70.5484V14.5004C36.6259 10.6547 38.1536 6.96658 40.8729 4.24731C43.5921 1.52803 47.2803 0.0003554 51.1259 0.0003554C54.9715 0.0003554 58.6597 1.52803 61.379 4.24731C64.0982 6.96658 65.6259 10.6547 65.6259 14.5004V128C65.6259 128 65.3259 133 59.6259 133ZM100.66 0.0003554C102.534 -0.0183236 104.34 0.699943 105.689 2.00036C105.689 2.00036 126.789 23.9624 121.847 18.9214L156.487 54.2574C157.822 55.6171 158.875 57.2278 159.585 58.9964C160.295 60.765 160.648 62.6567 160.623 64.5623C160.599 66.468 160.197 68.3499 159.442 70.0997C158.687 71.8494 157.593 73.4324 156.223 74.7574C153.446 77.4426 149.721 78.9218 145.858 78.8727C141.995 78.8236 138.309 77.2503 135.601 74.4954L123.792 62.4484V118.5C123.792 122.368 122.255 126.077 119.521 128.812C116.786 131.547 113.077 133.083 109.209 133.083C105.341 133.083 101.632 131.547 98.8972 128.812C96.1623 126.077 94.6259 122.368 94.6259 118.5V5.00036C94.6259 5.00036 94.9259 0.0003554 100.66 0.0003554Z"
-                                    fill="black"
-                                />
-                            </svg>
-                            {{ sortLabel(sortBy) }}
-                        </button>
-                        <div v-if="isSortOpen" class="absolute right-0 z-20 mt-2 w-56 rounded-2xl border bg-white p-2 shadow-lg">
-                            <div
-                                v-for="opt in sortOptions"
-                                :key="opt.value"
-                                class="cursor-pointer rounded-xl px-3 py-2 text-sm hover:bg-gray-100"
-                                @click="changeSort(opt.value)"
+                <!-- RIGHT ARROW -->
+                <button
+                    @click="scrollRight"
+                    class="absolute right-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                >
+                    →
+                </button>
+            </div>
+                <div class="carousel mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+
+                        <template v-if="loadingPackages">
+                            <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
+                        </template>
+                        <template v-else-if="packagesError">
+                            <template v-if="demoPackages.length">
+                                <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
+                                    <div class="relative flex flex-col rounded-xl bg-white p-3 md:p-4 snap-start shrink-0 w-64 md:w-72">
+                                        <img
+                                            :src="pkg.image"
+                                            :alt="pkg.title"
+                                            class="h-full w-full object-cover"
+                                            @error="
+                                                (event) => {
+                                                    const target = event.target as HTMLImageElement;
+                                                    if (target) target.src = '/images/logo_blue.png';
+                                                }
+                                            "
+                                        />
+                                        <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">
+                                            Special Offer
+                                        </div>
+                                    </div>
+                                    <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
+                                    <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.5"
+                                            stroke="currentColor"
+                                            class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
+                                        >
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                                            />
+                                        </svg>
+                                        <span class="line-clamp-1">{{ pkg.location }}</span>
+                                    </div>
+                                    <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
+                                    <div class="mb-2 flex items-center gap-2 text-xs">
+                                        <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
+                                            <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                                <path
+                                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                                />
+                                            </svg>
+                                            {{ pkg.rating }}
+                                        </span>
+                                        <span class="text-gray-400">|</span>
+                                        <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                                    </div>
+                                    <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
+                                        from ₱ {{ pkg.price.toLocaleString() }}
+                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                    </div>
+                                </div>
+                            </template>
+                            <template v-else>
+                                <div class="col-span-full text-center text-red-500">{{ packagesError }}</div>
+                            </template>
+                        </template>
+                        <template v-else>
+                            <Link
+                                v-for="pkg in packages"
+                                :key="pkg.id"
+                                :href="route('packages.show', pkg.id)"
+                                class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-72"
                             >
-                                {{ opt.label }}
-                            </div>
+                                <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                                    <img
+                                        :src="getPackageImage(pkg)"
+                
+                                        :alt="pkg.title || pkg.name"
+                                        class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                        @error="
+                                            (event) => {
+                                                const target = event.target as HTMLImageElement;
+                                                if (target) target.src = '/images/logo_blue.png';
+                                            }
+                                        "
+                                    />
+                                    <div
+                                        class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
+                                    >
+                                        <span
+                                            class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
+                                            @click="toggleLike(pkg.id, $event)"
+                                            :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                                        >
+                                            <img
+                                                :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
+                                                alt="Vector"
+                                                class="h-3 w-3"
+                                                :class="{ 'filter-red': isLiked(pkg.id) }"
+                                            />
+                                            {{ pkg.likes_count ?? 0 }}
+                                        </span>
+                                    </div>
+                                    <template
+                                        v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
+                                    >
+                                        <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
+                                            {{ pkg.status }}
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="flex flex-1 flex-col p-3 md:p-4">
+                                    <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
+
+                                    <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
+                                        <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
+                                        <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
+                                    </div>
+                                    <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                                    <div class="mb-3 flex items-center gap-2 text-xs">
+                                        <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
+                                    </div>
+                                    <div class="mt-auto flex items-center justify-between">
+                                        <div class="flex flex-col leading-tight">
+                                            <span class="text-base font-extrabold md:text-lg">{{
+                                                formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
+                                            }}</span>
+                                            <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                        </div>
+                                        <template v-if="getFirstPromoTag(pkg)">
+                                            <div
+                                                :class="[
+                                                    'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                                    getFirstPromoTag(pkg)?.name === 'Discounted Price'
+                                                        ? 'bg-green-100 text-[#4CAF50]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Promo Price'
+                                                        ? 'bg-sky-100 text-[#00BCD4]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                            ? 'bg-amber-100 text-[#795548]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                                            ? 'bg-blue-100 text-[#607D8B]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                                ? 'bg-blue-100 text-[#2196F3]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                                                ? 'bg-orange-100 text-[#FF5722]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                                    ? 'bg-lime-100 text-[#CDDC39]'
+                                                                    : getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                                                    ? 'bg-indigo-100 text-[#3F51B5]'
+                                                                    : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                                        ? 'bg-pink-100 text-[#E91E63]'
+                                                                        : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                                                        ? 'bg-yellow-100 text-[#FFC107]'
+                                                                        : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                            ? 'bg-cyan-100 text-[#009688]'
+                                                                            : 'bg-gray-100 text-gray-700',
+                                                ]"
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
+                                                    <path
+                                                        fill-rule="evenodd"
+                                                        d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
+                                                        clip-rule="evenodd"
+                                                    />
+                                                </svg>
+
+                                                {{ getFirstPromoTag(pkg)?.name }}
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </Link>
+                        </template>
                         </div>
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
+                        See More
+                        <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
                 </div>
-                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-3">
+        </section>
+        
+        <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
+            <p class="font-semibold mb-6 text-xl text-gray-700">Accommodation Packages</p>
+            <p></p>
+            <div class="relative h-full gap-60 items-center">
+                <button
+                    @click="accomodationScrollLeft"
+                    class="absolute left-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                >
+                    ←
+                </button>
+
+                <!-- RIGHT ARROW -->
+                <button
+                    @click="accomodationScrollRight"
+                    class="absolute right-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                >
+                    →
+                </button>
+            </div>
+                <div class="carousel-accommodation mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
                     <template v-else-if="packagesError">
                         <template v-if="demoPackages.length">
                             <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
-                                <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                                <div class="relative flex flex-col rounded-xl bg-white p-3 md:p-4 snap-start shrink-0 w-64 md:w-72">
+                                    <img
+                                        :src="pkg.image"
+                                        :alt="pkg.title"
+                                        class="h-full w-full object-cover"
+                                        @error="
+                                            (event) => {
+                                                const target = event.target as HTMLImageElement;
+                                                if (target) target.src = '/images/logo_blue.png';
+                                            }
+                                        "
+                                    />
+                                    <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">
+                                        Special Offer
+                                    </div>
+                                </div>
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
+                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.5"
+                                        stroke="currentColor"
+                                        class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
+                                    >
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                                        />
+                                    </svg>
+                                    <span class="line-clamp-1">{{ pkg.location }}</span>
+                                </div>
+                                <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
+                                <div class="mb-2 flex items-center gap-2 text-xs">
+                                    <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
+                                        <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                            />
+                                        </svg>
+                                        {{ pkg.rating }}
+                                    </span>
+                                    <span class="text-gray-400">|</span>
+                                    <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                                </div>
+                                <div class="mt-auto text-base font-bold md:text-lg">
+                                    from ₱ {{ pkg.price.toLocaleString() }}
+                                    <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                </div>
+                            </div>
+                        </template>
+                        <template v-else>
+                            <div class="col-span-full text-center text-red-500">{{ packagesError }}</div>
+                        </template>
+                    </template>
+                    <template v-else>
+                        
+                        <Link
+                            v-for="pkg in accomodation"
+                            :key="pkg.id"
+                            :href="route('packages.show', pkg.id)"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-72"
+                        >
+                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                                <img
+                                    :src="getPackageImage(pkg)"
+            
+                                    :alt="pkg.title || pkg.name"
+                                    class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                />
+                                <div
+                                    class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
+                                >
+                                    <span
+                                        class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
+                                        @click="toggleLike(pkg.id, $event)"
+                                        :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                                    >
+                                        <img
+                                            :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
+                                            alt="Vector"
+                                            class="h-3 w-3"
+                                            :class="{ 'filter-red': isLiked(pkg.id) }"
+                                        />
+                                        {{ pkg.likes_count ?? 0 }}
+                                    </span>
+                                </div>
+                                <template
+                                    v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
+                                >
+                                    <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
+                                        {{ pkg.status }}
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="flex flex-1 flex-col p-3 md:p-4">
+                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
+
+                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
+                                    <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
+                                </div>
+                                <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                                <div class="mb-3 flex items-center gap-2 text-xs">
+                                    <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
+                                </div>
+                                <div class="mt-auto flex items-center justify-between">
+                                    <div class="flex flex-col leading-tight">
+                                        <span class="text-base font-extrabold  md:text-lg">{{
+                                            pkg.price_display
+                                        }}</span>
+                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                    </div>
+                                    <template v-if="getFirstPromoTag(pkg)">
+                                        <div
+                                            :class="[
+                                                'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                                getFirstPromoTag(pkg)?.name === 'Discounted Price'
+                                                    ? 'bg-green-100 text-[#4CAF50]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Promo Price'
+                                                    ? 'bg-sky-100 text-[#00BCD4]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                        ? 'bg-amber-100 text-[#795548]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                                        ? 'bg-blue-100 text-[#607D8B]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                            ? 'bg-blue-100 text-[#2196F3]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                                            ? 'bg-orange-100 text-[#FF5722]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                                ? 'bg-lime-100 text-[#CDDC39]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                                                ? 'bg-indigo-100 text-[#3F51B5]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                                    ? 'bg-pink-100 text-[#E91E63]'
+                                                                    : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                                                    ? 'bg-yellow-100 text-[#FFC107]'
+                                                                    : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                        ? 'bg-cyan-100 text-[#009688]'
+                                                                        : 'bg-gray-100 text-gray-700',
+                                            ]"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
+                                                    clip-rule="evenodd"
+                                                />
+                                            </svg>
+
+                                            {{ getFirstPromoTag(pkg)?.name }}
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </Link>
+                    </template>
+                </div>
+                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                    <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
+                        See More
+                        <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
+                    </div>
+                </div>
+        </section>
+       <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
+            <p class="font-semibold mb-6 text-xl text-gray-700">Experience CamSur</p>
+            <p></p>
+            <div class="relative h-full gap-60 items-center">
+                <button
+                    @click="experienceScrollLeft"
+                    class="absolute left-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                >
+                    ←
+                </button>
+
+                <!-- RIGHT ARROW -->
+                <button
+                    @click="experienceScrollRight"
+                    class="absolute right-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                >
+                    →
+                </button>
+            </div>
+                <div class="carousel-experience mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                    <template v-if="loadingPackages">
+                        <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
+                    </template>
+                    <template v-else-if="packagesError">
+                        <template v-if="demoPackages.length">
+                            <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
+                                <div class="relative flex flex-col rounded-xl bg-white p-3 md:p-4 snap-start shrink-0 w-64 md:w-72">
                                     <img
                                         :src="pkg.image"
                                         :alt="pkg.title"
@@ -215,15 +600,16 @@
                         </template>
                     </template>
                     <template v-else>
+                        
                         <Link
-                            v-for="pkg in packages"
+                            v-for="pkg in experiences"
                             :key="pkg.id"
-                            :href="route('packages.show', pkg.id)"
-                            class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
+                            :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-72"
                         >
-                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                            <div class="relative flex h-[24rem] items-center justify-center overflow-hidden rounded">
                                 <img
-                                    :src="getPackageImage(pkg)"
+                                    :src="getPackageImage(pkg.articles[0])"
             
                                     :alt="pkg.title || pkg.name"
                                     class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
@@ -234,7 +620,6 @@
                                         }
                                     "
                                 />
-                                <!-- Social counters: likes, comments, shares -->
                                 <div
                                     class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                                 >
@@ -252,114 +637,33 @@
                                         {{ pkg.likes_count ?? 0 }}
                                     </span>
                                 </div>
-                                <template
-                                    v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
-                                >
-                                    <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
-                                        {{ pkg.status }}
-                                    </div>
-                                </template>
-                            </div>
-                            <div class="flex flex-1 flex-col p-3 md:p-4">
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
-                                <!-- Location layout -->
-                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
-                                    <img src="/images/location.svg" alt="Vector" class="h-3.5 w-3.5 md:h-4 md:w-4" />
-                                    <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
-                                </div>
-                                <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
-                                <!-- Rating and booked -->
-                                <div class="mb-3 flex items-center gap-2 text-xs">
-                                    <!-- <span :class="['flex items-center gap-1', isZeroRating(pkg.average_rating) ? 'text-black' : 'text-yellow-500']">
-                                        <img src="/images/star.svg" alt="Vector" class="h-3 w-3" />
-
-                                        <span class="font-bold text-amber-500">{{ formatRating(pkg.average_rating) }}</span>
-                                        <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
-                                    </span>
-                                    <span class="text-gray-400">•</span> -->
-                                    <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
-                                </div>
-                                <!-- Price and promo tag badge -->
-                                <div class="mt-auto flex items-center justify-between">
-                                    <div class="flex flex-col leading-tight">
-                                        <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
-                                            formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
-                                        }}</span>
-                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
-                                    </div>
-                                    <template v-if="getFirstPromoTag(pkg)">
-                                        <div
-                                            :class="[
-                                                'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
-                                                getFirstPromoTag(pkg)?.name === 'Discounted Price'
-                                                    ? 'bg-green-100 text-[#4CAF50]'
-                                                    : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                                      ? 'bg-sky-100 text-[#00BCD4]'
-                                                      : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
-                                                        ? 'bg-amber-100 text-[#795548]'
-                                                        : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                                          ? 'bg-blue-100 text-[#607D8B]'
-                                                          : getFirstPromoTag(pkg)?.name === 'Special Offer'
-                                                            ? 'bg-blue-100 text-[#2196F3]'
-                                                            : getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                                              ? 'bg-orange-100 text-[#FF5722]'
-                                                              : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
-                                                                ? 'bg-lime-100 text-[#CDDC39]'
-                                                                : getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                                                  ? 'bg-indigo-100 text-[#3F51B5]'
-                                                                  : getFirstPromoTag(pkg)?.name === 'Flash Sale'
-                                                                    ? 'bg-pink-100 text-[#E91E63]'
-                                                                    : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                                                      ? 'bg-yellow-100 text-[#FFC107]'
-                                                                      : getFirstPromoTag(pkg)?.name === 'Best Price'
-                                                                        ? 'bg-cyan-100 text-[#009688]'
-                                                                        : 'bg-gray-100 text-gray-700',
-                                            ]"
-                                        >
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
-                                                <path
-                                                    fill-rule="evenodd"
-                                                    d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
-                                                    clip-rule="evenodd"
-                                                />
-                                            </svg>
-
-                                            {{ getFirstPromoTag(pkg)?.name }}
+                                <div>
+                                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black via-transparent to-transparent p-4">
+                                        <div class="text-white">
+                                            <div class="mb-1 line-clamp-2 text-sm font-semibold md:text-base">{{ pkg.title || pkg.name }}</div> 
                                         </div>
-                                    </template>
+                                    </div>
                                 </div>
                             </div>
                         </Link>
                     </template>
                 </div>
                 <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                    <button
-                        class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
-                        :disabled="currentPage === 1 || loadingPackages"
-                        @click="fetchPackages(currentPage - 1)"
-                    >
-                        Previous
-                    </button>
-                    <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
-                    <button
-                        class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50 md:px-4"
-                        :disabled="currentPage === lastPage || loadingPackages"
-                        @click="fetchPackages(currentPage + 1)"
-                    >
-                        Next
-                    </button>
+                    <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
+                        See More
+                        <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
+                    </div>
                 </div>
-            </SectionCard>
         </section>
-
-        <AppFooter />
+        <section>
+            <AppFooter />
+        </section>
     </div>
 </template>
 
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import SectionCard from '@/components/SectionCard.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import { Head, Link } from '@inertiajs/vue3';
@@ -369,6 +673,9 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 
 const packages = ref<any[]>([]);
 const accomodation = ref<any[]>([]);
+const experiences = ref<any[]>([]);
+const loadingExperiences = ref(true);
+const experiencesError = ref('');
 const loadingPackages = ref(true);
 const packagesError = ref('');
 const recRowRef = ref<HTMLElement | null>(null);
@@ -382,6 +689,9 @@ const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
 // Share functionality state (removed unused sharingPackages ref)
+
+// disable responsive
+
 
 // Winter packages state
 const winterPackages = ref<any[]>([]);
@@ -490,6 +800,36 @@ function sortLabel(value: SortValue) {
     const found = sortOptions.find((o) => o.value === value);
     return found ? found.label : 'Recommended';
 }
+
+const scrollLeft = () => {
+  const el = document.querySelector(".carousel");
+  el?.scrollBy({ left: -300, behavior: "smooth" });
+};
+
+const scrollRight = () => {
+  const el = document.querySelector(".carousel");
+  el?.scrollBy({ left: 300, behavior: "smooth" });
+};
+
+const accomodationScrollLeft = () => {
+  const el = document.querySelector(".carousel-accommodation");
+  el?.scrollBy({ left: -300, behavior: "smooth" });
+};
+
+const accomodationScrollRight = () => {
+  const el = document.querySelector(".carousel-accommodation");
+  el?.scrollBy({ left: 300, behavior: "smooth" });
+};
+
+const experienceScrollLeft = () => {
+  const el = document.querySelector(".carousel-experience");
+  el?.scrollBy({ left: -300, behavior: "smooth" });
+};
+
+const experienceScrollRight = () => {
+  const el = document.querySelector(".carousel-experience");
+  el?.scrollBy({ left: 300, behavior: "smooth" });
+};
 
 function changeSort(value: SortValue) {
     isSortOpen.value = false;
@@ -626,11 +966,68 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
         loadingPackages.value = false;
     }
 }
+async function fetchExperiences(page = 1, useCache = true) {
+    loadingExperiences.value = true;
+    experiencesError.value = '';
+    // Try cache first
+    if (useCache) {
+        const cache = localStorage.getItem('experienceList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
+                // 10 min
+                experiences.value = parsed.data;
+                currentPage.value = parsed.currentPage;
+                lastPage.value = parsed.lastPage;
+                loadingExperiences.value = false;
+                // Fetch fresh in background
+                fetchExperiences(page, false);
+                return;
+            }
+        }
+    }
+    try {
+        const res = await fetch(`${API_BASE}/experiences`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch experiences');
+        const data = await res.json();
+        experiences.value = Array.isArray(data.data) ? data.data : data;
+
+        currentPage.value = data.current_page || 1;
+        lastPage.value = data.last_page || 1;
+        // Save to cache
+        localStorage.setItem(
+            'experienceList',
+            JSON.stringify({
+                data: experiences.value,
+                currentPage: currentPage.value,
+                lastPage: lastPage.value,
+                timestamp: Date.now(),
+            }),
+        );
+    } catch (e: any) {
+        experiencesError.value = e.message || 'Error loading tour experiences';
+        // Try cache as fallback
+        const cache = localStorage.getItem('packageList');
+        if (cache) {
+            const parsed = JSON.parse(cache);
+            experiences.value = parsed.data;
+            currentPage.value = parsed.currentPage;
+            lastPage.value = parsed.lastPage;
+        }
+    } finally {
+        loadingExperiences.value = false;
+    }
+}
 onMounted(() => {
     fetchUser();
     fetchPackages();
     fetchAccomodationPackages();
     fetchWinterPackages();
+    fetchExperiences();
 });
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -834,10 +1231,20 @@ const bannerImages = [
     '/images/banners/12.jpg',
 ];
 
+const bgImages = [
+    'images/Home Assets/bgx.jpg',
+    'images/Home Assets/bg1.png',
+    'images/Home Assets/bg2.jpg',
+    'images/Home Assets/bg3.jpg',
+    'images/Home Assets/bg4.jpg',
+    'images/Home Assets/bg5.jpg',
+]
+
 
 const bannerIndex = ref(0);
 const isZoomed = ref(false);
 let bannerInterval: any = null;
+const bg = ref<string[]>([]);
 const banners = ref<string[]>([]);
 
 async function getBannerImages() {
@@ -871,11 +1278,11 @@ onMounted(async () => {
 
 onMounted(() => {
     bannerInterval = setInterval(() => {
-        if (bannerIndex.value === bannerImages.length - 1) {
+        if (bannerIndex.value === bgImages.length - 1) {
             // last → first should play reverse animation
             bannerIndex.value = 0;
         } else {
-            bannerIndex.value = (bannerIndex.value + 1) % bannerImages.length;
+            bannerIndex.value = (bannerIndex.value + 1) % bgImages.length;
         }
     }, 5000);
     // Zoom effect interval
