@@ -94,7 +94,7 @@ defineOptions({
         </section>
 
         <!-- section 3 -->
-        <section class="p-10 w-full relative overflow-hidden">
+        <section class="p-10 pb-0 w-full relative overflow-hidden">
             <div
                 class="absolute inset-0 bg-cover bg-center z-0"
                 style="background-image: url('/images/Villas/bg4.jpg');"
@@ -282,7 +282,7 @@ defineOptions({
 
 
         <!-- section 4 -->
-        <section class="w-full min-h-screen relative overflow-hidden">
+        <section class="w-full min-h-screen relative overflow-hidden -mt-20">
             <!-- Background image -->
             <div
                 class="absolute inset-0 bg-cover bg-center"
