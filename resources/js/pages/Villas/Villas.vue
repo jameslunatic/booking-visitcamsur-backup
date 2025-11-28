@@ -16,8 +16,12 @@ defineOptions({
     <div class="bg-white">
 
         <!-- section 1 -->
+        <!-- <section
+            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-[45%_0%] md:bg-[45%_5%] xl:bg-[45%_30%]"
+            style="background-image: url('/images/Villas/Villa BG.png');"
+        > -->
         <section
-            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-[45%_0%] md:bg-[45%_5%] xl:bg-[45%_15%] overflow-hidden"
+            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-center"
             style="background-image: url('/images/Villas/Villa BG.png');"
         >
             <div
@@ -25,21 +29,22 @@ defineOptions({
                 style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));"
             ></div>
 
-            <AppHeader/>
+            <!-- <AppHeader/> -->
 
-            <div class="relative z-10 flex flex-col items-center lg:pt-5 xl:pt-10 2xl:pr-6">
+            <!-- <div class="relative z-10 flex flex-col items-center lg:pt-5 xl:pt-10 2xl:pr-6"> -->
+            <div class="relative z-10 flex flex-col items-center pt-10 md:pt-12 lg:pt-17 xl:pt-28 2xl:pt-20 pr-6">
 
                 <img
                     src="/images/Villas/logo.png"
                     alt="Logo"
-                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-72 xl:h-72 object-contain"
+                    class="w-24 h-24 md:w-36 md:h-36 lg:w-62 lg:h-62 xl:w-72 xl:h-72 2xl:w-90 2xl:h-90 object-contain"
                 />
 
             </div>
         </section>
 
         <!-- section 2 -->
-        <section class="w-full relative">
+        <section class="w-full relative -mt-1.5 md:-mt-3 lg:-mt-4 xl:-mt-5.5 2xl:-mt-8">
 
             <div
                 class="absolute inset-0 w-full h-[20vh] bg-cover bg-[50%_100%] z-50 pointer-events-none mt-[47vh] xl:mt-[63vh] 2xl:mt-[62vh]
