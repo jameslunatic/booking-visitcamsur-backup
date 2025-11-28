@@ -16,6 +16,8 @@
 
     --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
+    --font-a4speed: A4Speed, sans-serif;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
@@ -87,15 +89,15 @@
        The gradient is fixed so it doesn't move when page content scrolls. */
 /* .global-bg {
     position: fixed;
-    inset: 0; 
-    z-index: -10; 
+    inset: 0;
+    z-index: -10;
     background-image: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%), url('/images/bgg.png');
     background-repeat: no-repeat, no-repeat;
     background-position:
         center top,
         center top;
     background-size: cover, cover;
-    pointer-events: none; 
+    pointer-events: none;
 } */
 
 @font-face {
@@ -139,13 +141,22 @@ body {
 
 }
 
+.bg-executive-golf-radial {
+  /* Define the radial gradient using the provided color stops */
+  background-image: radial-gradient(circle at 3rem, #0b9e66 2%, #0b9e66 10%, #1C5430 100%);
+  
+  
+  /* Set background-repeat to prevent tiling if the element is large */
+  background-repeat: no-repeat; 
+}
+
 /* Translucent, modern footer styles */
 .app-footer {
     /* a slightly lighter tint so the background shows more */
     @apply bg-white/40 dark:bg-white/40;
     backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(3px);
+    /* border-top: 1px solid rgba(255, 255, 255, 0.06); */
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -414,4 +425,12 @@ input[type='date'].custom-placeholder {
 /* Focus outline for keyboard users when scrolling elements receive focus */
 *:focus {
     outline-offset: 2px;
+}
+
+@font-face {
+    font-family: 'A4Speed';
+    src: url('/images/CWC Assets/A4SPEED-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
 }

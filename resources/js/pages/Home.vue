@@ -28,7 +28,7 @@
                 <div class="absolute inset-0 z-10 flex flex-col items-center justify-center mt-80 px-4 text-center">
                     <div class="flex flex-col gap-6">
                     <i class="mb-4 text-3xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
-                    <div class="relative hidden w-auto mx-30 items-center justify-center lg:block md:flex">
+                    <div class="relative hidden w-auto mx-10 items-center justify-center lg:block md:flex">
                         <p class="text-white text-xl mb-6">Let's get Started!</p>
                             <div class="relative hidden w-auto lg:block md:flex">
                             <input
@@ -53,13 +53,13 @@
                     </div>
                 </div>
             
-                <div class="absolute inset-x-0 top-[730px] z-0 h-[240px] overflow-hidden">
-                    <img src="/images/Home Assets/line-2.svg" alt="Waves" class="h-full w-full object-cover" />
+                <div class="absolute inset-x-0 bottom-0 z-0 h-[240px] overflow-hidden">
+                    <img src="/images/Home Assets/Home Line.png" alt="Waves" class="h-full w-full object-cover" />
                 </div>
             </div>
         </div>
         <section class="relative mt-10 mb-6 z-10">
-           <!-- <CategoryIcons /> -->
+           <CategoryIcons />
         </section>
 
         <section class="max-w-7xl mx-auto mb-10 px-4 w-full">
@@ -308,12 +308,12 @@
                             </Link>
                         </template>
                         </div>
-                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <Link :href="route('tour-package')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
                         See More
                         <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
-                </div>
+                </Link>
         </section>
         
         <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
@@ -508,12 +508,12 @@
                         </Link>
                     </template>
                 </div>
-                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <Link :href="route('accomodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
                         See More
                         <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
-                </div>
+                </Link>
         </section>
        <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
             <p class="font-semibold mb-6 text-xl text-gray-700">Experience CamSur</p>
@@ -534,7 +534,7 @@
                     →
                 </button>
             </div>
-                <div class="carousel-experience mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-experience my-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
@@ -648,12 +648,12 @@
                         </Link>
                     </template>
                 </div>
-                <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <!-- <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
                         See More
                         <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
-                </div>
+                </div> -->
         </section>
         <section>
             <AppFooter />

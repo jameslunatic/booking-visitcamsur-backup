@@ -17,6 +17,8 @@ import Waterfalls from './Categories/Waterfalls.vue';
 import WhatToDo from './Categories/What-to-do.vue';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
+import CWC from './CWC.vue';
+import VillaDelRey from './Villas/Villas.vue'
 
 const props = defineProps<{
     slug: string;
@@ -45,6 +47,8 @@ const slugMap: Record<string, string> = {
     mountains: 'Mountains',
     hotspring: 'Hot Spring',
     'pili-grove': 'Pili Grove',
+    cwc: 'CWC',
+    'villa-del-rey': 'Villa Del Rey',
 };
 
 const wtdBreadcrumbs = [
@@ -153,6 +157,10 @@ const fetchUser = async () => {
                                           ? Hotspring
                                           : props.slug === 'pili-grove'
                                             ? PiliGrove
+                                            : props.slug === 'cwc'
+                                            ? CWC
+                                            : props.slug === 'villa-del-rey'
+                                            ? VillaDelRey
                                             : null
             "
             :category-data="categoryData"

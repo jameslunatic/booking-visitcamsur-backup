@@ -4,6 +4,10 @@ import VillasHeader from '../../components/VillasHeader.vue';
 import VillasFooter from '../../components/VillasFooter.vue';
 import AppFooter from '../../components/AppFooter.vue';
 import AppHeader from '../../components/AppHeader.vue';
+
+defineOptions({
+    name: 'VillaDelRey',
+});
 </script>
 
 <template>
