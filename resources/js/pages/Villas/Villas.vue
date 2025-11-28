@@ -29,15 +29,15 @@ defineOptions({
                 style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));"
             ></div>
 
-            <!-- <AppHeader/> -->
+            <AppHeader/>
 
             <!-- <div class="relative z-10 flex flex-col items-center lg:pt-5 xl:pt-10 2xl:pr-6"> -->
-            <div class="relative z-10 flex flex-col items-center pt-10 md:pt-12 lg:pt-17 xl:pt-28 2xl:pt-20 pr-6">
+            <div class="relative z-10 flex flex-col items-center pt-0 md:pt-0 lg:pt-10 xl:pt-12 2xl:pt-10 pr-6 2xl:pr-10">
 
                 <img
                     src="/images/Villas/logo.png"
                     alt="Logo"
-                    class="w-24 h-24 md:w-36 md:h-36 lg:w-62 lg:h-62 xl:w-72 xl:h-72 2xl:w-90 2xl:h-90 object-contain"
+                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain"
                 />
 
             </div>
@@ -298,7 +298,6 @@ defineOptions({
         </section>
 
 
-        <!-- <VillasFooter /> -->
         <AppFooter />
     </div>
 
