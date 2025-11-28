@@ -32,8 +32,9 @@ function getCategoryIcon(icon: string) {
         <div class="container mx-auto px-4">
             <div class="flex gap-3 justify-center md:gap-6 overflow-hidden scrollbar-hide">
                 <div v-for="cat in categories" :key="cat.label"  class="flex w-full max-w-[60px] md:min-w-[70px] md:max-w-[260px] flex-col items-center justify-center flex-shrink-0">
+                <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state>
                     <div :class="['flex h-12 w-12 md:h-28 md:w-28 items-center justify-center md:justify-center rounded-full', cat.bg]">
-                        <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state>
+                        
                         <img
                             :src="getCategoryIcon(cat.icon)"
                             :alt="cat.label"
@@ -45,13 +46,12 @@ function getCategoryIcon(icon: string) {
                                 }
                             "
                         />
-                        
-                        </Link>
                     </div>
-                        <span
-                        class="mt-1 text-center text-lg text-gray-700 w-30 h-10 block leading-tight"
-                        v-html="cat.label"
-                        ></span>
+                    <span
+                    class="mt-1 text-center text-lg text-gray-700 w-30 h-10 block leading-tight"
+                    v-html="cat.label"
+                    ></span>
+                </Link>
                 </div>
             </div>
         </div>
