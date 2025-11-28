@@ -3,7 +3,6 @@ import { Head } from '@inertiajs/vue3';
 import AppHeader from '@/components/AppHeader.vue';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
-// import CWCFooter from '@/components/CWCFooter.vue';
 onMounted(() => {
     fetchUser();
 });
@@ -31,6 +30,15 @@ const fetchUser = async () => {
 defineOptions({
     name: 'CWC',
 });
+
+const galleryImages = [
+    '/images/CWC Assets/1.jpg',
+    '/images/CWC Assets/2.jpg',
+    '/images/CWC Assets/3.png',
+    '/images/CWC Assets/4.png',
+    '/images/CWC Assets/5.png',
+    '/images/CWC Assets/6.png',
+];
 
 const zeachBarImages = [
     '/images/CWC Assets/zeach-3.png',
@@ -71,17 +79,16 @@ const zeachBarImages = [
             <div class="mx-auto py-8 md:py-24">
                 <div class="relative py-12 md:py-16">
                     <div class="absolute right-0 top-[-8vh] bottom-0">
-                        <img src="/images/CWC Assets/bg.png" alt="Cable Tower" class="h-[84vh] w-auto object-contain scale-x-[-1] " loading="lazy" />
+                        <img src="/images/CWC Assets/bg.png" alt="Cable Tower" class="scale-y-[0.8] md:scale-y-[1] md:h-[84vh] w-auto object-contain scale-x-[-1] " loading="lazy" />
                     </div>
 
-                    <div class="relative z-10 max-w-4xl mx-auto">
+                    <div class="relative z-10 sm:max-w-4xl md:max-w-none lg:max-w-6xl mx-auto">
                         <div class="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
-                            <img src="/images/CWC Assets/WAKEBOARDING.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[1]" loading="lazy" />
+                            <img src="/images/CWC Assets/WAKEBOARDING.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1]" loading="lazy" />
                         </div>
 
-                        <p class="text-center text-base md:text-md text-[#445c76] leading-relaxe lg:whitespace-nowrap">
+                        <p class="text-center text-md md:text-lg lg:text-xl text-[#445c76] leading-relaxed whitespace-normal">
                             The world-class cable park is the largest in the country, sprawling over 6 hectares of land. With its state-of-the-art
-                            <span class="block mt-2"></span>
                             facilities, the cable park has become a favorite among international wakeboarders and wakeskaters.
                         </p>
                     </div>
@@ -89,24 +96,13 @@ const zeachBarImages = [
             </div>
 
             <div class="w-full overflow-hidden">
-                <div class="flex gap-0">
-                    <div class="min-w-[16.666%] aspect-square">
-                        <img src="/images/CWC Assets/1.jpg" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <div class="min-w-[16.666%] aspect-square">
-                        <img src="/images/CWC Assets/2.jpg" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <div class="min-w-[16.666%] aspect-square">
-                        <img src="/images/CWC Assets/3.png" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <div class="min-w-[16.666%] aspect-square">
-                        <img src="/images/CWC Assets/4.png" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <div class="min-w-[16.666%] aspect-square z-10">
-                        <img src="/images/CWC Assets/5.png" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <div class="min-w-[16.666%] aspect-square z-10">
-                        <img src="/images/CWC Assets/6.png" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
+                <div class="marquee-container">
+                    <div class="marquee-track" aria-hidden="true">
+                        <div v-for="(image, index) in [...galleryImages, ...galleryImages]" :key="`marquee-2-${index}`" class="marquee-slide">
+                            <div class="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px]">
+                                <img :src="image" alt="Wakeboarding" class="w-full h-full object-cover" loading="lazy" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -117,24 +113,21 @@ const zeachBarImages = [
                 <div class="relative py-12 md:py-16">
                     <div class="absolute left-0 top-[-8vh] bottom-0">
                         <div class="relative h-[84vh] w-auto">
-                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="h-[84vh] w-auto object-contain" loading="lazy" />
-                            <div class="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent"></div>
+                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[0.8] md:scale-y-[1] md:h-[84vh] w-auto object-contain" loading="lazy" />
+                            <div class="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent hidden md:block"></div>
                         </div>
                     </div>
 
                     <div class="relative z-10 mx-auto">
                         <div class="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
-                            <img src="/images/CWC Assets/THIS IS WHERE THE ACTION IS.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[1]" loading="lazy" />
+                            <img src="/images/CWC Assets/THIS IS WHERE THE ACTION IS.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1]" loading="lazy" />
                         </div>
 
-                        <p class="text-center text-base md:text-md text-[#445c76] leading-relaxe lg:whitespace-nowrap">
+                        <p class="text-center text-base md:text-xl text-[#445c76] leading-relaxed whitespace-normal">
                             The park offers an action-filled vacation for thrill-seekers of all skill levels, with a variety of obstacles, jumps, and rails to
-                            <span class="block mt-2"></span>
                             conquer. Despite its world-class reputation, the cable park offers friendly prices, making it an affordable destination for
-                            <span class="block mt-2"></span>
                             wakeboarding and wakeskating enthusiasts. Whether you're a beginner or a pro, the cable park is the ultimate destination
-                            <span class="block mt-2"></span>
-                            for an unforgettable wakeboarding and wakeskating   experience.
+                            for an unforgettable wakeboarding and wakeskating experience.
                         </p>
                     </div>
                 </div>
@@ -142,7 +135,7 @@ const zeachBarImages = [
         </section>
 
         <section class="bg-[#0a5693] relative z-30" style="background: linear-gradient(to right, #0a5693 0%, #1a6ba3 30%, #2a7eb3 50%, #1a6ba3 70%, #0a5693 100%);">
-            <div class="py-4 md:py-8 lg:py-9 flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4 relative z-10 px-4">
+            <div class="py-4 md:py-8 lg:py-9 flex flex-row justify-center items-center gap-2 md:gap-4 relative z-10 px-4">
                 <img src="/images/CWC Assets/membercard.png" alt="Member Card" class="h-auto w-16 md:w-auto object-contain" loading="lazy" />
                 <h1 class="text-white text-2xl md:text-4xl lg:text-5xl text-center"><span class="font-a4speed" style="font-weight: bold;">WAKEBOARDING</span> <br><span class="font-a4speed" style="font-weight: bold;">MEMBERSHIP</span></h1>
             </div>
@@ -228,8 +221,8 @@ const zeachBarImages = [
                 <div class="space-y-6 md:space-y-8 lg:space-y-10">
                     <div class="flex flex-col items-center justify-center gap-3 md:gap-4">
                         <div class="flex flex-row items-center justify-center gap-2 md:gap-4">
-                            <img src="/images/CWC Assets/vest.png" alt="vest" class="w-12 h-12 md:w-16 md:h-16 lg:w-auto lg:h-auto object-contain" loading="lazy" />
-                            <p class="text-[#213142] text-2xl md:text-3xl lg:text-5xl font-a4speed uppercase text-center font-black">
+                            <img src="/images/CWC Assets/vest.png" alt="vest" class="w-16 h-16 md:w-16 md:h-16 lg:w-auto lg:h-auto object-contain" loading="lazy" />
+                            <p class="text-[#213142] text-4xl md:text-3xl lg:text-5xl font-a4speed uppercase text-center font-black">
                                 <span class="">equipment</span>
                                 <span class="block -mt-1">rental</span>
                             </p>
@@ -307,14 +300,14 @@ const zeachBarImages = [
         </section>
 
         <section class="bg-[#0a5693] relative z-30" style="background: linear-gradient(to right, #0a5693 0%, #1a6ba3 30%, #2a7eb3 50%, #1a6ba3 70%, #0a5693 100%);">
-            <div class="py-8 md:py-9 flex justify-center items-center gap-4 relative z-10">
-                <img src="/images/CWC Assets/7.png" alt="Member Card" class="h-auto w-auto object-contain" loading="lazy" />
-                <div class="text-white text-2xl md:text-5xl text-center tracking-wider"><span class="font-a4speed">ATV ADVENTURE TRAIL</span></div>
+            <div class="px-1 py-8 md:py-9 flex justify-center items-center gap-4 relative z-10">
+                <img src="/images/CWC Assets/7.png" alt="Member Card" class="h-auto w-auto sm:w-16 sm:h-16 object-contain" loading="lazy" />
+                <div class="text-white text-3xl md:text-5xl text-center tracking-wider"><span class="font-a4speed">ATV ADVENTURE TRAIL</span></div>
             </div>
         </section>
 
         <section class="w-full min-h-screen bg-white" style="background-image: url('/images/CWC Assets/bgggg.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;">
-            <p class="text-[#4b5f7a] text-lg md:text-2xl font-normal text-center lg:whitespace-nowrap py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
+            <p class="text-[#4b5f7a] text-md md:text-2xl font-normal text-center lg:whitespace-nowrap py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
 
             <div class="container mx-auto px-4 py-2 md:py-12">
                 <div class="flex flex-col md:flex-row items-center justify-center gap-10 w-full mb-10">
@@ -331,7 +324,7 @@ const zeachBarImages = [
                     </div>
                     <div class="flex flex-col gap-2 md:gap-6">
                         <div class="flex flex-row items-center justify-center gap-6 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
-                            <img src="/images/CWC Assets/9.png" alt="atv" class="w-24 h-24 object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 130.<sup class="text-xs text-[#213142]">00</sup></p>
@@ -343,7 +336,7 @@ const zeachBarImages = [
                         </div>
 
                         <div class="flex flex-row items-center justify-center gap-6 md:gap-10 ">
-                            <img src="/images/CWC Assets/10.png" alt="atv" class="w-24 h-24 object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
@@ -370,7 +363,7 @@ const zeachBarImages = [
                     </div>
                     <div class="flex flex-col gap-2 md:gap-6">
                         <div class="flex flex-row items-center justify-center gap-6 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
-                            <img src="/images/CWC Assets/9.png" alt="atv" class="w-24 h-24 object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
@@ -382,7 +375,7 @@ const zeachBarImages = [
                         </div>
 
                         <div class="flex flex-row items-center justify-center gap-6 md:gap-10">
-                            <img src="/images/CWC Assets/10.png" alt="atv" class="w-24 h-24 object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
@@ -409,7 +402,7 @@ const zeachBarImages = [
                     </div>
                     <div class="flex flex-col gap-2 md:gap-6">
                         <div class="flex flex-row items-center justify-center gap-6 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
-                            <img src="/images/CWC Assets/9.png" alt="atv" class="w-24 h-24 object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
@@ -421,7 +414,7 @@ const zeachBarImages = [
                         </div>
 
                         <div class="flex flex-row items-center justify-center gap-6 md:gap-10">
-                            <img src="/images/CWC Assets/10.png" alt="atv" class="w-24 h-24 object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">ATV</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
@@ -436,37 +429,31 @@ const zeachBarImages = [
             </div>
         </section>
 
-        <section class="relative overflow-hidden bg-[#f5f6f8]">
-            <div class="absolute inset-0 pointer-events-none">
-                <div class="absolute -left-[70%] -top-[-2%] w-[200%] h-[120%] bg-[#b2db61] rounded-[45%] rotate-[-3deg]"></div>
-                <div class="absolute -right-[10%] top-[5%] w-[69%] h-[70%] bg-[#66ba64] rounded-[50%] rotate-[-10deg]"></div>
-                <!-- <div class="absolute inset-x-0 -left-[20%] bottom-[-24%] w-[150%] h-[120%] bg-[#fecb90] rounded-[50%]"></div> -->
-            </div>
+        <!-- Zeach Bar -->
+        <section class="bg-[#f5f6f8]">
+            <!-- section background image -->
+            <img src="/images/CWC Assets/CWC ZEACH LINE 1.png" alt="Zeach Bar illustration" class="w-full object-contain hidden md:block" loading="lazy" />
 
-            <div class="relative z-10 flex flex-col lg:flex-row items-center lg:items-end gap-10 lg:gap-16">
-                <div class="w-full flex justify-center relative">
-                    <img src="/images/CWC Assets/bgz2.png" alt="Zeach Bar illustration" class="w-[160%] object-contain" loading="lazy" />
-                    <img src="/images/CWC Assets/Zeach Bar.png" alt="Zeach Bar logo" class="absolute translate-x-[-55%] -translate-y-[-100%] w-[20%] object-contain z-20" loading="lazy" />
-                </div>
+            <!-- background for mobile -->
+            <img src="/images/CWC Assets/bggg.png" alt="Zeach Bar illustration" class="w-full object-contain block md:hidden" loading="lazy" />
 
-                <div class="absolute bottom-50 right-0 w-full lg:w-1/2 flex flex-col items-center gap-6">
-                    <div class="bg-[#193d4c] rounded-[40px] px-4 md:px-6 md:pt-6 md:pb-16 w-full max-w-2xl">
-                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 md:gap-1">
-                            <div v-for="image in zeachBarImages" :key="image" class="overflow-hidden bg-white/5">
-                                <img :src="image" alt="Zeach Bar dish" class="w-full aspect-square object-cover" loading="lazy" />
-                            </div>
+            <div class="relative lg:absolute bottom-5 lg:bottom-50 lg:right-0 w-full lg:w-1/2 flex flex-col items-center gap-4 md:gap-6 md:px-0 -mt-8 md:-mt-12 lg:mt-0">
+                <div class="bg-[#193d4c] px-3 pt-4 pb-10 md:px-2 md:pt-2 md:pb-16 w-full max-w-2xl rounded-b-2xl">
+                    <div class="grid grid-cols-4 md:grid-cols-4 gap-2 md:gap-3 lg:gap-1">
+                        <div v-for="image in zeachBarImages" :key="image" class="overflow-hidden bg-white/5 rounded-sm md:rounded-none">
+                            <img :src="image" alt="Zeach Bar dish" class="w-full lg:aspect-square object-cover" loading="lazy" />
                         </div>
                     </div>
+                </div>
 
-                    <a href="#" class="absolute -bottom-15 text-center items-center justify-center gap-2 rounded-3xl bg-[#0a508c] px-24 py-3 text-white font-a4speed uppercase tracking-wide font-black text-2xl">
-                        Zeach Bar Menu <br> <span class="text-sm text-[#fecb90]">See Full Menu ></span>
-                    </a>
+                <a href="#" class="relative lg:absolute bottom-10 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-md">
+                    Zeach Bar Menu <br> <span class="text-xs md:text-sm text-[#fecb90]">See Full Menu ></span>
+                </a>
 
-                    <div class="absolute -bottom-35 text-center left-0 w-full">
-                        <p class="text-[#4b5f7a] text-base md:text-lg max-w-2xl mx-auto font-normal">
-                            Grab a bite, sip something cool, and soak in the good vibes at <br> <span class="">Zeach Bar, CWC’s ultimate hangout spot.</span>
-                        </p>
-                    </div>
+                <div class="relative lg:absolute bottom-10 lg:-bottom-35 text-center left-0 w-full px-4 md:px-0 mt-1 md:mt-6 lg:mt-0">
+                    <p class="text-[#4b5f7a] text-sm md:text-base lg:text-lg max-w-2xl mx-auto font-normal">
+                        Grab a bite, sip something cool, and soak in the good vibes at <br class="hidden md:block"> <span class="">Zeach Bar, CWC's ultimate hangout spot.</span>
+                    </p>
                 </div>
             </div>
         </section>
@@ -479,5 +466,47 @@ const zeachBarImages = [
     background-image: url('/images/CWC Assets/bgx.jpg');
     background-size: cover;
     background-position: center;
+}
+
+.marquee-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 0;
+    width: fit-content;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-slide {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marquee-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 </style>
