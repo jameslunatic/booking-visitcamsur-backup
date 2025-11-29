@@ -78,43 +78,35 @@ const zeachImages = [
         </div>
 
 
-        <div class="relative max-w-full overflow-hidden h-screen md:-mt-16">
-            <img src="/images/Pili Grove Assets/PILI BG 2.png" alt="Waves" class="absolute h-screen w-full object-cover object-bottom" loading="lazy" />
-            <div class="flex flex-col w-full items-center gap-6">
-                    <div class="relative w-auto text-center items-center justify-center mt-60 lg:block text-white">
-                        <p class="text-7xl font-potato">THE NEWEST GOLF COURSE SOUTH OF LUZON</p>
-                        <div class="w-7xl mt-10 text-left px-4 text-sm lg:text-xl leading-10">
-                            <p>Escape the city and unwind with a relaxing round of golf at our scenic 9-hole course overlooking Mt. Isarog. Enjoy premium facilities and a peaceful setting perfect for both beginners and seasoned players. No gear? We’ve got you covered with easy rentals—just swing, play, and relax on the greens.</p>
-                            <div class="relative text-2xl mt-30 text-white max-w-7xl mx-auto text-left ">
-                                <strong>Gallery</strong>
-                            </div>
-                        </div>
-                    </div>
+        <div class="relative max-w-full overflow-hidden h-screen -mt-16">
+            <img src="/images/Pili Grove Assets/PILI BG 2.png" alt="Waves" class="absolute inset-0 h-full w-full object-cover object-bottom overflow-hidden" loading="lazy" />
+            <div class="flex flex-col items-center justify-center gap-6 mt-35 lg:block text-white">
+                <div class="relative text-7xl font-potato text-center">
+                    THE NEWEST GOLF COURSE SOUTH OF LUZON
+                </div>
+                <div class="hidden md:block relative max-w-7xl mt-10 text-sm mx-auto lg:text-xl leading-10 overflow-auto">
+                    Escape the city and unwind with a relaxing round of golf at our scenic 9-hole course overlooking Mt. Isarog. Enjoy premium facilities and a peaceful setting perfect for both beginners and seasoned players. No gear? We’ve got you covered with easy rentals—just swing, play, and relax on the greens.
+                </div>
             </div>
         </div>
 
-        <div class="relative mx-auto max-w-8xl -mt-75 z-20">
-            <div class="flex flex-wrap gap-3 justify-center px-4">
-                <div v-for="(image, index) in piliGroveImages" :key="index" class=" rounded-lg overflow-hidden">
-                    <img :src="image" alt="Pili Grove Image" class="w-[200px] h-full object-cover" loading="lazy"/>
+        <div class="relative overflow-hidden mx-auto max-w-full -mt-70 md:-mt-60 z-20 my-20">
+            <strong class="block text-white text-xl mx-auto md:max-w-7xl ml-3 text-left overflow-hidden">Gallery</strong>
+            <div class="relative flex gap-3 md:justify-center p-4 overflow-auto scroll-smooth">
+                <div v-for="(image, index) in piliGroveImages" :key="index" class="rounded-lg">
+                    <img :src="image" alt="Pili Grove Image" class="min-w-[200px] md:w-[100px] h-full object-cover" loading="lazy"/>
                 </div> 
             </div>
-            <div class="flex justify-center mt-6 mb-30 text-green-600 hover:text-green-800 cursor-pointer gap-6">
-                <!-- <p>View All</p> -->
-                <!-- <svg width="10" height="20" viewBox="0 0 19 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.48706 3.5L14.6881 15.875L3.48806 28.5" stroke="green" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg> -->
-
-            </div>   
+            
         </div>
 
         <!-- <div class="absolute inset-x-0 top-[1720px] z-1 h-[220px] overflow-hidden -rotate-1">
                 <img src="/images/Pili Grove Assets/-----2.png" alt="Waves" class="h-full w-full" />
         </div> -->
-        <div class="relative max-w-full overflow-hidden h-screen md:-mt-40">
-            <div class="mt-20 flex gap-20 z-20 justify-center">
-                <div class="flex flex-col text-white z-10 gap-6 text-xl justify-center items-center h-full">
-                    <div>
+        <div class="relative flex flex-col gap-30 max-w-full overflow-hidden w-full -mt-25 md:-mt-20">
+            <div class="md:mb-30 flex flex-col lg:flex-row gap-10 z-20 justify-center mt-10">
+                <div class="flex flex-col text-white z-10 gap-6 text-xl justify-center items-center h-full ">
+                    <div class="mx-4">
                         <div class="p-3 px-4 flex gap-3 w-fit items-center justify-center rounded-full text-white text-sm font-semibold bg-executive-golf-radial mb-4">
                             <img src="images/Pili Grove Assets/11.png" class="w-1/9 h-auto" style=""/>
                             <p>EXECUTIVE GOLF</p>
@@ -190,9 +182,8 @@ const zeachImages = [
                     </div>
                 </div>
 
-
-                <div class="flex flex-col text-white z-10 text-xl h-full">
-                        <div>
+                <div class="flex flex-col text-white z-10 gap-6 text-xl justify-center items-center h-full">
+                        <div class="mx-4">
                             <div class="p-2 flex gap-3 w-[200px] text-white text-sm font-semibold bg-executive-golf-radial items-center justify-center rounded-full mb-4">
                                 <img src="images/Pili Grove Assets/22.png" class="w-auto h-[30px]" loading="lazy"/>
                                 <p>DRIVING RANGE</p>
@@ -226,155 +217,26 @@ const zeachImages = [
                                             GOLF CLUB<br />RENTALS
                                             <p class=" text-amber-300">MAX 2 PLAYERS</p>
                                         </div>
-                                        <div class="text-green-900">
-                                            <strong>₱ 650.00</strong>
-                                            <p>PER HOUR</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="absolute flex top-0 w-full">
-                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-1/2 z-0" loading="lazy" />
-                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-1/2 rotate-y-180 right-0" loading="lazy" />
-                    </div>
-            </div>
-            <!-- Golf -->
-            <!-- <div class="absolute z-20 left-0 h-screen w-1/2 object-cover overflow-hidden">
-                
-                <section class="absolute left-35 top-0 h-full w-full">
-                    <div class="flex flex-col text-white gap-6 text-xl justify-center items-center h-full">
-                        <div>
-                            <div class="p-3 px-4 flex gap-3 w-fit items-center justify-center rounded-full text-white text-sm font-semibold bg-executive-golf-radial mb-4">
-                                <img src="images/Pili Grove Assets/11.png" class="w-1/9 h-auto" style=""/>
-                                <p>EXECUTIVE GOLF</p>
-                                
-                            </div>
-                            <div class="flex gap-2">
-                                <div>
-                                    <img src="/images/Pili Grove Assets/a.png" alt="" class="inline h-auto w-[190px]"/>
-                                </div>
-                                <div>
-                                    <img src="/images/Pili Grove Assets/b.png" alt="" class="inline h-auto w-[190px] "/>
-                                </div>
-                                <div class="ml-3 flex flex-col gap-3 text-center">
-                                    <div class="flex flex-col py-3 bg-[#004735] text-lg rounded-2xl">
-                                        <strong>9 HOLE</strong>
-                                        <strong class="-mt-2">GREEN</strong>
-                                    </div>
-                                    <div>
-                                        <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                            REGULAR RATE
-                                        </div>
-                                        <div class="text-[#517b23] text-lg">
-                                            <strong>₱ 650.00</strong>
-                                            <p class="-mt-2">PER HOUR</p>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                            NIGHT RATE
-                                        </div>
-                                        <div class="text-[#517b23] text-lg">
-                                            <strong>₱ 750.00</strong>
-                                            <p class="-mt-2">PER HOUR</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-
-                            <div class="flex gap-2">
-                                <div>
-                                    <img src="/images/Pili Grove Assets/c.png" alt="" class="inline h-auto w-[190px]" loading="lazy"/>
-                                </div>
-                                <div>
-                                    <img src="/images/Pili Grove Assets/d.png" alt="" class="inline h-auto w-[190px]" loading="lazy"/>
-                                </div>
-                                <div class="ml-3 flex flex-col gap-3 text-center">
-                                    <div class="flex flex-col py-3 bg-[#004735] text-lg rounded-2xl">
-                                        <strong>18 HOLE</strong>
-                                        <strong class="-mt-2">GREEN</strong>
-                                    </div>
-                                    <div>
-                                        <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                            REGULAR RATE
-                                        </div>
-                                        <div class="text-[#517b23] text-lg">
-                                            <strong>₱ 650.00</strong>
-                                            <p class="-mt-2">PER HOUR</p>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                            NIGHT RATE
-                                        </div>
-                                        <div class="text-[#517b23] text-lg">
-                                            <strong>₱ 750.00</strong>
-                                            <p class="-mt-2">PER HOUR</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            
-            <div class="absolute right-0 h-screen w-1/2 object-cover overflow-hidden ">
-                <img src="/images/Pili Grove Assets/bgg.png" alt="" class="rotate-y-180" loading="lazy" />
-                <section class="absolute top-37 ml-3 h-full w-full">
-                    <div class="flex flex-col text-white text-xl h-full">
-                        <div>
-                            <div class="p-2 flex gap-3 w-[200px] text-white text-sm font-semibold bg-executive-golf-radial items-center justify-center rounded-full mb-4">
-                                <img src="images/Pili Grove Assets/22.png" class="w-auto h-[30px]" loading="lazy"/>
-                                <p>DRIVING RANGE</p>
-                                
-                            </div>
-                            <div class="flex gap-2">
-                                <div>
-                                    <img src="/images/Pili Grove Assets/e.png" alt="" class="inline h-auto w-[400px]" loading="lazy"/>
-                                </div>
-                                <div class="ml-3 flex flex-col gap-5 text-center">
-                                    <div>
-                                        <div class="px-6 py-2 bg-[#517b23] text-xl rounded-3xl">
-                                            REGULAR AND<br> NIGHT RATE
-                                        </div>
                                         <div class="text-[#517b23]">
                                             <strong>₱ 650.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
                                     </div>
-                                    <div>
-                                        <div class="px-6 py-2 bg-[#517b23] text-xl rounded-full">
-                                            TEE GIRL
-                                        </div>
-                                        <div class="text-[#517b23]">
-                                            <strong>₱ 750.00</strong>
-                                            <p>PER HOUR</p>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="px-6 py-2 bg-[#517b23] text-md rounded-3xl">
-                                            GOLF CLUB<br />RENTALS
-                                            <p class=" text-amber-300">MAX 2 PLAYERS</p>
-                                        </div>
-                                        <div class="text-green-900">
-                                            <strong>₱ 650.00</strong>
-                                            <p>PER HOUR</p>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </section>
-            </div> -->
-            <img src="/images/Pili Grove Assets/PILI ZEACH LINE.png" alt="" class="absolute w-full bottom-0 z-5 h-auto" loading="lazy"/>
+
+                    <div class="absolute md:flex flex-col top-0 w-full">
+                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-screen md:w-1/2 z-0" loading="lazy" />
+                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-screen md:hidden z-0" loading="lazy" />
+                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="hidden md:w-1/2 rotate-y-180 right-0" loading="lazy" />
+                        
+                    </div>
+            </div>  
+            <div class="">
+                <img src="/images/Pili Grove Assets/PILI ZEACH LINE.png" alt="" class="absolute w-full bottom-0 z-5 h-auto" loading="lazy"/>
+            </div>
         </div>
         
         <div class="relative max-w-full overflow-hidden h-[800px] -mt-10 bg-black">
