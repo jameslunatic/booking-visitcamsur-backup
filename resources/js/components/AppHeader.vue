@@ -235,7 +235,7 @@ onUnmounted(() => {
                     </div> -->
 
                     <!-- Search Icon (mobile / tablet) -->
-                    <div class="relative flex w-44 sm:w-52 md:hidden rounded-full border-gray-200 bg-gray-100">
+                    <!-- <div class="relative flex w-44 sm:w-52 md:hidden rounded-full border-gray-200 bg-gray-100">
                         <button @click="handleSearch" class="absolute top-1/2 left-3 flex h-6 w-6 -translate-y-1/2 items-center justify-center">
                             <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path
@@ -253,9 +253,9 @@ onUnmounted(() => {
                             placeholder="Nalalata Falls?"
                             class="w-full rounded-full border py-1.5 pr-4 pl-10 text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:outline-none"
                         />
-                    </div>
+                    </div> -->
                     <!-- Suggestions Dropdown -->
-                    <div
+                    <!-- <div
                         v-if="suggestions.length && searchQuery"
                         class="absolute top-full left-0 z-20 mt-2 hidden w-full rounded-lg border border-gray-200 bg-white shadow-lg lg:block"
                     >
@@ -272,7 +272,7 @@ onUnmounted(() => {
                                 </Link>
                             </li>
                         </ul>
-                    </div>
+                    </div> -->
                 </div>
             </div>
 
@@ -528,7 +528,7 @@ onUnmounted(() => {
         <!-- Mobile Menu -->
         <div v-if="isMobileMenuOpen" class="border-t border-gray-200 bg-white lg:hidden">
             <!-- Mobile Search -->
-            <div class="border-b border-gray-100 p-4 md:hidden">
+            <!-- <div class="border-b border-gray-100 p-4 md:hidden">
                 <div class="relative">
                     <input
                         v-model="searchQuery"
@@ -547,8 +547,7 @@ onUnmounted(() => {
                             />
                         </svg>
                     </button>
-                    <!-- TODO: modify mobile to have similar behaviour -->
-                    <!-- Suggestions Dropdown (Mobile) -->
+                    
                     <div
                         v-if="suggestions.length && searchQuery"
                         class="absolute top-full left-0 z-20 mt-2 w-full rounded-lg border border-gray-200 bg-white shadow-lg"
@@ -568,7 +567,7 @@ onUnmounted(() => {
                         </ul>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Mobile Navigation -->
             <nav class="p-4">

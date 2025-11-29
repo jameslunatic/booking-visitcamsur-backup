@@ -2,9 +2,9 @@
     <div
         class="relative flex min-h-screen flex-col"
     >
-        <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
         <!-- Hero -->
-        <div class="relative max-w-full overflow-hidden h-screen -mt-230 md:-mt-32 lg:-mt-22">
+        <div class="relative max-w-full overflow-hidden h-[40rem]">
+            <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
             <Transition name="fade">
             <img
                 :key="bannerIndex"
@@ -19,36 +19,39 @@
                 "
             />
             </Transition>
-            <div class="mt-40">
-                <img 
-                src="/images/logo_white.png" 
-                alt="Camsur Logo"  
-                class="absolute left-1/2 -translate-x-1/2 mt-10 h-24 md:h-32 lg:h-100 w-auto"
-                />
-                <div class="absolute inset-0 z-10 flex flex-col items-center justify-center mt-80 px-4 text-center">
-                    <div class="flex flex-col gap-6">
-                    <i class="mb-4 text-3xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
-                    <div class="relative hidden w-auto mx-10 items-center justify-center lg:block md:flex">
-                        <p class="text-white text-xl mb-6">Let's get Started!</p>
-                            <div class="relative hidden w-auto lg:block md:flex">
-                            <input
-                                v-model="searchQuery"
-                                @keyup.enter="handleSearch"
-                                @keydown="handleSearchKeydown"
-                                type="text"
-                                placeholder="Where to go"
-                                class="w-full rounded-full border text-center py-2.5 border-gray-200 bg-gray-100 text-sm text-black placeholder-gray-400 placeholder:text-center focus:ring-2 focus:ring-blue-400 focus:outline-none"
-                            />
-                            <button @click="handleSearch" class="absolute top-1/2 right-3 flex h-6 w-6 -translate-y-1/2 items-center justify-center">
-                                <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
+            <div class="flex flex-col items-center justify-center max-w-full">
+                <div class="relative w-full h-full">
+                    <img 
+                    src="/images/logo_white.png" 
+                    alt="Camsur Logo"  
+                    class="absolute left-1/2 -translate-x-1/2 h-72 w-auto"
+                    />
+                </div>
+                
+                <div class="z-10 flex flex-col mx-auto mt-auto h-screen items-center justify-center px-4 text-center">
+                    <div class="flex flex-col gap-6 justify-center">
+                        <i class="mb-4 text-xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
+                        <div class="w-auto mx-10 items-center justify-center">
+                            <p class="text-white text-xl mb-6">Let's get Started!</p>
+                                <div class="w-auto flex border border-gray-200 bg-gray-100 rounded-full">
+                                <input
+                                    v-model="searchQuery"
+                                    @keyup.enter="handleSearch"
+                                    @keydown="handleSearchKeydown"
+                                    type="text"
+                                    placeholder="Where to go"
+                                    class="w-full rounded-full border text-center py-2.5  text-sm text-black placeholder-gray-400 placeholder:text-center focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                                />
+                                <button @click="handleSearch" class="h-full w-auto items-center p-3 justify-center">
+                                    <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -64,7 +67,7 @@
 
         <section class="max-w-7xl mx-auto mb-10 px-4 w-full">
              <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
-                <div class="flex gap-6"> 
+                <div class="flex flex-col md:flex-row gap-6"> 
                     <Card class="relative h-100 w-full rounded-xl overflow-hidden">
                         <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
                         <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
