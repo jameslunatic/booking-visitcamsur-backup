@@ -241,7 +241,7 @@ const zeachImages = [
         
         <div class="flex flex-col md:flex-row max-h-4xl overflow-y-hidden bg-black -mt-10">
             <div class="relative w-full h-full object-cover bg-black">
-                <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute mt-20 w-1/2 right-5 border border-white h-xl" loading="lazy"/>
+                <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute mt-20 w-1/2 right-5 h-xl" loading="lazy"/>
                 <img src="/images/Pili Grove Assets/bgs.jpg" alt="Waves" class="z-1 w-full h-[803px]" loading="lazy"/>
             </div>
             <div class="relative w-full h-full bg-green-600">
