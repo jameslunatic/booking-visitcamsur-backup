@@ -104,7 +104,7 @@ const zeachImages = [
                 <img src="/images/Pili Grove Assets/-----2.png" alt="Waves" class="h-full w-full" />
         </div> -->
         <div class="relative flex flex-col gap-30 max-w-full overflow-hidden w-full -mt-25 md:-mt-20">
-            <div class="md:mb-30 flex flex-col lg:flex-row gap-10 z-20 justify-center mt-10">
+            <div class="md:mb-30 flex flex-col lg:flex-row z-20 justify-center mt-10">
                 <div class="flex flex-col text-white z-10 gap-6 text-xl justify-center items-center h-full ">
                     <div class="mx-4">
                         <div class="p-3 px-4 flex gap-3 w-fit items-center justify-center rounded-full text-white text-sm font-semibold bg-executive-golf-radial mb-4">
@@ -239,26 +239,44 @@ const zeachImages = [
             </div>
         </div>
         
-        <div class="relative max-w-full overflow-hidden h-[800px] -mt-10 bg-black">
-            <div class="flex">
-                <section class="absolute">
-                    <img src="/images/Pili Grove Assets/bggg.png" alt="Waves" class="w-auto top-30" loading="lazy"/>
-                    <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute w-auto top-30 left-120" loading="lazy"/>
-                </section>
-                <section>
-                    <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="absolute right-0 h-full w-1/2" loading="lazy"/>
-                    <section class="absolute grid grid-cols-3 top-40 right-35 space-x-2 space-y-2">
+        <div class="flex flex-col md:flex-row max-h-4xl overflow-y-hidden bg-black -mt-10">
+            <div class="relative w-full h-full object-cover bg-black">
+                <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute mt-20 w-1/2 right-5 border border-white h-xl" loading="lazy"/>
+                <img src="/images/Pili Grove Assets/bgs.jpg" alt="Waves" class="z-1 w-full h-[803px]" loading="lazy"/>
+            </div>
+            <div class="relative w-full h-full bg-green-600">
+                <div class="grid grid-cols-3 mx-20 mt-25 justify-center absolute">
+                    <div v-for="image in zeachImages">
+                        <img :src=image class="w-[200px] h-auto" loading="lazy"/>
+                    </div>
+                </div>
+                <div> 
+                <p class="absolute text-lg bottom-50 mx-30 object-center text-center text-white">Unwind after a round or simply enjoy a peaceful dining<br /> experience. Food, drinks, and a perfect atmosphere await.</p>
+                </div>
+                <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="h-[803px] w-full z-0" loading="lazy"/>             
+                
+            </div>
+        </div>
+        <!-- <div class="relative max-w-full overflow-hidden h-[800px] -mt-10">
+            <div class="flex-col">
+                <div class="w-1/2 h-full object-cover">
+                    <img src="/images/Pili Grove Assets/bgs.jpg" alt="Waves" class="z-1 w-1/2 h-full" loading="lazy"/>
+                    <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute w-auto h-full" loading="lazy"/>
+                </div>
+                <div class="w-1/2 h-full object-cover">
+                    <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="absolute -mt-30 md:right-0 h-full w-full md:w-1/2" loading="lazy"/>
+                    <section class="absolute grid grid-cols-3 md:top-40 md:right-35 space-x-2 space-y-2">
                         <div v-for="image in zeachImages" class="" >
                             <img :src=image class="w-[200px] h-auto" loading="lazy"/>
                         </div>
                     </section>
-                    <div class="absolute text-center right-50 bottom-[90px] ">
+                    <div class="absolute text-center md:right-50 md:bottom-[90px] ">
                     <div class="flex flex-col gap-6 items-center">
                         <p class="text-lg text-white">Unwind after a round or simply enjoy a peaceful dining<br /> experience. Food, drinks, and a perfect atmosphere await.</p>
                     </div>
                 </div>
-                </section>
             </div>
-        </div>
+            </div>
+        </div> -->
     </div>
 </template>
