@@ -20,7 +20,7 @@
             />
             </Transition>
             <div class="flex flex-col items-center justify-center max-w-full">
-                <div class="relative w-full h-full">
+                <div class="relative w-full">
                     <img 
                     src="/images/logo_white.png" 
                     alt="Camsur Logo"  
@@ -28,7 +28,7 @@
                     />
                 </div>
                 
-                <div class="z-10 flex flex-col mx-auto mt-auto h-screen items-center justify-center px-4 text-center">
+                <div class="z-10 flex flex-col mx-auto h-[700px] items-center justify-center px-4 text-center">
                     <div class="flex flex-col gap-6 justify-center">
                         <i class="mb-4 text-xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
                         <div class="w-auto mx-10 items-center justify-center">
