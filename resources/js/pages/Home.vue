@@ -66,16 +66,14 @@
         </section>
 
         <section class="max-w-11/12 mx-auto mb-10 px-4 w-full">
-             <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
+             <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
                 <div class="flex flex-col md:flex-row gap-6"> 
-                    <Card class="relative h-100 w-full rounded-xl overflow-hidden">
+                    <Card class="relative h-125 w-full rounded-xl overflow-hidden">
                         <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
                         <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
-                        <div v-else class="relative h-100 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
-                            <Transition name="fade">
+                        <div v-else class="relative h-125 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                                 <img
-                                        :key="bannerIndex"
-                                        :src="banners[bannerIndex]"
+                                        :src="banners[0]"
                                         alt="Pili Grove Golf"
                                         class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
                                         :class="isZoomed ? 'scale-110': 'scale-100'"
@@ -86,10 +84,9 @@
                                             }
                                         "
                                     />
-                            </Transition>
                             </div>
                     </Card>
-                    <Card class="relative h-100 w-full rounded-xl overflow-hidden">
+                    <Card class="relative h-125 w-full rounded-xl overflow-hidden">
                          <div class="relative h-full w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                             <img
                                 src="/images/Home Assets/ads.png"
