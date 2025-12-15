@@ -344,7 +344,7 @@
                 <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel-accommodation mt-4 mx-18 flex gap-3.5 overflow-hidden no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-accommodation mt-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
