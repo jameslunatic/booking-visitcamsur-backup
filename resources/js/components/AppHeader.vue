@@ -6,11 +6,12 @@ import axios from 'axios';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 
 const page = usePage();
+
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
 const suggestions = ref<{ title: string; id: string }[]>([]);
-
+const homeButtonIdentifier = ref(false);
 // Cart functionality
 const { getCartItemCount, getCartItems, getCartTotal, removeFromCart } = useCart();
 const cartItemCount = getCartItemCount;
@@ -40,6 +41,7 @@ function handleSearch() {
         case 'Home':
             // Home page search logic
             // e.g., emit event to parent or call API for packages
+            homeButtonIdentifier.value = true;
             alert('Searching in Home: ' + searchQuery.value);
             break;
         case 'Destinations':
@@ -280,6 +282,7 @@ onUnmounted(() => {
             <nav class="flex w-full items-center justify-center gap-6 text-white">
                 <!-- Menu Links -->
                 <div class="hidden items-center gap-6 lg:flex">
+                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base">Home</Link>
                     <Link
                         :href="route('tour-package')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"

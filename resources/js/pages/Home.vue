@@ -65,7 +65,7 @@
            <CategoryIcons />
         </section>
 
-        <section class="max-w-7xl mx-auto mb-10 px-4 w-full">
+        <section class="max-w-11/12 mx-auto mb-10 px-4 w-full">
              <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
                 <div class="flex flex-col md:flex-row gap-6"> 
                     <Card class="relative h-100 w-full rounded-xl overflow-hidden">
@@ -118,26 +118,29 @@
         </section>
 
         <!-- Tour Packages Carousel -->
-        <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
-            <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
-            <p></p>
-            <div class="relative h-full gap-60 items-center">
+        <section class="container mx-auto max-w-full bg-[#035095] flex-1 px-4 py-10 md:mt-10">
+            <div class="mx-18">
+                <p class="font-semibold text-xl text-white">Tour Packages</p>
+                <p class="text-white">Curated experiences for the perfect CamSur adventure</p>
+            </div>
+            
+            <div class="relative h-full w-full gap-50 items-center">
                 <button
-                    @click="scrollLeft"
-                    class="absolute left-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                    @click="accomodationScrollLeft"
+                    class="absolute left-3 top-55 z-50 -translate-y-1/2 hover:bg-white px-3 py-2 rounded-full border border-white"
                 >
-                    ←
+                    <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
                 </button>
 
                 <!-- RIGHT ARROW -->
                 <button
-                    @click="scrollRight"
-                    class="absolute right-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                    @click="accomodationScrollRight"
+                    class="absolute right-6 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-white"
                 >
-                    →
+                <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel mt-4 mx-18 flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
 
                         <template v-if="loadingPackages">
                             <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
@@ -208,9 +211,9 @@
                                 v-for="pkg in packages"
                                 :key="pkg.id"
                                 :href="route('packages.show', pkg.id)"
-                                class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-72"
+                                class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-60"
                             >
-                                <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                                <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                     <img
                                         :src="getPackageImage(pkg)"
                 
@@ -312,33 +315,36 @@
                         </template>
                         </div>
                 <Link :href="route('tour-package')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                    <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
+                    <div class="px-6 py-3 border border-white text-white rounded-3xl">
                         See More
                         <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
                 </Link>
         </section>
         
-        <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
-            <p class="font-semibold mb-6 text-xl text-gray-700">Accommodation Packages</p>
-            <p></p>
-            <div class="relative h-full gap-60 items-center">
+        <section class="container mx-auto max-w-full py-10 flex-1 px-4 bg-[#E5EDF4]">
+            <div class="mx-18">
+                <p class="font-semibold text-xl text-[#035095]">Accommodation Packages</p>
+                <p class="text-gray-500">Comfortable stays for your CamSur Adventure</p>
+            </div>
+            
+            <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="accomodationScrollLeft"
-                    class="absolute left-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                    class="absolute left-3 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-[#035095]"
                 >
-                    ←
+                    <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
                 </button>
 
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accomodationScrollRight"
-                    class="absolute right-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                    class="absolute right-6 top-55 z-50 -translate-y-1/2  px-3 py-2 rounded-full border border-[#035095]"
                 >
-                    →
+                <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel-accommodation mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-accommodation mt-4 mx-18 flex gap-8 overflow-hidden no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
@@ -409,9 +415,9 @@
                             v-for="pkg in accomodation"
                             :key="pkg.id"
                             :href="route('packages.show', pkg.id)"
-                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-72"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-60"
                         >
-                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded bg-gray-200 md:h-48">
+                            <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                 <img
                                     :src="getPackageImage(pkg)"
             
@@ -512,32 +518,35 @@
                     </template>
                 </div>
                 <Link :href="route('accomodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                    <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
+                    <div class="px-6 py-3 bg-gray-50 hover:bg-gray-200 rounded-3xl border border-[#035095] text-[#035095]">
                         See More
                         <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
                 </Link>
         </section>
-       <section class="container mx-auto mt-8 max-w-7xl flex-1 px-4 md:mt-10">
-            <p class="font-semibold mb-6 text-xl text-gray-700">Experience CamSur</p>
-            <p></p>
-            <div class="relative h-full gap-60 items-center">
+       <section class="container mx-auto mt-8 max-w-full flex-1 px-4 md:my-10">
+            <div class="mx-18">
+                <p class="font-semibold text-xl text-gray-700">Experience CamSur</p>
+                <p>Explore, Enjoy, and Have Fun with CamSur</p>
+            </div>
+            
+            <div class="relative h-full w-full gap-50 items-center">
                 <button
-                    @click="experienceScrollLeft"
-                    class="absolute left-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                    @click="accomodationScrollLeft"
+                    class="absolute left-3 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
                 >
-                    ←
+                    <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
                 </button>
 
                 <!-- RIGHT ARROW -->
                 <button
-                    @click="experienceScrollRight"
-                    class="absolute right-0 top-50 z-50 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow"
+                    @click="accomodationScrollRight"
+                    class="absolute right-6 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
                 >
-                    →
+                <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel-experience my-4 flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-experience my-4 mx-18 flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
@@ -608,7 +617,7 @@
                             v-for="pkg in experiences"
                             :key="pkg.id"
                             :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
-                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-72"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-60"
                         >
                             <div class="relative flex h-[24rem] items-center justify-center overflow-hidden rounded">
                                 <img

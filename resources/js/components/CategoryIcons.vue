@@ -11,7 +11,7 @@ const categories = [
     // { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600', slug: 'lake' },
     // { label: 'Islands', icon: '/images/Islands.svg', bg: 'bg-blue-400', slug: 'islands' },
     // { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400', slug: 'beaches' }, // typo in file, use Beches.svg
-    { label: 'Pili Grove', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
+    { label: 'Pili Grove Golf', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
     { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
     { label: 'Villa Del Rey', icon: 'images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
 ];
@@ -31,14 +31,14 @@ function getCategoryIcon(icon: string) {
     <section class="z-10">
         <div class="container mx-auto px-4">
             <div class="flex gap-3 justify-center md:gap-6 overflow-hidden scrollbar-hide">
-                <div v-for="cat in categories" :key="cat.label"  class="flex w-full max-w-[100px] md:min-w-[70px] md:max-w-[260px] flex-col items-center md:justify-center flex-shrink-0">
+                <div v-for="cat in categories" :key="cat.label"  class="flex w-full max-w-[100px] md:min-w-[70px] md:max-w-[400px] flex-col items-center md:justify-center flex-shrink-0">
                 <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state>
-                    <div :class="['flex h-24 w-24 md:h-28 md:w-28 items-center justify-center md:justify-center rounded-full', cat.bg]">
+                    <div :class="['flex h-24 w-24 md:h-36 md:w-36 items-center justify-center md:justify-center rounded-full', cat.bg]">
                         
                         <img
                             :src="getCategoryIcon(cat.icon)"
                             :alt="cat.label"
-                            class="h-10 w-auto items-center justify-center md:h-14"
+                            class="h-20 w-auto items-center justify-center md:h-22"
                             @error="
                                 (event) => {
                                     const t = event.target as HTMLImageElement;
@@ -48,7 +48,7 @@ function getCategoryIcon(icon: string) {
                         />
                     </div>
                     <span
-                    class="mt-1 text-center text-lg text-gray-700 md:w-30 h-10 block leading-tight"
+                    class="mt-1 text-center text-lg text-gray-700 md:w-full h-10 block leading-tight"
                     v-html="cat.label"
                     ></span>
                 </Link>
