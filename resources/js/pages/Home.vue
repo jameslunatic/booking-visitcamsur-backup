@@ -126,7 +126,7 @@
             
             <div class="relative h-full w-full gap-50 items-center">
                 <button
-                    @click="accomodationScrollLeft"
+                    @click="scrollLeft"
                     class="absolute left-2 top-55 z-50 -translate-y-1/2 hover:bg-white px-3 py-2 rounded-full border border-white"
                 >
                     <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
@@ -134,7 +134,7 @@
 
                 <!-- RIGHT ARROW -->
                 <button
-                    @click="accomodationScrollRight"
+                    @click="scrollRight"
                     class="absolute right-4 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-white"
                 >
                 <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
