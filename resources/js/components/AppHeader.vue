@@ -522,9 +522,11 @@ onUnmounted(() => {
                         </div>
                     </div>
                 </div>
+                <Link :href="props.user === null ? route('tour-package') : route('login')">
                 <div class="bg-[#3d7ad1] font-semibold text-[#fadc3f] px-2 md:px-4 py-2 rounded-lg hover:bg-[#255bb5] whitespace-nowrap">
                     BOOK NOW
                 </div>
+                </Link>
             </div>
         </div>
 

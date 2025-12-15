@@ -126,7 +126,9 @@
                     @click="scrollLeft"
                     class="absolute left-2 top-55 z-50 -translate-y-1/2 hover:bg-white px-3 py-2 rounded-full border border-white"
                 >
-                    <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
+                    <svg width="8" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
                 </button>
 
                 <!-- RIGHT ARROW -->
@@ -134,7 +136,9 @@
                     @click="scrollRight"
                     class="absolute right-4 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-white"
                 >
-                <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
+                    <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
                 </button>
             </div>
                 <div class="carousel mt-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
@@ -312,9 +316,11 @@
                         </template>
                         </div>
                 <Link :href="route('tour-package')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                    <div class="px-6 py-3 border border-white text-white rounded-3xl">
+                    <div class="px-6 py-3 flex gap-3 items-center border rounded-3xl border-white text-white">
                         See More
-                        <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
+                        <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+                        </svg>
                     </div>
                 </Link>
         </section>
@@ -330,7 +336,10 @@
                     @click="accomodationScrollLeft"
                     class="absolute left-2 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-[#035095]"
                 >
-                    <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
+                    <svg width="8" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
+
                 </button>
 
                 <!-- RIGHT ARROW -->
@@ -338,7 +347,9 @@
                     @click="accomodationScrollRight"
                     class="absolute right-4 top-55 z-50 -translate-y-1/2  px-3 py-2 rounded-full border border-[#035095]"
                 >
-                <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
+                    <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
                 </button>
             </div>
                 <div class="carousel-accommodation mt-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
@@ -515,9 +526,11 @@
                     </template>
                 </div>
                 <Link :href="route('accomodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                    <div class="px-6 py-3 bg-gray-50 hover:bg-gray-200 rounded-3xl border border-[#035095] text-[#035095]">
+                    <div class="px-6 py-3 flex gap-3 items-center bg-gray-50 hover:bg-gray-200 rounded-3xl border border-[#035095] text-[#035095]">
                         See More
-                        <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
+                        <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
+                        </svg>
                     </div>
                 </Link>
         </section>
@@ -532,7 +545,9 @@
                     @click="accomodationScrollLeft"
                     class="absolute left-2 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
                 >
-                    <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
+                    <svg width="8"  height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
                 </button>
 
                 <!-- RIGHT ARROW -->
@@ -540,7 +555,9 @@
                     @click="accomodationScrollRight"
                     class="absolute right-4 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
                 >
-                <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
+                    <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
                 </button>
             </div>
                 <div class="carousel-experience my-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
