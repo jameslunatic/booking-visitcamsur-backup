@@ -127,7 +127,7 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="accomodationScrollLeft"
-                    class="absolute left-3 top-55 z-50 -translate-y-1/2 hover:bg-white px-3 py-2 rounded-full border border-white"
+                    class="absolute left-2 top-55 z-50 -translate-y-1/2 hover:bg-white px-3 py-2 rounded-full border border-white"
                 >
                     <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
                 </button>
@@ -135,12 +135,12 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accomodationScrollRight"
-                    class="absolute right-6 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-white"
+                    class="absolute right-4 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-white"
                 >
                 <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel mt-4 mx-18 flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel mt-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
 
                         <template v-if="loadingPackages">
                             <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
@@ -211,7 +211,7 @@
                                 v-for="pkg in packages"
                                 :key="pkg.id"
                                 :href="route('packages.show', pkg.id)"
-                                class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-60"
+                                class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-64"
                             >
                                 <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                     <img
@@ -331,7 +331,7 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="accomodationScrollLeft"
-                    class="absolute left-3 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-[#035095]"
+                    class="absolute left-2 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-[#035095]"
                 >
                     <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
                 </button>
@@ -339,12 +339,12 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accomodationScrollRight"
-                    class="absolute right-6 top-55 z-50 -translate-y-1/2  px-3 py-2 rounded-full border border-[#035095]"
+                    class="absolute right-4 top-55 z-50 -translate-y-1/2  px-3 py-2 rounded-full border border-[#035095]"
                 >
                 <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel-accommodation mt-4 mx-18 flex gap-8 overflow-hidden no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-accommodation mt-4 mx-18 flex gap-3.5 overflow-hidden no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
@@ -415,7 +415,7 @@
                             v-for="pkg in accomodation"
                             :key="pkg.id"
                             :href="route('packages.show', pkg.id)"
-                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-60"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-64"
                         >
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                 <img
@@ -533,7 +533,7 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="accomodationScrollLeft"
-                    class="absolute left-3 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
+                    class="absolute left-2 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
                 >
                     <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 scale-x-[-1]" />
                 </button>
@@ -541,12 +541,12 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accomodationScrollRight"
-                    class="absolute right-6 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
+                    class="absolute right-4 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
                 >
                 <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-2 w-4 text-[#035095]" />
                 </button>
             </div>
-                <div class="carousel-experience my-4 mx-18 flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-experience my-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
@@ -617,7 +617,7 @@
                             v-for="pkg in experiences"
                             :key="pkg.id"
                             :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
-                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-60"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-64"
                         >
                             <div class="relative flex h-[24rem] items-center justify-center overflow-hidden rounded">
                                 <img
