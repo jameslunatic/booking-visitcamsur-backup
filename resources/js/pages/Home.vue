@@ -485,13 +485,13 @@
                                         <span class="text-base font-extrabold  md:text-lg">₱ {{
                                             (pkg.total_amount/pkg.number_of_nights).toFixed(2)
                                         }}</span>
-                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per night</span>
+                                        <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            (pkg.total_amount/pkg.number_of_nights/pkg.number_of_pax).toFixed(2)
+                                            (pkg.total_amount/pkg.number_of_nights).toFixed(2)
                                         }}</span>
-                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                        <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
                                     <template v-if="getFirstPromoTag(pkg)">
                                         <div
