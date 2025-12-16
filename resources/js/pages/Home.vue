@@ -205,7 +205,7 @@
                                         <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                                     </div>
                                     <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
-                                        from ₱ {{ pkg.price.toLocaleString() }}
+                                        from ₱ {{ pkg.price.toLocaleString() }} 
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                     </div>
                                 </div>
@@ -415,7 +415,7 @@
                                     <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                                 </div>
                                 <div class="mt-auto text-base font-bold md:text-lg">
-                                    from ₱ {{ pkg.price.toLocaleString() }}
+                                    from ₱ {{ pkg.price }}
                                     <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                 </div>
                             </div>
@@ -429,7 +429,7 @@
                         <Link
                             v-for="pkg in accomodation"
                             :key="pkg.id"
-                            :href="route('packages.show', pkg.id)"
+                            :href="route('accomodations.show', pkg.id)"
                             class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-64"
                         >
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
@@ -481,9 +481,15 @@
                                     <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                                 </div>
                                 <div class="mt-auto flex items-center justify-between">
-                                    <div class="flex flex-col leading-tight">
-                                        <span class="text-base font-extrabold  md:text-lg">{{
-                                            pkg.price_display
+                                    <div v-if="pkg.id === 9 || pkg.id === 10" class="flex flex-col leading-tight">
+                                        <span class="text-base font-extrabold  md:text-lg">₱ {{
+                                            (pkg.total_amount/pkg.number_of_nights).toFixed(2)
+                                        }}</span>
+                                        <span class="text-xs font-normal text-gray-500 md:text-sm">per night</span>
+                                    </div>
+                                    <div v-else class="flex flex-col leading-tight">
+                                        <span class="text-base font-extrabold  md:text-lg">₱ {{
+                                            (pkg.total_amount/pkg.number_of_nights/pkg.number_of_pax).toFixed(2)
                                         }}</span>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                                     </div>
@@ -954,7 +960,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
             const parsed = JSON.parse(cache);
             if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
                 // 10 min
-                packages.value = parsed.data;
+                accomodation.value = parsed.data;
                 currentPage.value = parsed.currentPage;
                 lastPage.value = parsed.lastPage;
                 loadingPackages.value = false;
@@ -965,7 +971,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`${API_BASE}/accommodation-packages?page=${page}`, {
+        const res = await fetch(`${API_BASE}/accommodation-packages`, {
             headers: {
                 Accept: 'application/json',
             },
