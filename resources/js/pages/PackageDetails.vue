@@ -701,6 +701,7 @@ const isDescriptionLong = computed(() => {
 });
 
 const breadcrumbItems = computed(() => [
+    { title: 'Home', href: '/'},
     { title: 'Tour Packages', href: '/tour-package' },
     { title: pkg.value?.activity || 'Adventure', href: '#' },
     { title: pkg.value?.title || 'Package Details', href: '#' },

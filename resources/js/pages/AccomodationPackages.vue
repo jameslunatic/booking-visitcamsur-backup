@@ -158,7 +158,7 @@ function addToTripCart(item: any) {
             style="background-image: url('/images/bgg.png')"
         ></div>
         <AppHeader :user="user" />
-        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
             <p class="text-xs text-slate-700 md:text-sm">Comfortable stays for your CamSur Adventure</p>
             <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
@@ -196,7 +196,12 @@ function addToTripCart(item: any) {
                         </div>
 
                         <!-- Price Section -->
-                        <div class="inline-flex gap-1 px-5">
+                        <div v-if="item.id === 9 || item.id === 10" class="inline-flex gap-1 px-5">
+                            <p class="font-semibold text-[#2eb9f2]">₱{{ (item.total_amount/item.number_of_nights).toFixed(2) }}</p>
+                            per night
+                        </div>
+
+                        <div v-else class="inline-flex gap-1 px-5">
                             <p class="font-semibold text-[#2eb9f2]">₱{{ (item.total_amount/item.number_of_nights).toFixed(2) }}</p>
                             per person
                         </div>
