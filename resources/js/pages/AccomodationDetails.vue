@@ -263,7 +263,7 @@
                 </div>
 
                 <!-- Info Row: Rating, Duration, Max -->
-                <div v-if="recommendations.length" class="mt-8 md:mt-10">
+                <div v-if="recommendations.length" class="mt-8 md:my-10">
                     <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">Don't miss these</h2>
                     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
                         <Link
@@ -297,10 +297,11 @@
                     </div>
                 </div>
                 <!-- Description Box -->
-                <AppFooter />
+                
             </div>
         </div>
     </div>
+    <AppFooter />
 </template>
 
 <script setup lang="ts">
