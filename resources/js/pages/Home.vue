@@ -105,8 +105,8 @@
                             <div class="absolute inset-0 bg-gradient-to-r from-[#00bbc5]/90 via-[#00bbc5]/90 to-[#2eb9f2]/70"></div>
                             <div class="absolute inset-0 bg-opacity-30 flex m-15">
                                 <div class="flex flex-col gap-3">
-                                <span class="text-white text-4xl font-bold">TOUR<br>PACKAGES</span>
-                                <span class="text-white text-2xl">Book top tours and <br> stays at special prices!</span>
+                                <span class="text-white text-5xl font-bold">TOUR<br>PACKAGES</span>
+                                <span class="text-white text-3xl">Book top tours and <br> stays at special prices!</span>
                                 </div>
                                 <Link :href="route('tour-package')">
                                     <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-9 py-4 mt-3 rounded-full text-lg">
