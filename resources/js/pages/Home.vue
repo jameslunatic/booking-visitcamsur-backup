@@ -3,8 +3,9 @@
         class="relative flex min-h-screen flex-col"
     >
         <!-- Hero -->
-        <div class="relative max-w-full overflow-hidden h-[40rem]">
+        <div class="relative max-w-full bg-[#65cec8] overflow-hidden h-[40rem]">
             <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
+            
             <Transition name="fade">
             <img
                 :key="bannerIndex"
@@ -19,6 +20,7 @@
                 "
             />
             </Transition>
+            <div class="absolute inset-0 bg-black/10"></div>
             <div class="flex flex-col items-center justify-center max-w-full">
                 <div class="relative w-full">
                     <img 
@@ -1271,12 +1273,17 @@ const bannerImages = [
 ];
 
 const bgImages = [
-    'images/Home Assets/bgx.jpg',
-    'images/Home Assets/bg1.png',
-    'images/Home Assets/bg2.jpg',
-    'images/Home Assets/bg3.jpg',
-    'images/Home Assets/bg4.jpg',
-    'images/Home Assets/bg5.jpg',
+    '/images/banners/banner1.jpg',
+    '/images/banners/banner2.jpg',
+    '/images/banners/banner3.jpg',
+    '/images/banners/banner4.jpg',
+    '/images/banners/banner5.jpg',
+    '/images/banners/banner6.jpg',
+    '/images/banners/banner7.jpg',
+    '/images/banners/banner8.jpg',
+    '/images/banners/banner9.jpg',
+    '/images/banners/banner10.jpg',
+    '/images/banners/banner11.jpg',
 ]
 
 
