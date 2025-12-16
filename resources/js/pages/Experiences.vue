@@ -10,7 +10,7 @@
         ></div>
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <div class="flex min-h-screen flex-col">
-            <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+            <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
                         <h2 class="text-lg font-bold text-black md:text-xl">CamSur Experiences</h2>
@@ -84,11 +84,13 @@
                     
                 </template>
             </section>
+            <AppFooter />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
+import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { Link } from '@inertiajs/vue3';
 import axios from 'axios';

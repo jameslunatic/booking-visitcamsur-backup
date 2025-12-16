@@ -282,7 +282,7 @@ onUnmounted(() => {
             <nav class="flex w-full items-center justify-center gap-6 text-white">
                 <!-- Menu Links -->
                 <div class="hidden items-center gap-6 lg:flex">
-                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base">Home</Link>
+                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Home</Link>
                     <Link
                         :href="route('tour-package')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"

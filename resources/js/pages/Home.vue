@@ -55,7 +55,7 @@
                         </div>
                     </div>
                 </div>
-            
+                
                 <div class="absolute inset-x-0 bottom-0 z-0 h-[240px] overflow-hidden">
                     <img src="/images/Home Assets/Home Line.png" alt="Waves" class="h-full w-full object-cover" />
                 </div>
@@ -87,11 +87,14 @@
                             </div>
                     </Card>
                     <Card class="relative h-125 w-full rounded-xl overflow-hidden">
+                        <Transition name="fade">
                          <div class="relative h-full w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                             <img
-                                src="/images/Home Assets/ads.png"
+                                :key="bannerIndex"
+                                :src="banners[bannerIndex+1]"
                                 alt="Pili Grove Golf"
-                                class="feature-card-img transition-transform duration-[4500ms] ease-in-out"
+
+                                class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
                                 @error="
                                     (event) => {
                                         const target = event.target as HTMLImageElement;
@@ -99,17 +102,21 @@
                                     }
                                 "
                             />
+                            <div class="absolute inset-0 bg-gradient-to-r from-[#2eb9f2]/90 via-[#2eb9f2]/80 to-[#2eb9f2]/60"></div>
                             <div class="absolute inset-0 bg-opacity-30 flex m-15">
                                 <div class="flex flex-col gap-3">
-                                <span class="text-white text-4xl font-bold">HOT DEALS<br>ON TOURS AND<br>ACCOMODATIONS</span>
+                                <span class="text-white text-4xl font-bold">TOUR<br>PACKAGES</span>
                                 <span class="text-white text-2xl">Book top tours and <br> stays at special prices!</span>
                                 </div>
-                                <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-6 py-3 mt-3 rounded-full text-sm">
-                                    See Packages
-                                    <img src="/images/Home Assets/Next.svg" alt="Arrow Right" class="inline h-2 w-2 ml-2"/>
-                                </span>
+                                <Link :href="route('tour-package')">
+                                    <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-9 py-4 mt-3 rounded-full text-lg">
+                                        See Packages
+                                        <img src="/images/Home Assets/Next.svg" alt="Arrow Right" class="inline h-2 w-2 ml-2"/>
+                                    </span>
+                                </Link>
                             </div>
                          </div>
+                        </Transition>
                     </Card>
                 </div>
         </section>

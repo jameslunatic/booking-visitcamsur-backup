@@ -793,7 +793,7 @@ onMounted(() => {
                     </Link>
                 </template>
             </div>
-            <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+            <div class="col-span-full my-10 flex justify-center gap-3 md:gap-4">
                 <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingPackages" @click="fetchPackages(currentPage - 1)">Previous</button>
                 <span class="flex items-center text-sm text-slate-600">Page {{ currentPage }} of {{ lastPage }}</span>
                 <button
