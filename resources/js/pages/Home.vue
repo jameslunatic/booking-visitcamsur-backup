@@ -68,10 +68,10 @@
         <section class="max-w-11/12 mx-auto mb-10 px-4 w-full">
              <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
                 <div class="flex flex-col md:flex-row gap-6"> 
-                    <Card class="relative h-125 w-full rounded-xl overflow-hidden">
+                    <Card class="relative h-155 w-full rounded-xl overflow-hidden">
                         <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
                         <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
-                        <div v-else class="relative h-125 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
+                        <div v-else class="relative h-155 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                                 <img
                                         :src="banners[0]"
                                         alt="Pili Grove Golf"
@@ -86,7 +86,7 @@
                                     />
                             </div>
                     </Card>
-                    <Card class="relative h-125 w-full rounded-xl overflow-hidden">
+                    <Card class="relative h-155 w-full rounded-xl overflow-hidden">
                         <Transition name="fade">
                          <div class="relative h-full w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
                             <img
@@ -102,7 +102,7 @@
                                     }
                                 "
                             />
-                            <div class="absolute inset-0 bg-gradient-to-r from-[#2eb9f2]/90 via-[#2eb9f2]/80 to-[#2eb9f2]/60"></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-[#00bbc5]/90 via-[#00bbc5]/90 to-[#2eb9f2]/70"></div>
                             <div class="absolute inset-0 bg-opacity-30 flex m-15">
                                 <div class="flex flex-col gap-3">
                                 <span class="text-white text-4xl font-bold">TOUR<br>PACKAGES</span>

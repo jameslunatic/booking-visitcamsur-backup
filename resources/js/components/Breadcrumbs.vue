@@ -17,6 +17,9 @@ defineProps<{
         <BreadcrumbList>
             <template v-for="(item, index) in breadcrumbs" :key="index">
                 <BreadcrumbItem>
+                    <Link :href="route('home')">Home</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
                     <template v-if="index === breadcrumbs.length - 1">
                         <BreadcrumbPage>{{ item.title }}</BreadcrumbPage>
                     </template>
