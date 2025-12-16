@@ -5,21 +5,36 @@
         <!-- Hero -->
         <div class="relative max-w-full bg-[#65cec8] overflow-hidden h-[40rem]">
             <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
-            
-            <Transition name="fade">
-            <img
-                :key="bannerIndex"
-                :src="bgImages[bannerIndex]"
-                alt="Camsur Landscape"
-                class="absolute feature-card-img inset-0 h-full w-full object-cover"
-                @error="
-                    (event) => {
-                        const target = event.target as HTMLImageElement;
-                        if (target) target.src = '/images/logo_blue.png';
-                    }
-                "
-            />
-            </Transition>
+
+            <div class="absolute inset-0">
+                <img
+                    :src="bgImages[heroAIndex]"
+                    alt="Camsur Landscape"
+                    class="absolute hero-bg feature-card-img inset-0 h-full w-full object-cover"
+                    :class="heroTopIsA ? 'opacity-100' : 'opacity-0'"
+                    loading="eager"
+                    fetchpriority="high"
+                    @error="
+                        (event) => {
+                            const target = event.target as HTMLImageElement;
+                            if (target) target.src = '/images/logo_blue.png';
+                        }
+                    "
+                />
+                <img
+                    :src="bgImages[heroBIndex]"
+                    alt="Camsur Landscape"
+                    class="absolute hero-bg feature-card-img inset-0 h-full w-full object-cover"
+                    :class="heroTopIsA ? 'opacity-0' : 'opacity-100'"
+                    loading="eager"
+                    @error="
+                        (event) => {
+                            const target = event.target as HTMLImageElement;
+                            if (target) target.src = '/images/logo_blue.png';
+                        }
+                    "
+                />
+            </div>
             <div class="absolute inset-0 bg-black/10"></div>
             <div class="flex flex-col items-center justify-center max-w-full">
                 <div class="relative w-full">
@@ -1289,10 +1304,45 @@ const bgImages = [
 
 
 const bannerIndex = ref(0);
+const heroTopIsA = ref(true);
+const heroAIndex = ref(0);
+const heroBIndex = ref(1);
 const isZoomed = ref(false);
 let bannerInterval: any = null;
+let heroInterval: any = null;
 const bg = ref<string[]>([]);
 const banners = ref<string[]>([]);
+
+function preloadImage(url: string) {
+    return new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        img.src = url;
+    });
+}
+
+async function advanceHeroBackground() {
+    if (!bgImages.length) return;
+
+    const currentIndex = heroTopIsA.value ? heroAIndex.value : heroBIndex.value;
+    const nextIndex = (currentIndex + 1) % bgImages.length;
+    const nextUrl = bgImages[nextIndex];
+
+    await preloadImage(nextUrl);
+
+    if (heroTopIsA.value) {
+        heroBIndex.value = nextIndex;
+        requestAnimationFrame(() => {
+            heroTopIsA.value = false;
+        });
+    } else {
+        heroAIndex.value = nextIndex;
+        requestAnimationFrame(() => {
+            heroTopIsA.value = true;
+        });
+    }
+}
 
 async function getBannerImages() {
     const loadedBanners = ref(false);
@@ -1324,18 +1374,17 @@ onMounted(async () => {
 
 
 onMounted(() => {
-    bannerInterval = setInterval(() => {
-        if (bannerIndex.value === bgImages.length - 1) {
-            // last → first should play reverse animation
-            bannerIndex.value = 0;
-        } else {
-            bannerIndex.value = (bannerIndex.value + 1) % bgImages.length;
-        }
+    preloadImage(bgImages[0]);
+    preloadImage(bgImages[1] ?? bgImages[0]);
+
+    heroInterval = setInterval(() => {
+        advanceHeroBackground();
     }, 5000);
     // Zoom effect interval
 });
 onUnmounted(() => {
     clearInterval(bannerInterval);
+    clearInterval(heroInterval);
 });
 
 </script>
@@ -1360,6 +1409,11 @@ onUnmounted(() => {
 
 .fade-leave-to {
   opacity: 0;
+}
+
+.hero-bg {
+  transition: opacity 1s ease-in-out;
+  will-change: opacity;
 }
 
 /* -------- Forward (normal slide) -------- */
