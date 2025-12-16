@@ -11,7 +11,7 @@
                 :key="bannerIndex"
                 :src="bgImages[bannerIndex]"
                 alt="Camsur Landscape"
-                class="absolute inset-0 h-full w-full object-cover"
+                class="absolute feature-card-img inset-0 h-full w-full object-cover"
                 @error="
                     (event) => {
                         const target = event.target as HTMLImageElement;
@@ -32,7 +32,8 @@
                 
                 <div class="z-10 flex flex-col mx-auto h-[700px] items-center justify-center px-4 text-center">
                     <div class="flex flex-col gap-6 justify-center">
-                        <i class="mb-4 text-xl text-white md:text-xl lg:text-xl">Find your calm. Chase your Thrill. Only in CamSur.</i>
+                        <i class="text-xl text-yellow-400 font-extrabold md:text-xl lg:text-xl">Home of Survivor, Home of Adventure.</i>
+                        <i class="mb-4 -mt-4 text-white md:text-md lg:text-md">Get ready, Get soaked, Get unstoppable.</i>
                         <div class="w-auto mx-10 items-center justify-center">
                             <p class="text-white text-xl mb-6">Let's get Started!</p>
                                 <div class="w-auto flex border border-gray-200 bg-gray-100 rounded-full">
@@ -42,7 +43,7 @@
                                     @keydown="handleSearchKeydown"
                                     type="text"
                                     placeholder="Where to go"
-                                    class="w-full rounded-full border text-center py-2.5  text-sm text-black placeholder-gray-400 placeholder:text-center focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                                    class="w-full rounded-full border text-center py-2.5  text-sm text-black placeholder-gray-400 placeholder:text-center focus:outline-none"
                                 />
                                 <button @click="handleSearch" class="h-full w-auto items-center p-3 justify-center">
                                     <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1342,11 +1343,23 @@ onUnmounted(() => {
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 1s ease;
+  transition: opacity 1s ease-in-out;
 }
-.fade-enter-from,
+
+.fade-enter-from {
+  opacity: 0;
+}
+
+.fade-enter-to {
+  opacity: 1;
+}
+
+.fade-leave-from {
+  opacity: 1;
+}
+
 .fade-leave-to {
-    opacity: 0;
+  opacity: 0;
 }
 
 /* -------- Forward (normal slide) -------- */
