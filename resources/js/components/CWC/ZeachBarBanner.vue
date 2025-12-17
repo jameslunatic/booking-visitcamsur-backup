@@ -20,7 +20,7 @@ const handleSearchInput = (event: Event) => {
 };
 </script>
 <template>
-    <div class="relative min-h-[37vh] md:min-h-[62vh] lg:min-h-[68vh] xl:min-h-[53vh] bg-[#efc500] rounded-b-3xl">
+    <div class="relative min-h-[280px] md:min-h-[430px] lg:min-h-[480px] xl:min-h-[480px] bg-[#efc500] rounded-b-3xl">
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <div class="absolute top-16 sm:top-20 md:top-26 lg:top-20 left-0 right-0 flex items-center justify-center z-10 pointer-events-none">
             <img
