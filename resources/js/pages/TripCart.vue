@@ -235,15 +235,18 @@
                                 </svg>
                             </button> -->
                             <div class="flex gap-4 overflow-x-auto scroll-smooth pb-2">
-                                <Link
-                                    v-for="dest in featuredDestinations"
+                                <div
+                                    v-for="(dest, index) in featuredDestinations"
                                     :key="dest.id"
-                                    :href="route('destinations.show', dest.id)"
-                                    class="w-64 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-md"
+                                    class="w-64 flex-shrink-0 overflow-hidden bg-white transition-shadow hover:shadow-md"
                                 >
-                                    <div class="relative h-58 bg-gray-200">
+                                    <div class="relative h-full bg-gray-200">
                                         <!-- Background Image -->
-                                        <img :src="getDestinationImage(dest)" :alt="dest.title" class="h-full w-full object-cover" />
+                                        <img
+                                        :src="imageUrls[index % imageUrls.length]"
+                                        :alt="dest.title"
+                                        class="h-full w-full object-cover"
+                                        />
 
                                         <!-- Optional Logo -->
                                         <!-- <div v-if="dest.logo"
@@ -252,9 +255,9 @@
                                     </div> -->
 
                                         <!-- Title Over Image -->
-                                        <h3 class="absolute bottom-2 left-2 z-20 line-clamp-2 text-sm font-semibold drop-shadow-lg">
+                                        <!-- <h3 class="absolute bottom-2 left-2 z-20 line-clamp-2 text-sm font-semibold drop-shadow-lg">
                                             {{ dest.title }}
-                                        </h3>
+                                        </h3> -->
                                     </div>
 
                                     <!-- <div class="p-3">
@@ -263,7 +266,7 @@
                                             from {{ formatPriceNoDecimals(getLowestPrice(dest.pricing_tiers)) }}
                                         </div>
                                     </div> -->
-                                </Link>
+                                </div>
                             </div>
                             <!-- <button
                                 class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
@@ -482,6 +485,17 @@ const fetchUser = async () => {
         isLoadingUser.value = false;
     }
 };
+
+const destinationIndex = ref(0);
+
+const imageUrls = [
+'https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/11.jpg',
+'https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/22.jpg',
+'https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/33.jpg',
+'https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/44.jpg',
+'https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/55.jpg',
+'https://visit-camsur.s3.ap-east-1.amazonaws.com/destinations/66.jpg',
+];
 
 async function fetchRecommendations() {
     try {
