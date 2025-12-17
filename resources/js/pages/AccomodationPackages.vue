@@ -202,7 +202,7 @@ function addToTripCart(item: any) {
                         </div>
 
                         <div v-else class="inline-flex gap-1 px-5">
-                            <p class="font-semibold text-[#2eb9f2]">₱{{ (item.total_amount/item.number_of_nights).toFixed(2) }}</p>
+                            <p class="font-semibold text-[#2eb9f2]">₱{{ (item.total_amount/item.number_of_nights/2).toFixed(2) }}</p>
                             per person
                         </div>
 
