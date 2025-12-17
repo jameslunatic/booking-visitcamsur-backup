@@ -83,7 +83,6 @@
                                     <Link :href="item.type == 'tour_package' ? route('packages.show', item.id) : 
                                                  item.type == 'accommodation_package' ? route('packages.show', item.id) :
                                                  item.type == 'articles' ? route('packages.show', item.id) : ''">
-                                    {{ item.type }}
                                     {{ item.title }}
                                     </Link>
                                     </li>
