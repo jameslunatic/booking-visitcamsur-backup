@@ -158,11 +158,15 @@ const getBarangays = async () => {
         <!-- Content -->
         <div class="relative z-10 flex min-h-screen">
             <!-- Left Side - Hero Content -->
-            <div class="hidden flex-col justify-center px-12 lg:flex lg:w-1/2 xl:px-64">
-                <div class="max-w-lg">
-                    <div class="mb-8">
-                        <div class="flex items-center justify-center">
-                            <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="h-96 w-96" />
+            <div class="hidden flex-col justify-center px-12 lg:flex md:w-1/2 ">
+                <div class="max-w-lg mx-auto">
+                    <div class="mb-8 ">
+                        <div class="mb-8 flex justify-center lg:justify-start">
+                            <img
+                            src="/images/logo_white.png"
+                            alt="Visit CamSur Logo"
+                            class="w-48 sm:w-56 md:w-64 lg:w-72 xl:w-80 h-auto"
+                            />
                         </div>
 
                         <p class="text-md mb-8 leading-relaxed text-white/90">
@@ -170,20 +174,20 @@ const getBarangays = async () => {
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-4">
-                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                    <div class="flex gap-4">
+                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
                             <div class="mb-2 text-2xl">
                                 <img src="/images/Mountains.svg" alt="Mountain" class="h-10 w-10" />
                             </div>
                             <p class="text-sm font-medium text-white">Mountain Adventures</p>
                         </div>
-                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
                             <div class="mb-2 text-2xl">
                                 <img src="/images/Beches.svg" alt="Beach" class="h-10 w-10" />
                             </div>
                             <p class="text-sm font-medium text-white">Beach Escapes</p>
                         </div>
-                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
                             <div class="mb-2 text-2xl">
                                 <img src="/images/What to do.svg" alt="Activities" class="h-10 w-10" />
                             </div>
@@ -198,7 +202,7 @@ const getBarangays = async () => {
                 <div class="w-full max-w-2xl">
                     <!-- Mobile Logo -->
                     <div class="flex flex-col items-center justify-center text-center lg:hidden">
-                        <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="-mt-12 h-40 w-40" />
+                        <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="-mt-12 h-40 w-auto" />
                     </div>
 
                     <!-- Registration Card -->
@@ -209,7 +213,7 @@ const getBarangays = async () => {
                         </div>
 
                         <!-- Stepper Progress -->
-                        <div v-if="!registrationSuccess" class="mb-8">
+                        <div v-if="!registrationSuccess" class="mb-8 w-full">
                             <div class="mb-4 flex items-center justify-between">
                                 <div v-for="step in steps" :key="step.number" class="flex items-center">
                                     <div
