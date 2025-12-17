@@ -1,13 +1,77 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3'
+import { Head, Link } from '@inertiajs/vue3'
 import VillasHeader from '../../components/VillasHeader.vue';
 import VillasFooter from '../../components/VillasFooter.vue';
 import AppFooter from '../../components/AppFooter.vue';
 import AppHeader from '../../components/AppHeader.vue';
+import { onMounted, ref, computed } from 'vue';
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 defineOptions({
     name: 'VillaDelRey',
 });
+
+const packages = ref<any[]>([]);
+const loading = ref(false);
+const fetchError = ref<string | null>(null);
+
+const categories = [
+    { label: 'VILLAS', room: 'Villa' },
+    { label: 'CABINS', room: 'Cabin' },
+    { label: 'DWELL', room: 'Dwell' },
+    { label: 'CABANA', room: 'Cabana' },
+];
+
+// Generic dropdown helpers (single function for all package toggles)
+const openMap = ref<Record<number, boolean>>({});
+
+function getPackageByTitle(title: string) {
+    return packages.value.find((p: any) => p.title === title) || null;
+}
+
+function inclusionsByTitle(title: string) {
+    const p = getPackageByTitle(title);
+    return p && Array.isArray(p.inclusion) ? p.inclusion : [];
+}
+
+function isOpenByTitle(title: string) {
+    const p = getPackageByTitle(title);
+    if (!p) return false;
+    return !!openMap.value[p.id];
+}
+
+function toggleByTitle(title: string) {
+    const p = getPackageByTitle(title);
+    if (!p) return;
+    openMap.value[p.id] = !openMap.value[p.id];
+}
+
+onMounted(async () => {
+    loading.value = true;
+    fetchError.value = null;
+    try {
+        const res = await fetch(`${API_BASE}/accommodation-packages/`, {
+            headers: { Accept: 'application/json' },
+        });
+
+        if (!res.ok) throw new Error(`Failed to fetch: ${res.status} ${res.statusText}`);
+
+        const data = await res.json();
+        // API may return { data: [...] } or an array directly
+        if (Array.isArray(data.data)) packages.value = data.data;
+        else if (Array.isArray(data)) packages.value = data;
+        else packages.value = [];
+
+        console.log('Fetched accommodation packages:', packages.value);
+    } catch (error) {
+        fetchError.value = (error as any)?.message || String(error);
+        console.error('Error fetching accommodation packages:', error);
+    } finally {
+        loading.value = false;
+    }
+});
+
 </script>
 
 <template>
@@ -81,11 +145,13 @@ defineOptions({
                         </div>
 
                         <!-- Button -->
-                        <button
-                            class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 hover:from-blue-700 hover:via-blue-400 hover:to-blue-700 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0 cursor-pointer"
+                        
+                        <Link
+                            href="/accomodations"
+                            class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 hover:from-blue-700 hover:via-blue-400 hover:to-blue-700 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0 cursor-pointer inline-flex items-center justify-center"
                         >
                             Book Now!
-                        </button>
+                        </Link>
                     </div>
                 </div>
 
@@ -107,7 +173,7 @@ defineOptions({
             <div class="relative z-20 w-full h-full flex items-center justify-center mt-8 md:mt-10 lg:mt-15">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-15 w-full">
                     <!-- Villas -->
-                    <div class="rounded-lg flex flex-col items-center justify-center">
+                    <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 VILLAS
@@ -115,22 +181,34 @@ defineOptions({
                         </div>
 
                         <!-- Grand Wakecation -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
+                        <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Grand Wakecation</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </p> -->
 
-                        <!-- Signature Grove Escape -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
-                            <span>Signature Grove Escape</span>
+                        <!-- Signature Grove Escape (click to toggle inclusions) -->
+                        <button
+                            @click="toggleByTitle('The Signature Escape')"
+                            @keyup.enter.prevent="toggleByTitle('The Signature Escape')"
+                            @keyup.space.prevent="toggleByTitle('The Signature Escape')"
+                            :aria-expanded="isOpenByTitle('The Signature Escape')"
+                            class="w-full px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl flex items-center justify-between mb-0 mt-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        >
+                            <span>The Signature Escape</span>
 
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" :class="isOpenByTitle('The Signature Escape') ? 'transform rotate-180' : ''" class="h-5 w-5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </button>
+
+                        <div :class="['w-full bg-white/95 text-slate-800 rounded-b-2xl px-6 overflow-hidden transition-all duration-300', isOpenByTitle('The Signature Escape') ? 'max-h-96 py-4 mt-2 opacity-100' : 'max-h-0 py-0 mt-0 opacity-0']">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li v-for="(inc, idx) in inclusionsByTitle('The Signature Escape')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
+                            </ul>
+                        </div>
 
                         <!-- Images -->
                         <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -148,7 +226,7 @@ defineOptions({
                     </div>
 
                     <!-- Cabins -->
-                    <div class="rounded-lg flex flex-col items-center justify-center">
+                    <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 CABINS
@@ -156,22 +234,34 @@ defineOptions({
                         </div>
 
                         <!-- Glide & Hide: Cabin Edition -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
+                        <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Glide & Hide: Cabin Edition</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </p> -->
 
-                        <!-- Cabin Fairways Escape -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
+                        <!-- Cabin Fairways Escape (click to toggle inclusions) -->
+                        <button
+                            @click="toggleByTitle('Cabin Fairways Escape')"
+                            @keyup.enter.prevent="toggleByTitle('Cabin Fairways Escape')"
+                            @keyup.space.prevent="toggleByTitle('Cabin Fairways Escape')"
+                            :aria-expanded="isOpenByTitle('Cabin Fairways Escape')"
+                            class="w-full px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl flex items-center justify-between mb-0 mt-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        >
                             <span>Cabin Fairways Escape</span>
 
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" :class="isOpenByTitle('Cabin Fairways Escape') ? 'transform rotate-180' : ''" class="h-5 w-5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </button>
+
+                        <div :class="['w-full bg-white/95 text-slate-800 rounded-b-2xl px-6 overflow-hidden transition-all duration-300', isOpenByTitle('Cabin Fairways Escape') ? 'max-h-96 py-4 mt-2 opacity-100' : 'max-h-0 py-0 mt-0 opacity-0']">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li v-for="(inc, idx) in inclusionsByTitle('Cabin Fairways Escape')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
+                            </ul>
+                        </div>
 
                         <!-- Images -->
                         <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -189,7 +279,7 @@ defineOptions({
                     </div>
 
                     <!-- Dwell -->
-                    <div class="rounded-lg flex flex-col items-center justify-center">
+                    <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 DWELL
@@ -197,22 +287,34 @@ defineOptions({
                         </div>
 
                         <!-- Luxe Wakecation -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
+                        <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
                             <span>Luxe Wakecation</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </p> -->
 
-                        <!-- Luxe Grove Escape -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
-                            <span>Luxe Grove Escape</span>
+                        <!-- Luxe Grove Escape (click to toggle inclusions) -->
+                        <button
+                            @click="toggleByTitle('The Luxe Escape')"
+                            @keyup.enter.prevent="toggleByTitle('The Luxe Escape')"
+                            @keyup.space.prevent="toggleByTitle('The Luxe Escape')"
+                            :aria-expanded="isOpenByTitle('The Luxe Escape')"
+                            class="w-full px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl flex items-center justify-between mb-0 mt-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        >
+                            <span>The Luxe Escape</span>
 
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" :class="isOpenByTitle('The Luxe Escape') ? 'transform rotate-180' : ''" class="h-5 w-5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </button>
+
+                        <div :class="['w-full bg-white/95 text-slate-800 rounded-b-2xl px-6 overflow-hidden transition-all duration-300', isOpenByTitle('The Luxe Escape') ? 'max-h-96 py-4 mt-2 opacity-100' : 'max-h-0 py-0 mt-0 opacity-0']">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li v-for="(inc, idx) in inclusionsByTitle('The Luxe Escape')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
+                            </ul>
+                        </div>
 
                         <!-- Images -->
                         <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -232,30 +334,42 @@ defineOptions({
                     </div>
 
                     <!-- Cabana -->
-                    <div class="rounded-lg flex flex-col items-center justify-center">
+                    <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 CABANA
                             </p>
                         </div>
 
-                        <!-- Wakecation Gateway -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
+                        <!-- Wakecation Gateway (click to toggle inclusions) -->
+                        <button
+                            @click="toggleByTitle('Wakecation Getaway')"
+                            @keyup.enter.prevent="toggleByTitle('Wakecation Getaway')"
+                            @keyup.space.prevent="toggleByTitle('Wakecation Getaway')"
+                            :aria-expanded="isOpenByTitle('Wakecation Getaway')"
+                            class="w-full px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl flex items-center justify-between mb-0 mt-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        >
                             <span>Wakecation Gateway</span>
 
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" :class="isOpenByTitle('Wakecation Getaway') ? 'transform rotate-180' : ''" class="h-5 w-5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </button>
+
+                        <div :class="['w-full bg-white/95 text-slate-800 rounded-b-2xl px-6 overflow-hidden transition-all duration-300', isOpenByTitle('Wakecation Getaway') ? 'max-h-96 py-4 mt-2 opacity-100' : 'max-h-0 py-0 mt-0 opacity-0']">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li v-for="(inc, idx) in inclusionsByTitle('Wakecation Getaway')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
+                            </ul>
+                        </div>
 
                         <!-- Grove Retreat Stay + Play -->
-                        <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
+                        <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
                             <span>Grove Retreat Stay + Play</span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
-                        </p>
+                        </p> -->
 
                         <!-- Images -->
                         <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -298,7 +412,7 @@ defineOptions({
         </section>
 
 
-        <AppFooter />
+        <!-- <AppFooter /> -->
     </div>
 
 </template>
