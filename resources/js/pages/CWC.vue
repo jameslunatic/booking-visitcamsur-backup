@@ -70,13 +70,13 @@ const zeachBarImages = [
                 <img
                     src="/images/CWC Assets/CWC copy.png"
                     alt="CWC"
-                    class="h-32 w-32 md:h-56 md:w-56 lg:h-72 lg:w-72 object-contain z-10 mt-170 md:mt-130 lg:mt-230"
+                    class="h-32 w-32 md:h-56 md:w-56 lg:h-72 lg:w-72 object-contain z-10 mt-225 md:mt-230 lg:mt-230"
                     loading="lazy"
                 />
             </div>
         </div>
         <section class="bg-white">
-            <div class="mx-auto py-8 md:py-24">
+            <div class="mx-auto py-8 md:py-24 px-2">
                 <div class="relative py-12 md:py-16">
                     <div class="absolute right-0 top-[-8vh] bottom-0">
                         <img src="/images/CWC Assets/bg.png" alt="Cable Tower" class="scale-y-[0.8] md:scale-y-[1] md:h-[84vh] w-auto object-contain scale-x-[-1] " loading="lazy" />
@@ -113,14 +113,14 @@ const zeachBarImages = [
                 <div class="relative py-12 md:py-16">
                     <div class="absolute left-0 top-[-8vh] bottom-0">
                         <div class="relative h-[84vh] w-auto">
-                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[1] md:scale-y-[1.2] lg:scale-y-[1] h-[95vh] md:h-[84vh] w-auto object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[0.7] md:scale-y-[1] md:h-[84vh] w-auto object-contain" loading="lazy" />
                             <div class="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent hidden md:block"></div>
                         </div>
                     </div>
 
                     <div class="relative z-10 mx-auto px-2 md:px-0">
                         <div class="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
-                            <img src="/images/CWC Assets/THIS IS WHERE THE ACTION IS.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1]" loading="lazy" />
+                            <img src="/images/CWC Assets/THIS IS WHERE THE ACTION IS.png" alt="Wakeboarding" class="h-auto w-auto scale-x-[0.95] md:scale-x-[1] " loading="lazy" />
                         </div>
 
                         <p class="max-w-2xl mx-auto text-center text-base md:text-xl text-[#445c76] leading-relaxed whitespace-normal">
@@ -286,12 +286,12 @@ const zeachBarImages = [
                     <div class="grid grid-cols-2 gap-3 md:gap-4 mt-4 md:mt-5">
                         <div>
                             <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">Adult</p>
-                            <p class="text-[#213142] text-sm md:text-base lg:text-xl font-normal text-center lg:whitespace-nowrap py-1">( 11 Years Old and Above )</p>
+                            <p class="text-[#213142] text-sm md:text-base lg:text-lg font-normal text-center py-1">( 11 Years Old and Above )</p>
                             <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 150.<sup class="text-xs text-[#213142]">00</sup></p>
                         </div>
                         <div>
                             <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">Children</p>
-                            <p class="text-[#213142] text-sm md:text-base lg:text-xl font-normal text-center lg:whitespace-nowrap py-1">( 10 Years Old and Below )</p>
+                            <p class="text-[#213142] text-sm md:text-base lg:text-lg font-normal text-center py-1">( 10 Years Old and Below )</p>
                             <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 130.<sup class="text-xs text-[#213142]">00</sup></p>
                         </div>
                     </div>
@@ -307,15 +307,15 @@ const zeachBarImages = [
         </section>
 
         <section class="w-full min-h-screen bg-white" style="background-image: url('/images/CWC Assets/bgggg.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;">
-            <p class="text-[#4b5f7a] text-sm md:text-2xl font-normal text-center lg:whitespace-nowrap py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
+            <p class="text-[#4b5f7a] text-sm md:text-2xl font-normal text-center py-10">Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.</p>
 
             <div class="container mx-auto px-4 py-2 md:py-12">
-                <div class="flex flex-col lg:flex-row items-center justify-center gap-10 w-full mb-10">
+                <div class="flex flex-col xl:flex-row items-center justify-center gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed">Fun Trail</span></p>
                         <img src="/images/CWC Assets/8.png" alt="ATV" class="w-auto h-auto object-cover" loading="lazy" />
                     </div>
-                    <div class="flex flex-row lg:flex-col items-center justify-center gap-5 lg:gap-2">
+                    <div class="flex flex-row xl:flex-col items-center justify-center gap-5 lg:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
                         <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
@@ -349,12 +349,12 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <div class="flex flex-col lg:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
+                <div class="flex flex-col xl:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">snake Trail</span></p>
                         <img src="/images/CWC Assets/11.png" alt="snake-trail" class="w-auto h-auto object-cover" loading="lazy" />
                     </div>
-                    <div class="flex flex-row lg:flex-col items-center justify-center gap-5 lg:gap-2">
+                    <div class="flex flex-row xl:flex-col items-center justify-center gap-5 lg:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
                         <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
@@ -388,12 +388,12 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <div class="flex flex-col lg:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
+                <div class="flex flex-col xl:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">enduro Trail</span></p>
                         <img src="/images/CWC Assets/12.png" alt="enduro-trail" class="w-auto h-auto object-cover" loading="lazy" />
                     </div>
-                    <div class="flex flex-row lg:flex-col items-center justify-center gap-5 lg:gap-2">
+                    <div class="flex flex-row xl:flex-col items-center justify-center gap-5 lg:gap-2">
                         <p class="text-[#504320] text-md md:text-2xl font-bold text-center lg:whitespace-nowrap">BEGINNER</p>
                         <div class="px-4 md:px-9 py-2 bg-[#eaa700] rounded-full">
                             <p class="text-[#085a51] text-md md:text-xl font-bold text-center lg:whitespace-nowrap">FEATURES</p>
