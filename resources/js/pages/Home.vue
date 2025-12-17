@@ -3,7 +3,7 @@
         class="relative flex min-h-screen flex-col"
     >
         <!-- Hero -->
-        <div class="relative max-w-full bg-[#65cec8] overflow-hidden h-[40rem]">
+        <div class="relative max-w-full bg-[#65cec8] h-[40rem]">
             <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
 
             <div class="absolute inset-0">
@@ -51,7 +51,7 @@
                         <i class="mb-4 -mt-4 text-white md:text-md lg:text-md">Get ready, Get soaked, Get unstoppable.</i>
                         <div class="w-auto mx-10 items-center justify-center">
                             <p class="text-white text-xl mb-6">Let's get Started!</p>
-                                <div class="w-auto flex border border-gray-200 bg-gray-100 rounded-full">
+                            <div class="w-auto flex border border-gray-200 bg-gray-100 rounded-full">
                                 <input
                                     v-model="searchQuery"
                                     @keyup.enter="handleSearch"
@@ -70,7 +70,27 @@
                                     </svg>
                                 </button>
                             </div>
+                            <div v-if="searchResults.success" class="relative mt-3">
+                                <ul
+                                    class="absolute left-0 right-0 z-1000 w-auto max-h-60 overflow-visible overflow-y-auto
+                                        rounded-2xl border border-gray-200 bg-white shadow-lg focus:z-50"
+                                >
+                                    <li
+                                    v-for="item in searchResults.results"
+                                    :key="item.id"
+                                    class="cursor-pointer px-4 py-3 hover:bg-gray-100"
+                                    >
+                                    <Link :href="item.type == 'tour_package' ? route('packages.show', item.id) : 
+                                                 item.type == 'accommodation_package' ? route('packages.show', item.id) :
+                                                 item.type == 'articles' ? route('packages.show', item.id) : ''">
+                                    {{ item.type }}
+                                    {{ item.title }}
+                                    </Link>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
+                        
                     </div>
                 </div>
                 
@@ -79,7 +99,7 @@
                 </div>
             </div>
         </div>
-        <section class="relative mt-10 mb-6 z-10">
+        <section class="relative mt-10 mb-6 z-0">
            <CategoryIcons />
         </section>
 
@@ -744,6 +764,37 @@ const suggestions = ref<{ title: string; id: string }[]>([]);
 const selectedSuggestionIndex = ref(-1);
 const homeButtonIdentifier = ref(false);
 const page = usePage();
+const searchResults = ref([]);
+const searchError = ref(null);
+
+const fetchSearch = async () => {
+  if (!searchQuery.value.trim()) {
+    searchResults.value = []
+    return
+  }
+
+  loading.value = true
+  try {
+    const response = await fetch(
+      `${API_BASE}/search?q=${encodeURIComponent(searchQuery.value)}`
+    )
+    const data = await response.json();
+    searchResults.value = data;
+    console.log(searchResults);
+    
+  } catch (err) {
+    console.error(err);
+  } finally {
+    loading.value = false;
+  }
+}
+
+let timeout;
+
+watch(searchQuery, () => {
+  clearTimeout(timeout)
+  timeout = setTimeout(fetchSearch, 400)
+})
 
 function handleSearch() {
     if (!searchQuery.value.trim()) return;
@@ -763,18 +814,18 @@ function handleSearch() {
             // Home page search logic
             // e.g., emit event to parent or call API for packages
             homeButtonIdentifier.value = true;
-            alert('Searching in Home: ' + searchQuery.value);
+            fetchSearch(searchQuery.value);
             break;
         case 'Destinations':
             // Destinations page search logic
-            alert('Searching in Destinations: ' + searchQuery.value);
+            fetchSearch(searchQuery.value);
             break;
         case 'Articles':
             // Articles page search logic
-            alert('Searching in Articles: ' + searchQuery.value);
+            fetchSearch(searchQuery.value);
             break;
         default:
-            alert('Searching in Other: ' + searchQuery.value);
+            fetchSearch(searchQuery.value);
             break;
     }
 }    
