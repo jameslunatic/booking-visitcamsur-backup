@@ -65,7 +65,7 @@ const zeachBarImages = [
                 class="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
             />
-    <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" />
             <div class="absolute bottom-0 inset-0 flex items-center justify-center z-10">
                 <img
                     src="/images/CWC Assets/CWC copy.png"
@@ -446,7 +446,7 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <a href="#" class="relative lg:absolute bottom-10 md:bottom-15 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-md">
+                <a href="/cwc/zeach-bar" class="relative lg:absolute bottom-10 md:bottom-15 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-md">
                     Zeach Bar Menu <br> <span class="text-xs md:text-sm text-[#fecb90]">See Full Menu ></span>
                 </a>
 

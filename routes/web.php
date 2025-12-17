@@ -157,6 +157,14 @@ Route::get('/villas', function () {
     return Inertia::render('Villas/Villas');
 })->name('villas');
 
+Route::get('/cwc/zeach-bar', function () {
+    return Inertia::render('CWC/ZeachBar');
+})->name('cwc.zeach-bar');
+
+Route::get('/cwc/zeach-bar/{id}', function ($id) {
+    return Inertia::render('CWC/ZeachBarDetail', ['id' => $id]);
+})->name('cwc.zeach-bar.show');
+
 // Route::get('/cwc', function () {
 //     return Inertia::render('CWC');
 // })->name('cwc');
