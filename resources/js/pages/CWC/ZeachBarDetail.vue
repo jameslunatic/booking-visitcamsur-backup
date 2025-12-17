@@ -248,7 +248,7 @@ const goBack = () => {
 
                     <div v-if="relatedItems.length > 0" class="mt-8 sm:mt-10 md:mt-12">
                         <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 mb-4 sm:mb-5 md:mb-6">Related Items</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                             <div
                                 v-for="item in relatedItems"
                                 :key="item.id"
