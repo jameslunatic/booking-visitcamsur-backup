@@ -111,9 +111,9 @@ const zeachBarImages = [
         <section class="bg-white">
             <div class="mx-auto md:pt-28 lg:py-36">
                 <div class="relative py-12 md:py-16">
-                    <div class="absolute left-0 top-[-8vh] bottom-0">
+                    <div class="absolute left-0 top-[-8vh] bottom-0" aria-hidden="true">
                         <div class="relative h-[84vh] w-auto">
-                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[0.7] md:scale-y-[1] md:h-[84vh] w-auto object-contain" loading="lazy" />
+                            <img src="/images/CWC Assets/bg.png" alt="Cable Tower 2" class="scale-y-[0.7] md:scale-y-[1] md:h-[84vh] w-auto object-contain" style="z-index:-50; pointer-events:none;" aria-hidden="true" loading="lazy" />
                             <div class="absolute top-0 right-0 h-full w-1/4 bg-gradient-to-l from-white to-transparent hidden md:block"></div>
                         </div>
                     </div>
@@ -141,7 +141,7 @@ const zeachBarImages = [
             </div>
         </section>
 
-        <section class="w-full min-h-screen bg-white" style="background-image: url('/images/CWC Assets/bgggg.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;">
+        <section class="w-full min-h-screen bg-white relative z-20" style="background-image: url('/images/CWC Assets/bgggg.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;">
             <div class="container mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 lg:gap-6 px-4 pt-12 md:pt-20 lg:pt-24 pb-6">
                 <div>
                     <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">1 WEEK</div>
