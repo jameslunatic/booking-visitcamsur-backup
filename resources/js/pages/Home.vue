@@ -84,58 +84,63 @@
         </section>
 
         <section class="max-w-11/12 mx-auto mb-10 px-4 w-full">
-             <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
-                <div class="flex flex-col md:flex-row gap-6"> 
-                    <Card class="relative h-155 w-full rounded-xl overflow-hidden">
-                        <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
-                        <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
-                        <div v-else class="relative h-155 w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
-                                <img
-                                        :src="banners[0]"
-                                        alt="Pili Grove Golf"
-                                        class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
-                                        :class="isZoomed ? 'scale-110': 'scale-100'"
-                                        @error="
-                                            (event) => {
-                                                const target = event.target as HTMLImageElement;
-                                                if (target) target.src = '/images/logo_blue.png';
-                                            }
-                                        "
-                                    />
-                            </div>
-                    </Card>
-                    <Card class="relative h-155 w-full rounded-xl overflow-hidden">
-                        <Transition name="fade">
-                         <div class="relative h-full w-full overflow-hidden aspect-[16/9]" style="aspect-ratio: 16/9">
-                            <img
-                                :key="bannerIndex"
-                                :src="banners[bannerIndex+1]"
-                                alt="Pili Grove Golf"
-
-                                class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
-                                @error="
-                                    (event) => {
-                                        const target = event.target as HTMLImageElement;
-                                        if (target) target.src = '/images/logo_blue.png';
-                                    }
-                                "
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-r from-[#00bbc5]/90 via-[#00bbc5]/90 to-[#2eb9f2]/70"></div>
-                            <div class="absolute inset-0 bg-opacity-30 flex m-15">
-                                <div class="flex flex-col gap-3">
-                                <span class="text-white text-5xl font-bold">TOUR<br>PACKAGES</span>
-                                <span class="text-white text-3xl">Book top tours and <br> stays at special prices!</span>
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="flex flex-col w-1/2">
+                    <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
+                        <Card class="relative h-153 w-full rounded-xl overflow-hidden">
+                            <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
+                            <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
+                            <div v-else class="relative h-153 w-full overflow-hidden">
+                                    <img
+                                            :src="banners[0]"
+                                            alt="Pili Grove Golf"
+                                            class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
+                                            :class="isZoomed ? 'scale-110': 'scale-100'"
+                                            @error="
+                                                (event) => {
+                                                    const target = event.target as HTMLImageElement;
+                                                    if (target) target.src = '/images/logo_blue.png';
+                                                }
+                                            "
+                                        />
                                 </div>
-                                <Link :href="route('tour-package')">
-                                    <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-9 py-4 mt-3 rounded-full text-lg">
-                                        See Packages
-                                        <img src="/images/Home Assets/Next.svg" alt="Arrow Right" class="inline h-2 w-2 ml-2"/>
-                                    </span>
-                                </Link>
+                        </Card>
+                    </div>
+                    <div class="flex flex-col w-1/2">
+                        <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
+                        <Card class="relative h-153 w-full rounded-xl overflow-hidden">
+                            <Transition name="fade">
+                            <div class="relative h-153 w-auto overflow-hidden" style="aspect-ratio: square">
+                                <img
+                                    :key="bannerIndex"
+                                    src="/images/banners/ad2.png"
+                                    alt=""
+
+                                    class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                />
+                                <!-- <div class="absolute inset-0 bg-gradient-to-r from-[#00bbc5]/90 via-[#00bbc5]/90 to-[#2eb9f2]/70"></div>
+                                <div class="absolute inset-0 bg-opacity-30 flex m-15">
+                                    <div class="flex flex-col gap-3">
+                                    <span class="text-white text-5xl font-bold">TOUR<br>PACKAGES</span>
+                                    <span class="text-white text-3xl">Book top tours and <br> stays at special prices!</span>
+                                    </div>
+                                    <Link :href="route('tour-package')">
+                                        <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-9 py-4 mt-3 rounded-full text-lg">
+                                            See Packages
+                                            <img src="/images/Home Assets/Next.svg" alt="Arrow Right" class="inline h-2 w-2 ml-2"/>
+                                        </span>
+                                    </Link>
+                                </div> -->
                             </div>
-                         </div>
-                        </Transition>
-                    </Card>
+                            </Transition>
+                        </Card>
+                    </div> 
                 </div>
         </section>
 
@@ -507,7 +512,7 @@
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            (pkg.total_amount/pkg.number_of_nights).toFixed(2)
+                                            (pkg.total_amount/pkg.number_of_nights/pkg.number_of_pax).toFixed(2)
                                         }}</span>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
@@ -1289,17 +1294,15 @@ const bannerImages = [
 ];
 
 const bgImages = [
-    '/images/banners/banner1.jpg',
-    '/images/banners/banner2.jpg',
-    '/images/banners/banner3.jpg',
-    '/images/banners/banner4.jpg',
-    '/images/banners/banner5.jpg',
-    '/images/banners/banner6.jpg',
-    '/images/banners/banner7.jpg',
-    '/images/banners/banner8.jpg',
-    '/images/banners/banner9.jpg',
-    '/images/banners/banner10.jpg',
-    '/images/banners/banner11.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250311142204_0500_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250331053343_0174_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250402104717_0431_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401082548_0358_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250403181516_0549_D-Enhanced-NR.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250311151932_0544_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250331080140_0240_D.jpg',
+    'https://d39671ltvq7nin.cloudfront.net/front_page/DJI_0123.jpg',
 ]
 
 
