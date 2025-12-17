@@ -87,27 +87,30 @@
                 <div class="flex flex-col md:flex-row gap-6">
                     <div class="flex flex-col w-1/2">
                     <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
-                        <Card class="relative h-153 w-full rounded-xl overflow-hidden">
-                            <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
-                            <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
-                            <div v-else class="relative h-153 w-full overflow-hidden">
-                                    <img
-                                            :src="banners[0]"
-                                            alt="Pili Grove Golf"
-                                            class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
-                                            :class="isZoomed ? 'scale-110': 'scale-100'"
-                                            @error="
-                                                (event) => {
-                                                    const target = event.target as HTMLImageElement;
-                                                    if (target) target.src = '/images/logo_blue.png';
-                                                }
-                                            "
-                                        />
-                                </div>
-                        </Card>
+                        <Link :href="route('winter-packages')">
+                            <Card class="relative h-153 w-full rounded-xl overflow-hidden">
+                                <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
+                                <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
+                                <div v-else class="relative h-153 w-full overflow-hidden">
+                                        <img
+                                                :src="banners[0]"
+                                                alt="Pili Grove Golf"
+                                                class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
+                                                :class="isZoomed ? 'scale-110': 'scale-100'"
+                                                @error="
+                                                    (event) => {
+                                                        const target = event.target as HTMLImageElement;
+                                                        if (target) target.src = '/images/logo_blue.png';
+                                                    }
+                                                "
+                                            />
+                                    </div>
+                            </Card>
+                        </Link>
                     </div>
                     <div class="flex flex-col w-1/2">
                         <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
+                        <Link :href="route('tour-package')">
                         <Card class="relative h-153 w-full rounded-xl overflow-hidden">
                             <Transition name="fade">
                             <div class="relative h-153 w-auto overflow-hidden" style="aspect-ratio: square">
@@ -140,6 +143,7 @@
                             </div>
                             </Transition>
                         </Card>
+                        </Link>
                     </div> 
                 </div>
         </section>
@@ -728,7 +732,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
@@ -759,6 +763,66 @@ const likingPackages = ref<Set<number>>(new Set());
 const winterPackages = ref<any[]>([]);
 const loadingWinterPackages = ref<boolean>(false);
 const winterPackagesError = ref<string>('');
+
+
+// search
+const searchQuery = ref('');
+const suggestions = ref<{ title: string; id: string }[]>([]);
+const selectedSuggestionIndex = ref(-1);
+const homeButtonIdentifier = ref(false);
+const page = usePage();
+
+function handleSearch() {
+    if (!searchQuery.value.trim()) return;
+
+    // If a suggestion is selected, go to its page
+    if (suggestions.value.length && selectedSuggestionIndex.value >= 0) {
+        const selected = suggestions.value[selectedSuggestionIndex.value];
+        if (selected) {
+            window.location.href = route('packages.show', selected.id);
+            return;
+        }
+    }
+
+    // Check current component/page
+    switch (page.component) {
+        case 'Home':
+            // Home page search logic
+            // e.g., emit event to parent or call API for packages
+            homeButtonIdentifier.value = true;
+            alert('Searching in Home: ' + searchQuery.value);
+            break;
+        case 'Destinations':
+            // Destinations page search logic
+            alert('Searching in Destinations: ' + searchQuery.value);
+            break;
+        case 'Articles':
+            // Articles page search logic
+            alert('Searching in Articles: ' + searchQuery.value);
+            break;
+        default:
+            alert('Searching in Other: ' + searchQuery.value);
+            break;
+    }
+}    
+
+function handleSearchKeydown(e: KeyboardEvent) {
+    if (!suggestions.value.length) return;
+
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedSuggestionIndex.value = (selectedSuggestionIndex.value + 1) % suggestions.value.length;
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedSuggestionIndex.value = (selectedSuggestionIndex.value - 1 + suggestions.value.length) % suggestions.value.length;
+    } else if (e.key === 'Enter') {
+        if (selectedSuggestionIndex.value >= 0 && suggestions.value[selectedSuggestionIndex.value]) {
+            handleSearch();
+        }
+    } else if (e.key === 'Escape') {
+        selectedSuggestionIndex.value = -1;
+    }
+}
 
 const demoPackages = [
     {

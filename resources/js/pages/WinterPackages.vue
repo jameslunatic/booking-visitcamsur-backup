@@ -156,7 +156,7 @@ function addToTripCart(item: any) {
         ></div>
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
+        <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <h2 class="text-lg font-bold text-black md:text-xl">Winter Packages</h2>
             <p class="text-xs text-slate-700 md:text-sm">Special winter season accommodation packages for your CamSur Adventure</p>
 
