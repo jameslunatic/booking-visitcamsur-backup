@@ -84,8 +84,8 @@
         </section>
 
         <section class="max-w-11/12 mx-auto mb-10 px-4 w-full">
-                <div class="flex flex-col md:flex-row gap-6">
-                    <div class="flex flex-col w-1/2">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="flex flex-col w-full lg:w-1/2">
                     <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
                         <Link :href="route('winter-packages')">
                             <Card class="relative w-full rounded-xl overflow-hidden">
@@ -101,11 +101,11 @@
                             </Card>
                         </Link>
                     </div>
-                    <div class="flex flex-col w-1/2">
+                    <div class="flex flex-col w-full lg:w-1/2">
                         <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
                         <Link :href="route('tour-package')">
                             <Card class="relative w-full rounded-xl overflow-hidden">
-                                <div class="relative w-full">
+                                <div class="relative w-full aspect-[16/6]">
                                     <img
                                     src="/images/banners/ad2.png"
                                     alt="Tour Packages"
@@ -122,7 +122,7 @@
 
         <!-- Tour Packages Carousel -->
         <section class="container mx-auto max-w-full bg-[#035095] flex-1 px-4 py-10 md:mt-10">
-            <div class="mx-18">
+            <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="font-semibold text-xl text-white">Tour Packages</p>
                 <p class="text-white">Curated experiences for the perfect CamSur adventure</p>
             </div>
@@ -130,9 +130,9 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="scrollLeft"
-                    class="absolute left-2 top-55 z-50 -translate-y-1/2 hover:bg-white px-3 py-2 rounded-full border border-white"
+                    class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 hover:bg-white hidden h-8 w-8 items-center justify-center rounded-full border border-white lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg width="8" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
                     </svg>
                 </button>
@@ -140,14 +140,14 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="scrollRight"
-                    class="absolute right-4 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-white"
+                    class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-white lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
                     </svg>
                 </button>
             </div>
-                <div class="carousel mt-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel mt-4 mx-4 sm:mx-8 lg:mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
 
                         <template v-if="loadingPackages">
                             <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
@@ -332,7 +332,7 @@
         </section>
         
         <section class="container mx-auto max-w-full py-10 flex-1 px-4 bg-[#E5EDF4]">
-            <div class="mx-18">
+            <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="font-semibold text-xl text-[#035095]">Accommodation Packages</p>
                 <p class="text-gray-500">Comfortable stays for your CamSur Adventure</p>
             </div>
@@ -340,9 +340,9 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="accomodationScrollLeft"
-                    class="absolute left-2 top-55 z-50 -translate-y-1/2 px-3 py-2 rounded-full border border-[#035095]"
+                    class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg width="8" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
                     </svg>
 
@@ -351,14 +351,15 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accomodationScrollRight"
-                    class="absolute right-4 top-55 z-50 -translate-y-1/2  px-3 py-2 rounded-full border border-[#035095]"
+                    class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
                     </svg>
                 </button>
             </div>
-                <div class="carousel-accommodation mt-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
+
+                <div class="carousel-accommodation mt-4 mx-4 sm:mx-8 lg:mx-18 flex gap-3.5 overflow-x-auto no-scrollbar  snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>
@@ -547,32 +548,32 @@
                 </Link>
         </section>
        <section class="container mx-auto mt-8 max-w-full flex-1 px-4 md:my-10">
-            <div class="mx-18">
+            <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="font-semibold text-xl text-gray-700">Experience CamSur</p>
                 <p>Explore, Enjoy, and Have Fun with CamSur</p>
             </div>
             
             <div class="relative h-full w-full gap-50 items-center">
                 <button
-                    @click="accomodationScrollLeft"
-                    class="absolute left-2 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
+                    @click="experienceScrollLeft"
+                    class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg width="8"  height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
                     </svg>
                 </button>
 
                 <!-- RIGHT ARROW -->
                 <button
-                    @click="accomodationScrollRight"
-                    class="absolute right-4 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white px-3 py-2 rounded-full border border-[#035095]"
+                    @click="experienceScrollRight"
+                    class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round"/>
                     </svg>
                 </button>
             </div>
-                <div class="carousel-experience my-4 mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
+                <div class="carousel-experience my-4 mx-4 sm:mx-8 lg:mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
                     </template>

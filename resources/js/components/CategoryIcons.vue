@@ -13,7 +13,7 @@ const categories = [
     // { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400', slug: 'beaches' }, // typo in file, use Beches.svg
     { label: 'Pili Grove Golf Club', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
     { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
-    { label: 'Villa del Rey Resort', icon: 'images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
+    { label: 'Villa del Rey Resort', icon: '/images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
 ];
 
 categories.forEach(cat => {
@@ -30,28 +30,27 @@ function getCategoryIcon(icon: string) {
 <template>
     <section class="z-10">
         <div class="container mx-auto px-4 my-10">
-            <div class="flex gap-3 justify-center md:gap-6 overflow-hidden scrollbar-hide">
-                <div v-for="cat in categories" :key="cat.label"  class="flex w-full max-w-[100px] md:min-w-[70px] md:max-w-[400px] flex-col items-center md:justify-center flex-shrink-0">
-                <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state>
-                    <div :class="['flex h-24 w-24 md:h-36 md:w-36 mx-auto items-center justify-center md:justify-center rounded-full', cat.bg]">
-                        
-                        <img
-                            :src="getCategoryIcon(cat.icon)"
-                            :alt="cat.label"
-                            class="h-20 w-auto items-center justify-center md:h-22"
-                            @error="
-                                (event) => {
-                                    const t = event.target as HTMLImageElement;
-                                    if (t) t.src = fallbackIcon;
-                                }
-                            "
-                        />
-                    </div>
-                    <span
-                    class="mt-3 text-center text-lg  text-gray-700 md:w-100 h-10 block leading-tight"
-                    v-html="cat.label"
-                    ></span>
-                </Link>
+            <div class="grid grid-cols-3 gap-3 justify-items-center sm:grid-cols-3 sm:gap-6 md:grid-cols-3">
+                <div v-for="cat in categories" :key="cat.label" class="flex w-full max-w-[160px] flex-col items-center">
+                    <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state class="w-full">
+                        <div :class="['mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36', cat.bg]">
+                            <img
+                                :src="getCategoryIcon(cat.icon)"
+                                :alt="cat.label"
+                                class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24"
+                                @error="
+                                    (event) => {
+                                        const t = event.target as HTMLImageElement;
+                                        if (t) t.src = fallbackIcon;
+                                    }
+                                "
+                            />
+                        </div>
+                        <span
+                            class="mt-3 block w-full text-center text-sm leading-tight text-gray-700 sm:text-base md:text-lg break-words"
+                            v-html="cat.label"
+                        ></span>
+                    </Link>
                 </div>
             </div>
         </div>
