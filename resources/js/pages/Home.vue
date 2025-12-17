@@ -88,61 +88,33 @@
                     <div class="flex flex-col w-1/2">
                     <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
                         <Link :href="route('winter-packages')">
-                            <Card class="relative h-153 w-full rounded-xl overflow-hidden">
-                                <div v-if="loading" class="flex h-125 items-center justify-center">Loading...</div>
-                                <div v-else-if="error" class="flex h-125 items-center justify-center text-red-500">{{ error }}</div>
-                                <div v-else class="relative h-153 w-full overflow-hidden">
-                                        <img
-                                                :src="banners[0]"
-                                                alt="Pili Grove Golf"
-                                                class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
-                                                :class="isZoomed ? 'scale-110': 'scale-100'"
-                                                @error="
-                                                    (event) => {
-                                                        const target = event.target as HTMLImageElement;
-                                                        if (target) target.src = '/images/logo_blue.png';
-                                                    }
-                                                "
-                                            />
-                                    </div>
+                            <Card class="relative w-full rounded-xl overflow-hidden">
+                                <div class="relative w-full aspect-[16/6]">
+                                    <img
+                                    :src="banners[0]"
+                                    alt="Winter Packages"
+                                    class="w-full h-full object-contain transition-transform duration-[4500ms] ease-in-out"
+                                    :class="isZoomed ? 'scale-105' : 'scale-100'"
+                                    @error="(event) => event.target.src = '/images/logo_blue.png'"
+                                    />
+                                </div>
                             </Card>
                         </Link>
                     </div>
                     <div class="flex flex-col w-1/2">
                         <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
                         <Link :href="route('tour-package')">
-                        <Card class="relative h-153 w-full rounded-xl overflow-hidden">
-                            <Transition name="fade">
-                            <div class="relative h-153 w-auto overflow-hidden" style="aspect-ratio: square">
-                                <img
-                                    :key="bannerIndex"
+                            <Card class="relative w-full rounded-xl overflow-hidden">
+                                <div class="relative w-full">
+                                    <img
                                     src="/images/banners/ad2.png"
-                                    alt=""
-
-                                    class="feature-card-img transition-transform duration-[4500ms] ease-in-out aspect-auto"
-                                    @error="
-                                        (event) => {
-                                            const target = event.target as HTMLImageElement;
-                                            if (target) target.src = '/images/logo_blue.png';
-                                        }
-                                    "
-                                />
-                                <!-- <div class="absolute inset-0 bg-gradient-to-r from-[#00bbc5]/90 via-[#00bbc5]/90 to-[#2eb9f2]/70"></div>
-                                <div class="absolute inset-0 bg-opacity-30 flex m-15">
-                                    <div class="flex flex-col gap-3">
-                                    <span class="text-white text-5xl font-bold">TOUR<br>PACKAGES</span>
-                                    <span class="text-white text-3xl">Book top tours and <br> stays at special prices!</span>
-                                    </div>
-                                    <Link :href="route('tour-package')">
-                                        <span class="absolute bottom-0 left-0 bg-white text-gray-500 px-9 py-4 mt-3 rounded-full text-lg">
-                                            See Packages
-                                            <img src="/images/Home Assets/Next.svg" alt="Arrow Right" class="inline h-2 w-2 ml-2"/>
-                                        </span>
-                                    </Link>
-                                </div> -->
-                            </div>
-                            </Transition>
-                        </Card>
+                                    alt="Tour Packages"
+                                    class="w-full h-full object-contain transition-transform duration-[4500ms] ease-in-out"
+                                    :class="isZoomed ? 'scale-105' : 'scale-100'"
+                                    @error="(event) => event.target.src = '/images/logo_blue.png'"
+                                    />
+                                </div>
+                            </Card>
                         </Link>
                     </div> 
                 </div>
