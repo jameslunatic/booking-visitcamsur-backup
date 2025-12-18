@@ -568,7 +568,7 @@
         </section>
        <section class="container mx-auto mt-8 max-w-full flex-1 px-4 md:my-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="font-semibold text-xl text-gray-700">Experience CamSur</p>
+                <p class="font-semibold text-xl text-gray-700">Discover CamSur</p>
                 <p>Explore, Enjoy, and Have Fun with CamSur</p>
             </div>
             
@@ -595,67 +595,6 @@
                 <div class="carousel-experience my-4 mx-4 sm:mx-8 lg:mx-18 flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-2">
                     <template v-if="loadingPackages">
                         <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
-                    </template>
-                    <template v-else-if="packagesError">
-                        <template v-if="demoPackages.length">
-                            <div v-for="pkg in demoPackages" :key="pkg.id" class="relative flex flex-col rounded-xl bg-white p-3 md:p-4">
-                                <div class="relative flex flex-col rounded-xl bg-white p-3 md:p-4 snap-start shrink-0 w-64 md:w-72">
-                                    <img
-                                        :src="pkg.image"
-                                        :alt="pkg.title"
-                                        class="h-full w-full object-cover"
-                                        @error="
-                                            (event) => {
-                                                const target = event.target as HTMLImageElement;
-                                                if (target) target.src = '/images/logo_blue.png';
-                                            }
-                                        "
-                                    />
-                                    <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">
-                                        Special Offer
-                                    </div>
-                                </div>
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
-                                <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke-width="1.5"
-                                        stroke="currentColor"
-                                        class="h-3 w-3 text-gray-700 md:h-4 md:w-4"
-                                    >
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-                                        />
-                                    </svg>
-                                    <span class="line-clamp-1">{{ pkg.location }}</span>
-                                </div>
-                                <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
-                                <div class="mb-2 flex items-center gap-2 text-xs">
-                                    <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
-                                        <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                            />
-                                        </svg>
-                                        {{ pkg.rating }}
-                                    </span>
-                                    <span class="text-gray-400">|</span>
-                                    <span class="text-gray-500">{{ pkg.booked }} Booked</span>
-                                </div>
-                                <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
-                                    from ₱ {{ pkg.price.toLocaleString() }}
-                                    <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
-                                </div>
-                            </div>
-                        </template>
-                        <template v-else>
-                            <div class="col-span-full text-center text-red-500">{{ packagesError }}</div>
-                        </template>
                     </template>
                     <template v-else>
                         
