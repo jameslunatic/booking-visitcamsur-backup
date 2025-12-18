@@ -40,7 +40,6 @@ const fetchMenu = async () => {
     try {
         const res = await axios.get('https://cwc.plgucamsur.com/api/public-menu');
         menu.value = res.data.data || res.data;
-        console.log(menu.value);
     } catch (err) {
         console.error('Failed to fetch menu', err);
         menuError.value = 'Failed to load menu';
