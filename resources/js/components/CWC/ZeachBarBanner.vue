@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
-
+import { Link } from '@inertiajs/vue3';
+import CWCLogo from './svg/CWC-Logo.vue';
+import ZeachBarLogo from './svg/ZeachBarLogo.vue';
 defineProps<{
     user: any;
     isLoadingUser: boolean;
@@ -20,22 +22,34 @@ const handleSearchInput = (event: Event) => {
 };
 </script>
 <template>
-    <div class="relative min-h-[280px] md:min-h-[430px] lg:min-h-[480px] xl:min-h-[480px] bg-[#efc500] rounded-b-3xl">
+    <div class="relative min-h-[450px] xs:min-h-[410px] xsm:min-h-[450px] sm:min-h-[430px] md:min-h-[530px] lg:min-h-[640px] xl:min-h-[740px] 2xl:min-h-[745px] bg-[#efc500] rounded-b-3xl">
         <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <div class="absolute top-16 sm:top-20 md:top-26 lg:top-20 left-0 right-0 flex items-center justify-center z-10 pointer-events-none">
+
+        <div class="flex flex-col items-center mt-4 px-4 sm:px-6 md:px-8">
+        <Link
+        :href="`/experiences/`"
+                class="relative flex items-center overflow-hidden rounded-3xl aspect-[4/3] sm:aspect-[16/7] lg:aspect-[1158/531] w-full max-w-[640px] sm:max-w-[768px] md:max-w-[960px] xl:max-w-[1158px]"
+    >
+        <div class="absolute inset-0 overflow-hidden">
             <img
-                src="/images/CWC Assets/CWC copy.png"
-                alt="CWC"
-                class="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 object-contain"
+                src="https://d39671ltvq7nin.cloudfront.net/cwc_banner.jpeg"
+                alt="Coming Soon"
+                class="absolute inset-0 w-full h-full object-cover object-[50%_calc(80%-0px)]"
                 loading="lazy"
             />
         </div>
-        <div class="absolute top-28 sm:top-36 md:top-44 lg:top-40 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] xl:container bg-black p-10 sm:p-12 md:p-16 lg:p-24 z-5 rounded-xl sm:rounded-2xl text-white text-lg sm:text-xl md:text-2xl font-black">
-            <h1 class="text-center">ZEACH BAR BANNER</h1>
+        <div class="hidden md:absolute md:flex md:flex-row md:items-center md:justify-center md:gap-12 left-0 top-0 scale-50 translate-x-[-20%] translate-y-[-20%]">
+            <div>
+                <CWCLogo />
+            </div>
+            <div>
+                <ZeachBarLogo />
+            </div>
         </div>
+    </Link>
 
-        <div v-if="showSearch" class="absolute bottom-0 left-0 right-0 flex justify-center z-10 px-4 sm:px-0 mb-2 sm:mb-3 md:mb-4">
-            <div class="max-w-[calc(100%-2rem)] xl:container relative w-full">
+            <div v-if="showSearch" class="mt-3 sm:mt-4 md:mt-5 w-full flex justify-center">
+                <div class="relative w-full max-w-full sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-[640px]">
                 <img
                     src="/images/Search.svg"
                     alt="Search"
@@ -47,8 +61,9 @@ const handleSearchInput = (event: Event) => {
                     @input="handleSearchInput"
                     type="text"
                     placeholder="Halo-halo?"
-                    class="w-full rounded-full border border-gray-200 bg-gray-100 py-3 sm:py-4 md:py-5 pl-9 sm:pl-11 pr-4 text-xs sm:text-sm text-black placeholder-gray-400 focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                        class="w-full rounded-full border border-gray-200 bg-gray-100 py-2.5 sm:py-3.5 md:py-4 pl-9 sm:pl-11 pr-4 text-xs sm:text-sm md:text-base text-black placeholder-gray-400 focus:ring-2 focus:ring-slate-900 focus:outline-none"
                 />
+                </div>
             </div>
         </div>
     </div>

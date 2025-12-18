@@ -10,6 +10,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    --breakpoint-xs: 375px;
+    --breakpoint-xsm: 425px;
+    --breakpoint-2lg: 1440px;
+    --breakpoint-3xl: 2560px;
+
     --color-skyblue: #2eb9f2;
     --color-skyblue-dark: #1b9ccf;
     --color-skyblue-light: #d5f1fc;
@@ -144,10 +149,10 @@ body {
 .bg-executive-golf-radial {
   /* Define the radial gradient using the provided color stops */
   background-image: radial-gradient(circle at 3rem, #0b9e66 2%, #0b9e66 10%, #1C5430 100%);
-  
-  
+
+
   /* Set background-repeat to prevent tiling if the element is large */
-  background-repeat: no-repeat; 
+  background-repeat: no-repeat;
 }
 
 /* Translucent, modern footer styles */
