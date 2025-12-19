@@ -307,11 +307,11 @@ const goToMenuItem = (itemId: number) => {
                                         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
                                     </div>
                                     <div class="p-3 sm:p-4">
-                                        <h3 class="text-sm sm:text-lg text-gray-900 mb-2 line-clamp-2 min-h-[3rem] sm:min-h-[3.5rem]">
+                                        <h3 class="text-sm sm:text-lg text-gray-900 line-clamp-2 min-h-[2rem] sm:min-h-[3.5rem] mb-2">
                                             {{ item.name }}
                                         </h3>
-                                        <div class="flex items-center justify-between mt-2 sm:mt-3">
-                                            <span class="text-xl sm:text-2xl font-bold text-slate-800">
+                                        <div class="flex items-center justify-between sm:mt-3">
+                                            <span class="text-base sm:text-2xl font-bold text-slate-800">
                                                 {{ formatPrice(item.price) }}
                                             </span>
                                         </div>

@@ -70,7 +70,7 @@ const zeachBarImages = [
                 <img
                     src="/images/CWC Assets/CWC copy.png"
                     alt="CWC"
-                    class="h-32 w-32 md:h-56 md:w-56 lg:h-72 lg:w-72 object-contain z-10 mt-225 md:mt-230 lg:mt-230"
+                    class="h-32 w-32 md:h-56 md:w-56 lg:h-72 lg:w-72 object-contain z-10 mt-165 md:mt-230 lg:mt-230"
                     loading="lazy"
                 />
             </div>

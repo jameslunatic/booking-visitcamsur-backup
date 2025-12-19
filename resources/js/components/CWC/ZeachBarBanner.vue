@@ -22,7 +22,7 @@ const handleSearchInput = (event: Event) => {
 };
 </script>
 <template>
-    <div class="relative min-h-[380px] xs:min-h-[410px] xsm:min-h-[450px] sm:min-h-[430px] md:min-h-[530px] lg:min-h-[640px] xl:min-h-[740px] 2xl:min-h-[745px] bg-[#efc500] rounded-b-3xl">
+    <div class="relative min-h-[400px] xs:min-h-[410px] xsm:min-h-[450px] sm:min-h-[430px] md:min-h-[530px] lg:min-h-[640px] xl:min-h-[740px] 2xl:min-h-[745px] bg-[#efc500] rounded-b-3xl">
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
         <div class="flex flex-col items-center mt-4 px-4 sm:px-6 md:px-8">
