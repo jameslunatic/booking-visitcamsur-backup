@@ -68,13 +68,6 @@ const props = defineProps<{
                 </div>
                 
             </div>
-            <!-- <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/30">
-                <img
-                    src="images/Gota Assets/GOTA-White.png"
-                    alt="Camsur Landscape"
-                    class="mx-auto w-2xl h-auto mt-30"
-                />
-            </div> -->
         </div>
         <!-- Label -->
         <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
@@ -102,15 +95,35 @@ const props = defineProps<{
             </div>
             
         </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-0">
-            <div class="absolute z-10 h-full">    
-                <img
-                    src="images/Gota Assets/bg-3.jpg"
-                    :alt="categoryData?.name || ''"
-                />
+
+        <!-- Watch Live Tournaments -->
+        <div class="relative min-h-screen">
+            <img
+                src="images/Gota Assets/bg-3.jpg"
+                class="absolute inset-0 w-full h-full object-cover z-0"
+            />
+
+            <div class="relative z-10 px-20 py-20">
+                <div class="flex w-full mb-10">
+                    <div class="text-5xl font-semibold">Watch Live Tournaments</div>
+                    <div class="ml-auto">View All</div>
+                </div>
+
+                <img src="images/Pickleball Assets/2.jpg" class=" w-full h-120 object-cover mb-10" />
+
+                <div class="font-semibold text-4xl">Clubs and Community</div>
+                <div class="text-2xl mt-10">Be a part of the Pickleball Club Team</div>
+
+                <div class="text-2xl mt-6 max-w-full">
+                    With regular meetups, social events, and skill-building sessions, we’re all about creating an inclusive space where everyone can enjoy the fastest-growing sport around. Come join the fun—there’s always a game waiting!
+                </div>
+
+                <div class="mt-10 text-center mx-120 px-8 py-6 rounded-full bg-[#C73119] text-white text-2xl font-semibold cursor-pointer hover:bg-red-700">
+                    LEARN MORE
+                </div>
             </div>
         </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-0 bg-amber-600">
+        <div class="relative max-w-full h-screen z-0 bg-amber-600">
             <div class="absolute z-10 h-full">    
                 
             </div>
