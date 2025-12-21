@@ -9,11 +9,11 @@ const categories = [
     // { label: 'Hotels', icon: '/images/Hotel.svg', bg: 'bg-orange-400', slug: 'hotels' },
     // { label: 'Foods', icon: '/images/Food.svg', bg: 'bg-red-500', slug: 'foods' },
     // { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600', slug: 'lake' },
-    // { label: 'Islands', icon: '/images/Islands.svg', bg: 'bg-blue-400', slug: 'islands' },
-    // { label: 'Beaches', icon: '/images/Beches.svg', bg: 'bg-green-400', slug: 'beaches' }, // typo in file, use Beches.svg
-    { label: 'Pili Grove Golf Club', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
     { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
+    { label: 'Pili Grove Golf Club', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
+    { label: 'CamSur Pickleball Club', icon: '/images/Home Assets/Pickleball.png', bg: 'bg-[#4baccf]', slug: 'camsur-pickleball' }, // typo in file, use Beches.svg
     { label: 'Villa del Rey Accommodation', icon: '/images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
+    { label: 'Gota Village Resort', icon: '/images/Home Assets/GOTA-White.png', bg: 'bg-[#5e99e1]', slug: 'gota' },
 ];
 
 categories.forEach(cat => {
@@ -30,7 +30,7 @@ function getCategoryIcon(icon: string) {
 <template>
     <section class="z-10">
         <div class="container mx-auto px-4 my-10">
-            <div class="grid grid-cols-3 gap-3 justify-items-center sm:grid-cols-3 sm:gap-6 md:grid-cols-3">
+            <div class="grid grid-cols-5 gap-3 justify-items-center sm:grid-cols-5 sm:gap-6 md:grid-cols-5">
                 <div v-for="cat in categories" :key="cat.label" class="flex w-full max-w-[160px] flex-col items-center">
                     <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state class="w-full">
                         <div :class="['mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36', cat.bg]">

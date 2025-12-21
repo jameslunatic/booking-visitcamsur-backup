@@ -4,7 +4,8 @@ import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
-import Beaches from './Categories/Beaches.vue';
+import Pickleball from './Categories/PickleBall.vue';
+import Gota from './Categories/Gota.vue';
 import Foods from './Categories/Foods.vue';
 import Hotels from './Categories/Hotels.vue';
 import Hotspring from './Categories/Hotspring.vue';
@@ -49,6 +50,8 @@ const slugMap: Record<string, string> = {
     'pili-grove': 'Pili Grove',
     cwc: 'CWC',
     'villa-del-rey': 'Villa Del Rey',
+    pickleball : 'Pickleball',
+    gota: 'Gota'
 };
 
 const wtdBreadcrumbs = [
@@ -147,8 +150,6 @@ const fetchUser = async () => {
                                 ? Lake
                                 : props.slug === 'islands'
                                   ? Islands
-                                  : props.slug === 'beaches'
-                                    ? Beaches
                                     : props.slug === 'waterfalls'
                                       ? Waterfalls
                                       : props.slug === 'mountains'
@@ -161,6 +162,10 @@ const fetchUser = async () => {
                                             ? CWC
                                             : props.slug === 'villa-del-rey'
                                             ? VillaDelRey
+                                            : props.slug === 'camsur-pickleball'
+                                            ? Pickleball
+                                            : props.slug === 'gota'
+                                            ? Gota
                                             : null
             "
             :category-data="categoryData"

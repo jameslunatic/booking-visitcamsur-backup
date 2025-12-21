@@ -7,6 +7,8 @@ $pages = [
         'cwc' => 'CWC',
         'pili-grove' => 'PiliGrove',
         'villa-del-rey' => 'VillaDelRey',
+        'camsur-pickleball' => 'PickleBall',
+        'gota' => 'Gota',
     ];
 
 Route::get('/', function () {
