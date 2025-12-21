@@ -1,76 +1,228 @@
 <script setup lang="ts">
-import CommentIcon from '@/components/icons/CommentIcon.vue';
-import HeartIcon from '@/components/icons/HeartIcon.vue';
-import ShareIcon from '@/components/icons/ShareIcon.vue';
+import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CardContent from '@/components/ui/card/CardContent.vue';
 import CardDescription from '@/components/ui/card/CardDescription.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
-import { computed } from 'vue';
+import { ref } from 'vue';
+
+const user = ref(null);
+const isLoadingUser = ref(true);
 
 const props = defineProps<{
     categoryData: any;
 }>();
-const foods = computed(() => {
-    return props.categoryData?.filter((item: { category: { name: string } }) => item.category?.name === 'Beaches') || [];
-});
-defineOptions({
-    name: 'Beaches',
-});
+
+// document.addEventListener('wheel', (e) => {
+//   if (e.ctrlKey) {
+//     e.preventDefault();
+//   }
+// }, { passive: false });
+
+// document.addEventListener('keydown', (e) => {
+//   if ((e.ctrlKey || e.metaKey) &&
+//       (e.key === '+' || e.key === '-' || e.key === '=')) {
+//     e.preventDefault();
+//   }
+// });
+// document.addEventListener('contextmenu', e => e.preventDefault());
+// document.onkeydown = (e) => {
+//   if (e.key === "F12" || 
+//       (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) ||
+//       (e.ctrlKey && e.key === "U")) {
+//     e.preventDefault();
+//     return false;
+//   }
+// };
 </script>
 <template>
-    <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
-    >
-        <!-- Background Image Overlay -->
-        <div
-            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
-            style="background-image: url('/images/bgg.png')"
-        ></div>
-        <div class="flex min-h-screen flex-col">
-            <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
-                <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
-                    <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">Beaches</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">Taste the best of CamSur, from local favorites to iconic dishes.</p>
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <div class="flex min-h-screen flex-col overflow-x-hidden" style="overflow:hidden;">
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <div class="relative max-w-full overflow-hidden h-screen z-10 md:-mt-22">
+            <div class="absolute z-10 inset-0 w-screen h-full object-cover">    
+                <img
+                    src="images/Pickleball Assets/bg-1.jpg"
+                    :alt="categoryData?.name || ''"
+                    class="absolute inset-0 w-full h-full object-cover"
+                />
+            </div>
+            <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/10">
+                <img
+                    src="images/Pickleball Assets/Pickleball.png"
+                    alt="Camsur Landscape"
+                    class="mx-auto w-lg h-auto mt-30"
+                />
+            </div>
+        </div>
+        <!-- Intro -->
+        <div class="relative max-w-full overflow-hidden h-125 z-0 bg-amber-600">
+            <div class="absolute z-10 h-full justify-center items-center flex flex-col space-y-6">    
+                <div class="text-white text-lg md:text-2xl leading-relaxed mx-20 ">
+                    Pickleball Club is a vibrant and inclusive association dedicated to
+                    fostering community, competition, and a lifelong love for the sport of
+                    pickleball. Bringing together players of all ages and skill levels, the
+                    club provides a welcoming environment where members can learn, play, and
+                    grow both on and off the court.
+                </div>
+                
+            </div>
+            <!-- <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/30">
+                <img
+                    src="images/Gota Assets/GOTA-White.png"
+                    alt="Camsur Landscape"
+                    class="mx-auto w-2xl h-auto mt-30"
+                />
+            </div> -->
+        </div>
+        <!-- Label -->
+        <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
+            <div class="px-50 py-6 rounded-4xl bg-[#C73119] text-white text-3xl font-semibold">
+                REGISTER A GAME TODAY
+            </div>
+        </div>
+
+        <!-- Pickleball Calendar: TO BE FOLLOWED -->
+        <div class="relative max-w-full overflow-hidden h-screen z-0">
+            <div class="absolute z-10 h-full">    
+                
+            </div>
+            
+        </div>
+
+        <!-- INTRO: Membership Packages -->
+        <div class="relative overflow-hidden h-screen z-10 bg-[#2D95F6] text-white">
+            <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
+                <div class="text-center text-6xl font-bold">Play Smarter, Play Stronger<br />With a Pickleball Club<br />Membership</div>
+                <div class="text-center text-2xl">Become part of the pickleball family-join today for<br>exclusive perks and essential resources.</div>
+                <div class="mx-auto mt-20 px-20 py-6 rounded-4xl bg-[#C73119] text-white text-3xl font-semibold cursor-pointer hover:bg-red-700">
+                    SEE OUR MEMBERSHIP PACKAGES
+                </div>
+            </div>
+            
+        </div>
+        <div class="relative max-w-full overflow-hidden h-screen z-0">
+            <div class="absolute z-10 h-full">    
+                <img
+                    src="images/Gota Assets/bg-3.jpg"
+                    :alt="categoryData?.name || ''"
+                />
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden h-screen z-0 bg-amber-600">
+            <div class="absolute z-10 h-full">    
+                
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden h-screen z-0">
+            <div class="absolute z-10 h-full">    
+                <img
+                    src="images/Gota Assets/bg-3.jpg"
+                    :alt="categoryData?.name || ''"
+                />
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
+            <div class="absolute flex z-10 h-full">    
+                <div class="flex flex-col gap-8 p-20 mt-10 ">
+                    <div class="font-semibold text-5xl">
+                        Discover Players
+                    </div>
+                    <div class="text-2xl">
+                        See More
                     </div>
                 </div>
-                <div v-for="item in foods" class="mt-5">
-                    <Card class="hover:shadow-lg">
-                        <CardContent>
-                            <img
-                                v-if="item.images && item.images.length"
-                                :src="item.images[0]?.full_url"
-                                :alt="item.images[0].filename"
-                                @error="
-                                    (event) => {
-                                        const target = event.target as HTMLImageElement;
-                                        if (target) target.src = '/images/logo_blue.png';
-                                    }
-                                "
-                                class="h-90 w-full rounded-t-xl object-cover"
-                            />
-                        </CardContent>
-                        <CardTitle class="mx-5">
-                            <h1>{{ item.title }}</h1>
-                        </CardTitle>
-                        <CardDescription class="mx-5 mb-5">
-                            <p>{{ item.description }}</p>
-                            <div class="mt-3 flex items-center gap-2 text-xs">
-                                <HeartIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
-                                <span class="text-gray-500">{{ item.likes_count || '0' }}</span>
-                                <span class="text-gray-400">|</span>
-                                <CommentIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
-                                <span class="text-gray-500">{{ item.comments_count || '0' }}</span>
-                                <span class="text-gray-400">|</span>
-                                <ShareIcon class="h-4 w-4 text-gray-400 md:h-5 md:w-5" />
-                                <span class="text-gray-500">{{ item.share_count || '0' }}</span>
-                            </div>
-                        </CardDescription>
-                    </Card>
+                <div v-for="value in 3">
+                    <div  class="flex flex-row  rounded-full p-25 items-center bg-white mt-25 ml-25">
+                        
+                    </div>
                 </div>
-            </section>
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden h-100 items-center z-0">
+            <div class="absolute z-10 h-full">    
+                <img
+                    src="images/Gota Assets/bg-3.jpg"
+                    :alt="categoryData?.name || ''"
+                />
+            </div>
+            <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover px-20 mt-30">
+                <div class="font-semibold text-5xl">Learn More About Pickleball</div>
+                <div class="text-2xl mt-10">
+                    Pickleball is pure, infectious fun—the kind that gets you smiling before
+      you even realize it. With its easy-to-learn rules, quick rallies, and
+      lighthearted energy, the game brings out everyone’s playful side.
+                </div>
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden h-125 z-0 bg-gray-100">
+            <div class="absolute z-10 grid grid-cols-2 gap-10 h-full w-full justify-center items-center px-25">    
+                <div class="flex flex-col gap-20 justify-center items-center ">
+                    <div class="flex gap-20">
+                        <img
+                        src="images/Pickleball Assets/icon-1.png"
+                        :alt="categoryData?.name || ''"
+                        class="w-20 h-auto"
+                        />
+                        <div>
+                            <div class="text-3xl font-semibold">Pickleball Rules</div>
+                            <div class="text-lg">Pickleball's simple rules make it easy for anyone to learn and start playing in minutes.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-18">
+                        <img
+                        src="images/Pickleball Assets/icon-2.png"
+                        :alt="categoryData?.name || ''"
+                        class="w-20 h-auto"
+                        />
+                        <div>
+                            <div class="text-3xl font-semibold">All you need to know about Pickleball</div>
+                            <div class="text-lg">Pickleball is a fun, fast-growing paddle sport that's easy to learn and exciting for all ages.</div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="flex flex-col gap-20 justify-center items-center ">
+                    <div class="flex gap-20">
+                        <img
+                        src="images/Pickleball Assets/icon-3.png"
+                        :alt="categoryData?.name || ''"
+                        class="w-20 h-auto"
+                        />
+                        <div>
+                            <div class="text-3xl font-semibold">Your Player Level Skills</div>
+                            <div class="text-lg">Sharpening your pickleball skills means improving your control, agility, and strategy to play your best game every time you step on the court.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-18">
+                        <img
+                        src="images/Pickleball Assets/icon-4.png"
+                        :alt="categoryData?.name || ''"
+                        class="w-20 h-auto"
+                        />
+                        <div>
+                            <div class="text-3xl font-semibold">Tips and Strategies in Pickleball</div>
+                            <div class="text-lg">Mastering pickleball comes down to smart tips and simple strategies that help you play sharper, faster, and more confidently.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden h-screen z-0">
+            <div class="absolute z-10 h-full">    
+                <img
+                    src="images/Gota Assets/bg-3.jpg"
+                    :alt="categoryData?.name || ''"
+                />
+            </div>
+            <!-- <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/30">
+                <img
+                    src="images/Gota Assets/GOTA-White.png"
+                    alt="Camsur Landscape"
+                    class="mx-auto w-2xl h-auto mt-30"
+                />
+            </div> -->
         </div>
     </div>
 </template>
