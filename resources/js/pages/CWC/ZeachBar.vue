@@ -160,11 +160,14 @@ const isCategoryExpanded = (categoryId: number) => {
 };
 
 const getImageUrl = (item: any) => {
-    if (item.image_url) return item.image_url;
-    if (item.additional_image_urls && item.additional_image_urls.length > 0) {
-        return item.additional_image_urls[0];
+    if (item.image_url === "https://cwc.plgucamsur.com/img/sample-food.jpg"){
+        if (item.additional_image_urls && item.additional_image_urls.length > 0) {
+            return item.additional_image_urls[0];
+        }
+        return '/images/cwc_logo.png';
+    } else {
+        return item.image_url;
     }
-    return '/images/logo_blue.png';
 };
 
 const formatPrice = (price: string | number) => {
