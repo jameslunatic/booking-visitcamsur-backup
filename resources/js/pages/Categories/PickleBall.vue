@@ -41,6 +41,44 @@ const getDaysInMonth = (month: number, year: number): DayItem[] => {
   })
 }
 
+
+const images = [
+    'images/Pickleball Assets/caro-1.jpg',
+    'images/Pickleball Assets/caro-2.jpg',
+    'images/Pickleball Assets/caro-3.jpg',
+    'images/Pickleball Assets/caro-4.jpg',
+  ]
+
+  let current = 0
+
+  const mainImage = document.getElementById('mainImage')
+  const thumbnails = document.querySelectorAll('.thumbnail')
+
+  function updateCarousel() {
+    mainImage.src = images[current]
+
+    thumbnails.forEach((thumb, index) => {
+      thumb.classList.toggle('opacity-70', index !== current)
+      thumb.classList.toggle('border-white', index === current)
+    })
+  }
+
+  function nextSlide() {
+    current = (current + 1) % images.length
+    updateCarousel()
+  }
+
+  function prevSlide() {
+    current = (current - 1 + images.length) % images.length
+    updateCarousel()
+  }
+
+  function setSlide(index) {
+    current = index
+    updateCarousel()
+  }
+
+
 </script>
 <template>
     <meta name="viewport"
@@ -84,12 +122,12 @@ const getDaysInMonth = (month: number, year: number): DayItem[] => {
         </div>
 
         <!-- Pickleball Calendar: TO BE FOLLOWED -->
-        <div class="relative max-w-full overflow-hidden min-h-screen z-0">
+        <div class="relative max-w-full overflow-hidden min-h-screen py-20 z-0">
 
     <!-- Header -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center
                 px-6 sm:px-10 lg:px-20
-                mt-10 sm:mt-16 gap-6">
+                  gap-6">
         <div class="font-semibold text-3xl sm:text-4xl lg:text-5xl">
         Your Pickleball Calendar
         </div>
@@ -273,10 +311,67 @@ const getDaysInMonth = (month: number, year: number): DayItem[] => {
                 </div>
             </div>
         </div>
-        <div class="relative max-w-full h-screen z-0 bg-amber-600">
-            <div class="absolute z-10 h-full">    
-                
+        <div class="relative max-w-full h-200 z-0 bg-amber-600">
+            <!-- Carousel container -->
+            <div class="max-w-6xl mx-auto relative mt-15">
+
+                <!-- Main image -->
+                <div class="relative">
+                <img
+                    id="mainImage"
+                    src="images/Pickleball Assets/caro-1.jpg"
+                    class="w-full h-150 rounded-lg object-cover"
+                />
+
+                <!-- Left arrow -->
+                <button
+                    onclick="prevSlide()"
+                    class="absolute left-4 top-1/2 -translate-y-1/2
+                        w-12 h-12 rounded-full
+                        bg-orange-500 text-white text-2xl
+                        flex items-center justify-center"
+                >
+                    ‹
+                </button>
+
+                <!-- Right arrow -->
+                <button
+                    onclick="nextSlide()"
+                    class="absolute right-4 top-1/2 -translate-y-1/2
+                        w-12 h-12 rounded-full
+                        bg-orange-500 text-white text-2xl
+                        flex items-center justify-center"
+                >
+                    ›
+                </button>
+                </div>
+
+                <!-- Thumbnails -->
+                <div class="flex justify-center gap-4 mt-6">
+                <img
+                    onclick="setSlide(0)"
+                    src="images/Pickleball Assets/caro-1.jpg"
+                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer border-2 border-white"
+                />
+                <img
+                    onclick="setSlide(1)"
+                    src="images/Pickleball Assets/caro-1.jpg"
+                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer opacity-70"
+                />
+                <img
+                    onclick="setSlide(2)"
+                    src="images/Pickleball Assets/caro-1.jpg"
+                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer opacity-70"
+                />
+                <img
+                    onclick="setSlide(3)"
+                    src="images/Pickleball Assets/caro-1.jpg"
+                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer opacity-70"
+                />
+                </div>
+
             </div>
+
         </div>
         <div class="relative max-w-full overflow-hidden h-[1100px] z-0">
             <div class="absolute z-10 h-full">    
