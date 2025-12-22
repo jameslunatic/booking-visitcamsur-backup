@@ -72,24 +72,67 @@ const props = defineProps<{
                 />
             </div>
         </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-10">
+        <div class="relative max-w-full overflow-hidden h-[800px] z-0">
             <div class="absolute z-10 h-full">    
                 <img
                     src="images/Gota Assets/bg-3.jpg"
                     :alt="categoryData?.name || ''"
-                    class="w-screen h-full object-cover object-bottom"
-                />
+                    class="w-screen h-full object-cover object-bottom opacity-50"
+                />   
             </div>
+            <div class="absolute flex gap-20 justify-center my-20 h-full w-full">
+                <div class="rounded-lg flex flex-col items-center z-10">
+                    <div>
+                        <p class="px-12 py-3 bg-gradient-to-r from-[#bfa430] via-yellow-300 to-[#bfa430] text-blue-900 font-extrabold rounded-full text-center mb-6 text-4xl cursor-default">
+                            SMALL CABANA
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-center w-full">
+                        <img src="images/Gota Assets/sm-1.jpg" alt="" class="w-1/2 h-75">
+                        <img src="images/Gota Assets/sm-2.png" alt=""  class="w-1/2 h-75 object-cover">
+                    </div>
+                    <div class="mt-8 text-left text-2xl w-full">
+                        <strong><p class="text-3xl mb-3 text-blue-900">PHP 3,750 per Night</p></strong>
+                        <ul class="list-disc ml-10">
+                            <li>1 Queen Size Bed</li>
+                            <li>Standard Occupancy for 2 person</li>
+                            <li>Fully Airconditioned Room</li>
+                            <li>Private Toilet Bathroom with Hot and Cold Shower</li>
+                        </ul>
+                        <p class="mt-6">Extra Person: 500 per Night</p>
+                    </div>
+                </div>
+                <div class="rounded-lg flex flex-col items-center z-10">
+                    <div>
+                        <p class="px-12 py-3 bg-gradient-to-r from-[#bfa430] via-yellow-300 to-[#bfa430] text-blue-900 font-extrabold rounded-full text-center mb-6 text-4xl cursor-default">
+                            MEDIUM CABANA
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-center w-full">
+                        <img src="images/Gota Assets/med-1.png" alt="" class="w-1/2 h-75">
+                        <img src="images/Gota Assets/med-2.png" alt=""  class="w-1/2 h-75 object-cover">
+                    </div>
+                    <div class="mt-8 text-left text-2xl w-full">
+                        <strong><p class="text-3xl mb-3 text-blue-900">PHP 4,250 per Night</p></strong>
+                        <ul class="list-disc ml-10">
+                            <li>1 Queen Size Bed</li>
+                            <li>Standard Occupancy for 2 person</li>
+                            <li>Fully Airconditioned Room</li>
+                            <li>Private Toilet Bathroom with Hot and Cold Shower</li>
+                        </ul>
+                        <p class="mt-6">Extra Person: 500 per Night</p>
+                    </div>
+                </div>
+            </div>
+            
         </div>
         <div class="relative max-w-full overflow-hidden h-screen z-10">
             <div class="absolute z-10 h-full w-screen object-cover">    
                 <img
                     src="images/Gota Assets/bg-4.jpg"
                     :alt="categoryData?.name || ''"
-                    class="absolute inset-0 w-full h-full object-cover object-bottom"
+                    class="absolute inset-0 w-full h-full object-cover object-bottom "
                 />
-            </div>
-            <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/30">
             </div>
         </div>
     </div>
