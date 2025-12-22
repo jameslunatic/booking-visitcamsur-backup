@@ -1320,9 +1320,6 @@ const bannerImages = [
 ];
 
 const bgImages = [
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250311142204_0500_D.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250331053343_0174_D.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250402104717_0431_D.jpg',
     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg',
     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401082548_0358_D.jpg',
     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250403181516_0549_D-Enhanced-NR.jpg',
