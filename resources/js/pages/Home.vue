@@ -502,13 +502,13 @@
                                 <div class="mt-auto flex items-center justify-between">
                                     <div v-if="pkg.id === 9 || pkg.id === 10" class="flex flex-col leading-tight">
                                         <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            (pkg.total_amount/pkg.number_of_nights).toFixed(2)
+                                            pkg.amount_per_pax.toLocaleString()
                                         }}</span>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            (pkg.total_amount/pkg.number_of_nights).toFixed(2)
+                                            pkg.amount_per_pax.toLocaleString()
                                         }}</span>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
