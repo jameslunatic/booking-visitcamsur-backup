@@ -55,6 +55,7 @@ const props = defineProps<{
                     alt="Camsur Landscape"
                     class="absolute inset-0 mx-auto my-auto w-auto h-7/12"
                 />
+                
             </div>
         </div>
         <!-- line1 -->
@@ -71,6 +72,13 @@ const props = defineProps<{
                     class="w-screen h-full object-cover object-bottom"
                 />
             </div>
+             <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/25"></div>
+            <div>
+                <p class="absolute inset-0 mx-auto mt-50 w-3/4 text-6xl md:text-6xl italic leading-relaxed tracking-wide text-white z-10">
+                    Home of Adventure <br> Home of Survivor
+                </p>
+            </div>
+            <div>Book Now</div>
         </div>
         <div class="relative max-w-full overflow-hidden h-[800px] z-0">
             <div class="absolute z-10 h-full">    

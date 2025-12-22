@@ -513,7 +513,7 @@
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <div>
-                                            <span class="text-base font-extrabold  md:text-lg">$ {{
+                                            <span class="text-base font-extrabold  md:text-lg">₱ {{
                                             (pkg.amount_per_pax)
                                             }}</span>
                                             <span>/person</span>

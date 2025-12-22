@@ -289,8 +289,14 @@
                                     <span>{{ rec.average_rating || '4.9' }}</span>
                                     <span class="text-slate-400">|</span>
                                     <!-- Set rec as price_per_person -->
-                                    <span>{{ rec.price_display }}</span>
-                                    <span class="text-xs text-slate-400">per person</span>
+                                    <div v-if="rec.id == 9 || rec.id == 10">
+                                        <span>$ {{ rec.amount_per_pax_usd }}</span>
+                                        <span class="text-xs text-slate-400"> per night</span>
+                                    </div>
+                                    <div v-else>
+                                        <span>{{ rec.amount_per_pax}}</span>
+                                        <span class="text-xs text-slate-400"> per person</span>
+                                    </div>
                                 </div>
                             </div>
                         </Link>
