@@ -197,7 +197,7 @@ function addToTripCart(item: any) {
 
                         <!-- Price Section -->
                         <div v-if="item.id === 9 || item.id === 10" class="inline-flex gap-1 px-5">
-                            <p class="font-semibold text-[#2eb9f2]">₱{{ item.amount_per_pax.toLocaleString() }}</p>
+                            <p class="font-semibold text-[#2eb9f2]">${{ (item.total_amount_usd/item.number_of_nights).toFixed(2) }}</p>
                             per night
                         </div>
 

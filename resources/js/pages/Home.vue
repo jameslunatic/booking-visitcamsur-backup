@@ -501,15 +501,23 @@
                                 </div>
                                 <div class="mt-auto flex items-center justify-between">
                                     <div v-if="pkg.id === 9 || pkg.id === 10" class="flex flex-col leading-tight">
-                                        <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            pkg.amount_per_pax.toLocaleString()
-                                        }}</span>
+                                        <div>
+                                            <span class="text-base font-extrabold  md:text-lg">$ {{
+                                            (pkg.total_amount_usd/pkg.number_of_nights).toFixed(2)
+                                            }}</span>
+                                            <span>/night</span>
+                                        </div>
+                                        
+                                        
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
-                                        <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            pkg.amount_per_pax.toLocaleString()
-                                        }}</span>
+                                        <div>
+                                            <span class="text-base font-extrabold  md:text-lg">$ {{
+                                            (pkg.amount_per_pax)
+                                            }}</span>
+                                            <span>/person</span>
+                                        </div>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
                                     <template v-if="getFirstPromoTag(pkg)">

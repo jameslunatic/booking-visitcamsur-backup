@@ -25,7 +25,7 @@
                 <template v-else>
                     <div class="mt-4 flex flex-col gap-6 md:gap-8">
                         <Link
-                            :href="`/experiences/`"
+                            :href="route('cwc.zeach-bar')"
                             class="relative flex h-125 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl aspect-[1158/531] max-w-[1158px] w-full mx-auto"
                         >
                             <div class="absolute inset-0 overflow-hidden">
