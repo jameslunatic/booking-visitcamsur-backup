@@ -13,27 +13,34 @@ const props = defineProps<{
     categoryData: any;
 }>();
 
-// document.addEventListener('wheel', (e) => {
-//   if (e.ctrlKey) {
-//     e.preventDefault();
-//   }
-// }, { passive: false });
 
-// document.addEventListener('keydown', (e) => {
-//   if ((e.ctrlKey || e.metaKey) &&
-//       (e.key === '+' || e.key === '-' || e.key === '=')) {
-//     e.preventDefault();
-//   }
-// });
-// document.addEventListener('contextmenu', e => e.preventDefault());
-// document.onkeydown = (e) => {
-//   if (e.key === "F12" || 
-//       (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) ||
-//       (e.ctrlKey && e.key === "U")) {
-//     e.preventDefault();
-//     return false;
-//   }
-// };
+const Months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+];
+
+const currentIndex = ref(0);
+
+type DayItem = {
+  date: number
+  day: string
+  dayIndex: number
+}
+
+const getDaysInMonth = (month: number, year: number): DayItem[] => {
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
+
+  return Array.from({ length: daysInMonth }, (_, i) => {
+    const dateObj = new Date(year, month, i + 1)
+
+    return {
+      date: i + 1,
+      day: dateObj.toLocaleDateString('en-US', { weekday: 'short' }),
+      dayIndex: dateObj.getDay(), // 0 = Sun, 6 = Sat
+    }
+  })
+}
+
 </script>
 <template>
     <meta name="viewport"
@@ -48,16 +55,16 @@ const props = defineProps<{
                     class="absolute inset-0 w-full h-full object-cover"
                 />
             </div>
-            <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/10">
+            <div class="absolute z-10 inset-0 w-screen items-center justify-center h-full object-cover bg-black/10">
                 <img
                     src="images/Pickleball Assets/Pickleball.png"
                     alt="Camsur Landscape"
-                    class="mx-auto w-lg h-auto mt-30"
+                    class="mx-auto w-2xl h-auto mt-50"
                 />
             </div>
         </div>
         <!-- Intro -->
-        <div class="relative max-w-full overflow-hidden h-125 z-0 bg-amber-600">
+        <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
             <div class="absolute z-10 h-full justify-center items-center flex flex-col space-y-6">    
                 <div class="text-white text-lg md:text-2xl leading-relaxed mx-20 ">
                     Pickleball Club is a vibrant and inclusive association dedicated to
@@ -77,15 +84,158 @@ const props = defineProps<{
         </div>
 
         <!-- Pickleball Calendar: TO BE FOLLOWED -->
-        <div class="relative max-w-full overflow-hidden h-screen z-0">
-            <div class="absolute z-10 h-full">    
-                
-            </div>
-            
+        <div class="relative max-w-full overflow-hidden min-h-screen z-0">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center
+                px-6 sm:px-10 lg:px-20
+                mt-10 sm:mt-16 gap-6">
+        <div class="font-semibold text-3xl sm:text-4xl lg:text-5xl">
+        Your Pickleball Calendar
         </div>
 
+        <div class="flex gap-6 ml-0 sm:ml-auto text-xl sm:text-2xl cursor-pointer">
+        <div @click="currentIndex = (currentIndex - 1 + Months.length) % Months.length">‹</div>
+        <div>{{ Months[currentIndex] }}</div>
+        <div @click="currentIndex = (currentIndex + 1) % Months.length">›</div>
+        </div>
+    </div>
+
+    <!-- Days row -->
+    <div class="flex gap-4 sm:gap-6
+                overflow-x-auto
+                px-6 sm:px-10 lg:px-2
+                mt-8 sm:mt-10
+                pb-4 mx-20">
+
+        <div
+        v-for="value in getDaysInMonth(currentIndex, 2024)"
+        :key="value.date"
+        class="flex-shrink-0
+                flex flex-col
+                bg-gray-200
+                py-6 sm:py-9
+                px-4 sm:px-6
+                rounded-full
+                text-xl sm:text-2xl lg:text-4xl"
+        >
+        <div class="text-center text-blue-900 font-semibold">
+            {{ value.day.toUpperCase() }}
+        </div>
+
+        <div
+            class="mx-auto mt-3 sm:mt-4
+                w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24
+                bg-blue-900 text-white
+                rounded-full
+                flex items-center justify-center"
+        >
+            {{ value.date < 10 ? `0${value.date}` : value.date }}
+        </div>
+        </div>
+  </div>
+
+  <!-- Events grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+              gap-6 sm:gap-8 lg:gap-10
+              text-center
+              text-xl sm:text-2xl lg:text-3xl
+              px-6 sm:px-10 lg:px-20
+              mt-10 
+              text-white">
+
+    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                11
+            </div>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                Dec
+            </div>
+        </div>
+        <div class="flex flex-col items-start justify-center text-left">
+            <strong>1PM - 5PM</strong>
+            <p>Novice Tournament at HEA Pickleball Court</p>
+        </div>
+    </div>
+    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                16
+            </div>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                Jan
+            </div>
+        </div>
+        <div class="flex flex-col items-start justify-center text-left">
+            <strong>1PM - 5PM</strong>
+            <p>Novice Tournament at HEA Pickleball Court</p>
+        </div>
+    </div>
+    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                18
+            </div>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                Jan
+            </div>
+        </div>
+        <div class="flex flex-col items-start justify-center text-left">
+            <strong>1PM - 5PM</strong>
+            <p>Novice Tournament at HEA Pickleball Court</p>
+        </div>
+    </div>
+    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                02
+            </div>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                Feb
+            </div>
+        </div>
+        <div class="flex flex-col items-start justify-center text-left">
+            <strong>1PM - 5PM</strong>
+            <p>Novice Tournament at HEA Pickleball Court</p>
+        </div>
+    </div>
+    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                10
+            </div>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                Feb
+            </div>
+        </div>
+        <div class="flex flex-col items-start justify-center text-left">
+            <strong>1PM - 5PM</strong>
+            <p>Novice Tournament at HEA Pickleball Court</p>
+        </div>
+    </div>
+    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                28
+            </div>
+            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                Feb
+            </div>
+        </div>
+        <div class="flex flex-col items-start justify-center text-left">
+            <strong>1PM - 5PM</strong>
+            <p>Novice Tournament at HEA Pickleball Court</p>
+        </div>
+    </div>
+
+  </div>
+
+</div>
+
+
         <!-- INTRO: Membership Packages -->
-        <div class="relative overflow-hidden h-screen z-10 bg-[#2D95F6] text-white">
+        <div class="relative overflow-hidden h-[700px] z-10 bg-[#2D95F6] text-white">
             <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
                 <div class="text-center text-6xl font-bold">Play Smarter, Play Stronger<br />With a Pickleball Club<br />Membership</div>
                 <div class="text-center text-2xl">Become part of the pickleball family-join today for<br>exclusive perks and essential resources.</div>
@@ -128,12 +278,47 @@ const props = defineProps<{
                 
             </div>
         </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-0">
+        <div class="relative max-w-full overflow-hidden h-[1100px] z-0">
             <div class="absolute z-10 h-full">    
                 <img
                     src="images/Gota Assets/bg-3.jpg"
                     :alt="categoryData?.name || ''"
+                    class="h-full object-cover"
                 />
+            </div>
+             <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover px-20 mt-20">
+                <div class="flex">
+                    <div class="font-semibold text-5xl">Main Events this Month</div>
+                    <div class="ml-auto text-2xl underline-offset-4 cursor-pointer">View Tournaments</div>
+                </div>
+                <div class="grid grid-cols-3 gap-10 text-center text-3xl mx-30 mt-10 text-white">
+                    <div class="rounded-full p-5 items-center bg-[#C73119]">
+                        Echo Paddle Cup
+                    </div>
+                    <div class="rounded-full p-5 items-center bg-[#C73119]">
+                        Twin Paddles Trials Cup
+                    </div>
+                    <div class="rounded-full p-5 items-center bg-[#C73119]">
+                        The Rally Realm Cup
+                    </div>
+                    <div class="rounded-full p-5 items-center bg-[#C73119] mt-5">
+                        Ace Maker Cup
+                    </div>
+                    <div class="rounded-full p-5 items-center bg-[#C73119] mt-5">
+                        Tospin Trophy Cup
+                    </div>
+                    <div class="rounded-full p-5 items-center bg-[#C73119] mt-5">
+                        Perfect Placement Cup
+                    </div>
+                </div>
+                <div class="font-semibold text-5xl text-center w-full mt-15">Pickleball Starts Here</div>
+                <div class="flex gap-10 justify-center items-center mt-10">
+                    <img src="images/Pickleball Assets/9.jpg" alt="" class="w-1/3">
+                    <img src="images/Pickleball Assets/10.jpg" alt="" class="w-1/3">
+                </div>
+                <div class="mt-10 text-center mx-170 px-8 py-6 rounded-full bg-[#C73119] text-white text-2xl font-semibold cursor-pointer hover:bg-red-700">
+                    VIEW COURTS
+                </div>
             </div>
         </div>
         <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
