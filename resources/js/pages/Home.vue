@@ -353,7 +353,7 @@
         <section class="container mx-auto max-w-full py-10 flex-1 px-4 bg-[#E5EDF4]">
             <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="font-semibold text-xl text-[#035095]">Accommodation Packages</p>
-                <p class="text-gray-500">Comfortable stays for your CamSur Adventure</p>
+                <p class="text-gray-500">Rest well. Explore more.</p>
             </div>
             
             <div class="relative h-full w-full gap-50 items-center">
@@ -569,7 +569,7 @@
        <section class="container mx-auto mt-8 max-w-full flex-1 px-4 md:my-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="font-semibold text-xl text-gray-700">Discover CamSur</p>
-                <p>Explore, Enjoy, and Have Fun with CamSur</p>
+                <p>Explore the Philippines’ best kept secret.</p>
             </div>
             
             <div class="relative h-full w-full gap-50 items-center">
