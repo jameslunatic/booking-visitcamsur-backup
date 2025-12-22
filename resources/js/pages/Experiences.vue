@@ -13,8 +13,8 @@
             <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">CamSur Experiences</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">Discover CamSur</h2>
+                        <p class="text-xs text-slate-700 md:text-sm">Explore the Philippines’ best kept secret.</p>
                     </div>
                 </div>
                 <template v-if="loadingExperiences">

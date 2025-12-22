@@ -302,7 +302,7 @@ onUnmounted(() => {
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
                         :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
-                        Experiences
+                        Discover CamSur
                     </Link>
                 </div>
 
