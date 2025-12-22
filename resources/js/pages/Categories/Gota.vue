@@ -58,11 +58,11 @@ const props = defineProps<{
             </div>
         </div>
         <!-- line1 -->
-        <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
+        <!-- <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
             <div class="w-screen font-semibold">
                <img src="images/Gota Assets/line.png" alt="">
             </div>
-        </div>
+        </div> -->
         <div class="relative max-w-full overflow-hidden h-screen z-10">
             <div class="absolute z-10 h-full">    
                 <img

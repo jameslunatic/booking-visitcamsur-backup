@@ -48,7 +48,7 @@
                 <div class="z-10 flex flex-col mx-auto h-[700px] items-center justify-center px-4 text-center">
                     <div class="flex flex-col gap-6 justify-center">
                         <i class="text-xl text-yellow-400 font-extrabold md:text-xl lg:text-xl">Home of Survivor, Home of Adventure.</i>
-                        <i class="mb-4 -mt-4 text-white md:text-md lg:text-md">Get ready, Get soaked, Get unstoppable.</i>
+                        <i class="mb-4 -mt-4 text-white md:text-md lg:text-md">Get ready. Get soaked. Get unstoppable.</i>
                         <div class="w-auto mx-10 items-center justify-center">
                             <p class="text-white text-xl mb-6">Let's get Started!</p>
                             <div class="w-auto flex border border-gray-200 bg-gray-100 rounded-full">
@@ -508,7 +508,7 @@
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <span class="text-base font-extrabold  md:text-lg">₱ {{
-                                            (pkg.total_amount/pkg.number_of_nights/2).toFixed(2)
+                                            (pkg.total_amount/pkg.number_of_nights).toFixed(2)
                                         }}</span>
                                         <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
                                     </div>
