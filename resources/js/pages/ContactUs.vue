@@ -35,8 +35,8 @@ const fetchUser = async () => {
 
 <template>
     <div
-        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
-        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-[var(--color-skyblue)]"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, var(--color-skyblue-light) 60%)"
     >
         <!-- Background Image Overlay -->
         <div
@@ -46,7 +46,7 @@ const fetchUser = async () => {
 
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
-        <div class="flex min-h-screen flex-col bg-white py-16 px-4 md:px-0 text-gray-900 relative z-10">
+        <div class="flex min-h-screen flex-col py-16 px-4 md:px-0 text-gray-900 relative z-10">
             <div class="max-w-3xl mx-auto">
                 <h1 class="text-3xl font-bold mb-9 text-gray-900">Contact Us</h1>
                 <div class="flex flex-row gap-32">
@@ -56,14 +56,14 @@ const fetchUser = async () => {
                             <p class="font-medium mb-3 mt-3 text-lg">Phone:</p>
                             <ul class="ml-6 list-disc text-lg">
                                 <!-- <li>(+63) 999 889 3697</li> -->
-                                <li>(+63) 917 895 4156</li>
+                                <!-- <li>(+63) 917 895 4156</li> -->
+                                <li>(+63) 977 294 4189</li>
                             </ul>
                         </div>
                         <div>
                             <p class="font-medium mb-3 mt-3 text-lg">Email:</p>
                             <ul class="ml-6 list-disc text-lg">
-                                <li>info@visitcamsur.com</li>
-                                <li>support@visitcamsur.com</li>
+                                <li>booking@visitcamsur.com</li>
                             </ul>
                         </div>
                     </section>

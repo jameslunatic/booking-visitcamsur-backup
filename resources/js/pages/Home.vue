@@ -503,7 +503,7 @@
                                     <div v-if="pkg.id === 9 || pkg.id === 10" class="flex flex-col leading-tight">
                                         <div>
                                             <span class="text-base font-extrabold  md:text-lg">$ {{
-                                            (pkg.total_amount_usd/pkg.number_of_nights).toFixed(2)
+                                            ((pkg.amount_per_pax_usd).toLocaleString())
                                             }}</span>
                                             <span>/night</span>
                                         </div>
