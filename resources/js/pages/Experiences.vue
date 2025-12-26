@@ -33,10 +33,10 @@
                             </div>
                             
                             <div class="flex flex-col">
-                                <div class="absolute inset-0 z-10 flex items-center justify-center p-6 md:p-12">
+                                <div class="absolute inset-0 z-10 flex items-center justify-center p-6 md:p-24">
                                     <div class="max-w-full w-full mx-30">
                                         <div class="mb-6 md:mb-8">
-                                            <h2 class="text-2xl md:text-xl lg:text-5xl font-bold text-white">Discover CamSur</h2>
+                                            <h2 class="text-2xl md:text-xl lg:text-4xl font-bold text-white">Discover CamSur</h2>
                                             <p class="text-sm md:text-lg text-slate-200 mt-2">Explore the Philippines’ best kept secret.</p>
                                         </div>
                                         <div class="flex md:flex-row gap-4 md:gap-6 items-start">
