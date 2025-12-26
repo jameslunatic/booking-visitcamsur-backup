@@ -112,7 +112,7 @@
                                     <img
                                     :src="banners[0]"
                                     alt="Winter Packages"
-                                    class="w-full h-full object-contain transition-transform duration-[4500ms] ease-in-out"
+                                    class="w-full h-full object-cover transition-transform duration-[4500ms] ease-in-out"
                                     :class="isZoomed ? 'scale-105' : 'scale-100'"
                                     @error="(event) => event.target.src = '/images/logo_blue.png'"
                                     />
@@ -128,7 +128,7 @@
                                     <img
                                     src="/images/banners/ad2.png"
                                     alt="Tour Packages"
-                                    class="w-full h-full object-contain transition-transform duration-[4500ms] ease-in-out"
+                                    class="w-full h-full object-cover transition-transform duration-[4500ms] ease-in-out"
                                     :class="isZoomed ? 'scale-105' : 'scale-100'"
                                     @error="(event) => event.target.src = '/images/logo_blue.png'"
                                     />
