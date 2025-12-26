@@ -161,7 +161,7 @@ const getBarangays = async () => {
             <div class="hidden flex-col justify-center px-12 lg:flex md:w-1/2 ">
                 <div class="max-w-lg mx-auto">
                     <div class="mb-8 ">
-                        <div class="mb-8 flex justify-center lg:justify-start">
+                        <div class="mb-8 flex justify-center">
                             <img
                             src="/images/logo_white.png"
                             alt="Visit CamSur Logo"
