@@ -108,7 +108,7 @@
                     <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
                         <Link :href="route('winter-packages')">
                             <Card class="relative w-full rounded-xl overflow-hidden">
-                                <div class="relative w-full aspect-[16/9] lg:aspect-[16/6]">
+                                <div class="relative w-full">
                                     <img
                                     :src="banners[0]"
                                     alt="Winter Packages"
@@ -124,7 +124,7 @@
                         <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
                         <Link :href="route('tour-package')">
                             <Card class="relative w-full rounded-xl overflow-hidden">
-                                <div class="relative w-full aspect-[16/6]">
+                                <div class="relative w-full">
                                     <img
                                     src="/images/banners/ad2.png"
                                     alt="Tour Packages"
