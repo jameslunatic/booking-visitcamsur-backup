@@ -582,6 +582,9 @@ onUnmounted(() => {
                 <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700"
                     >Accommodation Packages</Link
                 >
+                <Link :href="route('experiences')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">
+                        Discover CamSur
+                </Link>
 
                 <!-- <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
                     <img src="/images/Cart.svg" alt="Cart" class="h-6 w-6" />
