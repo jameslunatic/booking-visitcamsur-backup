@@ -269,7 +269,7 @@
                         <Link
                             v-for="rec in recommendations"
                             :key="rec.id"
-                            :href="route('accomodations.show', rec.id)"
+                            :href="route('accommodations.show', rec.id)"
                             class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm md:gap-4 md:rounded-xl"
                         >
                             <img

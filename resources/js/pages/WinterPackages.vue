@@ -175,7 +175,7 @@ function addToTripCart(item: any) {
                 <Link
                     v-for="item in winterPackages"
                     :key="item.id"
-                    :href="route('accomodations.show', item.id)"
+                    :href="route('accommodations.show', item.id)"
                     :data="{ fallback: item }"
                     class="w-full flex-shrink-0"
                 >

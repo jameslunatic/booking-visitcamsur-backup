@@ -358,7 +358,7 @@
             
             <div class="relative h-full w-full gap-50 items-center">
                 <button
-                    @click="accomodationScrollLeft"
+                    @click="accommodationscrollLeft"
                     class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -369,7 +369,7 @@
 
                 <!-- RIGHT ARROW -->
                 <button
-                    @click="accomodationScrollRight"
+                    @click="accommodationscrollRight"
                     class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -448,7 +448,7 @@
                         <Link
                             v-for="pkg in accomodation"
                             :key="pkg.id"
-                            :href="route('accomodations.show', pkg.id)"
+                            :href="route('accommodations.show', pkg.id)"
                             class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-64"
                         >
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
@@ -565,7 +565,7 @@
                         </Link>
                     </template>
                 </div>
-                <Link :href="route('accomodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
+                <Link :href="route('accommodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <div class="px-6 py-3 flex gap-3 items-center bg-gray-50 hover:bg-gray-200 rounded-3xl border border-[#035095] text-[#035095]">
                         See More
                         <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -907,12 +907,12 @@ const scrollRight = () => {
   el?.scrollBy({ left: 300, behavior: "smooth" });
 };
 
-const accomodationScrollLeft = () => {
+const accommodationscrollLeft = () => {
   const el = document.querySelector(".carousel-accommodation");
   el?.scrollBy({ left: -300, behavior: "smooth" });
 };
 
-const accomodationScrollRight = () => {
+const accommodationscrollRight = () => {
   const el = document.querySelector(".carousel-accommodation");
   el?.scrollBy({ left: 300, behavior: "smooth" });
 };

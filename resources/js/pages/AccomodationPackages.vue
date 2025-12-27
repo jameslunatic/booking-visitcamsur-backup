@@ -159,10 +159,10 @@ function addToTripCart(item: any) {
         ></div>
         <AppHeader :user="user" />
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
-            <h2 class="text-lg font-bold text-black md:text-xl">Accomodation Packages</h2>
+            <h2 class="text-lg font-bold text-black md:text-xl">Accommodation Packages</h2>
             <p class="text-xs text-slate-700 md:text-sm">Rest well. Explore more.</p>
             <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <Link v-for="item in accomodation" :key="item.id" :href="route('accomodations.show', item.id)" class="w-full flex-shrink-0">
+                <Link v-for="item in accomodation" :key="item.id" :href="route('accommodations.show', item.id)" class="w-full flex-shrink-0">
                     <Card class="h-full transition-shadow hover:shadow-lg">
                         <!-- Image/Placeholder -->
                         <div class="h-45 w-full overflow-hidden rounded-t-xl bg-gray-500">

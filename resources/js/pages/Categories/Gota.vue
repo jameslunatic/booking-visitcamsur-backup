@@ -64,7 +64,7 @@ const props = defineProps<{
                <img src="images/Gota Assets/line.png" alt="">
             </div>
         </div> -->
-        <div class="relative max-w-full overflow-hidden h-screen z-10">
+        <div class="relative overflow-hidden h-screen z-10">
             <div class="absolute z-10 h-full">    
                 <img
                     src="images/Gota Assets/bg-2.jpg"
@@ -74,13 +74,18 @@ const props = defineProps<{
             </div>
              <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/25"></div>
             <div>
-                <p class="absolute inset-0 mx-auto mt-50 w-3/4 text-6xl md:text-6xl italic leading-relaxed tracking-wide text-white z-10">
-                    Home of Adventure <br> Home of Survivor
+                <p class="absolute inset-0 mx-auto mt-50 w-3/4 text-3xl md:text-4xl italic leading-relaxed tracking-wide text-white z-10">
+                    Home of Survivor <br> Home of Adventure
                 </p>
             </div>
-            <div>Book Now</div>
+            <div class="">
+                <div class="absolute inset-0 mt-130 w-xs mx-auto  text-xl md:text-3xl text-center leading-relaxed text-white z-10">
+                    <a href="/accommodations" class="px-9 py-2 rounded-full bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800">Book Now</a>  
+                </div>
+                
+            </div>
         </div>
-        <div class="relative max-w-full overflow-hidden h-[800px] z-0">
+        <div class="relative max-w-full overflow-hidden h-[1600px] md:h-[800px] z-0">
             <div class="absolute z-10 h-full">    
                 <img
                     src="images/Gota Assets/bg-3.jpg"
@@ -88,7 +93,7 @@ const props = defineProps<{
                     class="w-screen h-full object-cover object-bottom opacity-50"
                 />   
             </div>
-            <div class="absolute flex gap-20 justify-center my-20 h-full w-full">
+            <div class="absolute flex flex-col md:flex-row gap-20 justify-center mb-20 md:my-20 h-full w-full">
                 <div class="rounded-lg flex flex-col items-center z-10">
                     <div>
                         <p class="px-12 py-3 bg-gradient-to-r from-[#bfa430] via-yellow-300 to-[#bfa430] text-blue-900 font-extrabold rounded-full text-center mb-6 text-4xl cursor-default">

@@ -291,7 +291,7 @@ onUnmounted(() => {
                         Tour Packages
                     </Link>
                     <Link
-                        :href="route('accomodations')"
+                        :href="route('accommodations')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
                         :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
@@ -579,7 +579,7 @@ onUnmounted(() => {
                 <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Home</Link>
                 <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link>
                 <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Tour Packages</Link>
-                <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700"
+                <Link :href="route('accommodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700"
                     >Accommodation Packages</Link
                 >
                 <Link :href="route('experiences')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">

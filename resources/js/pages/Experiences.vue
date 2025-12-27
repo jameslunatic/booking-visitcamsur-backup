@@ -34,7 +34,7 @@
                             
                             <div class="flex flex-col">
                                 <div class="absolute inset-0 z-10 flex items-center justify-center p-6 md:p-24">
-                                    <div class="max-w-full w-full mx-30">
+                                    <div class="max-w-full w-full flex items-center md:flex-col gap-6 md:gap-0 md:items-start">
                                         <div class="mt-10 mb-6 md:mb-8">
                                             <h2 class="text-xl md:text-xl lg:text-4xl font-bold text-white">Discover CamSur</h2>
                                             <p class="text-sm md:text-lg text-slate-200 mt-2">Explore the Philippines’ best kept secret.</p>

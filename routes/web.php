@@ -48,18 +48,18 @@ Route::get('/packages/{id}', function ($id) {
     return Inertia::render('PackageDetails', ['id' => $id, 'fallback' => $fallback]);
 })->name('packages.show');
 
-Route::get('/accomodations', function () {
+Route::get('/accommodations', function () {
     return Inertia::render('AccomodationPackages');
-})->name('accomodations');
+})->name('accommodations');
 
 Route::get('/winter-packages', function () {
     return Inertia::render('WinterPackages');
 })->name('winter-packages');
 
-Route::get('/accomodations/{id}', function ($id) {
+Route::get('/accommodations/{id}', function ($id) {
     $fallback = request()->input('fallback');
     return Inertia::render('AccomodationDetails', ['id' => $id, 'fallback' => $fallback]);
-})->name('accomodations.show');
+})->name('accommodations.show');
 
 Route::get('/destinations/{id}', function ($id) {
     return Inertia::render('DestinationDetails', ['id' => $id]);
