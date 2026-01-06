@@ -46,10 +46,11 @@ function getCategoryIcon(icon: string) {
                                 "
                             />
                         </div>
-                        <span
+                        <strong><span
                             class="mt-3 block w-full text-center text-sm leading-tight text-gray-700 sm:text-base md:text-lg break-words"
                             v-html="cat.label"
                         ></span>
+                        </strong>
                     </Link>
                 </div>
             </div>
