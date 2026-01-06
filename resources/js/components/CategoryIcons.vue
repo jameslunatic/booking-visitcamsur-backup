@@ -34,7 +34,7 @@ function getCategoryIcon(icon: string) {
                 <div
                     v-for="cat in categories"
                     :key="cat.label"
-                    class="flex w-full max-w-[100px] md:max-w-[200px] flex-col items-center"
+                    class="flex w-full max-w-[105px] md:max-w-[200px] flex-col items-center"
                 >
                     <Link
                         :href="route('categories.show', { slug: cat.slug })"
@@ -56,7 +56,7 @@ function getCategoryIcon(icon: string) {
                         </div>
                         <strong>
                             <span
-                                class="mt-3 block w-full text-center text-sm leading-tight text-gray-700 sm:text-base md:text-lg break-words"
+                                class="mt-3 block w-full text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg break-words"
                                 v-html="cat.label"
                             ></span>
                         </strong>
