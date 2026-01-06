@@ -13,7 +13,7 @@ withDefaults(defineProps<Props>(), {
 });
 </script>
 
-<script type="text/javascript">
+<!-- <script type="text/javascript">
     (function(d, m){
         var kommunicateSettings = 
             {"appId":"26e2f113569e44b63f37dba2c8e5d5893","popupWidget":true,"automaticChatOpenOnNavigation":true};
@@ -23,7 +23,7 @@ withDefaults(defineProps<Props>(), {
         window.kommunicate = m; m._globals = kommunicateSettings;
     })(document, window.kommunicate || {});
 /* NOTE : Use web server to view HTML files as real-time update will not work if you directly open the HTML file in the browser. */
-</script>
+</script> -->
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
