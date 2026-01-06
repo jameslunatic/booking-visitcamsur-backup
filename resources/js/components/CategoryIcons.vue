@@ -30,11 +30,11 @@ function getCategoryIcon(icon: string) {
 <template>
     <section class="z-10">
         <div class="container mx-auto px-4 my-10">
-            <div class="flex flex-wrap justify-center gap-20 sm:gap-3">
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-6">
                 <div
                     v-for="cat in categories"
                     :key="cat.label"
-                    class="flex w-full max-w-[122px] md:max-w-[200px] gap-20 flex-col items-center"
+                    class="flex w-full max-w-[100px] md:max-w-[200px] flex-col items-center"
                 >
                     <Link
                         :href="route('categories.show', { slug: cat.slug })"
