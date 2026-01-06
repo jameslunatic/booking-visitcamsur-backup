@@ -98,12 +98,12 @@
                 </div>
             </div>
         </div>
-        <section class=" relative md:mb-6 z-0 bg-gradient-to-b from-transparent via-gray-200 to-transparent">
+        <section class=" relative z-0 pt-2 bg-gradient-to-b from-white via-white to-[#E5EDF4]">
            <CategoryIcons />
         </section>
 
-        <section class="max-w-11/12 mx-auto mb-10 px-4 w-full">
-                <div class="flex flex-col lg:flex-row gap-6">
+        <section class="max-w-full mx-auto px-4 w-full bg-[#E5EDF4]">
+                <div class="flex flex-col mb-10 md:m-10 lg:flex-row gap-6">
                     <div class="flex flex-col w-full lg:w-1/2">
                     <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
                         <Link :href="route('winter-packages')">
@@ -140,7 +140,7 @@
         </section>
 
         <!-- Tour Packages Carousel -->
-        <section class="container mx-auto max-w-full bg-[#035095] flex-1 px-4 py-10 md:mt-10">
+        <section class="container mx-auto max-w-full bg-[#035095] flex-1 px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="font-semibold text-xl text-white">Tour Packages</p>
                 <p class="text-white">Curated experiences for the perfect CamSur adventure</p>
