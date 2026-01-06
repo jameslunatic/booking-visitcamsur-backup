@@ -98,11 +98,11 @@
                 </div>
             </div>
         </div>
-        <section class=" relative z-0 pt-2 bg-gradient-to-b from-white to-[#d3dce4]">
+        <section class=" relative z-0 pt-2">
            <CategoryIcons />
         </section>
 
-        <section class="max-w-full mx-auto px-4 w-full bg-[#d3dce4]">
+        <section class="max-w-full mx-auto px-4 w-full bg-[#E5EDF4]">
                 <div class="flex flex-col mb-10 md:m-10 lg:flex-row gap-6">
                     <div class="flex flex-col w-full lg:w-1/2">
                     <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
