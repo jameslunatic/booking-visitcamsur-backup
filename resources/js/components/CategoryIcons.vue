@@ -30,26 +30,35 @@ function getCategoryIcon(icon: string) {
 <template>
     <section class="z-10">
         <div class="container mx-auto px-4 my-10">
-            <div class="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-3 justify-items-center sm:grid-cols-5 sm:gap-6 md:grid-cols-5">
-                <div v-for="cat in categories" :key="cat.label" class="flex w-full max-w-[160px] flex-col items-center">
-                    <Link :href="route('categories.show', {slug: cat.slug })" preserve-scroll preserve-state class="w-full">
-                        <div :class="['mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36', cat.bg]">
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-6">
+                <div
+                    v-for="cat in categories"
+                    :key="cat.label"
+                    class="flex w-full max-w-[200px] gap-20 flex-col items-center"
+                >
+                    <Link
+                        :href="route('categories.show', { slug: cat.slug })"
+                        preserve-scroll
+                        preserve-state
+                        class="w-full"
+                    >
+                        <div
+                            :class="[
+                                'mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36',
+                                cat.bg
+                            ]"
+                        >
                             <img
                                 :src="getCategoryIcon(cat.icon)"
                                 :alt="cat.label"
                                 class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24"
-                                @error="
-                                    (event) => {
-                                        const t = event.target as HTMLImageElement;
-                                        if (t) t.src = fallbackIcon;
-                                    }
-                                "
                             />
                         </div>
-                        <strong><span
-                            class="mt-3 block w-full text-center text-sm leading-tight text-gray-700 sm:text-base md:text-lg break-words"
-                            v-html="cat.label"
-                        ></span>
+                        <strong>
+                            <span
+                                class="mt-3 block w-full text-center text-sm leading-tight text-gray-700 sm:text-base md:text-lg break-words"
+                                v-html="cat.label"
+                            ></span>
                         </strong>
                     </Link>
                 </div>
