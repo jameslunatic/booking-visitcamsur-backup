@@ -98,7 +98,7 @@
                 </div>
             </div>
         </div>
-        <section class=" relative mb-6 z-0 bg-gradient-to-b from-transparent via-gray-200 to-transparent">
+        <section class=" relative md:mb-6 z-0 bg-gradient-to-b from-transparent via-gray-200 to-transparent">
            <CategoryIcons />
         </section>
 
