@@ -34,7 +34,7 @@ function getCategoryIcon(icon: string) {
                 <div
                     v-for="cat in categories"
                     :key="cat.label"
-                    class="flex w-full max-w-[100px] gap-20 flex-col items-center"
+                    class="flex w-full max-w-[122px] gap-20 flex-col items-center"
                 >
                     <Link
                         :href="route('categories.show', { slug: cat.slug })"
