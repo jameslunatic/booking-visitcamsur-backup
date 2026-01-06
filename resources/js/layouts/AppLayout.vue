@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { onMounted } from "vue";
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue';
 import type { BreadcrumbItemType } from '@/types';
+import { useKommunicate } from "@/composables/useKommunicate";
 
 interface Props {
     breadcrumbs?: BreadcrumbItemType[];
@@ -8,6 +10,10 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
     breadcrumbs: () => [],
+});
+
+onMounted(() => {
+    useKommunicate();
 });
 </script>
 
