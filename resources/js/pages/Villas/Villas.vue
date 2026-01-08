@@ -147,7 +147,7 @@ onMounted(async () => {
                         <!-- Button -->
                         
                         <Link
-                            href="/accomodations"
+                            href="/accommodations"
                             class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 hover:from-blue-700 hover:via-blue-400 hover:to-blue-700 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0 cursor-pointer inline-flex items-center justify-center"
                         >
                             Book Now!
