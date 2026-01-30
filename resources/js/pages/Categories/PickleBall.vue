@@ -343,7 +343,7 @@ const images = [
                                             <!-- card item text -->
 
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per hour
+                                                <strong>Php 100.00</strong> /per hour
                                             </div>
                                         </div>
                                     </div>
@@ -360,7 +360,7 @@ const images = [
                                             <!-- card item text -->
 
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong>
+                                                <strong>Php 50.00</strong>
                                             </div>
                                         </div>
                                     </div>
@@ -378,7 +378,7 @@ const images = [
 
 
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per hour
+                                                <strong>Php 600.00</strong> /per hour
                                             </div>
                                         </div>
                                     </div>
@@ -395,7 +395,7 @@ const images = [
                                             <!-- card item text -->
 
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> (for 3 hours)
+                                                <strong>Php 50.00</strong> (for 3 hours)
                                             </div>
                                         </div>
                                     </div>
@@ -411,7 +411,7 @@ const images = [
                                             </div>
                                             <!-- card item text -->
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per hour
+                                                <strong>Php 100.00</strong> /per hour
                                             </div>
                                         </div>
                                     </div>
@@ -455,7 +455,7 @@ const images = [
                                             
 
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per hour
+                                                <strong>Php 400.00</strong> /per court
                                             </div>
                                         </div>
                                     </div>
@@ -478,7 +478,7 @@ const images = [
                                             </div>
                                             <!-- card item text -->
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per hour
+                                                <strong>Php 1000.00</strong> /per court
                                             </div>
                                         </div>
                                     </div>
@@ -501,7 +501,7 @@ const images = [
                                             </div>
                                             <!-- card item text -->
                                             <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per hour
+                                                <strong>Php 2000.00</strong> /per court
                                             </div>
                                         </div>
                                     </div>
