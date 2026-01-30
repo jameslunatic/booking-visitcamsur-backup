@@ -88,17 +88,25 @@ const images = [
         <div class="relative max-w-full overflow-hidden h-screen z-10 md:-mt-22">
             <div class="absolute z-10 inset-0 w-screen h-full object-cover">    
                 <img
-                    src="images/Pickleball Assets/bg-1.jpg"
+                    src="images/Pickleball Assets/pickleball/bg.png"
                     :alt="categoryData?.name || ''"
-                    class="absolute inset-0 w-full h-full object-cover"
+                    class="absolute inset-0 w-full h-full object-fill"
                 />
             </div>
             <div class="absolute z-10 inset-0 w-screen items-center justify-center h-full object-cover bg-black/10">
-                <img
+                <div class="flex flex-col">
+                    <img
                     src="images/Pickleball Assets/Pickleball.png"
                     alt="Camsur Landscape"
-                    class="mx-auto w-2xl h-auto mt-50"
-                />
+                    class="mx-auto w-lg h-auto mt-30"
+                    />
+                    <img
+                    src="images/Pickleball Assets/pickleball/pickleball-icons.png"
+                    alt="Camsur Landscape"
+                    class="mx-auto w-sm h-auto mt-10"
+                    />
+                </div>
+                
             </div>
         </div>
         <!-- Intro -->
@@ -116,7 +124,7 @@ const images = [
         </div>
         <!-- Label -->
         <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
-            <div class="px-50 py-6 rounded-4xl bg-[#C73119] text-white text-3xl font-semibold">
+            <div class="px-50 py-6 rounded-4xl bg-[#C73119] text-white text-3xl font-extrabold">
                 REGISTER A GAME TODAY
             </div>
         </div>
@@ -273,12 +281,417 @@ const images = [
 
 
         <!-- INTRO: Membership Packages -->
-        <div class="relative overflow-hidden h-[700px] z-10 bg-[#2D95F6] text-white">
+        <div class="relative h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
+            style="background-image: url('images/Pickleball Assets/pickleball/bg-blue.png');">
             <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
-                <div class="text-center text-6xl font-bold">Play Smarter, Play Stronger<br />With a Pickleball Club<br />Membership</div>
-                <div class="text-center text-2xl">Become part of the pickleball family-join today for<br>exclusive perks and essential resources.</div>
-                <div class="mx-auto mt-20 px-20 py-6 rounded-4xl bg-[#C73119] text-white text-3xl font-semibold cursor-pointer hover:bg-red-700">
-                    SEE OUR MEMBERSHIP PACKAGES
+                <div class="mx-auto px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-3xl font-extrabold">
+                    <div class="flex gap-6 items-center">
+                        <div class="">
+                            <img src="images/Pickleball Assets/pickleball/rate-icon.png" alt="" class="w-8 h-auto">
+                        </div>
+                        <div>
+                            RATES
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-12">
+                    <div class="flex flex-col rounded-4xl gap-12">
+                        <div class="flex flex-col">
+                            <!-- card container -->
+                            <div class="shadow-lg bg-white rounded-4xl">
+                                <!-- card title -->
+                                <div class="text-2xl font-bold bg-[#f48a15] text-white p-4 text-center rounded-t-2xl">
+                                    EQUIPMENTS
+                                </div>
+                                <!-- card content -->
+                                
+                                <!-- Paddle -->
+                                <div class="rounded-b-2xl">
+                                    <!-- card item title -->
+                                    <div class="flex items-center gap-4 font-extrabold text-[#1e4b85] m-5 bg-white">
+                                        <!-- card item logo -->
+                                        <div class="shrink-0">
+                                            <img src="/images/Pickleball Assets/pickleball/rapas.png" alt="">
+                                        </div>
+                                        <!-- card item text -->
+                                        <div class="text-md">PADDLE</div>
+                                    </div>
+                                    <!-- card item description -->
+                                    <div class="flex flex-col gap-6 text-[#1e4b85] m-5">
+                                        <div class="flex justify-between">
+                                            <div class="w-md text-left ml-12">- Branded</div>
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per paddle (per hour)
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <div class="w-md text-left ml-12">- Non-branded</div>
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 100.00</strong> /per paddle (per hour)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Balls -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/red.png" alt="">
+                                                <div class="font-extrabold text-md w-sm text-left">BALLS (3pcs)</div>
+                                            </div>
+                                            <!-- card item text -->
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- towel -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 justify-between text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/too well.png" alt="">
+                                                <div class="font-extrabold text-md w-sm text-left">TOWEL</div>
+                                            </div>
+                                            <!-- card item text -->
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Ball Machine -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/camera.png" alt="">
+                                                <div class="font-extrabold text-md w-sm text-left">BALL MACHINE</div>
+                                            </div>
+                                            <!-- card item text -->
+
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Locker Access -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/gate.png" alt="">
+                                                <div class="font-extrabold text-md w-sm text-left">LOCKER ACCESS</div>
+                                            </div>
+                                            <!-- card item text -->
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> (for 3 hours)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Ball Picker -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/red.png" alt="">
+                                                <div class="font-extrabold text-md w-sm text-left">BALL PICKER</div>
+                                            </div>
+                                            <!-- card item text -->
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            
+                        </div>
+
+                        <div class="flex flex-col">
+                            <!-- card container -->
+                            <div class="shadow-lg bg-white rounded-2xl">
+                                <!-- card title -->
+                                <div class="flex flex-col font-bold bg-[#f48a15] text-white p-4 text-center rounded-t-2xl ">
+                                    <div class="text-2xl">TOURIST AND SHORT STAY PACKAGES</div>
+                                    <div class="text-xs">(FOR CHECKED IN GUESTS)</div>
+                                </div>
+                                <!-- card content -->
+                                
+                                <!-- Paddle -->
+                                <div class=" rounded-b-2xl">
+                                    <!-- card item title -->
+                                    <!-- 1 day pass -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md w-sm text-left">
+                                                        1 DAY PASS
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (2 hour slot)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- card item text -->
+                                            
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3 day pass -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md w-sm text-left">
+                                                        3 DAY PASS
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (2 hour slot)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- card item text -->
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- weekly pass -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div class="flex gap-4 shrink-0">
+                                                <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md w-sm text-left">
+                                                        WEEKLY PASS
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (2 hour slot)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- card item text -->
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 150.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+
+                            </div>
+
+                            
+                        </div>
+                    </div>
+                    <div class="flex flex-col rounded-4xl gap-12">
+                        <div class="flex flex-col">
+                            <!-- card container -->
+                            <div class="shadow-lg bg-white rounded-2xl ">
+                                <!-- card title -->
+                                <div class="text-2xl font-bold bg-[#f48a15] text-white p-4 text-center rounded-t-2xl">
+                                    WEEKDAYS
+                                </div>
+                                <!-- card content -->
+                                
+                                <!-- WEEKDAYS -->
+                                <div class="bg-white rounded-b-2xl">
+                                    <!-- card item title -->
+                                    <!-- Peak Hours -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div>
+                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
+                                            </div>
+                                            <!-- card item text -->
+                                           <div class="flex flex-col">
+                                                <div class="font-extrabold text-md w-sm text-left">
+                                                    Morning Peak Hours
+                                                </div>
+                                                <div class="text-xs italic">
+                                                    (6:00 a.m. – 8:00 a.m.)
+                                                </div>
+                                            </div>
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 600.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Off Peak Hours -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div>
+                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
+                                            </div>
+                                            <!-- card item text -->
+                                           <div class="flex flex-col">
+                                                <div class="font-extrabold text-md w-sm text-left">
+                                                    Off-Peak Hours
+                                                </div>
+                                                <div class="text-xs italic">
+                                                    (8:01 a.m. – 4:00 p.m.)
+                                                </div>
+                                            </div>
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 500.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Peak Hours -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div>
+                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
+                                            </div>
+                                            <!-- card item text -->
+                                           <div class="flex flex-col">
+                                                <div class="font-extrabold text-md w-sm text-left">
+                                                    Evening Peak Hours
+                                                </div>
+                                                <div class="text-xs italic">
+                                                    (4:01 p.m. – 10:00 p.m.)
+                                                </div>
+                                            </div>
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 600.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            
+                        </div>
+
+                        <div class="flex flex-col">
+                            <!-- card container -->
+                            <div class="shadow-lg bg-white rounded-2xl">
+                                <!-- card title -->
+                                <div class="text-2xl font-bold bg-[#f48a15] text-white p-4 text-center rounded-t-2xl">
+                                    WEEKENDS
+                                </div>
+                                <!-- card content -->
+                                
+                                <!-- Paddle -->
+                                <div class=" rounded-b-2xl">
+                                    <!-- card item title -->
+                                    <!-- 1 day pass -->
+                                    <!-- Peak Hours -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div>
+                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
+                                            </div>
+                                            <!-- card item text -->
+                                           <div class="flex flex-col">
+                                                <div class="font-extrabold text-md w-sm text-left">
+                                                    Morning Peak Hours
+                                                </div>
+                                                <div class="text-xs italic">
+                                                    (6:00 a.m. – 8:00 a.m.)
+                                                </div>
+                                            </div>
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 600.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Off Peak Hours -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div>
+                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
+                                            </div>
+                                            <!-- card item text -->
+                                           <div class="flex flex-col">
+                                                <div class="font-extrabold text-md w-sm text-left">
+                                                    Off-Peak Hours
+                                                </div>
+                                                <div class="text-xs italic">
+                                                    (8:01 a.m. – 4:00 p.m.)
+                                                </div>
+                                            </div>
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 500.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Peak Hours -->
+                                    <div>
+                                        <!-- card item title -->
+                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                            <!-- card item logo -->
+                                            <div>
+                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
+                                            </div>
+                                            <!-- card item text -->
+                                           <div class="flex flex-col">
+                                                <div class="font-extrabold text-md w-sm text-left">
+                                                    Evening Peak Hours
+                                                </div>
+                                                <div class="text-xs italic">
+                                                    (4:01 p.m. – 10:00 p.m.)
+                                                </div>
+                                            </div>
+
+                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                                <strong>Php 600.00</strong> /per hour
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+
+                            </div>
+
+                            
+                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -416,7 +829,7 @@ const images = [
                 </div>
             </div>
         </div>
-        <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
+        <!-- <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
             <div class="absolute flex z-10 h-full">    
                 <div class="flex flex-col gap-8 p-20 mt-10 ">
                     <div class="font-semibold text-5xl">
@@ -432,83 +845,247 @@ const images = [
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="relative max-w-full overflow-hidden h-100 items-center z-0">
-            <div class="absolute z-10 h-full">    
-                <img
-                    src="images/Gota Assets/bg-3.jpg"
-                    :alt="categoryData?.name || ''"
-                />
-            </div>
-            <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover px-20 mt-30">
-                <div class="font-semibold text-5xl">Learn More About Pickleball</div>
-                <div class="text-2xl mt-10">
-                    Pickleball is pure, infectious fun—the kind that gets you smiling before
-      you even realize it. With its easy-to-learn rules, quick rallies, and
-      lighthearted energy, the game brings out everyone’s playful side.
-                </div>
-            </div>
-        </div>
-        <div class="relative max-w-full overflow-hidden h-125 z-0 bg-gray-100">
-            <div class="absolute z-10 grid grid-cols-2 gap-10 h-full w-full justify-center items-center px-25">    
-                <div class="flex flex-col gap-20 justify-center items-center ">
-                    <div class="flex gap-20">
-                        <img
-                        src="images/Pickleball Assets/icon-1.png"
-                        :alt="categoryData?.name || ''"
-                        class="w-20 h-auto"
-                        />
+        </div> -->
+        <div class="relative overflow-hidden h-screen items-center z-0"
+            style="background-image: url('images/Pickleball Assets/pickleball/33.png');
+                   background-size: cover;
+                   background-position: center;">
+                <div class="mx-auto w-[400px] px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-2xl font-extrabold  mt-20">
+                    <div class="flex gap-6 items-center justify-center">
+                        <div class="">
+                            <img src="images/Pickleball Assets/pickleball/rule-icon.png" alt="" class="w-8 h-auto">
+                        </div>
                         <div>
-                            <div class="text-3xl font-semibold">Pickleball Rules</div>
+                            COURT RULES
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-12 justify-center mt-10">
+                    <!-- Pickleball Rules and Regulation -->
+                    <div class="flex flex-col">
+                        <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-4xl font-bold ">
+                            PICKLEBALL RULES AND REGULATION
+                        </div>
+                        <div class="mt-3 text-center text-white text-lg font-semibold">
+                            PLAY FAIR, PLAY SAFE, RESPECT THE GAME
+                        </div>
+                        <div class="flex flex-col w-[600px] gap-3 mt-6 text-lg text-white">
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>Proper Court Etiquette must be observed at all times.</div>
+                            </div>
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>First come, First serve basis unless scheduled.</div>
+                            </div>
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>Wear proper sports attire and non-marking shoes.</div>
+                            </div>
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>Respect fellow players, Coaches, and Staff.</div>
+                            </div>
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>Outside Food and Drinks Not Allowed. (Personal Tumbler and<br /> Water is allowed)</div>
+                            </div>
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>Help keep the court clean and damage-free.</div>
+                            </div>
+                            <div class="flex gap-3 items-center">
+                                <div>
+                                    <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                </div>
+                                <div>Follow staff instructions for everyone's safety.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Court Rules and Etiquette, House Rules -->
+                    <div class="flex flex-col gap-12">
+                        <div class="flex flex-col">
+                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-4xl font-bold ">
+                                COURT RULES AND ETIQUETTE
+                            </div>
+                            <div class="mt-3 text-center text-white text-lg font-semibold">
+                                WHERE FUN MEETS RESPECT
+                            </div>
+                            <div class="flex flex-col w-[600px] gap-3 mt-6 text-lg text-white">
+                                <div class="flex gap-3 items-center">
+                                    <div>
+                                        <img src="images/Pickleball Assets/pickleball/green.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                    </div>
+                                    <div>Play responsibly, share the court, and showsportsmanship.</div>
+                                </div>
+                                <div class="flex gap-3 items-center">
+                                    <div>
+                                        <img src="images/Pickleball Assets/pickleball/green.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                    </div>
+                                    <div>Your cooperation keeps the game enjoyable for everyone.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-4xl font-bold ">
+                                HOUSE RULES
+                            </div>
+                            <div class="mt-3 text-center text-white text-lg font-semibold">
+                                WHERE FUN PLAY SMART. PLAY KIND. PLAY PICKLEBALL WITH RESPECT
+                            </div>
+                            <div class="flex flex-col w-[600px] gap-3 mt-6 text-lg text-white">
+                                <div class="flex gap-3 items-center">
+                                    <div>
+                                        <img src="images/Pickleball Assets/pickleball/yellow.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                    </div>
+                                    <div>By entering the court, you agree to follow all rules and<br /> respect other players.</div>
+                                </div>
+                                <div class="flex gap-3 items-center">
+                                    <div>
+                                        <img src="images/Pickleball Assets/pickleball/yellow.png" alt="" class="w-10 h-10 bg-white rounded-full">
+                                    </div>
+                                    <div>Let's keep the game fun and safe for all!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="relative flex flex-col gap-10 items-center justify-center max-w-full overflow-hidden font-semibold h-125 z-0"
+            style="background-image: url('images/Pickleball Assets/pickleball/55.png');
+                   background-size: cover;
+                   background-position: center;">
+                <div class="w-1/2 flex gap-20 justify-center items-center">
+                        <div class="flex flex-col gap-6">
+                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">Pickleball Rules</div>
                             <div class="text-lg">Pickleball's simple rules make it easy for anyone to learn and start playing in minutes.</div>
                         </div>
-                    </div>
-                    <div class="flex gap-18">
-                        <img
-                        src="images/Pickleball Assets/icon-2.png"
-                        :alt="categoryData?.name || ''"
-                        class="w-20 h-auto"
-                        />
-                        <div>
-                            <div class="text-3xl font-semibold">All you need to know about Pickleball</div>
+
+                        <div class="flex flex-col gap-6">
+                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">All you need to know about Pickleball</div>
                             <div class="text-lg">Pickleball is a fun, fast-growing paddle sport that's easy to learn and exciting for all ages.</div>
                         </div>
-                    </div>
-                    
+
                 </div>
-                <div class="flex flex-col gap-20 justify-center items-center ">
-                    <div class="flex gap-20">
-                        <img
-                        src="images/Pickleball Assets/icon-3.png"
-                        :alt="categoryData?.name || ''"
-                        class="w-20 h-auto"
-                        />
-                        <div>
-                            <div class="text-3xl font-semibold">Your Player Level Skills</div>
+                <div class="w-1/2 flex gap-20 justify-center items-center">
+                        <div class="flex flex-col gap-6">
+                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">Your Player Level Skills</div>
                             <div class="text-lg">Sharpening your pickleball skills means improving your control, agility, and strategy to play your best game every time you step on the court.</div>
                         </div>
-                    </div>
-                    <div class="flex gap-18">
-                        <img
-                        src="images/Pickleball Assets/icon-4.png"
-                        :alt="categoryData?.name || ''"
-                        class="w-20 h-auto"
-                        />
-                        <div>
-                            <div class="text-3xl font-semibold">Tips and Strategies in Pickleball</div>
+
+                        <div class="flex flex-col gap-6">
+                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">Tips and Strategies in Pickleball</div>
                             <div class="text-lg">Mastering pickleball comes down to smart tips and simple strategies that help you play sharper, faster, and more confidently.</div>
+                        </div>
+
+                </div>
+
+        </div>
+        <div class="relative max-w-full overflow-hidden h-screen z-0"
+            style="background-image: url('images/Pickleball Assets/pickleball/WhiteBG.jpg');
+                   background-size: cover;
+                   background-position: center;">
+
+                <div class="mx-auto w-[400px] px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-2xl font-extrabold  mt-20">
+                    <div class="flex gap-6 items-center justify-center">
+                        <div class="">
+                            <img src="images/Pickleball Assets/pickleball/pin.png" alt="" class="w-8 h-auto">
+                        </div>
+                        <div>
+                            LOCATION
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-0">
-            <div class="absolute z-10 h-full">    
-                <img
-                    src="images/Gota Assets/bg-3.jpg"
-                    :alt="categoryData?.name || ''"
-                />
-            </div>
+                <div class="flex gap-12 justify-center mt-10">
+                    <div class="w-1/2">
+                        <img src="images/Pickleball Assets/pickleball/map.jpg" alt="" class="object-cover w-[1100px] h-[600px]">
+                    </div>
+                    <div class="flex flex-col gap-6 w-1/5">
+                        <div class="flex gap-3 items-center justify-center bg-[#f37e16] rounded-full text-md px-6 py-4">
+                            <div>
+                                <img src="images/Pickleball Assets/pickleball/waze.png" alt="" class="w-10 h-10 rounded-full">
+                            </div>
+                            <div class="font-semibold text-white">Drive with Waze</div>
+                        </div>
+                        <div class="flex gap-3 items-center justify-center bg-[#f37e16] rounded-full text-md px-6 py-4">
+                            <div>
+                                <img src="images/Pickleball Assets/pickleball/gmaps.png" alt="" class="w-8 h-8 rounded-full">
+                            </div>
+                            <div class="font-semibold text-white">Drive with Google Maps</div>
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="flex gap-3 items-center justify-center text-md px-6 py-4">
+                                <div class="p-3 rounded-2xl bg-[#1e4b85]">
+                                    <img src="images/Pickleball Assets/pickleball/FB.png" alt="" class="w-8 h-8">
+                                </div>
+                                <div class="p-3 rounded-2xl bg-[#1e4b85]">
+                                    <img src="images/Pickleball Assets/pickleball/INSTA.png" alt="" class="w-8 h-8">
+                                </div>
+                                <div class="p-3 rounded-2xl bg-[#1e4b85]">
+                                    <img src="images/Pickleball Assets/pickleball/UTUBE.png" alt="" class="w-8 h-8">
+                                </div>
+                                <div class="p-3 rounded-2xl bg-[#1e4b85]">
+                                    <img src="images/Pickleball Assets/pickleball/tiktox.png" alt="" class="w-8 h-8">
+                                </div>
+                            </div>
+                            <div class="text-lg text-[#274e7f] text-center font-semibold">
+                                @camsurpickleball
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-center">
+                            <div class="shrink-0">
+                                <img src="images/Pickleball Assets/pickleball/pinn.png" alt="" class="w-8 h-10"
+                                     style="filter: invert(19%) sepia(94%) saturate(1831%) hue-rotate(188deg) brightness(91%) contrast(101%);">
+                            </div>
+                            <div class="text-lg text-[#274e7f] font-semibold">
+                                Fuerte CamSur Sports Complex, Capitol Complex, Cadlan, Pili, Camarines Sur.
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-center">
+                            <div class="shrink-0">
+                                <img src="images/Pickleball Assets/pickleball/call.png" alt="" class="w-8 h-8"
+                                     style="filter: invert(19%) sepia(94%) saturate(1831%) hue-rotate(188deg) brightness(91%) contrast(101%);">
+                            </div>
+                            <div class="text-lg text-[#274e7f] font-semibold">
+                                +63 918 905 2392
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-center">
+                            <div class="shrink-0">
+                                <img src="images/Pickleball Assets/pickleball/message.png" alt="" class="w-8 h-6"
+                                     style="filter: invert(19%) sepia(94%) saturate(1831%) hue-rotate(188deg) brightness(91%) contrast(101%);">
+                            </div>
+                            <div class="text-lg text-[#274e7f] font-semibold">
+                                camsurpickleball@gmail.com
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-center">
+                            <div class="shrink-0">
+                                <img src="images/Pickleball Assets/pickleball/oras.png" alt="" class="w-8 h-8"
+                                     style="filter: brightness(0) invert(20%) sepia(55%) saturate(3000%) hue-rotate(185deg) brightness(95%) contrast(105%);">
+                            </div>
+                            <div class="text-lg text-[#274e7f] font-semibold">
+                                Monday - Sunday - 6AM to 10PM
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
             <!-- <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/30">
                 <img
                     src="images/Gota Assets/GOTA-White.png"
