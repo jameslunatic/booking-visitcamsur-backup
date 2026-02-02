@@ -85,25 +85,27 @@ const images = [
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <div class="flex min-h-screen flex-col overflow-x-hidden" style="overflow:hidden;">
         <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <div class="relative max-w-full overflow-hidden h-screen z-10 md:-mt-22">
+        <div class="relative max-w-full overflow-hidden h-100 md:h-screen z-10 md:-mt-22">
             <div class="absolute z-10 inset-0 w-screen h-full object-cover">    
                 <img
                     src="images/Pickleball Assets/pickleball/bg.png"
                     :alt="categoryData?.name || ''"
-                    class="absolute inset-0 w-full h-full object-fill"
+                    class="absolute hidden md:block inset-0 w-full h-full object-cover"
                 />
+                <img src="images/Pickleball Assets/bg-1.jpg" alt=""
+                    class="absolute md:hidden inset-0 w-full h-full object-cover">
             </div>
             <div class="absolute z-10 inset-0 w-screen items-center justify-center h-full object-cover bg-black/10">
                 <div class="flex flex-col">
                     <img
                     src="images/Pickleball Assets/Pickleball.png"
                     alt="Camsur Landscape"
-                    class="mx-auto w-lg h-auto mt-30"
+                    class="mx-auto w-60 mt-10 md:w-lg h-auto md:mt-30 "
                     />
                     <img
                     src="images/Pickleball Assets/pickleball/pickleball-icons.png"
                     alt="Camsur Landscape"
-                    class="mx-auto w-sm h-auto mt-10"
+                    class="mx-auto w-40 md:w-sm h-auto mt-10"
                     />
                 </div>
                 
@@ -112,7 +114,7 @@ const images = [
         <!-- Intro -->
         <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
             <div class="absolute z-10 h-full justify-center items-center flex flex-col space-y-6">    
-                <div class="text-white text-lg md:text-2xl leading-relaxed mx-20 ">
+                <div class="text-white text-sm mx-10 md:text-2xl leading-relaxed md:mx-20 ">
                     Pickleball Club is a vibrant and inclusive association dedicated to
                     fostering community, competition, and a lifelong love for the sport of
                     pickleball. Bringing together players of all ages and skill levels, the
@@ -124,7 +126,7 @@ const images = [
         </div>
         <!-- Label -->
         <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
-            <div class="px-50 py-6 rounded-4xl bg-[#C73119] text-white text-3xl font-extrabold">
+            <div class="px-10 py-3 text-lg lg:px-50 md:py-6 rounded-4xl bg-[#C73119] text-white md:text-3xl font-extrabold">
                 REGISTER A GAME TODAY
             </div>
         </div>
@@ -135,15 +137,15 @@ const images = [
     <!-- Header -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center
                 px-6 sm:px-10 lg:px-20
-                  gap-6">
+                gap-6">
         <div class="font-semibold text-3xl sm:text-4xl lg:text-5xl">
         Your Pickleball Calendar
         </div>
 
         <div class="flex gap-6 ml-0 sm:ml-auto text-xl sm:text-2xl cursor-pointer">
-        <div @click="currentIndex = (currentIndex - 1 + Months.length) % Months.length">‹</div>
-        <div>{{ Months[currentIndex] }}</div>
-        <div @click="currentIndex = (currentIndex + 1) % Months.length">›</div>
+            <div @click="currentIndex = (currentIndex - 1 + Months.length) % Months.length">‹</div>
+            <div>{{ Months[currentIndex] }}</div>
+            <div @click="currentIndex = (currentIndex + 1) % Months.length">›</div>
         </div>
     </div>
 
@@ -281,20 +283,20 @@ const images = [
 
 
         <!-- INTRO: Membership Packages -->
-        <div class="relative h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
+        <div class="relative h-[1700px] xl:h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
             style="background-image: url('images/Pickleball Assets/pickleball/bg-blue.png');">
             <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
-                <div class="mx-auto px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-3xl font-extrabold">
+                <div class="mx-auto px-10 py-4 text-2xl md:px-20 md:py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
                     <div class="flex gap-6 items-center">
                         <div class="">
-                            <img src="images/Pickleball Assets/pickleball/rate-icon.png" alt="" class="w-8 h-auto">
+                            <img src="images/Pickleball Assets/pickleball/rate-icon.png" alt="" class="w-4 md:w-8 h-auto">
                         </div>
                         <div>
                             RATES
                         </div>
                     </div>
                 </div>
-                <div class="flex justify-center gap-12">
+                <div class="flex flex-col xl:flex-row mx-10 justify-center gap-12">
                     <div class="flex flex-col rounded-4xl gap-12">
                         <div class="flex flex-col">
                             <!-- card container -->
@@ -308,7 +310,7 @@ const images = [
                                 <!-- Paddle -->
                                 <div class="rounded-b-2xl">
                                     <!-- card item title -->
-                                    <div class="flex items-center gap-4 font-extrabold text-[#1e4b85] m-5 bg-white">
+                                    <div class="flex items-center gap-4 font-extrabold text-[#1e4b85] mx-5 my-2 bg-white">
                                         <!-- card item logo -->
                                         <div class="shrink-0">
                                             <img src="/images/Pickleball Assets/pickleball/rapas.png" alt="">
@@ -317,33 +319,36 @@ const images = [
                                         <div class="text-md">PADDLE</div>
                                     </div>
                                     <!-- card item description -->
-                                    <div class="flex flex-col gap-6 text-[#1e4b85] m-5">
-                                        <div class="flex justify-between">
-                                            <div class="w-md text-left ml-12">- Branded</div>
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 150.00</strong> /per paddle (per hour)
+                                    <div class="flex flex-col gap-3 text-[#1e4b85] mx-5 my-2">
+                                        <div class="flex flex-row items-center justify-between">
+                                            <div class="text-left ">- Branded</div>
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 150.00</strong>
+                                                <span class="text-xs"> /per paddle (per hour)</span>
                                             </div>
                                         </div>
-                                        <div class="flex justify-between">
-                                            <div class="w-md text-left ml-12">- Non-branded</div>
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 100.00</strong> /per paddle (per hour)
+                                        <div class="flex items-center justify-between">
+                                            <div class="text-left">- Non-branded</div>
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 100.00</strong> 
+                                                <span class="text-xs"> /per paddle (per hour)</span>
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Balls -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex items-center justify-between gap-3 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div class="flex gap-4 shrink-0">
+                                            <div class="flex items-center gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/red.png" alt="">
-                                                <div class="font-extrabold text-md w-sm text-left">BALLS (3pcs)</div>
+                                                <div class="font-extrabold text-md text-left">BALLS (3pcs)</div>
                                             </div>
                                             <!-- card item text -->
 
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 100.00</strong> /per hour
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 100.00</strong> 
+                                                <span class="text-xs"> /per hour</span>
                                             </div>
                                         </div>
                                     </div>
@@ -351,15 +356,15 @@ const images = [
                                     <!-- towel -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 justify-between text-[#1e4b85] m-5">
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/too well.png" alt="">
-                                                <div class="font-extrabold text-md w-sm text-left">TOWEL</div>
+                                                <div class="font-extrabold text-md text-left">TOWEL</div>
                                             </div>
                                             <!-- card item text -->
 
-                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                            <div class="flex flex-col items-center sm:flex-row rounded-full bg-[#c7e150] px-4 py-2">
                                                 <strong>Php 50.00</strong>
                                             </div>
                                         </div>
@@ -372,13 +377,14 @@ const images = [
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/camera.png" alt="">
-                                                <div class="font-extrabold text-md w-sm text-left">BALL MACHINE</div>
+                                                <div class="font-extrabold text-md text-left">BALL MACHINE</div>
                                             </div>
                                             <!-- card item text -->
 
 
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 600.00</strong> /per hour
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 600.00</strong> 
+                                                <span class="text-xs"> /per hour</span>
                                             </div>
                                         </div>
                                     </div>
@@ -390,12 +396,13 @@ const images = [
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/gate.png" alt="">
-                                                <div class="font-extrabold text-md w-sm text-left">LOCKER ACCESS</div>
+                                                <div class="font-extrabold text-md text-left">LOCKER ACCESS</div>
                                             </div>
                                             <!-- card item text -->
 
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 50.00</strong> (for 3 hours)
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 50.00</strong> 
+                                                <span class="text-xs">(for 3 hours)</span>
                                             </div>
                                         </div>
                                     </div>
@@ -403,15 +410,16 @@ const images = [
                                     <!-- Ball Picker -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex  items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/red.png" alt="">
-                                                <div class="font-extrabold text-md w-sm text-left">BALL PICKER</div>
+                                                <div class="font-extrabold text-md text-left">BALL PICKER</div>
                                             </div>
                                             <!-- card item text -->
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 100.00</strong> /per hour
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 100.00</strong> 
+                                                <span class="text-xs"> /per hour</span>
                                             </div>
                                         </div>
                                     </div>
@@ -443,7 +451,7 @@ const images = [
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
                                                 <div class="flex flex-col">
-                                                    <div class="font-extrabold text-md w-sm text-left">
+                                                    <div class="font-extrabold text-md text-left">
                                                         1 DAY PASS
                                                     </div>
                                                     <div class="text-xs italic">
@@ -454,8 +462,9 @@ const images = [
                                             <!-- card item text -->
                                             
 
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 400.00</strong> /per court
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 400.00</strong> 
+                                                <span class="text-xs"> /per court</span>
                                             </div>
                                         </div>
                                     </div>
@@ -468,7 +477,7 @@ const images = [
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
                                                 <div class="flex flex-col">
-                                                    <div class="font-extrabold text-md w-sm text-left">
+                                                    <div class="font-extrabold text-md text-left">
                                                         3 DAY PASS
                                                     </div>
                                                     <div class="text-xs italic">
@@ -477,8 +486,9 @@ const images = [
                                                 </div>
                                             </div>
                                             <!-- card item text -->
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 1000.00</strong> /per court
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 1000.00</strong>
+                                                <span class="text-xs"> /per court</span>
                                             </div>
                                         </div>
                                     </div>
@@ -491,7 +501,7 @@ const images = [
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
                                                 <div class="flex flex-col">
-                                                    <div class="font-extrabold text-md w-sm text-left">
+                                                    <div class="font-extrabold text-md text-left">
                                                         WEEKLY PASS
                                                     </div>
                                                     <div class="text-xs italic">
@@ -500,8 +510,9 @@ const images = [
                                                 </div>
                                             </div>
                                             <!-- card item text -->
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 2000.00</strong> /per court
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 2000.00</strong>
+                                                <span class="text-xs"> /per court</span>
                                             </div>
                                         </div>
                                     </div>
@@ -529,68 +540,73 @@ const images = [
                                     <!-- Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex items-center justify-between text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div>
-                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
-                                            </div>
-                                            <!-- card item text -->
-                                           <div class="flex flex-col">
-                                                <div class="font-extrabold text-md w-sm text-left">
-                                                    Morning Peak Hours
+                                            <div class="flex gap-4">
+                                                <div class="shrink-0">
+                                                    <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
-                                                <div class="text-xs italic">
-                                                    (6:00 a.m. – 8:00 a.m.)
+                                                <!-- card item text -->
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md text-left">
+                                                        Morning Peak Hours
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (6:00 a.m. – 8:00 a.m.)
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 600.00</strong> /per hour
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-5 py-2">
+                                                <strong>Php 600.00</strong>
+                                                <span class="text-xs">/per hour</span>
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Off Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div>
-                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
-                                            </div>
-                                            <!-- card item text -->
-                                           <div class="flex flex-col">
-                                                <div class="font-extrabold text-md w-sm text-left">
-                                                    Off-Peak Hours
+                                            <div class="flex gap-4">
+                                                <div class="shrink-0">
+                                                    <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
-                                                <div class="text-xs italic">
-                                                    (8:01 a.m. – 4:00 p.m.)
+                                                <!-- card item text -->
+                                            <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md text-left">
+                                                        Off-Peak Hours
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (8:01 a.m. – 4:00 p.m.)
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="rounded-full bg-[#c7e150] p-3">
-                                                <strong>Php 500.00</strong> /per hour
+                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
+                                                <strong>Php 500.00</strong>
+                                                <span class="text-xs">/per hour</span>
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex justify-between items-center gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div>
-                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
-                                            </div>
-                                            <!-- card item text -->
-                                           <div class="flex flex-col">
-                                                <div class="font-extrabold text-md w-sm text-left">
-                                                    Evening Peak Hours
+                                            <div class="flex gap-4">
+                                                <div class="shrink-0">
+                                                    <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
-                                                <div class="text-xs italic">
-                                                    (4:01 p.m. – 10:00 p.m.)
+                                                <!-- card item text -->
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md text-left">
+                                                        Evening Peak Hours
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (4:01 p.m. – 10:00 p.m.)
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                            <div class="rounded-full bg-[#c7e150] p-2">
                                                 <strong>Php 600.00</strong> /per hour
                                             </div>
                                         </div>
@@ -618,22 +634,23 @@ const images = [
                                     <!-- Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div>
-                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
-                                            </div>
-                                            <!-- card item text -->
-                                           <div class="flex flex-col">
-                                                <div class="font-extrabold text-md w-sm text-left">
-                                                    Morning Peak Hours
+                                            <div class="flex gap-4">
+                                                <div class="shrink-0">
+                                                    <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
-                                                <div class="text-xs italic">
-                                                    (6:00 a.m. – 8:00 a.m.)
+                                                <!-- card item text -->
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md text-left">
+                                                        Morning Peak Hours
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (6:00 a.m. – 8:00 a.m.)
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                            <div class="rounded-full bg-[#c7e150] p-2">
                                                 <strong>Php 600.00</strong> /per hour
                                             </div>
                                         </div>
@@ -641,22 +658,23 @@ const images = [
                                     <!-- Off Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div>
-                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
-                                            </div>
-                                            <!-- card item text -->
-                                           <div class="flex flex-col">
-                                                <div class="font-extrabold text-md w-sm text-left">
-                                                    Off-Peak Hours
+                                            <div class="flex gap-4">
+                                                <div class="shrink-0">
+                                                    <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
-                                                <div class="text-xs italic">
-                                                    (8:01 a.m. – 4:00 p.m.)
+                                                <!-- card item text -->
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md text-left">
+                                                        Off-Peak Hours
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (8:01 a.m. – 4:00 p.m.)
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                            <div class="rounded-full bg-[#c7e150] p-2">
                                                 <strong>Php 500.00</strong> /per hour
                                             </div>
                                         </div>
@@ -664,22 +682,23 @@ const images = [
                                     <!-- Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div>
-                                                <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
-                                            </div>
-                                            <!-- card item text -->
-                                           <div class="flex flex-col">
-                                                <div class="font-extrabold text-md w-sm text-left">
-                                                    Evening Peak Hours
+                                            <div class="flex gap-4">
+                                                <div class="shrink-0">
+                                                    <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
-                                                <div class="text-xs italic">
-                                                    (4:01 p.m. – 10:00 p.m.)
+                                                <!-- card item text -->
+                                                <div class="flex flex-col">
+                                                    <div class="font-extrabold text-md text-left">
+                                                        Evening Peak Hours
+                                                    </div>
+                                                    <div class="text-xs italic">
+                                                        (4:01 p.m. – 10:00 p.m.)
+                                                    </div>
                                                 </div>
                                             </div>
-
-                                            <div class="rounded-full bg-[#c7e150] p-3">
+                                            <div class="rounded-full bg-[#c7e150] p-2">
                                                 <strong>Php 600.00</strong> /per hour
                                             </div>
                                         </div>
