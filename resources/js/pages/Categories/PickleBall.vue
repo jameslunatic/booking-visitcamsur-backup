@@ -283,7 +283,7 @@ const images = [
 
 
         <!-- INTRO: Membership Packages -->
-        <div class="relative h-[2400px] sm:h-[2200px] md:h-[1800px] xl:h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
+        <div class="relative h-[2500px] sm:h-[2200px] md:h-[1800px] xl:h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
             style="background-image: url('images/Pickleball Assets/pickleball/bg-blue.png');">
             <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
                 <div class="mx-auto px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
