@@ -283,10 +283,10 @@ const images = [
 
 
         <!-- INTRO: Membership Packages -->
-        <div class="relative h-[1700px] xl:h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
+        <div class="relative h-[2400px] sm:h-[2200px] md:h-[1800px] xl:h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
             style="background-image: url('images/Pickleball Assets/pickleball/bg-blue.png');">
             <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
-                <div class="mx-auto px-10 py-4 text-2xl md:px-20 md:py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
+                <div class="mx-auto px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
                     <div class="flex gap-6 items-center">
                         <div class="">
                             <img src="images/Pickleball Assets/pickleball/rate-icon.png" alt="" class="w-4 md:w-8 h-auto">
@@ -310,7 +310,7 @@ const images = [
                                 <!-- Paddle -->
                                 <div class="rounded-b-2xl">
                                     <!-- card item title -->
-                                    <div class="flex items-center gap-4 font-extrabold text-[#1e4b85] mx-5 my-2 bg-white">
+                                    <div class="flex items-center justify-center gap-4 font-extrabold text-[#1e4b85] mx-5 my-2 bg-white">
                                         <!-- card item logo -->
                                         <div class="shrink-0">
                                             <img src="/images/Pickleball Assets/pickleball/rapas.png" alt="">
@@ -320,15 +320,15 @@ const images = [
                                     </div>
                                     <!-- card item description -->
                                     <div class="flex flex-col gap-3 text-[#1e4b85] mx-5 my-2">
-                                        <div class="flex flex-row items-center justify-between">
-                                            <div class="text-left ">- Branded</div>
+                                        <div class="flex flex-col sm:flex-row items-center justify-between">
+                                            <div class="text-left">Branded</div>
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
                                                 <strong>Php 150.00</strong>
                                                 <span class="text-xs"> /per paddle (per hour)</span>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between">
-                                            <div class="text-left">- Non-branded</div>
+                                        <div class="flex flex-col sm:flex-row items-center justify-between">
+                                            <div class="text-left">Non-branded</div>
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
                                                 <strong>Php 100.00</strong> 
                                                 <span class="text-xs"> /per paddle (per hour)</span>
@@ -338,7 +338,7 @@ const images = [
                                     <!-- Balls -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-3 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex items-center gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/red.png" alt="">
@@ -356,7 +356,7 @@ const images = [
                                     <!-- towel -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/too well.png" alt="">
@@ -373,7 +373,7 @@ const images = [
                                     <!-- Ball Machine -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/camera.png" alt="">
@@ -392,7 +392,7 @@ const images = [
                                     <!-- Locker Access -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/gate.png" alt="">
@@ -410,9 +410,9 @@ const images = [
                                     <!-- Ball Picker -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex  items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
-                                            <div class="flex gap-4 shrink-0">
+                                            <div class="flex gap-4 items-center shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/red.png" alt="">
                                                 <div class="font-extrabold text-md text-left">BALL PICKER</div>
                                             </div>
@@ -446,7 +446,7 @@ const images = [
                                     <!-- 1 day pass -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
@@ -472,7 +472,7 @@ const images = [
                                     <!-- 3 day pass -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
@@ -496,7 +496,7 @@ const images = [
                                     <!-- weekly pass -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4 shrink-0">
                                                 <img src="/images/Pickleball Assets/pickleball/2x2.png" alt="" class="w-8 h-8">
@@ -527,20 +527,21 @@ const images = [
                     <div class="flex flex-col rounded-4xl gap-12">
                         <div class="flex flex-col">
                             <!-- card container -->
-                            <div class="shadow-lg bg-white rounded-2xl ">
+                            <div class="shadow-lg bg-white rounded-2xl">
                                 <!-- card title -->
                                 <div class="text-2xl font-bold bg-[#f48a15] text-white p-4 text-center rounded-t-2xl">
                                     WEEKDAYS
                                 </div>
                                 <!-- card content -->
                                 
-                                <!-- WEEKDAYS -->
-                                <div class="bg-white rounded-b-2xl">
+                                <!-- Paddle -->
+                                <div class=" rounded-b-2xl">
                                     <!-- card item title -->
+                                    <!-- 1 day pass -->
                                     <!-- Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4">
                                                 <div class="shrink-0">
@@ -556,23 +557,22 @@ const images = [
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex items-center rounded-full bg-[#c7e150] px-5 py-2">
-                                                <strong>Php 600.00</strong>
-                                                <span class="text-xs">/per hour</span>
+                                            <div class="rounded-full bg-[#c7e150] p-2">
+                                                <strong>Php 600.00</strong> /per hour
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Off Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex items-center justify-between gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4">
                                                 <div class="shrink-0">
                                                     <img src="/images/Pickleball Assets/pickleball/oras.png" alt="">
                                                 </div>
                                                 <!-- card item text -->
-                                            <div class="flex flex-col">
+                                                <div class="flex flex-col">
                                                     <div class="font-extrabold text-md text-left">
                                                         Off-Peak Hours
                                                     </div>
@@ -581,16 +581,15 @@ const images = [
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 500.00</strong>
-                                                <span class="text-xs">/per hour</span>
+                                            <div class="rounded-full bg-[#c7e150] p-2">
+                                                <strong>Php 500.00</strong> /per hour
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Peak Hours -->
                                     <div>
                                         <!-- card item title -->
-                                        <div class="flex justify-between items-center gap-4 text-[#1e4b85] m-5">
+                                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#1e4b85] m-5">
                                             <!-- card item logo -->
                                             <div class="flex gap-4">
                                                 <div class="shrink-0">
@@ -611,6 +610,7 @@ const images = [
                                             </div>
                                         </div>
                                     </div>
+                                    
                                 </div>
 
                             </div>
