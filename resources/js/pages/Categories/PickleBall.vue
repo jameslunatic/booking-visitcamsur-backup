@@ -799,7 +799,7 @@ onMounted(() => {
             style="background-color: #c7e150;
                    background-size: cover;
                    background-position: center;">
-             <div class="absolute max-w-6xl mx-10 lg:mx-auto z-10 inset-0 w-screen items-center h-full object-cover mt-10">
+             <div class="absolute max-w-6xl lg:mx-auto z-10 inset-0 md:w-screen items-center h-full object-cover mt-10 mx-10">
                 <!-- <div class="flex">
                     <div class="font-semibold text-5xl">Main Events this Month</div>
                     <div class="ml-auto text-2xl underline-offset-4 cursor-pointer">View Tournaments</div>
@@ -824,7 +824,7 @@ onMounted(() => {
                         Perfect Placement Cup
                     </div>
                 </div> -->
-                <div class="mx-auto w-sm my-10 px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white md:text-3xl font-extrabold">
+                <div class="mx-auto w-75 md:w-sm m-10 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white md:text-3xl font-extrabold">
                     <div class="flex gap-6 items-center justify-center">
                         <div class="shrink-0">
                             <img src="images/Pickleball Assets/pickleball/paddleball.png" alt="" class="w-8 h-auto">
@@ -846,7 +846,7 @@ onMounted(() => {
                     
                     }"
                     navigation
-                    class="w-full"
+                    class="w-full mx-10"
                 >
                     <SwiperSlide v-for="(i, index) in facilityImages" :key="index">
                         <div class="w-full h-150 rounded-lg overflow-hidden">
@@ -881,7 +881,7 @@ onMounted(() => {
             style="background-image: url('images/Pickleball Assets/pickleball/33.png');
                    background-size: cover;
                    background-position: center;">
-                <div class="mx-auto w-[400px] px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-2xl font-extrabold  mt-20">
+                <div class="mx-auto w-[300px] md:w-[400px] md:px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-2xl font-extrabold mt-20">
                     <div class="flex gap-6 items-center justify-center">
                         <div class="">
                             <img src="images/Pickleball Assets/pickleball/rule-icon.png" alt="" class="w-8 h-auto">
@@ -895,51 +895,51 @@ onMounted(() => {
                 <div class="flex flex-col md:flex-row gap-12 justify-center mt-10">
                     <!-- Pickleball Rules and Regulation -->
                     <div class="flex flex-col">
-                        <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-2xl md:text-4xl font-bold">
+                        <div class="mx-auto px-6 md:w-150 md:px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-lg md:text-4xl font-bold">
                             PICKLEBALL RULES AND REGULATION
                         </div>
-                        <div class="mt-3 text-center text-white text-lg font-semibold">
+                        <div class="mt-3 mx-10 text-center text-white text-md md:text-lg font-semibold">
                             PLAY FAIR, PLAY SAFE, RESPECT THE GAME
                         </div>
-                        <div class="flex flex-col w-[600px] gap-3 mt-6 text-lg text-white">
+                        <div class="flex flex-col mx-10 md:w-[600px] gap-3 mt-6 text-lg text-white">
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>Proper Court Etiquette must be observed at all times.</div>
                             </div>
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>First come, First serve basis unless scheduled.</div>
                             </div>
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>Wear proper sports attire and non-marking shoes.</div>
                             </div>
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>Respect fellow players, Coaches, and Staff.</div>
                             </div>
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>Outside Food and Drinks Not Allowed. (Personal Tumbler and<br /> Water is allowed)</div>
                             </div>
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>Help keep the court clean and damage-free.</div>
                             </div>
                             <div class="flex gap-3 items-center">
-                                <div>
+                                <div class="shrink-0">
                                     <img src="images/Pickleball Assets/pickleball/blue.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                 </div>
                                 <div>Follow staff instructions for everyone's safety.</div>
@@ -950,21 +950,21 @@ onMounted(() => {
                     <!-- Court Rules and Etiquette, House Rules -->
                     <div class="flex flex-col gap-12">
                         <div class="flex flex-col">
-                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-2xl md:text-4xl font-bold">
+                            <div class="mx-auto px-6 md:w-150 md:px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-xl md:text-4xl font-bold">
                                 COURT RULES AND ETIQUETTE
                             </div>
-                            <div class="mt-3 text-center text-white text-lg font-semibold">
+                            <div class="mt-3 mx-10 text-center text-white text-md md:text-lg font-semibold">
                                 WHERE FUN MEETS RESPECT
                             </div>
-                            <div class="flex flex-col w-[600px] gap-3 mt-6 text-lg text-white">
+                            <div class="flex flex-col mx-10 md:w-[600px] gap-3 mt-6 text-lg text-white">
                                 <div class="flex gap-3 items-center">
-                                    <div>
+                                    <div class="shrink-0">
                                         <img src="images/Pickleball Assets/pickleball/green.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                     </div>
                                     <div>Play responsibly, share the court, and showsportsmanship.</div>
                                 </div>
                                 <div class="flex gap-3 items-center">
-                                    <div>
+                                    <div class="shrink-0">
                                         <img src="images/Pickleball Assets/pickleball/green.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                     </div>
                                     <div>Your cooperation keeps the game enjoyable for everyone.</div>
@@ -972,21 +972,22 @@ onMounted(() => {
                             </div>
                         </div>
                         <div class="flex flex-col">
-                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-2xl md:text-4xl font-bold">
+                            <div class="mx-auto px-6 md:w-150 md:px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-xl md:text-4xl font-bold">
                                 HOUSE RULES
                             </div>
-                            <div class="mt-3 text-center text-white text-lg font-semibold">
+                            <div class="mt-3 mx-10 text-center text-white text-md md:text-lg font-semibold">
                                 WHERE FUN PLAY SMART. PLAY KIND. PLAY PICKLEBALL WITH RESPECT
                             </div>
-                            <div class="flex flex-col w-[600px] gap-3 mt-6 text-lg text-white">
+                            <div class="flex flex-col mx-10 md:w-[600px] gap-3 mt-6 text-lg text-white
+                            0">
                                 <div class="flex gap-3 items-center">
-                                    <div>
+                                    <div class="shrink-0">
                                         <img src="images/Pickleball Assets/pickleball/yellow.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                     </div>
                                     <div>By entering the court, you agree to follow all rules and<br /> respect other players.</div>
                                 </div>
                                 <div class="flex gap-3 items-center">
-                                    <div>
+                                    <div class="shrink-0">
                                         <img src="images/Pickleball Assets/pickleball/yellow.png" alt="" class="w-10 h-10 bg-white rounded-full">
                                     </div>
                                     <div>Let's keep the game fun and safe for all!</div>
@@ -996,44 +997,44 @@ onMounted(() => {
                     </div>
                 </div>
         </div>
-        <div class="relative flex flex-col gap-10 items-center justify-center max-w-full overflow-hidden font-semibold h-125 z-0"
+        <div class="relative flex flex-col gap-10 items-center justify-center max-w-full overflow-hidden font-semibold md:h-125 h-210 z-0"
             style="background-image: url('images/Pickleball Assets/pickleball/55.png');
                    background-size: cover;
                    background-position: center;">
-                <div class="w-1/2 flex gap-20 justify-center items-center">
+                <div class="w-1/2 flex flex-col md:flex-row gap-10 md:gap-20 justify-center items-center">
                         <div class="flex flex-col gap-6">
-                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">Pickleball Rules</div>
-                            <div class="text-lg">Pickleball's simple rules make it easy for anyone to learn and start playing in minutes.</div>
+                             <div class="mx-auto w-75 md:w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center md:text-xl font-bold ">Pickleball Rules</div>
+                            <div class="text-sm md:text-lg">Pickleball's simple rules make it easy for anyone to learn and start playing in minutes.</div>
                         </div>
 
                         <div class="flex flex-col gap-6">
-                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">All you need to know about Pickleball</div>
-                            <div class="text-lg">Pickleball is a fun, fast-growing paddle sport that's easy to learn and exciting for all ages.</div>
+                             <div class="mx-auto w-75 md:w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center md:text-xl font-bold ">All you need to know about Pickleball</div>
+                            <div class="text-sm md:text-lg">Pickleball is a fun, fast-growing paddle sport that's easy to learn and exciting for all ages.</div>
                         </div>
 
                 </div>
-                <div class="w-1/2 flex gap-20 justify-center items-center">
+                <div class="w-1/2 flex flex-col md:flex-row gap-10 md:gap-20 justify-center items-center">
                         <div class="flex flex-col gap-6">
-                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">Your Player Level Skills</div>
-                            <div class="text-lg">Sharpening your pickleball skills means improving your control, agility, and strategy to play your best game every time you step on the court.</div>
+                             <div class="mx-auto w-75 md:w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center md:text-xl font-bold">Your Player Level Skills</div>
+                            <div class="text-sm md:text-lg">Sharpening your pickleball skills means improving your control, agility, and strategy to play your best game every time you step on the court.</div>
                         </div>
 
                         <div class="flex flex-col gap-6">
-                             <div class="mx-auto w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center text-xl font-bold ">Tips and Strategies in Pickleball</div>
-                            <div class="text-lg">Mastering pickleball comes down to smart tips and simple strategies that help you play sharper, faster, and more confidently.</div>
+                             <div class="mx-auto w-75 md:w-150 px-10 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-center md:text-xl font-bold ">Tips and Strategies in Pickleball</div>
+                            <div class="text-sm md:text-lg">Mastering pickleball comes down to smart tips and simple strategies that help you play sharper, faster, and more confidently.</div>
                         </div>
 
                 </div>
 
         </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-0"
+        <div class="relative max-w-full overflow-hidden pb-10 md:h-screen z-0"
             style="background-image: url('images/Pickleball Assets/pickleball/WhiteBG.jpg');
                    background-size: cover;
                    background-position: center;">
 
-                <div class="mx-auto w-[400px] px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-2xl font-extrabold  mt-20">
+                <div class="mx-auto w-[300px] md:w-[400px] px-20 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white text-2xl font-extrabold  mt-20">
                     <div class="flex gap-6 items-center justify-center">
-                        <div class="">
+                        <div class="shrink-0">
                             <img src="images/Pickleball Assets/pickleball/pin.png" alt="" class="w-8 h-auto">
                         </div>
                         <div>
@@ -1041,11 +1042,11 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="flex gap-12 justify-center mt-10">
-                    <div class="w-1/2">
-                        <img src="images/Pickleball Assets/pickleball/map.jpg" alt="" class="object-cover w-[1100px] h-[600px]">
+                <div class="flex flex-col mx-10 md:flex-row gap-12 justify-center mt-10">
+                    <div class="md:w-1/2">
+                        <img src="images/Pickleball Assets/pickleball/map.jpg" alt="" class="object-cover md:w-[1100px] md:h-[600px]">
                     </div>
-                    <div class="flex flex-col gap-6 w-1/5">
+                    <div class="flex flex-col gap-6 md:w-1/5">
                         <div class="flex gap-3 items-center justify-center bg-[#f37e16] rounded-full text-md px-6 py-4">
                             <div>
                                 <img src="images/Pickleball Assets/pickleball/waze.png" alt="" class="w-10 h-10 rounded-full">
