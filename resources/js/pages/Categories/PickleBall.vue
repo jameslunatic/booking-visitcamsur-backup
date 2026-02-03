@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
-import Card from '@/components/ui/card/Card.vue';
-import CardContent from '@/components/ui/card/CardContent.vue';
-import CardDescription from '@/components/ui/card/CardDescription.vue';
-import CardTitle from '@/components/ui/card/CardTitle.vue';
-import { ref } from 'vue';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
+import { onMounted, ref } from 'vue';
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -27,6 +29,7 @@ type DayItem = {
   dayIndex: number
 }
 
+
 const getDaysInMonth = (month: number, year: number): DayItem[] => {
   const daysInMonth = new Date(year, month + 1, 0).getDate()
 
@@ -40,45 +43,31 @@ const getDaysInMonth = (month: number, year: number): DayItem[] => {
     }
   })
 }
+const images = ref([]);
+const facilityImages = ref([
+    { image: 'images/Pickleball Assets/Facility/1.jpg' },
+    { image: 'images/Pickleball Assets/Facility/2.jpg' },
+    { image: 'images/Pickleball Assets/Facility/3.jpg' },
+    { image: 'images/Pickleball Assets/Facility/4.jpg' },
+    { image: 'images/Pickleball Assets/Facility/5.jpg' },
+    { image: 'images/Pickleball Assets/Facility/6.jpg' },
+    { image: 'images/Pickleball Assets/Facility/7.jpg' },
+]);
+async function fetchPickleballGallery() {
+    try {
+        // Placeholder for future API call to fetch gallery images
+        const res = await fetch('https://pickleball.camsur.com/api/gallery');
+        const data = await res.json();
+        console.log('Pickleball Gallery Data:', data);
+        images.value = data;
+    } catch (error) {
+        console.error('Error fetching pickleball gallery:', error);
+    }
+}
 
-
-const images = [
-    'images/Pickleball Assets/caro-1.jpg',
-    'images/Pickleball Assets/caro-2.jpg',
-    'images/Pickleball Assets/caro-3.jpg',
-    'images/Pickleball Assets/caro-4.jpg',
-  ]
-
-  let current = 0
-
-  const mainImage = document.getElementById('mainImage')
-  const thumbnails = document.querySelectorAll('.thumbnail')
-
-  function updateCarousel() {
-    mainImage.src = images[current]
-
-    thumbnails.forEach((thumb, index) => {
-      thumb.classList.toggle('opacity-70', index !== current)
-      thumb.classList.toggle('border-white', index === current)
-    })
-  }
-
-  function nextSlide() {
-    current = (current + 1) % images.length
-    updateCarousel()
-  }
-
-  function prevSlide() {
-    current = (current - 1 + images.length) % images.length
-    updateCarousel()
-  }
-
-  function setSlide(index) {
-    current = index
-    updateCarousel()
-  }
-
-
+onMounted(() => {
+    fetchPickleballGallery();
+});
 </script>
 <template>
     <meta name="viewport"
@@ -125,161 +114,161 @@ const images = [
             </div>
         </div>
         <!-- Label -->
-        <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
+        <!-- <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
             <div class="px-10 py-3 text-lg lg:px-50 md:py-6 rounded-4xl bg-[#C73119] text-white md:text-3xl font-extrabold">
                 REGISTER A GAME TODAY
             </div>
-        </div>
+        </div> -->
 
-        <!-- Pickleball Calendar: TO BE FOLLOWED -->
+        <!-- Pickleball Calendar: TO BE FOLLOWED 
         <div class="relative max-w-full overflow-hidden min-h-screen py-20 z-0">
 
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center
-                px-6 sm:px-10 lg:px-20
-                gap-6">
-        <div class="font-semibold text-3xl sm:text-4xl lg:text-5xl">
-        Your Pickleball Calendar
+             Header
+            <div class="flex flex-col sm:flex-row items-start sm:items-center
+                        px-6 sm:px-10 lg:px-20
+                        gap-6">
+                <div class="font-semibold text-3xl sm:text-4xl lg:text-5xl">
+                Your Pickleball Calendar
+                </div>
+
+                <div class="flex gap-6 ml-0 sm:ml-auto text-xl sm:text-2xl cursor-pointer">
+                    <div @click="currentIndex = (currentIndex - 1 + Months.length) % Months.length">‹</div>
+                    <div>{{ Months[currentIndex] }}</div>
+                    <div @click="currentIndex = (currentIndex + 1) % Months.length">›</div>
+                </div>
+            </div>
+
+            Days row 
+            <div class="flex gap-4 sm:gap-6
+                        overflow-x-auto
+                        px-6 sm:px-10 lg:px-2
+                        mt-8 sm:mt-10
+                        pb-4 mx-20">
+
+                <div
+                v-for="value in getDaysInMonth(currentIndex, 2024)"
+                :key="value.date"
+                class="flex-shrink-0
+                        flex flex-col
+                        bg-gray-200
+                        py-6 sm:py-9
+                        px-4 sm:px-6
+                        rounded-full
+                        text-xl sm:text-2xl lg:text-4xl"
+                >
+                <div class="text-center text-blue-900 font-semibold">
+                    {{ value.day.toUpperCase() }}
+                </div>
+
+                <div
+                    class="mx-auto mt-3 sm:mt-4
+                        w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24
+                        bg-blue-900 text-white
+                        rounded-full
+                        flex items-center justify-center"
+                >
+                    {{ value.date < 10 ? `0${value.date}` : value.date }}
+                </div>
+                </div>
         </div>
 
-        <div class="flex gap-6 ml-0 sm:ml-auto text-xl sm:text-2xl cursor-pointer">
-            <div @click="currentIndex = (currentIndex - 1 + Months.length) % Months.length">‹</div>
-            <div>{{ Months[currentIndex] }}</div>
-            <div @click="currentIndex = (currentIndex + 1) % Months.length">›</div>
-        </div>
-    </div>
+         Events grid 
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+                    gap-6 sm:gap-8 lg:gap-10
+                    text-center
+                    text-xl sm:text-2xl lg:text-3xl
+                    px-6 sm:px-10 lg:px-20
+                    mt-10 
+                    text-white">
 
-    <!-- Days row -->
-    <div class="flex gap-4 sm:gap-6
-                overflow-x-auto
-                px-6 sm:px-10 lg:px-2
-                mt-8 sm:mt-10
-                pb-4 mx-20">
+            <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+                <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                        11
+                    </div>
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                        Dec
+                    </div>
+                </div>
+                <div class="flex flex-col items-start justify-center text-left">
+                    <strong>1PM - 5PM</strong>
+                    <p>Novice Tournament at HEA Pickleball Court</p>
+                </div>
+            </div>
+            <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+                <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                        16
+                    </div>
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                        Jan
+                    </div>
+                </div>
+                <div class="flex flex-col items-start justify-center text-left">
+                    <strong>1PM - 5PM</strong>
+                    <p>Novice Tournament at HEA Pickleball Court</p>
+                </div>
+            </div>
+            <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+                <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                        18
+                    </div>
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                        Jan
+                    </div>
+                </div>
+                <div class="flex flex-col items-start justify-center text-left">
+                    <strong>1PM - 5PM</strong>
+                    <p>Novice Tournament at HEA Pickleball Court</p>
+                </div>
+            </div>
+            <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+                <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                        02
+                    </div>
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                        Feb
+                    </div>
+                </div>
+                <div class="flex flex-col items-start justify-center text-left">
+                    <strong>1PM - 5PM</strong>
+                    <p>Novice Tournament at HEA Pickleball Court</p>
+                </div>
+            </div>
+            <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+                <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                        10
+                    </div>
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                        Feb
+                    </div>
+                </div>
+                <div class="flex flex-col items-start justify-center text-left">
+                    <strong>1PM - 5PM</strong>
+                    <p>Novice Tournament at HEA Pickleball Court</p>
+                </div>
+            </div>
+            <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
+                <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
+                        28
+                    </div>
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
+                        Feb
+                    </div>
+                </div>
+                <div class="flex flex-col items-start justify-center text-left">
+                    <strong>1PM - 5PM</strong>
+                    <p>Novice Tournament at HEA Pickleball Court</p>
+                </div>
+            </div>
 
-        <div
-        v-for="value in getDaysInMonth(currentIndex, 2024)"
-        :key="value.date"
-        class="flex-shrink-0
-                flex flex-col
-                bg-gray-200
-                py-6 sm:py-9
-                px-4 sm:px-6
-                rounded-full
-                text-xl sm:text-2xl lg:text-4xl"
-        >
-        <div class="text-center text-blue-900 font-semibold">
-            {{ value.day.toUpperCase() }}
         </div>
 
-        <div
-            class="mx-auto mt-3 sm:mt-4
-                w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24
-                bg-blue-900 text-white
-                rounded-full
-                flex items-center justify-center"
-        >
-            {{ value.date < 10 ? `0${value.date}` : value.date }}
-        </div>
-        </div>
-  </div>
-
-  <!-- Events grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
-              gap-6 sm:gap-8 lg:gap-10
-              text-center
-              text-xl sm:text-2xl lg:text-3xl
-              px-6 sm:px-10 lg:px-20
-              mt-10 
-              text-white">
-
-    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
-        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
-                11
-            </div>
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
-                Dec
-            </div>
-        </div>
-        <div class="flex flex-col items-start justify-center text-left">
-            <strong>1PM - 5PM</strong>
-            <p>Novice Tournament at HEA Pickleball Court</p>
-        </div>
-    </div>
-    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
-        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
-                16
-            </div>
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
-                Jan
-            </div>
-        </div>
-        <div class="flex flex-col items-start justify-center text-left">
-            <strong>1PM - 5PM</strong>
-            <p>Novice Tournament at HEA Pickleball Court</p>
-        </div>
-    </div>
-    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
-        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
-                18
-            </div>
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
-                Jan
-            </div>
-        </div>
-        <div class="flex flex-col items-start justify-center text-left">
-            <strong>1PM - 5PM</strong>
-            <p>Novice Tournament at HEA Pickleball Court</p>
-        </div>
-    </div>
-    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
-        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
-                02
-            </div>
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
-                Feb
-            </div>
-        </div>
-        <div class="flex flex-col items-start justify-center text-left">
-            <strong>1PM - 5PM</strong>
-            <p>Novice Tournament at HEA Pickleball Court</p>
-        </div>
-    </div>
-    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
-        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
-                10
-            </div>
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
-                Feb
-            </div>
-        </div>
-        <div class="flex flex-col items-start justify-center text-left">
-            <strong>1PM - 5PM</strong>
-            <p>Novice Tournament at HEA Pickleball Court</p>
-        </div>
-    </div>
-    <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
-        <div class="bg-orange-500 flex flex-col rounded-full p-3 sm:p-5 mr-4">
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white border-b-3 border-white">
-                28
-            </div>
-            <div class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 flex items-center justify-center text-white">
-                Feb
-            </div>
-        </div>
-        <div class="flex flex-col items-start justify-center text-left">
-            <strong>1PM - 5PM</strong>
-            <p>Novice Tournament at HEA Pickleball Court</p>
-        </div>
-    </div>
-
-  </div>
-
-</div>
+        </div> -->
 
 
         <!-- INTRO: Membership Packages -->
@@ -310,7 +299,7 @@ const images = [
                                 <!-- Paddle -->
                                 <div class="rounded-b-2xl">
                                     <!-- card item title -->
-                                    <div class="flex items-center justify-center gap-4 font-extrabold text-[#1e4b85] mx-5 my-2 bg-white">
+                                    <div class="flex items-center justify-center sm:justify-start gap-4 font-extrabold text-[#1e4b85] mx-5 my-2 bg-white">
                                         <!-- card item logo -->
                                         <div class="shrink-0">
                                             <img src="/images/Pickleball Assets/pickleball/rapas.png" alt="">
@@ -717,7 +706,7 @@ const images = [
         </div>
 
         <!-- Watch Live Tournaments -->
-        <div class="relative min-h-screen">
+        <!-- <div class="relative min-h-screen">
             <img
                 src="images/Gota Assets/bg-3.jpg"
                 class="absolute inset-0 w-full h-full object-cover z-0"
@@ -743,78 +732,75 @@ const images = [
                 </div>
             </div>
         </div>
-        <div class="relative max-w-full h-200 z-0 bg-amber-600">
+    -->
+        <div class="relative max-w-full h-200 z-0"
+            style="background-image: url('images/Pickleball Assets/pickleball/WhiteBG.jpg');
+                   background-size: cover;
+                   background-position: center;">
+                <div class="mx-auto w-sm my-10 px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
+                    <div class="flex gap-6 items-center justify-center">
+                        <div class="shrink-0">
+                            <img src="images/Pickleball Assets/pickleball/paddleball.png" alt="" class="w-8 h-auto">
+                        </div>
+                        <div>
+                            GALLERY
+                        </div>
+                    </div>
+                </div>
             <!-- Carousel container -->
-            <div class="max-w-6xl mx-auto relative mt-15">
-
-                <!-- Main image -->
-                <div class="relative">
-                <img
-                    id="mainImage"
-                    src="images/Pickleball Assets/caro-1.jpg"
-                    class="w-full h-150 rounded-lg object-cover"
-                />
-
-                <!-- Left arrow -->
-                <button
-                    onclick="prevSlide()"
-                    class="absolute left-4 top-1/2 -translate-y-1/2
-                        w-12 h-12 rounded-full
-                        bg-orange-500 text-white text-2xl
-                        flex items-center justify-center"
+            <div class="max-w-6xl mx-10 lg:mx-auto relative">
+                <Swiper
+                    :modules="[Autoplay, Navigation, Pagination]"
+                    :slides-per-view="1"
+                    :space-between="24"
+                    :loop="true"
+                    :pagination="{ clickable: true }"
+                    :autoplay="{
+                    delay: 2500,
+                    disableOnInteraction: false
+                    
+                    }"
+                    navigation
+                    class="w-full"
                 >
-                    ‹
-                </button>
+                    <SwiperSlide v-for="(i, index) in images" :key="index">
+                        <div class="w-full h-150 rounded-lg overflow-hidden">
+                            <img
+                                :src=i.image
+                                :alt="`Carousel Image ${index + 1}`"
+                                class="w-full h-full object-contain bg-accent"
+                            />
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
 
-                <!-- Right arrow -->
-                <button
-                    onclick="nextSlide()"
-                    class="absolute right-4 top-1/2 -translate-y-1/2
-                        w-12 h-12 rounded-full
-                        bg-orange-500 text-white text-2xl
-                        flex items-center justify-center"
-                >
-                    ›
-                </button>
-                </div>
-
-                <!-- Thumbnails -->
-                <div class="flex justify-center gap-4 mt-6">
-                <img
-                    onclick="setSlide(0)"
-                    src="images/Pickleball Assets/caro-1.jpg"
-                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer border-2 border-white"
-                />
-                <img
-                    onclick="setSlide(1)"
-                    src="images/Pickleball Assets/caro-1.jpg"
-                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer opacity-70"
-                />
-                <img
-                    onclick="setSlide(2)"
-                    src="images/Pickleball Assets/caro-1.jpg"
-                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer opacity-70"
-                />
-                <img
-                    onclick="setSlide(3)"
-                    src="images/Pickleball Assets/caro-1.jpg"
-                    class="thumbnail w-24 h-16 object-cover rounded cursor-pointer opacity-70"
-                />
-                </div>
-
+                <!-- Carousel images -->
+                <!-- <div class="overflow-hidden">
+                    <div
+                        class="flex animate-scrollSpaceX space-x-6"
+                        :style="{ width: `${images.length * 300}px` }"
+                    >
+                        <div
+                            v-for="(i, index) in images"
+                            :key="index"
+                            class="flex-shrink-0 w-72 h-48 rounded-lg overflow-hidden"
+                        >
+                            <img
+                                :src="i.image"
+                                :alt="`Carousel Image ${index + 1}`"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                </div> -->
             </div>
-
         </div>
-        <div class="relative max-w-full overflow-hidden h-[1100px] z-0">
-            <div class="absolute z-10 h-full">    
-                <img
-                    src="images/Gota Assets/bg-3.jpg"
-                    :alt="categoryData?.name || ''"
-                    class="h-full object-cover"
-                />
-            </div>
-             <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover px-20 mt-20">
-                <div class="flex">
+        <div class="relative max-w-full overflow-hidden h-[900px] z-0"
+            style="background-color: #c7e150;
+                   background-size: cover;
+                   background-position: center;">
+             <div class="absolute max-w-6xl mx-10 lg:mx-auto z-10 inset-0 w-screen items-center h-full object-cover mt-10">
+                <!-- <div class="flex">
                     <div class="font-semibold text-5xl">Main Events this Month</div>
                     <div class="ml-auto text-2xl underline-offset-4 cursor-pointer">View Tournaments</div>
                 </div>
@@ -837,15 +823,41 @@ const images = [
                     <div class="rounded-full p-5 items-center bg-[#C73119] mt-5">
                         Perfect Placement Cup
                     </div>
+                </div> -->
+                <div class="mx-auto w-sm my-10 px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white md:text-3xl font-extrabold">
+                    <div class="flex gap-6 items-center justify-center">
+                        <div class="shrink-0">
+                            <img src="images/Pickleball Assets/pickleball/paddleball.png" alt="" class="w-8 h-auto">
+                        </div>
+                        <div>
+                            FACILITIES
+                        </div>
+                    </div>
                 </div>
-                <div class="font-semibold text-5xl text-center w-full mt-15">Pickleball Starts Here</div>
-                <div class="flex gap-10 justify-center items-center mt-10">
-                    <img src="images/Pickleball Assets/9.jpg" alt="" class="w-1/3">
-                    <img src="images/Pickleball Assets/10.jpg" alt="" class="w-1/3">
-                </div>
-                <div class="mt-10 text-center mx-170 px-8 py-6 rounded-full bg-[#C73119] text-white text-2xl font-semibold cursor-pointer hover:bg-red-700">
-                    VIEW COURTS
-                </div>
+                <Swiper
+                    :modules="[Autoplay, Navigation, Pagination]"
+                    :slides-per-view="1"
+                    :space-between="24"
+                    :loop="true"
+                    :pagination="{ clickable: true }"
+                    :autoplay="{
+                    delay: 2500,
+                    disableOnInteraction: false
+                    
+                    }"
+                    navigation
+                    class="w-full"
+                >
+                    <SwiperSlide v-for="(i, index) in facilityImages" :key="index">
+                        <div class="w-full h-150 rounded-lg overflow-hidden">
+                            <img
+                                :src=i.image
+                                :alt="`Carousel Image ${index + 1}`"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
             </div>
         </div>
         <!-- <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
@@ -865,7 +877,7 @@ const images = [
                 </div>
             </div>
         </div> -->
-        <div class="relative overflow-hidden h-screen items-center z-0"
+        <div class="relative h-[1500px] md:h-[1000px] items-center z-0"
             style="background-image: url('images/Pickleball Assets/pickleball/33.png');
                    background-size: cover;
                    background-position: center;">
@@ -880,10 +892,10 @@ const images = [
                     </div>
                 </div>
 
-                <div class="flex gap-12 justify-center mt-10">
+                <div class="flex flex-col md:flex-row gap-12 justify-center mt-10">
                     <!-- Pickleball Rules and Regulation -->
                     <div class="flex flex-col">
-                        <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-4xl font-bold ">
+                        <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-2xl md:text-4xl font-bold">
                             PICKLEBALL RULES AND REGULATION
                         </div>
                         <div class="mt-3 text-center text-white text-lg font-semibold">
@@ -938,7 +950,7 @@ const images = [
                     <!-- Court Rules and Etiquette, House Rules -->
                     <div class="flex flex-col gap-12">
                         <div class="flex flex-col">
-                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-4xl font-bold ">
+                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-2xl md:text-4xl font-bold">
                                 COURT RULES AND ETIQUETTE
                             </div>
                             <div class="mt-3 text-center text-white text-lg font-semibold">
@@ -960,7 +972,7 @@ const images = [
                             </div>
                         </div>
                         <div class="flex flex-col">
-                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-4xl font-bold ">
+                            <div class="mx-auto w-150 px-15 py-4 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white text-center text-2xl md:text-4xl font-bold">
                                 HOUSE RULES
                             </div>
                             <div class="mt-3 text-center text-white text-lg font-semibold">
@@ -1115,3 +1127,27 @@ const images = [
         </div>
     </div>
 </template>
+
+<style>
+.swiper-button-next {
+    right: 2rem;
+    color: #c7e150;
+}
+.swiper-button-prev {
+    left: 2rem;
+    color: #c7e150;
+}
+.swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+}
+.swiper-pagination-bullet-active {
+    width: 20px;
+    background-color: #c7e150;
+}
+
+
+
+</style>
