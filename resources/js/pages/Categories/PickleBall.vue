@@ -740,7 +740,7 @@ onMounted(() => {
                 <div class="mx-auto w-sm my-10 px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
                     <div class="flex gap-6 items-center justify-center">
                         <div class="shrink-0">
-                            <img src="images/Pickleball Assets/pickleball/paddleball.png" alt="" class="w-8 h-auto">
+                            <img src="images/Pickleball Assets/pickleball/imgicon.png" alt="" class="w-8 h-auto">
                         </div>
                         <div>
                             GALLERY
@@ -827,7 +827,7 @@ onMounted(() => {
                 <div class="mx-auto w-75 md:w-sm m-10 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#f48a15] text-white md:text-3xl font-extrabold">
                     <div class="flex gap-6 items-center justify-center">
                         <div class="shrink-0">
-                            <img src="images/Pickleball Assets/pickleball/paddleball.png" alt="" class="w-8 h-auto">
+                            <img src="images/Pickleball Assets/pickleball/FACILITY.png" alt="" class="w-12 h-auto">
                         </div>
                         <div>
                             FACILITIES
