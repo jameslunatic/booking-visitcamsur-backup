@@ -288,32 +288,23 @@
                                             v-for="(item, index) in pkg.itinerary_items.filter(i => i.day === day)"
                                             :key="item.id || index"
                                             class="flex gap-6 pl-6"
-                                        >
-                                            <!-- icon + line -->
-                                            <div
-                                            class="relative flex flex-col w-6 shrink-0"
-                                            :ref="el => {
-                                                iconRefs[day] ??= []
-                                                iconRefs[day][index] = el
-                                                calculateLines(day)
-                                            }"
                                             >
-                                            <div class="flex flex-col items-center justify-center ">
+                                            <!-- icon + line -->
+                                            <div class="relative flex flex-col items-center w-6 shrink-0">
+                                                <!-- icon -->
                                                 <img :src="iconUrl(item.icon)" class="w-6 z-10" />
 
-                                                <!-- line -->
+                                                <!-- line (AUTO height) -->
                                                 <div
-                                                    v-if="lineHeights[`${day}-${index}`] > 0"
-                                                    class=" mt-3 w-px bg-slate-300"
-                                                    :style="{ height: lineHeights[`${item.activity}-${index}`] + 'px' }"
+                                                v-if="index < pkg.itinerary_items.filter(i => i.day === day).length - 1"
+                                                class="flex-1 w-px bg-slate-400 py-4 mt-2"
                                                 ></div>
-                                                </div>
                                             </div>
 
                                             <!-- content -->
                                             <div class="flex flex-col">
-                                            <p class="font-medium">{{ item.time }}</p>
-                                            <p class="text-sm text-slate-700">{{ item.activity }}</p>
+                                                <p class="font-medium">{{ item.time }}</p>
+                                                <p class="text-sm text-slate-700">{{ item.activity }}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -579,7 +570,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch, reactive } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 
@@ -757,25 +748,17 @@ const isLastItem = (day, item) => {
   return items[items.length - 1] === item
 }
 
-const iconRefs = ref({})
-const lineHeights = ref({})
 
+const contentRefs = reactive({})
+const lineHeights = reactive({})
 
-const calculateLines = async (day) => {
-  await nextTick()
-
-  const refs = iconRefs.value[day]
-  if (!refs || refs.length < 2) return
+const calculateLines = (day) => {
+  const refs = contentRefs[day]
+  if (!refs) return
 
   refs.forEach((el, index) => {
-    const nextEl = refs[index + 1]
-    if (!el || !nextEl) return
-
-    const currentRect = el.getBoundingClientRect()
-    const nextRect = nextEl.getBoundingClientRect()
-
-    lineHeights.value[`${day}-${index}`] =
-      Math.max(nextRect.top - currentRect.bottom, 0)
+    if (!el) return
+    lineHeights[`${day}-${index}`] = el.offsetHeight
   })
 }
 
@@ -783,12 +766,21 @@ onMounted(calculateLines)
 
 // recalc if data changes
 watch(
-  () => pkg?.itinerary_items,
-  (items) => {
+  () => pkg.value?.itinerary_items,
+  async (items) => {
     if (!items?.length) return
-    calculateLines()
+
+    await nextTick()
+
+    pkg.value.duration_days.forEach(day => {
+      calculateLines(day)
+    })
   },
-  { deep: true }
+  {
+    deep: true,
+    immediate: true,
+    flush: 'post', // ⭐ THIS IS THE KEY
+  }
 )
 
 function navigateToBooking() {
