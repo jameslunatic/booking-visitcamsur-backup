@@ -277,27 +277,44 @@
                                         v-for="day in pkg.duration_days"
                                         :key="day"
                                         class="flex flex-col gap-6"
-                                    >
+                                        >
                                         <!-- Day header -->
-                                        <div class=" mt-6 bg-[var(--color-skyblue)] text-white w-fit px-6 text-center rounded-xl py-1">
-                                        Day {{ day }}
+                                        <div class="mt-6 bg-[var(--color-skyblue)] text-white w-fit px-6 rounded-xl py-1">
+                                            Day {{ day }}
                                         </div>
 
-                                        <!-- Activities for this day -->
+                                        <!-- Activities -->
                                         <div
-                                        v-for="item in pkg.itinerary_items.filter(i => i.day === day)"
-                                        :key="item.id || `${item.time}-${item.activity}`"
-                                        class="flex gap-6 pl-6"
+                                            v-for="(item, index) in pkg.itinerary_items.filter(i => i.day === day)"
+                                            :key="item.id || index"
+                                            class="flex gap-6 pl-6"
                                         >
-                                        <!-- icon -->
-                                         
-                                        <img :src="iconUrl(item.icon)" class="w-6 shrink-0 fill-[var(--color-skyblue)]" />
+                                            <!-- icon + line -->
+                                            <div
+                                            class="relative flex flex-col w-6 shrink-0"
+                                            :ref="el => {
+                                                iconRefs[day] ??= []
+                                                iconRefs[day][index] = el
+                                                calculateLines(day)
+                                            }"
+                                            >
+                                            <div class="flex flex-col items-center justify-center ">
+                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" />
 
-                                        <!-- content -->
-                                        <div class="flex flex-col">
+                                                <!-- line -->
+                                                <div
+                                                    v-if="lineHeights[`${day}-${index}`] > 0"
+                                                    class=" mt-3 w-px bg-slate-300"
+                                                    :style="{ height: lineHeights[`${item.activity}-${index}`] + 'px' }"
+                                                ></div>
+                                                </div>
+                                            </div>
+
+                                            <!-- content -->
+                                            <div class="flex flex-col">
                                             <p class="font-medium">{{ item.time }}</p>
                                             <p class="text-sm text-slate-700">{{ item.activity }}</p>
-                                        </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -562,7 +579,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 
@@ -734,6 +751,45 @@ const previewImages = computed(() => {
 });
 
 const iconUrl = (icon) => `https://admin.visitcamsur.com${icon}`
+
+const isLastItem = (day, item) => {
+  const items = pkg.value.itinerary_items.filter(i => i.day === day)
+  return items[items.length - 1] === item
+}
+
+const iconRefs = ref({})
+const lineHeights = ref({})
+
+
+const calculateLines = async (day) => {
+  await nextTick()
+
+  const refs = iconRefs.value[day]
+  if (!refs || refs.length < 2) return
+
+  refs.forEach((el, index) => {
+    const nextEl = refs[index + 1]
+    if (!el || !nextEl) return
+
+    const currentRect = el.getBoundingClientRect()
+    const nextRect = nextEl.getBoundingClientRect()
+
+    lineHeights.value[`${day}-${index}`] =
+      Math.max(nextRect.top - currentRect.bottom, 0)
+  })
+}
+
+onMounted(calculateLines)
+
+// recalc if data changes
+watch(
+  () => pkg?.itinerary_items,
+  (items) => {
+    if (!items?.length) return
+    calculateLines()
+  },
+  { deep: true }
+)
 
 function navigateToBooking() {
     router.visit(
