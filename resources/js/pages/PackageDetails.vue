@@ -262,7 +262,7 @@
                         <!-- Itinerary -->
                         <div class="my-6 md:my-8">
                             <div v-if="pkg.itinerary_items && pkg.itinerary_items.length">
-                                <div class="mb-3 flex items-center gap-2 md:mb-4">
+                                <div class="flex items-center gap-2 md:mb-4">
                                     <!-- Plus Icon with Box Background -->
                                     <div class="flex h-6 w-6 cursor-pointer items-center justify-center">
                                         <svg width="65" height="73" viewBox="0 0 65 73" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -272,79 +272,61 @@
                                     </div>
                                         <span class="text-base font-semibold text-slate-900 md:text-lg">Itinerary</span>
                                 </div>
-                                <ul>
-                                    <li
-                                        v-for="item in pkg.itinerary_items"
-                                        :key="item.time + item.activity"
-                                        class="relative flex items-baseline gap-4 pb-4 md:gap-6 md:pb-5"
+                                <div v-if="pkg.duration_days > 1" class="flex flex-col gap-10 lg:grid lg:grid-cols-3">
+                                    <div
+                                        v-for="day in pkg.duration_days"
+                                        :key="day"
+                                        class="flex flex-col gap-6"
                                     >
+                                        <!-- Day header -->
+                                        <div class=" mt-6 bg-[var(--color-skyblue)] text-white w-fit px-6 text-center rounded-xl py-1">
+                                        Day {{ day }}
+                                        </div>
+
+                                        <!-- Activities for this day -->
                                         <div
-                                            :class="[
-                                                'relative',
-                                                item !== pkg.itinerary_items.length - 1
-                                                    ? 'top-[40px] right-[-12px] before:absolute before:left-[5.5px] before:h-full before:w-[1px] before:bg-gray-400'
-                                                    : '',
-                                            ]"
+                                        v-for="item in pkg.itinerary_items.filter(i => i.day === day)"
+                                        :key="item.id || `${item.time}-${item.activity}`"
+                                        class="flex gap-6 pl-6"
                                         >
-                                            <br />
+                                        <!-- icon -->
+                                         
+                                        <img :src="iconUrl(item.icon)" class="w-10 shrink-0 fill-[var(--color-skyblue)]" />
+
+                                        <!-- content -->
+                                        <div class="flex flex-col">
+                                            <p class="font-medium">{{ item.time }}</p>
+                                            <p class="text-sm text-slate-700">{{ item.activity }}</p>
                                         </div>
-                                        <div
-                                            :class="[
-                                                'relative',
-                                                item.activity.toLowerCase().includes('activity') || item.activity.toLowerCase().includes('end')
-                                                    ? 'custom-activity-icon'
-                                                    : '',
-                                                item.activity.toLowerCase().includes('assembly') ||
-                                                item.activity.toLowerCase().includes('arrival') ||
-                                                item.activity.toLowerCase().includes('cwc')
-                                                    ? 'custom-assembly-icon'
-                                                    : '',
-                                                item.activity.toLowerCase().includes('lunch') || item.activity.toLowerCase().includes('dinner')
-                                                    ? 'custom-eat-icon'
-                                                    : '',
-                                                item.activity.toLowerCase().includes('departure') ||
-                                                item.activity.toLowerCase().includes('travel') ||
-                                                item.activity.toLowerCase().includes('return') ||
-                                                item.activity.toLowerCase().includes('pack')
-                                                    ? 'custom-departure-icon'
-                                                    : '',
-                                                item.activity.toLowerCase().includes('wakeboarding') ? 'custom-wakeboard-icon' : '',
-                                                item.activity.toLowerCase().includes('sightseeing') || item.activity.toLowerCase().includes('watching')
-                                                    ? 'custom-picture-icon'
-                                                    : '',
-                                                item.activity.toLowerCase().includes('trekking') || item.activity.toLowerCase().includes('trek')
-                                                    ? 'custom-trekking-icon'
-                                                    : '',
-                                                item.activity.toLowerCase().includes('snorkeling') ? 'custom-diving-icon' : '',
-                                                item.activity.toLowerCase().includes('pot making') ? 'custom-potmaking-icon' : '',
-                                            ]"
-                                        ></div>
-                                        <div class="flex-1">
-                                            <p class="text-xs text-slate-600 md:text-sm">{{ item.time }}</p>
-                                            <p class="mt-1 text-xs text-slate-600 md:mt-2 md:text-sm">{{ item.activity }}</p>
                                         </div>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!-- <div
-                                v-else
-                                class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-8"
-                            >
-                                <div class="mb-3">
-                                    <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="1.5"
-                                            d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                                        />
-                                    </svg>
+                                    </div>
                                 </div>
-                                <h3 class="mb-1 text-sm font-medium text-gray-600">No Itinerary Available</h3>
-                                <p class="max-w-xs text-center text-xs text-gray-500">
-                                    Detailed itinerary information will be provided after booking confirmation.
-                                </p>
-                            </div> -->
+                                <div v-else class="flex flex-col gap-10 pl-6">
+                                    <div
+                                        v-for="item in pkg.itinerary_items"
+                                        :key="item.id || `${item.time}-${item.activity}`"
+                                        class="flex gap-6"
+                                    >
+                                        <!-- icon -->
+                                        <div
+                                        class="w-6 bg-sky-500"
+                                        :style="{
+                                            mask: `url(${iconUrl(item.icon)}) no-repeat center / contain`,
+                                            WebkitMask: `url(${iconUrl(item.icon)}) no-repeat center / contain`
+                                        }"
+                                        ></div>
+                                        <!-- <img :src="iconUrl(item.icon)" class="w-8 shrink-0" /> -->
+
+                                        <!-- content -->
+                                        <div class="flex flex-col">
+                                        <p class="font-medium">{{ item.time }}</p>
+                                        <p class="text-sm text-slate-700">{{ item.activity }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            
                         </div>
                         <!-- Accordion -->
                         <div class="my-6 md:my-8">
@@ -637,7 +619,7 @@ const commentEditInput = ref<string>('');
 const isCommenting = ref<boolean>(false);
 const isEditingComment = ref<boolean | number>(false);
 const loadingComments = ref<boolean>(false);
-
+const maxDays = ref<number | null>(null);
 // Share functionality state
 const sharingPackages = ref<Set<number>>(new Set());
 
@@ -751,6 +733,8 @@ const previewImages = computed(() => {
     return [];
 });
 
+const iconUrl = (icon) => `https://admin.visitcamsur.com${icon}`
+
 function navigateToBooking() {
     router.visit(
         route('packages.book', {
@@ -808,6 +792,7 @@ async function fetchPackageDetails(updateCache = true) {
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;
+
         }
         console.log('package details', pkg.value);
         // Pricing tiers will be handled by the watcher
