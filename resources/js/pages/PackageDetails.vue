@@ -291,7 +291,7 @@
                                         >
                                         <!-- icon -->
                                          
-                                        <img :src="iconUrl(item.icon)" class="w-10 shrink-0 fill-[var(--color-skyblue)]" />
+                                        <img :src="iconUrl(item.icon)" class="w-6 shrink-0 fill-[var(--color-skyblue)]" />
 
                                         <!-- content -->
                                         <div class="flex flex-col">
@@ -308,14 +308,14 @@
                                         class="flex gap-6"
                                     >
                                         <!-- icon -->
-                                        <div
+                                        <!-- <div
                                         class="w-6 bg-sky-500"
                                         :style="{
                                             mask: `url(${iconUrl(item.icon)}) no-repeat center / contain`,
                                             WebkitMask: `url(${iconUrl(item.icon)}) no-repeat center / contain`
                                         }"
-                                        ></div>
-                                        <!-- <img :src="iconUrl(item.icon)" class="w-8 shrink-0" /> -->
+                                        ></div> -->
+                                        <img :src="iconUrl(item.icon)" class="w-6 shrink-0" />
 
                                         <!-- content -->
                                         <div class="flex flex-col">
