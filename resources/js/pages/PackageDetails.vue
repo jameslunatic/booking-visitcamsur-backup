@@ -320,7 +320,7 @@
                                             <div class="relative flex flex-col items-center w-6 shrink-0">
                                                 <!-- icon -->
                                                 <img :src="iconUrl(item.icon)" class="w-6 z-10" 
-                                                     style="filter: invert(13%) sepia(90%) saturate(6544%) hue-rotate(242deg) brightness(91%) contrast(110%);"/>
+                                                     style="filter: invert(61%) sepia(54%) saturate(2310%) hue-rotate(167deg) brightness(101%) contrast(100%);"/>
 
                                                 <!-- line (AUTO height) -->
                                                 <div
