@@ -309,28 +309,30 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div v-else class="flex flex-col gap-10 pl-6">
+                                <div v-else class="flex flex-col gap-4 pl-6">
                                     <div
-                                        v-for="item in pkg.itinerary_items"
-                                        :key="item.id || `${item.time}-${item.activity}`"
-                                        class="flex gap-6"
-                                    >
-                                        <!-- icon -->
-                                        <!-- <div
-                                        class="w-6 bg-sky-500"
-                                        :style="{
-                                            mask: `url(${iconUrl(item.icon)}) no-repeat center / contain`,
-                                            WebkitMask: `url(${iconUrl(item.icon)}) no-repeat center / contain`
-                                        }"
-                                        ></div> -->
-                                        <img :src="iconUrl(item.icon)" class="w-6 shrink-0" />
+                                            v-for="(item, index) in pkg.itinerary_items"
+                                            :key="item.id || index"
+                                            class="flex gap-6 pl-6"
+                                            >
+                                            <!-- icon + line -->
+                                            <div class="relative flex flex-col items-center w-6 shrink-0">
+                                                <!-- icon -->
+                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" />
 
-                                        <!-- content -->
-                                        <div class="flex flex-col">
-                                        <p class="font-medium">{{ item.time }}</p>
-                                        <p class="text-sm text-slate-700">{{ item.activity }}</p>
+                                                <!-- line (AUTO height) -->
+                                                <div
+                                                v-if="index < pkg.itinerary_items.filter(i => i.day === day).length - 1"
+                                                class="flex-1 w-px bg-slate-400 py-4"
+                                                ></div>
+                                            </div>
+
+                                            <!-- content -->
+                                            <div class="flex flex-col">
+                                                <p class="font-medium">{{ item.time }}</p>
+                                                <p class="text-sm text-slate-700">{{ item.activity }}</p>
+                                            </div>
                                         </div>
-                                    </div>
                                 </div>
 
                             </div>
