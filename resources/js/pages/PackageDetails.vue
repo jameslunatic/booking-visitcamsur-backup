@@ -287,12 +287,13 @@
                                         <div
                                             v-for="(item, index) in pkg.itinerary_items.filter(i => i.day === day)"
                                             :key="item.id || index"
-                                            class="flex gap-6 pl-6"
+                                            class="flex gap-6"
                                             >
                                             <!-- icon + line -->
                                             <div class="relative flex flex-col items-center w-6 shrink-0">
                                                 <!-- icon -->
-                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" />
+                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" 
+                                                    style="filter: invert(13%) sepia(90%) saturate(6544%) hue-rotate(242deg) brightness(91%) contrast(110%);"/>
 
                                                 <!-- line (AUTO height) -->
                                                 <div
@@ -313,12 +314,13 @@
                                     <div
                                             v-for="(item, index) in pkg.itinerary_items"
                                             :key="item.id || index"
-                                            class="flex gap-6 pl-6"
+                                            class="flex gap-6"
                                             >
                                             <!-- icon + line -->
                                             <div class="relative flex flex-col items-center w-6 shrink-0">
                                                 <!-- icon -->
-                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" />
+                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" 
+                                                     style="filter: invert(13%) sepia(90%) saturate(6544%) hue-rotate(242deg) brightness(91%) contrast(110%);"/>
 
                                                 <!-- line (AUTO height) -->
                                                 <div
