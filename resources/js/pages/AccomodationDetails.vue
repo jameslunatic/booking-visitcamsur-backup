@@ -62,16 +62,17 @@
                     </div>
                 </Card>
                 <!-- Seasonal Title & Description -->
-                <div v-if="pkg.id === 9 || pkg.id === 10">
+                <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
+                <div>
                     <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
                     <p class="mb-1 text-slate-500">{{ pkg.description }}</p>
                 </div>
 
                 <!-- Default Title and Description -->
-                <div v-else>
+                <!-- <div v-else>
                     <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.description }}</h1>
                     <p class="mb-1 text-slate-500">{{ pkg.title }}</p>
-                </div>
+                </div> -->
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
