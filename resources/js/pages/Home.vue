@@ -449,7 +449,7 @@
                             v-for="pkg in accomodation"
                             :key="pkg.id"
                             :href="route('accommodations.show', pkg.id)"
-                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-64 md:w-64"
+                            class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-81 md:w-81"
                         >
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                 <img
@@ -495,30 +495,101 @@
                                 <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
                                     <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
                                 </div>
-                                <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <div class="flex gap-2 text-xs mb-1">
+                                        <span>{{ pkg.description }}</span>
+                                    </div>
+                                    <div class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
+                                        <span class="pl-1">
+                                            <svg width="12" height="14" viewBox="0 0 148 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_663_331)">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M118 150H30C22.0435 150 14.4129 146.839 8.78679 141.213C3.1607 135.587 0 127.956 0 120V44C0 36.0435 3.1607 28.4129 8.78679 22.7868C14.4129 17.1607 22.0435 14 30 14H36V5.5C36 4.04131 36.5795 2.64237 37.6109 1.61092C38.6424 0.579466 40.0413 0 41.5 0C42.9587 0 44.3576 0.579466 45.3891 1.61092C46.4205 2.64237 47 4.04131 47 5.5V14H103V5.5C103 4.04131 103.579 2.64237 104.611 1.61092C105.642 0.579466 107.041 0 108.5 0C109.959 0 111.358 0.579466 112.389 1.61092C113.421 2.64237 114 4.04131 114 5.5V14H118C125.956 14 133.587 17.1607 139.213 22.7868C144.839 28.4129 148 36.0435 148 44V120C148 127.956 144.839 135.587 139.213 141.213C133.587 146.839 125.956 150 118 150ZM137 47C137 44.1109 136.431 41.2501 135.325 38.581C134.22 35.9118 132.599 33.4865 130.556 31.4436C128.513 29.4008 126.088 27.7803 123.419 26.6747C120.75 25.569 117.889 25 115 25H114V35.5C114 36.9587 113.421 38.3576 112.389 39.3891C111.358 40.4205 109.959 41 108.5 41C107.041 41 105.642 40.4205 104.611 39.3891C103.579 38.3576 103 36.9587 103 35.5V25H47V35.5C47 36.9587 46.4205 38.3576 45.3891 39.3891C44.3576 40.4205 42.9587 41 41.5 41C40.0413 41 38.6424 40.4205 37.6109 39.3891C36.5795 38.3576 36 36.9587 36 35.5V25H33C27.1652 25 21.5695 27.3178 17.4436 31.4436C13.3178 35.5695 11 41.1652 11 47V50H137V47ZM137 61H11V117C11 122.835 13.3178 128.431 17.4436 132.556C21.5695 136.682 27.1652 139 33 139H115C117.889 139 120.75 138.431 123.419 137.325C126.088 136.22 128.513 134.599 130.556 132.556C132.599 130.513 134.22 128.088 135.325 125.419C136.431 122.75 137 119.889 137 117V61ZM113.5 119H99.5C98.0413 119 96.6423 118.421 95.6109 117.389C94.5795 116.358 94 114.959 94 113.5C94 112.041 94.5795 110.642 95.6109 109.611C96.6423 108.579 98.0413 108 99.5 108H113.5C114.959 108 116.358 108.579 117.389 109.611C118.421 110.642 119 112.041 119 113.5C119 114.959 118.421 116.358 117.389 117.389C116.358 118.421 114.959 119 113.5 119ZM113.5 89H99.5C98.0413 89 96.6423 88.4205 95.6109 87.3891C94.5795 86.3576 94 84.9587 94 83.5C94 82.0413 94.5795 80.6424 95.6109 79.6109C96.6423 78.5795 98.0413 78 99.5 78H113.5C114.959 78 116.358 78.5795 117.389 79.6109C118.421 80.6424 119 82.0413 119 83.5C119 84.9587 118.421 86.3576 117.389 87.3891C116.358 88.4205 114.959 89 113.5 89ZM80.5 119H66.5C65.0413 119 63.6424 118.421 62.6109 117.389C61.5795 116.358 61 114.959 61 113.5C61 112.041 61.5795 110.642 62.6109 109.611C63.6424 108.579 65.0413 108 66.5 108H80.5C81.9587 108 83.3577 108.579 84.3891 109.611C85.4205 110.642 86 112.041 86 113.5C86 114.959 85.4205 116.358 84.3891 117.389C83.3577 118.421 81.9587 119 80.5 119ZM80.5 89H66.5C65.0413 89 63.6424 88.4205 62.6109 87.3891C61.5795 86.3576 61 84.9587 61 83.5C61 82.0413 61.5795 80.6424 62.6109 79.6109C63.6424 78.5795 65.0413 78 66.5 78H80.5C81.9587 78 83.3577 78.5795 84.3891 79.6109C85.4205 80.6424 86 82.0413 86 83.5C86 84.9587 85.4205 86.3576 84.3891 87.3891C83.3577 88.4205 81.9587 89 80.5 89ZM47.5 119H33.5C32.0413 119 30.6424 118.421 29.6109 117.389C28.5795 116.358 28 114.959 28 113.5C28 112.041 28.5795 110.642 29.6109 109.611C30.6424 108.579 32.0413 108 33.5 108H47.5C48.9587 108 50.3576 108.579 51.3891 109.611C52.4205 110.642 53 112.041 53 113.5C53 114.959 52.4205 116.358 51.3891 117.389C50.3576 118.421 48.9587 119 47.5 119ZM47.5 89H33.5C32.0413 89 30.6424 88.4205 29.6109 87.3891C28.5795 86.3576 28 84.9587 28 83.5C28 82.0413 28.5795 80.6424 29.6109 79.6109C30.6424 78.5795 32.0413 78 33.5 78H47.5C48.9587 78 50.3576 78.5795 51.3891 79.6109C52.4205 80.6424 53 82.0413 53 83.5C53 84.9587 52.4205 86.3576 51.3891 87.3891C50.3576 88.4205 48.9587 89 47.5 89Z" fill="grey"/>
+                                            </g>
+                                            <defs>
+                                            <clipPath id="clip0_663_331">
+                                            <rect width="148" height="150" fill="white"/>
+                                            </clipPath>
+                                            </defs>
+                                            </svg>
+                                        </span>
+                                        <span>{{ pkg.duration_text }}</span>
+                                    </div>
+                                    <div class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
+                                        <span class="pl-1">
+                                            <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_663_38)">
+                                            <path d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                            <clipPath id="clip0_663_38">
+                                            <rect width="34.906" height="32.69" fill="black"/>
+                                            </clipPath>
+                                            </defs>
+                                            </svg>
+                                        </span>
+                                        <span>Good for {{ pkg.number_of_pax }} Pax</span>
+                                    </div>
+                                    <div v-if="pkg.recommended_start_date !== null && pkg.recommended_end_date !== null" class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
+                                        <span class="pl-1">
+                                            <svg width="12" height="14" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M20.2424 1.72417C20.488 1.20172 20.8773 0.759966 21.3647 0.450538C21.852 0.141111 22.4175 -0.0231934 22.9948 -0.0231934C23.5722 -0.0231934 24.1376 0.141111 24.625 0.450538C25.1124 0.759966 25.5016 1.20172 25.7472 1.72417L31.0209 12.9488L43.3275 14.4953C43.9005 14.5672 44.4411 14.8008 44.8862 15.1687C45.3312 15.5366 45.6623 16.0235 45.8408 16.5726C46.0192 17.1217 46.0377 17.7103 45.8939 18.2695C45.7502 18.8287 45.4503 19.3354 45.0292 19.7305L35.9828 28.2151L38.3139 40.3962C38.4225 40.9633 38.3674 41.5496 38.155 42.0865C37.9426 42.6235 37.5817 43.0889 37.1145 43.4282C36.6473 43.7676 36.0931 43.967 35.5168 44.0031C34.9405 44.0392 34.3658 43.9104 33.86 43.6319L22.9948 37.6501L12.1297 43.6319C11.6238 43.9104 11.0492 44.0392 10.4729 44.0031C9.89652 43.967 9.34234 43.7676 8.87516 43.4282C8.40798 43.0889 8.04704 42.6235 7.83463 42.0865C7.62222 41.5496 7.56716 40.9633 7.67573 40.3962L10.0068 28.2151L0.960467 19.7305C0.539352 19.3354 0.239435 18.8287 0.0957214 18.2695C-0.0479921 17.7103 -0.0295724 17.1217 0.148904 16.5726C0.32738 16.0235 0.65845 15.5366 1.10349 15.1687C1.54854 14.8008 2.0892 14.5672 2.66212 14.4953L14.9688 12.9488L20.2424 1.72417Z" stroke-width="4" stroke="gray"/>
+                                            <defs>
+                                            <!-- <linearGradient id="paint0_linear_663_84" x1="44.9957" y1="43.9999" x2="0.997269" y2="-0.00344669" gradientUnits="userSpaceOnUse"> -->
+                                            <!-- <stop stop-color="#FB9928"/>
+                                            <stop offset="0.628" stop-color="#FFD800"/>
+                                            <stop offset="1" stop-color="#FFD800"/> -->
+                                            <!-- </linearGradient> -->
+                                            </defs>
+                                            </svg>
+                                        </span>
+
+                                        <span>{{ 
+                                            new Date(pkg.recommended_start_date).toLocaleDateString('en-US', {
+                                            year: 'numeric',
+                                            month: 'short',
+                                            day: '2-digit'
+                                            })  
+                                        }} - 
+                                        {{ 
+                                            new Date(pkg.recommended_end_date).toLocaleDateString('en-US', {
+                                            year: 'numeric',
+                                            month: 'short',
+                                            day: '2-digit'
+                                            }) 
+                                        }}</span>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                                 <div class="mb-3 flex items-center gap-2 text-xs">
                                     <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
-                                </div>
+                                </div> -->
                                 <div class="mt-auto flex items-center justify-between">
                                     <div v-if="pkg.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="flex flex-col leading-tight">
                                         <div>
-                                            <span class="text-base font-extrabold  md:text-lg">$ {{
+                                            <span class="text-base text-skyblue font-extrabold  md:text-lg">$ {{
                                             ((pkg.amount_per_pax_usd).toLocaleString())
                                             }}</span>
-                                            <span>/night</span>
+                                        </div>
+                                        <div class="text-xs font-normal text-gray-500">
+                                            /per night
                                         </div>
                                         
-                                        
-                                        <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
+                                        <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <div>
-                                            <span class="text-base font-extrabold  md:text-lg">₱ {{
+                                            <span class="text-base text-skyblue font-extrabold  md:text-lg">₱ {{
                                             (pkg.amount_per_pax)
                                             }}</span>
-                                            <span>/person</span>
+                                            
                                         </div>
-                                        <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span>
+                                        <div class="text-xs font-normal text-gray-500">
+                                            /per night
+                                        </div>
+                                        <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                     </div>
                                     <template v-if="getFirstPromoTag(pkg)">
                                         <div
