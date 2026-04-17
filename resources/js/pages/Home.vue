@@ -445,10 +445,9 @@
                     </template>
                     <template v-else>
                         
-                        <Link
+                        <div
                             v-for="pkg in accomodation"
                             :key="pkg.id"
-                            :href="route('accommodations.show', pkg.id)"
                             class="relative flex min-h-[16rem] md:min-h-[20rem] flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg snap-start shrink-0 w-81 md:w-81"
                         >
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
@@ -490,8 +489,9 @@
                                 </template>
                             </div>
                             <div class="flex flex-1 flex-col p-3 md:p-4">
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
-
+                                <Link :href="route('accommodations.show', pkg.id)" class="hover:underline">
+                                    <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title || pkg.name }}</div>
+                                </Link>
                                 <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
                                     <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
                                 </div>
@@ -566,30 +566,48 @@
                                 <div class="mb-3 flex items-center gap-2 text-xs">
                                     <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                                 </div> -->
-                                <div class="mt-auto flex items-center justify-between">
-                                    <div v-if="pkg.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="flex flex-col leading-tight">
-                                        <div>
-                                            <span class="text-base text-skyblue font-extrabold  md:text-lg">$ {{
-                                            ((pkg.amount_per_pax_usd).toLocaleString())
-                                            }}</span>
+                                <div class="mt-auto flex items-center">
+                                    <div class="flex flex-wrap items-center">
+                                        <div v-if="pkg.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="flex flex-col leading-tight justify-start">
+                                            <div>
+                                                <span class="text-base text-skyblue font-extrabold  md:text-lg">$ {{
+                                                ((pkg.amount_per_pax_usd).toLocaleString())
+                                                }}</span>
+                                            </div>
+                                            <div class="text-xs font-normal text-gray-400">
+                                                /per night
+                                            </div>
+                                            
+                                            <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                         </div>
-                                        <div class="text-xs font-normal text-gray-500">
-                                            /per night
+                                        <div v-else class="flex flex-col leading-tight">
+                                            <div>
+                                                <span class="text-base text-skyblue font-extrabold  md:text-lg">₱ {{
+                                                (pkg.amount_per_pax)
+                                                }}</span>
+                                                
+                                            </div>
+                                            <div class="text-xs font-normal text-gray-400">
+                                                per night
+                                            </div>
+                                            <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                         </div>
-                                        
-                                        <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                     </div>
-                                    <div v-else class="flex flex-col leading-tight">
-                                        <div>
-                                            <span class="text-base text-skyblue font-extrabold  md:text-lg">₱ {{
-                                            (pkg.amount_per_pax)
-                                            }}</span>
+                                    <div class="flex flex-wrap items-center justify-end ml-auto">
+                                        <button 
+                                            @click.stop.prevent="addToTripCart(pkg)"
+                                            :disabled="isInCart"
+                                            class="border-gray-300 hover:bg-slate-50 border-2 rounded-xl p-2 text-xs text-gray-500 transition disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400">
+                                            <svg width="20" height="20" viewBox="0 0 145 131" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M144.33 30.792L131.842 83.975C131.677 84.6785 131.375 85.3425 130.954 85.9293C130.532 86.5161 129.999 87.0141 129.385 87.3948C128.771 87.7756 128.088 88.0316 127.375 88.1483C126.662 88.265 125.933 88.2401 125.23 88.075C125.115 88.048 125.014 87.996 124.903 87.962C124.768 87.972 124.638 88.003 124.503 88.003H42.503C41.8822 87.9965 41.2671 87.8842 40.684 87.671C39.4187 87.6899 38.1856 87.2719 37.1927 86.4875C36.1997 85.7031 35.5076 84.6003 35.233 83.365L19.131 11H5.5C4.04131 11 2.64237 10.4205 1.61092 9.38908C0.579466 8.35763 0 6.95869 0 5.5C0 4.04131 0.579466 2.64237 1.61092 1.61092C2.64237 0.579466 4.04131 0 5.5 0H22.5C23.9267 0.123663 25.2914 0.639655 26.443 1.49088C27.5946 2.3421 28.4882 3.49535 29.025 4.823L33.292 24H138.5C138.661 24 138.812 24.034 138.969 24.047C139.8 24.0377 140.623 24.2186 141.373 24.5757C142.124 24.9328 142.783 25.4567 143.3 26.1075C143.817 26.7582 144.179 27.5186 144.358 28.3305C144.536 29.1424 144.527 29.9843 144.33 30.792ZM35.739 35L45.084 77H122.184L132.047 35H35.747H35.739ZM49 95C52.5601 95 56.0402 96.0557 59.0003 98.0335C61.9603 100.011 64.2675 102.823 65.6298 106.112C66.9922 109.401 67.3487 113.02 66.6541 116.512C65.9596 120.003 64.2453 123.211 61.7279 125.728C59.2106 128.245 56.0033 129.96 52.5116 130.654C49.02 131.349 45.4008 130.992 42.1117 129.63C38.8226 128.267 36.0114 125.96 34.0336 123C32.0557 120.04 31 116.56 31 113C31 108.226 32.8964 103.648 36.2721 100.272C39.6477 96.8964 44.2261 95 49 95ZM49 120.02C50.3884 120.02 51.7457 119.608 52.9001 118.837C54.0545 118.066 54.9543 116.969 55.4856 115.686C56.017 114.404 56.156 112.992 55.8851 111.63C55.6143 110.269 54.9456 109.018 53.9639 108.036C52.9821 107.054 51.7313 106.386 50.3695 106.115C49.0078 105.844 47.5963 105.983 46.3136 106.514C45.0308 107.046 43.9345 107.945 43.1631 109.1C42.3917 110.254 41.98 111.612 41.98 113C41.98 114.862 42.7196 116.647 44.0361 117.964C45.3526 119.28 47.1382 120.02 49 120.02ZM114 95C117.56 95 121.04 96.0557 124 98.0335C126.96 100.011 129.267 102.823 130.63 106.112C131.992 109.401 132.349 113.02 131.654 116.512C130.96 120.003 129.245 123.211 126.728 125.728C124.211 128.245 121.003 129.96 117.512 130.654C114.02 131.349 110.401 130.992 107.112 129.63C103.823 128.267 101.011 125.96 99.0336 123C97.0557 120.04 96 116.56 96 113C96 108.226 97.8964 103.648 101.272 100.272C104.648 96.8964 109.226 95 114 95ZM114 120.02C115.388 120.02 116.746 119.608 117.9 118.837C119.055 118.066 119.954 116.969 120.486 115.686C121.017 114.404 121.156 112.992 120.885 111.63C120.614 110.269 119.946 109.018 118.964 108.036C117.982 107.054 116.731 106.386 115.37 106.115C114.008 105.844 112.596 105.983 111.314 106.514C110.031 107.046 108.934 107.945 108.163 109.1C107.392 110.254 106.98 111.612 106.98 113C106.98 114.862 107.72 116.647 109.036 117.964C110.353 119.28 112.138 120.02 114 120.02Z" fill="gray" stroke-width="3"/>
+                                            </svg>
+                                        </button>
+                                        <div class="">
                                             
                                         </div>
-                                        <div class="text-xs font-normal text-gray-500">
-                                            /per night
-                                        </div>
-                                        <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
+                                        <button @click.stop.prevent="router.visit(`${route('packages.book', pkg.id)}?type=accommodation`)" class="items-center px-6 py-2 bg-skyblue hover:bg-[var(--color-skyblue-dark)]/90 font-semibold rounded-xl text-md text-white ml-2">
+                                            <span>Book Now</span> 
+                                        </button>
                                     </div>
                                     <template v-if="getFirstPromoTag(pkg)">
                                         <div
@@ -633,7 +651,7 @@
                                     </template>
                                 </div>
                             </div>
-                        </Link>
+                        </div>
                     </template>
                 </div>
                 <Link :href="route('accommodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
@@ -742,10 +760,12 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import { Head, Link, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage, router } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { onMounted, onUnmounted, ref, watch, computed } from 'vue';
+import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
 
 const packages = ref<any[]>([]);
 const accomodation = ref<any[]>([]);
@@ -863,6 +883,49 @@ function handleSearchKeydown(e: KeyboardEvent) {
     } else if (e.key === 'Escape') {
         selectedSuggestionIndex.value = -1;
     }
+}
+
+const pkg = ref<any | null>();
+const { addToCart, getCartItems } = useCart();
+const isInCart = computed(() => {
+    if (!pkg.value) return false;
+    return !!getCartItems.value.find((item) => item.id === String(pkg.value.id) && item.type === 'accommodation');
+});
+const { showSuccess } = useToast();
+
+function addToTripCart(item: any) {
+    // Resolve image
+    const image = (item?.images?.[0]?.url || item?.images?.[0]) ?? '/images/logo_blue.png';
+
+    // Resolve price per person and pax similar to tour packages page
+    const pricePerPerson = Number(item?.amount_per_pax ?? item?.price_per_person ?? item?.total_amount ?? 0);
+    const pax = Number(item?.number_of_pax ?? 1) || 1;
+
+    // Booking must be made at least 1 day in advance → use day after tomorrow
+    const dayAfterTomorrow = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    const cartItem = {
+        id: String(item.id),
+        title: item.title || item.description || 'Accommodation Package',
+        image,
+        price: pricePerPerson,
+        pax,
+        // date: new Date().toISOString().slice(0, 10), // today
+        date: dayAfterTomorrow,
+        adult: pax,
+        child: 0,
+        senior: 0,
+        type: 'accommodation' as const,
+    };
+
+    addToCart(cartItem);
+    showSuccess(`"${cartItem.title}" added to your trip cart!`, 'Added to Cart');
+}
+
+function bookNow(accommodation: any) {
+    if (!accommodation) return;
+    // Navigate to booking page similar to tour packages
+    router.visit(`/accommodations/${accommodation.id}/book`);
 }
 
 const demoPackages = [
