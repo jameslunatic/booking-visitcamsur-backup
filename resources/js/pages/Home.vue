@@ -575,7 +575,7 @@
                                                 }}</span>
                                             </div>
                                             <div class="text-xs font-normal text-gray-400">
-                                                /per night
+                                                per night
                                             </div>
                                             
                                             <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
