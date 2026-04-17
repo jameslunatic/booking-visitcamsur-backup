@@ -196,7 +196,7 @@ function addToTripCart(item: any) {
                         </div>
 
                         <!-- Price Section -->
-                        <div v-if="item.id === 9 || item.id === 10" class="inline-flex gap-1 px-5">
+                        <div v-if="item.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="inline-flex gap-1 px-5">
                             <p class="font-semibold text-[#2eb9f2]">${{ (item.amount_per_pax_usd).toLocaleString() }}</p>
                             per night
                         </div>

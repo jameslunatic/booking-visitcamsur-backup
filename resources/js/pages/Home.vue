@@ -500,7 +500,7 @@
                                     <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                                 </div>
                                 <div class="mt-auto flex items-center justify-between">
-                                    <div v-if="pkg.id === 9 || pkg.id === 10" class="flex flex-col leading-tight">
+                                    <div v-if="pkg.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="flex flex-col leading-tight">
                                         <div>
                                             <span class="text-base font-extrabold  md:text-lg">$ {{
                                             ((pkg.amount_per_pax_usd).toLocaleString())
