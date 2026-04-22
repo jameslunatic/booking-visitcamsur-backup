@@ -22,7 +22,13 @@
                         >
                             <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
                                 <div class="w-full relative h-80 md:h-200 flex flex-col items-center justify-between bg-gray-900 p-6">
-                                    <div class="absolute right-0 top-0 flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1 mr-2 mt-2">
+                                    <img
+                                        :src="getPackageImage(item)"
+                                        :alt="`Banner ${index + 1}`"
+                                        class="absolute inset-0 w-full h-full object-cover"
+                                        @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
+                                    />
+                                    <div class="absolute right-6 top-3 flex gap-2 text-md text-gray-400 rounded-full bg-gray-100 px-6 py-2 mb-1 mr-2 mt-2">
                                             <span class="pl-1">
                                                 <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <g clip-path="url(#clip0_663_38)">
@@ -38,30 +44,27 @@
                                                 </defs>
                                                 </svg>
                                             </span>
-                                            <span>Good for {{ item.number_of_pax }} Pax</span>
+                                            <span>Upcoming Event</span>
                                         </div>
-                                    <img
-                                        :src="getPackageImage(item)"
-                                        :alt="`Banner ${index + 1}`"
-                                        class="absolute inset-0 w-full h-full object-cover"
-                                        @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
-                                    />
                                     <div class="absolute inset-0 bg-black/30"></div>
-                                    <div class="relative z-10 flex flex-col w-full gap-4 text-white">
+                                    <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
-                                            <h2 class="text-2xl md:text-3xl font-bold">{{ item.title || item.name }}</h2>
-                                            <p class="text-sm md:text-base flex items-center gap-2">
+                                            <h2 class="text-2xl md:text-3xl font-bold">{{ item.slug || item.name }}</h2>
+                                            <div class="text-sm md:text-base w-300 flex flex-row items-center gap-2">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
                                                     <circle cx="12" cy="10" r="3"/>
                                                 </svg>
-                                                {{ item.location || item.address || item.destination_name || '' }}
-                                            </p>
+                                                <p>
+                                                    <span>{{ item.location || item.address || item.destination_name || 'Location' }}</span>
+                                                </p>
+                                            </div>
+                                            
                                             <p class="text-xs md:text-sm line-clamp-2">{{ item.description || item.summary || '' }}</p>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <div class="flex flex-col">
-                                                <span class="text-lg md:text-2xl font-bold">₱ {{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                                <span class="text-lg md:text-2xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                                 <span class="text-xs md:text-sm text-gray-300">per person</span>
                                             </div>
                                             <!-- <div class="flex flex-col items-center gap-2">
@@ -223,12 +226,12 @@
                                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
                                                     <circle cx="12" cy="10" r="3"/>
                                                 </svg>
-                                                {{ item.location || item.address || item.destination_name || '' }}
+                                                {{ item.location || item.address || item.destination_name || 'Location' }}
                                             </p>
-                                            <p class="text-xs line-clamp-2">{{ item.description || item.summary || '' }}</p>
+                                            <p class="text-xs line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p>
                                         </div>
                                         <div class="flex items-center justify-between pt-2">
-                                            <span class="text-lg md:text-xl font-bold">₱ {{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                            <span class="text-lg md:text-xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                             <!-- <button 
                                                 @click.stop.prevent="bookNow(item)"
                                                 class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors"
