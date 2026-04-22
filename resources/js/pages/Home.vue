@@ -229,12 +229,12 @@
                                         </div>
                                         <div class="flex items-center justify-between pt-2">
                                             <span class="text-lg md:text-xl font-bold">₱ {{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
-                                            <button 
+                                            <!-- <button 
                                                 @click.stop.prevent="bookNow(item)"
                                                 class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors"
                                             >
                                                 BOOK NOW
-                                            </button>
+                                            </button> -->
                                         </div>
                                     </div>
                                 </div>
