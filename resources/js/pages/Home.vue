@@ -8,55 +8,74 @@
             <div v-if="introBanner" class="fixed inset-0 top-0 left-0 z-50 bg-black/50 flex items-center justify-center backdrop-blur-sm">
             <div class="relative w-full h-screen flex items-center justify-center">
                 <div class="w-full max-w-6xl h-auto">
-                    <Swiper
-                        v-if="banners.length > 0"
-                        :modules="[Autoplay, Navigation, Pagination]"
-                        :slides-per-view="1"
-                        :loop="true"
-                        :pagination="{ clickable: true }"
-                        :autoplay="{ delay: 500000, disableOnInteraction: false }"
-                        :navigation="true"
-                        class="w-full h-auto rounded-lg overflow-hidden"
-                    >
-                        <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
-                            <div class="w-full relative h-80 md:h-200 flex items-center justify-center bg-gray-900">
-                                 <div class="absolute right-0 flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
-                                        <span class="pl-1">
-                                            <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <g clip-path="url(#clip0_663_38)">
-                                            <path d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            <path d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            <path d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            <path d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            </g>
-                                            <defs>
-                                            <clipPath id="clip0_663_38">
-                                            <rect width="34.906" height="32.69" fill="black"/>
-                                            </clipPath>
-                                            </defs>
-                                            </svg>
-                                        </span>
-                                        <span>Good for {{ item.number_of_pax }} Pax</span>
+                    <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
+                        <Link :href="route('upcoming-events')">
+                        <Swiper
+                            v-if="upcomingWithCart.length > 0"
+                            :modules="[Autoplay, Navigation, Pagination]"
+                            :slides-per-view="1"
+                            :loop="true"
+                            :pagination="{ clickable: true }"
+                            :autoplay="{ delay: 500000, disableOnInteraction: false }"
+                            :navigation="true"
+                            class="w-full h-auto rounded-lg overflow-hidden"
+                        >
+                            <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
+                                <div class="w-full relative h-80 md:h-200 flex flex-col items-center justify-between bg-gray-900 p-6">
+                                    <div class="absolute right-0 top-0 flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1 mr-2 mt-2">
+                                            <span class="pl-1">
+                                                <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_663_38)">
+                                                <path d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                                <path d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                                <path d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                                <path d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                                </g>
+                                                <defs>
+                                                <clipPath id="clip0_663_38">
+                                                <rect width="34.906" height="32.69" fill="black"/>
+                                                </clipPath>
+                                                </defs>
+                                                </svg>
+                                            </span>
+                                            <span>Good for {{ item.number_of_pax }} Pax</span>
+                                        </div>
+                                    <img
+                                        :src="getPackageImage(item)"
+                                        :alt="`Banner ${index + 1}`"
+                                        class="absolute inset-0 w-full h-full object-cover"
+                                        @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
+                                    />
+                                    <div class="absolute inset-0 bg-black/30"></div>
+                                    <div class="relative z-10 flex flex-col w-full gap-4 text-white">
+                                        <div class="flex flex-col gap-2">
+                                            <h2 class="text-2xl md:text-3xl font-bold">{{ item.title || item.name }}</h2>
+                                            <p class="text-sm md:text-base flex items-center gap-2">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+                                                    <circle cx="12" cy="10" r="3"/>
+                                                </svg>
+                                                {{ item.location || item.address || item.destination_name || '' }}
+                                            </p>
+                                            <p class="text-xs md:text-sm line-clamp-2">{{ item.description || item.summary || '' }}</p>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex flex-col">
+                                                <span class="text-lg md:text-2xl font-bold">₱ {{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                                <span class="text-xs md:text-sm text-gray-300">per person</span>
+                                            </div>
+                                            <!-- <div class="flex flex-col items-center gap-2">
+                                                <p class="text-2xl font-bold">BOOK NOW</p>
+                                                <div id="countdown"></div>
+                                            </div> -->
+                                        </div>
                                     </div>
-                                <img
-                                    :src="item.featured_image.url || '/images/banners/ad1.png'"
-                                    :alt="`Banner ${index + 1}`"
-                                    class="w-full h-full object-cover"
-                                    @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
-                                />
-                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center ">
-                                    <p class="text-white text-lg md:text-2xl font-semibold ">Discover the Ultimate CamSur Experience</p>
                                 </div>
-                                <div class="absolute inset-0 flex items-end justify-center my-20">
-                                    <div class="flex flex-col text-white text-lg  font-semibold items-center gap-4">
-                                        <p class="text-3xl">BOOK NOW</p>
-                                        <div id="countdown"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                        </SwiperSlide>
-                    </Swiper>
+                                
+                            </SwiperSlide>
+                        </Swiper>
+                        </Link>
+                    </div>
                 </div>
                 <button 
                     @click="introBanner = false" 
@@ -176,40 +195,56 @@
                     Upcoming Events
                 </div>
                 <div class="relative w-full h-100 rounded-xl overflow-hidden">
-                    <Link :href="route('upcoming-events')">
-                    <Swiper
-                        v-if="banners.length > 0"
-                        :modules="[Autoplay, Navigation, Pagination]"
-                        :slides-per-view="1"
-                        :loop="true"
-                        :pagination="{ clickable: true }"
-                        :autoplay="{ delay: 500000, disableOnInteraction: false }"
-                        :navigation="true"
-                        class="w-full h-auto rounded-lg overflow-hidden"
-                    >
-                        <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
-                            <div class="w-full relative h-100 flex items-center justify-center bg-gray-900">
-                                <img
-                                    :src="item.featured_image.url || '/images/banners/ad1.png'"
-                                    :alt="`Banner ${index + 1}`"
-                                    class="w-full h-full object-cover"
-                                    @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
-                                />
-                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center ">
-                                    <p class="text-white text-lg md:text-2xl font-semibold ">Discover the Ultimate CamSur Experience</p>
-                                </div>
-                                <div class="absolute inset-0 flex items-end justify-center my-20">
-                                    <div class="flex flex-col text-white text-lg  font-semibold items-center gap-4">
-                                        <p class="text-3xl">BOOK NOW</p>
-                                        <!-- <p class="text-white text-lg md:text-6xl font-semibold">00:00:00</p> -->
-                                         <!-- <p class="text-white text-lg md:text-6xl font-semibold">{{ countdownTimers[item.id] || "00:00:00" }}</p> -->
+                    <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
+                        <Link :href="route('upcoming-events')">
+                        <Swiper
+                            :modules="[Autoplay, Navigation, Pagination]"
+                            :slides-per-view="1"
+                            :loop="true"
+                            :pagination="{ clickable: true }"
+                            :autoplay="{ delay: 500000, disableOnInteraction: false }"
+                            :navigation="true"
+                            class="w-full h-auto rounded-lg overflow-hidden"
+                        >
+                            <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
+                                <div class="w-full relative h-100 flex flex-col items-center justify-between bg-gray-900 p-6">
+                                    <img
+                                        :src="getPackageImage(item)"
+                                        :alt="`Banner ${index + 1}`"
+                                        class="absolute inset-0 w-full h-full object-cover"
+                                        @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
+                                    />
+                                    <div class="absolute inset-0 bg-black/30"></div>
+                                    <div class="relative z-10 flex flex-col w-full gap-4 text-white">
+                                        <div class="flex flex-col gap-2">
+                                            <h3 class="text-xl md:text-2xl font-bold">{{ item.title || item.name }}</h3>
+                                            <p class="text-sm flex items-center gap-2">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+                                                    <circle cx="12" cy="10" r="3"/>
+                                                </svg>
+                                                {{ item.location || item.address || item.destination_name || '' }}
+                                            </p>
+                                            <p class="text-xs line-clamp-2">{{ item.description || item.summary || '' }}</p>
+                                        </div>
+                                        <div class="flex items-center justify-between pt-2">
+                                            <span class="text-lg md:text-xl font-bold">₱ {{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                            <button 
+                                                @click.stop.prevent="bookNow(item)"
+                                                class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors"
+                                            >
+                                                BOOK NOW
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            
-                        </SwiperSlide>
-                    </Swiper>
-                    </Link>
+                            </SwiperSlide>
+                        </Swiper>
+                        </Link>
+                    </div>
+                    <div>
+                        <p class="text-center text-gray-500 py-20">No upcoming events at the moment. Please check back later.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1144,17 +1179,6 @@ function bookNow(item: any) {
         router.visit(`/accommodations/${item.id}/book`);
     }
 }
-
-const getUpcomingEvents = async () => {
-    try {
-        const response = await axios.get(`${API_BASE}/accommodation-packages?seasonal_tags=CWC-WakeFest`);
-        console.log('Upcoming events response:', response.data);
-        return response.data;
-    } catch (err) {
-        console.error('Error fetching upcoming events:', err);
-        return [];
-    }
-};
 
 const demoPackages = [
     {
