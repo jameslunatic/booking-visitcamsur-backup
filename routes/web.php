@@ -2,14 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
 $pages = [
-        // 'tour-package' => 'TourPackages',
-        'cwc' => 'CWC',
-        'pili-grove' => 'PiliGrove',
-        'villa-del-rey' => 'VillaDelRey',
-        'camsur-pickleball' => 'PickleBall',
-        'gota' => 'Gota',
-    ];
+    // 'tour-package' => 'TourPackages',
+    'cwc' => 'CWC',
+    'pili-grove' => 'PiliGrove',
+    'villa-del-rey' => 'VillaDelRey',
+    'camsur-pickleball' => 'PickleBall',
+    'gota' => 'Gota',
+];
 
 Route::get('/', function () {
     return Inertia::render('Home');
@@ -53,8 +54,12 @@ Route::get('/accommodations', function () {
 })->name('accommodations');
 
 Route::get('/winter-packages', function () {
-    return Inertia::render('WinterPackages');
+    return Inertia::render('AccomodationPackagesWinter');
 })->name('winter-packages');
+
+Route::get('/upcoming-events-packages', function () {
+    return Inertia::render('AccomodationPackagesUpcomingEvents');
+})->name('upcoming-events');
 
 Route::get('/accommodations/{id}', function ($id) {
     $fallback = request()->input('fallback');
@@ -70,7 +75,7 @@ Route::get('/destinations/{id}', function ($id) {
 //     return Inertia::render('ExperienceDetails', ['id' => $id, 'fallback' => $fallback]);
 // })->name('experiences.show');
 
-Route::get('/experiences/{id}/articles/{articleID}', function ($id, $articleID){
+Route::get('/experiences/{id}/articles/{articleID}', function ($id, $articleID) {
     return Inertia::render('ExperienceDetails', ['id' => $id, 'articleID' => $articleID]);
 })->name('experiences.show');
 
@@ -100,8 +105,8 @@ Route::get('/reviews', function () {
     return Inertia::render('Reviews');
 })->name('reviews');
 
-require __DIR__.'/settings.php';
-require __DIR__.'/auth.php';
+require __DIR__ . '/settings.php';
+require __DIR__ . '/auth.php';
 
 Route::get('profile', function () {
     return Inertia::render('UserProfile');
@@ -170,4 +175,3 @@ Route::get('/cwc/zeach-bar/{id}', function ($id) {
 // Route::get('/cwc', function () {
 //     return Inertia::render('CWC');
 // })->name('cwc');
-

@@ -134,7 +134,7 @@ onMounted(async () => {
                         <!-- Top Text -->
                         <div class="space-y-6">
                             <p class="flex flex-col text-white font-medium text-3xl md:text-4xl xl:text-5xl text-left mt-10">
-                                <span>Your home of</span>
+                                <span>Your home for</span>
                                 <span>rest and adventure.</span>
                             </p>
 
@@ -146,12 +146,12 @@ onMounted(async () => {
 
                         <!-- Button -->
                         
-                        <Link
+                        <!-- <Link
                             href="/accommodations"
                             class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 hover:from-blue-700 hover:via-blue-400 hover:to-blue-700 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0 cursor-pointer inline-flex items-center justify-center"
                         >
                             Book Now!
-                        </Link>
+                        </Link> -->
                     </div>
                 </div>
 
@@ -222,7 +222,8 @@ onMounted(async () => {
                                 style="background-image: url('/images/Villas/villas/v2.png');"
                             ></div>
                         </div>
-
+                        
+                        
                     </div>
 
                     <!-- Cabins -->

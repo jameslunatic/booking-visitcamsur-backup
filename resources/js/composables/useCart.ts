@@ -1,5 +1,22 @@
 import { computed, ref, watch } from 'vue';
 
+export interface SeasonalTag {
+    id: number;
+    name: string;
+    slug: string;
+    description: string;
+    color: string;
+    type: string;
+    is_active: boolean;
+    created_at: string;
+    updated_at: string;
+    pivot: {
+        taggable_type: string;
+        taggable_id: number;
+        tag_id: number;
+    };
+}
+
 export interface CartItem {
     id: string;
     title: string;
@@ -12,7 +29,8 @@ export interface CartItem {
     senior?: number;
     quantity: number;
     type: 'tour_package' | 'accommodation' | 'experience';
-    cartItemId?: string; // Unique identifier for each cart entry
+    cartItemId?: string;
+    seasonal_tags: SeasonalTag[];
 }
 
 const cartItems = ref<CartItem[]>([]);

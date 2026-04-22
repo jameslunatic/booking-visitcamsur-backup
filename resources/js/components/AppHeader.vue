@@ -295,7 +295,7 @@ onUnmounted(() => {
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
                         :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
-                        Accommodation Packages
+                        Experiences
                     </Link>
                     <Link
                         :href="route('experiences')"
@@ -577,10 +577,10 @@ onUnmounted(() => {
             <!-- Mobile Navigation -->
             <nav class="p-4">
                 <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Home</Link>
-                <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link>
+                <!-- <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link> -->
                 <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Tour Packages</Link>
                 <Link :href="route('accommodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700"
-                    >Accommodation Packages</Link
+                    >Experiences</Link
                 >
                 <Link :href="route('experiences')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">
                         Discover CamSur

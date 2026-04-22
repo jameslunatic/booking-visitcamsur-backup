@@ -31,16 +31,21 @@
                     <!-- Package Image/Name and Booking Details Row -->
                     <div class="grid grid-cols-1 gap-4 md:mb-4 md:gap-6 lg:grid-cols-2">
                         <!-- Left Column: Package Image and Name -->
-                        <div class="h-full overflow-hidden rounded-lg border-gray-200 bg-white md:rounded-xl">
+                        <div class="flex flex-col h-full overflow-hidden rounded-lg border-gray-200 bg-white md:rounded-xl">
                             <img
                                 :src="getImageUrl(packageData?.images?.[0])"
                                 :alt="packageData?.title || 'Package Image'"
-                                class="h-40 w-full object-cover md:h-125"
+                                class="h-40 w-full object-cover md:h-80"
                                 @error="onImageError"
                             />
-                            <div class="p-4 md:p-6">
-                                <h3 class="text-lg font-medium text-gray-900 md:text-2xl">
-                                    <strong>{{ packageData?.title || 'Nalalata falls day tour package' }}</strong>
+                            <div class="p-4 md:p-6 items-center">
+                                <h3 class="text-lg font-semibold text-gray-900 md:text-2xl">
+                                    <span>{{ packageData?.title || 'Nalalata falls day tour package' }}</span>
+                                </h3>
+                            </div>
+                            <div class="p-4 md:px-6">
+                                <h3 class="text-sm font-normal text-gray-900 md:text-base">
+                                    <span>{{ packageData?.description || 'Nalalata falls day tour package' }}</span>
                                 </h3>
                             </div>
                             
@@ -548,10 +553,60 @@
 
                 <!-- Guest Names & Ages Section -->
                 <div class="container mx-auto mb-4 max-w-6xl px-4">
-                    <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                    <div v-if="packageData?.has_shuttle_service !== 0" class="flex flex-col md:flex-row gap-6">
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6 md:w-1/2">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                            <div class=" space-y-6">
+                                <div class="">
+                                    <div class="grid grid-cols-1 gap-4">
+                                        <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex items-center gap-2">
+                                            <input
+                                                type="text"
+                                                class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                :placeholder="`Traveler ${n} Name`"
+                                                v-model="travelers[n - 1].name"
+                                            />
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                placeholder="Age"
+                                                v-model="travelers[n - 1].age"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--  -->
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6 md:w-1/2">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                            <div class=" space-y-6">
+                                <div class="">
+                                    <div class="grid grid-cols-1 gap-4">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div>
+                                                <div>
+                                                    Add Shuttle Service (₱ 800.00 per pax)
+                                                </div>
+                                            </div>
+                                            <label class="inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" v-model="shuttleService" class="sr-only peer" aria-label="Toggle option" />
+                                                <div class="relative w-11 h-6 rounded-full bg-gray-200 transition-colors duration-200 peer-focus:ring-2 peer-focus:ring-[var(--color-skyblue)] peer-checked:bg-[var(--color-skyblue)] peer-checked:after:translate-x-4.5 after:content-[''] after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200"></div>
+                                            </label>
+                                        </div>
+                                        <div v-if="shuttleService" class="text-sm text-gray-600 mt-2">
+                                            Shuttle service will be added to your booking for ₱ 800 per person.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                         <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
-                        <div class="space-y-6">
-                            <div>
+                        <div class=" space-y-6">
+                            <div class="">
                                 <div class="grid grid-cols-1 gap-4">
                                     <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex items-center gap-2">
                                         <input
@@ -571,7 +626,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div>    
                 </div>
 
                 <div class="container mx-auto max-w-6xl px-4">
@@ -667,38 +722,36 @@
                                 <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                     <template v-if="isAccommodation">
                                         <div class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Amount per pax:</span>
+                                            <span class="text-sm text-gray-600 md:text-base">Accommodation:</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
-                                                {{
-                                                    packageData?.price_display ||
-                                                    `₱
-                                                ${Number(packageData?.amount_per_pax || 0).toLocaleString()}`
-                                                }}
+                                                ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                                             </span>
                                         </div>
-                                        <div class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Total Package Amount:</span>
+                                        <div v-if="shuttleService !== false" class="flex justify-between">
+                                            <span class="text-sm text-gray-600 md:text-base">Shuttle Service ({{ totalGuests }} pax):</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
-                                                ₱ {{ Number(packageData?.total_amount || 0).toLocaleString() }}
+                                                ₱ {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                                             </span>
+                                        </div>
+                                        <div class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
+                                            <span>Total Amount:</span>
+                                            <span>₱ {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
                                         </div>
                                     </template>
                                     <template v-else>
                                         <div class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Description:</span>
-                                            <span class="text-sm font-medium text-gray-400 md:text-base">
-                                                {{ packageData?.title || 'Nalalata Package' }}
-                                            </span>
-                                        </div>
-                                        <div class="flex justify-between">
                                             <span class="text-sm text-gray-600 md:text-base">
                                                 {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
                                             </span>
-                                            <span class="text-sm font-medium text-gray-400 md:text-base"> ₱ {{ totalPrice.toLocaleString() }} </span>
+                                            <span class="text-sm font-medium text-gray-400 md:text-base"> ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} </span>
+                                        </div>
+                                        <div v-if="shuttleService" class="flex justify-between">
+                                            <span class="text-sm text-gray-600 md:text-base">Shuttle Service ({{ totalGuests }} pax):</span>
+                                            <span class="text-sm font-medium text-gray-400 md:text-base"> ₱ {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} </span>
                                         </div>
                                         <div class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                             <span>Total Amount:</span>
-                                            <span>₱ {{ totalPrice.toLocaleString() }}</span>
+                                            <span>₱ {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
                                         </div>
                                     </template>
                                 </div>
@@ -983,6 +1036,7 @@ const packageData = ref<any>(null);
 const loading = ref(true);
 const isAccommodation = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('type') === 'accommodation';
 const bedType = ref<string>('');
+const shuttleService = ref(false);
 
 // --- Booking Form State ---
 const bookingForm = ref({
@@ -1075,7 +1129,7 @@ const packageTime = computed(() => {
     return `${format(times[0])} - ${format(times[times.length - 1])}`;
 });
 
-const totalPrice = computed(() => {
+const basePrice = computed(() => {
     if (isAccommodation) {
         const perPax = Number(packageData.value?.amount_per_pax || 0);
         const pkgTotal = Number(packageData.value?.total_amount || 0);
@@ -1086,6 +1140,10 @@ const totalPrice = computed(() => {
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
     return tier ? tier.price * quantity.value : 0;
 });
+
+const shuttlePrice = computed(() => shuttleService.value ? 800 * totalGuests.value : 0);
+
+const totalPrice = computed(() => basePrice.value + shuttlePrice.value);
 
 const contactPersonFullName = computed(() => {
     const c = bookingForm.value.contactPerson;
