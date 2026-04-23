@@ -165,7 +165,7 @@ function addToTripCart(item: any) {
 function bookNow(accommodation: any) {
     if (!accommodation) return;
     // Navigate to booking page
-    router.visit(`/accommodations/${accommodation.id}/book`);
+    router.visit(`/packages/${accommodation.id}/book?type=accommodation`);
 }
 </script>
 <template>
