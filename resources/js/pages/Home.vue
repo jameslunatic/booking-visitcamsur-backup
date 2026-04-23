@@ -50,7 +50,7 @@
                                     <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
                                             <h2 class="text-2xl md:text-3xl font-bold">{{ item.slug || item.name }}</h2>
-                                            <div class="text-sm md:text-base w-300 flex flex-row items-center gap-2">
+                                            <div class="text-sm md:text-base w-300 flex flex-row items-center  gap-2">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
                                                     <circle cx="12" cy="10" r="3"/>
@@ -218,7 +218,8 @@
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
                                     <div class="absolute inset-0 bg-black/30"></div>
-                                    <div class="relative z-10 flex flex-col w-full gap-4 text-white">
+                                    <div class="relative z-10 flex flex-col justify-end w-full h-full gap-4 text-white">
+                                        <div class="flex justify-between">
                                         <div class="flex flex-col gap-2">
                                             <h3 class="text-xl md:text-2xl font-bold">{{ item.title || item.name }}</h3>
                                             <p class="text-sm flex items-center gap-2">
@@ -230,7 +231,7 @@
                                             </p>
                                             <p class="text-xs line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p>
                                         </div>
-                                        <div class="flex items-center justify-between pt-2">
+                                        <div class="flex items-center justify-end pt-2">
                                             <span class="text-lg md:text-xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                             <!-- <button 
                                                 @click.stop.prevent="bookNow(item)"
@@ -238,6 +239,7 @@
                                             >
                                                 BOOK NOW
                                             </button> -->
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1743,7 +1745,7 @@ watch(introBanner, (newVal) => {
         // Auto-close intro banner after 30 seconds
         introBannerTimeout = setTimeout(() => {
             introBanner.value = false;
-        }, 5000000);
+        }, 30000);
     } else {
         document.documentElement.style.overflow = '';
         // Clear timeout if banner is closed manually
@@ -1819,7 +1821,13 @@ async function getBannerImages() {
     return [];
 }
 onMounted(async () => {
-    introBanner.value = true;
+    if(!upcomingWithCart.value.length) {
+        introBanner.value = false;
+    }
+    else {
+        introBanner.value = true;
+    }
+    
     const images = await getBannerImages();
     if (images.length > 0) {
         banners.value = images;
