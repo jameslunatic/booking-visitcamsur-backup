@@ -1184,7 +1184,7 @@ function bookNow(item: any) {
     if (isTourPackage) {
         router.visit(`/packages/${item.id}`);
     } else {
-        router.visit(`/accommodations/${item.id}/book`);
+        router.visit(`/packages/${item.id}/book?type=accommodation`);
     }
 }
 
