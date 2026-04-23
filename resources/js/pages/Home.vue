@@ -13,11 +13,12 @@
                         
                         <Swiper
                             v-if="upcomingWithCart.length > 0"
-                            :modules="[Autoplay, Navigation, Pagination]"
+                            :modules="[Autoplay, Pagination]"
                             :slides-per-view="1"
                             :loop="true"
                             :pagination="{ clickable: true }"
-                            :autoplay="{ delay: 500000, disableOnInteraction: false }"
+                            :autoplay="{ delay: 4000, disableOnInteraction: false }"
+                            :speed="500"
                             :navigation="true"
                             class="w-full h-auto rounded-lg overflow-hidden"
                         >
@@ -31,7 +32,10 @@
                                     />
                                     <div class="absolute left-6 top-3 flex items-center gap-2 text-md text-slate-700 rounded-full bg-white px-6 py-2 mb-1 mr-2 mt-2">
                                         <span class="pl-1 ">
-                                            <svg width="20px" height="20px" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 4C10 7.31371 7.31371 10 4 10C7.31371 10 10 12.6863 10 16C10 12.6863 12.6863 10 16 10C12.6863 10 10 7.31371 10 4Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M17.5 15C17.5 16.3807 16.3807 17.5 15 17.5C16.3807 17.5 17.5 18.6193 17.5 20C17.5 18.6193 18.6193 17.5 20 17.5C18.6193 17.5 17.5 16.3807 17.5 15Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                            <svg width="20" height="20" viewBox="0 0 65 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M61.4622 30.0819H55.7402C54.9623 30.0905 54.2128 29.7898 53.6565 29.246C53.1002 28.7022 52.7825 27.9594 52.7732 27.1815V26.0819C52.7783 25.2935 53.0915 24.538 53.6459 23.9774C54.2003 23.4169 54.9519 23.0958 55.7402 23.0819H61.4622C62.2505 23.0958 63.0021 23.4169 63.5565 23.9774C64.1109 24.538 64.4241 25.2935 64.4292 26.0819V27.1815C64.42 27.9594 64.1023 28.7022 63.546 29.246C62.9896 29.7898 62.2401 30.0905 61.4622 30.0819ZM59.4292 16.2821L54.6752 19.4823C54.0183 19.9051 53.2235 20.0572 52.4566 19.9081C51.6897 19.7591 51.01 19.3196 50.5592 18.6815L49.9692 17.7821C49.7512 17.4603 49.5991 17.0987 49.5219 16.7177C49.4447 16.3367 49.4438 15.9437 49.5193 15.5624C49.5949 15.1811 49.7453 14.8188 49.9619 14.496C50.1785 14.1732 50.457 13.896 50.7812 13.6815L55.5352 10.4823C55.8569 10.2613 56.2194 10.1057 56.6015 10.0263C56.9837 9.94683 57.3778 9.94497 57.7609 10.0194C58.144 10.0939 58.5085 10.244 58.833 10.4608C59.1576 10.6776 59.4357 10.9567 59.6512 11.2821L60.2412 12.1815C60.4572 12.5041 60.6075 12.8664 60.6835 13.247C60.7596 13.6276 60.7599 14.0196 60.6845 14.4003C60.6091 14.781 60.4595 15.1428 60.2441 15.4657C60.0287 15.7886 59.7518 16.0663 59.4292 16.2821ZM48.2352 9.98233C47.7831 10.6199 47.1028 11.058 46.3355 11.2069C45.5682 11.3559 44.7731 11.2042 44.1152 10.7821L43.2382 10.1815C42.9167 9.96459 42.6411 9.6868 42.4273 9.36318C42.2135 9.03957 42.0656 8.67665 41.9921 8.2958C41.9186 7.91495 41.921 7.52339 41.9991 7.14346C42.0772 6.76353 42.2295 6.40293 42.4472 6.08194L45.6582 1.28213C46.1103 0.644291 46.7909 0.204561 47.5584 0.0555681C48.3259 -0.0934247 49.1213 0.0599784 49.7792 0.482326L50.6562 1.08194C50.9777 1.29889 51.2533 1.57668 51.4671 1.90029C51.681 2.22391 51.8289 2.58683 51.9023 2.96768C51.9758 3.34853 51.9734 3.74009 51.8953 4.12002C51.8172 4.49995 51.665 4.86055 51.4472 5.18154L48.2352 9.98233ZM47.7812 39.1815C45.9692 39.5815 41.2972 40.4819 35.8422 41.5819C35.4492 45.6819 33.3612 56.4823 22.2632 56.4823C14.9172 56.4823 10.9952 51.4817 8.93622 46.8817C7.00622 47.1817 3.38322 47.0821 1.30222 43.7821C-1.62778 38.9821 1.30222 35.5819 1.30222 35.5819L26.8192 7.28213C26.8192 7.28213 30.9842 3.08213 34.1102 7.28213L49.6032 32.7821C49.6032 32.7821 53.4292 37.9815 47.7792 39.1815H47.7812ZM15.0172 45.6815C15.2832 46.6815 16.9932 52.0823 22.2642 51.9823C28.8792 51.6823 30.7312 46.8819 31.0432 42.5819C25.1602 43.7819 19.0802 44.9815 15.0152 45.6815H15.0172Z" fill="#202020"/>
+                                            </svg>
+
                                         </span>
                                         <span>Limited-time Festival</span>
                                     </div>
@@ -2030,15 +2034,16 @@ onUnmounted(() => {
     left: 2rem;
     color: #c7e150;
 }
-.swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    transition: all 0.3s ease;
+:deep(.swiper-pagination-bullet) {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 9999px !important;
+    background-color: rgba(255, 255, 255, 1) !important;
+    transition: all 0.3s ease !important;
 }
-.swiper-pagination-bullet-active {
-    width: 20px;
-    background-color: #c7e150;
+:deep(.swiper-pagination-bullet-active) {
+    width: 20px !important;
+    background-color: #ffffff !important;
 }
 
 .feature-card-cwc {
