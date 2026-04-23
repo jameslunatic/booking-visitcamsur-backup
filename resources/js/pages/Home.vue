@@ -29,50 +29,52 @@
                                         class="absolute inset-0 w-full h-full object-cover"
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
-                                    <div class="absolute right-6 top-3 flex gap-2 text-md text-gray-400 rounded-full bg-gray-100 px-6 py-2 mb-1 mr-2 mt-2">
-                                        <span class="pl-1">
-                                            <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <g clip-path="url(#clip0_663_38)">
-                                            <path d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            <path d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            <path d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            <path d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                            </g>
-                                            <defs>
-                                            <clipPath id="clip0_663_38">
-                                            <rect width="34.906" height="32.69" fill="black"/>
-                                            </clipPath>
-                                            </defs>
-                                            </svg>
+                                    <div class="absolute left-6 top-3 flex items-center gap-2 text-md text-slate-700 rounded-full bg-white px-6 py-2 mb-1 mr-2 mt-2">
+                                        <span class="pl-1 ">
+                                            <svg width="20px" height="20px" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 4C10 7.31371 7.31371 10 4 10C7.31371 10 10 12.6863 10 16C10 12.6863 12.6863 10 16 10C12.6863 10 10 7.31371 10 4Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M17.5 15C17.5 16.3807 16.3807 17.5 15 17.5C16.3807 17.5 17.5 18.6193 17.5 20C17.5 18.6193 18.6193 17.5 20 17.5C18.6193 17.5 17.5 16.3807 17.5 15Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
                                         </span>
-                                        <span>Upcoming Event</span>
+                                        <span>Limited-time Festival</span>
                                     </div>
-                                    <div class="absolute inset-0 bg-black/30"></div>
+                                    <div class="absolute inset-0 bg-black/20"></div>
                                     <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
-                                            <h2 class="text-2xl md:text-3xl font-bold">{{ item.slug || item.name }}</h2>
-                                            <div class="text-sm md:text-base w-300 flex flex-row items-center  gap-2">
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
-                                                    <circle cx="12" cy="10" r="3"/>
-                                                </svg>
+                                            <div class=" flex items-center w-35 gap-2 text-xs text-[#EFF4F8] rounded-full bg-[#222222] px-6 py-2 mb-1 mr-2 mt-2">
+                                                <span class="">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 7V12H15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                                </span>
+                                                <span>N days left</span>
+                                            </div>
+                                            <div class="text-sm md:text-xl font-semibold w-300 flex flex-row items-center gap-2">
                                                 <p>
-                                                    <span>{{ item.location || item.address || item.destination_name || 'Location' }}</span>
+                                                    <span>{{ 
+                                                        new Date(item.recommended_start_date).toLocaleDateString('en-US', {
+                                                        month: 'short',
+                                                        day: '2-digit'
+                                                        })  
+                                                    }} -
+                                                    {{ 
+                                                        new Date(item.recommended_end_date).toLocaleDateString('en-US', {
+                                                        day: '2-digit'
+                                                        })  
+                                                    }}
+                                                    </span>
                                                 </p>
                                             </div>
+                                            <h2 class="text-2xl md:text-3xl font-bold">{{ item.slug || item.name }}</h2>
+                                            
                                             
                                             <p class="text-xs md:text-sm line-clamp-2">{{ item.description || item.summary || '' }}</p>
                                         </div>
-                                        <div class="flex items-center justify-between">
+                                        <!-- <div class="flex items-center justify-between">
                                             <div class="flex flex-col">
                                                 <span class="text-lg md:text-2xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                                 <span class="text-xs md:text-sm text-gray-300">per person</span>
                                             </div>
-                                            <!-- <div class="flex flex-col items-center gap-2">
+                                             <div class="flex flex-col items-center gap-2">
                                                 <p class="text-2xl font-bold">BOOK NOW</p>
                                                 <div id="countdown"></div>
-                                            </div> -->
-                                        </div>
+                                            </div> 
+                                        </div> -->
                                     </div>
                                 </div>
                                 
@@ -1776,7 +1778,7 @@ watch(introBanner, (newVal) => {
         // Auto-close intro banner after 30 seconds
         introBannerTimeout = setTimeout(() => {
             introBanner.value = false;
-        }, 30000);
+        }, 100000000000000); //change this to 30000 for 30 seconds
     } else {
         document.documentElement.style.overflow = '';
         // Clear timeout if banner is closed manually
@@ -2018,6 +2020,25 @@ onUnmounted(() => {
     justify-content: flex-end;
     align-items: flex-start;
     height: 100%;
+}
+
+.swiper-button-next {
+    right: 2rem;
+    color: #c7e150;
+}
+.swiper-button-prev {
+    left: 2rem;
+    color: #c7e150;
+}
+.swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+}
+.swiper-pagination-bullet-active {
+    width: 20px;
+    background-color: #c7e150;
 }
 
 .feature-card-cwc {
