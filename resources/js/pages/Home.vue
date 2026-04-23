@@ -219,20 +219,22 @@
                                     />
                                     <div class="absolute inset-0 bg-black/30"></div>
                                     <div class="relative z-10 flex flex-col justify-end w-full h-full gap-4 text-white">
-                                        <div class="flex justify-between">
-                                        <div class="flex flex-col gap-2">
-                                            <h3 class="text-xl md:text-2xl font-bold">{{ item.title || item.name }}</h3>
-                                            <p class="text-sm flex items-center gap-2">
+                                        <div class="absolute top-0">
+                                            <p class="text-lg flex items-center gap-2">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
                                                     <circle cx="12" cy="10" r="3"/>
                                                 </svg>
                                                 {{ item.location || item.address || item.destination_name || 'Location' }}
                                             </p>
-                                            <p class="text-xs line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p>
+                                        </div>
+                                        <div class="flex justify-between">
+                                        <div class="flex flex-col gap-2">
+                                            <h3 class="text-xl md:text-2xl font-bold">{{ item.title || item.name }}</h3>
+                                            <p class="text-md line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p>
                                         </div>
                                         <div class="flex items-center justify-end pt-2">
-                                            <span class="text-lg md:text-xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                            <span class="text-lg md:text-5xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                             <!-- <button 
                                                 @click.stop.prevent="bookNow(item)"
                                                 class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors"
