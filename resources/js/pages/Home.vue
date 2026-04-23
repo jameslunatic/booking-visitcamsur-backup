@@ -10,6 +10,7 @@
                 <div class="w-full max-w-6xl h-auto">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
                         <Link :href="route('upcoming-events')">
+                        
                         <Swiper
                             v-if="upcomingWithCart.length > 0"
                             :modules="[Autoplay, Navigation, Pagination]"
@@ -29,23 +30,23 @@
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
                                     <div class="absolute right-6 top-3 flex gap-2 text-md text-gray-400 rounded-full bg-gray-100 px-6 py-2 mb-1 mr-2 mt-2">
-                                            <span class="pl-1">
-                                                <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <g clip-path="url(#clip0_663_38)">
-                                                <path d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                                <path d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                                <path d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                                <path d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z" stroke="gray" stroke-width="3" stroke-linecap="round"/>
-                                                </g>
-                                                <defs>
-                                                <clipPath id="clip0_663_38">
-                                                <rect width="34.906" height="32.69" fill="black"/>
-                                                </clipPath>
-                                                </defs>
-                                                </svg>
-                                            </span>
-                                            <span>Upcoming Event</span>
-                                        </div>
+                                        <span class="pl-1">
+                                            <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_663_38)">
+                                            <path d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z" stroke="gray" stroke-width="3" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                            <clipPath id="clip0_663_38">
+                                            <rect width="34.906" height="32.69" fill="black"/>
+                                            </clipPath>
+                                            </defs>
+                                            </svg>
+                                        </span>
+                                        <span>Upcoming Event</span>
+                                    </div>
                                     <div class="absolute inset-0 bg-black/30"></div>
                                     <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
@@ -234,7 +235,7 @@
                                             <p class="text-md line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p>
                                         </div>
                                         <div class="flex items-center justify-end pt-2">
-                                            <span class="text-lg md:text-5xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                            <span class="text-2xl md:text-4xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                             <!-- <button 
                                                 @click.stop.prevent="bookNow(item)"
                                                 class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors"
