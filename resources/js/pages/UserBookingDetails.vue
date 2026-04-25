@@ -445,7 +445,7 @@ async function cancelBooking() {
       :paymentReference="''"
       :package-name="booking.bookable?.title || 'Booking'"
       :package-price="Number(booking.final_amount || 0)"
-      :payment-method="selectedPaymentMethodCode || 'credit_card'"
+      :payment-method="selectedPaymentMethodCode || 'paymaya'"
       :payment-type="'full'"
       :location="''"
       :date="formatDate(booking.travel_date)"

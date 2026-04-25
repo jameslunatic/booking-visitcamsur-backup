@@ -238,6 +238,7 @@
                                                     -
                                                 </button>
                                                 <span class="w-8 text-center text-lg font-bold text-black">{{ guestCounts.adult }}</span>
+                                                <!-- <pre>{{ guestCounts }}</pre> -->
                                                 <button
                                                     @click="increment('adult')"
                                                     class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-lg font-bold text-[var(--color-skyblue)] transition hover:bg-[var(--color-skyblue-dark)]/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-300"
@@ -518,7 +519,7 @@
                                                             class="mr-2 h-2 w-4 md:h-4 md:w-6"
                                                             @error="onImageError"  
                                                         />
-                                                        <span class="text-xs text-gray-700 md:text-sm">+{{ guestSelectCountryCode.dial }}</span>
+                                                        <span class="text-xs text-gray-700 md:text  -sm">+{{ guestSelectCountryCode.dial }}</span>
                                                     </DropdownMenuTrigger>
                                                     <DropdownMenuContent class="w-40">
                                                         <div class="sticky top-0 z-10 bg-white">
@@ -778,37 +779,23 @@
                         <!-- Mode of Payment -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payments</h2>
-                            <div class="mb-4 grid grid-cols-2 gap-3 md:mb-6 md:gap-4">
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
+                                <div class="grid grid-cols-2 md:grid-cols-2 mb-3 gap-3">
+                                <div
+                                    v-for="method in paymentMethods"
+                                    :key="method.code"
+                                    @click="selectPayment(method)"
+                                    :class="[
+                                    'flex items-center justify-center rounded-lg border p-3 md:p-4 cursor-pointer transition',
+                                    selectedPaymentMethodCode === method.code
+                                        ? 'border-blue-500 ring-2 ring-blue-300'
+                                        : 'border-gray-300 hover:border-blue-400'
+                                    ]"
+                                >
                                     <div class="text-center">
-                                        <img src="/images/paylogo_Gcash.png" alt="GCash" class="h-12 object-contain md:h-16" />
+                                    <img :src="method.image" :alt="method.label" class="h-12 md:h-15 o" />
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_UB.png" alt="union_bank" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_VISAMS.png" alt="credit_card" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_cash.png" alt="cash" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_BankTransfer.png" alt="bank_transfer" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center rounded-lg border p-3 transition-colors md:p-4">
-                                    <div class="text-center">
-                                        <img src="/images/paylogo_maya.png" alt="paymaya" class="h-12 object-contain md:h-16" />
-                                    </div>
-                                </div>
+                                
 
                                 <!-- Modal component -->
                                 <Teleport to="body">
@@ -994,8 +981,11 @@ import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue
 import areaCode from '../json/areacode.json'
 import { set } from '@vueuse/core';
 
+
+
+
 onMounted(async () => {
-    console.log('props', props);
+    // console.log('props', props);
     loading.value = true;
     await fetchUser();
     try {
@@ -1011,15 +1001,16 @@ onMounted(async () => {
         }
         
         const data = await res.json();
-        console.log('API Response:', data); // Debug log
+        // console.log('API Response:', data); // Debug log
         
         packageData.value = data.data || data;
-        console.log('packageData assigned:', packageData.value); // Debug log
+        // console.log('packageData assigned:', packageData.value); // Debug log
 
         pricingTiers.value = Array.isArray(packageData.value.pricing_tiers)
             ? packageData.value.pricing_tiers
             : parsePricing(packageData.value.pricing_tiers || '[]');
         selectedTier.value = pricingTiers.value.find((t) => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
+        
         
         // Set booking date: prefer query param, then recommended_start_date, otherwise empty
         // bookingForm.value.bookDate = bookingDate.value || packageData.value?.recommended_start_date || '';
@@ -1027,8 +1018,8 @@ onMounted(async () => {
         if(isWakefestPackage.value){
             bookingForm.value.bookDate = bookingDate.value || packageData.value?.recommended_start_date || ''
             guestCounts.value.adult = packageData.value.number_of_pax || 1;
-            console.log('Wakefest package detected, setting adult guest count to 1');
-            console.log(guestCounts.value.adult);
+            // console.log('Wakefest package detected, setting adult guest count to 1');
+            // console.log(guestCounts.value.adult);
         }
 
         if (isAccommodation) {
@@ -1048,6 +1039,8 @@ onMounted(async () => {
     }
     loading.value = false;
 });
+
+
 
 
 const myCountryCodesObject = countryCodes.customList(
@@ -1111,6 +1104,8 @@ function selectCountry(area: any) {
 //     }
 // }
 
+
+
 const createLengthMap = (countryList) => {
     return countryList.reduce((acc, country) => {
         // Handling the case where phoneLength might be an array (like AR: [6, 7, 8])
@@ -1142,7 +1137,7 @@ const props = defineProps<{ id: string; fallback?: any }>();
 
 
 // Debug props
-console.log('BookingPage props:', props);
+// console.log('BookingPage props:', props);
 
 // --- State: User, Package, Loading ---
 const user = ref<{
@@ -1191,6 +1186,20 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const availability = ref<any>(null);
 
 // --- Payment State ---
+const paymentMethods = [
+  { code: 'gcash', image: '/images/paylogo_Gcash.png', label: 'GCash' },
+  { code: 'unionbank', image: '/images/paylogo_UB.png', label: 'UnionBank' },
+  { code: 'card', image: '/images/paylogo_VISAMS.png', label: 'Card' },
+  { code: 'cash', image: '/images/paylogo_cash.png', label: 'Cash' },
+  { code: 'bank_transfer', image: '/images/paylogo_BankTransfer.png', label: 'Bank Transfer' },
+  { code: 'maya', image: '/images/paylogo_maya.png', label: 'Maya' },
+];
+
+const selectPayment = (method) => {
+  selectedPaymentMethodCode.value = method.code;
+  selectedPaymentMethod.value = method;
+};
+
 const showModal = ref(false);
 const modalStep = ref(1);
 const selectedPaymentMethodCode = ref('');
@@ -1289,13 +1298,13 @@ const isWakefestPackage = computed(() => {
 watch(isWakefestPackage, (val) => {
   if (val && travelers.value.length === 0) {
     const travelerName = packageData.value.contact_person?.trim() || 'Guest 1';
-    console.log('WakeFest package detected, setting traveler name to:', travelerName);
+    // console.log('WakeFest package detected, setting traveler name to:', travelerName);
     travelers.value = packageData.value.map((t, i) => ({
         name: t.contact_person?.trim() || `Guest ${i + 1}`,
         age: t.age ?? 1
         }));
   }
-  console.log('TRAVELERS SENT:', user.value);
+//   console.log('TRAVELERS SENT:', user.value);
 });
 
 // Availability computed properties
@@ -1335,11 +1344,16 @@ const availabilityDotClass = computed(() => {
     }
 });
 
-const totalGuests = computed(() => isWakefestPackage.value ? packageData.value.number_of_pax : guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
+const totalGuests = computed(() => (guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior));
 
-onMounted(() => {
-    console.log('Total guests computed as:', totalGuests.value);
-    console.log('Guest counts:', packageData.value);
+watch(totalGuests, (newCount) => {
+  while (travelers.value.length < newCount) {
+    travelers.value.push({ name: '', age: null })
+  }
+
+  if (travelers.value.length > newCount) {
+    travelers.value.splice(newCount)
+  }
 })
 
 const travelerCount = computed(() => (isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value));
@@ -1358,9 +1372,12 @@ const tomorrowDate = computed(() => {
 });
 
 function increment(type: 'adult' | 'child' | 'senior') {
-    const maxGuests = isAccommodation ? packageData.value?.number_of_pax || selectedTier.value : selectedTier.value;
+    // console.log(`Attempting to increment ${type} guest count... Current counts:`, guestCounts.value);
+    const maxGuests = isAccommodation ? (packageData.value?.number_of_pax || pricingTiers.value[pricingTiers.value.length - 1]?.pax || 10) : selectedTier.value;
+    // console.log(`Max guests allowed: ${maxGuests}, Current total: ${totalGuests.value}`);
     if (totalGuests.value < maxGuests) {
         guestCounts.value[type]++;
+        console.log(`Incremented ${type} guest count. New counts:`, guestCounts.value);
     }
 }
 
@@ -1372,11 +1389,11 @@ function decrement(type: 'adult' | 'child' | 'senior') {
 
 const ageSelectionDisplay = computed(() => {
     const groupText = selectedTier.value === 1 ? 'Solo' : selectedTier.value ? `Group of ${selectedTier.value}` : 'None';
-    const maxGuests = isAccommodation ? packageData.value?.number_of_pax || selectedTier.value : selectedTier.value;
+    const maxGuests = isAccommodation ? totalGuests : selectedTier.value;
 
-    // Show error if no guests selected
-    if (isWakefestPackage){
-        guestCounts.value.adult += 1;
+    //  Show error if no guests selected
+    if (isAccommodation && isWakefestPackage){
+        guestCounts.value.adult = packageData.value?.number_of_pax || 6;
     }
     if (totalGuests.value === 0) {
         return 'Age Selection not yet selected';
@@ -1405,10 +1422,10 @@ async function checkAvailability() {
         });
         if (!res.ok) throw new Error('Failed to fetch availability');
         const data = await res.json();
-        console.log('Full API response:', data);
+        // console.log('Full API response:', data);
         // Handle both direct response and nested data structure
         availability.value = data.data || data;
-        console.log('Set availability.value to:', availability.value);
+        // console.log('Set availability.value to:', availability.value);
     } catch {
         availability.value = null;
     }
@@ -1428,16 +1445,16 @@ watch(
 );
 
 // Watch for changes in guest counts to trigger availability check
-watch(totalGuests, () => {
-    if (bookingForm.value.bookDate) {
-        checkAvailability();
-    }
-    if (isAccommodation) {
-        const count = Math.max(1, totalGuests.value);
-        const current = [...travelers.value];
-        // travelers.value = Array.from({ length: count }, (_, index) => current[index] || { name: '', age: 0 });
-    }
-});
+// watch(totalGuests, () => {
+//     if (bookingForm.value.bookDate) {
+//         checkAvailability();
+//     }
+//     if (isAccommodation) {
+//         const count = Math.max(1, totalGuests.value);
+//         const current = [...travelers.value];
+//         // travelers.value = Array.from({ length: count }, (_, index) => current[index] || { name: '', age: 0 });
+//     }
+// });
 
 // --- Utility Functions ---
 function getQueryParam(param: string) {
@@ -1514,7 +1531,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get(`${API_BASE}/user`);
         user.value = res.data;
-        console.log(user.value);
+        // console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -1562,15 +1579,15 @@ async function proceedToPayment() {
     const contact = bookingForm.value.contactPerson;
 
     // Log the data being sent
-    console.log('Proceed to Payment - Form Data:', {
-        contactPerson: contact,
-        selectedPaymentMethod: selectedMode.value,
-        selectedTier: selectedTier.value,
-        guestCounts: guestCounts.value,
-        totalPrice: totalPrice.value,
-        bookDate: bookingForm.value.bookDate,
-        packageData: packageData.value,
-    });
+    // console.log('Proceed to Payment - Form Data:', {
+    //     contactPerson: contact,
+    //     selectedPaymentMethod: selectedMode.value,
+    //     selectedTier: selectedTier.value,
+    //     guestCounts: guestCounts.value,
+    //     totalPrice: totalPrice.value,
+    //     bookDate: bookingForm.value.bookDate,
+    //     packageData: packageData.value,
+    // });
     let hasError = false;
     let firstErrorField = '';
 
