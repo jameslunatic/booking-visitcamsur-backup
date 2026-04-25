@@ -29,13 +29,18 @@
                     <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Package Selection</h1>
 
                     <!-- Package Image/Name and Booking Details Row -->
-                    <div class="grid grid-cols-1 gap-4 md:mb-4 md:gap-6 lg:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-4 md:mb-4 md:gap-6 lg:grid-cols-1"
+                        
+                         :class="{
+                            'lg:grid-cols-2': !isWakefestPackage,
+                            'lg:grid-cols-1': isWakefestPackage
+                         }">
                         <!-- Left Column: Package Image and Name -->
                         <div class="flex flex-col h-full overflow-hidden rounded-lg border-gray-200 bg-white md:rounded-xl">
                             <img
                                 :src="getImageUrl(packageData?.images?.[0])"
                                 :alt="packageData?.title || 'Package Image'"
-                                class="h-40 w-full object-cover md:h-80"
+                                class="h-40 w-full object-cover object-top md:h-100"
                                 @error="onImageError"
                             />
                             <div class="p-4 md:p-6 items-center">
@@ -81,10 +86,13 @@
                                 </div>
 
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">{{
-                                        isAccommodation ? 'Bed Type' : 'Package Type'
-                                    }}</label>
+                                    
                                     <div v-if="isAccommodation" class="space-y-2">
+                                        <div v-if="isWakefestPackage"></div>
+                                        <div v-else>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{
+                                            isAccommodation ? 'Bed Type' : 'Package Type'
+                                        }}</label>
                                         <label
                                             class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40"
                                         >
@@ -141,6 +149,7 @@
                                             </div>
                                             <span class="text-sm font-medium text-gray-900">Twin Sized Bed</span>
                                         </label>
+                                        </div>
                                     </div>
                                     <div v-else class="space-y-2">
                                         <label
@@ -197,6 +206,8 @@
 
                                 <!-- Age Selection -->
                                 <div>
+                                    <div v-if="isWakefestPackage"></div>
+                                    <div v-else>
                                     <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
                                     <div v-if="isAccommodation">
                                         <div class="mb-3 text-sm text-gray-600">
@@ -295,6 +306,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    </div>
                                 </div>
                                 <!-- Availability Status -->
                                 <div class="mt-3" v-if="bookingForm.bookDate">
@@ -312,9 +324,9 @@
                                         <div
                                             class="flex h-6 w-6 items-center justify-center rounded-full shadow"
                                             :class="{
-                                                'bg-red-600': totalGuests === 0 || guestError,
-                                                'bg-green-500': availabilityStatus === 'Available' && !guestError && totalGuests !== 0,
-                                                'bg-red-500': availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0,
+                                                'bg-red-600':  (totalGuests === 0 || guestError),
+                                                'bg-green-500': (availabilityStatus === 'Available' && !guestError && totalGuests !== 0),
+                                                'bg-red-500': (availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0),
                                                 'bg-[var(--color-skyblue)]': availabilityStatus === 'Checking...' && !guestError && totalGuests !== 0,
                                                 'bg-gray-300':
                                                     !['Available', 'Unavailable', 'Checking...'].includes(availabilityStatus) &&
@@ -324,7 +336,7 @@
                                         >
                                             <!-- Icon: show warning for age selection error, guest error, else check/x -->
                                             <svg
-                                                v-if="totalGuests === 0 || guestError"
+                                                v-if="!isWakefestPackage && totalGuests === 0 || guestError"
                                                 class="h-3 w-3"
                                                 fill="none"
                                                 stroke="white"
@@ -343,7 +355,7 @@
                                             :class="{
                                                 'text-red-600': totalGuests === 0 || guestError,
                                                 'text-green-700': availabilityStatus === 'Available' && !guestError && totalGuests !== 0,
-                                                'text-red-700': availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0,
+                                                'text-red-700': availabilityStatus === 'Unavailable' && !guestError && totalGuests !== 0 ,
                                                 'text-[var(--color-skyblue)]':
                                                     availabilityStatus === 'Checking...' && !guestError && totalGuests !== 0,
                                             }"
@@ -358,12 +370,16 @@
                 </div>
 
                 <!-- Contact Information Forms - Full Width Gray Background -->
-                <div class="mb-4 py-4 md:mb-6 md:py-6">
+                <div class="mb-4 md:mb-6">
                     <div class="container mx-auto max-w-6xl px-4">
-                        <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 md:gap-6"
+                             :class="{
+                                'lg:grid-cols-1': isWakefestPackage,
+                                'lg:grid-cols-2': !isWakefestPackage
+                             }">
                             <!-- Group Contact Person -->
                             <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Group Contact Person</h2>
+                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ isWakefestPackage ? 'Contact Person' : 'Group Contact Person' }}</h2>
                                 <div class="space-y-3 md:space-y-4">
                                     <!-- First Name -->
                                     <div>
@@ -469,7 +485,7 @@
                             </div>
 
                             <!-- Guest Details -->
-                            <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                            <div v-if="!isWakefestPackage" class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                                 <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Details</h2>
                                 <div class="space-y-3 md:space-y-4">
                                     <div>
@@ -552,7 +568,7 @@
                 </div>
 
                 <!-- Guest Names & Ages Section -->
-                <div class="container mx-auto mb-4 max-w-6xl px-4">
+                <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
                     <div v-if="packageData?.has_shuttle_service !== 0" class="flex flex-col md:flex-row gap-6">
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6 md:w-1/2">
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
@@ -564,6 +580,7 @@
                                                 type="text"
                                                 class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                                 :placeholder="`Traveler ${n} Name`"
+                                                
                                                 v-model="travelers[n - 1].name"
                                             />
                                             <input
@@ -629,7 +646,7 @@
                     </div>    
                 </div>
 
-                <div class="container mx-auto max-w-6xl px-4">
+                <div class="container mx-auto max-w-6xl px-4 pb-10">
                     <!-- Tour Package Summary & Mode of Payment -->
                     <div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
                         <!-- Package Summary -->
@@ -796,7 +813,7 @@
                                 <!-- Modal component -->
                                 <Teleport to="body">
                                     <Payment
-                                        v-if="showModal"
+                                        v-if="showModal && !isWakefestPackage"
                                         :show-modal="showModal"
                                         :step="modalStep"
                                         :referenceNo="bookingReference"
@@ -832,6 +849,55 @@
                                             customer_details: {
                                                 contact_person: bookingForm.contactPerson,
                                                 travelers: travelers,
+                                            },
+                                            total_amount: totalPrice,
+                                            payment_method: selectedMode,
+                                        }"
+                                        @close-modal="handleCloseModal"
+                                        @book-package="handleBookPackage"
+                                    />
+                                    <Payment
+                                        v-else-if="showModal && isWakefestPackage"
+                                        :show-modal="showModal"
+                                        :step="modalStep"
+                                        :referenceNo="bookingReference"
+                                        :bookingReference="bookingReference"
+                                        :paymentReference="paymentReference"
+                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                        :package-price="totalPrice"
+                                        :payment-method="selectedMode"
+                                        :payment-type="'full'"
+                                        :location="packageData?.location"
+                                        :date="formatDate(bookingForm.bookDate)"
+                                        :time="packageTime"
+                                        :lead-guest="contactPersonFullName"
+                                        :email="bookingForm.contactPerson.email"
+                                        :contact="'+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no"
+                                        :description="packageData?.title"
+                                        :pax="selectedTier"
+                                        :amount="totalPrice"
+                                        :selected-mode="selectedMode"
+                                        :booking-data="{
+                                            bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
+                                            bookable_id: props.id,
+                                            booking_date: new Date().toISOString().split('T')[0],
+                                            travel_date: bookingForm.bookDate,
+                                            booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
+                                            number_of_people: totalGuests,
+                                            contact_email: bookingForm.contactPerson.email,
+                                            group_contact_person: {
+                                                fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
+                                                phone: selectCountryCode.dial + bookingForm.contactPerson.mobile_no,
+                                                email: bookingForm.contactPerson.email,
+                                            },
+                                            customer_details: {
+                                                contact_person: bookingForm.contactPerson,
+                                                travelers: [
+                                                    {
+                                                        name: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
+                                                        age: 25, // Default age for WakeFest traveler, can be modified to accept user input if needed
+                                                    },
+                                                ],
                                             },
                                             total_amount: totalPrice,
                                             payment_method: selectedMode,
@@ -927,6 +993,62 @@ import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuConte
 import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
 import areaCode from '../json/areacode.json'
 import { set } from '@vueuse/core';
+
+onMounted(async () => {
+    console.log('props', props);
+    loading.value = true;
+    await fetchUser();
+    try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        const endpoint = type === 'accommodation' ? `${API_BASE}/accommodation-packages/${props.id}` : `${API_BASE}/tour-packages/${props.id}`;
+        const res = await fetch(endpoint, {
+            headers: { Accept: 'application/json' },
+        });
+        
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        }
+        
+        const data = await res.json();
+        console.log('API Response:', data); // Debug log
+        
+        packageData.value = data.data || data;
+        console.log('packageData assigned:', packageData.value); // Debug log
+
+        pricingTiers.value = Array.isArray(packageData.value.pricing_tiers)
+            ? packageData.value.pricing_tiers
+            : parsePricing(packageData.value.pricing_tiers || '[]');
+        selectedTier.value = pricingTiers.value.find((t) => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
+        
+        // Set booking date: prefer query param, then recommended_start_date, otherwise empty
+        // bookingForm.value.bookDate = bookingDate.value || packageData.value?.recommended_start_date || '';
+        
+        if(isWakefestPackage.value){
+            bookingForm.value.bookDate = bookingDate.value || packageData.value?.recommended_start_date || ''
+            guestCounts.value.adult = packageData.value.number_of_pax || 1;
+            console.log('Wakefest package detected, setting adult guest count to 1');
+            console.log(guestCounts.value.adult);
+        }
+
+        if (isAccommodation) {
+            bookingForm.value.bedType = bedType.value || 'queen';
+        }
+    } catch (error) {
+        console.error('Error fetching package:', error);
+        packageData.value = {
+            title: 'Nalalata Falls Day Tour Package',
+            category: 'Falls',
+            location: 'Bula, Camarines Sur',
+            images: [{ url: '/images/banners/CWC 1.png' }],
+            pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
+        };
+        pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
+        selectedTier.value = pricingTiers.value[0]?.pax || 1;
+    }
+    loading.value = false;
+});
+
 
 const myCountryCodesObject = countryCodes.customList(
   "countryCode",
@@ -1089,6 +1211,8 @@ const guestCounts = ref({
 });
 const travelers = ref<Array<{ name: string; age: number | null }>>([]);
 
+
+
 // --- Error State ---
 const contactErrors = ref({
     first_name: '',
@@ -1150,6 +1274,30 @@ const contactPersonFullName = computed(() => {
     return [c.last_name, c.first_name, c.middle_name].filter(Boolean).join(', ');
 });
 
+// Check if package has CWC-WakeFest tag
+const isWakefestPackage = computed(() => {
+    if (!packageData.value?.seasonal_tags) return false;
+    const tags = packageData.value.seasonal_tags;
+    
+    // Handle both array and object structures
+    if (Array.isArray(tags)) {
+        return tags.some((tag: any) => tag?.name === 'CWC-WakeFest');
+    }
+    return tags?.name === 'CWC-WakeFest';
+});
+
+watch(isWakefestPackage, (val) => {
+  if (val && travelers.value.length === 0) {
+    const travelerName = packageData.value.contact_person?.trim() || 'Guest 1';
+    console.log('WakeFest package detected, setting traveler name to:', travelerName);
+    travelers.value = packageData.value.map((t, i) => ({
+        name: t.contact_person?.trim() || `Guest ${i + 1}`,
+        age: t.age ?? 1
+        }));
+  }
+  console.log('TRAVELERS SENT:', user.value);
+});
+
 // Availability computed properties
 const availabilityStatus = computed(() => {
     if (isAccommodation) return 'Available';
@@ -1160,7 +1308,7 @@ const availabilityStatus = computed(() => {
 
 const availabilityStatusDisplay = computed(() => {
     // Age selection error takes priority
-    if (totalGuests.value === 0) {
+    if (totalGuests.value === 0 && !isWakefestPackage) {
         return 'Age Selection not yet selected. Please select at least one guest.';
     }
     if (availabilityStatus.value === 'Available') return 'Date is available for booking';
@@ -1168,7 +1316,10 @@ const availabilityStatusDisplay = computed(() => {
         return 'Date is not available for booking';
     }
     if (availabilityStatus.value === 'Checking...') return 'Checking availability...';
-    return 'Please select a date';
+    
+    
+        return 'Please select a date';
+
 });
 
 const availabilityDotClass = computed(() => {
@@ -1184,7 +1335,13 @@ const availabilityDotClass = computed(() => {
     }
 });
 
-const totalGuests = computed(() => guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
+const totalGuests = computed(() => isWakefestPackage.value ? packageData.value.number_of_pax : guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
+
+onMounted(() => {
+    console.log('Total guests computed as:', totalGuests.value);
+    console.log('Guest counts:', packageData.value);
+})
+
 const travelerCount = computed(() => (isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value));
 
 const guestError = computed(() => {
@@ -1218,6 +1375,9 @@ const ageSelectionDisplay = computed(() => {
     const maxGuests = isAccommodation ? packageData.value?.number_of_pax || selectedTier.value : selectedTier.value;
 
     // Show error if no guests selected
+    if (isWakefestPackage){
+        guestCounts.value.adult += 1;
+    }
     if (totalGuests.value === 0) {
         return 'Age Selection not yet selected';
     }
@@ -1275,7 +1435,7 @@ watch(totalGuests, () => {
     if (isAccommodation) {
         const count = Math.max(1, totalGuests.value);
         const current = [...travelers.value];
-        travelers.value = Array.from({ length: count }, (_, index) => current[index] || { name: '', age: 0 });
+        // travelers.value = Array.from({ length: count }, (_, index) => current[index] || { name: '', age: 0 });
     }
 });
 
@@ -1483,42 +1643,7 @@ function handleBookPackage() {
 }
 
 // --- Lifecycle ---
-onMounted(async () => {
-    console.log('props', props);
-    loading.value = true;
-    await fetchUser();
-    try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const type = urlParams.get('type');
-        const endpoint = type === 'accommodation' ? `${API_BASE}/accommodation-packages/${props.id}` : `${API_BASE}/tour-packages/${props.id}`;
-        const res = await fetch(endpoint, {
-            headers: { Accept: 'application/json' },
-        });
-        const data = await res.json();
-        packageData.value = data.data || data;
-        pricingTiers.value = Array.isArray(packageData.value.pricing_tiers)
-            ? packageData.value.pricing_tiers
-            : parsePricing(packageData.value.pricing_tiers || '[]');
-        selectedTier.value = pricingTiers.value.find((t) => t.pax === bookingPax.value)?.pax || pricingTiers.value[0]?.pax || 1;
-        bookingForm.value.bookDate = bookingDate.value;
-        if (isAccommodation) {
-            bookingForm.value.bedType = bedType.value || 'queen';
-        }
-        console.log('packageData', packageData.value);
-    } catch (error) {
-        console.error(error);
-        packageData.value = {
-            title: 'Nalalata Falls Day Tour Package',
-            category: 'Falls',
-            location: 'Bula, Camarines Sur',
-            images: [{ url: '/images/banners/CWC 1.png' }],
-            pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
-        };
-        pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
-        selectedTier.value = pricingTiers.value[0]?.pax || 1;
-    }
-    loading.value = false;
-});
+
 </script>
 
 <style scoped>
