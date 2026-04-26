@@ -781,19 +781,19 @@
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payments</h2>
                                 <div class="grid grid-cols-2 md:grid-cols-2 mb-3 gap-3">
                                 <div
-                                    v-for="method in paymentMethods"
-                                    :key="method.code"
-                                    @click="selectPayment(method)"
-                                    :class="[
+                                v-for="method in paymentMethods"
+                                :key="method.code"
+                                @click="selectPayment(method)"
+                                :class="[
                                     'flex items-center justify-center rounded-lg border p-3 md:p-4 cursor-pointer transition',
                                     selectedPaymentMethodCode === method.code
-                                        ? 'border-blue-500 ring-2 ring-blue-300'
-                                        : 'border-gray-300 hover:border-blue-400'
-                                    ]"
+                                    ? 'border-blue-500 ring-2 ring-blue-300'
+                                    : 'border-gray-300 hover:border-blue-400'
+                                ]"
                                 >
-                                    <div class="text-center">
-                                    <img :src="method.image" :alt="method.label" class="h-12 md:h-15 o" />
-                                    </div>
+                                <div class="text-center">
+                                    <img :src="method.image" :alt="method.label" class="h-12 md:h-15 object-contain" />
+                                </div>
                                 </div>
                                 
 
@@ -808,7 +808,7 @@
                                         :paymentReference="paymentReference"
                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
                                         :package-price="totalPrice"
-                                        :payment-method="selectedMode"
+                                        :payment-method="selectPayment"
                                         :payment-type="'full'"
                                         :location="packageData?.location"
                                         :date="formatDate(bookingForm.bookDate)"
@@ -1187,27 +1187,32 @@ const availability = ref<any>(null);
 
 // --- Payment State ---
 const paymentMethods = [
-  { code: 'gcash', image: '/images/paylogo_Gcash.png', label: 'GCash' },
-  { code: 'unionbank', image: '/images/paylogo_UB.png', label: 'UnionBank' },
-  { code: 'card', image: '/images/paylogo_VISAMS.png', label: 'Card' },
-  { code: 'cash', image: '/images/paylogo_cash.png', label: 'Cash' },
-  { code: 'bank_transfer', image: '/images/paylogo_BankTransfer.png', label: 'Bank Transfer' },
-  { code: 'maya', image: '/images/paylogo_maya.png', label: 'Maya' },
+  { code: 'gcash', image: '/images/paylogo_Gcash.png', label: 'GCash', mode: 'qr' },
+  { code: 'union_bank', image: '/images/paylogo_UB.png', label: 'UnionBank', mode: 'online' },
+  { code: 'credit_card', image: '/images/paylogo_VISAMS.png', label: 'Card', mode: 'online' },
+  { code: 'cash', image: '/images/paylogo_cash.png', label: 'Cash', mode: 'qr' },
+  { code: 'bank_transfer', image: '/images/paylogo_BankTransfer.png', label: 'Bank Transfer', mode: 'online' },
+  { code: 'paymaya', image: '/images/paylogo_maya.png', label: 'Maya', mode: 'qr' },
 ];
+
+const filteredPaymentMethods = computed(() => {
+  return paymentMethods.filter(m => m.mode === selectedMode.value);
+});
 
 const selectPayment = (method) => {
   selectedPaymentMethodCode.value = method.code;
   selectedPaymentMethod.value = method;
+  selectedMode.value = method.mode;
 };
 
 const showModal = ref(false);
 const modalStep = ref(1);
-const selectedPaymentMethodCode = ref('');
 const selectedPaymentMethod = ref<any>(null);
 const paymentReference = ref('');
 const bookingReference = ref('');
 
-const selectedMode = ref<'qr' | 'online'>('online'); // or set a default value, e.g. 'online'
+const selectedMode = ref<'qr' | 'online'>('qr');
+const selectedPaymentMethodCode = ref(''); // or set a default value, e.g. 'online'
 
 // --- Pricing & Guest State ---
 const pricingTiers = ref<any[]>([]);
