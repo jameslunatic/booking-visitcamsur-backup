@@ -55,15 +55,15 @@
                             </div>
                             
                         </div>
-                        <div v-if="isWakefestPackage" class="flex flex-col rounded-lg border border-gray-200 bg-white md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-6 md:text-xl">Booking & Registration Process</h2>
-                            <div class="flex">
+                        <div v-if="isWakefestPackage" class="flex flex-col rounded-lg border border-gray-200 bg-white md:rounded-xl p-6">
+                            <h2 class="mb-3 text-xl font-semibold text-gray-900 md:mb-6 md:text-xl">Booking & Registration Process</h2>
+                            <div class="flex flex-col md:flex-row items-center gap-6">
                                 <div>
                                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAmmxM5tBNygfiWkMJRENZFzVDgtl4GDMBCKSOZP50mbIatQ/viewform">
                                     <img
                                         :src="getImageUrl(packageData?.images?.[1])"
                                         :alt="packageData?.title || 'Package Image'"
-                                        class="h-20 w-full md:h-50 -mt-5"
+                                        class="h-50 w-full md:h-50 md:-mt-5"
                                         @error="onImageError"
                                     />
                                     </a>
