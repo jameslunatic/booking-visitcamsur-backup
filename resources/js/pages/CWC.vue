@@ -432,10 +432,10 @@ const zeachBarImages = [
         <!-- Zeach Bar -->
         <section class="bg-[#f5f6f8]">
             <!-- section background image -->
-            <img src="/images/CWC Assets/CWC ZEACH LINE 1.png" alt="Zeach Bar illustration" class="w-full object-contain hidden lg:block" loading="lazy" />
+            <img src="/images/CWC Assets/bg-resto.png" alt="Zeach Bar illustration" class="w-full object-contain hidden lg:block" loading="lazy" />
 
             <!-- background for mobile -->
-            <img src="/images/CWC Assets/bggg.png" alt="Zeach Bar illustration" class="w-full object-contain block lg:hidden" loading="lazy" />
+            <img src="/images/CWC Assets/bgg.png" alt="Zeach Bar illustration" class="w-full object-contain block lg:hidden" loading="lazy" />
 
             <div class="relative lg:absolute bottom-5 md:bottom-10 lg:bottom-50 lg:right-0 w-full lg:w-1/2 flex flex-col items-center gap-4 md:gap-6 md:px-0 -mt-8 md:-mt-12 lg:mt-0">
                 <div class="bg-[#193d4c] px-3 pt-4 pb-10 md:px-2 md:pt-2 md:pb-16 w-full max-w-2xl md:max-w-3xl rounded-b-2xl lg:rounded-t-2xl">

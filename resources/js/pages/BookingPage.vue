@@ -68,7 +68,7 @@
                                     />
                                     </a>
                                 </div>
-                                <div class="w-3/4 text-lg justify-center">Users must first scan the QR code or access the provided link to proceed with the booking process. After selecting and booking a package, a booking confirmation will be generated. Before completing the registration form, this confirmation must be attached as proof of booking. Submission will only be accepted once the booking confirmation is provided and verified.</div>
+                                <div class="w-3/4 h-full text-lg items-center ">Users must first scan the QR code or access the provided link to proceed with the booking process. After selecting and booking a package, a booking confirmation will be generated. Before completing the registration form, this confirmation must be attached as proof of booking. Submission will only be accepted once the booking confirmation is provided and verified.</div>
                             </div>
                         </div>
 
