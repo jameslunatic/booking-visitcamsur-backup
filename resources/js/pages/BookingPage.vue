@@ -56,7 +56,7 @@
                             
                         </div>
                         <div v-if="isWakefestPackage" class="flex flex-col rounded-lg border border-gray-200 bg-white md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking & Registration Process</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-6 md:text-xl">Booking & Registration Process</h2>
                             <div class="flex">
                                 <div>
                                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAmmxM5tBNygfiWkMJRENZFzVDgtl4GDMBCKSOZP50mbIatQ/viewform">
