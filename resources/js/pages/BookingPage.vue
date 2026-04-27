@@ -55,6 +55,22 @@
                             </div>
                             
                         </div>
+                        <div v-if="isWakefestPackage" class="flex flex-col rounded-lg border border-gray-200 bg-white md:rounded-xl md:p-6">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking & Registration Process</h2>
+                            <div class="flex">
+                                <div>
+                                    <Link href="https://docs.google.com/forms/d/e/1FAIpQLSfAmmxM5tBNygfiWkMJRENZFzVDgtl4GDMBCKSOZP50mbIatQ/viewform">
+                                    <img
+                                        :src="getImageUrl(packageData?.images?.[1])"
+                                        :alt="packageData?.title || 'Package Image'"
+                                        class="h-20 w-full md:h-50 -mt-5"
+                                        @error="onImageError"
+                                    />
+                                </Link>
+                                </div>
+                                <div class="w-3/4 text-lg justify-center">Users must first scan the QR code or access the provided link to proceed with the booking process. After selecting and booking a package, a booking confirmation will be generated. Before completing the registration form, this confirmation must be attached as proof of booking. Submission will only be accepted once the booking confirmation is provided and verified.</div>
+                            </div>
+                        </div>
 
                         <!-- Right Column: Booking Details -->
                         <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
@@ -969,7 +985,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Payment from '@/components/Payment.vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import TourPackages from './TourPackages.vue';

@@ -4,6 +4,8 @@ import VillasHeader from '../../components/VillasHeader.vue';
 import VillasFooter from '../../components/VillasFooter.vue';
 import AppFooter from '../../components/AppFooter.vue';
 import AppHeader from '../../components/AppHeader.vue';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { onMounted, ref, computed } from 'vue';
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -171,14 +173,80 @@ onMounted(async () => {
 
             <!-- Contents (above background & overlay) -->
             <div class="relative z-20 w-full h-full flex items-center justify-center mt-8 md:mt-10 lg:mt-15">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-15 w-full">
+                <div class="w-full h-150 mx-20 mb-10 bg-black/10">
+                    <Swiper
+                            v-if="categories.length > 0"
+                            :modules="[Autoplay, Pagination, Navigation]"
+                            :slides-per-view="1"
+                            :loop="true"
+                            :pagination="{ clickable: true }"
+                            :autoplay="{ delay: 100000000, disableOnInteraction: false }"
+                            :speed="500"
+                            :navigation="true"
+                            class="w-full h-full rounded-lg overflow-hidden"
+                        >
+                            
+                            <SwiperSlide v-for="(item, index) in categories" :key="`banner-${index}`">
+                                <div v-if="item.label === 'VILLAS'">
+                                    <div class="flex flex-col ">
+                                        <div class="flex items-center justify-center w-full h-full">
+                                            <div class="w-1/2">
+                                                <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
+                                                    VILLAS
+                                                </p>
+                                            </div>
+                                            <div class="w-1/2 h-auto object-cover">
+                                                <img
+                                                    src="/images/Villas/villas/v1.jpg"
+                                                    alt="Villas"
+                                                    class="w-150 h-full object-cover rounded-lg"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-center w-full h-full mt-4">
+                                            <div class="w-1/6 h-1/3 py-13 border border-black">Inc 1</div>
+                                            <div class="w-1/6 h-1/3 py-13 border border-black">Inc 2</div>
+                                            <div class="w-1/6 h-1/3 py-13 border border-black">Inc 3</div>
+                                            <div class="w-1/6 h-1/3 py-13 border border-black">Inc 4</div>
+                                            <div class="w-1/6 h-1/3 py-13 border border-black">Inc 5</div>
+                                            <div class="w-1/6 h-1/3 py-13 border border-black">Inc 6</div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                <div v-else-if="item.label === 'CABINS'">
+                                    <img
+                                        src="/images/Villas/cabins/c1.png"
+                                        alt="Cabins"
+                                        class="w-full h-full rounded-lg"
+                                    />
+                                </div>
+                                <div v-else-if="item.label === 'DWELL'">
+                                    <img
+                                        src="/images/Villas/dwell/d1.jpg"
+                                        alt="Dwell"
+                                        class="w-full h-full rounded-lg"
+                                    />
+                                </div>
+                                <div v-else-if="item.label === 'CABANA'">
+                                    <img
+                                        src="/images/Villas/cabana/c1.jpg"
+                                        alt="Default"
+                                        class="w-full h-full rounded-lg"
+                                    />
+                                </div>
+                            </SwiperSlide>
+                        </Swiper>
+
+                </div>
+                <!-- <div class="grid grid-cols-1 lg:grid-cols-2 gap-15 w-full"> -->
                     <!-- Villas -->
-                    <div class="rounded-lg flex flex-col items-center">
-                        <div>
+                    <!-- <div class="rounded-lg flex flex-col items-center"> -->
+                        <!-- <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 VILLAS
                             </p>
-                        </div>
+                        </div> -->
 
                         <!-- Grand Wakecation -->
                         <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
@@ -190,7 +258,7 @@ onMounted(async () => {
                         </p> -->
 
                         <!-- Signature Grove Escape (click to toggle inclusions) -->
-                        <button
+                        <!-- <button
                             @click="toggleByTitle('The Signature Escape')"
                             @keyup.enter.prevent="toggleByTitle('The Signature Escape')"
                             @keyup.space.prevent="toggleByTitle('The Signature Escape')"
@@ -208,10 +276,10 @@ onMounted(async () => {
                             <ul class="list-disc list-inside space-y-2">
                                 <li v-for="(inc, idx) in inclusionsByTitle('The Signature Escape')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
                             </ul>
-                        </div>
+                        </div> -->
 
                         <!-- Images -->
-                        <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div
                                 class="h-64 md:h-64 bg-cover bg-center rounded-lg"
                                 style="background-image: url('/images/Villas/villas/v1.jpg');"
@@ -221,18 +289,18 @@ onMounted(async () => {
                                 class="h-64 md:h-64 bg-cover bg-center rounded-lg"
                                 style="background-image: url('/images/Villas/villas/v2.png');"
                             ></div>
-                        </div>
+                        </div> -->
                         
                         
-                    </div>
+                    <!-- </div> -->
 
                     <!-- Cabins -->
-                    <div class="rounded-lg flex flex-col items-center">
+                    <!-- <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 CABINS
                             </p>
-                        </div>
+                        </div> -->
 
                         <!-- Glide & Hide: Cabin Edition -->
                         <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
@@ -244,7 +312,7 @@ onMounted(async () => {
                         </p> -->
 
                         <!-- Cabin Fairways Escape (click to toggle inclusions) -->
-                        <button
+                        <!-- <button
                             @click="toggleByTitle('Cabin Fairways Escape')"
                             @keyup.enter.prevent="toggleByTitle('Cabin Fairways Escape')"
                             @keyup.space.prevent="toggleByTitle('Cabin Fairways Escape')"
@@ -262,10 +330,10 @@ onMounted(async () => {
                             <ul class="list-disc list-inside space-y-2">
                                 <li v-for="(inc, idx) in inclusionsByTitle('Cabin Fairways Escape')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
                             </ul>
-                        </div>
+                        </div> -->
 
                         <!-- Images -->
-                        <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div
                                 class="h-64 md:h-64 bg-cover bg-center rounded-lg"
                                 style="background-image: url('/images/Villas/cabins/c1.png');"
@@ -277,15 +345,15 @@ onMounted(async () => {
                             ></div>
                         </div>
 
-                    </div>
+                    </div> -->
 
                     <!-- Dwell -->
-                    <div class="rounded-lg flex flex-col items-center">
+                    <!-- <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 DWELL
                             </p>
-                        </div>
+                        </div> -->
 
                         <!-- Luxe Wakecation -->
                         <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-2 mt-2 cursor-default">
@@ -297,7 +365,7 @@ onMounted(async () => {
                         </p> -->
 
                         <!-- Luxe Grove Escape (click to toggle inclusions) -->
-                        <button
+                        <!-- <button
                             @click="toggleByTitle('The Luxe Escape')"
                             @keyup.enter.prevent="toggleByTitle('The Luxe Escape')"
                             @keyup.space.prevent="toggleByTitle('The Luxe Escape')"
@@ -315,10 +383,10 @@ onMounted(async () => {
                             <ul class="list-disc list-inside space-y-2">
                                 <li v-for="(inc, idx) in inclusionsByTitle('The Luxe Escape')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
                             </ul>
-                        </div>
+                        </div> -->
 
                         <!-- Images -->
-                        <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
 
                             <div
                                 class="h-64 md:h-64 bg-cover bg-center rounded-lg"
@@ -332,18 +400,18 @@ onMounted(async () => {
                             ></div>
                         </div>
 
-                    </div>
+                    </div> -->
 
                     <!-- Cabana -->
-                    <div class="rounded-lg flex flex-col items-center">
+                    <!-- <div class="rounded-lg flex flex-col items-center">
                         <div>
                             <p class="px-6 py-3 bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-blue-900 font-bold rounded-full w-45 md:w-60 text-center mb-6 text-xl cursor-default">
                                 CABANA
                             </p>
-                        </div>
+                        </div> -->
 
                         <!-- Wakecation Gateway (click to toggle inclusions) -->
-                        <button
+                        <!-- <button
                             @click="toggleByTitle('Wakecation Getaway')"
                             @keyup.enter.prevent="toggleByTitle('Wakecation Getaway')"
                             @keyup.space.prevent="toggleByTitle('Wakecation Getaway')"
@@ -361,7 +429,7 @@ onMounted(async () => {
                             <ul class="list-disc list-inside space-y-2">
                                 <li v-for="(inc, idx) in inclusionsByTitle('Wakecation Getaway')" :key="idx" class="text-sm font-medium">{{ inc.title }}</li>
                             </ul>
-                        </div>
+                        </div> -->
 
                         <!-- Grove Retreat Stay + Play -->
                         <!-- <p class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 text-white font-semibold rounded-2xl w-full flex items-center justify-between mb-5 mt-2 cursor-default">
@@ -373,7 +441,7 @@ onMounted(async () => {
                         </p> -->
 
                         <!-- Images -->
-                        <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- <div class="w-full mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
 
                             <div
                                 class="h-64 md:h-64 bg-cover bg-center rounded-lg"
@@ -385,10 +453,10 @@ onMounted(async () => {
                                 class="h-64 md:h-64 bg-cover bg-center rounded-lg"
                                 style="background-image: url('/images/Villas/cabana/c4.jpg');"
                             ></div>
-                        </div>
+                        </div> -->
 
-                    </div>
-                </div>
+                    <!-- </div> -->
+                <!-- </div> -->
             </div>
 
             <!-- Bottom Fade -->
