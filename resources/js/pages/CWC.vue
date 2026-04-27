@@ -446,13 +446,14 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <a href="/cwc/zeach-bar" class="relative lg:absolute bottom-10 md:bottom-15 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-md">
-                    Zeach Bar Menu <br> <span class="text-xs md:text-sm text-[#fecb90]">See Full Menu ></span>
+                <a href="/cwc/zeach-bar" class="relative lg:absolute bottom-10 md:bottom-15 lg:-bottom-15 text-center items-center justify-center gap-2 rounded-2xl md:rounded-3xl bg-[#0a508c] px-6 md:px-12 lg:px-24 py-2 md:py-3 text-white font-a4speed uppercase tracking-wide font-black text-base md:text-xl lg:text-2xl w-full max-w-xs md:max-w-lg">
+                    Restaurant Menu <br> <span class="text-xs md:text-sm text-[#fecb90]">See Full Menu ></span>
                 </a>
 
                 <div class="relative lg:absolute bottom-10 lg:-bottom-35 text-center left-0 w-full px-4 md:px-0 mt-1 md:mt-6 lg:mt-0">
                     <p class="text-[#4b5f7a] text-sm md:text-base lg:text-lg max-w-2xl mx-auto font-normal">
-                        Grab a bite, sip something cool, and soak in the good vibes at <br class="hidden md:block"> <span class="">Zeach Bar, CWC's ultimate hangout spot.</span>
+                        <!-- Grab a bite, sip something cool, and soak in the good vibes at <br class="hidden md:block"> <span class="">Zeach Bar, CWC's ultimate hangout spot.</span> -->
+                         Grab a bite, sip something cool, and soak in the good vibes at <br class="hidden md:block"> <span class="">CWC.</span>
                     </p>
                 </div>
             </div>
