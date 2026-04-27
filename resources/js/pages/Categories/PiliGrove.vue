@@ -227,11 +227,10 @@ const zeachImages = [
                         </div>
                     </div>
 
-                    <div class="absolute md:flex flex-col top-0 w-full">
+                    <div class="absolute flex flex-col md:flex-row  top-0 w-full">
                         <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-screen md:w-1/2 z-0" loading="lazy" />
-                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-screen md:hidden z-0" loading="lazy" />
-                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="hidden md:w-1/2 rotate-y-180 right-0" loading="lazy" />
-                        
+                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-screen md:hidden md:w-0 z-0" loading="lazy" />
+                        <img src="/images/Pili Grove Assets/bgg.png" alt="" class="w-0 hidden md:block md:w-1/2 rotate-y-180" loading="lazy" />
                     </div>
             </div>  
             <div class="">
@@ -240,18 +239,22 @@ const zeachImages = [
         </div>
         
         <div class="flex flex-col md:flex-row max-h-4xl overflow-y-hidden bg-black -mt-10">
+
             <div class="relative w-full h-full object-cover bg-black">
-                <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute mt-20 w-1/2 right-5 h-xl" loading="lazy"/>
+                <!-- <img src="/images/Pili Grove Assets/zeach.png" alt="Waves" class="absolute mt-20 w-1/2 right-5 h-xl" loading="lazy"/> -->
                 <img src="/images/Pili Grove Assets/bgs.jpg" alt="Waves" class="z-1 w-full h-[803px]" loading="lazy"/>
             </div>
             <div class="relative w-full h-full bg-green-600">
-                <div class="grid grid-cols-3 mx-20 mt-25 justify-center absolute">
-                    <div v-for="image in zeachImages">
-                        <img :src=image class="w-[200px] h-auto" loading="lazy"/>
+                <div> 
+                <p class="absolute w-full text-4xl mt-25 font-bold object-center text-center text-white">RESTAURANT</p>
+                </div>
+                <div class="grid grid-cols-3 mt-40 mx-30 items-center justify-center absolute">
+                    <div v-for="image in zeachImages" class="">
+                        <img :src=image class="w-[250px] h-auto" loading="lazy"/>
                     </div>
                 </div>
                 <div> 
-                <p class="absolute text-lg bottom-50 mx-30 object-center text-center text-white">Unwind after a round or simply enjoy a peaceful dining<br /> experience. Food, drinks, and a perfect atmosphere await.</p>
+                <p class="absolute w-full text-lg bottom-20 object-center text-center text-white">Unwind after a round or simply enjoy a peaceful dining<br /> experience. Food, drinks, and a perfect atmosphere await.</p>
                 </div>
                 <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="h-[803px] w-full z-0" loading="lazy"/>             
                 

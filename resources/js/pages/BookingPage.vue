@@ -1195,9 +1195,9 @@ const paymentMethods = [
   { code: 'paymaya', image: '/images/paylogo_maya.png', label: 'Maya', mode: 'qr' },
 ];
 
-const filteredPaymentMethods = computed(() => {
-  return paymentMethods.filter(m => m.mode === selectedMode.value);
-});
+// const filteredPaymentMethods = computed(() => {
+//   return paymentMethods.filter(m => m.mode === selectedMode.value);
+// });
 
 const selectPayment = (method) => {
   selectedPaymentMethodCode.value = method.code;
