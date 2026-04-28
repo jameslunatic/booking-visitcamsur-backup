@@ -467,7 +467,7 @@
                                                 class="h-3 w-3"
                                                 :class="{ 'filter-red': isLiked(pkg.id) }"
                                             />
-                                            {{ pkg.likes_count ?? 0 }}
+                                            <!-- {{ pkg.likes_count ?? 0 }} -->
                                         </span>
                                     </div>
                                     <template
@@ -707,7 +707,7 @@
                                             class="h-3 w-3"
                                             :class="{ 'filter-red': isLiked(pkg.id) }"
                                         />
-                                        {{ pkg.likes_count ?? 0 }}
+                                        <!-- {{ pkg.likes_count ?? 0 }} -->
                                     </span>
                                 </div>
                                 <template
@@ -977,7 +977,7 @@
                                             class="h-3 w-3"
                                             :class="{ 'filter-red': isLiked(pkg.id) }"
                                         />
-                                        {{ pkg.likes_count ?? 0 }}
+                                        <!-- {{ pkg.likes_count ?? 0 }} -->
                                     </span>
                                 </div>
                                 <div>
