@@ -220,7 +220,7 @@ onMounted(async () => {
                             <SwiperSlide v-for="(item, index) in categories" :key="`banner-${index}`">
                                 <div v-if="item.label === 'VILLAS'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Villa' && (!value.seasonal_tags || value.seasonal_tags.length === 0)" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Villa' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">
@@ -344,7 +344,7 @@ onMounted(async () => {
                                 </div>
                                 <div v-else-if="item.label === 'CABINS'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Cabin' && (!value.seasonal_tags || value.seasonal_tags.length === 0)" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Cabin' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">
@@ -468,7 +468,7 @@ onMounted(async () => {
                                 </div>
                                 <div v-else-if="item.label === 'DWELL'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Dwell' && (!value.seasonal_tags || value.seasonal_tags.length === 0)" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Dwell' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">
@@ -592,7 +592,7 @@ onMounted(async () => {
                                 </div>
                                 <div v-else-if="item.label === 'CABANA'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Cabana' && (!value.seasonal_tags || value.seasonal_tags.length === 0)" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Cabana' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">

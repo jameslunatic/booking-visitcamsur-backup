@@ -64,7 +64,7 @@ const fetchUser = async () => {
                         </svg>
                     </div>
                     <div>Average Travel Time</div>
-                    <div class="font-semibold">8 to 10 Hours</div>
+                    <div class="font-semibold md:text-3xl">8 to 10 Hours</div>
                 </div>
                 <div class="w-full md:w-1/2 flex flex-col bg-white rounded-3xl shadow-lg p-6">
                     <div class="p-4 rounded-full bg-skyblue w-fit mb-3"> 
@@ -73,7 +73,7 @@ const fetchUser = async () => {
                         </svg>
                     </div>
                     <div>Distance from Manila</div>
-                    <div class="font-semibold">~400 Kilometers</div>
+                    <div class="font-semibold md:text-3xl">~400 Kilometers</div>
                 </div>
             </div>
             <div class="text-2xl items-start font-bold mt-10">Popular Bus Operators</div>
