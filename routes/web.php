@@ -172,6 +172,18 @@ Route::get('/cwc/zeach-bar/{id}', function ($id) {
     return Inertia::render('CWC/ZeachBarDetail', ['id' => $id]);
 })->name('cwc.zeach-bar.show');
 
+Route::get('/how-to-get-here/airplane', function () {
+    return Inertia::render('HowToGetHere/Airplane');
+})->name('how-to-get-here.airplane');
+
+Route::get('/how-to-get-here/bus', function () {
+    return Inertia::render('HowToGetHere/Bus');
+})->name('how-to-get-here.bus');
+
+Route::get('/how-to-get-here/private-vehicle', function () {
+    return Inertia::render('HowToGetHere/PrivateVehicle');
+})->name('how-to-get-here.private-vehicle');
+
 // Route::get('/cwc', function () {
 //     return Inertia::render('CWC');
 // })->name('cwc');
