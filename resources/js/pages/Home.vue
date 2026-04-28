@@ -7,7 +7,7 @@
         <div class="relative max-w-full bg-[#65cec8] h-[40rem]">
             <div v-if="introBanner" class="fixed inset-0 top-0 left-0 z-50 bg-black/50 flex items-center justify-center backdrop-blur-sm">
             <div class="relative w-full h-screen flex items-center justify-center">
-                <div class="w-full max-w-6xl h-auto">
+                <div class="w-full max-w-7xl h-auto">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
                         <Link :href="route('upcoming-events')">
                         
@@ -17,7 +17,7 @@
                             :slides-per-view="1"
                             :loop="true"
                             :pagination="{ clickable: true }"
-                            :autoplay="{ delay: 4000, disableOnInteraction: false }"
+                            :autoplay="{ delay: 1000000000, disableOnInteraction: false }"
                             :speed="500"
                             :navigation="true"
                             class="w-full h-auto rounded-lg overflow-hidden"
@@ -27,7 +27,7 @@
                                     <img
                                         :src="getPackageImage(item)"
                                         :alt="`Banner ${index + 1}`"
-                                        class="absolute inset-0 w-full h-full object-cover"
+                                        class="absolute inset-0 w-full h-full "
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
                                     <div class="absolute left-6 top-3 flex items-center gap-2 text-md text-slate-700 rounded-full bg-white px-6 py-2 mb-1 mr-2 mt-2">
@@ -42,11 +42,24 @@
                                     <div class="absolute inset-0 bg-black/20"></div>
                                     <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
-                                            <div class=" flex items-center w-35 gap-2 text-xs text-[#EFF4F8] rounded-full bg-[#222222] px-6 py-2 mb-1 mr-2 mt-2">
+                                            <div class=" flex items-center w-40 gap-2 text-xs text-[#EFF4F8] rounded-full bg-[#222222] px-8 py-2 mb-1 mr-2 mt-2">
                                                 <span class="">
                                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 7V12H15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
                                                 </span>
-                                                <span>N days left</span>
+                                                <span>{{
+                                                    (() => {
+                                                        const today = new Date();
+                                                        const start = new Date(item.recommended_start_date);
+
+                                                        today.setHours(0,0,0,0);
+                                                        start.setHours(0,0,0,0);
+
+                                                        const diff = (start - today) / (1000 * 60 * 60 * 24);
+
+                                                        return diff > 0 ? diff + ' days left' : 'Started';
+                                                    })()
+                                                    }} 
+                                                </span>
                                             </div>
                                             <div class="text-sm md:text-xl font-semibold w-300 flex flex-row items-center gap-2">
                                                 <p>
