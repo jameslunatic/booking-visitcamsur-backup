@@ -255,10 +255,10 @@
                                         <div class="flex justify-between">
                                         <div class="flex flex-col gap-2">
                                             <h3 class="text-xl md:text-2xl font-bold">{{ item.title || item.name }}</h3>
-                                            <p class="text-md line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p>
+                                            <!-- <p class="w-2/3 text-md line-clamp-2">{{ item.description || item.summary || 'This is a description' }}</p> -->
                                         </div>
-                                        <div class="flex items-center justify-end pt-2">
-                                            <span class="text-2xl md:text-4xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                        <div class="flex items-baseline justify-end pt-2  mr-3">
+                                            <span class="text-2xl h-full md:text-3xl items-baseline font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
                                             <!-- <button 
                                                 @click.stop.prevent="bookNow(item)"
                                                 class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition-colors"
