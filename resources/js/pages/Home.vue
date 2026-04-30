@@ -808,8 +808,11 @@
                                                 ((pkg.amount_per_pax_usd).toLocaleString())
                                                 }}</span>
                                             </div>
-                                            <div class="text-xs font-normal text-gray-400">
-                                                per night
+                                            <div class="text-xs text-gray-400">
+                                                <span v-if="pkg.number_of_pax === 1">per night</span>
+                                                <span v-else-if="pkg.number_of_pax > 1">
+                                                    per person
+                                                </span>
                                             </div>
                                             
                                             <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
@@ -821,8 +824,11 @@
                                                 }}</span>
                                                 
                                             </div>
-                                            <div class="text-xs font-normal text-gray-400">
-                                                per night
+                                            <div class="text-xs text-gray-400">
+                                                <span v-if="pkg.number_of_pax === 1">per night</span>
+                                                <span v-else-if="pkg.number_of_pax > 1">
+                                                    per person
+                                                </span>
                                             </div>
                                             <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                         </div>
@@ -1502,8 +1508,8 @@
                         </div>
                     </Link>
                 
-                    <!-- <Link :href="route('how-to-get-here.private-vehicle')" class="flex gap-4 items-center justify-center bg-white shadow-md shadow-gray-200 md:w-1/3 rounded-2xl p-4"> -->
-                    <div class="flex gap-4 items-center justify-center bg-white shadow-md shadow-gray-200 md:w-1/3 rounded-2xl p-4">
+                    <Link :href="route('how-to-get-here.private-vehicle')" class="flex gap-4 items-center justify-center bg-white shadow-md shadow-gray-200 md:w-1/3 rounded-2xl p-4">
+                    <!-- <div class="flex gap-4 items-center justify-center bg-white shadow-md shadow-gray-200 md:w-1/3 rounded-2xl p-4"> -->
                         
                         <div class="bg-blue-100 h-15 w-15 shrink-0 rounded-full flex items-center justify-center">
                             <svg width="30" height="30" viewBox="0 0 512 455" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1515,7 +1521,7 @@
                             <p class="font-semibold text-gray-700">Private Vehicle</p>
                             <p class="text-sm text-gray-500">Scenic drive via Pan-Philipine Highway</p>
                         </div>
-                    </div>
+                    </Link>
                     
                 </div>
             </div>

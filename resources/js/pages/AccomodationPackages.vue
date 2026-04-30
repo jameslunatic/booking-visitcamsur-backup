@@ -46,6 +46,18 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const currentPage = ref(1);
 const lastPage = ref(1);
+const selectedTag = ref('')
+const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 'rating-asc'>('recommended');
+
+const filterPackages = computed(() => {
+    const list = [...accomodation.value];
+    
+    if (selectedTag.value) {
+        list = list.filter(pkg =>
+        pkg.seasonal_tags?.some(tag => tag.slug === selectedTag.value)
+        )
+  }
+});
 
 async function fetchAccomodationPackages(page = 1, useCache = true) {
     loadingPackages.value = true;
@@ -73,7 +85,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
         //         Accept: 'application/json',
         //     },
         // });
-        const res = await fetch(`${API_BASE}/accommodation-packages?page=${page}$`, {
+        const res = await fetch(`${API_BASE}/accommodation-packages?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -173,8 +185,33 @@ function bookNow(accommodation: any) {
         ></div>
         <AppHeader :user="user" />
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
-            <h2 class="text-lg font-bold text-black md:text-xl">Experiences Packages</h2>
-            <p class="text-xs text-slate-700 md:text-sm">Rest well. Explore more.</p>
+            <div class="flex justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-black md:text-xl">Experiences Packages</h2>
+                    <p class="text-xs text-slate-700 md:text-sm">Rest well. Explore more.</p>
+                </div>
+
+                <div class="p-3">
+  <div class="relative inline-block w-48">
+    <select
+      v-model="selectedTag"
+      class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+    >
+      <option value="">All Packages</option>
+      <option value="featured-package">Featured</option>
+      <option value="summer-sale">Summer Sale</option>
+    </select>
+
+    <!-- Dropdown Icon -->
+    <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-500">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </div>
+</div>
+            </div>
             <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 <Link v-for="item in accomodationWithCart" :key="item.id" :href="route('accommodations.show', item.id)" class="w-full flex-shrink-0">
                     <Card class="h-full transition-shadow hover:shadow-lg">
@@ -286,8 +323,11 @@ function bookNow(accommodation: any) {
                                         ((item.amount_per_pax_usd).toLocaleString())
                                         }}</span>
                                     </div>
-                                    <div class="text-xs font-normal text-gray-400">
-                                        per night
+                                    <div class="text-xs text-gray-400">
+                                        <span v-if="item.number_of_pax === 1">per night</span>
+                                        <span v-else-if="item.number_of_pax > 1">
+                                            per person
+                                        </span>
                                     </div>
                                     
                                     <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
@@ -299,8 +339,11 @@ function bookNow(accommodation: any) {
                                         }}</span>
                                         
                                     </div>
-                                    <div class="text-xs font-normal text-gray-400">
-                                        per night
+                                    <div class="text-xs text-gray-400">
+                                        <span v-if="item.number_of_pax === 1">per night</span>
+                                        <span v-else-if="item.number_of_pax > 1">
+                                            per person
+                                        </span>
                                     </div>
                                     <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                 </div>
