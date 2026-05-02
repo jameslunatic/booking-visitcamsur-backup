@@ -9,7 +9,7 @@ import { Link, router } from '@inertiajs/vue3';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import axios from 'axios';
-import { onMounted, ref, computed } from 'vue';
+import { onMounted, ref, computed, watch } from 'vue';
 defineOptions({
     name: 'AccomodationPackagesWinter',
 });
@@ -48,16 +48,6 @@ const currentPage = ref(1);
 const lastPage = ref(1);
 const selectedTag = ref('')
 const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 'rating-asc'>('recommended');
-
-const filterPackages = computed(() => {
-    const list = [...accomodation.value];
-    
-    if (selectedTag.value) {
-        list = list.filter(pkg =>
-        pkg.seasonal_tags?.some(tag => tag.slug === selectedTag.value)
-        )
-  }
-});
 
 async function fetchAccomodationPackages(page = 1, useCache = true) {
     loadingPackages.value = true;
@@ -137,6 +127,42 @@ const accomodationWithCart = computed(() => {
     }));
 });
 
+const filterPackages = computed(() => {
+  let list = [...accomodationWithCart.value];
+
+  if (selectedTag.value) {
+    list = list.filter(pkg =>
+      pkg.seasonal_tags?.some(tag =>
+        tag.slug.toLowerCase() === selectedTag.value.toLowerCase()
+      )
+    );
+  }
+
+  return list;
+});
+
+const allTags = computed(() => {
+  const map = new Map()
+
+  accomodationWithCart.value.forEach(pkg => {
+    pkg.seasonal_tags?.forEach(tag => {
+      if (!map.has(tag.slug)) {
+        map.set(tag.slug, {
+          slug: tag.slug,
+          name: tag.name
+        })
+      }
+    })
+  })
+
+  return Array.from(map.values())
+})
+
+
+watch(selectedTag, (val) => {
+  console.log('Selected:', val)
+})
+
 // function addToTripCart(item: any) { ...old simple add... }
 function addToTripCart(item: any) {
     // Resolve image
@@ -198,8 +224,9 @@ function bookNow(accommodation: any) {
       class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
     >
       <option value="">All Packages</option>
-      <option value="featured-package">Featured</option>
-      <option value="summer-sale">Summer Sale</option>
+        <option v-for="tag in allTags" :key="tag" :value="tag.slug">
+        {{ tag.name }}
+        </option>
     </select>
 
     <!-- Dropdown Icon -->
@@ -213,7 +240,7 @@ function bookNow(accommodation: any) {
 </div>
             </div>
             <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <Link v-for="item in accomodationWithCart" :key="item.id" :href="route('accommodations.show', item.id)" class="w-full flex-shrink-0">
+                <Link v-for="item in filterPackages" :key="item.id" :href="route('accommodations.show', item.id)" class="w-full flex-shrink-0">
                     <Card class="h-full transition-shadow hover:shadow-lg">
                         <!-- Image/Placeholder -->
                         <div class="h-45 w-full overflow-hidden rounded-t-xl bg-gray-500">
