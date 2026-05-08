@@ -1684,9 +1684,16 @@ const tourWithCart = computed(() => {
 });
 
 const accomodationWithCart = computed(() => {
-    return accomodation.value.map(item => ({
-        ...item,
-        _isInCart: !!getCartItems.value.find((cartItem) => cartItem.id === String(item.id) && cartItem.type === 'accommodation')
+    return accomodation.value
+    .filter(item => 
+      !item.seasonal_tags?.some(tag => tag.slug === 'featured-package')
+    )
+    .map(item => ({
+      ...item,
+      _isInCart: !!getCartItems.value.find(cartItem =>
+        cartItem.id === String(item.id) &&
+        cartItem.type === 'accommodation'
+      )
     }));
 });
 
@@ -1694,13 +1701,13 @@ const { showSuccess } = useToast();
 
 const upcomingWithCart = computed(() => {
    return accomodation.value
-        .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest'))
+        .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || item.seasonal_tags?.some(tag => tag.slug === 'featured-package')) //Replace this feature-package as feature-event
         .map(item => ({
             ...item,
             _isInCart: !!getCartItems.value.find((cartItem) => 
                 cartItem.id === String(item.id) && 
                 cartItem.type === 'accommodation' && 
-                cartItem.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest')
+                cartItem.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || cartItem.seasonal_tags?.some(tag => tag.slug === 'featured-package')
             )
         }));
 });
