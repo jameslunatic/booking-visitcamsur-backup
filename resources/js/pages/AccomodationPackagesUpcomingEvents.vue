@@ -120,13 +120,13 @@ const { showSuccess } = useToast();
 // Computed property to add _isInCart to each accommodation
 const accomodationWithCart = computed(() => {
    return accomodation.value
-        .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest'))
+        .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || item.seasonal_tags?.some(tag => tag.slug === 'featured-event')) //Replace this feature-package as feature-event
         .map(item => ({
             ...item,
             _isInCart: !!getCartItems.value.find((cartItem) => 
                 cartItem.id === String(item.id) && 
                 cartItem.type === 'accommodation' && 
-                cartItem.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest')
+                cartItem.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || cartItem.seasonal_tags?.some(tag => tag.slug === 'featured-event')
             )
         }));
 });
@@ -186,7 +186,7 @@ function bookNow(accommodation: any) {
                 <Link v-for="item in accomodationWithCart" :key="item.id" :href="route('accommodations.show', item.id)" class="w-full flex-shrink-0">
                     <Card class="h-full transition-shadow hover:shadow-lg">
                             <!-- Image/Placeholder -->
-                            <div class="h-45 w-full overflow-hidden rounded-t-xl bg-gray-500">
+                            <div class="h-full w-full overflow-hidden rounded-t-xl bg-gray-500">
                                 <img
                                     :src="item.featured_image?.full_url || '/images/logo_blue.png'"
                                     :alt="item.title || item.name"
@@ -201,7 +201,7 @@ function bookNow(accommodation: any) {
                             </div>
 
                             <!-- Description and Title -->
-                            <div class="px-5">
+                            <div class="px-5" v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" >
                                 <CardTitle class="ml-auto">
                                     {{ item.title }}
                                 </CardTitle>
@@ -211,7 +211,7 @@ function bookNow(accommodation: any) {
                             </div>
 
                             <!-- Days, Nights, and Pax Information -->
-                            <div class="flex flex-wrap gap-2 mx-6 mb-3">
+                            <div v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" class="flex flex-wrap gap-2 mx-6 mb-3">
                                 <div class="flex gap-2 text-xs mb-1">
                                     <span class="line-clamp-2">{{ item.description }}</span>
                                 </div>
@@ -285,7 +285,7 @@ function bookNow(accommodation: any) {
                                 </div>
                             </div>
 
-                        <div class="mt-auto flex items-center m-6">
+                        <div class="mt-auto flex items-center m-6" v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" >
                                 <div class="flex flex-wrap items-center">
                                     <div v-if="item.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="flex flex-col leading-tight justify-start">
                                         <div>

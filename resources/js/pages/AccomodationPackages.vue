@@ -121,9 +121,16 @@ const { showSuccess } = useToast();
 
 // Computed property to add _isInCart to each accommodation
 const accomodationWithCart = computed(() => {
-    return accomodation.value.map(item => ({
-        ...item,
-        _isInCart: !!getCartItems.value.find((cartItem) => cartItem.id === String(item.id) && cartItem.type === 'accommodation')
+    return accomodation.value
+    .filter(item => 
+      !item.seasonal_tags?.some(tag => tag.slug === 'featured-event')
+    )
+    .map(item => ({
+      ...item,
+      _isInCart: !!getCartItems.value.find(cartItem =>
+        cartItem.id === String(item.id) &&
+        cartItem.type === 'accommodation'
+      )
     }));
 });
 

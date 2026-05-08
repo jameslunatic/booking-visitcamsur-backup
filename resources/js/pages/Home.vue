@@ -13,7 +13,7 @@
                         
                         <Swiper
                             v-if="upcomingWithCart.length > 0"
-                            :modules="[Autoplay, Pagination]"
+                            :modules="[Autoplay, Pagination, Navigation]"
                             :slides-per-view="1"
                             :loop="true"
                             :pagination="{ clickable: true }"
@@ -27,7 +27,7 @@
                                     <img
                                         :src="getPackageImage(item)"
                                         :alt="`Banner ${index + 1}`"
-                                        class="absolute inset-0 w-full h-full "
+                                        class="absolute inset-0 w-full h-full object-contain"
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
                                     <div class="absolute left-6 top-3 flex items-center gap-2 text-md text-slate-700 rounded-full bg-white px-6 py-2 mb-1 mr-2 mt-2">
@@ -40,7 +40,7 @@
                                         <span>Limited-time Festival</span>
                                     </div>
                                     <div class="absolute inset-0 bg-black/20"></div>
-                                    <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
+                                    <div v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
                                             <div class=" flex items-center w-40 gap-2 text-xs text-[#EFF4F8] rounded-full bg-[#222222] px-8 py-2 mb-1 mr-2 mt-2">
                                                 <span class="">
@@ -2586,13 +2586,13 @@ onUnmounted(() => {
     height: 100%;
 }
 
-.swiper-button-next {
+:deep(.swiper-button-next) {
     right: 2rem;
-    color: #c7e150;
+    color: #ffffff;
 }
-.swiper-button-prev {
+:deep(.swiper-button-prev) {
     left: 2rem;
-    color: #c7e150;
+    color: #ffffff;
 }
 :deep(.swiper-pagination-bullet) {
     width: 8px !important;

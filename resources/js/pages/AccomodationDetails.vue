@@ -19,19 +19,25 @@
                 <!-- Breadcrumb -->
                 <!-- Title -->
                 <Card class="mb-5 h-full">
-                    <div v-if="pkg?.images?.length" class="relative h-100 w-full overflow-hidden rounded-xl">
+                    <div v-if="pkg?.images?.length" 
+                        class="relative w-full overflow-hidden rounded-xl"
+                        :class="pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event') ? 'h-full' : 'h-100'"
+                        >
                         <!-- Images -->
                         <div class="flex transition-transform duration-500 ease-in-out" :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
                             <div
                                 v-for="(image, index) in pkg.images"
                                 :key="index"
                                 class="h-100 min-w-full transition-transform duration-[4500ms] ease-in-out"
-                                :class="index === 0 || index === currentIndex ? 'scale-110' : 'scale-100'"
+                                :class="[
+                                (index === 0 || index === currentIndex) ? 'scale-100' : 'scale-100',
+                                pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event') ? 'h-200' : 'h-100'
+                                ]"
                             >
                                 <img
                                     :src="image?.full_url || '/images/logo_blue.png'"
                                     :alt="pkg.title"
-                                    class="h-full w-full rounded-xl object-cover"
+                                    class="h-full w-full rounded-xl"
                                     @error="onImageError"
                                 />
                             </div>
@@ -75,7 +81,7 @@
                 </div> -->
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
+                <div class="mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6" v-if="pkg.seasonal_tags === 'featured-event'">
                     <div class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
                         <span class="text-xs text-slate-600 md:text-sm">Camarines Sur Watersports Complex</span>
@@ -279,25 +285,11 @@
                                 class="h-12 w-12 flex-shrink-0 rounded-lg object-cover md:h-16 md:w-16"
                                 @error="onImageError($event)"
                             />
-                            <div class="min-w-0 flex-1">
+                            <div class="min-w-0 flex-1" >
                                 <div class="truncate text-sm font-semibold text-slate-900 md:text-base">{{ rec.title }}</div>
                                 <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm">
-                                    <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    <span>{{ rec.average_rating || '4.9' }}</span>
-                                    <span class="text-slate-400">|</span>
-                                    <!-- Set rec as price_per_person -->
-                                    <div v-if="rec.id == 9 || rec.id == 10">
-                                        <span>$ {{ rec.amount_per_pax_usd }}</span>
-                                        <span class="text-xs text-slate-400"> per night</span>
-                                    </div>
-                                    <div v-else>
-                                        <span>{{ rec.amount_per_pax}}</span>
-                                        <span class="text-xs text-slate-400"> per person</span>
-                                    </div>
+                                    
+                                    
                                 </div>
                             </div>
                         </Link>
