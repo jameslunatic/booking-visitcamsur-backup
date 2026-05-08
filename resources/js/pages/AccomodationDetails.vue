@@ -90,7 +90,7 @@
                     </div>
                 </div>
                 <!-- Image Gallery -->
-                <div>
+                <div v-if="pkg.seasonal_tags === 'featured-event'" >
                     <div class="flex">
                         <div class="flex h-6 w-6 items-center justify-center rounded-md bg-black">
                             <svg
@@ -121,7 +121,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="my-6 md:my-8">
+                <div class="my-6 md:my-8" v-if="pkg.seasonal_tags === 'featured-event'">
                     <div class="flex flex-col gap-3 sm:flex-row">
                         <button
                             @click="addToTripCart"
@@ -249,7 +249,7 @@
                 </div>
 
                 <!-- Terms and Conditions -->
-                <div class="my-6 md:my-8">
+                <div class="my-6 md:my-8" v-if="pkg.seasonal_tags === 'featured-event'">
                     <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
                         <!-- <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                         <div>
