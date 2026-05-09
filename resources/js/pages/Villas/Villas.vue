@@ -379,7 +379,8 @@ onMounted(async () => {
                                 </div>
                                 <div v-else-if="item.label === 'CABINS'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Cabin' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Cabin' && value.slug === 'CABIN FAIRWAYS ESCAPE' &&
+                                            value.number_of_days === selectedDays" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">
@@ -468,11 +469,39 @@ onMounted(async () => {
                                                             {{ item.title }}
                                                         </div>
                                                     </div>
-                                                    <div class="flex items-center justify-between mx-10">
-                                                        <div class="flex gap-1 items-end">
-                                                            <div class="text-3xl font-bold">₱ {{ value.amount_per_pax }}</div>
-                                                            <div class="text-lg text-gray-600 items-end">/per person</div>
+                                                    <div class="flex items-center -mt-3 justify-between mx-10">
+                                                        <div class="flex gap-10 items-end">
+                                                            <div class="flex flex-col gap-1 justify-center">
+                                                                <div class="flex gap-1 text-3xl font-bold items-center">
+                                                                    <span>₱ {{ value.amount_per_pax }}</span>
+                                                                    <span class="text-lg font-normal text-gray-600 ">/per person</span>
+                                                                </div>
+                                                                <div class="flex gap-3 text-lg text-gray-600 items-end">
+                                                                    <div class="flex rounded-full">
+                                                                    <button
+                                                                        @click="selected = '3'"
+                                                                        class="px-3  rounded-l-full transition"
+                                                                        :class="selected === '3' 
+                                                                            ? 'bg-[#1E88E5] text-white' 
+                                                                            : 'bg-white hover:bg-sky-200 text-[#1E88E5]'"
+                                                                        >
+                                                                        3 days
+                                                                    </button>
+                                                                    <!-- 1 Night -->
+                                                                    <button
+                                                                        @click="selected = '1'"
+                                                                        class="px-3 rounded-r-full transition"
+                                                                        :class="selected === '1' 
+                                                                            ? 'bg-[#1E88E5] text-white' 
+                                                                            : 'bg-white hover:bg-sky-200 text-[#1E88E5]'"
+                                                                        >
+                                                                        1 night
+                                                                    </button>
+                                                                </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
+                                                        
                                                         <button @click="bookNow(value.id)" class="cursor-pointer">
                                                             <div class="text-2xl bg-[#1E88E5] hover:bg-[#1871be] text-white font-semibold px-6 py-3 rounded-full">Book Now</div>
                                                         </button>
@@ -503,7 +532,8 @@ onMounted(async () => {
                                 </div>
                                 <div v-else-if="item.label === 'DWELL'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Dwell' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Dwell' && value.slug === 'THE LUXE WAKECATION' &&
+                                            value.number_of_days === selectedDays" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">
@@ -592,11 +622,39 @@ onMounted(async () => {
                                                             {{ item.title }}
                                                         </div>
                                                     </div>
-                                                    <div class="flex items-center justify-between mx-10">
-                                                        <div class="flex gap-1 items-end">
-                                                            <div class="text-3xl font-bold">₱ {{ value.amount_per_pax }}</div>
-                                                            <div class="text-lg text-gray-600 items-end">/per person</div>
+                                                    <div class="flex items-center -mt-3 justify-between mx-10">
+                                                        <div class="flex gap-10 items-end">
+                                                            <div class="flex flex-col gap-1 justify-center">
+                                                                <div class="flex gap-1 text-3xl font-bold items-center">
+                                                                    <span>₱ {{ value.amount_per_pax }}</span>
+                                                                    <span class="text-lg font-normal text-gray-600 ">/per person</span>
+                                                                </div>
+                                                                <div class="flex gap-3 text-lg text-gray-600 items-end">
+                                                                    <div class="flex rounded-full">
+                                                                    <button
+                                                                        @click="selected = '3'"
+                                                                        class="px-3  rounded-l-full transition"
+                                                                        :class="selected === '3' 
+                                                                            ? 'bg-[#1E88E5] text-white' 
+                                                                            : 'bg-white hover:bg-sky-200 text-[#1E88E5]'"
+                                                                        >
+                                                                        3 days
+                                                                    </button>
+                                                                    <!-- 1 Night -->
+                                                                    <button
+                                                                        @click="selected = '1'"
+                                                                        class="px-3 rounded-r-full transition"
+                                                                        :class="selected === '1' 
+                                                                            ? 'bg-[#1E88E5] text-white' 
+                                                                            : 'bg-white hover:bg-sky-200 text-[#1E88E5]'"
+                                                                        >
+                                                                        1 night
+                                                                    </button>
+                                                                </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
+                                                        
                                                         <button @click="bookNow(value.id)" class="cursor-pointer">
                                                             <div class="text-2xl bg-[#1E88E5] hover:bg-[#1871be] text-white font-semibold px-6 py-3 rounded-full">Book Now</div>
                                                         </button>
@@ -627,7 +685,8 @@ onMounted(async () => {
                                 </div>
                                 <div v-else-if="item.label === 'CABANA'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
-                                        <div v-if="value.room_type === 'Cabana' && value.seasonal_tags?.some(tag => tag.slug === 'featured-package')" class="flex flex-col items-center justify-center gap-6">
+                                        <div v-if="value.room_type === 'Cabana' && value.slug === 'WAKECATION GETAWAY' &&
+                                            value.number_of_days === selectedDays" class="flex flex-col items-center justify-center gap-6">
                                             <div class="flex w-full h-full justify-center gap-6">
                                                 <div class="w-2/3 h-full flex flex-col">
                                                     <div class="flex flex-col h-full rounded-full gap-2 items-center justify-center overflow-hidden w-full py-2  mt-10">
@@ -716,11 +775,39 @@ onMounted(async () => {
                                                             {{ item.title }}
                                                         </div>
                                                     </div>
-                                                    <div class="flex items-center justify-between mx-10">
-                                                        <div class="flex gap-1 items-end">
-                                                            <div class="text-3xl font-bold">₱ {{ value.amount_per_pax }}</div>
-                                                            <div class="text-lg text-gray-600 items-end">/per person</div>
+                                                    <div class="flex items-center -mt-3 justify-between mx-10">
+                                                        <div class="flex gap-10 items-end">
+                                                            <div class="flex flex-col gap-1 justify-center">
+                                                                <div class="flex gap-1 text-3xl font-bold items-center">
+                                                                    <span>₱ {{ value.amount_per_pax }}</span>
+                                                                    <span class="text-lg font-normal text-gray-600 ">/per person</span>
+                                                                </div>
+                                                                <div class="flex gap-3 text-lg text-gray-600 items-end">
+                                                                    <div class="flex rounded-full">
+                                                                    <button
+                                                                        @click="selected = '3'"
+                                                                        class="px-3  rounded-l-full transition"
+                                                                        :class="selected === '3' 
+                                                                            ? 'bg-[#1E88E5] text-white' 
+                                                                            : 'bg-white hover:bg-sky-200 text-[#1E88E5]'"
+                                                                        >
+                                                                        3 days
+                                                                    </button>
+                                                                    <!-- 1 Night -->
+                                                                    <button
+                                                                        @click="selected = '1'"
+                                                                        class="px-3 rounded-r-full transition"
+                                                                        :class="selected === '1' 
+                                                                            ? 'bg-[#1E88E5] text-white' 
+                                                                            : 'bg-white hover:bg-sky-200 text-[#1E88E5]'"
+                                                                        >
+                                                                        1 night
+                                                                    </button>
+                                                                </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
+                                                        
                                                         <button @click="bookNow(value.id)" class="cursor-pointer">
                                                             <div class="text-2xl bg-[#1E88E5] hover:bg-[#1871be] text-white font-semibold px-6 py-3 rounded-full">Book Now</div>
                                                         </button>
