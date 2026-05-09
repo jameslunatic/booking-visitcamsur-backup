@@ -816,51 +816,7 @@
                                 <!-- Modal component -->
                                 <Teleport to="body">
                                     <Payment
-                                        v-if="showModal && !isWakefestPackage"
-                                        :show-modal="showModal"
-                                        :step="modalStep"
-                                        :referenceNo="bookingReference"
-                                        :bookingReference="bookingReference"
-                                        :paymentReference="paymentReference"
-                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                        :package-price="totalPrice"
-                                        :payment-method="selectPayment"
-                                        :payment-type="'full'"
-                                        :location="packageData?.location"
-                                        :date="formatDate(bookingForm.bookDate)"
-                                        :time="packageTime"
-                                        :lead-guest="contactPersonFullName"
-                                        :email="bookingForm.contactPerson.email"
-                                        :contact="'+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no"
-                                        :description="packageData?.title"
-                                        :pax="selectedTier"
-                                        :amount="totalPrice"
-                                        :selected-mode="selectedMode"
-                                        :booking-data="{
-                                            bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
-                                            bookable_id: props.id,
-                                            booking_date: new Date().toISOString().split('T')[0],
-                                            travel_date: bookingForm.bookDate,
-                                            booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
-                                            number_of_people: totalGuests,
-                                            contact_email: bookingForm.contactPerson.email,
-                                            group_contact_person: {
-                                                fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
-                                                phone: selectCountryCode.dial + bookingForm.contactPerson.mobile_no,
-                                                email: bookingForm.contactPerson.email,
-                                            },
-                                            customer_details: {
-                                                contact_person: bookingForm.contactPerson,
-                                                travelers: travelers,
-                                            },
-                                            total_amount: totalPrice,
-                                            payment_method: selectedMode,
-                                        }"
-                                        @close-modal="handleCloseModal"
-                                        @book-package="handleBookPackage"
-                                    />
-                                    <Payment
-                                        v-else-if="showModal && isWakefestPackage"
+                                        v-if="showModal"
                                         :show-modal="showModal"
                                         :step="modalStep"
                                         :referenceNo="bookingReference"
@@ -895,12 +851,7 @@
                                             },
                                             customer_details: {
                                                 contact_person: bookingForm.contactPerson,
-                                                travelers: [
-                                                    {
-                                                        name: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),
-                                                        age: 25, // Default age for WakeFest traveler, can be modified to accept user input if needed
-                                                    },
-                                                ],
+                                                travelers: travelers,
                                             },
                                             total_amount: totalPrice,
                                             payment_method: selectedMode,
