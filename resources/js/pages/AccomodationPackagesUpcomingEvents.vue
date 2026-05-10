@@ -201,7 +201,7 @@ function bookNow(accommodation: any) {
                             </div>
 
                             <!-- Description and Title -->
-                            <div class="px-5" v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" >
+                            <div class="px-5"  >
                                 <CardTitle class="ml-auto">
                                     {{ item.title }}
                                 </CardTitle>
@@ -211,7 +211,7 @@ function bookNow(accommodation: any) {
                             </div>
 
                             <!-- Days, Nights, and Pax Information -->
-                            <div v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" class="flex flex-wrap gap-2 mx-6 mb-3">
+                            <div class="flex flex-wrap gap-2 mx-6 mb-3">
                                 <div class="flex gap-2 text-xs mb-1">
                                     <span class="line-clamp-2">{{ item.description }}</span>
                                 </div>
@@ -230,7 +230,7 @@ function bookNow(accommodation: any) {
                                     </span>
                                     <span>{{ item.duration_text }}</span>
                                 </div>
-                                <div class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
+                                <div class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1" v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
                                     <span class="pl-1">
                                         <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <g clip-path="url(#clip0_663_38)">

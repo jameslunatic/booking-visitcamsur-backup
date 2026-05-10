@@ -130,6 +130,15 @@ async function confirmPayment() {
 
       const bookingData = await bookingResponse.json();
       const bookingReference = bookingData.data?.booking_reference || bookingData.data?.reference_number || bookingData.reference_number;
+      if (bookingReference) {
+        localStorage.setItem('pending_booking_ref', bookingReference);
+        localStorage.setItem('pending_booking_email', props.email);
+        
+        console.log('localStorage before redirect:', {
+          ref: localStorage.getItem('pending_booking_ref'),
+          email: localStorage.getItem('pending_booking_email')
+        });
+      }
       if (!bookingReference) {
         throw new Error('No reference number found in booking response');
       }
@@ -179,6 +188,7 @@ async function confirmPayment() {
       const data = await response.json();
       if (data.success && data.data?.payment_url) {
         const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
+        const savedEmail = localStorage.getItem('pending_booking_email');
         localStorage.setItem('paymentReference', paymentReference);
         // Clear cart items if booked from cart
         try {

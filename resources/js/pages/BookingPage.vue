@@ -1529,6 +1529,44 @@ function selectPaymentMethod(code: string) {
     selectedPaymentMethodCode.value = code;
 }
 
+onMounted(async () => {
+    const savedRef = localStorage.getItem('pending_booking_ref');
+    const savedEmail = localStorage.getItem('pending_booking_email');
+    console.log("Saved Ref: ", savedRef);
+    console.log("Saved Ref: ", savedEmail);
+    if (savedRef) {
+        console.log("Found pending booking, attempting to cancel:", savedRef);
+        await cancelPendingBooking(savedRef, savedEmail);
+    }
+});
+
+const cancelPendingBooking = async (reference, email) => {
+    const token = localStorage.getItem('token');
+    try {
+        await fetch(`${API_BASE}/bookings/${reference}/cancel?email=${email}`, {
+        method: 'POST',
+        headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: token ? `Bearer ${token}` : ''
+        }
+        });
+        
+        // CRITICAL: Remove it from storage so it doesn't cancel again on next refresh
+        localStorage.removeItem('pending_booking_ref');
+        localStorage.removeItem('pending_booking_email');
+        
+        // Clean up UI state
+        // booking.value.booking_reference = null;
+        showModal.value = false;
+
+        console.log("Ghost booking cleared successfully.");
+    } catch (error) {
+        console.error("Failed to cancel ghost booking", error);
+        // Optional: remove anyway if the error is "Booking not found"
+    }
+};
+
 async function proceedToPayment() {
     // Check availability first
     if (!bookingForm.value.bookDate) {
@@ -1549,17 +1587,6 @@ async function proceedToPayment() {
     };
 
     const contact = bookingForm.value.contactPerson;
-
-    // Log the data being sent
-    // console.log('Proceed to Payment - Form Data:', {
-    //     contactPerson: contact,
-    //     selectedPaymentMethod: selectedMode.value,
-    //     selectedTier: selectedTier.value,
-    //     guestCounts: guestCounts.value,
-    //     totalPrice: totalPrice.value,
-    //     bookDate: bookingForm.value.bookDate,
-    //     packageData: packageData.value,
-    // });
     let hasError = false;
     let firstErrorField = '';
 
@@ -1582,25 +1609,12 @@ async function proceedToPayment() {
         if (!hasError) firstErrorField = 'emailInput';
         hasError = true;
     }
-    // if (!contact.mobile_no) {
-    //     contactErrors.value.mobile_no = 'Contact number is required.';
-    //     if (!hasError) firstErrorField = 'mobileNoInput';
-    //     hasError = true;
-    // } else 
+
     if (contact.mobile_no && !/^\d+$/.test(contact.mobile_no)) {
         contactErrors.value.mobile_no = 'Please enter a valid contact number (digits only).';
         if (!hasError) firstErrorField = 'mobileNoInput';
         hasError = true;
     } 
-    // else if (contact.mobile_no && contact.mobile_no.length !== 10) {
-    //     contactErrors.value.mobile_no = 'Contact number must be exactly 10 digits.';
-    //     if (!hasError) firstErrorField = 'mobileNoInput';
-    //     hasError = true;
-    // } else if (contact.mobile_no && !/^9\d{9}$/.test(contact.mobile_no)) {
-    //     contactErrors.value.mobile_no = 'Contact number must start with 9 and be 10 digits.';
-    //     if (!hasError) firstErrorField = 'mobileNoInput';
-    //     hasError = true;
-    // }
 
     if (hasError) {
         await nextTick();
@@ -1610,15 +1624,7 @@ async function proceedToPayment() {
         }
         return;
     }
-
-    // if (!selectedPaymentMethodCode.value) {
-    //     alert('Please select a payment method');
-    //     return;
-    // }
-
-    // await getPaymentMethodDetails(selectedPaymentMethodCode.value);
-
-    // Just show the modal - booking will be created in Payment.vue
+    
     showModal.value = true;
 }
 
