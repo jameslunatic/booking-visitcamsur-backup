@@ -9,7 +9,7 @@
             <div class="relative w-full h-screen flex items-center justify-center">
                 <div class="w-full max-w-7xl h-auto">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
-                        <Link :href="route('upcoming-events')">
+                        <Link :href="route('upcoming-events')" @click="introBanner = false;">
                         
                         <Swiper
                             v-if="upcomingWithCart.length > 0"
@@ -2342,7 +2342,7 @@ watch(introBanner, (newVal) => {
         // Auto-close intro banner after 30 seconds
         introBannerTimeout = setTimeout(() => {
             introBanner.value = false;
-        }, 100000000000000); //change this to 30000 for 30 seconds
+        }, 30000); //change this to 30000 for 30 seconds
     } else {
         document.documentElement.style.overflow = '';
         // Clear timeout if banner is closed manually

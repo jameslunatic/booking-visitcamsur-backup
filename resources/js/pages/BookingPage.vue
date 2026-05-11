@@ -808,7 +808,7 @@
                                 ]"
                                 >
                                 <div class="text-center">
-                                    <img :src="method.image" :alt="method.label" class="h-12 md:h-15 object-contain" />
+                                    <img :src="method.logo_url" :alt="method.label" class="h-12 md:h-15 object-contain" />
                                 </div>
                                 </div>
                                 
@@ -1153,15 +1153,17 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const availability = ref<any>(null);
 
 // --- Payment State ---
-const paymentMethods = [
-  { code: 'gcash', image: '/images/paylogo_Gcash.png', label: 'GCash', mode: 'qr' },
-  { code: 'union_bank', image: '/images/paylogo_UB.png', label: 'UnionBank', mode: 'online' },
-  { code: 'credit_card', image: '/images/paylogo_VISAMS.png', label: 'Card', mode: 'online' },
-  { code: 'cash', image: '/images/paylogo_cash.png', label: 'Cash', mode: 'qr' },
-  { code: 'bank_transfer', image: '/images/paylogo_BankTransfer.png', label: 'Bank Transfer', mode: 'online' },
-  { code: 'paymaya', image: '/images/paylogo_maya.png', label: 'Maya', mode: 'qr' },
-];
+const paymentMethods = ref<any[]>([]);
 
+async function fetchPaymentMethods() {
+    try {
+        const res = await fetch(`${API_BASE}/payment-methods`, { headers: { Accept: 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        paymentMethods.value = data.data.filter((method: any) => method.is_enabled);
+    } catch {}
+}
+onMounted(() => fetchPaymentMethods());
 // const filteredPaymentMethods = computed(() => {
 //   return paymentMethods.filter(m => m.mode === selectedMode.value);
 // });

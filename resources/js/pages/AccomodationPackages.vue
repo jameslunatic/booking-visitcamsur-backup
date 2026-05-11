@@ -122,9 +122,6 @@ const { showSuccess } = useToast();
 // Computed property to add _isInCart to each accommodation
 const accomodationWithCart = computed(() => {
     return accomodation.value
-    .filter(item => 
-      !item.seasonal_tags?.some(tag => tag.slug === 'featured-event')
-    )
     .map(item => ({
       ...item,
       _isInCart: !!getCartItems.value.find(cartItem =>
@@ -250,7 +247,7 @@ function bookNow(accommodation: any) {
                 <Link v-for="item in filterPackages" :key="item.id" :href="route('accommodations.show', item.id)" class="w-full flex-shrink-0">
                     <Card class="h-full transition-shadow hover:shadow-lg">
                         <!-- Image/Placeholder -->
-                        <div class="h-45 w-full overflow-hidden rounded-t-xl bg-gray-500">
+                        <div class="h-100 w-full overflow-hidden rounded-t-xl bg-gray-500">
                             <img
                                 :src="item.featured_image?.full_url || '/images/logo_blue.png'"
                                 :alt="item.title || item.name"
@@ -294,7 +291,7 @@ function bookNow(accommodation: any) {
                                 </span>
                                 <span>{{ item.duration_text }}</span>
                             </div>
-                            <div class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
+                            <div v-if="!item.seasonal_tags?.some(tag => tag.slug === 'featured-event')" class="flex gap-2 text-xs text-gray-400 rounded-xl bg-gray-100 px-2 py-1 mb-1">
                                 <span class="pl-1">
                                     <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <g clip-path="url(#clip0_663_38)">
@@ -349,7 +346,7 @@ function bookNow(accommodation: any) {
                             </div>
                         </div>
 
-                       <div class="mt-auto flex items-center m-6">
+                       <div v-if="!item.seasonal_tags?.some(tag => tag.slug === 'featured-event')" class="mt-auto flex items-center m-6">
                             <div class="flex flex-wrap items-center">
                                 <div v-if="item.seasonal_tags?.some(tag => tag.name === 'Winter Package')" class="flex flex-col leading-tight justify-start">
                                     <div>
