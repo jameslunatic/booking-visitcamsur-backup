@@ -9,7 +9,7 @@
             <div class="relative w-full h-screen flex items-center justify-center">
                 <div class="w-full max-w-7xl h-auto">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
-                        <Link :href="route('upcoming-events')" @click="introBanner = false;">
+                        
                         
                         <Swiper
                             v-if="upcomingWithCart.length > 0"
@@ -22,7 +22,9 @@
                             :navigation="true"
                             class="w-full h-auto rounded-lg overflow-hidden"
                         >
+                            
                             <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
+                                <Link :href="route('upcoming-events')" @click="introBanner = false;">
                                 <div class="w-full relative h-80 md:h-200 flex flex-col items-center justify-between bg-gray-900 p-6">
                                     <img
                                         :src="getPackageImage(item)"
@@ -94,10 +96,10 @@
                                         </div> -->
                                     </div>
                                 </div>
-                                
+                                </Link>
                             </SwiperSlide>
                         </Swiper>
-                        </Link>
+                        
                     </div>
                 </div>
                 <button 
@@ -220,7 +222,7 @@
                         View All
                     </Link>
                 </div>
-                <div class="relative w-full h-100 rounded-xl overflow-hidden">
+                <div class="relative w-full h-200 rounded-xl overflow-hidden">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
                         <!-- <Link :href="route('upcoming-events')"> -->
                         <Swiper
@@ -234,11 +236,11 @@
                         >
                             <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
                                 <Link :href="route('accommodations.show', item.id)">
-                                <div class="w-full relative h-100 flex flex-col items-center justify-between bg-gray-900 p-6">
+                                <div class="w-full relative h-200 flex flex-col items-center justify-between bg-gray-900/20 p-6">
                                     <img
                                         :src="getPackageImage(item)"
                                         :alt="`Banner ${index + 1}`"
-                                        class="absolute inset-0 w-full h-full object-cover"
+                                        class="absolute inset-0 w-full h-full object-contain"
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
                                     <div class="absolute inset-0 bg-black/30"></div>
@@ -2342,7 +2344,7 @@ watch(introBanner, (newVal) => {
         // Auto-close intro banner after 30 seconds
         introBannerTimeout = setTimeout(() => {
             introBanner.value = false;
-        }, 30000); //change this to 30000 for 30 seconds
+        }, 500000000000); //change this to 30000 for 30 seconds
     } else {
         document.documentElement.style.overflow = '';
         // Clear timeout if banner is closed manually
