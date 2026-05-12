@@ -42,7 +42,7 @@
                                         <span>Limited-time Festival</span>
                                     </div>
                                     <div class="absolute inset-0 bg-black/20"></div>
-                                    <div v-if="item.seasonal_tags?.some(tag => tag.slug !== 'featured-event')" class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
+                                    <div class="relative z-10 flex flex-col w-full h-full justify-end gap-4 text-white">
                                         <div class="flex flex-col gap-2">
                                             <div class=" flex items-center w-40 gap-2 text-xs text-[#EFF4F8] rounded-full bg-[#222222] px-8 py-2 mb-1 mr-2 mt-2">
                                                 <span class="">
@@ -1716,6 +1716,7 @@ const { showSuccess } = useToast();
 const upcomingWithCart = computed(() => {
    return accomodation.value
         .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || item.seasonal_tags?.some(tag => tag.slug === 'featured-event')) //Replace this feature-package as feature-event
+        .sort((a, b) => new Date(a.available_from) - new Date(b.available_from))
         .map(item => ({
             ...item,
             _isInCart: !!getCartItems.value.find((cartItem) => 
