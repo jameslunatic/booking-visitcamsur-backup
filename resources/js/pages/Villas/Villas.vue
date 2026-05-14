@@ -120,7 +120,7 @@ onMounted(async () => {
             style="background-image: url('/images/Villas/Villa BG.png');"
         > -->
         <section
-            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-center"
+            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-center zoom-out-intro"
             style="background-image: url('/images/Villas/Villa BG.png');"
         >
             <div
@@ -131,19 +131,20 @@ onMounted(async () => {
             <AppHeader/>
 
             <!-- <div class="relative z-10 flex flex-col items-center lg:pt-5 xl:pt-10 2xl:pr-6"> -->
-            <div class="relative z-10 flex flex-col items-center pt-0 md:pt-0 lg:pt-10 xl:pt-12 2xl:pt-10 pr-6 2xl:pr-10">
+            <div class="relative z-10 flex flex-col items-center justify-start pt-0 md:pt-0 lg:pt-10 xl:pt-12 2xl:pt-10 pr-6 2xl:pr-10">
 
                 <img
                     src="/images/Villas/logo.png"
                     alt="Logo"
-                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain"
+                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain "
+                    
                 />
 
             </div>
         </section>
 
         <!-- section 2 -->
-        <section class="w-full relative -mt-1.5 md:-mt-3 lg:-mt-4 xl:-mt-5.5 2xl:-mt-8">
+        <!-- <section class="w-full relative -mt-1.5 md:-mt-3 lg:-mt-4 xl:-mt-5.5 2xl:-mt-8">
 
             <div
                 class="absolute inset-0 w-full h-[20vh] bg-cover bg-[50%_100%] z-50 pointer-events-none mt-[47vh] xl:mt-[63vh] 2xl:mt-[62vh]
@@ -151,22 +152,22 @@ onMounted(async () => {
                 style="background-image: url('/images/Villas/villa line.png');"
             ></div>
 
-            <!-- Two-column grid -->
+            
             <div class="grid grid-cols-1 md:grid-cols-2 overflow-hidden">
-                <!-- Column 1 -->
+                
                 <div
                     class="w-full h-[50vh] md:h-[500px] xl:h-[600px] xl:h-[650px] 2xl:h-[700px] bg-cover bg-[50%_15%] md:bg-[50%_20%] xl:bg-[50%_28%]"
                     style="background-image: url('/images/Villas/bg2-2.png');"
                 ></div>
 
-                <!-- Column 2 -->
+               
                 <div
                     class="h-[50vh] md:h-[500px] xl:h-[600px] xl:h-[650px] 2xl:h-[700px] relative bg-cover bg-center"
                     style="background-image: url('/images/Villas/bg3.png');"
                 >
-                    <!-- Text -->
+                    
                     <div class="relative z-10 p-10 md:p-15 lg:p-20 flex flex-col justify-between h-full">
-                        <!-- Top Text -->
+                        
                         <div class="space-y-6">
                             <p class="flex flex-col text-white font-medium text-3xl md:text-4xl xl:text-5xl text-left mt-10">
                                 <span>Your home for</span>
@@ -179,20 +180,13 @@ onMounted(async () => {
                             </div>
                         </div>
 
-                        <!-- Button -->
-                        
-                        <!-- <Link
-                            href="/accommodations"
-                            class="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800 hover:from-blue-700 hover:via-blue-400 hover:to-blue-700 text-white font-semibold rounded-full transition w-40 mt-5 md:mt-0 cursor-pointer inline-flex items-center justify-center"
-                        >
-                            Book Now!
-                        </Link> -->
+                       
                     </div>
                 </div>
 
             </div>
 
-        </section>
+        </section> -->
 
         <!-- section 3 -->
         <section class="p-10 pb-0 w-full relative overflow-hidden">
@@ -867,3 +861,21 @@ onMounted(async () => {
     </div>
 
 </template>
+<style>
+@keyframes zoomOutIntro {
+  0% {
+    transform: scale(3); /* zoomed in */
+  }
+  80% {
+    transform: scale(3); /* hold for ~3s */
+  }
+  100% {
+    transform: scale(1); /* zoom out */
+  }
+}
+
+.zoom-out-intro {
+  transform-origin: 50% 25%;
+  animation: zoomOutIntro 4s ease-in-out forwards;
+}
+</style>
