@@ -10,6 +10,11 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import axios from 'axios';
 import { onMounted, ref, computed, watch } from 'vue';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 defineOptions({
     name: 'AccomodationPackagesWinter',
 });
@@ -131,6 +136,21 @@ const accomodationWithCart = computed(() => {
     }));
 });
 
+const upcomingWithCart = computed(() => {
+   return accomodation.value
+        .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || item.seasonal_tags?.some(tag => tag.slug === 'featured-package')) //Replace this feature-package as feature-event
+        .sort((a, b) => new Date(a.available_from) - new Date(b.available_from))
+        .map(item => ({
+            ...item,
+            _isInCart: !!getCartItems.value.find((cartItem) => 
+                cartItem.id === String(item.id) && 
+                cartItem.type === 'accommodation' && 
+                cartItem.seasonal_tags?.some(tag => tag.slug === 'cwc-wakefest') || cartItem.seasonal_tags?.some(tag => tag.slug === 'featured-package')
+            )
+        }));
+});
+
+
 const filterPackages = computed(() => {
   let list = [...accomodationWithCart.value];
 
@@ -162,6 +182,40 @@ const allTags = computed(() => {
   return Array.from(map.values())
 })
 
+const introBanner = ref(false);
+let introBannerTimeout: any = null;
+
+watch(introBanner, (newVal) => {
+    if (newVal) {
+        document.documentElement.style.overflow = 'hidden';
+        // Auto-close intro banner after 30 seconds
+        introBannerTimeout = setTimeout(() => {
+            introBanner.value = false;
+        }, 500000000); //change this to 30000 for 30 seconds
+    } else {
+        document.documentElement.style.overflow = '';
+        // Clear timeout if banner is closed manually
+        if (introBannerTimeout) {
+            clearTimeout(introBannerTimeout);
+        }
+    }
+});
+
+onMounted(async () => {
+    if(!upcomingWithCart.value.length) {
+        introBanner.value = false;
+    }
+    else {
+        introBanner.value = true;
+    }
+})
+
+function getPackageImage(pkg: any) {
+    if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].full_url) return pkg.images[0].full_url;
+    if (pkg.images && pkg.images.length > 0 && pkg.images[0].url) return pkg.images[0].url;
+    return '/images/logo_blue.png';
+}
 
 watch(selectedTag, (val) => {
   console.log('Selected:', val)
@@ -209,6 +263,102 @@ function bookNow(accommodation: any) {
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
     >
         <!-- Background Image Overlay -->
+        <div v-if="introBanner" class="fixed inset-0 top-0 left-0 z-50 bg-black/50 flex items-center justify-center backdrop-blur-sm">
+            <div class="relative w-full h-screen flex items-center justify-center">
+                <div class="w-full max-w-7xl h-auto">
+                    <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
+                        <Swiper
+                            v-if="upcomingWithCart.length > 0"
+                            :modules="[Autoplay, Pagination, Navigation]"
+                            :slides-per-view="1"
+                            :loop="true"
+                            :pagination="{ clickable: true }"
+                            :autoplay="{ delay: 1000000000, disableOnInteraction: false }"
+                            :speed="500"
+                            :navigation="true"
+                            class="w-full h-full rounded-lg overflow-hidden"
+                        >
+                            
+                            <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
+                                
+                                <Link :href="route('accommodations.show', item.id)" @click="introBanner = false;">
+                                
+                                <div class="w-full relative h-80 md:h-200 flex flex-col items-center justify-between bg-gray-900/0">
+                                    <div class="absolute left-6 top-3 z-50 flex items-center gap-2 text-md text-slate-700 rounded-full bg-white px-6 py-2 mb-1 mr-2 mt-2">
+                                        <span class="pl-1 ">
+                                            <svg width="20" height="20" viewBox="0 0 65 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M61.4622 30.0819H55.7402C54.9623 30.0905 54.2128 29.7898 53.6565 29.246C53.1002 28.7022 52.7825 27.9594 52.7732 27.1815V26.0819C52.7783 25.2935 53.0915 24.538 53.6459 23.9774C54.2003 23.4169 54.9519 23.0958 55.7402 23.0819H61.4622C62.2505 23.0958 63.0021 23.4169 63.5565 23.9774C64.1109 24.538 64.4241 25.2935 64.4292 26.0819V27.1815C64.42 27.9594 64.1023 28.7022 63.546 29.246C62.9896 29.7898 62.2401 30.0905 61.4622 30.0819ZM59.4292 16.2821L54.6752 19.4823C54.0183 19.9051 53.2235 20.0572 52.4566 19.9081C51.6897 19.7591 51.01 19.3196 50.5592 18.6815L49.9692 17.7821C49.7512 17.4603 49.5991 17.0987 49.5219 16.7177C49.4447 16.3367 49.4438 15.9437 49.5193 15.5624C49.5949 15.1811 49.7453 14.8188 49.9619 14.496C50.1785 14.1732 50.457 13.896 50.7812 13.6815L55.5352 10.4823C55.8569 10.2613 56.2194 10.1057 56.6015 10.0263C56.9837 9.94683 57.3778 9.94497 57.7609 10.0194C58.144 10.0939 58.5085 10.244 58.833 10.4608C59.1576 10.6776 59.4357 10.9567 59.6512 11.2821L60.2412 12.1815C60.4572 12.5041 60.6075 12.8664 60.6835 13.247C60.7596 13.6276 60.7599 14.0196 60.6845 14.4003C60.6091 14.781 60.4595 15.1428 60.2441 15.4657C60.0287 15.7886 59.7518 16.0663 59.4292 16.2821ZM48.2352 9.98233C47.7831 10.6199 47.1028 11.058 46.3355 11.2069C45.5682 11.3559 44.7731 11.2042 44.1152 10.7821L43.2382 10.1815C42.9167 9.96459 42.6411 9.6868 42.4273 9.36318C42.2135 9.03957 42.0656 8.67665 41.9921 8.2958C41.9186 7.91495 41.921 7.52339 41.9991 7.14346C42.0772 6.76353 42.2295 6.40293 42.4472 6.08194L45.6582 1.28213C46.1103 0.644291 46.7909 0.204561 47.5584 0.0555681C48.3259 -0.0934247 49.1213 0.0599784 49.7792 0.482326L50.6562 1.08194C50.9777 1.29889 51.2533 1.57668 51.4671 1.90029C51.681 2.22391 51.8289 2.58683 51.9023 2.96768C51.9758 3.34853 51.9734 3.74009 51.8953 4.12002C51.8172 4.49995 51.665 4.86055 51.4472 5.18154L48.2352 9.98233ZM47.7812 39.1815C45.9692 39.5815 41.2972 40.4819 35.8422 41.5819C35.4492 45.6819 33.3612 56.4823 22.2632 56.4823C14.9172 56.4823 10.9952 51.4817 8.93622 46.8817C7.00622 47.1817 3.38322 47.0821 1.30222 43.7821C-1.62778 38.9821 1.30222 35.5819 1.30222 35.5819L26.8192 7.28213C26.8192 7.28213 30.9842 3.08213 34.1102 7.28213L49.6032 32.7821C49.6032 32.7821 53.4292 37.9815 47.7792 39.1815H47.7812ZM15.0172 45.6815C15.2832 46.6815 16.9932 52.0823 22.2642 51.9823C28.8792 51.6823 30.7312 46.8819 31.0432 42.5819C25.1602 43.7819 19.0802 44.9815 15.0152 45.6815H15.0172Z" fill="#202020"/>
+                                            </svg>
+
+                                        </span>
+                                        <span>Featured Package</span>
+                                    </div>
+                                    <img :src=item.featured_image.url alt="">
+                                    <!-- <Swiper
+                                    :modules="[Autoplay]"
+                                    :slides-per-view="1"
+                                    :loop="true"
+                                    :autoplay="{ delay: 3000, disableOnInteraction: false }"
+                                    :speed="500"
+                                    :allow-touch-move="false"
+                                    class="absolute w-full h-[2000px] rounded-lg overflow-hidden pointer-events-none"
+                                    >
+                                        <SwiperSlide v-for="image in item.images">
+                                            
+                                            <img :src=image.url alt="" class="w-full object-contain">
+                                        </SwiperSlide>
+
+                                    </Swiper> -->
+                                    <div class="absolute w-full bottom-0 pt-5 pb-10  text-white bg-gray-900/50 z-10">
+                                        <div class="flex flex-col gap-2 px-6">
+                                            <!-- <div class="text-sm md:text-xl font-semibold w-300 flex flex-row items-center gap-2">
+                                                <p>
+                                                    <span>{{ 
+                                                        new Date(item.recommended_start_date).toLocaleDateString('en-US', {
+                                                        month: 'short',
+                                                        day: '2-digit'
+                                                        })  
+                                                    }} -
+                                                    {{ 
+                                                        new Date(item.recommended_end_date).toLocaleDateString('en-US', {
+                                                        day: '2-digit'
+                                                        })  
+                                                    }}
+                                                    </span>
+                                                </p>
+                                            </div> -->
+                                            <h2 class="text-2xl md:text-3xl font-bold">{{ item.slug || item.name }}</h2>
+                                            <p class="text-xs md:text-sm line-clamp-2 ">{{ item.description || item.summary || '' }}</p>
+                                        </div>
+                                        <!-- <div class="flex items-center justify-between">
+                                            <div class="flex flex-col">
+                                                <span class="text-lg md:text-2xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
+                                                <span class="text-xs md:text-sm text-gray-300">per person</span>
+                                            </div>
+                                             <div class="flex flex-col items-center gap-2">
+                                                <p class="text-2xl font-bold">BOOK NOW</p>
+                                                <div id="countdown"></div>
+                                            </div> 
+                                        </div> -->
+                                    </div>
+                                </div>
+                                </Link>
+                            </SwiperSlide>
+                        </Swiper>
+                        
+                    </div>
+                </div>
+                <button 
+                    @click="introBanner = false" 
+                    class="absolute top-6 right-6 text-white bg-black/60 hover:bg-black/80 rounded-full p-3 transition-all z-20"
+                >
+                    <svg width="24" height="24" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M24.91 17.485L35.1029 27.3947C35.3865 27.6699 35.6115 27.9968 35.765 28.3566C35.9185 28.7165 35.9975 29.1022 35.9975 29.4918C35.9975 29.8813 35.9185 30.267 35.765 30.6269C35.6115 30.9867 35.3865 31.3136 35.1029 31.5888L32.4914 34.1278C32.2083 34.4035 31.8721 34.6222 31.502 34.7715C31.1319 34.9207 30.7351 34.9976 30.3344 34.9976C29.9337 34.9976 29.537 34.9207 29.1669 34.7715C28.7967 34.6222 28.4605 34.4035 28.1774 34.1278L17.9846 24.218L7.85271 34.0684C7.56937 34.3442 7.23289 34.563 6.86253 34.7123C6.49216 34.8616 6.09518 34.9384 5.69425 34.9384C5.29332 34.9384 4.89627 34.8616 4.5259 34.7123C4.15554 34.563 3.81913 34.3442 3.53579 34.0684L0.948605 31.5532C0.664948 31.2777 0.439978 30.9506 0.286446 30.5905C0.132915 30.2304 0.053834 29.8445 0.053834 29.4547C0.053834 29.0649 0.132915 28.6789 0.286446 28.3188C0.439978 27.9588 0.664948 27.6316 0.948605 27.3562L11.0805 17.5057L0.887603 7.59599C0.604004 7.32079 0.379032 6.99394 0.225519 6.63411C0.0720055 6.27427 -0.00701904 5.88851 -0.00701904 5.49895C-0.00701904 5.10939 0.0720055 4.72367 0.225519 4.36384C0.379032 4.004 0.604004 3.67712 0.887603 3.40192L3.49915 0.862936C3.78221 0.587214 4.1184 0.368473 4.48851 0.219224C4.85863 0.0699753 5.25543 -0.00683594 5.65612 -0.00683594C6.05681 -0.00683594 6.45353 0.0699753 6.82365 0.219224C7.19376 0.368473 7.52995 0.587214 7.81301 0.862936L18.0059 10.7727L28.1286 0.931168C28.412 0.655391 28.7484 0.436615 29.1188 0.287348C29.4892 0.138081 29.8862 0.0612519 30.2871 0.0612519C30.688 0.0612519 31.0851 0.138081 31.4554 0.287348C31.8258 0.436615 32.1622 0.655391 32.4455 0.931168L35.0327 3.44642C35.3164 3.72189 35.5414 4.04902 35.6949 4.4091C35.8484 4.76918 35.9275 5.15515 35.9275 5.54494C35.9275 5.93473 35.8484 6.3207 35.6949 6.68078C35.5414 7.04086 35.3164 7.36799 35.0327 7.64346L24.91 17.485Z" fill="white"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
         <div
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
@@ -443,3 +593,42 @@ function bookNow(accommodation: any) {
         <AppFooter />
     </div>
 </template>
+<style>
+.slide-enter-active,
+.slide-leave-active {
+    transition:
+        transform 0.6s ease,
+        opacity 0.6s ease;
+    position: absolute;
+    inset: 0;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+/* entering from right */
+.slide-enter-from {
+    transform: translateX(100%);
+    opacity: 0.5;
+}
+
+.slide-enter-to {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* leaving to left */
+.slide-leave-from {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.slide-leave-to {
+    transform: translateX(-100%);
+    opacity: 0.5;
+}
+</style>

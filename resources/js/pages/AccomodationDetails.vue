@@ -127,7 +127,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="my-6 md:my-8" v-if="pkg.seasonal_tags === 'featured-event'">
+                <div class="my-6 md:my-8" v-if="pkg.seasonal_tags !== 'featured-event'">
                     <div class="flex flex-col gap-3 sm:flex-row">
                         <button
                             @click="addToTripCart"
