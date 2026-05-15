@@ -112,7 +112,7 @@
                 </button>
             </div>
         </div>
-            <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" !is-static class="" />
             <div class="fixed top-5 right-5 z-[9999] space-y-3">
                 <ToastContainer />
             </div>

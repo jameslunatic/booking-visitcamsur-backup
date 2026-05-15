@@ -1,152 +1,148 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
-import Card from '@/components/ui/card/Card.vue';
-import CardContent from '@/components/ui/card/CardContent.vue';
-import CardDescription from '@/components/ui/card/CardDescription.vue';
-import CardTitle from '@/components/ui/card/CardTitle.vue';
-import { ref } from 'vue';
 
-const user = ref(null);
-const isLoadingUser = ref(true);
+import { ref, onMounted, onUnmounted, computed } from 'vue';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+// import { Swiper } from 'swiper/types';
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
-const props = defineProps<{
-    categoryData: any;
-}>();
+const isShrunk = ref(false);
+const activeCard = ref(0); // 0 = none, 1 = Small, 2 = Medium
 
-// document.addEventListener('wheel', (e) => {
-//   if (e.ctrlKey) {
-//     e.preventDefault();
-//   }
-// }, { passive: false });
+const handleScroll = () => {
+    const y = window.scrollY;
+    isShrunk.value = y > 50;
 
-// document.addEventListener('keydown', (e) => {
-//   if ((e.ctrlKey || e.metaKey) &&
-//       (e.key === '+' || e.key === '-' || e.key === '=')) {
-//     e.preventDefault();
-//   }
-// });
-// document.addEventListener('contextmenu', e => e.preventDefault());
-// document.onkeydown = (e) => {
-//   if (e.key === "F12" || 
-//       (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) ||
-//       (e.ctrlKey && e.key === "U")) {
-//     e.preventDefault();
-//     return false;
-//   }
-// };
+    // Logic to switch cards based on scroll depth
+    if (y > 50) {
+        activeCard.value = 1;
+    }
+    else {
+        activeCard.value = 0;
+    }
+};
+
+const accomodation = ref<any[]>([]);
+
+async function fetchAccomodationPackages() {
+    try {
+        const res = await fetch(`${API_BASE}/accommodation-packages`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch accomodation packages');
+        const data = await res.json();
+        accomodation.value = Array.isArray(data.data) ? data.data : data;
+        console.log(accomodation);
+    }
+    catch {
+
+    }
+}
+
+const filteredAccommodations = computed(() => {
+    return accomodation.value.filter(item => {
+        return item.room_type === 'Small Cabana' || item.room_type === 'Medium Cabana';
+    });
+});
+
+onMounted(() => {
+    fetchAccomodationPackages();
+    
+    
+})
+onMounted(() => window.addEventListener('scroll', handleScroll));
+onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 </script>
+
 <template>
-    <meta name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <div class="flex min-h-screen flex-col overflow-x-hidden" style="overflow:hidden;">
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
-        <!-- Hero -->
-        <div class="relative max-w-full overflow-hidden h-screen z-10 md:-mt-22">
-            <div class="absolute z-10 inset-0 w-full h-full object-cover">    
-                <img
-                    src="images/Gota Assets/bg-1.jpg"
-                    :alt="categoryData?.name || ''"
-                    class="absolute inset-0 w-full h-full object-cover object-center"
-                />
-            </div>
-            <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/30">
-                <img
-                    src="images/Gota Assets/GOTA-White.png"
-                    alt="Camsur Landscape"
-                    class="absolute inset-0 mx-auto my-auto w-auto h-7/12"
-                />
+    <section>
+        <AppHeader :user="user" is-static />
+    </section>
+    <div class="relative min-h-[300vh] bg-slate-900">
+        <div class="fixed inset-0 z-0">
+            <img src="images/Gota Assets/bg-4.jpg" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative z-10">
+            <div class="sticky top-0 h-screen overflow-hidden flex flex-col items-center justify-center">
                 
-            </div>
-        </div>
-        <!-- line1 -->
-        <!-- <div class="relative max-w-full mx-auto overflow-hidden z-10 -mt-10 -mb-12">
-            <div class="w-screen font-semibold">
-               <img src="images/Gota Assets/line.png" alt="">
-            </div>
-        </div> -->
-        <div class="relative overflow-hidden h-screen z-10">
-            <div class="absolute z-10 h-full">    
-                <img
-                    src="images/Gota Assets/bg-2.jpg"
-                    :alt="categoryData?.name || ''"
-                    class="w-screen h-full object-cover object-bottom"
+                <img 
+                    src="images/Gota Assets/GOTA-White.png" 
+                    class="transition-all duration-1000 ease-in-out z-50 -mt-30"
+                    :class="isShrunk ? 'h-40 translate-y-[-35vh] -mb-15' : 'h-1/2 translate-y-0'"
                 />
-            </div>
-             <div class="absolute z-10 inset-0 w-screen items-center h-full object-cover bg-black/25"></div>
-            <div>
-                <p class="absolute inset-0 mx-auto mt-50 w-3/4 text-3xl md:text-4xl italic leading-relaxed tracking-wide text-white z-10">
-                    Home of Survivor <br> Home of Adventure
-                </p>
-            </div>
-            <div class="">
-                <div class="absolute inset-0 mt-130 w-xs mx-auto  text-xl md:text-3xl text-center leading-relaxed text-white z-10">
-                    <a href="/accommodations" class="px-9 py-2 rounded-full bg-gradient-to-r from-blue-800 via-blue-500 to-blue-800">Book Now</a>  
-                </div>
-                
-            </div>
-        </div>
-        <div class="relative max-w-full overflow-hidden h-[1600px] md:h-[800px] z-0">
-            <div class="absolute z-10 h-full">    
-                <img
-                    src="images/Gota Assets/bg-3.jpg"
-                    :alt="categoryData?.name || ''"
-                    class="w-screen h-full object-cover object-bottom opacity-50"
-                />   
-            </div>
-            <div class="absolute flex flex-col md:flex-row gap-20 justify-center mb-20 md:my-20 h-full w-full">
-                <div class="rounded-lg flex flex-col items-center z-10">
-                    <div>
-                        <p class="px-12 py-3 bg-gradient-to-r from-[#bfa430] via-yellow-300 to-[#bfa430] text-blue-900 font-extrabold rounded-full text-center mb-6 text-4xl cursor-default">
-                            SMALL CABANA
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-center w-full">
-                        <img src="images/Gota Assets/sm-1.jpg" alt="" class="w-1/2 h-75">
-                        <img src="images/Gota Assets/sm-2.png" alt=""  class="w-1/2 h-75 object-cover">
-                    </div>
-                    <div class="mt-8 text-left text-2xl w-full">
-                        <strong><p class="text-3xl mb-3 text-blue-900">PHP 3,750 per Night</p></strong>
-                        <ul class="list-disc ml-10">
-                            <li>1 Queen Size Bed</li>
-                            <li>Standard Occupancy for 2 person</li>
-                            <li>Fully Airconditioned Room</li>
-                            <li>Private Toilet Bathroom with Hot and Cold Shower</li>
-                        </ul>
-                        <p class="mt-6">Extra Person: 500 per Night</p>
-                    </div>
-                </div>
-                <div class="rounded-lg flex flex-col items-center z-10">
-                    <div>
-                        <p class="px-12 py-3 bg-gradient-to-r from-[#bfa430] via-yellow-300 to-[#bfa430] text-blue-900 font-extrabold rounded-full text-center mb-6 text-4xl cursor-default">
-                            MEDIUM CABANA
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-center w-full">
-                        <img src="images/Gota Assets/med-1.png" alt="" class="w-1/2 h-75">
-                        <img src="images/Gota Assets/med-2.png" alt=""  class="w-1/2 h-75 object-cover">
-                    </div>
-                    <div class="mt-8 text-left text-2xl w-full">
-                        <strong><p class="text-3xl mb-3 text-blue-900">PHP 4,250 per Night</p></strong>
-                        <ul class="list-disc ml-10">
-                            <li>1 Queen Size Bed</li>
-                            <li>Standard Occupancy for 2 person</li>
-                            <li>Fully Airconditioned Room</li>
-                            <li>Private Toilet Bathroom with Hot and Cold Shower</li>
-                        </ul>
-                        <p class="mt-6">Extra Person: 500 per Night</p>
-                    </div>
+
+                <div 
+                    class="absolute transition-all duration-1200 px-4 w-full max-w-[1500px]"
+                    :class="activeCard === 1 ? 'opacity-100 translate-y-10' : 'opacity-0 translate-y-100 pointer-events-none'"
+                >
+                    <Swiper
+                            :modules="[Autoplay, Navigation]"
+                            :slides-per-view="1"
+                            :loop="true"
+                            :autoplay="{ delay: 10000000000, disableOnInteraction: false }"
+                            :speed="500"
+                            :navigation="true"
+                            class="w-full h-full rounded-lg overflow-hidden z-20"
+                    >
+                        <SwiperSlide v-for="(item, index) in filteredAccommodations" :key="`banner-${index}`">
+                            <div class="w-full mx-auto py-10">
+                                <div class="bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+                                
+                                <div class="p-8 md:p-12 md:w-1/2 flex flex-col justify-between">
+                                    <div>
+                                        <p class="inline-block text-center w-full text-blue-900 font-serif italic font-bold rounded-full mb-6 text-3xl tracking-wide uppercase">
+                                            {{ item.title || 'Accommodation' }}
+                                        </p>
+                                        
+                                        <!-- <h2 class="text-6xl font-serif italic text-gray-800 mb-2">{{ item.name }}</h2> -->
+                                        
+
+                                        <div class="grid grid-cols-2 gap-4 mb-8">
+                                            <div v-for="inclusion in item.inclusion">
+                                                {{ inclusion }}
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-baseline gap-2 mb-8">
+                                            <span class="text-3xl font-black text-blue-900">₱ {{ item.amount_per_pax?.toLocaleString() }}</span>
+                                            <span class="text-gray-400 text-sm">/ Night</span>
+                                        </div>
+                                    </div>
+
+                                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-blue-200 transition-all active:scale-95">
+                                    Book Now
+                                    </button>
+                                </div>
+
+                                <div class="md:w-full flex flex-col items-end h-[300px] md:h-auto">
+                                    <div class="h-full w-full">
+                                    <img 
+                                        :src="item.featured_image.url" 
+                                        class="w-full h-[600px] object-cover "
+                                    />
+                                    </div>
+                                    
+                                </div>
+
+                                </div>
+                            </div>
+                            </SwiperSlide>
+                    </Swiper>
                 </div>
             </div>
-            
-        </div>
-        <div class="relative max-w-full overflow-hidden h-screen z-10">
-            <div class="absolute z-10 h-full w-screen object-cover">    
-                <img
-                    src="images/Gota Assets/bg-4.jpg"
-                    :alt="categoryData?.name || ''"
-                    class="absolute inset-0 w-full h-full object-cover object-bottom "
-                />
-            </div>
+
+            <div class="h-screen"></div> <div class="h-screen"></div> 
         </div>
     </div>
+    <!-- <section class="relative z-20 items-end justify-end">
+        <AppFooter />                 
+    </section> -->
 </template>
