@@ -136,7 +136,7 @@ onMounted(async () => {
                 <img
                     src="/images/Villas/logo.png"
                     alt="Logo"
-                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain "
+                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain logo-animate"
                     
                 />
 
@@ -862,17 +862,35 @@ onMounted(async () => {
 
 </template>
 <style>
-@keyframes zoomOutIntro {
+@keyframes zoomAndMove {
   0% {
-    transform: scale(3); /* zoomed in */
+    transform: translateY(0) scale(0.95);
   }
   80% {
-    transform: scale(3); /* hold for ~3s */
+    transform: translateY(0) scale(0.95);
   }
   100% {
-    transform: scale(1); /* zoom out */
+    transform: translateY(-100px) scale(0.75);
   }
 }
+
+@keyframes zoomOutIntro {
+  0% {
+    transform: scale(2);
+  }
+  80% {
+    transform: scale(2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.logo-animate {
+  animation: zoomAndMove 4s ease-in-out forwards;
+}
+
+
 
 .zoom-out-intro {
   transform-origin: 50% 25%;
