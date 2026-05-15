@@ -120,7 +120,7 @@ onMounted(async () => {
             style="background-image: url('/images/Villas/Villa BG.png');"
         > -->
         <section
-            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-center zoom-out-intro"
+            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-center"
             style="background-image: url('/images/Villas/Villa BG.png');"
         >
             <div
@@ -136,7 +136,7 @@ onMounted(async () => {
                 <img
                     src="/images/Villas/logo.png"
                     alt="Logo"
-                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain logo-animate"
+                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain"
                     
                 />
 
@@ -862,7 +862,7 @@ onMounted(async () => {
 
 </template>
 <style>
-@keyframes zoomAndMove {
+/* @keyframes zoomAndMove {
   0% {
     transform: translateY(0) scale(0.95);
   }
@@ -884,7 +884,7 @@ onMounted(async () => {
   100% {
     transform: scale(1);
   }
-}
+} */
 
 .logo-animate {
   animation: zoomAndMove 4s ease-in-out forwards;
