@@ -261,7 +261,7 @@
                                             </div>
                                             <div class="flex items-center justify-end pt-2 mr-3 gap-1 whitespace-nowrap">
                                                 <span class="text-lg md:text-xl"></span>
-                                                <span v-if="item.slug !== 'featured-event'" class="text-2xl md:text-4xl font-bold">
+                                                <span v-if="!item.seasonal_tags?.some(tag => tag.slug === 'featured-event')" class="text-2xl md:text-4xl font-bold">
                                                     {{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}
                                                 </span>
                                             </div>
