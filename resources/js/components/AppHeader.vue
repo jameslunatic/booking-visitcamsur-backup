@@ -117,18 +117,11 @@ watch(searchQuery, async (val) => {
     suggestions.value = packageSuggestions;
 });
 
-const props = withDefaults(
-    defineProps<{
-        user: any;
-        packages?: any[];
-        isLoading?: boolean;
-        isStatic?: boolean; // Note: use 'boolean' (lowercase) for types
-    }>(), 
-    {
-        isStatic: false,
-        isLoading: false
-    }
-);
+const props = defineProps<{
+    user: any;
+    packages?: any[];
+    isLoading?: boolean;
+}>();
 
 console.log(props.user);
 
@@ -199,8 +192,8 @@ onUnmounted(() => {
 <template>
     <header
         class="sticky top-0 z-30 transition-all duration-300"
-        :style="{ backgroundColor: (!isStatic) ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
-        :class="(!isStatic) ? 'shadow-sm' : ''"
+        :style="{ backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
+        :class="isScrolled ? 'shadow-sm' : ''"
     >
         <div class="container mx-auto flex max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
@@ -214,7 +207,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-4">
                 <a href="https://visitcamsur.com" class="flex-shrink-0 hidden md:block">
                     <img
-                        :src="(!isStatic) ? '/images/logo_blue.png' : '/images/logo_white.png'"
+                        :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
                         alt="Visit CamSur Logo"
                         class="relative z-10 h-10 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer transition-all duration-300"
                     />
@@ -289,25 +282,25 @@ onUnmounted(() => {
             <nav class="flex w-full items-center justify-center gap-6 text-white">
                 <!-- Menu Links -->
                 <div class="hidden items-center gap-6 lg:flex">
-                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: (!isStatic) ? '#000000' : '#FFFFFF' }">Home</Link>
+                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Home</Link>
                     <Link
                         :href="route('tour-package')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
-                        :style="{ color: (!isStatic) ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
                         Tour Packages
                     </Link>
                     <Link
                         :href="route('accommodations')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
-                        :style="{ color: (!isStatic) ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
                         Experiences
                     </Link>
                     <Link
                         :href="route('experiences')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
-                        :style="{ color: (!isStatic) ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
                         Discover CamSur
                     </Link>
@@ -349,13 +342,12 @@ onUnmounted(() => {
 
                 <!-- Guest User -->
                 <div v-else class="hidden items-center gap-4 lg:flex">
-                    <a href="/register" class="hover:text-slate-700" :style="{ color: (!isStatic) ? '#000000' : '#FFFFFF' }">Sign Up</a>
-                    <a href="/login" class="hover:text-slate-700" :style="{ color: (!isStatic) ? '#000000' : '#FFFFFF' }">Login</a>
+                    <a href="/register" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Sign Up</a>
+                    <a href="/login" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Login</a>
                 </div>
 
                 <!-- Cart (desktop only, stays in nav) -->
                 <div
-                    v-if="props.user"
                     class="relative hidden h-10 w-10 items-center justify-center lg:flex"
                     @mouseenter="handleMouseEnter"
                     @mouseleave="handleMouseLeave"
