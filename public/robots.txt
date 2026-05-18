@@ -1,2 +1,53 @@
+# robots.txt for VisitCamSur
+# https://www.visitcamsur.com
+
 User-agent: *
-Disallow:
+Allow: /
+
+# Disallow authentication & private user pages (no SEO value, and protected)
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /confirm-password
+Disallow: /verify-email
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /profile/
+Disallow: /settings
+Disallow: /setting
+Disallow: /my-bookings
+Disallow: /my-bookings/
+Disallow: /trip-cart
+Disallow: /cart-booking
+Disallow: /booking/
+Disallow: /booking-summary
+Disallow: /packages/*/book
+
+# Block API endpoints from being indexed
+Disallow: /api/
+
+# Allow major AI crawlers (GEO — Generative Engine Optimization)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Sitemap
+Sitemap: https://www.visitcamsur.com/sitemap.xml
