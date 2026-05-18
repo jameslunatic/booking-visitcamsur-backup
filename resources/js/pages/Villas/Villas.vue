@@ -1,24 +1,75 @@
 <script setup lang="ts">
+import AppHeader from '@/components/AppHeader.vue';
 import { Head, Link, router } from '@inertiajs/vue3'
-import VillasHeader from '../../components/VillasHeader.vue';
-import VillasFooter from '../../components/VillasFooter.vue';
-import AppFooter from '../../components/AppFooter.vue';
-import AppHeader from '../../components/AppHeader.vue';
+import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-import { onMounted, ref, computed } from 'vue';
-
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+// import { Swiper } from 'swiper/types';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
-defineOptions({
-    name: 'VillaDelRey',
-});
-
-const packages = ref<any[]>([]);
-const loading = ref(false);
-const fetchError = ref<string | null>(null);
+const isShrunk = ref(false);
+const activeCard = ref(0); // 0 = none, 1 = Small, 2 = Medium
 const selected = ref('3');
 const selectedDays = computed(() => parseInt(selected.value));
+
+const handleScroll = () => {
+    const y = window.scrollY;
+    isShrunk.value = y > 50;
+
+    // Logic to switch cards based on scroll depth
+    if (y > 50) {
+        activeCard.value = 1;
+    }
+    else {
+        activeCard.value = 0;
+    }
+};
+
+const accomodation = ref<any[]>([]);
+
+async function fetchAccomodationPackages() {
+    try {
+        const res = await fetch(`${API_BASE}/accommodation-packages`, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+        if (!res.ok) throw new Error('Failed to fetch accomodation packages');
+        const data = await res.json();
+        accomodation.value = Array.isArray(data.data) ? data.data : data;
+        console.log(accomodation);
+    }
+    catch {
+
+    }
+}
+
+const filteredAccommodations = computed(() => {
+    return accomodation.value.filter(item => {
+        // 1. Omit packages with 'n/a' or missing slugs
+        const hasValidSlug = item.slug && item.slug !== 'n/a';
+
+        // 2. Check if seasonal_tags is empty (length is 0) or null
+        const hasNoSeasonalTags = !item.seasonal_tags || item.seasonal_tags.length === 0;
+
+        // 3. Must match one of your allowed room types
+        const isValidRoomType = ['Cabana', 'Dwell', 'Cabin', 'Villa'].includes(item.room_type);
+
+        // Item passes only if all 3 conditions are met
+        return hasValidSlug && hasNoSeasonalTags && isValidRoomType;
+    });
+});
+
+function bookNow(id?: number) {
+    if (!accomodation.value) return;
+    // Navigate to booking page similar to tour packages
+    router.visit(`/packages/${id}/book?type=accommodation`);
+}
+
+
 const categories = [
     { label: 'VILLAS', room: 'Villa' },
     { label: 'CABINS', room: 'Cabin' },
@@ -26,181 +77,51 @@ const categories = [
     { label: 'CABANA', room: 'Cabana' },
 ];
 
-// Generic dropdown helpers (single function for all package toggles)
-const openMap = ref<Record<number, boolean>>({});
-
 function getAllPackages() {
   console.log("Imported packages");
-  return packages.value;
+  return filteredAccommodations.value;
 
 }
 
-function getPackageByTitle(title: string) {
-    return packages.value.find((p: any) => p.title === title) || null;
-}
-
-function inclusionsByTitle(title: string) {
-    const p = getPackageByTitle(title);
-    return p && Array.isArray(p.inclusion) ? p.inclusion : [];
-}
-
-function isOpenByTitle(title: string) {
-    const p = getPackageByTitle(title);
-    if (!p) return false;
-    return !!openMap.value[p.id];
-}
-
-function toggleByTitle(title: string) {
-    const p = getPackageByTitle(title);
-    if (!p) return;
-    openMap.value[p.id] = !openMap.value[p.id];
-}
-
-function bookNow(id?: number) {
-    if (!packages.value) return;
-    // Navigate to booking page similar to tour packages
-    router.visit(`/packages/${id}/book?type=accommodation`);
-}
-
-onMounted(async () => {
-    loading.value = true;
-    fetchError.value = null;
-    try {
-        const res = await fetch(`${API_BASE}/accommodation-packages/`, {
-            headers: { Accept: 'application/json' },
-        });
-
-        if (!res.ok) throw new Error(`Failed to fetch: ${res.status} ${res.statusText}`);
-
-        const data = await res.json();
-        // API may return { data: [...] } or an array directly
-        if (Array.isArray(data.data)) packages.value = data.data;
-        else if (Array.isArray(data)) packages.value = data;
-        else packages.value = [];
-
-        console.log('Fetched accommodation packages:', packages.value);
-    } catch (error) {
-        fetchError.value = (error as any)?.message || String(error);
-        console.error('Error fetching accommodation packages:', error);
-    } finally {
-        loading.value = false;
-    }
-});
-
+onMounted(() => {
+    fetchAccomodationPackages();
+    
+    
+})
+onMounted(() => window.addEventListener('scroll', handleScroll));
+onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 </script>
-<style>
-.swiper-button-next {
-    right: 2rem;
-    color: black;
-}
-.swiper-button-prev {
-    left: 2rem;
-    color: black;
-}
-.swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    transition: all 0.3s ease;
-}
-.swiper-pagination-bullet-active {
-    width: 20px;
-    background-color: #c7e150;
-}
 
-</style>
 <template>
-    <Head title="Villas" />
+    <section>
+        <AppHeader :user="user" is-static />
+    </section>
+    <div class="relative min-h-[300vh] bg-slate-900">
+        <div class="fixed inset-0 z-0">
+            <img src="/images/Villas/Villa BG.png" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/10"></div>
+        </div>
 
-    <div class="bg-white">
-
-        <!-- section 1 -->
-        <!-- <section
-            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-[45%_0%] md:bg-[45%_5%] xl:bg-[45%_30%]"
-            style="background-image: url('/images/Villas/Villa BG.png');"
-        > -->
-        <section
-            class="w-full h-[35vh] md:h-[50vh] lg:h-[80vh] xl:h-screen bg-cover relative bg-center"
-            style="background-image: url('/images/Villas/Villa BG.png');"
-        >
-            <div
-                class="absolute inset-x-0 top-0 h-1/3 z-20"
-                style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));"
-            ></div>
-
-            <AppHeader/>
-
-            <!-- <div class="relative z-10 flex flex-col items-center lg:pt-5 xl:pt-10 2xl:pr-6"> -->
-            <div class="relative z-10 flex flex-col items-center justify-start pt-0 md:pt-0 lg:pt-10 xl:pt-12 2xl:pt-10 pr-6 2xl:pr-10">
-
-                <img
-                    src="/images/Villas/logo.png"
-                    alt="Logo"
-                    class="w-24 h-24 md:w-30 md:h-30 lg:w-48 lg:h-48 xl:w-70 xl:h-70 2xl:w-80 2xl:h-80 object-contain"
-                    
-                />
-
-            </div>
-        </section>
-
-        <!-- section 2 -->
-        <!-- <section class="w-full relative -mt-1.5 md:-mt-3 lg:-mt-4 xl:-mt-5.5 2xl:-mt-8">
-
-            <div
-                class="absolute inset-0 w-full h-[20vh] bg-cover bg-[50%_100%] z-50 pointer-events-none mt-[47vh] xl:mt-[63vh] 2xl:mt-[62vh]
-                    hidden md:block 2xl:bg-[length:100%_100%]"
-                style="background-image: url('/images/Villas/villa line.png');"
-            ></div>
-
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+        <div class="relative z-10">
+            <div class="sticky top-0 h-screen overflow-hidden flex flex-col items-center justify-center">
                 
-                <div
-                    class="w-full h-[50vh] md:h-[500px] xl:h-[600px] xl:h-[650px] 2xl:h-[700px] bg-cover bg-[50%_15%] md:bg-[50%_20%] xl:bg-[50%_28%]"
-                    style="background-image: url('/images/Villas/bg2-2.png');"
-                ></div>
-
-               
-                <div
-                    class="h-[50vh] md:h-[500px] xl:h-[600px] xl:h-[650px] 2xl:h-[700px] relative bg-cover bg-center"
-                    style="background-image: url('/images/Villas/bg3.png');"
+                <img 
+                    src="/images/Villas/logo.png" 
+                    class="transition-all duration-1000 ease-in-out z-50 -mt-140"
+                    :class="isShrunk ? 'h-30 translate-y-[-35vh] -mb-140' : 'h-45 translate-y-0'"
+                />
+                <div  
+                    class="flex flex-col items-center justify-center transition-all duration-200 text-[#035095] ease-in-out"
+                    :class="isShrunk && activeCard === 1 ? 'opacity-0 scale-50' : 'h-45 -mt-10'"
                 >
-                    
-                    <div class="relative z-10 p-10 md:p-15 lg:p-20 flex flex-col justify-between h-full">
-                        
-                        <div class="space-y-6">
-                            <p class="flex flex-col text-white font-medium text-3xl md:text-4xl xl:text-5xl text-left mt-10">
-                                <span>Your home for</span>
-                                <span>rest and adventure.</span>
-                            </p>
-
-                            <div class="space-y-2">
-                                <p class="text-white text-lg">Your lakeside escape to rest and adventure.</p>
-                                <p class="text-white text-lg italic">"Relax by the water, live the moment."</p>
-                            </div>
-                        </div>
-
-                       
-                    </div>
+                    <span class="text-4xl">Your Home for Rest and Adventure</span>
+                    <span>"Relax by the water, live the moment."</span>
                 </div>
-
-            </div>
-
-        </section> -->
-
-        <!-- section 3 -->
-        <section class="p-10 pb-0 w-full relative overflow-hidden">
-            <div
-                class="absolute inset-0 bg-cover bg-center z-0"
-                style="background-image: url('/images/Villas/bg4.jpg');"
-            ></div>
-
-            <!-- Overlay -->
-            <div class="absolute inset-0 bg-white/50 z-10"></div>
-
-            <!-- Contents (above background & overlay) -->
-            <div class="relative z-20 w-full h-full flex items-center justify-center mt-8 md:mt-10 lg:mt-15">
-                <div class="w-full h-150 mx-20 mb-10 bg-black/10 rounded-3xl">
+                
+                <div 
+                    class="absolute transition-all duration-1000 px-4 w-full max-w-[1500px]"
+                    :class="activeCard === 1 ? 'opacity-100 translate-y-10' : 'opacity-0 translate-y-100 pointer-events-none'"
+                >
                     <Swiper
                             v-if="categories.length > 0"
                             :modules="[Autoplay, Navigation]"
@@ -212,7 +133,7 @@ onMounted(async () => {
                             class="w-full h-full rounded-lg overflow-hidden"
                         >
                             
-                            <SwiperSlide v-for="(item, index) in categories" :key="`banner-${index}`">
+                            <SwiperSlide v-for="(item, index) in categories" :key="`banner-${index}`" class="bg-gray-100 rounded-3xl">
                                 <div v-if="item.label === 'VILLAS'">
                                     <div v-for="value in getAllPackages()" :key="value.id">
                                         <div v-if="
@@ -835,65 +756,10 @@ onMounted(async () => {
                 </div>
             </div>
 
-            <!-- Bottom Fade -->
-            <div class="absolute bottom-0 left-0 w-full h-32 md:h-48 bg-gradient-to-b from-transparent to-[#FFFFFFAB] mix-blend-multiply z-10"></div>
-        </section>
-
-
-        <!-- section 4 -->
-        <section class="w-full min-h-screen relative overflow-hidden -mt-20">
-            <!-- Background image -->
-            <div
-                class="absolute inset-0 bg-cover bg-center"
-                style="background-image: url('/images/Villas/bg6.png');"
-            ></div>
-
-            <!-- Overlay image -->
-            <img
-                src="/images/Villas/bg5-2.png"
-                alt="Overlay"
-                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[150vh] object-cover object-[50%_70%]"
-            />
-        </section>
-
-
-        <!-- <AppFooter /> -->
+            <div class="h-screen"></div> <div class="h-screen"></div> 
+        </div>
     </div>
-
+    <!-- <section class="relative z-20 items-end justify-end">
+        <AppFooter />                 
+    </section> -->
 </template>
-<style>
-/* @keyframes zoomAndMove {
-  0% {
-    transform: translateY(0) scale(0.95);
-  }
-  80% {
-    transform: translateY(0) scale(0.95);
-  }
-  100% {
-    transform: translateY(-100px) scale(0.75);
-  }
-}
-
-@keyframes zoomOutIntro {
-  0% {
-    transform: scale(2);
-  }
-  80% {
-    transform: scale(2);
-  }
-  100% {
-    transform: scale(1);
-  }
-} */
-
-.logo-animate {
-  animation: zoomAndMove 4s ease-in-out forwards;
-}
-
-
-
-.zoom-out-intro {
-  transform-origin: 50% 25%;
-  animation: zoomOutIntro 4s ease-in-out forwards;
-}
-</style>
