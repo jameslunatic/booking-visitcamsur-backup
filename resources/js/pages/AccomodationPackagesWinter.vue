@@ -4,7 +4,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CardDescription from '@/components/ui/card/CardDescription.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
-import { Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -169,6 +169,24 @@ function bookNow(accommodation: any) {
 }
 </script>
 <template>
+    <Head>
+        <title>CamSur Winter Packages — Seasonal Getaway Offers in Camarines Sur | VisitCamSur</title>
+        <meta name="description" content="Limited-time winter packages in Camarines Sur. Save on cool-season getaways, holiday escapes, and seasonal accommodation deals across CamSur on VisitCamSur." />
+        <meta name="keywords" content="CamSur winter packages, Camarines Sur seasonal offers, holiday packages CamSur, winter getaway Philippines, CamSur deals" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/winter-packages" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/winter-packages" />
+        <meta property="og:title" content="CamSur Winter Packages — Seasonal Getaway Offers" />
+        <meta property="og:description" content="Limited-time winter packages in Camarines Sur — cool-season getaways and holiday escapes." />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="CamSur Winter Packages" />
+        <meta name="twitter:description" content="Limited-time winter packages in Camarines Sur." />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+    </Head>
+
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"

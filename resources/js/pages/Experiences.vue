@@ -1,4 +1,22 @@
 <template>
+    <Head>
+        <title>CamSur Experiences — Adventures, Tours & Activities in Camarines Sur | VisitCamSur</title>
+        <meta name="description" content="Discover unforgettable experiences in Camarines Sur: mountain biking, ATV adventures, island hopping, waterfall trekking, wakeboarding, and more on VisitCamSur." />
+        <meta name="keywords" content="CamSur experiences, Camarines Sur activities, island hopping Caramoan, mountain biking CamSur, ATV adventures, waterfall trekking, wakeboarding Philippines" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/experiences" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/experiences" />
+        <meta property="og:title" content="CamSur Experiences — Adventures, Tours & Activities" />
+        <meta property="og:description" content="Discover unforgettable experiences in Camarines Sur — mountain biking, ATV, island hopping, waterfall trekking, and more." />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="CamSur Experiences" />
+        <meta name="twitter:description" content="Adventures, tours, and activities across Camarines Sur." />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+    </Head>
+
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -137,7 +155,7 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 

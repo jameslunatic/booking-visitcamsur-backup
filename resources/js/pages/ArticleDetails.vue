@@ -1,4 +1,23 @@
 <template>
+    <Head>
+        <title>{{ seoTitle }}</title>
+        <meta name="description" :content="seoDescription" />
+        <link rel="canonical" :href="canonicalUrl" />
+
+        <meta property="og:type" content="article" />
+        <meta property="og:url" :content="canonicalUrl" />
+        <meta property="og:title" :content="seoTitle" />
+        <meta property="og:description" :content="seoDescription" />
+        <meta property="og:image" :content="seoImage" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="seoTitle" />
+        <meta name="twitter:description" :content="seoDescription" />
+        <meta name="twitter:image" :content="seoImage" />
+
+        <component v-if="articleStructuredData" :is="'script'" type="application/ld+json" v-html="articleStructuredData"></component>
+    </Head>
+
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -111,6 +130,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import Comments from '@/components/Comments.vue';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
@@ -147,6 +167,75 @@ const fetchUser = async () => {
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
+
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+
+const seoTitle = computed(() => {
+    const title = pkg.value?.title || pkg.value?.name;
+    return title ? `${title} | VisitCamSur Articles` : 'Article — VisitCamSur';
+});
+
+const seoDescription = computed(() => {
+    const summary = pkg.value?.summary || pkg.value?.description || pkg.value?.excerpt;
+    if (summary) {
+        const text = String(summary).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        return text.length > 160 ? text.substring(0, 157) + '...' : text;
+    }
+    return 'Read this article on VisitCamSur — Home of Survivor, Home of Adventure.';
+});
+
+const seoImage = computed(() => {
+    const first = pkg.value?.featured_image?.full_url
+        || pkg.value?.featured_image?.url
+        || pkg.value?.image
+        || pkg.value?.images?.[0]?.url;
+    if (first) {
+        return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
+    }
+    return `${SITE_URL}/images/logo_blue.png`;
+});
+
+const canonicalUrl = computed(() => `${SITE_URL}/articles/${props.id}`);
+
+const articleStructuredData = computed(() => {
+    if (!pkg.value) return '';
+
+    const data: Record<string, any> = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: pkg.value.title || pkg.value.name,
+        description: seoDescription.value,
+        image: seoImage.value,
+        url: canonicalUrl.value,
+        publisher: {
+            '@type': 'Organization',
+            name: 'VisitCamSur',
+            logo: {
+                '@type': 'ImageObject',
+                url: `${SITE_URL}/images/logo_blue.png`,
+            },
+        },
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalUrl.value,
+        },
+    };
+
+    if (pkg.value.published_at || pkg.value.created_at) {
+        data.datePublished = pkg.value.published_at || pkg.value.created_at;
+    }
+    if (pkg.value.updated_at) {
+        data.dateModified = pkg.value.updated_at;
+    }
+    if (pkg.value.author) {
+        data.author = {
+            '@type': 'Person',
+            name: pkg.value.author,
+        };
+    }
+
+    return JSON.stringify(data);
+});
 const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);

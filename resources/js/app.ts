@@ -11,7 +11,7 @@ import axios from 'axios';
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 createInertiaApp({
- 
+    title: (title) => title || 'VisitCamSur',
     resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
         const token = localStorage.getItem('token');

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
-import { Head, Link, router } from '@inertiajs/vue3'
+import { Head, Link, router, usePage } from '@inertiajs/vue3'
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
@@ -9,6 +9,11 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 // import { Swiper } from 'swiper/types';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
+// Villas.vue is rendered both as its own page (/villas) and embedded inside
+// Categories.vue for /villa-del-rey. Only emit the page <Head> when it is the
+// actual page — otherwise Categories.vue's <Head> would be duplicated.
+const isVillasPage = usePage().component === 'Villas/Villas';
 
 const isShrunk = ref(false);
 const activeCard = ref(0); // 0 = none, 1 = Small, 2 = Medium
@@ -93,6 +98,24 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 </script>
 
 <template>
+    <Head v-if="isVillasPage">
+        <title>Villa Del Rey — Villas, Cabins, Dwell & Cabanas in Camarines Sur | VisitCamSur</title>
+        <meta name="description" content="Stay at Villa Del Rey in Camarines Sur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur." />
+        <meta name="keywords" content="Villa Del Rey, Villa Del Rey CamSur, Camarines Sur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation Camarines Sur" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/villas" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/villas" />
+        <meta property="og:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas in Camarines Sur" />
+        <meta property="og:description" content="Premium Villas, Cabins, Dwell, and Cabana accommodations in Camarines Sur. Book your CamSur getaway." />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas" />
+        <meta name="twitter:description" content="Premium accommodations in Camarines Sur." />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+    </Head>
+
     <section>
         <AppHeader :user="user" is-static />
     </section>

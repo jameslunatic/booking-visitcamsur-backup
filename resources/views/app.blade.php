@@ -5,29 +5,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {{-- Primary SEO meta tags (defaults — per-page values override via @inertiaHead / useHead) --}}
-    <title>VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences</title>
-    <meta name="description" content="Plan your Camarines Sur adventure with VisitCamSur. Book tour packages, accommodations, and experiences across CamSur Watersports Complex (CWC), Pili Grove Golf Club, CamSur Pickleball Club, Villa Del Rey, and Gota Village Resort.">
-    <meta name="keywords" content="Camarines Sur tourism, VisitCamSur, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel">
+    {{-- Global meta only. Per-page <Head> (Phase 2/3 SEO) is the single source for
+         title, description, keywords, canonical, Open Graph and Twitter tags —
+         keeping them here too would produce duplicate tags in the SSR output. --}}
     <meta name="author" content="VisitCamSur">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="{{ url()->current() }}">
 
-    {{-- Open Graph / Facebook --}}
-    <meta property="og:type" content="website">
+    {{-- Open Graph values that never vary per page --}}
     <meta property="og:site_name" content="VisitCamSur">
     <meta property="og:locale" content="en_PH">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
-    <meta property="og:description" content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota.">
-    <meta property="og:image" content="{{ asset('images/logo_blue.png') }}">
-    <meta property="og:image:alt" content="VisitCamSur — Home of Survivor, Home of Adventure">
-
-    {{-- Twitter Card --}}
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
-    <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across Camarines Sur — CWC, Pili Grove, Pickleball, Villa Del Rey, Gota.">
-    <meta name="twitter:image" content="{{ asset('images/logo_blue.png') }}">
 
     {{-- Theme color for mobile browsers --}}
     <meta name="theme-color" content="#65cec8">
@@ -92,19 +78,20 @@
     }
     </script>
 
-    {{-- Google Analytics 4 — only loads when GA4_MEASUREMENT_ID is set in .env (skipped on localhost unless you opt in) --}}
-    @if(env('GA4_MEASUREMENT_ID') && (app()->environment('production') || env('GA4_ENABLE_LOCAL')))
-        <script async src="https://www.googletagmanager.com/gtag/js?id={{ env('GA4_MEASUREMENT_ID') }}"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '{{ env('GA4_MEASUREMENT_ID') }}', {
-                anonymize_ip: true,
-                send_page_view: true
-            });
-        </script>
-    @endif
+    {{-- Google Analytics 4 (GA4) — measurement ID hardcoded so tracking runs on the
+         QA deployment without depending on a server .env value (env() returns null
+         in Blade once `php artisan config:cache` is run). For production, swap
+         G-8QP7EQZG1S for the production GA4 property ID. --}}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QP7EQZG1S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-8QP7EQZG1S', {
+            anonymize_ip: true,
+            send_page_view: true
+        });
+    </script>
 
     @routes
     @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])

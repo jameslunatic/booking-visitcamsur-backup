@@ -1,4 +1,22 @@
 <template>
+    <Head>
+        <title>CamSur Destinations — Top Places to Visit in Camarines Sur | VisitCamSur</title>
+        <meta name="description" content="Explore the best destinations in Camarines Sur: Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy. Beaches, waterfalls, mountains, hot springs, and more on VisitCamSur." />
+        <meta name="keywords" content="Camarines Sur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit, Bicol destinations" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/destinations" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/destinations" />
+        <meta property="og:title" content="CamSur Destinations — Top Places to Visit in Camarines Sur" />
+        <meta property="og:description" content="Explore the best destinations in Camarines Sur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy." />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="CamSur Destinations" />
+        <meta name="twitter:description" content="Top places to visit in Camarines Sur." />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+    </Head>
+
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -122,7 +140,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';

@@ -5,13 +5,22 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createSSRApp, DefineComponent, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+createServer((page) => {
+    // Make Ziggy available globally so direct `import { route } from 'ziggy-js'`
+    // calls inside components work during SSR (in the browser this is normally
+    // set on window by the Ziggy blade directive — but on the server there is
+    // no window/document for it to attach to).
+    (globalThis as any).Ziggy = {
+        ...page.props.ziggy,
+        location: page.props.ziggy.location,
+    };
 
-createServer((page) =>
-    createInertiaApp({
+    return createInertiaApp({
         page,
         render: renderToString,
-        title: (title) => title ? `${title} - ${appName}` : appName,
+        // Per-page <Head> titles are already fully branded ("... | VisitCamSur"),
+        // so use them as-is. Untitled pages fall back to the site name.
+        title: (title) => title || 'VisitCamSur',
         resolve: resolvePage,
         setup: ({ App, props, plugin }) =>
             createSSRApp({ render: () => h(App, props) })
@@ -20,9 +29,8 @@ createServer((page) =>
                     ...page.props.ziggy,
                     location: new URL(page.props.ziggy.location),
                 }),
-    }),
-    { cluster: true },
-);
+    });
+}, { cluster: true });
 
 function resolvePage(name: string) {
     const pages = import.meta.glob<DefineComponent>('./pages/**/*.vue');

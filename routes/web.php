@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DetailPageController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -11,6 +13,9 @@ $pages = [
     'camsur-pickleball' => 'PickleBall',
     'gota' => 'Gota',
 ];
+
+// Dynamic sitemap — generated from admin API + static routes (Phase 4)
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/', function () {
     return Inertia::render('Home');
@@ -44,10 +49,7 @@ Route::get('/tour-package', function () {
     return Inertia::render('TourPackages');
 })->name('tour-package');
 
-Route::get('/packages/{id}', function ($id) {
-    $fallback = request()->input('fallback');
-    return Inertia::render('PackageDetails', ['id' => $id, 'fallback' => $fallback]);
-})->name('packages.show');
+Route::get('/packages/{id}', [DetailPageController::class, 'package'])->name('packages.show');
 
 Route::get('/accommodations', function () {
     return Inertia::render('AccomodationPackages');
@@ -61,10 +63,7 @@ Route::get('/upcoming-events-packages', function () {
     return Inertia::render('AccomodationPackagesUpcomingEvents');
 })->name('upcoming-events');
 
-Route::get('/accommodations/{id}', function ($id) {
-    $fallback = request()->input('fallback');
-    return Inertia::render('AccomodationDetails', ['id' => $id, 'fallback' => $fallback]);
-})->name('accommodations.show');
+Route::get('/accommodations/{id}', [DetailPageController::class, 'accommodation'])->name('accommodations.show');
 
 Route::get('/destinations/{id}', function ($id) {
     return Inertia::render('DestinationDetails', ['id' => $id]);
@@ -79,10 +78,7 @@ Route::get('/experiences/{id}/articles/{articleID}', function ($id, $articleID) 
     return Inertia::render('ExperienceDetails', ['id' => $id, 'articleID' => $articleID]);
 })->name('experiences.show');
 
-Route::get('/articles/{id}', action: function ($id) {
-    $fallback = request()->input('fallback');
-    return Inertia::render('ArticleDetails', ['id' => $id, 'fallback' => $fallback]);
-})->name(name: 'articles.show');
+Route::get('/articles/{id}', [DetailPageController::class, 'article'])->name('articles.show');
 
 Route::get('/packages/{id}/book', function ($id) {
     $fallback = request()->input('fallback');

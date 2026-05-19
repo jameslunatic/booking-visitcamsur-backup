@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import AppHeader from '@/components/AppHeader.vue';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
@@ -56,7 +55,6 @@ const zeachBarImages = [
 ];
 </script>
 <template>
-    <Head title="CWC" />
     <div class="relative">
         <div class="relative min-h-screen">
             <img

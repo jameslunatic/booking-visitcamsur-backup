@@ -9,7 +9,24 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <Head :key="props.id" />
+            <Head :key="props.id">
+                <title>{{ seoTitle }}</title>
+                <meta name="description" :content="seoDescription" />
+                <link rel="canonical" :href="canonicalUrl" />
+
+                <meta property="og:type" content="product" />
+                <meta property="og:url" :content="canonicalUrl" />
+                <meta property="og:title" :content="seoTitle" />
+                <meta property="og:description" :content="seoDescription" />
+                <meta property="og:image" :content="seoImage" />
+
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="seoTitle" />
+                <meta name="twitter:description" :content="seoDescription" />
+                <meta name="twitter:image" :content="seoImage" />
+
+                <component v-if="lodgingStructuredData" :is="'script'" type="application/ld+json" v-html="lodgingStructuredData"></component>
+            </Head>
             <ToastContainer />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
             <!-- <CategoryIcons /> -->
@@ -332,9 +349,79 @@ const commentOptions: { value: commentValue; label: string }[] = [
 ];
 
 const props = defineProps<{ id: string; fallback?: any; pkg: Package }>();
-const pkg = ref<any | null>();
+// Seed from the server-fetched item (Inertia `fallback` prop) so SEO tags
+// render during SSR. The client still refreshes this in onMounted.
+const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
+
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+
+const seoTitle = computed(() => {
+    const name = pkg.value?.title || pkg.value?.name;
+    if (name) {
+        const loc = pkg.value?.location ? ` in ${pkg.value.location}` : '';
+        return `${name}${loc} — Book Your Stay on VisitCamSur`;
+    }
+    return 'Accommodation — VisitCamSur';
+});
+
+const seoDescription = computed(() => {
+    const summary = pkg.value?.summary || pkg.value?.description;
+    if (summary) {
+        const text = String(summary).replace(/\s+/g, ' ').trim();
+        return text.length > 160 ? text.substring(0, 157) + '...' : text;
+    }
+    return 'Book this Camarines Sur accommodation on VisitCamSur — your CamSur getaway awaits.';
+});
+
+const seoImage = computed(() => {
+    const first = pkg.value?.featured_image?.full_url
+        || pkg.value?.featured_image?.url
+        || pkg.value?.images?.[0]?.full_url
+        || pkg.value?.images?.[0]?.url;
+    if (first) {
+        return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
+    }
+    return `${SITE_URL}/images/logo_blue.png`;
+});
+
+const canonicalUrl = computed(() => `${SITE_URL}/accommodations/${props.id}`);
+
+const lodgingStructuredData = computed(() => {
+    if (!pkg.value) return '';
+
+    const data: Record<string, any> = {
+        '@context': 'https://schema.org',
+        '@type': 'LodgingBusiness',
+        name: pkg.value.title || pkg.value.name,
+        description: seoDescription.value,
+        image: seoImage.value,
+        url: canonicalUrl.value,
+        address: {
+            '@type': 'PostalAddress',
+            addressRegion: pkg.value.location || 'Camarines Sur',
+            addressCountry: 'PH',
+        },
+    };
+
+    const price = pkg.value.price_per_person ?? pkg.value.amount_per_pax;
+    if (price) {
+        data.priceRange = `PHP ${price}`;
+    }
+
+    const rating = pkg.value.average_rating ?? pkg.value.rating;
+    const reviewCount = pkg.value.total_reviews;
+    if (rating && reviewCount) {
+        data.aggregateRating = {
+            '@type': 'AggregateRating',
+            ratingValue: String(rating),
+            reviewCount: String(reviewCount),
+        };
+    }
+
+    return JSON.stringify(data);
+});
 // const showFullDescription = ref(false);
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
