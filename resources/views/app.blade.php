@@ -5,15 +5,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {{-- Global meta only. Per-page <Head> (Phase 2/3 SEO) is the single source for
-         title, description, keywords, canonical, Open Graph and Twitter tags —
-         keeping them here too would produce duplicate tags in the SSR output. --}}
+    {{-- Default SEO meta — fallback so every page has a title/description even
+         when SSR is not running. When the Inertia SSR server is up, each page's
+         <Head> adds its own page-specific tags via @inertiaHead (rendered later
+         in <head>, so the per-page <title> wins). --}}
+    <title>VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences</title>
+    <meta name="description" content="Plan your Camarines Sur adventure with VisitCamSur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, CamSur Pickleball, Villa Del Rey, and Gota Village Resort.">
     <meta name="author" content="VisitCamSur">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-    {{-- Open Graph values that never vary per page --}}
+    {{-- Open Graph / Twitter defaults (per-page <Head> overrides these when SSR is on) --}}
+    <meta property="og:type" content="website">
     <meta property="og:site_name" content="VisitCamSur">
     <meta property="og:locale" content="en_PH">
+    <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
+    <meta property="og:description" content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota.">
+    <meta property="og:image" content="{{ asset('images/logo_blue.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
+    <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across Camarines Sur.">
+    <meta name="twitter:image" content="{{ asset('images/logo_blue.png') }}">
 
     {{-- Theme color for mobile browsers --}}
     <meta name="theme-color" content="#65cec8">

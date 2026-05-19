@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\Cache;
 
 class GenerateSitemapCommand extends Command
 {
+    /** Cache key + store — must match SitemapController. */
+    private const CACHE_KEY = 'sitemap_xml';
+    private const CACHE_STORE = 'file';
+
     /**
      * Console signature.
      */
@@ -28,13 +32,12 @@ class GenerateSitemapCommand extends Command
         $this->info('Generating sitemap...');
         $start = microtime(true);
 
-        Cache::forget('sitemap_xml');
+        Cache::store(self::CACHE_STORE)->forget(self::CACHE_KEY);
 
-        $sitemap = $controller->buildSitemap();
-        $xml = $sitemap->render();
+        $xml = $controller->buildSitemap();
 
         if (!$this->option('no-cache')) {
-            Cache::put('sitemap_xml', $xml, now()->addHours(12));
+            Cache::store(self::CACHE_STORE)->put(self::CACHE_KEY, $xml, now()->addHours(12));
             $this->info('Cached for 12 hours.');
         }
 
