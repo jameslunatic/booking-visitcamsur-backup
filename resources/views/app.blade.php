@@ -39,8 +39,11 @@
         <meta name="msvalidate.01" content="{{ env('BING_SITE_VERIFICATION') }}">
     @endif
 
-    <link rel="icon" type="image/png" href="{{ asset('images/logo_blue.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    {{-- Favicon — VisitCamSur logo. Cache-buster (?v=2) forces browsers and
+         Google to refetch and replace the stale Laravel default. --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_blue.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
 
     {{-- Inline script to detect system dark mode preference and apply it immediately --}}
     <script>
