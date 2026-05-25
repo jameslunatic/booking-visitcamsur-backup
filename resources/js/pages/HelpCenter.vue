@@ -97,13 +97,13 @@ const fetchUser = async () => {
             <title>Help Center & FAQ — VisitCamSur | Camarines Sur Tourism Questions Answered</title>
             <meta name="description" content="Frequently asked questions about VisitCamSur and Camarines Sur tourism — CWC, Pili Grove, Gota, Villa Del Rey, Caramoan island hopping, and more. Get the answers you need before you book." />
             <meta name="keywords" content="VisitCamSur FAQ, Camarines Sur FAQ, CamSur help, CWC FAQ, Pili Grove FAQ, Caramoan questions, CamSur tourism information" />
-            <link rel="canonical" href="https://qa.book.visitcamsur.com/help-center" />
+            <link rel="canonical" href="https://book.visitcamsur.com/help-center" />
 
             <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://qa.book.visitcamsur.com/help-center" />
+            <meta property="og:url" content="https://book.visitcamsur.com/help-center" />
             <meta property="og:title" content="Help Center & FAQ — VisitCamSur" />
             <meta property="og:description" content="Frequently asked questions about VisitCamSur and Camarines Sur tourism." />
-            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+            <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
             <component :is="'script'" type="application/ld+json" v-html="faqStructuredData"></component>
         </Head>

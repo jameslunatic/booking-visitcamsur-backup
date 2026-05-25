@@ -213,18 +213,18 @@ function bookNow(accommodation: any) {
         <title>CamSur Upcoming Events Packages — Festivals & Event Getaways | VisitCamSur</title>
         <meta name="description" content="Book accommodation packages tied to upcoming festivals and events in Camarines Sur. Don't miss out on limited-time festival escapes across CamSur on VisitCamSur." />
         <meta name="keywords" content="CamSur events, Camarines Sur festivals, event packages CamSur, Bicol festivals, festival packages Philippines" />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/upcoming-events-packages" />
+        <link rel="canonical" href="https://book.visitcamsur.com/upcoming-events-packages" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/upcoming-events-packages" />
+        <meta property="og:url" content="https://book.visitcamsur.com/upcoming-events-packages" />
         <meta property="og:title" content="CamSur Upcoming Events Packages — Festivals & Event Getaways" />
         <meta property="og:description" content="Book accommodation packages tied to upcoming festivals and events in Camarines Sur." />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="CamSur Upcoming Events Packages" />
         <meta name="twitter:description" content="Book accommodation packages tied to upcoming festivals and events in Camarines Sur." />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
     <div

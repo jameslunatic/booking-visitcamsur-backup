@@ -31,12 +31,11 @@ class SitemapController extends Controller
 
     /**
      * Site URL used as the base for all URLs in the sitemap.
-     * QA testing — hardcoded to the QA domain.
-     * For production, switch this to https://www.visitcamsur.com.
+     * Hardcoded to the production booking domain.
      */
     private function siteUrl(): string
     {
-        return 'https://qa.book.visitcamsur.com';
+        return 'https://book.visitcamsur.com';
     }
 
     /**

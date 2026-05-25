@@ -168,7 +168,7 @@ const fetchUser = async () => {
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
 
-const SITE_URL = 'https://qa.book.visitcamsur.com';
+const SITE_URL = 'https://book.visitcamsur.com';
 
 const seoTitle = computed(() => {
     const title = pkg.value?.title || pkg.value?.name;

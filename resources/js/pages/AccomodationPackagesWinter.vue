@@ -173,18 +173,18 @@ function bookNow(accommodation: any) {
         <title>CamSur Winter Packages — Seasonal Getaway Offers in Camarines Sur | VisitCamSur</title>
         <meta name="description" content="Limited-time winter packages in Camarines Sur. Save on cool-season getaways, holiday escapes, and seasonal accommodation deals across CamSur on VisitCamSur." />
         <meta name="keywords" content="CamSur winter packages, Camarines Sur seasonal offers, holiday packages CamSur, winter getaway Philippines, CamSur deals" />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/winter-packages" />
+        <link rel="canonical" href="https://book.visitcamsur.com/winter-packages" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/winter-packages" />
+        <meta property="og:url" content="https://book.visitcamsur.com/winter-packages" />
         <meta property="og:title" content="CamSur Winter Packages — Seasonal Getaway Offers" />
         <meta property="og:description" content="Limited-time winter packages in Camarines Sur — cool-season getaways and holiday escapes." />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="CamSur Winter Packages" />
         <meta name="twitter:description" content="Limited-time winter packages in Camarines Sur." />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
     <div

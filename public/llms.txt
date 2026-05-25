@@ -6,40 +6,40 @@ VisitCamSur is the official destination booking site for Camarines Sur in the Bi
 
 ## Brand Destinations
 
-- [CamSur Watersports Complex (CWC)](https://qa.book.visitcamsur.com/cwc): World-class cable park for wakeboarding and water sports — the largest cable park in the Philippines.
-- [Pili Grove Golf Club](https://qa.book.visitcamsur.com/pili-grove): The newest 9-hole executive golf course south of Luzon.
-- [CamSur Pickleball Club](https://qa.book.visitcamsur.com/camsur-pickleball): Premier pickleball facility in Camarines Sur.
-- [Gota Village Resort](https://qa.book.visitcamsur.com/gota): Beachfront resort in Caramoan, Camarines Sur — Home of Survivor, gateway to island-hopping.
-- [Villa Del Rey](https://qa.book.visitcamsur.com/villa-del-rey): Premium villas, cabins, Dwell units, and cabanas in Camarines Sur.
+- [CamSur Watersports Complex (CWC)](https://book.visitcamsur.com/cwc): World-class cable park for wakeboarding and water sports — the largest cable park in the Philippines.
+- [Pili Grove Golf Club](https://book.visitcamsur.com/pili-grove): The newest 9-hole executive golf course south of Luzon.
+- [CamSur Pickleball Club](https://book.visitcamsur.com/camsur-pickleball): Premier pickleball facility in Camarines Sur.
+- [Gota Village Resort](https://book.visitcamsur.com/gota): Beachfront resort in Caramoan, Camarines Sur — Home of Survivor, gateway to island-hopping.
+- [Villa Del Rey](https://book.visitcamsur.com/villa-del-rey): Premium villas, cabins, Dwell units, and cabanas in Camarines Sur.
 
 ## Booking
 
-- [Tour Packages](https://qa.book.visitcamsur.com/tour-package): Curated tour adventures across Camarines Sur.
-- [Accommodations](https://qa.book.visitcamsur.com/accommodations): Hotels, villas, and resort accommodations.
-- [Villas](https://qa.book.visitcamsur.com/villas): Villa Del Rey villas, cabins, Dwell, and cabanas.
-- [Winter Packages](https://qa.book.visitcamsur.com/winter-packages): Seasonal getaway offers.
-- [Upcoming Events Packages](https://qa.book.visitcamsur.com/upcoming-events-packages): Festival and event-tied stays across CamSur.
+- [Tour Packages](https://book.visitcamsur.com/tour-package): Curated tour adventures across Camarines Sur.
+- [Accommodations](https://book.visitcamsur.com/accommodations): Hotels, villas, and resort accommodations.
+- [Villas](https://book.visitcamsur.com/villas): Villa Del Rey villas, cabins, Dwell, and cabanas.
+- [Winter Packages](https://book.visitcamsur.com/winter-packages): Seasonal getaway offers.
+- [Upcoming Events Packages](https://book.visitcamsur.com/upcoming-events-packages): Festival and event-tied stays across CamSur.
 
 ## Discover
 
-- [Destinations](https://qa.book.visitcamsur.com/destinations): Top places to visit across Camarines Sur — beaches, mountains, lakes, hot springs, waterfalls, islands.
-- [Experiences](https://qa.book.visitcamsur.com/experiences): Adventures, tours, and activities — wakeboarding, golf, island-hopping, hiking Mt. Isarog, and more.
-- [Articles](https://qa.book.visitcamsur.com/articles): Travel guides and stories from Camarines Sur.
+- [Destinations](https://book.visitcamsur.com/destinations): Top places to visit across Camarines Sur — beaches, mountains, lakes, hot springs, waterfalls, islands.
+- [Experiences](https://book.visitcamsur.com/experiences): Adventures, tours, and activities — wakeboarding, golf, island-hopping, hiking Mt. Isarog, and more.
+- [Articles](https://book.visitcamsur.com/articles): Travel guides and stories from Camarines Sur.
 
 ## How to Get Here
 
-- [By Airplane](https://qa.book.visitcamsur.com/how-to-get-here/airplane): Flights to Naga City (WNP) and Legazpi (LGP).
-- [By Bus](https://qa.book.visitcamsur.com/how-to-get-here/bus): Bus routes from Manila and other regions to CamSur.
-- [By Private Vehicle](https://qa.book.visitcamsur.com/how-to-get-here/private-vehicle): Driving directions and tips.
+- [By Airplane](https://book.visitcamsur.com/how-to-get-here/airplane): Flights to Naga City (WNP) and Legazpi (LGP).
+- [By Bus](https://book.visitcamsur.com/how-to-get-here/bus): Bus routes from Manila and other regions to CamSur.
+- [By Private Vehicle](https://book.visitcamsur.com/how-to-get-here/private-vehicle): Driving directions and tips.
 
 ## Support
 
-- [Help Center & FAQ](https://qa.book.visitcamsur.com/help-center): Common questions about CamSur tourism, CWC, Pili Grove, Gota, Villa Del Rey, and booking.
-- [Contact Us](https://qa.book.visitcamsur.com/contact-us): Official contact channels.
-- [Chat With Us](https://qa.book.visitcamsur.com/chat-with-us): Live support.
+- [Help Center & FAQ](https://book.visitcamsur.com/help-center): Common questions about CamSur tourism, CWC, Pili Grove, Gota, Villa Del Rey, and booking.
+- [Contact Us](https://book.visitcamsur.com/contact-us): Official contact channels.
+- [Chat With Us](https://book.visitcamsur.com/chat-with-us): Live support.
 
 ## Optional
 
-- [Privacy Policy](https://qa.book.visitcamsur.com/privacy-policy)
-- [Terms of Use](https://qa.book.visitcamsur.com/terms-of-use)
-- [Sitemap](https://qa.book.visitcamsur.com/sitemap.xml)
+- [Privacy Policy](https://book.visitcamsur.com/privacy-policy)
+- [Terms of Use](https://book.visitcamsur.com/terms-of-use)
+- [Sitemap](https://book.visitcamsur.com/sitemap.xml)

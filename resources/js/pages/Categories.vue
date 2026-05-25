@@ -27,7 +27,7 @@ const props = defineProps<{
     label: string;
 }>();
 
-const SITE_URL = 'https://qa.book.visitcamsur.com';
+const SITE_URL = 'https://book.visitcamsur.com';
 
 type SeoEntry = {
     title: string;

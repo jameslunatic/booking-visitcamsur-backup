@@ -557,18 +557,18 @@ onMounted(() => {
             <title>CamSur Tour Packages — Curated Adventures Across Camarines Sur | VisitCamSur</title>
             <meta name="description" content="Browse and book curated tour packages across Camarines Sur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more. Best prices on VisitCamSur." />
             <meta name="keywords" content="CamSur tour packages, Camarines Sur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours, island hopping packages, adventure tours Philippines" />
-            <link rel="canonical" href="https://qa.book.visitcamsur.com/tour-package" />
+            <link rel="canonical" href="https://book.visitcamsur.com/tour-package" />
 
             <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://qa.book.visitcamsur.com/tour-package" />
+            <meta property="og:url" content="https://book.visitcamsur.com/tour-package" />
             <meta property="og:title" content="CamSur Tour Packages — Curated Adventures Across Camarines Sur" />
             <meta property="og:description" content="Browse curated tour packages — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more." />
-            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+            <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content="CamSur Tour Packages — Curated Adventures Across Camarines Sur" />
             <meta name="twitter:description" content="Browse curated tour packages — Caramoan island hopping, Mt. Isarog hikes, and more." />
-            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+            <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
         </Head>
         <ToastContainer />
 

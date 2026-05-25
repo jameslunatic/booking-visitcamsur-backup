@@ -3,31 +3,31 @@
         <title>VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences</title>
         <meta name="description" content="VisitCamSur is the official tourism and booking platform for Camarines Sur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort." />
         <meta name="keywords" content="VisitCamSur, Camarines Sur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor" />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/" />
+        <link rel="canonical" href="https://book.visitcamsur.com/" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/" />
+        <meta property="og:url" content="https://book.visitcamsur.com/" />
         <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure" />
         <meta property="og:description" content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota." />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure" />
         <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across Camarines Sur." />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
         <component :is="'script'" type="application/ld+json" v-html='JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "VisitCamSur",
             "alternateName": "Visit Camarines Sur",
-            "url": "https://qa.book.visitcamsur.com/",
+            "url": "https://book.visitcamsur.com/",
             "description": "Official tourism and booking platform for Camarines Sur — Home of Survivor, Home of Adventure.",
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "https://qa.book.visitcamsur.com/?q={search_term_string}"
+                    "urlTemplate": "https://book.visitcamsur.com/?q={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
             }

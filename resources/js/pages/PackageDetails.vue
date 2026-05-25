@@ -602,7 +602,7 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 
-const SITE_URL = 'https://qa.book.visitcamsur.com';
+const SITE_URL = 'https://book.visitcamsur.com';
 
 const seoTitle = computed(() => {
     const name = pkg.value?.title || pkg.value?.name;
