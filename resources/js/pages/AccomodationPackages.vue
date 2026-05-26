@@ -262,18 +262,18 @@ function bookNow(accommodation: any) {
         <title>CamSur Accommodation Packages — Book Hotels, Villas & Resorts | VisitCamSur</title>
         <meta name="description" content="Find and book the best accommodation packages in Camarines Sur — villas, cabins, resorts, and hotels. Curated stays from Villa Del Rey, Gota Village Resort, and more on VisitCamSur." />
         <meta name="keywords" content="CamSur accommodations, Camarines Sur hotels, Villa Del Rey, Gota Village Resort, CamSur villas, Caramoan resorts, Camarines Sur stays" />
-        <link rel="canonical" href="https://book.visitcamsur.com/accommodations" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/accommodations" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://book.visitcamsur.com/accommodations" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/accommodations" />
         <meta property="og:title" content="CamSur Accommodation Packages — Book Hotels, Villas & Resorts" />
         <meta property="og:description" content="Find and book the best accommodations in Camarines Sur. Villas, cabins, resorts, and hotels." />
-        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="CamSur Accommodation Packages" />
         <meta name="twitter:description" content="Find and book the best accommodations in Camarines Sur." />
-        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
     <div
@@ -366,8 +366,9 @@ function bookNow(accommodation: any) {
                         
                     </div>
                 </div>
-                <button 
-                    @click="introBanner = false" 
+                <button
+                    @click="introBanner = false"
+                    aria-label="Close intro banner"
                     class="absolute top-6 right-6 text-white bg-black/60 hover:bg-black/80 rounded-full p-3 transition-all z-20"
                 >
                     <svg width="24" height="24" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -3,33 +3,34 @@
         <title>VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences</title>
         <meta name="description" content="VisitCamSur is the official tourism and booking platform for Camarines Sur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort." />
         <meta name="keywords" content="VisitCamSur, Camarines Sur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor" />
-        <link rel="canonical" href="https://book.visitcamsur.com/" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://book.visitcamsur.com/" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/" />
         <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure" />
         <meta property="og:description" content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota." />
-        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure" />
         <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across Camarines Sur." />
-        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <component :is="'script'" type="application/ld+json" v-html='JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "VisitCamSur",
             "alternateName": "Visit Camarines Sur",
-            "url": "https://book.visitcamsur.com/",
+            "url": "https://qa.book.visitcamsur.com/",
             "description": "Official tourism and booking platform for Camarines Sur — Home of Survivor, Home of Adventure.",
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": {
-                    "@type": "EntryPoint",
-                    "urlTemplate": "https://book.visitcamsur.com/?q={search_term_string}"
-                },
-                "query-input": "required name=search_term_string"
+            "inLanguage": "en-PH",
+            "publisher": {
+                "@type": "Organization",
+                "name": "VisitCamSur",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://qa.book.visitcamsur.com/images/logo_blue.png"
+                }
             }
         })'></component>
     </Head>
@@ -137,8 +138,9 @@
                         
                     </div>
                 </div>
-                <button 
-                    @click="introBanner = false" 
+                <button
+                    @click="introBanner = false"
+                    aria-label="Close intro banner"
                     class="absolute top-6 right-6 text-white bg-black/60 hover:bg-black/80 rounded-full p-3 transition-all z-20"
                 >
                     <svg width="24" height="24" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +208,7 @@
                                     placeholder="Where to go"
                                     class="w-full rounded-full border text-center py-2.5  text-sm text-black placeholder-gray-400 placeholder:text-center focus:outline-none"
                                 />
-                                <button @click="handleSearch" class="h-full w-auto items-center p-3 justify-center">
+                                <button @click="handleSearch" aria-label="Search destinations" class="h-full w-auto items-center p-3 justify-center">
                                     <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path
                                             stroke-linecap="round"
@@ -276,6 +278,8 @@
                                         :src="getPackageImage(item)"
                                         :alt="`Banner ${index + 1}`"
                                         class="absolute inset-0 w-full h-full object-contain"
+                                        loading="lazy"
+                                        decoding="async"
                                         @error="(e) => { e.target.src = '/images/logo_blue.png'; }"
                                     />
                                     <div class="absolute inset-0 bg-black/30"></div>
@@ -349,6 +353,8 @@
                                     alt="Winter Packages"
                                     class="w-full h-full object-cover transition-transform duration-[4500ms] ease-in-out"
                                     :class="isZoomed ? 'scale-105' : 'scale-100'"
+                                    loading="lazy"
+                                    decoding="async"
                                     @error="(event) => event.target.src = '/images/logo_blue.png'"
                                     />
                                 </div>
@@ -365,6 +371,8 @@
                                     alt="Tour Packages"
                                     class="w-full h-full object-cover transition-transform duration-[4500ms] ease-in-out"
                                     :class="isZoomed ? 'scale-105' : 'scale-100'"
+                                    loading="lazy"
+                                    decoding="async"
                                     @error="(event) => event.target.src = '/images/logo_blue.png'"
                                     />
                                 </div>
@@ -384,6 +392,7 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="accommodationscrollLeft"
+                    aria-label="Scroll accommodations left"
                     class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -395,6 +404,7 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accommodationscrollRight"
+                    aria-label="Scroll accommodations right"
                     class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -415,6 +425,8 @@
                                         :src="pkg.image"
                                         :alt="pkg.title"
                                         class="h-full w-full object-cover"
+                                        loading="lazy"
+                                        decoding="async"
                                         @error="
                                             (event) => {
                                                 const target = event.target as HTMLImageElement;
@@ -479,9 +491,10 @@
                             <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                 <img
                                     :src="getPackageImage(pkg)"
-            
                                     :alt="pkg.title || pkg.name"
                                     class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                    loading="lazy"
+                                    decoding="async"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
@@ -735,6 +748,7 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="scrollLeft"
+                    aria-label="Scroll tour packages left"
                     class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 hover:bg-white hidden h-8 w-8 items-center justify-center rounded-full border border-white lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -745,6 +759,7 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="scrollRight"
+                    aria-label="Scroll tour packages right"
                     class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full border border-white lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -765,6 +780,8 @@
                                             :src="pkg.image"
                                             :alt="pkg.title"
                                             class="h-full w-full object-cover"
+                                            loading="lazy"
+                                            decoding="async"
                                             @error="
                                                 (event) => {
                                                     const target = event.target as HTMLImageElement;
@@ -828,9 +845,10 @@
                                 <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
                                     <img
                                         :src="getPackageImage(pkg)"
-                
                                         :alt="pkg.title || pkg.name"
                                         class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                        loading="lazy"
+                                        decoding="async"
                                         @error="
                                             (event) => {
                                                 const target = event.target as HTMLImageElement;
@@ -973,6 +991,7 @@
             <div class="relative h-full w-full gap-50 items-center">
                 <button
                     @click="experienceScrollLeft"
+                    aria-label="Scroll experiences left"
                     class="absolute left-1 sm:left-2 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -983,6 +1002,7 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="experienceScrollRight"
+                    aria-label="Scroll experiences right"
                     class="absolute right-1 sm:right-4 top-55 z-50 -translate-y-1/2 bg-white/80 hover:bg-white hidden h-8 w-8 items-center justify-center rounded-full border border-[#035095] lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="scale-x-[-1] h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1005,9 +1025,10 @@
                             <div class="relative flex h-[24rem] items-center justify-center overflow-hidden rounded">
                                 <img
                                     :src="getPackageImage(pkg.articles[0])"
-            
                                     :alt="pkg.title || pkg.name"
                                     class="h-full w-full object-cover hover:transition-transform duration-[4500ms] ease-in-out hover:scale-110"
+                                    loading="lazy"
+                                    decoding="async"
                                     @error="
                                         (event) => {
                                             const target = event.target as HTMLImageElement;
@@ -1578,6 +1599,10 @@
         <section>
             <AppFooter />
         </section>
+
+        <!-- Floating WhatsApp chat (extracted component) -->
+        <WhatsAppChat />
+
     </div>
 </template>
 
@@ -1587,6 +1612,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
+import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Head, Link, usePage, router } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';

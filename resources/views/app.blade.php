@@ -77,6 +77,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
+    {{-- CDN preconnect — saves DNS + TLS handshake for image-heavy pages.
+         All package/accommodation/hero images come from this CloudFront origin. --}}
+    <link rel="preconnect" href="https://d39671ltvq7nin.cloudfront.net" crossorigin>
+    <link rel="dns-prefetch" href="https://d39671ltvq7nin.cloudfront.net">
+
+    {{-- Preload LCP hero image — only on homepage. Cuts LCP by skipping the
+         JS-parse wait before the browser discovers the image src. --}}
+    @if(($page['component'] ?? '') === 'Home')
+        <link rel="preload"
+              as="image"
+              href="https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg"
+              fetchpriority="high">
+    @endif
+
     {{-- Organization-level structured data (sitewide, applies to every page) --}}
     {{-- @@context and @@type escape Blade's directive parser so they render as literal @context and @type --}}
     <script type="application/ld+json">
@@ -88,7 +102,17 @@
         "url": "{{ url('/') }}",
         "logo": "{{ asset('images/logo_blue.png') }}",
         "description": "Official tourism and booking platform for Camarines Sur, Philippines — Home of Survivor, Home of Adventure.",
-        "sameAs": []
+        "address": {
+            "@@type": "PostalAddress",
+            "addressRegion": "Camarines Sur",
+            "addressCountry": "PH"
+        },
+        "sameAs": [
+            "https://www.facebook.com/VisitCamsur/",
+            "https://www.instagram.com/visitcamsur/",
+            "https://www.youtube.com/@VisitCamSurPH",
+            "https://www.tiktok.com/@visitcamsurph"
+        ]
     }
     </script>
 

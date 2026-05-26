@@ -220,7 +220,7 @@
                                             </div>
                                         </div>
                                         <div class="relative ml-auto">
-                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" class="mx-1 mb-5">
+                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" aria-label="Comment options" class="mx-1 mb-5">
                                                 <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         fill-rule="evenodd"
@@ -355,7 +355,7 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 
-const SITE_URL = 'https://book.visitcamsur.com';
+const SITE_URL = 'https://qa.book.visitcamsur.com';
 
 const seoTitle = computed(() => {
     const name = pkg.value?.title || pkg.value?.name;

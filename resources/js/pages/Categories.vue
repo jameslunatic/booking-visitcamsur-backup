@@ -27,7 +27,7 @@ const props = defineProps<{
     label: string;
 }>();
 
-const SITE_URL = 'https://book.visitcamsur.com';
+const SITE_URL = 'https://qa.book.visitcamsur.com';
 
 type SeoEntry = {
     title: string;
@@ -107,6 +107,12 @@ const seoMap: Record<string, SeoEntry> = {
         title: 'Camarines Sur Islands — Caramoan Island Hopping & Beach Adventures | VisitCamSur',
         description: 'Explore the pristine islands of Camarines Sur, including the famous Caramoan group of islands. Island hopping tours, white-sand beaches, and crystal-clear waters.',
         keywords: 'Caramoan islands, CamSur islands, island hopping Philippines, Caramoan island hopping, Matukad Island, Lahos Island',
+        image: '/images/logo_blue.png',
+    },
+    beaches: {
+        title: 'Beaches of Camarines Sur — White Sand & Hidden Coves | VisitCamSur',
+        description: 'Discover the best beaches in Camarines Sur — from Caramoan\'s white-sand shores to hidden coves and beachfront resorts. Plan your CamSur beach getaway.',
+        keywords: 'CamSur beaches, Camarines Sur beaches, Caramoan beaches, white sand beaches Bicol, beach resorts CamSur',
         image: '/images/logo_blue.png',
     },
     waterfalls: {

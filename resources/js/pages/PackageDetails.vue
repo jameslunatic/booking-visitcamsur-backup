@@ -18,8 +18,9 @@
                 autoplay
                 class="max-w-full max-h-full object-contain"
             ></video>
-            <button 
-                @click="isVideoModalOpen = false" 
+            <button
+                @click="isVideoModalOpen = false"
+                aria-label="Close video"
                 class="absolute top-4 right-4 text-white bg-opacity-75 rounded-full p-2 hover:bg-opacity-100 transition"
             >
                 <svg width="20" height="20" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -443,7 +444,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="relative ml-auto">
-                                                    <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" class="mx-1 mb-5">
+                                                    <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" aria-label="Comment options" class="mx-1 mb-5">
                                                         <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 fill-rule="evenodd"
@@ -602,7 +603,7 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 
-const SITE_URL = 'https://book.visitcamsur.com';
+const SITE_URL = 'https://qa.book.visitcamsur.com';
 
 const seoTitle = computed(() => {
     const name = pkg.value?.title || pkg.value?.name;

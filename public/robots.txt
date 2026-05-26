@@ -1,5 +1,5 @@
 # robots.txt for VisitCamSur
-# https://book.visitcamsur.com
+# https://qa.book.visitcamsur.com
 
 User-agent: *
 Allow: /
@@ -28,6 +28,7 @@ Disallow: /packages/*/book
 Disallow: /api/
 
 # Allow major AI crawlers (GEO — Generative Engine Optimization)
+# OpenAI
 User-agent: GPTBot
 Allow: /
 
@@ -37,17 +38,71 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
+# Anthropic
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Google
 User-agent: Google-Extended
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
+# Microsoft / Bing
 User-agent: Bingbot
 Allow: /
 
+User-agent: BingPreview
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Apple
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+
+# Meta
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+# ByteDance / TikTok
+User-agent: Bytespider
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckAssistBot
+Allow: /
+
+# Mistral
+User-agent: MistralAI-User
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Common Crawl (training data for many AI models)
+User-agent: CCBot
+Allow: /
+
 # Sitemap
-Sitemap: https://book.visitcamsur.com/sitemap.xml
+Sitemap: https://qa.book.visitcamsur.com/sitemap.xml

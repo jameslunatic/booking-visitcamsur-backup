@@ -197,7 +197,7 @@ onUnmounted(() => {
     >
         <div class="container mx-auto flex max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
-            <button @click="toggleMobileMenu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-3">
+            <button @click="toggleMobileMenu" :aria-label="isMobileMenuOpen ? 'Close menu' : 'Open menu'" :aria-expanded="isMobileMenuOpen" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-3">
                 <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -403,7 +403,7 @@ onUnmounted(() => {
                                         <p v-if="item.date" class="text-xs text-slate-500">{{ item.date }}</p>
                                         <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
                                     </div>
-                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" class="text-red-500 hover:text-red-700">
+                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" aria-label="Remove from cart" class="text-red-500 hover:text-red-700">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -492,7 +492,7 @@ onUnmounted(() => {
                                         <p v-if="item.date" class="text-xs text-slate-500">{{ item.date }}</p>
                                         <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
                                     </div>
-                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" class="text-red-500 hover:text-red-700">
+                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" aria-label="Remove from cart" class="text-red-500 hover:text-red-700">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -543,7 +543,7 @@ onUnmounted(() => {
                         placeholder="Wakeboarding?"
                         class="w-full rounded-full border border-gray-200 bg-gray-100 py-1.5 pr-4 pl-15 text-sm text-black placeholder-gray-400 placeholder:text-left focus:ring-2 focus:ring-blue-400 focus:outline-none"
                     />
-                    <button @click="handleSearch" class="absolute top-2.5 left-3 z-10">
+                    <button @click="handleSearch" aria-label="Search destinations" class="absolute top-2.5 left-3 z-10">
                         <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path
                                 stroke-linecap="round"
