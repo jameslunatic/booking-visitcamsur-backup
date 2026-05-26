@@ -102,18 +102,18 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
         <title>Villa Del Rey — Villas, Cabins, Dwell & Cabanas in Camarines Sur | VisitCamSur</title>
         <meta name="description" content="Stay at Villa Del Rey in Camarines Sur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur." />
         <meta name="keywords" content="Villa Del Rey, Villa Del Rey CamSur, Camarines Sur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation Camarines Sur" />
-        <link rel="canonical" href="https://book.visitcamsur.com/villas" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/villas" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://book.visitcamsur.com/villas" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/villas" />
         <meta property="og:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas in Camarines Sur" />
         <meta property="og:description" content="Premium Villas, Cabins, Dwell, and Cabana accommodations in Camarines Sur. Book your CamSur getaway." />
-        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas" />
         <meta name="twitter:description" content="Premium accommodations in Camarines Sur." />
-        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
     <section>

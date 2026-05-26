@@ -3,18 +3,18 @@
         <title>CamSur Articles — Travel Guides & Stories from Camarines Sur | VisitCamSur</title>
         <meta name="description" content="Read curated articles about Camarines Sur: travel guides, local insights, destination spotlights, and stories from CamSur on VisitCamSur." />
         <meta name="keywords" content="CamSur articles, Camarines Sur travel guide, Bicol travel stories, CamSur blog, VisitCamSur articles" />
-        <link rel="canonical" href="https://book.visitcamsur.com/articles" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/articles" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://book.visitcamsur.com/articles" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/articles" />
         <meta property="og:title" content="CamSur Articles — Travel Guides & Stories" />
         <meta property="og:description" content="Curated articles about Camarines Sur — travel guides, destination spotlights, and stories." />
-        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="CamSur Articles" />
         <meta name="twitter:description" content="Travel guides and stories from Camarines Sur." />
-        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
     <div
