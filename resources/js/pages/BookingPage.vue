@@ -756,7 +756,7 @@
                                 <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                     <template v-if="isAccommodation">
                                         <div class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Accommodation:</span>
+                                            <span class="text-sm text-gray-600 md:text-base">Package Price:</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
                                                 ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                                             </span>
@@ -809,6 +809,7 @@
                                 >
                                 <div class="text-center">
                                     <img :src="method.logo_url" :alt="method.label" class="h-12 md:h-15 object-contain" />
+                                    {{ method.code }}
                                 </div>
                                 </div>
                                 
@@ -823,7 +824,7 @@
                                         :bookingReference="bookingReference"
                                         :paymentReference="paymentReference"
                                         :package-name="packageData?.title || 'Nalalata falls day tour package'"
-                                        :package-price="totalPrice"
+                                        :package-price="basePrice"
                                         :payment-method="selectedMode"
                                         :payment-type="'full'"
                                         :location="packageData?.location"
@@ -834,6 +835,7 @@
                                         :contact="'+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no"
                                         :description="packageData?.title"
                                         :pax="selectedTier"
+                                        :shuttle="shuttlePrice"
                                         :amount="totalPrice"
                                         :selected-mode="selectedMode"
                                         :booking-data="{
@@ -1168,10 +1170,10 @@ onMounted(() => fetchPaymentMethods());
 //   return paymentMethods.filter(m => m.mode === selectedMode.value);
 // });
 
-const selectPayment = (method) => {
+const selectPayment = (method: any) => {
   selectedPaymentMethodCode.value = method.code;
   selectedPaymentMethod.value = method;
-  selectedMode.value = method.mode;
+  selectedMode.value = method.code;
 };
 
 const showModal = ref(false);
@@ -1179,8 +1181,7 @@ const modalStep = ref(1);
 const selectedPaymentMethod = ref<any>(null);
 const paymentReference = ref('');
 const bookingReference = ref('');
-
-const selectedMode = ref<'qr' | 'online'>('qr');
+const selectedMode = ref('');
 const selectedPaymentMethodCode = ref(''); // or set a default value, e.g. 'online'
 
 // --- Pricing & Guest State ---

@@ -24,6 +24,8 @@
             <div class="flex justify-between" v-if="description"><span class="font-medium">Description:</span><span class="text-gray-900">{{ description }}</span></div>
             <div class="flex justify-between" v-if="referenceNo"><span class="font-medium">Reference No.:</span><span class="text-gray-900 font-mono">{{ referenceNo }}</span></div>
             <div class="flex justify-between" v-if="paymentMethod"><span class="font-medium">Payment Method:</span><span class="text-gray-900 font-mono">{{ paymentMethod.charAt(0).toUpperCase() + paymentMethod.slice(1) }}</span></div>
+            <div class="flex justify-between" v-if="packagePrice"><span class="font-medium">Package Price:</span><span class="text-gray-900 font-mono">{{ packagePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span></div>
+            <div class="flex justify-between" v-if="shuttle"><span class="font-medium">Shuttle Service:</span><span class="text-gray-900 font-mono">{{ shuttle.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span></div>
             <div class="flex justify-between items-center">
               <span class="font-semibold text-gray-900">Amount:</span>
               <span>
@@ -65,6 +67,7 @@ const props = defineProps<{
   contact: string;
   description: string;
   pax: number;
+  shuttle: number;
   amount: number;
   selectedMode?: string;
   step?: number;
@@ -113,6 +116,7 @@ const paymentLogo = computed(() => {
 async function confirmPayment() {
   try {
     if (props.bookingData) {
+      
       const bookingResponse = await fetch(`${API_BASE}/bookings`, {
         method: 'POST',
         headers: {
