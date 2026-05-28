@@ -809,7 +809,7 @@
                                 >
                                 <div class="text-center">
                                     <img :src="method.logo_url" :alt="method.label" class="h-12 md:h-15 object-contain" />
-                                    {{ method.code }}
+                                    <!-- {{ method.code }} -->
                                 </div>
                                 </div>
                                 
