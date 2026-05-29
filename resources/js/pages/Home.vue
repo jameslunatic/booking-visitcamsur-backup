@@ -1612,7 +1612,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import WhatsAppChat from '@/components/WhatsAppChat.vue';
+// import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Head, Link, usePage, router } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import axios from 'axios';
