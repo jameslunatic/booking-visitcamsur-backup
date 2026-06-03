@@ -38,14 +38,29 @@
       </section>
       <footer class="vc-modal-card-foot">
         <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
-        <button class="vc-btn vc-btn-success" style="width:100%;" @click="confirmPayment">Complete Payment</button>
+        <button
+          class="vc-btn vc-btn-success"
+          :class="isConfirming ? 'opacity-70 cursor-not-allowed' : ''"
+          style="width:100%;"
+          @click="confirmPayment"
+          :disabled="isConfirming"
+        >
+          <span v-if="isConfirming" class="inline-flex items-center justify-center gap-2">
+            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            Processing...
+          </span>
+          <span v-else>Complete Payment</span>
+        </button>
       </footer>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useCart } from '@/composables/useCart';
 import axios from 'axios';
 import { useToast } from '@/composables/useToast';
@@ -82,6 +97,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const { cartItems } = useCart();
 
 const emit = defineEmits(['close-modal', 'book-package']);
+const isConfirming = ref(false);
 
 function onImageError(event: Event) {
   const target = event.target as HTMLImageElement;
@@ -114,6 +130,8 @@ const paymentLogo = computed(() => {
 });
 
 async function confirmPayment() {
+  if (isConfirming.value) return;
+  isConfirming.value = true;
   try {
     if (props.bookingData) {
       
@@ -221,6 +239,8 @@ async function confirmPayment() {
     console.error('Payment confirmation error:', err);
     const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
     showError(errorMessage);
+  } finally {
+    isConfirming.value = false;
   }
 }
 </script>
@@ -401,3 +421,4 @@ async function confirmPayment() {
 
 /* stepper removed */
 </style>
+
