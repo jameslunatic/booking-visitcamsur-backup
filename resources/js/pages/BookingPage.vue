@@ -597,15 +597,16 @@
                                                 type="text"
                                                 class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                                 :placeholder="`Traveler ${n} Name`"
-                                                
-                                                v-model="travelers[n - 1].name"
+                                                :value="ensureTraveler(n - 1).name"
+                                                @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
                                             />
                                             <input
                                                 type="number"
                                                 min="0"
                                                 class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                                 placeholder="Age"
-                                                v-model="travelers[n - 1].age"
+                                                :value="ensureTraveler(n - 1).age"
+                                                @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
                                             />
                                         </div>
                                     </div>
@@ -647,14 +648,16 @@
                                             type="text"
                                             class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                             :placeholder="`Traveler ${n} Name`"
-                                            v-model="travelers[n - 1].name"
+                                            :value="ensureTraveler(n - 1).name"
+                                            @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
                                         />
                                         <input
                                             type="number"
                                             min="0"
                                             class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                             placeholder="Age"
-                                            v-model="travelers[n - 1].age"
+                                            :value="ensureTraveler(n - 1).age"
+                                            @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
                                         />
                                     </div>
                                 </div>
@@ -1330,6 +1333,19 @@ watch(totalGuests, (newCount) => {
     travelers.value.splice(newCount)
   }
 })
+
+// Ensure traveler exists at index, used by template input bindings to avoid undefined access
+function ensureTraveler(index: number) {
+        if (!travelers.value[index]) {
+                // keep reactivity by using push when at end, otherwise set directly
+                if (index >= travelers.value.length) {
+                        travelers.value.push({ name: '', age: null });
+                } else {
+                        travelers.value[index] = { name: '', age: null };
+                }
+        }
+        return travelers.value[index];
+}
 
 const travelerCount = computed(() => (isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value));
 
