@@ -251,7 +251,7 @@
         </section>
 
         <!-- Upcoming Events -->
-        <section class="max-w-full mx-auto px-4 w-full h-1/2">
+        <section class="max-w-full mx-auto px-4 w-full h-1/2 bg-gradient-to-b from-[#d3dce4] via-white to-[#d3dce4]">
             <div class="flex flex-col mb-10 md:m-10 gap-6">
                 <div class="text-xl font-semibold flex justify-between text-gray-700">
                     <p>Upcoming Events</p>
@@ -341,15 +341,15 @@
                 </div>
             </div>
         </section>
-        <!-- <section class="max-w-full mx-auto px-4 w-full bg-[#d3dce4]">
+        <section class="max-w-full mx-auto px-4 w-full bg-[#d3dce4]">
                 <div class="flex flex-col mb-10 md:m-10 lg:flex-row gap-6">
                     <div class="flex flex-col w-full lg:w-1/2">
-                    <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p>
+                    <!-- <p class="font-semibold mb-6 text-xl text-gray-700">Winter Packages</p> -->
                         <Link :href="route('winter-packages')">
                             <Card class="relative w-full rounded-xl overflow-hidden">
                                 <div class="relative w-full">
                                     <img
-                                    :src="banners[0]"
+                                    src="/images/banners/cwc-winter-packages.jpg"
                                     alt="Winter Packages"
                                     class="w-full h-full object-cover transition-transform duration-[4500ms] ease-in-out"
                                     :class="isZoomed ? 'scale-105' : 'scale-100'"
@@ -362,7 +362,7 @@
                         </Link>
                     </div>
                     <div class="flex flex-col w-full lg:w-1/2">
-                        <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p>
+                        <!-- <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p> -->
                         <Link :href="route('tour-package')">
                             <Card class="relative w-full rounded-xl overflow-hidden">
                                 <div class="relative w-full">
@@ -380,7 +380,7 @@
                         </Link>
                     </div> 
                 </div>
-        </section> -->
+        </section>
 
 
         <section class="container mx-auto max-w-full py-10 flex-1 px-4 bg-[#E5EDF4]">
