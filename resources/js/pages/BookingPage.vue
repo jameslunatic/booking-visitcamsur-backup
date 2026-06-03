@@ -586,7 +586,7 @@
 
                 <!-- Guest Names & Ages Section -->
                 <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
-                    <div v-if="packageData?.has_shuttle_service !== 0" class="flex flex-col md:flex-row gap-6">
+                    <div v-if="isAccommodation && packageData?.has_shuttle_service !== 0" class="flex flex-col md:flex-row gap-6">
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6 md:w-1/2">
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
                             <div class=" space-y-6">
