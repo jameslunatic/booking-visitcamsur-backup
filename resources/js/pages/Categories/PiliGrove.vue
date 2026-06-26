@@ -126,9 +126,8 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        REGULAR RATE
+                                        REGULAR RATE <br> 6am - 5:29pm
                                     </div>
-                                    <p>6am - 5:29pm</p>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
                                         <p class="-mt-2">PER HOUR</p>
@@ -136,9 +135,8 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        NIGHT RATE
+                                        NIGHT RATE <br> 5:30pm - 9:00pm
                                     </div>
-                                    <p>5:30pm - 9:00pm</p>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
                                         <p class="-mt-2">PER HOUR</p>
@@ -163,9 +161,8 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        REGULAR RATE
+                                        REGULAR RATE <br> 6am - 5:29pm
                                     </div>
-                                    <p>6am - 5:29pm</p>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
                                         <p class="-mt-2">PER HOUR</p>
@@ -173,9 +170,8 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        NIGHT RATE
+                                        NIGHT RATE <br> 5:30pm - 9:00pm
                                     </div>
-                                    <p>5:30pm - 9:00pm</p>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
                                         <p class="-mt-2">PER HOUR</p>
