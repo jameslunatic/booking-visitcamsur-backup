@@ -1601,7 +1601,7 @@
         </section>
 
         <!-- Floating WhatsApp chat (extracted component) -->
-        <WhatsAppChat />
+        <!-- <WhatsAppChat /> -->
 
     </div>
 </template>
