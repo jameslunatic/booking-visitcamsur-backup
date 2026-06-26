@@ -128,6 +128,7 @@ const zeachImages = [
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
                                         REGULAR RATE
                                     </div>
+                                    <p>6am - 5:29pm</p>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
                                         <p class="-mt-2">PER HOUR</p>
@@ -137,6 +138,7 @@ const zeachImages = [
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
                                         NIGHT RATE
                                     </div>
+                                    <p>6am - 5:29pm</p>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
                                         <p class="-mt-2">PER HOUR</p>
@@ -199,6 +201,15 @@ const zeachImages = [
                                             REGULAR AND<br> NIGHT RATE
                                         </div>
                                         <div class="text-[#517b23]">
+                                            <strong>₱ 200.00</strong>
+                                            <p>PER HOUR</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="px-6 py-2 bg-[#517b23] text-xl rounded-3xl">
+                                            PRO GOLF <br> COACHING
+                                        </div>
+                                        <div class="text-[#517b23]">
                                             <strong>₱ 650.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
@@ -208,7 +219,7 @@ const zeachImages = [
                                             TEE GIRL
                                         </div>
                                         <div class="text-[#517b23]">
-                                            <strong>₱ 750.00</strong>
+                                            <strong>₱ 50.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
                                     </div>
@@ -218,7 +229,7 @@ const zeachImages = [
                                             <p class=" text-amber-300">MAX 2 PLAYERS</p>
                                         </div>
                                         <div class="text-[#517b23]">
-                                            <strong>₱ 650.00</strong>
+                                            <strong>₱ 300.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
                                     </div>
