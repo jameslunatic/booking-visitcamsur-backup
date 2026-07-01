@@ -46,6 +46,9 @@ interface BookingData {
 interface PaymentData {
     id: number;
     status: string;
+    payment_method?: string;
+    payment_status?: string;
+    gateway_webhook_data?: any;
 }
 
 // Booking data state
@@ -104,12 +107,42 @@ const batchAllConfirmed = computed(() => (batchBookings.value || []).every((b) =
 const batchAnyConfirmed = computed(() => (batchBookings.value || []).some((b) => b.status === 'confirmed'));
 
 const paymentStatusText = computed(() => {
-    if (isBatch.value) {
-        if (batchAllConfirmed.value) return 'Online Payment Confirmed';
-        if (batchAnyConfirmed.value) return 'Online Payment Partially Confirmed';
-        return 'Online Payment Pending';
+    if (!paymentData.value) {
+        return 'Payment Status Unknown';
     }
-    return currentBooking.value?.status === 'confirmed' ? 'Online Payment Confirmed' : 'Online Payment Pending';
+
+    // Check actual payment method and gateway status
+    const paymentMethod = paymentData.value.payment_method?.toLowerCase();
+    const isUPayment = paymentMethod === 'upay' || paymentMethod?.includes('union');
+
+    if (isUPayment) {
+        // For UPAY payments, check gateway webhook data
+        if (paymentData.value.gateway_webhook_data === null || paymentData.value.gateway_webhook_data === undefined) {
+            return 'Payment Pending or Cancelled';
+        }
+        
+        if (paymentData.value.payment_status === 'paid') {
+            if (isBatch.value) {
+                if (batchAllConfirmed.value) return 'Online Payment Confirmed';
+                if (batchAnyConfirmed.value) return 'Online Payment Partially Confirmed';
+                return 'Online Payment Processing';
+            }
+            return 'Online Payment Confirmed';
+        }
+    }
+
+    // Generic status check
+    const status = paymentData.value.status?.toLowerCase();
+    if (status === 'completed' || paymentData.value.payment_status === 'paid') {
+        if (isBatch.value) {
+            if (batchAllConfirmed.value) return 'Online Payment Confirmed';
+            if (batchAnyConfirmed.value) return 'Online Payment Partially Confirmed';
+            return 'Online Payment Processing';
+        }
+        return 'Online Payment Confirmed';
+    }
+
+    return 'Online Payment Pending';
 });
 
 const paymentAmount = computed(() => {
@@ -247,6 +280,40 @@ const fetchUser = async () => {
     }
 };
 
+// Validate payment gateway status
+function validatePaymentGateway(paymentPayload: any): { isValid: boolean; reason?: string } {
+    if (!paymentPayload) {
+        return { isValid: false, reason: 'Payment data not found' };
+    }
+
+    // Check if payment method is UPAY (online payment)
+    const paymentMethod = paymentPayload.payment_method?.toLowerCase();
+    const isUPayment = paymentMethod === 'upay' || paymentMethod?.includes('union');
+
+    // For UPAY payments, check gateway webhook data
+    if (isUPayment) {
+        const gatewayWebhookData = paymentPayload.gateway_webhook_data;
+        
+        // If gateway_webhook_data is null, payment has not been confirmed by gateway
+        if (gatewayWebhookData === null || gatewayWebhookData === undefined) {
+            return { isValid: false, reason: 'Payment not confirmed by payment gateway. Payment may have been cancelled or not completed.' };
+        }
+
+        // Check if payment_status is "paid"
+        if (paymentPayload.payment_status !== 'paid') {
+            return { isValid: false, reason: `Payment status is "${paymentPayload.payment_status}". Payment must be "paid" to confirm booking.` };
+        }
+    }
+
+    // For other payment methods, check status field
+    const status = paymentPayload.status?.toLowerCase();
+    if (status !== 'completed' && status !== 'paid') {
+        return { isValid: false, reason: `Payment status is "${status}". Payment was not successfully completed.` };
+    }
+
+    return { isValid: true };
+}
+
 const paymentReferenceNumber = ref<string>('');
 
 const fetchBookingData = async () => {
@@ -271,6 +338,12 @@ const fetchBookingData = async () => {
         const confirmData = await confirmResponse.json();
         const paymentPayload = confirmData?.data?.payment;
         paymentData.value = paymentPayload || null;
+
+        // Validate payment gateway status before processing booking
+        const paymentValidation = validatePaymentGateway(paymentPayload);
+        if (!paymentValidation.isValid) {
+            throw new Error(paymentValidation.reason || 'Payment validation failed');
+        }
 
         // Derive bookings from confirmData (single booking or batch booking)
         const single = confirmData?.data?.booking;
@@ -423,7 +496,7 @@ onUnmounted(() => {
                         </div>
 
                         <!-- Main Message -->
-                        <div class="text-center text-white" v-if="paymentData?.status === 'completed'">
+                        <div class="text-center text-white" v-if="paymentData && (paymentData.status === 'completed' || paymentData.payment_status === 'paid') && (paymentData.gateway_webhook_data !== null && paymentData.gateway_webhook_data !== undefined)">
                             <h1 class="mb-4 text-3xl font-bold uppercase md:text-4xl">{{ timeRemaining.text }}</h1>
                             <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
                                 Your adventure is almost here. Get ready for an unforgettable experience! We can't wait to welcome you. Start counting

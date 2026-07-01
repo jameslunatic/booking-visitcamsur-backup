@@ -127,25 +127,44 @@ async function confirmPayment() {
         body: JSON.stringify(props.bookingData),
       });
 
-      // if (!bookingResponse.ok) {
-      //   const errorData = await bookingResponse.json();
-      //   throw new Error(errorData.message || `HTTP error! status: ${bookingResponse.status}`);
-      // }
+      if (!bookingResponse.ok) {
+        const errorData = await bookingResponse.json();
+        console.error('Booking API Error Response:', errorData);
+        console.log('Booking Data Sent:', props.bookingData);
+        
+        // Extract validation errors if present
+        const validationErrors = errorData?.errors || errorData?.message || 'Unknown error';
+        const errorMessage = typeof validationErrors === 'object' 
+          ? Object.entries(validationErrors).map(([key, value]: any) => `${key}: ${value}`).join(', ')
+          : validationErrors;
+          
+        throw new Error(`Booking validation failed: ${errorMessage}`);
+      }
 
       const bookingData = await bookingResponse.json();
-      const bookingReference = bookingData.data?.booking_reference || bookingData.data?.reference_number || bookingData.reference_number;
-      if (bookingReference) {
-        localStorage.setItem('pending_booking_ref', bookingReference);
-        localStorage.setItem('pending_booking_email', props.email);
-        
-        console.log('localStorage before redirect:', {
-          ref: localStorage.getItem('pending_booking_ref'),
-          email: localStorage.getItem('pending_booking_email')
-        });
-      }
+      console.log('Booking response:', bookingData);
+
+      // Try multiple possible paths for booking reference
+      const bookingReference = 
+        bookingData?.data?.booking_reference || 
+        bookingData?.data?.reference_number || 
+        bookingData?.booking_reference || 
+        bookingData?.reference_number ||
+        bookingData?.data?.id ||
+        bookingData?.id;
+
       if (!bookingReference) {
-        throw new Error('No reference number found in booking response');
+        console.error('Full booking response:', JSON.stringify(bookingData, null, 2));
+        throw new Error('No booking reference found in booking response. Please check the API response structure.');
       }
+
+      localStorage.setItem('pending_booking_ref', String(bookingReference));
+      localStorage.setItem('pending_booking_email', props.email);
+      
+      console.log('localStorage before redirect:', {
+        ref: localStorage.getItem('pending_booking_ref'),
+        email: localStorage.getItem('pending_booking_email')
+      });
 
       const response = await axios.post(`${API_BASE}/bookings/${bookingReference}/payment-url`, {
         payment_method: props.paymentMethod,
@@ -220,7 +239,17 @@ async function confirmPayment() {
   } catch (err) {
     console.error('Payment confirmation error:', err);
     const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
-    showError(errorMessage);
+    
+    // Show specific error messages
+    if (errorMessage.includes('validation failed')) {
+      showError('Booking validation failed: ' + errorMessage.replace('Booking validation failed: ', ''));
+    } else if (errorMessage.includes('No booking reference')) {
+      showError('Unable to create booking. Please try again or contact support.');
+    } else if (errorMessage.includes('Booking creation failed')) {
+      showError('Failed to create booking: ' + errorMessage);
+    } else {
+      showError(errorMessage);
+    }
   }
 }
 </script>
