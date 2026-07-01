@@ -148,6 +148,10 @@ Route::get('/booking-summary', function () {
     return Inertia::render('BookingSummary');
 })->name('booking-summary');
 
+Route::get('/unionbank/success', function () {
+    return Inertia::render('UnionBankSuccess');
+})->name('unionbank.success');
+
 Route::get('/my-bookings', function () {
     return Inertia::render('UserBookings');
 })->name('my-bookings');
