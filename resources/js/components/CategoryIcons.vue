@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
 
 type Category = {
     label: string;
@@ -24,50 +23,40 @@ const categories: Category[] = [
     { label: 'Gota Village Resort', icon: '/images/Home Assets/GOTA-White.png', bg: 'bg-[#5e99e1]', slug: 'gota' },
 ];
 
-categories.forEach((cat: Category) => {
-    if (cat.slug) {
-        import(`../Pages/${cat.label.replace(/\s+/g, '')}.vue`).catch(() => {});
-    }
-});
-
 const fallbackIcon = '/images/More.svg';
 
-function getCategoryIcon(icon: string) {
+function getCategoryIcon(icon: string): string {
     return icon || fallbackIcon;
 }
 
-function getCategoryHref(cat: Category): string {
-    if (cat.url) {
-        return cat.url;
-    }
-
-    return route('categories.show', { slug: cat.slug! });
+// Build the internal href directly from the slug instead of relying on
+// Ziggy's route() helper. Ziggy validates the slug against the route's
+// `wheres` constraint and THROWS if it doesn't match — a single bad slug
+// would crash the whole component and hide every icon. A plain path avoids
+// that failure mode entirely while still working with Inertia's <Link>.
+function getInternalHref(cat: Category): string {
+    return cat.slug ? `/${cat.slug}` : '#';
 }
 
 function isExternalCategory(cat: Category): boolean {
     return Boolean(cat.url);
 }
-
-function navigateToExternalUrl(event: MouseEvent, url: string) {
-    event.preventDefault();
-    window.location.assign(url);
-}
 </script>
 
 <template>
     <section class="z-10">
-        <div class="container mx-auto px-4 my-10">
+        <div class="container mx-auto my-10 px-4">
             <div class="flex flex-wrap justify-center gap-3 sm:gap-6">
                 <div
                     v-for="cat in categories"
                     :key="cat.label"
-                    class="flex w-full max-w-[105px] md:max-w-[200px] flex-col items-center"
+                    class="flex w-full max-w-[105px] flex-col items-center md:max-w-[200px]"
                 >
+                    <!-- External destination (e.g. CamSur Pickleball) -->
                     <a
                         v-if="isExternalCategory(cat)"
                         :href="cat.url"
                         class="block w-full cursor-pointer"
-                        @click="navigateToExternalUrl($event, cat.url!)"
                     >
                         <div
                             :class="[
@@ -83,14 +72,16 @@ function navigateToExternalUrl(event: MouseEvent, url: string) {
                         </div>
                         <strong>
                             <span
-                                class="mt-3 block w-full text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg break-words"
+                                class="mt-3 block w-full break-words text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg"
                                 v-html="cat.label"
                             ></span>
                         </strong>
                     </a>
+
+                    <!-- Internal Inertia page -->
                     <Link
                         v-else
-                        :href="getCategoryHref(cat)"
+                        :href="getInternalHref(cat)"
                         preserve-scroll
                         preserve-state
                         class="block w-full"
@@ -109,7 +100,7 @@ function navigateToExternalUrl(event: MouseEvent, url: string) {
                         </div>
                         <strong>
                             <span
-                                class="mt-3 block w-full text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg break-words"
+                                class="mt-3 block w-full break-words text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg"
                                 v-html="cat.label"
                             ></span>
                         </strong>
