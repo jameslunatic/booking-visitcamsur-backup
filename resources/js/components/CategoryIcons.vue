@@ -24,14 +24,33 @@ const categories: Category[] = [
     { label: 'Gota Village Resort', icon: '/images/Home Assets/GOTA-White.png', bg: 'bg-[#5e99e1]', slug: 'gota' },
 ];
 
-categories.forEach(cat => {
-  import(`../Pages/${cat.label.replace(/\s+/g, '')}.vue`).catch(() => {});
+categories.forEach((cat: Category) => {
+    if (cat.slug) {
+        import(`../Pages/${cat.label.replace(/\s+/g, '')}.vue`).catch(() => {});
+    }
 });
 
 const fallbackIcon = '/images/More.svg';
 
 function getCategoryIcon(icon: string) {
     return icon || fallbackIcon;
+}
+
+function getCategoryHref(cat: Category): string {
+    if (cat.url) {
+        return cat.url;
+    }
+
+    return route('categories.show', { slug: cat.slug! });
+}
+
+function isExternalCategory(cat: Category): boolean {
+    return Boolean(cat.url);
+}
+
+function navigateToExternalUrl(event: MouseEvent, url: string) {
+    event.preventDefault();
+    window.location.assign(url);
 }
 </script>
 
@@ -45,16 +64,15 @@ function getCategoryIcon(icon: string) {
                     class="flex w-full max-w-[105px] md:max-w-[200px] flex-col items-center"
                 >
                     <a
-                        v-if="cat.url"
+                        v-if="isExternalCategory(cat)"
                         :href="cat.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="w-full"
+                        class="block w-full cursor-pointer"
+                        @click="navigateToExternalUrl($event, cat.url!)"
                     >
                         <div
                             :class="[
                                 'mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36',
-                                cat.bg
+                                cat.bg,
                             ]"
                         >
                             <img
@@ -72,15 +90,15 @@ function getCategoryIcon(icon: string) {
                     </a>
                     <Link
                         v-else
-                        :href="route('categories.show', { slug: cat.slug })"
+                        :href="getCategoryHref(cat)"
                         preserve-scroll
                         preserve-state
-                        class="w-full"
+                        class="block w-full"
                     >
                         <div
                             :class="[
                                 'mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36',
-                                cat.bg
+                                cat.bg,
                             ]"
                         >
                             <img
@@ -110,4 +128,4 @@ function getCategoryIcon(icon: string) {
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
-</style> 
+</style>
