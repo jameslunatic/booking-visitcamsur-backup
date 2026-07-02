@@ -126,7 +126,7 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        REGULAR RATE
+                                        REGULAR RATE <br> 6am - 5:29pm
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
@@ -135,7 +135,7 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        NIGHT RATE
+                                        NIGHT RATE <br> 5:30pm - 9:00pm
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
@@ -161,7 +161,7 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        REGULAR RATE
+                                        REGULAR RATE <br> 6am - 5:29pm
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
@@ -170,7 +170,7 @@ const zeachImages = [
                                 </div>
                                 <div>
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        NIGHT RATE
+                                        NIGHT RATE <br> 5:30pm - 9:00pm
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
@@ -199,6 +199,15 @@ const zeachImages = [
                                             REGULAR AND<br> NIGHT RATE
                                         </div>
                                         <div class="text-[#517b23]">
+                                            <strong>₱ 200.00</strong>
+                                            <p>PER HOUR</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="px-6 py-2 bg-[#517b23] text-xl rounded-3xl">
+                                            PRO GOLF <br> COACHING
+                                        </div>
+                                        <div class="text-[#517b23]">
                                             <strong>₱ 650.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
@@ -208,7 +217,7 @@ const zeachImages = [
                                             TEE GIRL
                                         </div>
                                         <div class="text-[#517b23]">
-                                            <strong>₱ 750.00</strong>
+                                            <strong>₱ 50.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
                                     </div>
@@ -218,7 +227,7 @@ const zeachImages = [
                                             <p class=" text-amber-300">MAX 2 PLAYERS</p>
                                         </div>
                                         <div class="text-[#517b23]">
-                                            <strong>₱ 650.00</strong>
+                                            <strong>₱ 300.00</strong>
                                             <p>PER HOUR</p>
                                         </div>
                                     </div>
@@ -246,7 +255,7 @@ const zeachImages = [
             </div>
             <div class="relative w-full h-full bg-green-600">
                 <div> 
-                <p class="absolute w-full text-4xl mt-25 font-bold object-center text-center text-white">RESTAURANT</p>
+                <p class="absolute w-full text-4xl mt-25 font-bold object-center text-center text-white">BIRDIES BAR</p>
                 </div>
                 <div class="grid grid-cols-3 mt-40 mx-30 items-center justify-center absolute">
                     <div v-for="image in zeachImages" class="">

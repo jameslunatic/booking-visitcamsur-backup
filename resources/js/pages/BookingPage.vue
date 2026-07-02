@@ -614,8 +614,8 @@
                             </div>
                         </div>
                         <!--  -->
-                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6 md:w-1/2">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                        <!-- <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6 md:w-1/2">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service</h2>
                             <div class=" space-y-6">
                                 <div class="">
                                     <div class="grid grid-cols-1 gap-4">
@@ -636,7 +636,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div v-else class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                         <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
