@@ -30,13 +30,30 @@ Route::get('/camsur-pickleball', function () {
     return Inertia::location('https://pickleball.camsur.com/');
 })->name('camsur-pickleball.redirect');
 
-// Constrain this route so it doesn't catch auth routes like /login or /register
+// Constrain this route so it doesn't catch auth routes like /login or /register.
+//
+// 'camsur-pickleball' is intentionally kept in the slug pattern (but NOT in
+// $pages) so Ziggy's `wheres` still accepts it. Older/cached front-end bundles
+// call route('categories.show', { slug: 'camsur-pickleball' }); if the pattern
+// rejected that slug, Ziggy would THROW and crash the whole CategoryIcons
+// component (making every icon disappear). Because @routes injects this pattern
+// fresh on each page load, allowing the slug here fixes the crash immediately —
+// even for stale cached JS. Actual navigation to /camsur-pickleball still hits
+// the dedicated redirect route declared above (it wins by registration order).
+$slugPattern = array_merge(array_keys($pages), ['camsur-pickleball']);
+
 Route::get('/{slug}', function ($slug) use ($pages) {
+    // Safety net: if this ever renders for pickleball (e.g. redirect route
+    // removed), send it to the external site instead of a missing page.
+    if ($slug === 'camsur-pickleball') {
+        return Inertia::location('https://pickleball.camsur.com/');
+    }
+
     return Inertia::render("Categories", [
         'slug' => $slug,
         'label' => ucwords(str_replace('-', ' ', $slug))
     ]);
-})->whereIn('slug', array_keys($pages))->name('categories.show');
+})->whereIn('slug', $slugPattern)->name('categories.show');
 
 Route::get('dashboard', action: function () {
     return Inertia::render('Dashboard');
