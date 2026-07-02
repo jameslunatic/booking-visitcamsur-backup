@@ -10,7 +10,6 @@ $pages = [
     'cwc' => 'CWC',
     'pili-grove' => 'PiliGrove',
     'villa-del-rey' => 'VillaDelRey',
-    'camsur-pickleball' => 'PickleBall',
     'gota' => 'Gota',
 ];
 
@@ -20,6 +19,16 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap')
 Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
+
+// CamSur Pickleball now lives on its own site. Redirect every request for the
+// old internal URL to the external site. Inertia::location() returns a 409 with
+// an X-Inertia-Location header for Inertia (XHR) visits and a 302 for direct
+// browser hits, so both a cached front-end bundle and a bookmarked link end up
+// on https://pickleball.camsur.com/. This route is declared BEFORE the generic
+// /{slug} route so it always wins.
+Route::get('/camsur-pickleball', function () {
+    return Inertia::location('https://pickleball.camsur.com/');
+})->name('camsur-pickleball.redirect');
 
 // Constrain this route so it doesn't catch auth routes like /login or /register
 Route::get('/{slug}', function ($slug) use ($pages) {
