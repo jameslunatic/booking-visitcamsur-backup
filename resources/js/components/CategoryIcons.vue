@@ -1,8 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
-const categories = [
+
+type Category = {
+    label: string;
+    icon: string;
+    bg: string;
+    slug?: string;
+    url?: string;
+};
+
+const categories: Category[] = [
     // { label: 'Tour Package', icon: '/images/Tour Package.svg', bg: 'bg-blue-600', slug: 'tour-package'},
     // { label: 'What to do', icon: '/images/What to do.svg', bg: 'bg-green-500', slug: 'what-to-do'},
     // { label: 'Destination', icon: '/images/Destination.svg', bg: 'bg-yellow-400', slug: 'destination' },
@@ -11,7 +19,7 @@ const categories = [
     // { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600', slug: 'lake' },
     { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
     { label: 'Pili Grove Golf Club', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
-    { label: 'CamSur Pickleball Club', icon: '/images/Home Assets/Pickleball.png', bg: 'bg-[#4baccf]', slug: 'camsur-pickleball' }, // typo in file, use Beches.svg
+    { label: 'CamSur Pickleball Club', icon: '/images/Home Assets/Pickleball.png', bg: 'bg-[#4baccf]', url: 'https://pickleball.camsur.com/' },
     { label: 'Villa del Rey Accommodation', icon: '/images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
     { label: 'Gota Village Resort', icon: '/images/Home Assets/GOTA-White.png', bg: 'bg-[#5e99e1]', slug: 'gota' },
 ];
@@ -36,7 +44,34 @@ function getCategoryIcon(icon: string) {
                     :key="cat.label"
                     class="flex w-full max-w-[105px] md:max-w-[200px] flex-col items-center"
                 >
+                    <a
+                        v-if="cat.url"
+                        :href="cat.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full"
+                    >
+                        <div
+                            :class="[
+                                'mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36',
+                                cat.bg
+                            ]"
+                        >
+                            <img
+                                :src="getCategoryIcon(cat.icon)"
+                                :alt="cat.label"
+                                class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24"
+                            />
+                        </div>
+                        <strong>
+                            <span
+                                class="mt-3 block w-full text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg break-words"
+                                v-html="cat.label"
+                            ></span>
+                        </strong>
+                    </a>
                     <Link
+                        v-else
                         :href="route('categories.show', { slug: cat.slug })"
                         preserve-scroll
                         preserve-state
