@@ -1,94 +1,112 @@
 <template>
-  <div class="vc-modal" :class="{ 'is-active': showModal }">
-    <ToastContainer />
-    <div class="vc-modal-background" @click="closeModal"></div>
-    <div class="vc-modal-card">
-      <header class="vc-modal-card-head">
-        <h2 class="vc-modal-card-title">Booking Summary</h2>
-      </header>
-      <section class="vc-modal-card-body">
-        <!-- <img v-if="paymentLogo" :src="paymentLogo" alt="Payment Logo" class="vc-payment-logo" @error="onImageError" />
+    <div class="vc-modal" :class="{ 'is-active': showModal }">
+        <ToastContainer />
+        <div class="vc-modal-background" @click="closeModal"></div>
+        <div class="vc-modal-card">
+            <header class="vc-modal-card-head">
+                <h2 class="vc-modal-card-title">Booking Summary</h2>
+            </header>
+            <section class="vc-modal-card-body">
+                <!-- <img v-if="paymentLogo" :src="paymentLogo" alt="Payment Logo" class="vc-payment-logo" @error="onImageError" />
         <h3 class="vc-payment-name">{{ paymentMethod?.name || 'Selected Payment' }}</h3>
         <p class="vc-payment-desc" v-if="paymentMethod?.description">{{ paymentMethod?.description }}</p> -->
 
-        <div class="vc-payment-details bg-gray-50 rounded-lg p-4 border border-dashed border-gray-300">
-          <div class="flex flex-col gap-2 text-sm text-gray-700">
-            <div class="flex justify-between"><span class="font-medium">Package:</span><span class="text-gray-900">{{ packageName }}</span></div>
-            <div class="flex justify-between" v-if="location"><span class="font-medium">Location:</span><span class="text-gray-900">{{ location }}</span></div>
-            <div class="flex justify-between"><span class="font-medium">Date:</span><span class="text-gray-900">{{ date }}</span></div>
-            <div class="flex justify-between" v-if="time"><span class="font-medium">Time:</span><span class="text-gray-900">{{ time }}</span></div>
-            <div class="flex justify-between"><span class="font-medium">Pax:</span><span class="text-gray-900">{{ pax }}</span></div>
-            <div class="flex justify-between" v-if="leadGuest"><span class="font-medium">Lead Guest:</span><span class="text-gray-900">{{ leadGuest }}</span></div>
-            <div class="flex justify-between" v-if="email"><span class="font-medium">Email:</span><span class="text-gray-900">{{ email }}</span></div>
-            <div class="flex justify-between" v-if="contact"><span class="font-medium">Contact:</span><span class="text-gray-900">{{ contact }}</span></div>
-            <div class="flex justify-between" v-if="description"><span class="font-medium">Description:</span><span class="text-gray-900">{{ description }}</span></div>
-            <div class="flex justify-between" v-if="referenceNo"><span class="font-medium">Reference No.:</span><span class="text-gray-900 font-mono">{{ referenceNo }}</span></div>
-            <div class="flex justify-between" v-if="paymentMethod"><span class="font-medium">Payment Method:</span><span class="text-gray-900 font-mono">{{ paymentMethod.charAt(0).toUpperCase() + paymentMethod.slice(1) }}</span></div>
-            <div class="flex justify-between" v-if="packagePrice"><span class="font-medium">Package Price:</span><span class="text-gray-900 font-mono">{{ packagePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span></div>
-            <div class="flex justify-between" v-if="shuttle"><span class="font-medium">Shuttle Service:</span><span class="text-gray-900 font-mono">{{ shuttle.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span></div>
-            <div class="flex justify-between items-center">
-              <span class="font-semibold text-gray-900">Amount:</span>
-              <span>
-                <span class="text-green-700 font-bold text-lg">₱{{ amount.toLocaleString() }}</span>
-                <span v-if="pax >= 2 && pax <= 6" class="font-bold text-xs text-gray-500 ml-2">each person</span>
-              </span>
-            </div>
-          </div>
+                <div class="vc-payment-details rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">
+                    <div class="flex flex-col gap-2 text-sm text-gray-700">
+                        <div class="flex justify-between">
+                            <span class="font-medium">Package:</span><span class="text-gray-900">{{ packageName }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="location">
+                            <span class="font-medium">Location:</span><span class="text-gray-900">{{ location }}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-medium">Date:</span><span class="text-gray-900">{{ date }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="time">
+                            <span class="font-medium">Time:</span><span class="text-gray-900">{{ time }}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-medium">Pax:</span><span class="text-gray-900">{{ pax }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="leadGuest">
+                            <span class="font-medium">Lead Guest:</span><span class="text-gray-900">{{ leadGuest }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="email">
+                            <span class="font-medium">Email:</span><span class="text-gray-900">{{ email }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="contact">
+                            <span class="font-medium">Contact:</span><span class="text-gray-900">{{ contact }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="description">
+                            <span class="font-medium">Description:</span><span class="text-gray-900">{{ description }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="referenceNo">
+                            <span class="font-medium">Reference No.:</span><span class="font-mono text-gray-900">{{ referenceNo }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="paymentMethod">
+                            <span class="font-medium">Payment Method:</span
+                            ><span class="font-mono text-gray-900">{{ paymentMethod.charAt(0).toUpperCase() + paymentMethod.slice(1) }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="packagePrice">
+                            <span class="font-medium">Package Price:</span
+                            ><span class="font-mono text-gray-900">{{
+                                packagePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                            }}</span>
+                        </div>
+                        <div class="flex justify-between" v-if="shuttle">
+                            <span class="font-medium">Shuttle Service:</span
+                            ><span class="font-mono text-gray-900">{{
+                                shuttle.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                            }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-gray-900">Amount:</span>
+                            <span>
+                                <span class="text-lg font-bold text-green-700">₱{{ amount.toLocaleString() }}</span>
+                                <span v-if="pax >= 2 && pax <= 6" class="ml-2 text-xs font-bold text-gray-500">each person</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <footer class="vc-modal-card-foot">
+                <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
+                <button class="vc-btn vc-btn-success" style="width: 100%" @click="confirmPayment">Complete Payment</button>
+            </footer>
         </div>
-      </section>
-      <footer class="vc-modal-card-foot">
-        <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
-        <button
-          class="vc-btn vc-btn-success"
-          :class="isConfirming ? 'opacity-70 cursor-not-allowed' : ''"
-          style="width:100%;"
-          @click="confirmPayment"
-          :disabled="isConfirming"
-        >
-          <span v-if="isConfirming" class="inline-flex items-center justify-center gap-2">
-            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-            Processing...
-          </span>
-          <span v-else>Complete Payment</span>
-        </button>
-      </footer>
     </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useCart } from '@/composables/useCart';
-import axios from 'axios';
-import { useToast } from '@/composables/useToast';
 import ToastContainer from '@/components/ToastContainer.vue';
+import { useCart } from '@/composables/useCart';
+import { useToast } from '@/composables/useToast';
+import axios from 'axios';
+import { computed } from 'vue';
 
 const { showSuccess, showError } = useToast();
 
 const props = defineProps<{
-  showModal: boolean;
-  packageName: string;
-  packagePrice: number;
-  paymentMethod: any;
-  paymentType: string;
-  location: string;
-  date: string;
-  time: string;
-  leadGuest: string;
-  email: string;
-  contact: string;
-  description: string;
-  pax: number;
-  shuttle: number;
-  amount: number;
-  selectedMode?: string;
-  step?: number;
-  referenceNo?: string;
-  paymentReference?: string;
-  bookingData?: any;
+    showModal: boolean;
+    packageName: string;
+    packagePrice: number;
+    paymentMethod: any;
+    paymentType: string;
+    location: string;
+    date: string;
+    time: string;
+    leadGuest: string;
+    email: string;
+    contact: string;
+    description: string;
+    pax: number;
+    shuttle: number;
+    amount: number;
+    selectedMode?: string;
+    step?: number;
+    referenceNo?: string;
+    paymentReference?: string;
+    bookingData?: any;
 }>();
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -97,361 +115,341 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const { cartItems } = useCart();
 
 const emit = defineEmits(['close-modal', 'book-package']);
-const isConfirming = ref(false);
 
 function onImageError(event: Event) {
-  const target = event.target as HTMLImageElement;
-  if (target) target.src = '/images/logo_blue.png';
+    const target = event.target as HTMLImageElement;
+    if (target) target.src = '/images/logo_blue.png';
 }
 
 function closeModal() {
-  emit('close-modal');
+    emit('close-modal');
 }
 
 const paymentLogo = computed(() => {
-  const pm = props.paymentMethod;
-  const code = (pm && typeof pm === 'object' ? pm.code : pm) || '';
-  switch (code) {
-    case 'union_bank':
-      return '/images/paylogo_UB.png';
-    case 'gcash':
-      return '/images/paylogo_Gcash.png';
-    case 'credit_card':
-      return '/images/paylogo_VISAMS.png';
-    case 'cash':
-      return '/images/paylogo_cash.png';
-    case 'bank_transfer':
-      return '/images/paylogo_BankTransfer.png';
-    case 'paymaya':
-      return '/images/paylogo_maya.png';
-    default:
-      return '';
-  }
+    const pm = props.paymentMethod;
+    const code = (pm && typeof pm === 'object' ? pm.code : pm) || '';
+    switch (code) {
+        case 'union_bank':
+            return '/images/paylogo_UB.png';
+        case 'gcash':
+            return '/images/paylogo_Gcash.png';
+        case 'credit_card':
+            return '/images/paylogo_VISAMS.png';
+        case 'cash':
+            return '/images/paylogo_cash.png';
+        case 'bank_transfer':
+            return '/images/paylogo_BankTransfer.png';
+        case 'paymaya':
+            return '/images/paylogo_maya.png';
+        default:
+            return '';
+    }
 });
 
 async function confirmPayment() {
-  if (isConfirming.value) return;
-  isConfirming.value = true;
-  try {
-    if (props.bookingData) {
-      
-      const bookingResponse = await fetch(`${API_BASE}/bookings`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-        },
-        body: JSON.stringify(props.bookingData),
-      });
+    try {
+        if (props.bookingData) {
+            const bookingResponse = await fetch(`${API_BASE}/bookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem('token')}`,
+                },
+                body: JSON.stringify(props.bookingData),
+            });
 
-      if (!bookingResponse.ok) {
-        const errorData = await bookingResponse.json();
-        console.error('Booking API Error Response:', errorData);
-        console.log('Booking Data Sent:', props.bookingData);
-        
-        // Extract validation errors if present
-        const validationErrors = errorData?.errors || errorData?.message || 'Unknown error';
-        const errorMessage = typeof validationErrors === 'object' 
-          ? Object.entries(validationErrors).map(([key, value]: any) => `${key}: ${value}`).join(', ')
-          : validationErrors;
-          
-        throw new Error(`Booking validation failed: ${errorMessage}`);
-      }
+            if (!bookingResponse.ok) {
+                const errorData = await bookingResponse.json();
+                throw new Error(errorData.message || `Booking creation failed with status: ${bookingResponse.status}`);
+            }
 
-      const bookingData = await bookingResponse.json();
-      console.log('Booking response:', bookingData);
+            const bookingData = await bookingResponse.json();
+            console.log('Booking response:', bookingData);
 
-      // Try multiple possible paths for booking reference
-      const bookingReference = 
-        bookingData?.data?.booking_reference || 
-        bookingData?.data?.reference_number || 
-        bookingData?.booking_reference || 
-        bookingData?.reference_number ||
-        bookingData?.data?.id ||
-        bookingData?.id;
+            // Try multiple possible paths for booking reference
+            const bookingReference =
+                bookingData?.data?.booking_reference ||
+                bookingData?.data?.reference_number ||
+                bookingData?.booking_reference ||
+                bookingData?.reference_number ||
+                bookingData?.data?.id ||
+                bookingData?.id;
 
-      if (!bookingReference) {
-        console.error('Full booking response:', JSON.stringify(bookingData, null, 2));
-        throw new Error('No booking reference found in booking response. Please check the API response structure.');
-      }
+            if (!bookingReference) {
+                console.error('Full booking response:', JSON.stringify(bookingData, null, 2));
+                throw new Error('No booking reference found in booking response. Please check the API response structure.');
+            }
 
-      localStorage.setItem('pending_booking_ref', String(bookingReference));
-      localStorage.setItem('pending_booking_email', props.email);
-      
-      console.log('localStorage before redirect:', {
-        ref: localStorage.getItem('pending_booking_ref'),
-        email: localStorage.getItem('pending_booking_email')
-      });
+            localStorage.setItem('pending_booking_ref', String(bookingReference));
+            localStorage.setItem('pending_booking_email', props.email);
 
-      const response = await axios.post(`${API_BASE}/bookings/${bookingReference}/payment-url`, {
-        payment_method: props.paymentMethod,
-        email: props.email,
-      });
+            console.log('localStorage before redirect:', {
+                ref: localStorage.getItem('pending_booking_ref'),
+                email: localStorage.getItem('pending_booking_email'),
+            });
 
-      console.log('Payment URL response status:', response);
+            const response = await axios.post(`${API_BASE}/bookings/${bookingReference}/payment-url`, {
+                payment_method: props.paymentMethod,
+                email: props.email,
+            });
 
-      if (!response.data) {
-        showError(response.data.message);
-      }
+            console.log('Payment URL response status:', response);
 
-      const data = await response.data;
-      if (data.success && data.data?.payment_url) {
-        const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
-        localStorage.setItem('paymentReference', paymentReference);
-        // Clear involved cart items for single booking
-        try {
-          const targetType = props.bookingData.bookable_type === 'accommodation_package' ? 'accommodation' : 'tour_package';
-          const targetId = String(props.bookingData.bookable_id);
-          const targetDate = props.bookingData.travel_date;
-          cartItems.value = cartItems.value.filter((it: any) => {
-            const sameType = it?.type === targetType;
-            const sameId = String(it?.id) === targetId;
-            const sameDate = targetDate ? it?.date === targetDate : true;
-            return !(sameType && sameId && sameDate);
-          });
-        } catch { }
-        window.location.href = data.data.payment_url;
-      } else {
-        console.error('Payment URL not found in response:', data);
-        alert(data.message || 'Payment URL creation failed.');
-      }
-    } else if (props.referenceNo) {
-      const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
-        body: JSON.stringify({ email: props.email })
-      });
-      const data = await response.json();
-      if (data.success && data.data?.payment_url) {
-        const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
-        const savedEmail = localStorage.getItem('pending_booking_email');
-        localStorage.setItem('paymentReference', paymentReference);
-        // Clear cart items if booked from cart
-        try {
-          const rawIds = localStorage.getItem('cartBookingSelectionIds');
-          if (rawIds) {
-            // If there are selection IDs, remove only those items
-            const ids: string[] = JSON.parse(rawIds);
-            const idSet = new Set(ids || []);
-            cartItems.value = cartItems.value.filter((it: any) => !idSet.has(it?.cartItemId));
-          } else {
-            // If no selection IDs, this might be a single item booking from cart
-            // The item should already be removed by CartBookingPage, but let's be safe
-            console.log('No selection IDs found, cart cleanup handled by CartBookingPage');
-          }
-          localStorage.removeItem('cartBookingSelectionIds');
-        } catch { }
-        window.location.href = data.data.payment_url;
-      } else {
-        console.error('Payment URL not found in response:', data);
-        alert(data.message || 'Payment URL creation failed.');
-      }
-    } else {
-      alert('Booking data is missing. Please try again.');
+            if (!response.data) {
+                showError(response.data.message);
+            }
+
+            const data = await response.data;
+            if (data.success && data.data?.payment_url) {
+                const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
+                localStorage.setItem('paymentReference', paymentReference);
+                // Clear involved cart items for single booking
+                try {
+                    const targetType = props.bookingData.bookable_type === 'accommodation_package' ? 'accommodation' : 'tour_package';
+                    const targetId = String(props.bookingData.bookable_id);
+                    const targetDate = props.bookingData.travel_date;
+                    cartItems.value = cartItems.value.filter((it: any) => {
+                        const sameType = it?.type === targetType;
+                        const sameId = String(it?.id) === targetId;
+                        const sameDate = targetDate ? it?.date === targetDate : true;
+                        return !(sameType && sameId && sameDate);
+                    });
+                } catch {}
+                window.location.href = data.data.payment_url;
+            } else {
+                console.error('Payment URL not found in response:', data);
+                alert(data.message || 'Payment URL creation failed.');
+            }
+        } else if (props.referenceNo) {
+            const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem('token')}`,
+                },
+                body: JSON.stringify({ email: props.email }),
+            });
+            const data = await response.json();
+            if (data.success && data.data?.payment_url) {
+                const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
+                const savedEmail = localStorage.getItem('pending_booking_email');
+                localStorage.setItem('paymentReference', paymentReference);
+                // Clear cart items if booked from cart
+                try {
+                    const rawIds = localStorage.getItem('cartBookingSelectionIds');
+                    if (rawIds) {
+                        // If there are selection IDs, remove only those items
+                        const ids: string[] = JSON.parse(rawIds);
+                        const idSet = new Set(ids || []);
+                        cartItems.value = cartItems.value.filter((it: any) => !idSet.has(it?.cartItemId));
+                    } else {
+                        // If no selection IDs, this might be a single item booking from cart
+                        // The item should already be removed by CartBookingPage, but let's be safe
+                        console.log('No selection IDs found, cart cleanup handled by CartBookingPage');
+                    }
+                    localStorage.removeItem('cartBookingSelectionIds');
+                } catch {}
+                window.location.href = data.data.payment_url;
+            } else {
+                console.error('Payment URL not found in response:', data);
+                alert(data.message || 'Payment URL creation failed.');
+            }
+        } else {
+            alert('Booking data is missing. Please try again.');
+        }
+    } catch (err) {
+        console.error('Payment confirmation error:', err);
+        const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
+
+        // Show specific error messages
+        if (errorMessage.includes('No booking reference')) {
+            showError('Unable to create booking. Please try again or contact support.');
+        } else if (errorMessage.includes('Booking creation failed')) {
+            showError('Failed to create booking: ' + errorMessage);
+        } else {
+            showError(errorMessage);
+        }
     }
-  } catch (err) {
-    console.error('Payment confirmation error:', err);
-    const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
-<<<<<<< HEAD
-    showError(errorMessage);
-  } finally {
-    isConfirming.value = false;
-=======
-    
-    // Show specific error messages
-    if (errorMessage.includes('validation failed')) {
-      showError('Booking validation failed: ' + errorMessage.replace('Booking validation failed: ', ''));
-    } else if (errorMessage.includes('No booking reference')) {
-      showError('Unable to create booking. Please try again or contact support.');
-    } else if (errorMessage.includes('Booking creation failed')) {
-      showError('Failed to create booking: ' + errorMessage);
-    } else {
-      showError(errorMessage);
-    }
->>>>>>> qa
-  }
 }
 </script>
 
 <style scoped>
 .vc-modal {
-  display: none;
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  background: rgba(30, 64, 175, 0.08);
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(30, 64, 175, 0.08);
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
 
 .vc-modal.is-active {
-  display: flex;
+    display: flex;
 }
 
 .vc-modal-background {
-  position: absolute;
-  inset: 0;
-  background: rgba(30, 64, 175, 0.12);
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 64, 175, 0.12);
 }
 
 .vc-modal-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 8px 32px rgba(30, 64, 175, 0.18);
-  max-width: 400px;
-  width: 95%;
-  overflow: hidden;
-  animation: fadeIn 0.2s;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(30, 64, 175, 0.18);
+    max-width: 400px;
+    width: 95%;
+    overflow: hidden;
+    animation: fadeIn 0.2s;
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -60%);
-  }
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
 
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .vc-modal-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.2rem 1.5rem 1rem 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
-  background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
 }
 
 .vc-modal-card-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #1e40af;
-  letter-spacing: 0.01em;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e40af;
+    letter-spacing: 0.01em;
 }
 
 .vc-close {
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: #64748b;
-  cursor: pointer;
-  line-height: 1;
-  transition: color 0.15s;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #64748b;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
 }
 
 .vc-close:hover {
-  color: #1e40af;
+    color: #1e40af;
 }
 
 .vc-modal-card-body {
-  padding: 1.5rem;
-  text-align: center;
+    padding: 1.5rem;
+    text-align: center;
 }
 
 .vc-payment-icon {
-  margin-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .vc-payment-logo {
-  height: 48px;
-  width: auto;
-  margin: 0 auto 0.5rem auto;
-  display: block;
-  border-radius: 8px;
-  background: #f1f5f9;
-  object-fit: contain;
+    height: 48px;
+    width: auto;
+    margin: 0 auto 0.5rem auto;
+    display: block;
+    border-radius: 8px;
+    background: #f1f5f9;
+    object-fit: contain;
 }
 
 .vc-payment-name {
-  font-size: 2.1rem;
-  font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 0.25rem;
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
 }
 
 .vc-payment-desc {
-  color: #64748b;
-  font-size: 0.98rem;
-  margin-bottom: 0.5rem;
+    color: #64748b;
+    font-size: 0.98rem;
+    margin-bottom: 0.5rem;
 }
 
 .vc-payment-fee {
-  color: #1e40af;
-  font-size: 0.98rem;
-  margin-bottom: 0.5rem;
+    color: #1e40af;
+    font-size: 0.98rem;
+    margin-bottom: 0.5rem;
 }
 
 .vc-payment-details {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: left;
 }
 
 .vc-modal-card-foot {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 1rem 1.5rem;
-  border-top: 1px solid #e5e7eb;
-  background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    background: #f8fafc;
 }
 
 .vc-btn {
-  padding: 0.55rem 1.3rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1rem;
-  border: none;
-  cursor: pointer;
-  transition: background 0.18s, color 0.18s;
+    padding: 0.55rem 1.3rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition:
+        background 0.18s,
+        color 0.18s;
 }
 
 .vc-btn-primary {
-  background: #2563eb;
-  color: #fff;
+    background: #2563eb;
+    color: #fff;
 }
 
 .vc-btn-primary:hover {
-  background: #1e40af;
+    background: #1e40af;
 }
 
 .vc-btn-secondary {
-  background: #e0e7ef;
-  color: #1e40af;
+    background: #e0e7ef;
+    color: #1e40af;
 }
 
 .vc-btn-secondary:hover {
-  background: #c7d2fe;
+    background: #c7d2fe;
 }
 
 .vc-secure-logo {
-  display: block;
-  margin: 0 auto 8px auto;
-  height: 48px;
-  width: auto;
+    display: block;
+    margin: 0 auto 8px auto;
+    height: 48px;
+    width: auto;
 }
 
 .vc-btn-success {
-  background: #22c55e;
-  color: #fff;
+    background: #22c55e;
+    color: #fff;
 }
 
 .vc-btn-success:hover {
-  background: #16a34a;
+    background: #16a34a;
 }
 
 /* stepper removed */
 </style>
-
