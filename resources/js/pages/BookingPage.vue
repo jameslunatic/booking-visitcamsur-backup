@@ -623,7 +623,10 @@
                             </div>
                         </div>
                         <!-- Shuttle Service Section -->
-                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6">
+                        <div
+                            v-if="packageData.has_shuttle_service !== false"
+                            class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6"
+                        >
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service</h2>
                             <div class="space-y-6">
                                 <div class="">
