@@ -627,7 +627,7 @@
                             v-if="packageData?.has_shuttle_service !== false"
                             class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6"
                         >
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service Option</h2>
                             <div class="space-y-6">
                                 <div class="">
                                     <div class="grid grid-cols-1 gap-4">
@@ -672,6 +672,89 @@
                                             @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
                                         />
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shuttle Selectors Row -->
+                <div v-if="shuttleService" class="container mx-auto mb-4 max-w-6xl px-4">
+                    <div class="flex flex-col gap-6 md:flex-row">
+                        <!-- Shuttle Service Selection (Left Box) -->
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service</h2>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">Shuttle From..</label>
+                                    <select
+                                        v-model="selectedRouteId"
+                                        :disabled="!shuttleService"
+                                        class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
+                                    >
+                                        <option :value="null" disabled>Select an origin route</option>
+                                        <option v-for="route in shuttleRoutes" :key="route.id" :value="route.id">
+                                            {{ route.origin }} to {{ route.destination }}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <!-- Additional fields displayed if a route is selected -->
+                                <div v-if="selectedRouteId" class="space-y-1 text-xs text-gray-500">
+                                    <div><strong>Destination:</strong> {{ selectedRouteDetails?.destination }}</div>
+                                    <div><strong>Base Fare:</strong> ₱ {{ selectedRouteDetails?.base_fare }} / pax</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Auto-Assigned Shuttle (Right Box) -->
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6">
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Auto-Assigned Shuttle</h2>
+
+                            <div class="space-y-3">
+                                <div v-if="filteredSchedules.length === 0" class="py-4 text-center text-sm text-gray-400">
+                                    Please choose a route origin to view active schedule allocations.
+                                </div>
+
+                                <label
+                                    v-for="sched in filteredSchedules"
+                                    :key="sched.id"
+                                    :class="[
+                                        'flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition-all',
+                                        selectedScheduleId === sched.id
+                                            ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-500/20'
+                                            : 'border-gray-200 hover:border-gray-300',
+                                    ]"
+                                >
+                                    <input
+                                        type="radio"
+                                        :value="sched.id"
+                                        v-model="selectedScheduleId"
+                                        class="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
+                                    />
+
+                                    <div class="flex flex-1 items-center justify-between">
+                                        <div>
+                                            <!-- departure_time parsing can be refined via helpers, e.g., 14:00:00 -> 2:00 PM -->
+                                            <div class="text-sm font-semibold text-gray-900 md:text-base">
+                                                {{ sched.departure_time }} - {{ sched.label?.split(' - ')[0] || 'Default Route' }}
+                                            </div>
+                                            <div class="text-xs text-gray-500">Max Capacity: {{ sched.max_capacity }} seats</div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-base font-bold text-blue-900 md:text-lg">
+                                                ₱ {{ selectedRouteDetails?.base_fare }}
+                                            </span>
+                                            <span class="block text-xs text-gray-500">/ pax</span>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <!-- Calculation Breakdown Message Summary -->
+                                <div v-if="selectedScheduleId && totalGuests > 0" class="pt-2 text-center text-sm text-blue-700 italic">
+                                    ₱ {{ shuttlePrice.toLocaleString() }} will be added ({{ totalGuests }} pax x ₱
+                                    {{ selectedRouteDetails?.base_fare }})
                                 </div>
                             </div>
                         </div>
@@ -882,6 +965,10 @@
                                                 contact_person: bookingForm.contactPerson,
                                                 travelers: travelers,
                                             },
+                                            has_shuttle_service: shuttleService,
+                                            shuttle_amount: shuttlePrice,
+                                            shuttle_route_id: shuttleService ? selectedRouteId : null,
+                                            shuttle_schedule_id: shuttleService ? selectedScheduleId : null,
                                             total_amount: totalPrice,
                                             payment_method: selectedMode,
                                         }"
@@ -1084,7 +1171,7 @@ function selectCountry(area: any) {
 //     }
 // }
 
-const createLengthMap = (countryList) => {
+const createLengthMap = (countryList: any[]) => {
     return countryList.reduce((acc, country) => {
         // Handling the case where phoneLength might be an array (like AR: [6, 7, 8])
         const length = Array.isArray(country.phoneLength)
@@ -1131,6 +1218,14 @@ const loading = ref(true);
 const isAccommodation = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('type') === 'accommodation';
 const bedType = ref<string>('');
 const shuttleService = ref(false);
+
+// --- Shuttle State ---
+const shuttleRoutes = ref<any[]>([]);
+const shuttleSchedules = ref<any[]>([]);
+
+// Selected values for the form
+const selectedRouteId = ref<number | null>(null);
+const selectedScheduleId = ref<number | null>(null);
 
 // --- Booking Form State ---
 const bookingForm = ref({
@@ -1255,7 +1350,13 @@ const basePrice = computed(() => {
     return tier ? tier.price * quantity.value : 0;
 });
 
-const shuttlePrice = computed(() => (shuttleService.value ? 800 * totalGuests.value : 0));
+// const shuttlePrice = computed(() => (shuttleService.value ? 800 * totalGuests.value : 0));
+const shuttlePrice = computed(() => {
+    if (shuttleService.value && selectedRouteDetails.value) {
+        return Number(selectedRouteDetails.value.base_fare || 800) * totalGuests.value;
+    }
+    return 0;
+});
 
 const totalPrice = computed(() => basePrice.value + shuttlePrice.value);
 
@@ -1280,7 +1381,7 @@ watch(isWakefestPackage, (val) => {
     if (val && travelers.value.length === 0) {
         const travelerName = packageData.value.contact_person?.trim() || 'Guest 1';
         // console.log('WakeFest package detected, setting traveler name to:', travelerName);
-        travelers.value = packageData.value.map((t, i) => ({
+        travelers.value = packageData.value.map((t: any, i: number) => ({
             name: t.contact_person?.trim() || `Guest ${i + 1}`,
             age: t.age ?? 1,
         }));
@@ -1546,10 +1647,96 @@ async function getPaymentMethodDetails(paymentCode: string) {
     }
 }
 
+// async function fetchShuttleData() {
+//     try {
+//         // Fetch active routes
+//         const routesRes = await fetch(`${API_BASE}/shuttle_routes`, { headers: { Accept: 'application/json' } });
+//         if (routesRes.ok) {
+//             const routesData = await routesRes.json();
+//             // Filter to ensure route is active
+//             shuttleRoutes.value = (routesData.data || routesData).filter((r: any) => r.is_active);
+//         }
+
+//         // Fetch active schedules
+//         const schedulesRes = await fetch(`${API_BASE}/shuttle_schedules`, { headers: { Accept: 'application/json' } });
+//         if (schedulesRes.ok) {
+//             const schedulesData = await schedulesRes.json();
+//             shuttleSchedules.value = (schedulesData.data || schedulesData).filter((s: any) => s.is_active);
+//         }
+//     } catch (error) {
+//         console.error('Error fetching shuttle data:', error);
+//     }
+// }
+
+// Shuttle Route Schedule Selection
+const filteredSchedules = computed(() => {
+    if (!selectedRouteId.value) return [];
+    return shuttleSchedules.value.filter((s) => s.shuttle_route_id === selectedRouteId.value); // Filter schedules by selected route
+});
+
+watch(selectedRouteId, () => {
+    selectedScheduleId.value = null; // Watch route changes to reset schedule selection safely
+});
+
+const selectedRouteDetails = computed(() => {
+    return shuttleRoutes.value.find((r) => r.id === selectedRouteId.value); // Update shuttlePrice computed variable to calculate using the DB fare
+});
+
+async function fetchShuttleRoutes() {
+    try {
+        const response = await fetch(`${API_BASE}/shuttle_routes`);
+        const data = await response.json();
+
+        // Usually, Laravel resources wrap lists in a 'data' array.
+        // If your API returns the array directly, change this to: shuttleRoutes.value = data;
+        if (data && data.data) {
+            shuttleRoutes.value = data.data;
+        } else {
+            shuttleRoutes.value = data;
+        }
+    } catch (error) {
+        console.error('Failed to fetch shuttle routes:', error);
+    }
+}
+
+async function fetchShuttleSchedules(routeId: number | string) {
+    if (!routeId) {
+        shuttleSchedules.value = [];
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE}/shuttle_schedules?shuttle_route_id=${routeId}`);
+        const data = await response.json();
+
+        if (data && data.data) {
+            shuttleSchedules.value = data.data;
+        } else {
+            shuttleSchedules.value = data;
+        }
+    } catch (error) {
+        console.error(`Failed to fetch shuttle schedules for route ${routeId}:`, error);
+    }
+}
+
 // --- Booking & Payment Handlers ---
 function selectPaymentMethod(code: string) {
     selectedPaymentMethodCode.value = code;
 }
+
+onMounted(() => {
+    fetchShuttleRoutes();
+});
+
+watch(selectedRouteId, (newRouteId) => {
+    selectedScheduleId.value = null; // Reset selected schedule when route changes
+
+    if (newRouteId) {
+        fetchShuttleSchedules(newRouteId);
+    } else {
+        shuttleSchedules.value = [];
+    }
+});
 
 onMounted(async () => {
     const savedRef = localStorage.getItem('pending_booking_ref');
@@ -1562,7 +1749,7 @@ onMounted(async () => {
     }
 });
 
-const cancelPendingBooking = async (reference, email) => {
+const cancelPendingBooking = async (reference: any, email: any) => {
     const token = localStorage.getItem('token');
     try {
         await fetch(`${API_BASE}/bookings/${reference}/cancel?email=${email}`, {
