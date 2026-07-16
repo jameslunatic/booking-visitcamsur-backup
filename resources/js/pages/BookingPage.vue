@@ -1647,52 +1647,29 @@ async function getPaymentMethodDetails(paymentCode: string) {
     }
 }
 
-// async function fetchShuttleData() {
-//     try {
-//         // Fetch active routes
-//         const routesRes = await fetch(`${API_BASE}/shuttle_routes`, { headers: { Accept: 'application/json' } });
-//         if (routesRes.ok) {
-//             const routesData = await routesRes.json();
-//             // Filter to ensure route is active
-//             shuttleRoutes.value = (routesData.data || routesData).filter((r: any) => r.is_active);
-//         }
-
-//         // Fetch active schedules
-//         const schedulesRes = await fetch(`${API_BASE}/shuttle_schedules`, { headers: { Accept: 'application/json' } });
-//         if (schedulesRes.ok) {
-//             const schedulesData = await schedulesRes.json();
-//             shuttleSchedules.value = (schedulesData.data || schedulesData).filter((s: any) => s.is_active);
-//         }
-//     } catch (error) {
-//         console.error('Error fetching shuttle data:', error);
-//     }
-// }
-
 // Shuttle Route Schedule Selection
-const filteredSchedules = computed(() => {
-    if (!selectedRouteId.value) return [];
-    return shuttleSchedules.value.filter((s) => s.shuttle_route_id === selectedRouteId.value); // Filter schedules by selected route
-});
-
-watch(selectedRouteId, () => {
-    selectedScheduleId.value = null; // Watch route changes to reset schedule selection safely
-});
-
-const selectedRouteDetails = computed(() => {
-    return shuttleRoutes.value.find((r) => r.id === selectedRouteId.value); // Update shuttlePrice computed variable to calculate using the DB fare
-});
-
 async function fetchShuttleRoutes() {
+    console.log('---fetchShuttleRoutes: Initiating--- Fetching shuttle routes...');
     try {
-        const response = await fetch(`${API_BASE}/shuttle_routes`);
+        const response = await fetch(`${API_BASE}/shuttle-routes`);
+        console.log('---fetchShuttleRoutes: Response received---', response);
+
         const data = await response.json();
+        console.log('---fetchShuttleRoutes: Data received---', data);
 
         // Usually, Laravel resources wrap lists in a 'data' array.
         // If your API returns the array directly, change this to: shuttleRoutes.value = data;
         if (data && data.data) {
+            console.log('---fetchShuttleRoutes: Data contains "data" property---', data.data);
             shuttleRoutes.value = data.data;
         } else {
+            console.log('---fetchShuttleRoutes: Data does not contain "data" property---', data);
             shuttleRoutes.value = data;
+        }
+
+        console.log('---fetchShuttleRoutes: Shuttle routes updated---', shuttleRoutes.value);
+        if (!shuttleRoutes.value || shuttleRoutes.value.length === 0) {
+            console.warn('⚠️ WARNING: shuttleRoutes is empty after assignment. Check database or API query filters.');
         }
     } catch (error) {
         console.error('Failed to fetch shuttle routes:', error);
@@ -1706,7 +1683,7 @@ async function fetchShuttleSchedules(routeId: number | string) {
     }
 
     try {
-        const response = await fetch(`${API_BASE}/shuttle_schedules?shuttle_route_id=${routeId}`);
+        const response = await fetch(`${API_BASE}/shuttle-schedules?shuttle_route_id=${routeId}`);
         const data = await response.json();
 
         if (data && data.data) {
@@ -1723,6 +1700,15 @@ async function fetchShuttleSchedules(routeId: number | string) {
 function selectPaymentMethod(code: string) {
     selectedPaymentMethodCode.value = code;
 }
+
+const filteredSchedules = computed(() => {
+    if (!selectedRouteId.value) return [];
+    return shuttleSchedules.value.filter((s) => s.shuttle_route_id === selectedRouteId.value); // Filter schedules by selected route
+});
+
+const selectedRouteDetails = computed(() => {
+    return shuttleRoutes.value.find((r) => r.id === selectedRouteId.value); // Update shuttlePrice computed variable to calculate using the DB fare
+});
 
 onMounted(() => {
     fetchShuttleRoutes();
