@@ -1691,22 +1691,47 @@ async function fetchShuttleRoutes() {
 }
 
 async function fetchShuttleSchedules(routeId: number | string) {
+    console.log(`--- fetchShuttleSchedules: Triggered for Route ID: ${routeId} ---`);
+
     if (!routeId) {
         shuttleSchedules.value = [];
         return;
     }
 
     try {
-        const response = await fetch(`${API_BASE}/shuttle/schedules?shuttle_route_id=${routeId}`);
-        const data = await response.json();
+        const url = `${API_BASE}/shuttle/schedules?shuttle_route_id=${routeId}`;
+        const response = await fetch(url);
 
-        if (data && data.data) {
-            shuttleSchedules.value = data.data;
-        } else {
-            shuttleSchedules.value = data;
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
         }
+
+        const payload = await response.json();
+        console.log('Schedules Raw payload received:', payload);
+
+        // 1. Check if the payload is wrapped in 'data'
+        if (payload && payload.data) {
+            // 2. Check if it's a paginated object (contains a nested 'data' array)
+            if (Array.isArray(payload.data.data)) {
+                console.log('Detected PAGINATED array nested at payload.data.data:', payload.data.data);
+                shuttleSchedules.value = payload.data.data;
+            }
+            // 3. Fallback if it's a regular standard API resource wrapper (already an array)
+            else if (Array.isArray(payload.data)) {
+                console.log('Detected STANDARD array wrapped at payload.data:', payload.data);
+                shuttleSchedules.value = payload.data;
+            } else {
+                shuttleSchedules.value = [];
+            }
+        } else {
+            // 4. Fallback if the payload itself is just a raw array
+            shuttleSchedules.value = Array.isArray(payload) ? payload : [];
+        }
+
+        console.log(`Successfully updated "shuttleSchedules". Current count: ${shuttleSchedules.value.length}`);
     } catch (error) {
-        console.error(`Failed to fetch shuttle schedules for route ${routeId}:`, error);
+        console.error(`❌ Failed to fetch shuttle schedules for route ${routeId}:`, error);
+        shuttleSchedules.value = []; // Prevent filter crash on failure
     }
 }
 
