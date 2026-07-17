@@ -694,7 +694,7 @@
                                         class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
                                     >
                                         <option :value="null" disabled>Select an origin route</option>
-                                        <option v-for="route in shuttleRoutes" :key="route.id" :value="route.id">
+                                        <option v-for="route in validShuttleRoutes" :key="route.id" :value="route.id">
                                             {{ route.origin }} to {{ route.destination }}
                                         </option>
                                     </select>
@@ -1223,6 +1223,11 @@ const shuttleService = ref(false);
 const shuttleRoutes = ref<any[]>([]);
 const shuttleSchedules = ref<any[]>([]);
 
+const validShuttleRoutes = computed(() => {
+    const routes = Array.isArray(shuttleRoutes.value) ? shuttleRoutes.value : [];
+    return routes.filter((route) => route && route.id != null);
+});
+
 // Selected values for the form
 const selectedRouteId = ref<number | null>(null);
 const selectedScheduleId = ref<number | null>(null);
@@ -1651,7 +1656,7 @@ async function getPaymentMethodDetails(paymentCode: string) {
 async function fetchShuttleRoutes() {
     console.log('---fetchShuttleRoutes: Initiating--- Fetching shuttle routes...');
     try {
-        const response = await fetch(`${API_BASE}/shuttle-routes`);
+        const response = await fetch(`${API_BASE}/shuttle/routes`);
         console.log('---fetchShuttleRoutes: Response received---', response);
 
         const data = await response.json();
@@ -1659,13 +1664,22 @@ async function fetchShuttleRoutes() {
 
         // Usually, Laravel resources wrap lists in a 'data' array.
         // If your API returns the array directly, change this to: shuttleRoutes.value = data;
-        if (data && data.data) {
-            console.log('---fetchShuttleRoutes: Data contains "data" property---', data.data);
-            shuttleRoutes.value = data.data;
+        let routes: any[] = [];
+
+        if (data && Array.isArray(data.data)) {
+            console.log('---fetchShuttleRoutes: Data contains "data" array---', data.data);
+            routes = data.data;
+        } else if (data && data.data && Array.isArray(data.data.data)) {
+            console.log('---fetchShuttleRoutes: Data contains paginated wrapper with nested data array---', data.data.data);
+            routes = data.data.data;
+        } else if (Array.isArray(data)) {
+            console.log('---fetchShuttleRoutes: Data is an array---', data);
+            routes = data;
         } else {
-            console.log('---fetchShuttleRoutes: Data does not contain "data" property---', data);
-            shuttleRoutes.value = data;
+            console.warn('---fetchShuttleRoutes: Unexpected shuttle routes payload, coercing to empty array---', data);
         }
+
+        shuttleRoutes.value = routes;
 
         console.log('---fetchShuttleRoutes: Shuttle routes updated---', shuttleRoutes.value);
         if (!shuttleRoutes.value || shuttleRoutes.value.length === 0) {
@@ -1683,7 +1697,7 @@ async function fetchShuttleSchedules(routeId: number | string) {
     }
 
     try {
-        const response = await fetch(`${API_BASE}/shuttle-schedules?shuttle_route_id=${routeId}`);
+        const response = await fetch(`${API_BASE}/shuttle/schedules?shuttle_route_id=${routeId}`);
         const data = await response.json();
 
         if (data && data.data) {
