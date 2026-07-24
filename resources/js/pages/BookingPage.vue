@@ -82,9 +82,9 @@
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details</h2>
                             <div class="space-y-3 md:space-y-4">
                                 <!-- Tour Date Selection -->
-                                <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-if="!isAccommodation">Select Tour Date</label>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label>
+                                <div v-if="!isAccommodation">
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">Select Tour Date</label>
+                                    <!-- <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label> -->
                                     <div class="relative">
                                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                             <svg class="h-4 w-4 text-gray-400 md:h-5 md:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,6 +103,62 @@
                                             class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
                                             @change="checkAvailability"
                                         />
+                                    </div>
+                                </div>
+                                <div v-else class="mb-3 grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Select Check-in Date</label>
+                                        <div class="relative">
+                                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                                <svg
+                                                    class="h-4 w-4 text-gray-400 md:h-5 md:w-5"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                                    />
+                                                </svg>
+                                            </div>
+                                            <input
+                                                type="date"
+                                                v-model="bookingForm.bookDate"
+                                                :min="tomorrowDate"
+                                                class="w-full rounded-lg border border-gray-300 py-2 pr-3 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
+                                                @change="checkAvailability"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Select Check-out Date</label>
+                                        <div class="relative">
+                                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                                <svg
+                                                    class="h-4 w-4 text-gray-400 md:h-5 md:w-5"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                                    />
+                                                </svg>
+                                            </div>
+                                            <input
+                                                type="date"
+                                                v-model="bookingForm.checkOutDate"
+                                                :min="bookingForm.bookDate || tomorrowDate"
+                                                class="w-full rounded-lg border border-gray-300 py-2 pr-3 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
+                                                @change="checkAvailability"
+                                            />
+                                        </div>
                                     </div>
                                 </div>
 
@@ -953,6 +1009,9 @@
                                             bookable_id: props.id,
                                             booking_date: new Date().toISOString().split('T')[0],
                                             travel_date: bookingForm.bookDate,
+                                            checkin_date: bookingForm.bookDate,
+                                            checkout_date: bookingForm.checkOutDate,
+                                            travel_end_date: bookingForm.checkOutDate,
                                             booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                                             number_of_people: totalGuests,
                                             contact_email: bookingForm.contactPerson.email,
@@ -1235,6 +1294,7 @@ const selectedScheduleId = ref<number | null>(null);
 // --- Booking Form State ---
 const bookingForm = ref({
     bookDate: '',
+    checkOutDate: '',
     packageType: 'Solo',
     bedType: '',
     contactPerson: {
@@ -1804,7 +1864,15 @@ const cancelPendingBooking = async (reference: any, email: any) => {
 async function proceedToPayment() {
     // Check availability first
     if (!bookingForm.value.bookDate) {
-        alert('Please select a tour date before proceeding.');
+        alert(isAccommodation ? 'Please select a check-in date before proceeding.' : 'Please select a tour date before proceeding.');
+        return;
+    }
+    if (isAccommodation && !bookingForm.value.checkOutDate) {
+        alert('Please select a check-out date before proceeding.');
+        return;
+    }
+    if (isAccommodation && bookingForm.value.checkOutDate <= bookingForm.value.bookDate) {
+        alert('Check-out date must be later than the check-in date.');
         return;
     }
     if (!isAccommodation && availabilityStatus.value !== 'Available') {
