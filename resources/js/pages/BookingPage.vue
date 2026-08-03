@@ -107,7 +107,7 @@
                                 </div>
                                 <div v-else class="mb-3 grid grid-cols-2 gap-4">
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Select Check-in Date</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Check-in Date</label>
                                         <div class="relative">
                                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                                 <svg
@@ -134,7 +134,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Select Check-out Date</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">Check-out Date</label>
                                         <div class="relative">
                                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                                 <svg
@@ -155,7 +155,11 @@
                                                 type="date"
                                                 v-model="bookingForm.checkOutDate"
                                                 :min="bookingForm.bookDate || tomorrowDate"
-                                                class="w-full rounded-lg border border-gray-300 py-2 pr-3 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
+                                                :disabled="!isDynamicDuration"
+                                                :class="[
+                                                    'w-full rounded-lg border border-gray-300 py-2 pr-3 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base',
+                                                    !isDynamicDuration ? 'cursor-not-allowed bg-gray-100 text-gray-400' : '',
+                                                ]"
                                                 @change="checkAvailability"
                                             />
                                         </div>
@@ -1012,6 +1016,8 @@
                                             checkin_date: bookingForm.bookDate,
                                             checkout_date: bookingForm.checkOutDate,
                                             travel_end_date: bookingForm.checkOutDate,
+                                            number_of_nights: accommodationStayNights,
+                                            stay_nights: accommodationStayNights,
                                             booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                                             number_of_people: totalGuests,
                                             contact_email: bookingForm.contactPerson.email,
@@ -1403,13 +1409,42 @@ const packageTime = computed(() => {
     return `${format(times[0])} - ${format(times[times.length - 1])}`;
 });
 
+const isDynamicDuration = computed(() => {
+    if (!isAccommodation) return false;
+    const value = packageData.value?.is_dynamic_duration;
+    return value === true || value === 1 || value === '1' || value === 'true';
+});
+
+const accommodationStayNights = computed(() => {
+    if (!isAccommodation) return 1;
+
+    const packageNights = Number(packageData.value?.number_of_nights || 0);
+    const packageDays = Number(packageData.value?.number_of_days || 0);
+
+    if (isDynamicDuration.value) {
+        if (!bookingForm.value.bookDate || !bookingForm.value.checkOutDate) {
+            return packageNights > 0 ? packageNights : Math.max(1, packageDays > 1 ? packageDays - 1 : 1);
+        }
+
+        const checkIn = new Date(`${bookingForm.value.bookDate}T00:00:00`);
+        const checkOut = new Date(`${bookingForm.value.checkOutDate}T00:00:00`);
+        const diffInDays = Math.round((checkOut.getTime() - checkIn.getTime()) / 86400000);
+
+        return Math.max(1, diffInDays > 0 ? diffInDays : 1);
+    }
+
+    return packageNights > 0 ? packageNights : Math.max(1, packageDays > 1 ? packageDays - 1 : 1);
+});
+
 const basePrice = computed(() => {
     if (isAccommodation) {
         const perPax = Number(packageData.value?.amount_per_pax || 0);
         const pkgTotal = Number(packageData.value?.total_amount || 0);
         const guests = Math.max(1, totalGuests.value);
-        if (perPax > 0) return perPax * guests;
-        return pkgTotal > 0 ? pkgTotal : 0;
+        const nights = accommodationStayNights.value;
+
+        if (perPax > 0) return perPax * guests * nights;
+        return pkgTotal > 0 ? pkgTotal * guests * nights : 0;
     }
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
     return tier ? tier.price * quantity.value : 0;
@@ -1528,6 +1563,40 @@ const tomorrowDate = computed(() => {
     tomorrow.setDate(tomorrow.getDate() + 1);
     return tomorrow.toISOString().split('T')[0];
 });
+
+function addDaysToDate(dateString: string, days: number) {
+    const date = new Date(`${dateString}T00:00:00`);
+    date.setDate(date.getDate() + days);
+    return date.toISOString().split('T')[0];
+}
+
+function syncAccommodationCheckoutDate() {
+    if (!isAccommodation) return;
+
+    const nights = accommodationStayNights.value;
+
+    if (!bookingForm.value.bookDate) {
+        bookingForm.value.checkOutDate = '';
+        return;
+    }
+
+    if (!isDynamicDuration.value) {
+        bookingForm.value.checkOutDate = addDaysToDate(bookingForm.value.bookDate, nights + 1);
+        return;
+    }
+
+    if (!bookingForm.value.checkOutDate) {
+        bookingForm.value.checkOutDate = addDaysToDate(bookingForm.value.bookDate, nights + 1);
+    }
+}
+
+watch(
+    () => [bookingForm.value.bookDate, packageData.value?.number_of_days, packageData.value?.number_of_nights, packageData.value?.is_dynamic_duration],
+    () => {
+        syncAccommodationCheckoutDate();
+    },
+    { immediate: true },
+);
 
 function increment(type: 'adult' | 'child' | 'senior') {
     // console.log(`Attempting to increment ${type} guest count... Current counts:`, guestCounts.value);
