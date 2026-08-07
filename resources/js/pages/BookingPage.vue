@@ -1443,6 +1443,14 @@ const basePrice = computed(() => {
         const guests = Math.max(1, totalGuests.value);
         const nights = accommodationStayNights.value;
 
+        // if (isDynamicDuration.value) {
+        //     if (perPax > 0) return perPax * guests * nights;
+        //     return pkgTotal > 0 ? pkgTotal * guests * nights : 0;
+        // } else {
+        //     if (perPax > 0) return perPax * guests;
+        //     return pkgTotal > 0 ? pkgTotal : 0;
+        // }
+
         if (perPax > 0) return perPax * guests * nights;
         return pkgTotal > 0 ? pkgTotal * guests * nights : 0;
     }
@@ -1591,7 +1599,12 @@ function syncAccommodationCheckoutDate() {
 }
 
 watch(
-    () => [bookingForm.value.bookDate, packageData.value?.number_of_days, packageData.value?.number_of_nights, packageData.value?.is_dynamic_duration],
+    () => [
+        bookingForm.value.bookDate,
+        packageData.value?.number_of_days,
+        packageData.value?.number_of_nights,
+        packageData.value?.is_dynamic_duration,
+    ],
     () => {
         syncAccommodationCheckoutDate();
     },
