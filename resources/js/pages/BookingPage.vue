@@ -273,10 +273,18 @@
                                                     />
                                                 </span>
                                             </span>
-                                            <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
-                                                ₱ {{ tier.price?.toLocaleString() }}
-                                                <span class="text-[10px] text-gray-500 md:text-sm">per person</span>
-                                            </span>
+                                            <div v-if="isWinterPackage">
+                                                <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
+                                                    $ {{ tier.price?.toLocaleString() }}
+                                                    <span class="text-[10px] text-gray-500 md:text-sm">per person</span>
+                                                </span>
+                                            </div>
+                                            <div v-else>
+                                                <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
+                                                    ₱ {{ tier.price?.toLocaleString() }}
+                                                    <span class="text-[10px] text-gray-500 md:text-sm">per person</span>
+                                                </span>
+                                            </div>
                                         </label>
                                         <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
                                             No package options available
@@ -918,22 +926,44 @@
                                     <template v-if="isAccommodation">
                                         <div class="flex justify-between">
                                             <span class="text-sm text-gray-600 md:text-base">Package Price:</span>
-                                            <span class="text-sm font-medium text-gray-400 md:text-base">
-                                                ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
-                                            </span>
+                                            <div v-if="!isWinterPackage">
+                                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                    ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                </span>
+                                            </div>
+                                            <div v-else>
+                                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                    $ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                </span>
+                                            </div>
                                         </div>
                                         <div v-if="shuttleService !== false" class="flex justify-between">
                                             <span class="text-sm text-gray-600 md:text-base">Shuttle Service ({{ totalGuests }} pax):</span>
-                                            <span class="text-sm font-medium text-gray-400 md:text-base">
-                                                ₱ {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
-                                            </span>
+                                            <div v-if="!isWinterPackage">
+                                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                    ₱
+                                                    {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                </span>
+                                            </div>
+                                            <div v-else>
+                                                <span class="text-sm font-medium text-gray-400 md:text-base">
+                                                    $
+                                                    {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                </span>
+                                            </div>
                                         </div>
                                         <div class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                             <span>Total Amount:</span>
-                                            <span
-                                                >₱
-                                                {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span
-                                            >
+                                            <div v-if="!isWinterPackage">
+                                                <span>
+                                                    ₱ {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                </span>
+                                            </div>
+                                            <div v-else>
+                                                <span>
+                                                    $ {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                                                </span>
+                                            </div>
                                         </div>
                                     </template>
                                     <template v-else>
@@ -1007,15 +1037,29 @@
                                         :pax="selectedTier"
                                         :shuttle="shuttlePrice"
                                         :amount="totalPrice"
+                                        :currency="currency"
                                         :selected-mode="selectedMode"
                                         :booking-data="{
                                             bookable_type: isAccommodation ? 'accommodation_package' : 'tour_package',
                                             bookable_id: props.id,
                                             booking_date: new Date().toISOString().split('T')[0],
-                                            travel_date: bookingForm.bookDate,
-                                            checkin_date: bookingForm.bookDate,
-                                            checkout_date: bookingForm.checkOutDate,
-                                            travel_end_date: bookingForm.checkOutDate,
+                                            ...(isAccommodation
+                                                ? {
+                                                      // 1. Send checkin/checkout for Accommodations
+                                                      checkin_date: bookingForm.bookDate,
+                                                      checkout_date: bookingForm.checkOutDate,
+                                                      number_of_nights: accommodationStayNights,
+                                                      stay_nights: accommodationStayNights,
+                                                  }
+                                                : {
+                                                      // 2. Send travel_date/travel_end_date for Tours
+                                                      travel_date: bookingForm.bookDate,
+                                                      travel_end_date: bookingForm.checkOutDate || bookingForm.bookDate,
+                                                  }),
+                                            // travel_date: bookingForm.bookDate,
+                                            // checkin_date: bookingForm.bookDate,
+                                            // checkout_date: bookingForm.checkOutDate,
+                                            // travel_end_date: bookingForm.checkOutDate,
                                             number_of_nights: accommodationStayNights,
                                             stay_nights: accommodationStayNights,
                                             booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
@@ -1035,6 +1079,7 @@
                                             shuttle_route_id: shuttleService ? selectedRouteId : null,
                                             shuttle_schedule_id: shuttleService ? selectedScheduleId : null,
                                             total_amount: totalPrice,
+                                            // currency: currency,
                                             payment_method: selectedMode,
                                         }"
                                         @close-modal="handleCloseModal"
@@ -1436,12 +1481,17 @@ const accommodationStayNights = computed(() => {
     return packageNights > 0 ? packageNights : Math.max(1, packageDays > 1 ? packageDays - 1 : 1);
 });
 
+const currency = computed(() => (isWinterPackage.value ? 'USD' : 'PHP'));
+
 const basePrice = computed(() => {
     if (isAccommodation) {
-        const perPax = Number(packageData.value?.amount_per_pax || 0);
-        const pkgTotal = Number(packageData.value?.total_amount || 0);
+        const perPax = isWinterPackage.value ? Number(packageData.value?.amount_per_pax_usd || 0) : Number(packageData.value?.amount_per_pax || 0);
+        const pkgTotal = isWinterPackage.value ? Number(packageData.value?.total_amount_usd || 0) : Number(packageData.value?.total_amount || 0);
         const guests = Math.max(1, totalGuests.value);
         const nights = accommodationStayNights.value;
+
+        if (perPax > 0) return perPax * guests * nights;
+        return pkgTotal > 0 ? pkgTotal * guests * nights : 0;
 
         // if (isDynamicDuration.value) {
         //     if (perPax > 0) return perPax * guests * nights;
@@ -1450,9 +1500,6 @@ const basePrice = computed(() => {
         //     if (perPax > 0) return perPax * guests;
         //     return pkgTotal > 0 ? pkgTotal : 0;
         // }
-
-        if (perPax > 0) return perPax * guests * nights;
-        return pkgTotal > 0 ? pkgTotal * guests * nights : 0;
     }
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
     return tier ? tier.price * quantity.value : 0;
@@ -1471,6 +1518,15 @@ const totalPrice = computed(() => basePrice.value + shuttlePrice.value);
 const contactPersonFullName = computed(() => {
     const c = bookingForm.value.contactPerson;
     return [c.last_name, c.first_name, c.middle_name].filter(Boolean).join(', ');
+});
+
+// Check if package has Winter Package tag
+const isWinterPackage = computed(() => {
+    const tags = packageData.value?.seasonal_tags;
+    if (Array.isArray(tags)) {
+        return tags.some((tag: any) => tag?.name === 'Winter Package');
+    }
+    return tags?.name === 'Winter Package';
 });
 
 // Check if package has CWC-WakeFest tag

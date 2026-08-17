@@ -62,7 +62,7 @@
                         <div class="flex items-center justify-between">
                             <span class="font-semibold text-gray-900">Amount:</span>
                             <span>
-                                <span class="text-lg font-bold text-green-700">₱{{ amount.toLocaleString() }}</span>
+                                <span class="text-lg font-bold text-green-700">{{ formatCurrency(amount) }}</span>
                                 <span v-if="pax >= 2 && pax <= 6" class="ml-2 text-xs font-bold text-gray-500">each person</span>
                             </span>
                         </div>
@@ -102,12 +102,31 @@ const props = defineProps<{
     pax: number;
     shuttle: number;
     amount: number;
+    currency: string;
     selectedMode?: string;
     step?: number;
     referenceNo?: string;
     paymentReference?: string;
     bookingData?: any;
 }>();
+
+// const currencySymbol = computed(() => {
+//     return props.currency?.toUpperCase() === 'USD' ? '$' : '₱';
+// });
+
+function formatCurrency(value: number) {
+    if (!props.currency) {
+        console.error('Payment Modal Error: Currency prop is missing.');
+        return `${value || 0}`; // Fallback to raw value without currency symbol so the bug is visible
+    }
+
+    return value.toLocaleString('en-US', {
+        style: 'currency',
+        currency: props.currency.toUpperCase(),
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+}
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
@@ -149,6 +168,27 @@ const paymentLogo = computed(() => {
 async function confirmPayment() {
     try {
         if (props.bookingData) {
+            const payload = { ...props.bookingData };
+
+            // Enforce the API rule: Strip travel dates if checkin_date exists
+            if (payload.checkin_date || payload.bookable_type === 'accommodation_package') {
+                delete payload.travel_date;
+                delete payload.travel_end_date;
+            } else {
+                delete payload.checkin_date;
+                delete payload.checkout_date;
+                delete payload.number_of_nights;
+                delete payload.stay_nights;
+            }
+
+            // Don't forget to pass currency if it's not present!
+            if (!payload.currency && props.currency) {
+                payload.currency = props.currency;
+            }
+
+            // console.log('CLEANED PAYLOAD BEING SENT TO API:', JSON.stringify(payload, null, 2));
+            // console.log('PAYLOAD BEING SENT TO API:', JSON.stringify(props.bookingData, null, 2));
+
             const bookingResponse = await fetch(`${API_BASE}/bookings`, {
                 method: 'POST',
                 headers: {
@@ -161,6 +201,7 @@ async function confirmPayment() {
 
             if (!bookingResponse.ok) {
                 const errorData = await bookingResponse.json();
+                console.error('API Validation Errors: ', errorData.errors || errorData);
                 throw new Error(errorData.message || `Booking creation failed with status: ${bookingResponse.status}`);
             }
 
