@@ -1782,7 +1782,7 @@
                         </div>
                         <div class="flex flex-col">
                             <p class="font-semibold text-gray-700">By Air</p>
-                            <p class="text-sm text-gray-500">45 mins flight from Manila to Naga Airport (WNP).</p>
+                            <p class="text-sm text-gray-500">45 mins flight from Manila to Daraga Airport (DRP).</p>
                         </div>
                     </Link>
 
