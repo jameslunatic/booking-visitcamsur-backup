@@ -294,86 +294,80 @@
         </section>
 
         <!-- Upcoming Events -->
-        <section class="mx-auto h-1/2 w-full max-w-full bg-gradient-to-b from-[#d3dce4] via-white to-[#d3dce4] px-4">
+        <section
+            v-if="upcomingWithCart && upcomingWithCart.length > 0"
+            class="mx-auto h-1/2 w-full max-w-full bg-gradient-to-b from-[#d3dce4] via-white to-[#d3dce4] px-4"
+        >
             <div class="mb-10 flex flex-col gap-6 md:m-10">
                 <div class="flex justify-between text-xl font-semibold text-gray-700">
                     <p>Upcoming Events</p>
                     <Link :href="route('upcoming-events')"> View All </Link>
                 </div>
                 <div class="relative h-200 w-full overflow-hidden rounded-xl">
-                    <div v-if="upcomingWithCart && upcomingWithCart.length > 0">
-                        <!-- <Link :href="route('upcoming-events')"> -->
-                        <Swiper
-                            :modules="[Autoplay, Navigation, Pagination]"
-                            :slides-per-view="1"
-                            :loop="true"
-                            :pagination="{ clickable: true }"
-                            :autoplay="{ delay: 500000, disableOnInteraction: false }"
-                            :navigation="true"
-                            class="h-auto w-full overflow-hidden rounded-lg"
-                        >
-                            <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
-                                <Link :href="route('accommodations.show', item.id)">
-                                    <div class="relative flex h-200 w-full flex-col items-center justify-between bg-gray-900/20 p-6">
-                                        <img
-                                            :src="getPackageImage(item)"
-                                            :alt="`Banner ${index + 1}`"
-                                            class="absolute inset-0 h-full w-full object-contain"
-                                            loading="lazy"
-                                            decoding="async"
-                                            @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
-                                                }
-                                            "
-                                        />
-                                        <div class="absolute inset-0 bg-black/30"></div>
-                                        <div class="relative z-10 flex h-full w-full flex-col justify-end gap-4 text-white">
-                                            <div class="absolute top-0">
-                                                <p class="flex items-center gap-2 text-lg">
-                                                    <svg
-                                                        width="16"
-                                                        height="16"
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        stroke-width="2"
-                                                    >
-                                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z" />
-                                                        <circle cx="12" cy="10" r="3" />
-                                                    </svg>
-                                                    {{ item.location || item.address || item.destination_name || 'Location' }}
+                    <!-- <div v-if="upcomingWithCart && upcomingWithCart.length > 0"> -->
+                    <!-- <Link :href="route('upcoming-events')"> -->
+                    <Swiper
+                        :modules="[Autoplay, Navigation, Pagination]"
+                        :slides-per-view="1"
+                        :loop="true"
+                        :pagination="{ clickable: true }"
+                        :autoplay="{ delay: 500000, disableOnInteraction: false }"
+                        :navigation="true"
+                        class="h-auto w-full overflow-hidden rounded-lg"
+                    >
+                        <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`banner-${index}`">
+                            <Link :href="route('accommodations.show', item.id)">
+                                <div class="relative flex h-200 w-full flex-col items-center justify-between bg-gray-900/20 p-6">
+                                    <img
+                                        :src="getPackageImage(item)"
+                                        :alt="`Banner ${index + 1}`"
+                                        class="absolute inset-0 h-full w-full object-contain"
+                                        loading="lazy"
+                                        decoding="async"
+                                        @error="
+                                            (e) => {
+                                                e.target.src = '/images/logo_blue.png';
+                                            }
+                                        "
+                                    />
+                                    <div class="absolute inset-0 bg-black/30"></div>
+                                    <div class="relative z-10 flex h-full w-full flex-col justify-end gap-4 text-white">
+                                        <div class="absolute top-0">
+                                            <p class="flex items-center gap-2 text-lg">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z" />
+                                                    <circle cx="12" cy="10" r="3" />
+                                                </svg>
+                                                {{ item.location || item.address || item.destination_name || 'Location' }}
+                                            </p>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <div class="flex flex-col gap-2">
+                                                <h3 class="text-xl font-bold md:text-2xl">{{ item.title || item.name }}</h3>
+                                                <p class="text-md line-clamp-2 w-4/5">
+                                                    {{ item.description || item.summary || 'This is a description' }}
                                                 </p>
                                             </div>
-                                            <div class="flex justify-between">
-                                                <div class="flex flex-col gap-2">
-                                                    <h3 class="text-xl font-bold md:text-2xl">{{ item.title || item.name }}</h3>
-                                                    <p class="text-md line-clamp-2 w-4/5">
-                                                        {{ item.description || item.summary || 'This is a description' }}
-                                                    </p>
-                                                </div>
-                                                <div class="mr-3 flex items-center justify-end gap-1 pt-2 whitespace-nowrap">
-                                                    <span class="text-lg md:text-xl"></span>
-                                                    <span
-                                                        v-if="!item.seasonal_tags?.some((tag) => tag.slug === 'featured-event')"
-                                                        class="text-2xl font-bold md:text-4xl"
-                                                    >
-                                                        {{
-                                                            formatPriceNoDecimals(
-                                                                item.amount_per_pax || item.price_per_person || item.total_amount || 0,
-                                                            )
-                                                        }}
-                                                    </span>
-                                                </div>
+                                            <div class="mr-3 flex items-center justify-end gap-1 pt-2 whitespace-nowrap">
+                                                <span class="text-lg md:text-xl"></span>
+                                                <span
+                                                    v-if="!item.seasonal_tags?.some((tag) => tag.slug === 'featured-event')"
+                                                    class="text-2xl font-bold md:text-4xl"
+                                                >
+                                                    {{
+                                                        formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0)
+                                                    }}
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
-                                </Link>
-                            </SwiperSlide>
-                        </Swiper>
-                        <!-- </Link> -->
-                    </div>
-                    <div v-else class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg">
+                                </div>
+                            </Link>
+                        </SwiperSlide>
+                    </Swiper>
+                    <!-- </Link> -->
+                </div>
+                <!-- <div v-else class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg">
                         <div
                             class="absolute inset-0"
                             style="
@@ -385,13 +379,12 @@
                         ></div>
                         <div class="absolute inset-0 bg-black opacity-30"></div>
                         <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3">
-                            <!-- <img src="/images/logo_white.png" alt="" class="w-30"> -->
                             <p class="text-3xl text-white">Coming Soon</p>
                             <p class="text-lg text-white">No upcoming events at the moment. Check out other packages available.</p>
                         </div>
                         <div class="absolute inset-0 bg-black opacity-50"></div>
-                    </div>
-                    <!-- <div class="relative w-full">
+                    </div> -->
+                <!-- <div class="relative w-full">
                             <img src="\images\banners\placeholder.jpg" alt="" class="absolute h-full w-full flex items-center justify-center">
                         </div>
                         <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
@@ -406,7 +399,6 @@
                             </svg>
                             <p class="text-gray-500 text-lg">No upcoming events at the moment.</p>
                              <Link href="/packages/upcoming-events" class="text-blue-600 hover:text-blue-800 font-semibold">See all upcoming events</Link> -->
-                </div>
             </div>
         </section>
         <section class="mx-auto w-full max-w-full bg-[#d3dce4] px-4">
