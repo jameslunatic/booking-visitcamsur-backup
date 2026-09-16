@@ -195,7 +195,8 @@
                     </button>
                 </div>
             </div>
-            <AppHeader :user="user" :isLoading="isLoadingUser" !is-static class="" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" class="" />
+            <!-- !is-static in AppHeader removed for Safari testing-->
             <div class="fixed top-5 right-5 z-[9999] space-y-3">
                 <ToastContainer />
             </div>
