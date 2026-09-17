@@ -112,7 +112,7 @@
 
                         <!-- Book Now overlay -->
                         <div
-                            class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
 
@@ -161,7 +161,7 @@
 
                         </div>
                         <div
-                            class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
                                 <button
