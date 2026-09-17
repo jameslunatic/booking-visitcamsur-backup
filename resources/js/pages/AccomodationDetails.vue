@@ -39,7 +39,10 @@
 
 
 
-                <!-- Media / Photos / 360 Tour -->
+                <!-- ========================= -->
+                <!-- MEDIA / PHOTOS / 360 TOUR -->
+                <!-- ========================= -->
+
                 <Card class="mb-5 h-full overflow-hidden">
 
                     <!-- View Toggle - Only shown when a 360 tour exists -->
@@ -53,14 +56,14 @@
                             </h2>
 
                             <p class="text-xs text-slate-500">
-                                {{ showVirtualTour
-                                    ? 'Explore this accommodation in 360°'
-                                    : 'View accommodation photos'
+                                {{
+                                    showVirtualTour
+                                        ? 'Explore this accommodation in 360°'
+                                        : 'View accommodation photos'
                                 }}
                             </p>
                         </div>
 
-                        <!-- Toggle -->
                         <div class="flex rounded-lg bg-slate-100 p-1">
 
                             <button
@@ -92,31 +95,27 @@
                         </div>
                     </div>
 
-                    <!-- ========================= -->
-                    <!-- 360° VIRTUAL TOUR -->
-                    <!-- ========================= -->
+                    <!-- 360 TOUR -->
                     <div
                         v-if="hasVirtualTour && showVirtualTour"
                         class="relative w-full bg-black"
                     >
-                        <div class="relative w-full overflow-hidden">
-                            <iframe
-                                v-if="virtualTourUrl"
-                                :src="virtualTourUrl"
-                                title="360° Virtual Tour"
-                                class="block w-full border-0"
-                                style="height: min(70vh, 650px);"
-                                frameborder="0"
-                                allow="fullscreen; xr-spatial-tracking"
-                                allowfullscreen
-                            ></iframe>
-                        </div>
+                        <iframe
+                            :src="virtualTourUrl"
+                            title="360° Virtual Tour"
+                            class="block w-full border-0"
+                            style="height: min(70vh, 650px);"
+                            frameborder="0"
+                            allow="fullscreen; xr-spatial-tracking"
+                            allowfullscreen
+                        ></iframe>
 
-                        <!-- Book Now button -->
+                        <!-- Book Now overlay -->
                         <div
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
+
                                 <button
                                     type="button"
                                     @click="bookNow"
@@ -124,15 +123,12 @@
                                 >
                                     Book Now
                                 </button>
+
                             </div>
                         </div>
                     </div>
 
-
-                    <!-- ========================= -->
                     <!-- NORMAL PHOTO GALLERY -->
-                    <!-- ========================= -->
-
                     <div
                         v-else
                         class="relative w-full overflow-hidden rounded-xl bg-white"
@@ -143,7 +139,6 @@
                         "
                     >
 
-                        <!-- Images -->
                         <div
                             class="flex h-full transition-transform duration-500 ease-in-out"
                             :style="{
@@ -156,20 +151,21 @@
                                 :key="index"
                                 class="flex h-full min-w-full items-center justify-center bg-white"
                             >
-
                                 <img
-                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
+                                    :src="
+                                        image?.full_url ||
+                                        image?.url ||
+                                        '/images/logo_blue.png'
+                                    "
                                     :alt="`${pkg.title} - Photo ${index + 1}`"
                                     class="h-full w-full object-contain"
                                     @error="onImageError"
                                 />
-
                             </div>
 
                         </div>
 
-
-                        <!-- Fallback Image -->
+                        <!-- Fallback -->
                         <div
                             v-if="!pkg.images?.length"
                             class="flex h-full w-full items-center justify-center bg-white"
@@ -181,7 +177,6 @@
                                 @error="onImageError"
                             />
                         </div>
-
 
                         <!-- Indicators -->
                         <div
@@ -702,19 +697,21 @@ async function fetchRecommendations() {
 onMounted(async () => {
     loading.value = true;
     error.value = '';
-    // Try cache first
+
     const cache = localStorage.getItem(cacheKey);
+
     if (cache) {
         const parsed = JSON.parse(cache);
+
         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-            // 10 min
             pkg.value = parsed.data;
             loading.value = false;
-            // Fetch fresh in background but don't overwrite current data
+
             fetchPackageDetails(false);
             return;
         }
     }
+
     await fetchPackageDetails(true);
 });
 
@@ -736,40 +733,46 @@ async function fetchPackageDetails(updateCache = true) {
         const res = await fetch(`${API_BASE}/accommodation-packages/${props.id}`, {
             headers: { Accept: 'application/json' },
         });
-        if (!res.ok) throw new Error('Failed to fetch package details');
+
+        if (!res.ok) {
+            throw new Error('Failed to fetch package details');
+        }
+
         const data = await res.json();
 
-        console.log('API package:', data.data);
-        console.log('API virtual tour:', data.data?.virtual_tour_url);
+        const freshPackage = data.data || data;
 
-        if (updateCache) {
-            pkg.value = data.data || data;
-        }
+        console.log('API package:', freshPackage);
+        console.log('API virtual tour:', freshPackage?.virtual_tour_url);
+
+        // Always update Vue with the latest API data
+        pkg.value = freshPackage;
 
         console.log('Vue package:', pkg.value);
         console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
-        fetchRecommendations();
-        // Fetch user's liked packages after loading package details
-        await fetchUserLikedPackages();
 
-        // Fetch comments for this package
-        await fetchComments();
-
-        // Save to cache
+        // Save fresh data to cache when requested
         if (updateCache) {
             localStorage.setItem(
                 cacheKey,
                 JSON.stringify({
-                    data: pkg.value,
+                    data: freshPackage,
                     timestamp: Date.now(),
                 }),
             );
         }
+
+        await fetchRecommendations();
+        await fetchUserLikedPackages();
+        await fetchComments();
+
     } catch (e: any) {
-        // If fetch fails, use fallback if available
+        console.error('Package fetch error:', e);
+
         if (props.fallback) {
             pkg.value = props.fallback;
         }
+
         error.value = e.message || 'Error loading package';
     } finally {
         loading.value = false;
