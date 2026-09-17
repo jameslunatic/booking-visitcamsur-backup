@@ -160,6 +160,21 @@
                             </div>
 
                         </div>
+                        <div
+                            class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
+                        >
+                            <div class="mx-auto flex max-w-6xl justify-end">
+
+                                <button
+                                    type="button"
+                                    @click="bookNow"
+                                    class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
+                                >
+                                    Book Now
+                                </button>
+
+                            </div>
+                        </div>
 
                         <!-- Fallback -->
                         <div
@@ -608,7 +623,7 @@ function addToTripCart() {
 function bookNow() {
     if (!pkg.value) return;
 
-    window.location.href = `https://book.visitcamsur.com/packages/${pkg.value.id}/book?type=accommodation`;
+    router.visit(`/packages/${pkg.value.id}/book?type=accommodation`);
 }
 
 // Use Vite env base URL for external API calls
