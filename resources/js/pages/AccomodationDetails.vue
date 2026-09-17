@@ -164,7 +164,6 @@
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
-
                                 <button
                                     type="button"
                                     @click="bookNow"
@@ -172,7 +171,6 @@
                                 >
                                     Book Now
                                 </button>
-
                             </div>
                         </div>
 
@@ -192,7 +190,7 @@
                         <!-- Indicators -->
                         <div
                             v-if="pkg.images?.length > 1"
-                            class="absolute bottom-3 left-0 flex w-full justify-center space-x-2"
+                            class="absolute bottom-5 left-5 z-30 flex space-x-2"
                         >
                             <button
                                 v-for="(image, index) in pkg.images"
