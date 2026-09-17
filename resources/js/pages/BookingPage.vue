@@ -1490,8 +1490,8 @@ const basePrice = computed(() => {
         const guests = Math.max(1, totalGuests.value);
         const nights = accommodationStayNights.value;
 
-        if (perPax > 0) return perPax * guests * nights;
-        return pkgTotal > 0 ? pkgTotal * guests * nights : 0;
+        if (perPax > 0) return perPax;
+        return pkgTotal > 0 ? pkgTotal  : 0;
 
         // if (isDynamicDuration.value) {
         //     if (perPax > 0) return perPax * guests * nights;
