@@ -131,7 +131,7 @@
                     <!-- NORMAL PHOTO GALLERY -->
                     <div
                         v-else
-                        class="relative w-full overflow-hidden rounded-xl bg-white"
+                        class="relative w-full overflow-hidden rounded-xl bg-[#f5f7f9]"
                         :class="
                             pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event')
                                 ? 'h-[500px] md:h-[650px]'
@@ -149,24 +149,12 @@
                             <div
                                 v-for="(image, index) in pkg.images"
                                 :key="index"
-                                class="relative flex h-full min-w-full items-center justify-center overflow-hidden bg-slate-100"
+                                class="flex h-full min-w-full items-center justify-center bg-[#f5f7f9]"
                             >
-                                <!-- Dynamic blurred background -->
-                                <img
-                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
-                                    alt=""
-                                    aria-hidden="true"
-                                    class="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-30"
-                                />
-
-                                <!-- Soft dark overlay -->
-                                <div class="absolute inset-0 bg-black/10"></div>
-
-                                <!-- Original image -->
                                 <img
                                     :src="image?.full_url || image?.url || '/images/logo_blue.png'"
                                     :alt="`${pkg.title} - Photo ${index + 1}`"
-                                    class="relative z-10 h-full w-full object-contain"
+                                    class="h-full w-full object-contain"
                                     @error="onImageError"
                                 />
                             </div>
