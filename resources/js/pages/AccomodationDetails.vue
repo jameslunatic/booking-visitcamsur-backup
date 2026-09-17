@@ -607,8 +607,8 @@ function addToTripCart() {
 
 function bookNow() {
     if (!pkg.value) return;
-    // Navigate to booking page similar to tour packages
-    router.visit(`/packages/${pkg.value.id}/book?type=accommodation`);
+
+    window.location.href = `https://book.visitcamsur.com/packages/${pkg.value.id}/book?type=accommodation`;
 }
 
 // Use Vite env base URL for external API calls
