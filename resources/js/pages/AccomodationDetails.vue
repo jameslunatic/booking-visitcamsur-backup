@@ -92,32 +92,27 @@
                         </div>
                     </div>
 
-
                     <!-- ========================= -->
                     <!-- 360° VIRTUAL TOUR -->
                     <!-- ========================= -->
-
                     <div
                         v-if="hasVirtualTour && showVirtualTour"
                         class="relative w-full bg-black"
                     >
-
                         <div class="relative w-full overflow-hidden">
-
                             <iframe
+                                v-if="virtualTourUrl"
                                 :src="virtualTourUrl"
                                 title="360° Virtual Tour"
                                 class="block w-full border-0"
                                 style="height: min(70vh, 650px);"
                                 frameborder="0"
+                                allow="fullscreen; xr-spatial-tracking"
                                 allowfullscreen
-                                allow="xr-spatial-tracking"
-                                loading="lazy"
                             ></iframe>
-
                         </div>
 
-                        <!-- Fixed Book Now button while viewing tour -->
+                        <!-- Book Now button -->
                         <div
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
                         >
@@ -127,25 +122,10 @@
                                     @click="bookNow"
                                     class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
                                 >
-                                    <svg
-                                        class="h-5 w-5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"
-                                        />
-                                    </svg>
-
                                     Book Now
                                 </button>
                             </div>
                         </div>
-
                     </div>
 
 
@@ -573,14 +553,11 @@ const currentIndex = ref(0);
 const showVirtualTour = ref(false);
 
 const virtualTourUrl = computed(() => {
-    return pkg.value?.virtual_tour_url
-        || pkg.value?.virtualTourUrl
-        || pkg.value?.virtual_tour
-        || '';
+    return pkg.value?.virtual_tour_url || '';
 });
 
 const hasVirtualTour = computed(() => {
-    return Boolean(virtualTourUrl.value);
+    return !!virtualTourUrl.value;
 });
 let intervalId: number | null | undefined = null;
 
@@ -761,11 +738,16 @@ async function fetchPackageDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
         const data = await res.json();
-        // Only update pkg.value if we're not in background refresh mode
+
+        console.log('API package:', data.data);
+        console.log('API virtual tour:', data.data?.virtual_tour_url);
+
         if (updateCache) {
             pkg.value = data.data || data;
         }
-        console.log('package details', pkg.value);
+
+        console.log('Vue package:', pkg.value);
+        console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
         fetchRecommendations();
         // Fetch user's liked packages after loading package details
         await fetchUserLikedPackages();
