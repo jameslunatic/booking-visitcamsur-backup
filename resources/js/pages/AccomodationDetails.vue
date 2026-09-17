@@ -35,54 +35,176 @@
             <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
                 <!-- Title -->
-                <Card class="mb-5 h-full">
-                    <div v-if="pkg?.images?.length" 
-                        class="relative w-full overflow-hidden rounded-xl"
-                        :class="pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event') ? 'h-full' : 'h-100'"
+            
+
+
+
+                <!-- Media / Photos / 360 Tour -->
+                <Card class="mb-5 h-full overflow-hidden">
+
+                    <!-- View Toggle - Only shown when a 360 tour exists -->
+                    <div
+                        v-if="hasVirtualTour"
+                        class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3"
+                    >
+                        <div>
+                            <h2 class="text-sm font-semibold text-slate-900 md:text-base">
+                                {{ showVirtualTour ? '360° Virtual Tour' : 'Photos' }}
+                            </h2>
+
+                            <p class="text-xs text-slate-500">
+                                {{ showVirtualTour
+                                    ? 'Explore this accommodation in 360°'
+                                    : 'View accommodation photos'
+                                }}
+                            </p>
+                        </div>
+
+                        <!-- Toggle -->
+                        <div class="flex rounded-lg bg-slate-100 p-1">
+
+                            <button
+                                type="button"
+                                @click="showVirtualTour = false"
+                                :class="[
+                                    'rounded-md px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm',
+                                    !showVirtualTour
+                                        ? 'bg-white text-slate-900 shadow-sm'
+                                        : 'text-slate-500 hover:text-slate-700'
+                                ]"
+                            >
+                                Photos
+                            </button>
+
+                            <button
+                                type="button"
+                                @click="showVirtualTour = true"
+                                :class="[
+                                    'rounded-md px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm',
+                                    showVirtualTour
+                                        ? 'bg-[#2eb9f2] text-white shadow-sm'
+                                        : 'text-slate-500 hover:text-slate-700'
+                                ]"
+                            >
+                                360° Tour
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- ========================= -->
+                    <!-- 360° VIRTUAL TOUR -->
+                    <!-- ========================= -->
+                    <div
+                        v-if="hasVirtualTour && showVirtualTour"
+                        class="relative w-full bg-black"
+                    >
+                        <div class="relative w-full overflow-hidden">
+                            <iframe
+                                v-if="virtualTourUrl"
+                                :src="virtualTourUrl"
+                                title="360° Virtual Tour"
+                                class="block w-full border-0"
+                                style="height: min(70vh, 650px);"
+                                frameborder="0"
+                                allow="fullscreen; xr-spatial-tracking"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+
+                        <!-- Book Now button -->
+                        <div
+                            class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 md:p-5"
                         >
+                            <div class="mx-auto flex max-w-6xl justify-end">
+                                <button
+                                    type="button"
+                                    @click="bookNow"
+                                    class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
+                                >
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- NORMAL PHOTO GALLERY -->
+                    <!-- ========================= -->
+
+                    <div
+                        v-else
+                        class="relative w-full overflow-hidden rounded-xl bg-white"
+                        :class="
+                            pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event')
+                                ? 'h-[500px] md:h-[650px]'
+                                : 'h-[400px] md:h-[500px]'
+                        "
+                    >
+
                         <!-- Images -->
-                        <div class="flex transition-transform duration-500 ease-in-out" :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
+                        <div
+                            class="flex h-full transition-transform duration-500 ease-in-out"
+                            :style="{
+                                transform: `translateX(-${currentIndex * 100}%)`
+                            }"
+                        >
+
                             <div
                                 v-for="(image, index) in pkg.images"
                                 :key="index"
-                                class="h-100 min-w-full transition-transform duration-[4500ms] ease-in-out"
-                                :class="[
-                                (index === 0 || index === currentIndex) ? 'scale-100' : 'scale-100',
-                                pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event') ? 'h-200' : 'h-100'
-                                ]"
+                                class="flex h-full min-w-full items-center justify-center bg-white"
                             >
+
                                 <img
-                                    :src="image?.full_url || '/images/logo_blue.png'"
-                                    :alt="pkg.title"
-                                    class="h-full w-full rounded-xl"
+                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
+                                    :alt="`${pkg.title} - Photo ${index + 1}`"
+                                    class="h-full w-full object-contain"
                                     @error="onImageError"
                                 />
+
                             </div>
+
                         </div>
+
+
+                        <!-- Fallback Image -->
+                        <div
+                            v-if="!pkg.images?.length"
+                            class="flex h-full w-full items-center justify-center bg-white"
+                        >
+                            <img
+                                src="/images/logo_blue.png"
+                                :alt="pkg.title"
+                                class="max-h-full max-w-full object-contain"
+                                @error="onImageError"
+                            />
+                        </div>
+
+
                         <!-- Indicators -->
-                        <div class="absolute bottom-2 flex w-full justify-center space-x-2">
-                            <span
+                        <div
+                            v-if="pkg.images?.length > 1"
+                            class="absolute bottom-3 left-0 flex w-full justify-center space-x-2"
+                        >
+                            <button
                                 v-for="(image, index) in pkg.images"
                                 :key="index"
-                                class="h-3 w-3 cursor-pointer rounded-full"
-                                :class="index === currentIndex ? 'bg-white' : 'bg-slate-400'"
+                                type="button"
+                                :aria-label="`View photo ${index + 1}`"
                                 @click="currentIndex = index"
-                            ></span>
+                                :class="[
+                                    'h-2.5 w-2.5 rounded-full transition-all md:h-3 md:w-3',
+                                    index === currentIndex
+                                        ? 'bg-white shadow-md'
+                                        : 'bg-slate-400/70'
+                                ]"
+                            ></button>
                         </div>
+
                     </div>
-                    <div v-else class="relative h-100 w-full overflow-hidden rounded-xl">
-                        <!-- Images -->
-                        <div class="flex transition-transform duration-500 ease-in-out" :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
-                            <div class="h-100 min-w-full">
-                                <img
-                                    :src="'/images/logo_blue.png'"
-                                    :alt="pkg.title"
-                                    class="h-full w-full rounded-xl object-cover"
-                                    @error="onImageError"
-                                />
-                            </div>
-                        </div>
-                    </div>
+
                 </Card>
                 <!-- Seasonal Title & Description -->
                 <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
@@ -426,6 +548,17 @@ const lodgingStructuredData = computed(() => {
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const currentIndex = ref(0);
+
+// Virtual Tour
+const showVirtualTour = ref(false);
+
+const virtualTourUrl = computed(() => {
+    return pkg.value?.virtual_tour_url || '';
+});
+
+const hasVirtualTour = computed(() => {
+    return !!virtualTourUrl.value;
+});
 let intervalId: number | null | undefined = null;
 
 function onImageError(event: Event) {
@@ -605,11 +738,16 @@ async function fetchPackageDetails(updateCache = true) {
         });
         if (!res.ok) throw new Error('Failed to fetch package details');
         const data = await res.json();
-        // Only update pkg.value if we're not in background refresh mode
+
+        console.log('API package:', data.data);
+        console.log('API virtual tour:', data.data?.virtual_tour_url);
+
         if (updateCache) {
             pkg.value = data.data || data;
         }
-        console.log('package details', pkg.value);
+
+        console.log('Vue package:', pkg.value);
+        console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
         fetchRecommendations();
         // Fetch user's liked packages after loading package details
         await fetchUserLikedPackages();
