@@ -149,16 +149,24 @@
                             <div
                                 v-for="(image, index) in pkg.images"
                                 :key="index"
-                                class="flex h-full min-w-full items-center justify-center bg-white"
+                                class="relative flex h-full min-w-full items-center justify-center overflow-hidden bg-slate-100"
                             >
+                                <!-- Dynamic blurred background -->
                                 <img
-                                    :src="
-                                        image?.full_url ||
-                                        image?.url ||
-                                        '/images/logo_blue.png'
-                                    "
+                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
+                                    alt=""
+                                    aria-hidden="true"
+                                    class="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-30"
+                                />
+
+                                <!-- Soft dark overlay -->
+                                <div class="absolute inset-0 bg-black/10"></div>
+
+                                <!-- Original image -->
+                                <img
+                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
                                     :alt="`${pkg.title} - Photo ${index + 1}`"
-                                    class="h-full w-full object-contain"
+                                    class="relative z-10 h-full w-full object-contain"
                                     @error="onImageError"
                                 />
                             </div>
