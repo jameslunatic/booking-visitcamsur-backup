@@ -589,11 +589,12 @@ function bookNow(accommodation: any) {
                                 </div>
                                 <div v-else class="flex flex-col leading-tight">
                                     <div>
-                                        <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ item.amount_per_pax }}</span>
+                                        <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ item.total_amount_usd }}</span>
                                     </div>
                                     <div class="text-xs text-gray-400">
-                                        <span v-if="item.number_of_pax === 1">per night</span>
-                                        <span v-else-if="item.number_of_pax > 1"> per person </span>
+                                        <!-- <span v-if="item.number_of_pax === 1">per night</span>
+                                        <span v-else-if="item.number_of_pax > 1"> per person </span> -->
+                                        <span> Package Price </span>
                                     </div>
                                     <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                 </div>
