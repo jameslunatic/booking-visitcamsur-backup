@@ -445,7 +445,7 @@
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-[#035095]">Accommodation 11 Packages</p>
+                <p class="text-xl font-semibold text-[#035095]">Accommodation Packages</p>
                 <p class="text-gray-500">Rest well. Explore more.</p>
             </div>
 
@@ -739,11 +739,12 @@
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <div>
-                                            <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ pkg.amount_per_pax }}</span>
+                                            <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ pkg.total_amount }}</span>
                                         </div>
                                         <div class="text-xs text-gray-400">
-                                            <span v-if="pkg.number_of_pax === 1">per night</span>
-                                            <span v-else-if="pkg.number_of_pax > 1"> per person </span>
+                                            <span >Package Price</span>
+                                            <!-- <span v-if="pkg.number_of_pax === 1">per night</span>
+                                            <span v-else-if="pkg.number_of_pax > 1"> per person </span> -->
                                         </div>
                                         <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                     </div>
