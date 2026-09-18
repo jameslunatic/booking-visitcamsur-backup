@@ -530,8 +530,8 @@
                                 <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                             </div>
                             <div class="mt-auto text-base font-bold md:text-lg">
-                                from ₱ {{ pkg.price }}
-                                <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                from ₱ {{ pkg.total_amount }}
+                                <span class="text-xs font-normal text-gray-500 md:text-sm">Package Price</span>
                             </div>
                         </div>
                     </template>
@@ -739,11 +739,12 @@
                                     </div>
                                     <div v-else class="flex flex-col leading-tight">
                                         <div>
-                                            <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ pkg.amount_per_pax }}</span>
+                                            <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ pkg.total_amount }}</span>
                                         </div>
                                         <div class="text-xs text-gray-400">
-                                            <span v-if="pkg.number_of_pax === 1">per night</span>
-                                            <span v-else-if="pkg.number_of_pax > 1"> per person </span>
+                                            <span >Package Price</span>
+                                            <!-- <span v-if="pkg.number_of_pax === 1">per night</span>
+                                            <span v-else-if="pkg.number_of_pax > 1"> per person </span> -->
                                         </div>
                                         <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                     </div>
@@ -927,7 +928,7 @@
                                 <span class="text-gray-500">{{ pkg.booked }} Booked</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
-                                from ₱ {{ pkg.price.toLocaleString() }}
+                                from ₱ {{ pkg.total_amount.toLocaleString() }}
                                 <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
                             </div>
                         </div>
