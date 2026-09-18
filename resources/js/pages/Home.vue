@@ -445,7 +445,7 @@
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-[#035095]">Accommodation Packages</p>
+                <p class="text-xl font-semibold text-[#035095]">Accommodation 11 Packages</p>
                 <p class="text-gray-500">Rest well. Explore more.</p>
             </div>
 
