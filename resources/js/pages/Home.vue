@@ -531,7 +531,7 @@
                             </div>
                             <div class="mt-auto text-base font-bold md:text-lg">
                                 from ₱ {{ pkg.total_amount }}
-                                <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                <span class="text-xs font-normal text-gray-500 md:text-sm">Package Price</span>
                             </div>
                         </div>
                     </template>
