@@ -44,8 +44,8 @@
                             <span class="font-medium">Reference No.:</span><span class="font-mono text-gray-900">{{ referenceNo }}</span>
                         </div>
                         <div class="flex justify-between" v-if="paymentMethod">
-                            <span class="font-medium">Payment Method:</span
-                            ><span class="font-mono text-gray-900">{{ paymentMethod.charAt(0).toUpperCase() + paymentMethod.slice(1) }}</span>
+                            <span class="font-medium">Payment Method:</span>
+                                <span class="font-mono text-gray-900">{{ paymentMethodLabel }}</span>
                         </div>
                         <div class="flex justify-between" v-if="packagePrice">
                             <span class="font-medium">Package Price:</span
@@ -71,7 +71,15 @@
             </section>
             <footer class="vc-modal-card-foot">
                 <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
-                <button class="vc-btn vc-btn-success" style="width: 100%" @click="confirmPayment">Complete Payment</button>
+                <button
+                    class="vc-btn vc-btn-success"
+                    style="width: 100%"
+                    @click="confirmPayment"
+                    :disabled="isConfirmingPayment"
+                    :class="{ 'vc-btn-loading': isConfirmingPayment }"
+                >
+                    {{ isConfirmingPayment ? 'Processing...' : 'Complete Payment' }}
+                </button>
             </footer>
         </div>
     </div>
@@ -82,7 +90,8 @@ import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import axios from 'axios';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+
 
 const { showSuccess, showError } = useToast();
 
@@ -110,6 +119,8 @@ const props = defineProps<{
     bookingData?: any;
 }>();
 
+const isConfirmingPayment = ref(false);
+
 // const currencySymbol = computed(() => {
 //     return props.currency?.toUpperCase() === 'USD' ? '$' : '₱';
 // });
@@ -127,6 +138,16 @@ function formatCurrency(value: number) {
         maximumFractionDigits: 2,
     });
 }
+
+const paymentMethodLabel = computed(() => {
+    const pm = props.paymentMethod;
+
+    const code = (pm && typeof pm === 'object' ? pm.code : pm) || '';
+
+    return code
+        ? code.charAt(0).toUpperCase() + code.slice(1).replace('_', ' ')
+        : 'Selected Payment';
+});
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
@@ -166,6 +187,26 @@ const paymentLogo = computed(() => {
 });
 
 async function confirmPayment() {
+    const requestId = crypto.randomUUID();
+
+    console.log(
+        `[PAYMENT ${requestId}] confirmPayment START`,
+        new Date().toISOString()
+    );
+
+    if (isConfirmingPayment.value) {
+        console.log(
+            `[PAYMENT ${requestId}] BLOCKED - already processing`
+        );
+        return;
+    }
+
+    isConfirmingPayment.value = true;
+
+    console.log(
+        `[PAYMENT ${requestId}] isConfirmingPayment = true`
+    );
+
     try {
         if (props.bookingData) {
             const payload = { ...props.bookingData };
@@ -188,7 +229,13 @@ async function confirmPayment() {
 
             // console.log('CLEANED PAYLOAD BEING SENT TO API:', JSON.stringify(payload, null, 2));
             // console.log('PAYLOAD BEING SENT TO API:', JSON.stringify(props.bookingData, null, 2));
-
+            console.log(
+                `[PAYMENT ${requestId}] POST /bookings`,
+                {
+                    bookingData: payload,
+                    timestamp: new Date().toISOString(),
+                }
+            );
             const bookingResponse = await fetch(`${API_BASE}/bookings`, {
                 method: 'POST',
                 headers: {
@@ -196,8 +243,19 @@ async function confirmPayment() {
                     Accept: 'application/json',
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
-                body: JSON.stringify(props.bookingData),
+                //intentionally removing different date fields for accommodation vs tours
+                body: JSON.stringify(payload),
+                // body: JSON.stringify(props.bookingData),
             });
+
+            console.log(
+                `[PAYMENT ${requestId}] POST /bookings RESPONSE`,
+                {
+                    status: bookingResponse.status,
+                    ok: bookingResponse.ok,
+                    timestamp: new Date().toISOString(),
+                }
+            );
 
             if (!bookingResponse.ok) {
                 const errorData = await bookingResponse.json();
@@ -235,13 +293,28 @@ async function confirmPayment() {
                 email: props.email,
             });
 
-            console.log('Payment URL response status:', response);
+            console.log(
+                `[PAYMENT ${requestId}] POST /payment-url`,
+                {
+                    bookingReference,
+                    paymentMethod: props.paymentMethod,
+                }
+            );
 
-            if (!response.data) {
-                showError(response.data.message);
-            }
+            console.log(
+                `[PAYMENT ${requestId}] POST /payment-url RESPONSE`,
+                {
+                    status: response.status,
+                    data: response.data,
+                    timestamp: new Date().toISOString(),
+                }
+            );
 
-            const data = await response.data;
+            const data = response.data;
+
+            if (!data) {
+                throw new Error('Invalid payment URL response.');
+            } 
             if (data.success && data.data?.payment_url) {
                 const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
                 localStorage.setItem('paymentReference', paymentReference);
@@ -260,19 +333,33 @@ async function confirmPayment() {
                 window.location.href = data.data.payment_url;
             } else {
                 console.error('Payment URL not found in response:', data);
-                alert(data.message || 'Payment URL creation failed.');
+
+                throw new Error(
+                    data.message || 'Payment URL creation failed.'
+                );
             }
         } else if (props.referenceNo) {
-            const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`, {
-                method: 'POST',
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${localStorage.getItem('token')}`,
-                },
-                body: JSON.stringify({ email: props.email }),
-            });
+            //API returns HTTP 500/422, you should explicitly handled
+            const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`,
+                {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${localStorage.getItem('token')}`,
+                    },
+                    body: JSON.stringify({
+                        email: props.email,
+                    }),
+                }
+            );
             const data = await response.json();
+            if (!response.ok) {
+                throw new Error(
+                    data.message ||
+                    `Payment URL creation failed with status: ${response.status}`
+                );
+            }
             if (data.success && data.data?.payment_url) {
                 const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
                 const savedEmail = localStorage.getItem('pending_booking_email');
@@ -298,11 +385,21 @@ async function confirmPayment() {
                 alert(data.message || 'Payment URL creation failed.');
             }
         } else {
-            alert('Booking data is missing. Please try again.');
+            throw new Error('Booking data is missing. Please try again.');
         }
     } catch (err) {
-        console.error('Payment confirmation error:', err);
-        const errorMessage = err instanceof Error ? err.message : 'Payment confirmation failed. Please check your connection and try again.';
+        console.error(
+            `[PAYMENT ${requestId}] ERROR`,
+            err
+        );
+
+        // Allow the user to try again
+        isConfirmingPayment.value = false;
+
+        const errorMessage =
+            err instanceof Error
+                ? err.message
+                : 'Payment confirmation failed. Please check your connection and try again.';
 
         // Show specific error messages
         if (errorMessage.includes('No booking reference')) {
@@ -456,6 +553,14 @@ async function confirmPayment() {
     transition:
         background 0.18s,
         color 0.18s;
+}
+.vc-btn:disabled {
+    cursor: not-allowed;
+}
+
+.vc-btn-loading {
+    opacity: 0.65;
+    pointer-events: none;
 }
 
 .vc-btn-primary {
