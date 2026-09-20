@@ -543,9 +543,12 @@
                     <div
                         v-for="pkg in accomodationWithCart"
                         :key="pkg.id"
-                        class="relative flex min-h-[16rem] w-81 shrink-0 snap-start flex-col overflow-hidden scroll-smooth rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem] md:w-81"
+                        class="relative flex h-[34rem] w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:w-81"
                     >
-                        <div class="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48">
+                        <!-- Image -->
+                        <div
+                            class="relative flex h-36 shrink-0 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-48"
+                        >
                             <img
                                 :src="getPackageImage(pkg)"
                                 :alt="pkg.title || pkg.name"
@@ -559,6 +562,8 @@
                                     }
                                 "
                             />
+
+                            <!-- Like -->
                             <div
                                 class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
                             >
@@ -573,18 +578,37 @@
                                         class="h-3 w-3"
                                         :class="{ 'filter-red': isLiked(pkg.id) }"
                                     />
-                                    <!-- {{ pkg.likes_count ?? 0 }} -->
                                 </span>
                             </div>
-                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
-                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize">
+
+                            <!-- Status -->
+                            <template
+                                v-if="
+                                    pkg.status &&
+                                    ['special offer', 'discounted', 'discount', 'offer'].includes(
+                                        pkg.status.toLowerCase(),
+                                    )
+                                "
+                            >
+                                <div
+                                    class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white capitalize"
+                                >
                                     {{ pkg.status }}
                                 </div>
                             </template>
                         </div>
+
+                        <!-- Card Content -->
                         <div class="flex flex-1 flex-col p-3 md:p-4">
-                            <Link :href="route('accommodations.show', pkg.id)" class="hover:underline">
-                                <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">
+
+                            <!-- Title -->
+                            <Link
+                                :href="route('accommodations.show', pkg.id)"
+                                class="hover:underline"
+                            >
+                                <div
+                                    class="mb-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-gray-800 md:text-base"
+                                >
                                     <div v-if="pkg.slug !== 'N/A'">
                                         {{ pkg.slug }}
                                     </div>
@@ -593,14 +617,26 @@
                                     </div>
                                 </div>
                             </Link>
+
+                            <!-- Location -->
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-700">
-                                <span class="line-clamp-1">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
+                                <span class="line-clamp-1">
+                                    {{ pkg.location || pkg.address || pkg.destination_name || '' }}
+                                </span>
                             </div>
+
+                            <!-- Description -->
+                            <div class="mb-3 text-xs text-gray-600">
+                                <span class="line-clamp-2">
+                                    {{ pkg.description }}
+                                </span>
+                            </div>
+
+                            <!-- Package Details -->
                             <div class="mb-3 flex flex-wrap gap-2">
-                                <div class="mb-1 flex gap-2 text-xs">
-                                    <span class="line-clamp-2">{{ pkg.description }}</span>
-                                </div>
-                                <div class="mb-1 flex gap-2 rounded-xl bg-gray-100 px-2 py-1 text-xs text-gray-400">
+
+                                <!-- Duration -->
+                                <div class="flex gap-2 rounded-xl bg-gray-100 px-2 py-1 text-xs text-gray-400">
                                     <span class="pl-1">
                                         <svg width="12" height="14" viewBox="0 0 148 150" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <g clip-path="url(#clip0_663_331)">
@@ -618,90 +654,49 @@
                                             </defs>
                                         </svg>
                                     </span>
-                                    <span>{{ pkg.duration_text }}</span>
-                                </div>
-                                <div class="mb-1 flex gap-2 rounded-xl bg-gray-100 px-2 py-1 text-xs text-gray-400">
-                                    <span class="pl-1">
-                                        <svg width="12" height="14" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <g clip-path="url(#clip0_663_38)">
-                                                <path
-                                                    d="M1.5 31.2V26.8C1.5 26.8 1.62 21.3 7 21.3H19.1C19.1 21.3 24.6 21.98 24.6 26.8V31.2"
-                                                    stroke="gray"
-                                                    stroke-width="3"
-                                                    stroke-linecap="round"
-                                                />
-                                                <path
-                                                    d="M29 21.3C29 21.3 33.4 22.37 33.4 26.8V31.2"
-                                                    stroke="gray"
-                                                    stroke-width="3"
-                                                    stroke-linecap="round"
-                                                />
-                                                <path
-                                                    d="M23.5 1.5C23.5 1.5 29 2.8501 29 8.1001C29 13.3501 23.5 14.7 23.5 14.7"
-                                                    stroke="gray"
-                                                    stroke-width="3"
-                                                    stroke-linecap="round"
-                                                />
-                                                <path
-                                                    d="M12.5 14.689C16.1418 14.689 19.094 11.7367 19.094 8.09498C19.094 4.45321 16.1418 1.50098 12.5 1.50098C8.85824 1.50098 5.90601 4.45321 5.90601 8.09498C5.90601 11.7367 8.85824 14.689 12.5 14.689Z"
-                                                    stroke="gray"
-                                                    stroke-width="3"
-                                                    stroke-linecap="round"
-                                                />
-                                            </g>
-                                            <defs>
-                                                <clipPath id="clip0_663_38">
-                                                    <rect width="34.906" height="32.69" fill="black" />
-                                                </clipPath>
-                                            </defs>
-                                        </svg>
+
+                                    <span>
+                                        {{ pkg.duration_text }}
                                     </span>
-                                    <span>Good for {{ pkg.number_of_pax }} Pax</span>
                                 </div>
+
+                                <!-- Recommended Date -->
                                 <div
-                                    v-if="pkg.recommended_start_date !== null && pkg.recommended_end_date !== null"
+                                    v-if="
+                                        pkg.recommended_start_date !== null &&
+                                        pkg.recommended_end_date !== null
+                                    "
                                     class="flex gap-2 rounded-xl bg-[#eff6ff] px-2 py-1 text-xs text-[#155dfc]"
                                 >
                                     <span class="pl-1">
-                                        <svg width="12" height="14" viewBox="0 0 46 44" fill="#155dfc" xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                fill-rule="evenodd"
-                                                clip-rule="evenodd"
-                                                d="M20.2424 1.72417C20.488 1.20172 20.8773 0.759966 21.3647 0.450538C21.852 0.141111 22.4175 -0.0231934 22.9948 -0.0231934C23.5722 -0.0231934 24.1376 0.141111 24.625 0.450538C25.1124 0.759966 25.5016 1.20172 25.7472 1.72417L31.0209 12.9488L43.3275 14.4953C43.9005 14.5672 44.4411 14.8008 44.8862 15.1687C45.3312 15.5366 45.6623 16.0235 45.8408 16.5726C46.0192 17.1217 46.0377 17.7103 45.8939 18.2695C45.7502 18.8287 45.4503 19.3354 45.0292 19.7305L35.9828 28.2151L38.3139 40.3962C38.4225 40.9633 38.3674 41.5496 38.155 42.0865C37.9426 42.6235 37.5817 43.0889 37.1145 43.4282C36.6473 43.7676 36.0931 43.967 35.5168 44.0031C34.9405 44.0392 34.3658 43.9104 33.86 43.6319L22.9948 37.6501L12.1297 43.6319C11.6238 43.9104 11.0492 44.0392 10.4729 44.0031C9.89652 43.967 9.34234 43.7676 8.87516 43.4282C8.40798 43.0889 8.04704 42.6235 7.83463 42.0865C7.62222 41.5496 7.56716 40.9633 7.67573 40.3962L10.0068 28.2151L0.960467 19.7305C0.539352 19.3354 0.239435 18.8287 0.0957214 18.2695C-0.0479921 17.7103 -0.0295724 17.1217 0.148904 16.5726C0.32738 16.0235 0.65845 15.5366 1.10349 15.1687C1.54854 14.8008 2.0892 14.5672 2.66212 14.4953L14.9688 12.9488L20.2424 1.72417Z"
-                                                stroke-width="4"
-                                                stroke="#155dfc"
-                                            />
-                                            <defs>
-                                                <!-- <linearGradient id="paint0_linear_663_84" x1="44.9957" y1="43.9999" x2="0.997269" y2="-0.00344669" gradientUnits="userSpaceOnUse"> -->
-                                                <!-- <stop stop-color="#FB9928"/>
-                                            <stop offset="0.628" stop-color="#FFD800"/>
-                                            <stop offset="1" stop-color="#FFD800"/> -->
-                                                <!-- </linearGradient> -->
-                                            </defs>
+                                        <svg
+                                            width="20"
+                                            height="20"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path
+                                                    d="M12 7V12H15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                                    stroke="#FFFFFF"
+                                                    stroke-width="2"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                ></path>
+                                            </g>
                                         </svg>
                                     </span>
-
-                                    <span
-                                        >{{
-                                            new Date(pkg.recommended_start_date).toLocaleDateString('en-US', {
-                                                month: 'short',
-                                                day: '2-digit',
-                                            })
-                                        }}
-                                        -
-                                        {{
-                                            new Date(pkg.recommended_end_date).toLocaleDateString('en-US', {
-                                                month: 'short',
-                                                day: '2-digit',
-                                            })
-                                        }}</span
-                                    >
                                 </div>
+
+                                <!-- Shuttle -->
                                 <div
                                     v-if="pkg.has_shuttle_service !== false"
-                                    class="flex items-center justify-center gap-2 rounded-xl bg-[#dbfce7] p-1 px-2 text-xs text-green-700"
+                                    class="inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-1.5 text-xs font-medium text-green-700"
                                 >
-                                    <span class="pl-1">
+                                    <span>
                                         <svg width="15" height="10" viewBox="0 0 88 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path
                                                 fill-rule="evenodd"
@@ -711,50 +706,119 @@
                                             />
                                         </svg>
                                     </span>
+
                                     <span>Shuttle included</span>
                                 </div>
                             </div>
 
-                            <!-- <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
-                                <div class="mb-3 flex items-center gap-2 text-xs">
-                                    <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
-                                </div> -->
-                            <div class="mt-auto flex items-center">
-                                <div class="flex flex-wrap items-center">
+                            <!-- Spacer pushes pricing to bottom -->
+                            <div class="mt-auto w-full">
+
+                                <!-- Promo Tag -->
+                                <template v-if="getFirstPromoTag(pkg)">
                                     <div
-                                        v-if="pkg.seasonal_tags?.some((tag) => tag.name === 'Winter Package')"
-                                        class="flex flex-col justify-start leading-tight"
+                                        :class="[
+                                            'mb-2 flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                            getFirstPromoTag(pkg)?.name === 'Discounted Price'
+                                                ? 'bg-green-100 text-[#4CAF50]'
+                                                : getFirstPromoTag(pkg)?.name === 'Promo Price'
+                                                ? 'bg-sky-100 text-[#00BCD4]'
+                                                : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                    ? 'bg-amber-100 text-[#795548]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                                    ? 'bg-blue-100 text-[#607D8B]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                        ? 'bg-blue-100 text-[#2196F3]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                                        ? 'bg-orange-100 text-[#FF5722]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                            ? 'bg-lime-100 text-[#CDDC39]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                                            ? 'bg-indigo-100 text-[#3F51B5]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                                ? 'bg-pink-100 text-[#E91E63]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                                                ? 'bg-yellow-100 text-[#FFC107]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                    ? 'bg-cyan-100 text-[#009688]'
+                                                                    : 'bg-gray-100 text-gray-700',
+                                        ]"
                                     >
-                                        <div>
-                                            <span class="text-base font-extrabold text-skyblue md:text-lg"
-                                                >$ {{ pkg.amount_per_pax_usd.toLocaleString() }}</span
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            class="h-3.5 w-3.5"
+                                        >
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
+                                                clip-rule="evenodd"
+                                            />
+                                        </svg>
+
+                                        {{ getFirstPromoTag(pkg)?.name }}
+                                    </div>
+                                </template>
+
+                                <!-- Price -->
+                                <div
+                                    class="flex min-h-[92px] w-full flex-col rounded-lg border border-sky-100 bg-sky-50/60 px-4 py-2.5"
+                                >
+                                    <div class="flex flex-1 items-center justify-between gap-2">
+
+                                        <!-- Price -->
+                                        <div class="min-w-0">
+                                            <div
+                                                class="text-[10px] font-bold uppercase tracking-wide text-gray-400"
                                             >
-                                        </div>
-                                        <div class="text-xs text-gray-400">
-                                            <span v-if="pkg.number_of_pax === 1">per night</span>
-                                            <span v-else-if="pkg.number_of_pax > 1"> per person </span>
+                                                Total Package Price
+                                            </div>
+
+                                            <div class="mt-1 flex flex-wrap items-baseline gap-x-2">
+                                                <span
+                                                    class="text-xl font-extrabold leading-none text-skyblue"
+                                                >
+                                                    ${{ Number(pkg.total_amount_usd || 0).toLocaleString() }}
+                                                </span>
+
+                                                <span class="text-xs font-medium text-gray-500">
+                                                    ≈ ₱{{ Number(pkg.total_amount || 0).toLocaleString() }} PHP
+                                                </span>
+                                            </div>
                                         </div>
 
-                                        <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
+                                        <!-- Guests -->
+                                        <div
+                                            class="shrink-0 rounded-md bg-white px-2.5 py-1.5 text-center"
+                                        >
+                                            <div class="text-[10px] uppercase text-gray-400">
+                                                Guests
+                                            </div>
+
+                                            <div class="text-sm font-bold text-gray-700">
+                                                {{ pkg.number_of_pax }}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div v-else class="flex flex-col leading-tight">
-                                        <div>
-                                            <span class="text-base font-extrabold text-skyblue md:text-lg">₱ {{ pkg.total_amount }}</span>
-                                        </div>
-                                        <div class="text-xs text-gray-400">
-                                            <span >Package Price</span>
-                                            <!-- <span v-if="pkg.number_of_pax === 1">per night</span>
-                                            <span v-else-if="pkg.number_of_pax > 1"> per person </span> -->
-                                        </div>
-                                        <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
+
+                                    <div
+                                        class="mt-2 border-t border-sky-100 pt-1.5 text-[11px] text-gray-400"
+                                    >
+                                        Package price for {{ pkg.number_of_pax }}
+                                        {{ pkg.number_of_pax === 1 ? 'guest' : 'guests' }}
                                     </div>
                                 </div>
-                                <div class="mt-3 ml-auto flex flex-wrap items-center justify-end gap-2">
+
+                                <!-- Actions -->
+                                <div class="mt-3 flex w-full items-center justify-end gap-2">
+
+                                    <!-- Cart -->
                                     <button
                                         @click.stop.prevent="addToTripCart(pkg)"
                                         :disabled="pkg._isInCart"
                                         :class="[
-                                            'flex h-10 w-10 cursor-pointer rounded-lg text-xs font-semibold transition-colors',
+                                            'flex h-10 w-10 shrink-0 cursor-pointer rounded-lg text-xs font-semibold transition-colors',
                                             pkg._isInCart
                                                 ? 'cursor-not-allowed border border-green-300 bg-green-100 text-green-700'
                                                 : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
@@ -781,53 +845,15 @@
                                             </svg>
                                         </span>
                                     </button>
+
+                                    <!-- Book -->
                                     <button
                                         @click.stop.prevent="bookNow(pkg)"
-                                        class="flex-3 cursor-pointer rounded-lg bg-[var(--color-skyblue)] px-3 py-1.5 text-lg font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
+                                        class="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-base font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                     >
                                         Book Now
                                     </button>
                                 </div>
-                                <template v-if="getFirstPromoTag(pkg)">
-                                    <div
-                                        :class="[
-                                            'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
-                                            getFirstPromoTag(pkg)?.name === 'Discounted Price'
-                                                ? 'bg-green-100 text-[#4CAF50]'
-                                                : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                                  ? 'bg-sky-100 text-[#00BCD4]'
-                                                  : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
-                                                    ? 'bg-amber-100 text-[#795548]'
-                                                    : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                                      ? 'bg-blue-100 text-[#607D8B]'
-                                                      : getFirstPromoTag(pkg)?.name === 'Special Offer'
-                                                        ? 'bg-blue-100 text-[#2196F3]'
-                                                        : getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                                          ? 'bg-orange-100 text-[#FF5722]'
-                                                          : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
-                                                            ? 'bg-lime-100 text-[#CDDC39]'
-                                                            : getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                                              ? 'bg-indigo-100 text-[#3F51B5]'
-                                                              : getFirstPromoTag(pkg)?.name === 'Flash Sale'
-                                                                ? 'bg-pink-100 text-[#E91E63]'
-                                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                                                  ? 'bg-yellow-100 text-[#FFC107]'
-                                                                  : getFirstPromoTag(pkg)?.name === 'Best Price'
-                                                                    ? 'bg-cyan-100 text-[#009688]'
-                                                                    : 'bg-gray-100 text-gray-700',
-                                        ]"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
-                                                clip-rule="evenodd"
-                                            />
-                                        </svg>
-
-                                        {{ getFirstPromoTag(pkg)?.name }}
-                                    </div>
-                                </template>
                             </div>
                         </div>
                     </div>
@@ -992,14 +1018,44 @@
                             <div class="mb-3 flex items-center gap-2 text-xs">
                                 <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
                             </div>
-                            <div class="mt-auto flex items-center justify-between">
-                                <div class="flex flex-col leading-tight">
-                                    <span class="text-base font-extrabold md:text-lg">{{
-                                        formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers))
-                                    }}</span>
-                                    <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                            
+                            <div class="mt-auto">
+                                <!-- Total Package Price -->
+                                <div class="rounded-lg border border-sky-100 bg-sky-50/60 px-3 py-2.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div>
+                                            <div class="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                                                Total Package Price
+                                            </div>
+
+                                            <div class="mt-1 flex flex-wrap items-baseline gap-x-2">
+                                                <span class="text-xl font-extrabold leading-none text-skyblue">
+                                                    {{ formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers)) }}
+                                                </span>
+
+                                                <span class="text-xs font-medium text-gray-500">
+                                                    <!-- ≈{{ formatPriceNoDecimals(getLowestPrice(pkg.pricing_tiers)) }} PHP -->
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="shrink-0 rounded-md bg-white px-2.5 py-1.5 text-center">
+                                            <div class="text-[10px] uppercase text-gray-400">
+                                                {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                            </div>
+                                            <div class="text-sm font-bold text-gray-700">
+                                                 {{ pkg.min_people }}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-2 border-t border-sky-100 pt-1.5 text-[11px] text-gray-400">
+                                        Starting price for {{ pkg.min_people }}
+                                        {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                    </div>
                                 </div>
-                                <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+
+                                <div class="flex shrink-0 items-center justify-end gap-2 py-2">
                                     <button
                                         @click.stop.prevent="addToTripCart(pkg)"
                                         :disabled="pkg._isInCart"
