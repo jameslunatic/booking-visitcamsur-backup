@@ -172,6 +172,36 @@ function packagePrice(pkg: TourPackage): number {
     return pkg.price_per_person ?? 0;
 }
 
+function getSmallestPaxTier(pricingTiers: string | null | undefined): string {
+    if (!pricingTiers) return '0';
+
+    try {
+        const tiers = typeof pricingTiers === 'string'
+            ? JSON.parse(pricingTiers)
+            : pricingTiers;
+
+        if (!Array.isArray(tiers) || !tiers.length) {
+            return '0';
+        }
+
+        const smallest = tiers.reduce((smallest, current) =>
+            Number(current.pax) < Number(smallest.pax)
+                ? current
+                : smallest
+        );
+
+        const total = Math.round(
+            Number(smallest.price) * Number(smallest.pax)
+        );
+
+        return total.toLocaleString('en-PH', {
+            maximumFractionDigits: 0,
+        });
+    } catch {
+        return '0';
+    }
+}
+
 function packageRating(pkg: TourPackage): number {
     return (pkg.rating ?? pkg.average_rating ?? 0) as number;
 }
@@ -664,9 +694,12 @@ onMounted(() => {
                         v-for="pkg in sortedPackages"
                         :key="pkg.id"
                         :href="route('packages.show', pkg.id)"
-                        class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
+                        class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg md:min-h-[20rem]"
                     >
-                        <div class="hover:shadow-3xl relative mb-0 flex items-center justify-center overflow-hidden rounded bg-gray-200 md:h-65">
+                        <!-- Image -->
+                        <div
+                            class="relative flex h-48 shrink-0 items-center justify-center overflow-hidden bg-gray-200 md:h-65"
+                        >
                             <img
                                 :src="pkg._computedImage"
                                 :alt="pkg.title || pkg.name"
@@ -679,6 +712,8 @@ onMounted(() => {
                                     }
                                 "
                             />
+
+                            <!-- Social Stats -->
                             <div
                                 class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-slate-700 shadow"
                             >
@@ -695,142 +730,239 @@ onMounted(() => {
                                     />
                                     {{ pkg.likes_count ?? 0 }}
                                 </span>
+
                                 <span class="flex items-center gap-1">
-                                    <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
+                                    <img
+                                        src="/images/comment.svg"
+                                        alt="Vector"
+                                        class="h-3 w-3"
+                                    />
                                     {{ pkg.comments_count ?? 0 }}
                                 </span>
+
                                 <span class="flex items-center gap-1">
-                                    <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
+                                    <img
+                                        src="/images/share.svg"
+                                        alt="Vector"
+                                        class="h-3 w-3"
+                                    />
                                     {{ pkg.share_count ?? 0 }}
                                 </span>
                             </div>
-                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
+
+                            <!-- Status -->
+                            <template
+                                v-if="
+                                    pkg.status &&
+                                    ['special offer', 'discounted', 'discount', 'offer'].includes(
+                                        pkg.status.toLowerCase()
+                                    )
+                                "
+                            >
                                 <div
-                                    class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white capitalize"
+                                    class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold capitalize text-white"
                                 >
                                     {{ pkg.status }}
                                 </div>
                             </template>
                         </div>
+
+                        <!-- Content -->
                         <div class="flex flex-1 flex-col p-3 md:p-4">
-                            <div class="flex items-stretch justify-between mb-3">
-                            <!-- LEFT -->
-                            <div class="line-clamp-1 text-sm font-semibold text-slate-800 md:text-base truncate max-w-[220px]">
-                                {{ pkg.title || pkg.name }}
-                            </div>
-
-                            <!-- RIGHT -->
-                            <div class="mb-2 flex flex-col justify-between items-end">
-                                <span class="flex gap-1 items-center">
-                                    <svg class="h-3 w-3 md:h-3.5 md:w-3.5 -mt-0.5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
-                                    </svg>
-                                    <span class="text-yellow-500 text-sm">
-                                        {{ pkg.average_rating ? formatRating(pkg.average_rating) : '0.0' }}
-                                    </span> 
-                                    <span class="text-slate-300 text-sm">
-                                        ({{ pkg.total_reviews ?? 0 }})
-                                    </span>
-                                </span>
-
-                                <span class="text-slate-500 text-xs">
-                                    {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} Booked
-                                </span>
-                            </div>
-
-                        </div>
-                            
-                            <div class="mb-4 line-clamp-3 text-xs text-slate-600">{{ pkg.description || pkg.summary || '' }}</div>
-                            <div class="mb-2 flex items-center gap-1 text-xs text-slate-900 rounded-xl bg-slate-100 px-2 py-1 max-w-max">
-                                <img src="/images/location.svg" alt="Vector" style="" class="ml-1 h-3.5 w-3.5 md:h-3 md:w-3 " />
-                                <span class="line-clamp-1 truncate max-w-[200px]">{{ pkg.location || pkg.address || pkg.destination_name || '' }}</span>
-                            </div>
-                            <!-- Rating and booked -->
-                            <div class="mb-3 flex items-center gap-2 text-xs">
-                                <!-- <span class="flex items-center gap-1 text-yellow-500">
-                                    <img src="/images/star.svg" alt="Vector" class="h-3 w-3" />
-                                    <span class="font-bold text-amber-500">{{ formatRating(pkg.average_rating) }}</span>
-                                    <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
-                                </span>
-                                <span class="text-gray-400">•</span> -->
-                            </div>
-                            <!-- Price and promo tag badge -->
-                            <div class="mt-auto flex items-center justify-between">
-                                <div class="flex flex-col leading-tight">
-                                    <span class="text-base font-extrabold text-[var(--color-skyblue)] md:text-lg">{{
-                                        formatPriceNoDecimals(pkg._computedPrice)
-                                    }}</span>
-                                    <span class="text-xs font-normal text-slate-500 md:text-sm">per person</span>
+                            <!-- Title + Rating -->
+                            <div class="mb-3 flex min-h-[3rem] items-start justify-between gap-3">
+                                <!-- LEFT -->
+                                <div
+                                    class="min-w-0 flex-1 line-clamp-2 text-sm font-semibold leading-5 text-slate-800 md:text-base md:leading-6"
+                                >
+                                    {{ pkg.title || pkg.name }}
                                 </div>
+
+                                <!-- RIGHT -->
+                                <div class="flex shrink-0 flex-col items-end gap-0.5">
+                                    <span class="flex items-center gap-1 whitespace-nowrap">
+                                        <svg
+                                            class="-mt-0.5 h-3 w-3 text-yellow-500 md:h-3.5 md:w-3.5"
+                                            fill="currentColor"
+                                            viewBox="0 0 20 20"
+                                        >
+                                            <path
+                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
+                                            />
+                                        </svg>
+
+                                        <span class="text-sm text-yellow-500">
+                                            {{ pkg.average_rating ? formatRating(pkg.average_rating) : '0.0' }}
+                                        </span>
+
+                                        <span class="text-sm text-slate-300">
+                                            ({{ pkg.total_reviews ?? 0 }})
+                                        </span>
+                                    </span>
+
+                                    <span class="text-xs text-slate-500">
+                                        {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} Booked
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div
+                                class="mb-3 min-h-[3.75rem] line-clamp-3 text-xs leading-5 text-slate-600"
+                            >
+                                {{ pkg.description || pkg.summary || '' }}
+                            </div>
+
+                            <!-- Location -->
+                            <div
+                                class="mb-3 flex max-w-full items-center gap-1 self-start rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700"
+                            >
+                                <img
+                                    src="/images/location.svg"
+                                    alt="Vector"
+                                    class="ml-0.5 h-3.5 w-3.5 shrink-0"
+                                />
+
+                                <span class="min-w-0 truncate">
+                                    {{ pkg.location || pkg.address || pkg.destination_name || '' }}
+                                </span>
+                            </div>
+
+                            <!-- Price + Actions -->
+                            <div class="mt-auto">
+                                <!-- Price -->
+                                <div
+                                    class="rounded-lg border border-sky-100 bg-sky-50/60 px-3 py-2.5"
+                                >
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div
+                                                class="text-[10px] font-bold uppercase tracking-wide text-gray-400"
+                                            >
+                                                Total Package Price
+                                            </div>
+
+                                            <div class="mt-1 flex flex-wrap items-baseline gap-x-2">
+                                                <span
+                                                    class="text-xl font-extrabold leading-none text-skyblue"
+                                                >
+                                                    ₱ {{ getSmallestPaxTier(pkg.pricing_tiers) }}
+                                                </span>
+
+                                                <span class="text-xs font-medium text-gray-500">
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="shrink-0 rounded-md bg-white px-2.5 py-1.5 text-center"
+                                        >
+                                            <div class="text-[10px] uppercase text-gray-400">
+                                                {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                            </div>
+
+                                            <div class="text-sm font-bold text-gray-700">
+                                                {{ pkg.min_people }}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="mt-2 border-t border-sky-100 pt-1.5 text-[11px] text-gray-400"
+                                    >
+                                        Starting price for {{ pkg.min_people }}
+                                        {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                    </div>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="flex items-center justify-end gap-2 py-2">
+                                    <button
+                                        @click.stop.prevent="addToCart(pkg)"
+                                        :disabled="pkg._isInCart"
+                                        :class="[
+                                            'flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold transition-colors',
+                                            pkg._isInCart
+                                                ? 'cursor-not-allowed border border-green-300 bg-green-100 text-green-700'
+                                                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                                        ]"
+                                    >
+                                        <span v-if="pkg._isInCart" class="mx-auto flex items-center justify-center gap-1">
+                                            <svg width="20" height="20" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    clip-rule="evenodd"
+                                                    d="M33.5 67C26.8743 67 20.3975 65.0353 14.8884 61.3542C9.37937 57.6732 5.08559 52.4412 2.55005 46.3199C0.0145142 40.1986 -0.648896 33.4629 0.643708 26.9645C1.93631 20.4661 5.12688 14.497 9.81194 9.81194C14.497 5.12688 20.4661 1.93631 26.9645 0.643708C33.4629 -0.648896 40.1986 0.0145142 46.3199 2.55005C52.4412 5.08559 57.6732 9.37937 61.3542 14.8884C65.0353 20.3975 67 26.8743 67 33.5C67 42.3848 63.4706 50.9056 57.1881 57.1881C50.9056 63.4706 42.3848 67 33.5 67ZM52.733 21.856C52.3152 21.4382 51.8191 21.1067 51.2731 20.8805C50.7271 20.6544 50.142 20.538 49.551 20.538C48.9601 20.538 48.3749 20.6544 47.8289 20.8805C47.283 21.1067 46.7869 21.4382 46.369 21.856L27.341 40.886L19.116 32.661C18.6981 32.2432 18.2021 31.9117 17.6561 31.6855C17.1101 31.4594 16.525 31.343 15.934 31.343C15.3431 31.343 14.7579 31.4594 14.2119 31.6855C13.666 31.9117 13.1699 32.2432 12.752 32.661C12.3341 33.0789 12.0027 33.575 11.7765 34.1209C11.5504 34.6669 11.434 35.252 11.434 35.843C11.434 36.434 11.5504 37.0191 11.7765 37.5651C12.0027 38.1111 12.3341 38.6071 12.752 39.025L24.066 50.339C25.0161 51.1462 26.2318 51.5726 27.478 51.5357C28.7241 51.4987 29.9124 51.0011 30.813 50.139L52.733 28.219C53.576 27.3752 54.0496 26.2313 54.0496 25.0385C54.0496 23.8458 53.576 22.7018 52.733 21.858V21.856Z"
+                                                    fill="green"
+                                                />
+                                            </svg>
+                                        </span>
+                                        <span v-else class="mx-auto flex items-center justify-center gap-1">
+                                            <svg width="20" height="20" viewBox="0 0 145 131" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    clip-rule="evenodd"
+                                                    d="M144.33 30.792L131.842 83.975C131.677 84.6785 131.375 85.3425 130.954 85.9293C130.532 86.5161 129.999 87.0141 129.385 87.3948C128.771 87.7756 128.088 88.0316 127.375 88.1483C126.662 88.265 125.933 88.2401 125.23 88.075C125.115 88.048 125.014 87.996 124.903 87.962C124.768 87.972 124.638 88.003 124.503 88.003H42.503C41.8822 87.9965 41.2671 87.8842 40.684 87.671C39.4187 87.6899 38.1856 87.2719 37.1927 86.4875C36.1997 85.7031 35.5076 84.6003 35.233 83.365L19.131 11H5.5C4.04131 11 2.64237 10.4205 1.61092 9.38908C0.579466 8.35763 0 6.95869 0 5.5C0 4.04131 0.579466 2.64237 1.61092 1.61092C2.64237 0.579466 4.04131 0 5.5 0H22.5C23.9267 0.123663 25.2914 0.639655 26.443 1.49088C27.5946 2.3421 28.4882 3.49535 29.025 4.823L33.292 24H138.5C138.661 24 138.812 24.034 138.969 24.047C139.8 24.0377 140.623 24.2186 141.373 24.5757C142.124 24.9328 142.783 25.4567 143.3 26.1075C143.817 26.7582 144.179 27.5186 144.358 28.3305C144.536 29.1424 144.527 29.9843 144.33 30.792ZM35.739 35L45.084 77H122.184L132.047 35H35.747H35.739ZM49 95C52.5601 95 56.0402 96.0557 59.0003 98.0335C61.9603 100.011 64.2675 102.823 65.6298 106.112C66.9922 109.401 67.3487 113.02 66.6541 116.512C65.9596 120.003 64.2453 123.211 61.7279 125.728C59.2106 128.245 56.0033 129.96 52.5116 130.654C49.02 131.349 45.4008 130.992 42.1117 129.63C38.8226 128.267 36.0114 125.96 34.0336 123C32.0557 120.04 31 116.56 31 113C31 108.226 32.8964 103.648 36.2721 100.272C39.6477 96.8964 44.2261 95 49 95ZM49 120.02C50.3884 120.02 51.7457 119.608 52.9001 118.837C54.0545 118.066 54.9543 116.969 55.4856 115.686C56.017 114.404 56.156 112.992 55.8851 111.63C55.6143 110.269 54.9456 109.018 53.9639 108.036C52.9821 107.054 51.7313 106.386 50.3695 106.115C49.0078 105.844 47.5963 105.983 46.3136 106.514C45.0308 107.046 43.9345 107.945 43.1631 109.1C42.3917 110.254 41.98 111.612 41.98 113C41.98 114.862 42.7196 116.647 44.0361 117.964C45.3526 119.28 47.1382 120.02 49 120.02ZM114 95C117.56 95 121.04 96.0557 124 98.0335C126.96 100.011 129.267 102.823 130.63 106.112C131.992 109.401 132.349 113.02 131.654 116.512C130.96 120.003 129.245 123.211 126.728 125.728C124.211 128.245 121.003 129.96 117.512 130.654C114.02 131.349 110.401 130.992 107.112 129.63C103.823 128.267 101.011 125.96 99.0336 123C97.0557 120.04 96 116.56 96 113C96 108.226 97.8964 103.648 101.272 100.272C104.648 96.8964 109.226 95 114 95ZM114 120.02C115.388 120.02 116.746 119.608 117.9 118.837C119.055 118.066 119.954 116.969 120.486 115.686C121.017 114.404 121.156 112.992 120.885 111.63C120.614 110.269 119.946 109.018 118.964 108.036C117.982 107.054 116.731 106.386 115.37 106.115C114.008 105.844 112.596 105.983 111.314 106.514C110.031 107.046 108.934 107.945 108.163 109.1C107.392 110.254 106.98 111.612 106.98 113C106.98 114.862 107.72 116.647 109.036 117.964C110.353 119.28 112.138 120.02 114 120.02Z"
+                                                    fill="#252618"
+                                                />
+                                            </svg>
+                                        </span>
+                                    </button>
+
+                                    <button
+                                        @click.stop.prevent="bookNow(pkg)"
+                                        class="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
+                                    >
+                                        Book Now
+                                    </button>
+                                </div>
+
+                                <!-- Promo -->
                                 <template v-if="getFirstPromoTag(pkg)">
                                     <div
                                         :class="[
-                                            'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
+                                            'flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold',
                                             getFirstPromoTag(pkg)?.name === 'Discounted Price'
                                                 ? 'bg-green-100 text-[#4CAF50]'
                                                 : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                                  ? 'bg-sky-100 text-[#00BCD4]'
-                                                  : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                ? 'bg-sky-100 text-[#00BCD4]'
+                                                : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
                                                     ? 'bg-amber-100 text-[#795548]'
                                                     : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                                      ? 'bg-blue-100 text-[#607D8B]'
-                                                      : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                    ? 'bg-blue-100 text-[#607D8B]'
+                                                    : getFirstPromoTag(pkg)?.name === 'Special Offer'
                                                         ? 'bg-blue-100 text-[#2196F3]'
                                                         : getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                                          ? 'bg-orange-100 text-[#FF5722]'
-                                                          : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                        ? 'bg-orange-100 text-[#FF5722]'
+                                                        : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
                                                             ? 'bg-lime-100 text-[#CDDC39]'
                                                             : getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                                              ? 'bg-indigo-100 text-[#3F51B5]'
-                                                              : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                            ? 'bg-indigo-100 text-[#3F51B5]'
+                                                            : getFirstPromoTag(pkg)?.name === 'Flash Sale'
                                                                 ? 'bg-pink-100 text-[#E91E63]'
                                                                 : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                                                  ? 'bg-yellow-100 text-[#FFC107]'
-                                                                  : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                ? 'bg-yellow-100 text-[#FFC107]'
+                                                                : getFirstPromoTag(pkg)?.name === 'Best Price'
                                                                     ? 'bg-cyan-100 text-[#009688]'
                                                                     : 'bg-gray-100 text-gray-700',
                                         ]"
                                     >
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            class="h-3.5 w-3.5"
+                                        >
                                             <path
                                                 fill-rule="evenodd"
                                                 d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
                                                 clip-rule="evenodd"
                                             />
                                         </svg>
+
                                         {{ getFirstPromoTag(pkg)?.name }}
                                     </div>
                                 </template>
-                            </div>
-                            <!-- Action Buttons -->
-                            <div class="mt-3 flex gap-2">
-                                <button
-                                    @click.stop.prevent="addToCart(pkg)"
-                                    :disabled="pkg._isInCart"
-                                    :class="[
-                                        'flex w-15 h-15 cursor-pointer rounded-lg text-xs font-semibold transition-colors',
-                                        pkg._isInCart
-                                            ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                            : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-                                    ]"
-                                >
-                                    <span v-if="pkg._isInCart" class="flex mx-auto items-center justify-center gap-1">
-                                        <svg width="30" height="30" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M33.5 67C26.8743 67 20.3975 65.0353 14.8884 61.3542C9.37937 57.6732 5.08559 52.4412 2.55005 46.3199C0.0145142 40.1986 -0.648896 33.4629 0.643708 26.9645C1.93631 20.4661 5.12688 14.497 9.81194 9.81194C14.497 5.12688 20.4661 1.93631 26.9645 0.643708C33.4629 -0.648896 40.1986 0.0145142 46.3199 2.55005C52.4412 5.08559 57.6732 9.37937 61.3542 14.8884C65.0353 20.3975 67 26.8743 67 33.5C67 42.3848 63.4706 50.9056 57.1881 57.1881C50.9056 63.4706 42.3848 67 33.5 67ZM52.733 21.856C52.3152 21.4382 51.8191 21.1067 51.2731 20.8805C50.7271 20.6544 50.142 20.538 49.551 20.538C48.9601 20.538 48.3749 20.6544 47.8289 20.8805C47.283 21.1067 46.7869 21.4382 46.369 21.856L27.341 40.886L19.116 32.661C18.6981 32.2432 18.2021 31.9117 17.6561 31.6855C17.1101 31.4594 16.525 31.343 15.934 31.343C15.3431 31.343 14.7579 31.4594 14.2119 31.6855C13.666 31.9117 13.1699 32.2432 12.752 32.661C12.3341 33.0789 12.0027 33.575 11.7765 34.1209C11.5504 34.6669 11.434 35.252 11.434 35.843C11.434 36.434 11.5504 37.0191 11.7765 37.5651C12.0027 38.1111 12.3341 38.6071 12.752 39.025L24.066 50.339C25.0161 51.1462 26.2318 51.5726 27.478 51.5357C28.7241 51.4987 29.9124 51.0011 30.813 50.139L52.733 28.219C53.576 27.3752 54.0496 26.2313 54.0496 25.0385C54.0496 23.8458 53.576 22.7018 52.733 21.858V21.856Z" fill="green"/>
-                                        </svg>
-                                    </span>
-                                    <span v-else class="flex mx-auto items-center justify-center gap-1">
-                                        <svg width="30" height="30" viewBox="0 0 145 131" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M144.33 30.792L131.842 83.975C131.677 84.6785 131.375 85.3425 130.954 85.9293C130.532 86.5161 129.999 87.0141 129.385 87.3948C128.771 87.7756 128.088 88.0316 127.375 88.1483C126.662 88.265 125.933 88.2401 125.23 88.075C125.115 88.048 125.014 87.996 124.903 87.962C124.768 87.972 124.638 88.003 124.503 88.003H42.503C41.8822 87.9965 41.2671 87.8842 40.684 87.671C39.4187 87.6899 38.1856 87.2719 37.1927 86.4875C36.1997 85.7031 35.5076 84.6003 35.233 83.365L19.131 11H5.5C4.04131 11 2.64237 10.4205 1.61092 9.38908C0.579466 8.35763 0 6.95869 0 5.5C0 4.04131 0.579466 2.64237 1.61092 1.61092C2.64237 0.579466 4.04131 0 5.5 0H22.5C23.9267 0.123663 25.2914 0.639655 26.443 1.49088C27.5946 2.3421 28.4882 3.49535 29.025 4.823L33.292 24H138.5C138.661 24 138.812 24.034 138.969 24.047C139.8 24.0377 140.623 24.2186 141.373 24.5757C142.124 24.9328 142.783 25.4567 143.3 26.1075C143.817 26.7582 144.179 27.5186 144.358 28.3305C144.536 29.1424 144.527 29.9843 144.33 30.792ZM35.739 35L45.084 77H122.184L132.047 35H35.747H35.739ZM49 95C52.5601 95 56.0402 96.0557 59.0003 98.0335C61.9603 100.011 64.2675 102.823 65.6298 106.112C66.9922 109.401 67.3487 113.02 66.6541 116.512C65.9596 120.003 64.2453 123.211 61.7279 125.728C59.2106 128.245 56.0033 129.96 52.5116 130.654C49.02 131.349 45.4008 130.992 42.1117 129.63C38.8226 128.267 36.0114 125.96 34.0336 123C32.0557 120.04 31 116.56 31 113C31 108.226 32.8964 103.648 36.2721 100.272C39.6477 96.8964 44.2261 95 49 95ZM49 120.02C50.3884 120.02 51.7457 119.608 52.9001 118.837C54.0545 118.066 54.9543 116.969 55.4856 115.686C56.017 114.404 56.156 112.992 55.8851 111.63C55.6143 110.269 54.9456 109.018 53.9639 108.036C52.9821 107.054 51.7313 106.386 50.3695 106.115C49.0078 105.844 47.5963 105.983 46.3136 106.514C45.0308 107.046 43.9345 107.945 43.1631 109.1C42.3917 110.254 41.98 111.612 41.98 113C41.98 114.862 42.7196 116.647 44.0361 117.964C45.3526 119.28 47.1382 120.02 49 120.02ZM114 95C117.56 95 121.04 96.0557 124 98.0335C126.96 100.011 129.267 102.823 130.63 106.112C131.992 109.401 132.349 113.02 131.654 116.512C130.96 120.003 129.245 123.211 126.728 125.728C124.211 128.245 121.003 129.96 117.512 130.654C114.02 131.349 110.401 130.992 107.112 129.63C103.823 128.267 101.011 125.96 99.0336 123C97.0557 120.04 96 116.56 96 113C96 108.226 97.8964 103.648 101.272 100.272C104.648 96.8964 109.226 95 114 95ZM114 120.02C115.388 120.02 116.746 119.608 117.9 118.837C119.055 118.066 119.954 116.969 120.486 115.686C121.017 114.404 121.156 112.992 120.885 111.63C120.614 110.269 119.946 109.018 118.964 108.036C117.982 107.054 116.731 106.386 115.37 106.115C114.008 105.844 112.596 105.983 111.314 106.514C110.031 107.046 108.934 107.945 108.163 109.1C107.392 110.254 106.98 111.612 106.98 113C106.98 114.862 107.72 116.647 109.036 117.964C110.353 119.28 112.138 120.02 114 120.02Z" fill="#252618"/>
-                                        </svg>
-                                    </span>
-                                </button>
-                                <button
-                                    @click.stop.prevent="bookNow(pkg)"
-                                    class="flex-3 cursor-pointer rounded-lg bg-[var(--color-skyblue)] px-3 py-2 text-lg font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
-                                >
-                                    Book Now
-                                </button>
                             </div>
                         </div>
                     </Link>
