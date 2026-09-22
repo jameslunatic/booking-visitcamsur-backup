@@ -386,29 +386,29 @@ function bookNow(accommodation: any) {
                             </div>
                         </div>
                         <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <Link
-                    v-for="item in filterPackages"
-                    :key="item.id"
-                    :href="route('accommodations.show', item.id)"
-                    class="w-full flex-shrink-0"
-                >
-                    <Card
-                        class="flex h-[30rem] flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                    >
-                        <!-- Image -->
-                        <div class="h-44 w-full shrink-0 overflow-hidden bg-gray-200 md:h-48">
-                            <img
-                                :src="item.featured_image?.full_url || '/images/logo_blue.png'"
-                                :alt="item.title || item.name"
-                                class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
-                                @error="
-                                    (event) => {
-                                        const target = event.target as HTMLImageElement;
-                                        if (target) target.src = '/images/logo_blue.png';
-                                    }
-                                "
-                            />
-                        </div>
+                        <Link
+                            v-for="item in filterPackages"
+                            :key="item.id"
+                            :href="route('accommodations.show', item.id)"
+                            class="w-full flex-shrink-0"
+                        >
+                        <Card
+                            class="flex h-[30rem] flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                        >
+                            <!-- Image -->
+                            <div class="h-44 w-full shrink-0 overflow-hidden bg-gray-200 md:h-48">
+                                <img
+                                    :src="item.featured_image?.full_url || '/images/logo_blue.png'"
+                                    :alt="item.title || item.name"
+                                    class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
+                                    @error="
+                                        (event) => {
+                                            const target = event.target as HTMLImageElement;
+                                            if (target) target.src = '/images/logo_blue.png';
+                                        }
+                                    "
+                                />
+                            </div>
 
                         <!-- Content -->
                         <div class="flex min-h-0 flex-1 flex-col px-2.5 pb-2.5 pt-1">
