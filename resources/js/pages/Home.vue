@@ -543,7 +543,7 @@
                     <div
                         v-for="pkg in accomodationWithCart"
                         :key="pkg.id"
-                        class="relative flex h-[30rem] w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:w-81"
+                        class="relative flex h-[30rem] w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg md:w-72"
                     >
                         <!-- Image -->
                         <div
@@ -599,7 +599,7 @@
                             </div>
                             
                         <!-- Card Content -->
-                        <div class="flex flex-1 flex-col p-3 md:p-3.5">
+                        <div class="flex flex-1 flex-col p-3">
 
                             <!-- Title -->
                             <Link
@@ -632,7 +632,7 @@
 
                                 <!-- Duration -->
                                 <div
-                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-gray-100 px-1.5 text-[9px] font-medium text-gray-500"
+                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-gray-100 px-1.5 text-[10px] font-medium text-gray-500"
                                 >
                                     <span class="pl-1">
                                         <svg width="12" height="14" viewBox="0 0 148 150" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -670,7 +670,7 @@
                                 <!-- Shuttle -->
                                 <div
                                     v-if="pkg.has_shuttle_service !== false"
-                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-green-50 px-1.5 text-[9px] font-medium text-green-700"
+                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-green-50 px-1.5 text-[10px] font-medium text-green-700"
                                 >
                                     <svg width="15" height="10" viewBox="0 0 88 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path fill-rule="evenodd" clip-rule="evenodd" d="M23.8836 43.6196H60.0423C60.0423 43.6196 59.0891 31.7906 70.1071 31.7906C81.125 31.7906 79.7991 43.6196 79.7991 43.6196H85.3906C85.3906 43.6196 88 42.8116 88 40.6624V24.7671L85.0178 5.54487C85.0178 5.54487 84.0047 0 78.6808 0H3.00852C3.00852 0 0.0263668 0.503104 0.0263668 4.06624V39.1837C0.0263668 39.1837 -0.589076 43.6196 4.12683 43.6196C4.12683 42.2711 3.43535 31.7906 13.8188 31.7906C24.8569 31.7906 23.8836 43.6196 23.8836 43.6196ZM23.8836 4.06624H39.9127V19.9615H23.8836V4.06624ZM44.0132 4.06624H60.0423V19.9615H44.0132V4.06624ZM64.1427 4.06624H77.1897C77.1897 4.06624 80.3769 4.39893 80.9174 7.0235C81.4579 9.64807 83.8995 25.876 83.8995 25.876H69.7343L64.1427 19.9615M5.99068 4.06624H20.1559V19.9615H4.12683V5.91453C4.12683 5.42433 4.3232 4.95421 4.67274 4.60759C5.02228 4.26097 5.49636 4.06624 5.99068 4.06624ZM14.0052 34.9123C15.4101 34.9123 16.7834 35.3254 17.9515 36.0994C19.1196 36.8734 20.03 37.9735 20.5677 39.2606C21.1053 40.5477 21.2459 41.964 20.9719 43.3304C20.6978 44.6967 20.0213 45.9518 19.0279 46.9369C18.0345 47.922 16.7689 48.5929 15.391 48.8646C14.0131 49.1364 12.5849 48.9969 11.287 48.4638C9.98905 47.9307 8.8797 47.0279 8.0992 45.8695C7.3187 44.7112 6.9021 43.3493 6.9021 41.9562C6.9021 40.088 7.65047 38.2964 8.98256 36.9754C10.3147 35.6544 12.1214 34.9123 14.0052 34.9123ZM69.9975 34.9123C71.4023 34.9123 72.7756 35.3254 73.9437 36.0994C75.1119 36.8734 76.0223 37.9735 76.5599 39.2606C77.0975 40.5477 77.2382 41.964 76.9641 43.3304C76.69 44.6967 76.0135 45.9518 75.0201 46.9369C74.0267 47.922 72.7611 48.5929 71.3832 48.8646C70.0053 49.1364 68.5771 48.9969 67.2792 48.4638C65.9813 47.9307 64.8719 47.0279 64.0914 45.8695C63.3109 44.7112 62.8943 43.3493 62.8943 41.9562C62.8943 40.088 63.6427 38.2964 64.9748 36.9754C66.3069 35.6544 68.1136 34.9123 69.9975 34.9123Z" fill="#008236"/>
@@ -730,27 +730,28 @@
 
                                 <!-- Price -->
                                 <div
-                                    class="flex min-h-[78px] w-full flex-col rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-2"
+                                    class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-2"
                                 >
                                     <div class="flex flex-1 items-center justify-between gap-2">
 
                                         <!-- Price -->
                                         <div class="min-w-0">
                                             <div
-                                                class="text-[8px] font-bold uppercase tracking-wide text-gray-400"
+                                                class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
                                             >
                                                 Total Package Price
                                             </div>
+                                            
 
                                             <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
                                                 <span
-                                                    class="text-base font-extrabold leading-none text-skyblue"
+                                                    class="text-lg font-extrabold leading-none text-skyblue"
                                                 >
                                                     ${{ Number(pkg.total_amount_usd || 0).toLocaleString() }}
                                                 </span>
 
                                                 <span
-                                                    class="text-[9px] font-medium text-gray-500"
+                                                    class="text-[10px] font-medium text-gray-500"
                                                 >
                                                     ≈ ₱{{ Number(pkg.total_amount || 0).toLocaleString() }} PHP
                                                 </span>
@@ -774,7 +775,7 @@
                                     </div>
 
                                     <div
-                                        class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
+                                        class="mt-1.5 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                     >
                                         Package price for {{ pkg.number_of_pax }}
                                         {{ pkg.number_of_pax === 1 ? 'guest' : 'guests' }}
@@ -961,7 +962,7 @@
 
                             <!-- Social Stats -->
                             <div
-                                class="absolute top-2 right-2 flex items-center gap-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-medium text-slate-700 shadow"
+                                class="absolute top-2 right-2 flex items-center gap-2 rounded-full bg-white/95 px-2 py-1 text-[10px] font-medium text-slate-700 shadow"
                             >
                                 <span
                                     class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
