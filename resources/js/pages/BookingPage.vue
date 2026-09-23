@@ -280,10 +280,16 @@
                                                 </span>
                                             </div>
                                             <div v-else>
-                                                <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
+                                                <span class="ml-auto font-bold text-gray-600 md:text-sm">
+                                                    ₱ {{ ((tier.price ?? 0) * (tier.pax ?? 0)).toLocaleString() }}
+                                                    <span class="text- font-medium text-gray-500 md:text-sm">
+                                                        Total Package
+                                                    </span>
+                                                </span>
+                                                <!-- <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
                                                     ₱ {{ tier.price?.toLocaleString() }}
                                                     <span class="text-[10px] text-gray-500 md:text-sm">per person</span>
-                                                </span>
+                                                </span> -->
                                             </div>
                                         </label>
                                         <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
@@ -1408,7 +1414,7 @@ const pricingTiers = ref<any[]>([]);
 const selectedTier = ref<number>(1);
 const quantity = ref<number>(1);
 const guestCounts = ref({
-    adult: Number(getQueryParam('adult')) || 0,
+    adult: Number(getQueryParam('adult')) || 1,
     child: Number(getQueryParam('child')) || 0,
     senior: Number(getQueryParam('senior')) || 0,
 });
@@ -1484,11 +1490,12 @@ const accommodationStayNights = computed(() => {
 const currency = computed(() => (isWinterPackage.value ? 'USD' : 'PHP'));
 
 const basePrice = computed(() => {
+    const guests = Math.max(1, totalGuests.value);
+    const nights = accommodationStayNights.value;
     if (isAccommodation) {
         const perPax = isWinterPackage.value ? Number(packageData.value?.amount_per_pax_usd || 0) : Number(packageData.value?.amount_per_pax || 0);
         const pkgTotal = isWinterPackage.value ? Number(packageData.value?.total_amount_usd || 0) : Number(packageData.value?.total_amount || 0);
-        const guests = Math.max(1, totalGuests.value);
-        const nights = accommodationStayNights.value;
+        
 
         if (perPax > 0) return pkgTotal;
         return pkgTotal > 0 ? pkgTotal  : 0;
@@ -1502,7 +1509,7 @@ const basePrice = computed(() => {
         // }
     }
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
-    return tier ? tier.price * quantity.value : 0;
+    return tier ? tier.price  * tier.pax : 0;
 });
 
 // const shuttlePrice = computed(() => (shuttleService.value ? 800 * totalGuests.value : 0));

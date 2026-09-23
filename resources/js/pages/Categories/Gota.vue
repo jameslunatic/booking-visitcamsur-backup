@@ -179,8 +179,24 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                             </div>
 
                                             <div class="mb-8 flex items-baseline gap-2">
-                                                <span class="text-3xl font-black text-blue-900">₱ {{ item.total_amount?.toLocaleString() }}</span>
-                                                <span class="text-sm text-gray-400">/Per Night</span>
+                                                <div class="flex flex-col justify-center gap-1">
+                                                    <div class="flex items-center gap-1 text-3xl font-bold">
+                                                        <span
+                                                        class=" font-extrabold leading-none text-skyblue"
+                                                        >
+                                                        ${{ Number(item.total_amount_usd|| 0).toLocaleString() }}
+                                                        </span>
+
+                                                        <span
+                                                            class="font-medium text-2xl text-gray-500"
+                                                        >
+                                                            ≈ ₱{{ Number(item.total_amount|| 0).toLocaleString() }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex items-center gap-1 text-3xl font-bold">
+                                                        <span class="text-lg font-normal text-gray-600">Per Night</span>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
 
@@ -194,7 +210,13 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 
                                     <div class="flex h-[300px] flex-col items-end md:h-auto md:w-full">
                                         <div class="h-full w-full">
-                                            <img :src="item.featured_image.url" class="h-[600px] w-full object-cover" />
+                                            <!-- <img :src="item.featured_image.url" class="h-150 w-full rounded-r-3xl object-cover" /> -->
+
+                                            <img
+                                                :src="item.featured_image.url"
+                                                class="h-full w-full rounded-r-3xl object-cover"
+                                                loading="lazy"
+                                            />
                                         </div>
                                     </div>
                                 </div>

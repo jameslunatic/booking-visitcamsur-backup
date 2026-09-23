@@ -395,8 +395,20 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.total_amount }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
+                                                                <span
+                                                                class=" font-extrabold leading-none text-skyblue"
+                                                                >
+                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                </span>
+
+                                                                <span
+                                                                    class="font-medium text-2xl text-gray-500"
+                                                                >
+                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                </span>
+                                                            </div>
+                                                            <div class="flex items-center gap-1 text-3xl font-bold">
+                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -700,8 +712,20 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.total_amount }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
+                                                                <span
+                                                                class=" font-extrabold leading-none text-skyblue"
+                                                                >
+                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                </span>
+
+                                                                <span
+                                                                    class="font-medium text-2xl text-gray-500"
+                                                                >
+                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                </span>
+                                                            </div>
+                                                            <div class="flex items-center gap-1 text-3xl font-bold">
+                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -1005,35 +1029,22 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.total_amount }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
+                                                                <span
+                                                                class=" font-extrabold leading-none text-skyblue"
+                                                                >
+                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                </span>
+
+                                                                <span
+                                                                    class="font-medium text-2xl text-gray-500"
+                                                                >
+                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                </span>
                                                             </div>
-                                                            <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
-                                                                <div class="flex rounded-full">
-                                                                    <button
-                                                                        @click="selected = '3'"
-                                                                        class="rounded-l-full px-3 transition"
-                                                                        :class="
-                                                                            selected === '3'
-                                                                                ? 'bg-[#1E88E5] text-white'
-                                                                                : 'bg-white text-[#1E88E5] hover:bg-sky-200'
-                                                                        "
-                                                                    >
-                                                                        3 days
-                                                                    </button>
-                                                                    <button
-                                                                        @click="selected = '1'"
-                                                                        class="rounded-r-full px-3 transition"
-                                                                        :class="
-                                                                            selected === '1'
-                                                                                ? 'bg-[#1E88E5] text-white'
-                                                                                : 'bg-white text-[#1E88E5] hover:bg-sky-200'
-                                                                        "
-                                                                    >
-                                                                        1 night
-                                                                    </button>
-                                                                </div>
-                                                            </div> -->
+                                                            <div class="flex items-center gap-1 text-3xl font-bold">
+                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
+                                                            </div>
+                                                        
                                                         </div>
                                                     </div>
 
@@ -1310,35 +1321,21 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.total_amount }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
+                                                                <span
+                                                                class=" font-extrabold leading-none text-skyblue"
+                                                                >
+                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                </span>
+
+                                                                <span
+                                                                    class="font-medium text-2xl text-gray-500"
+                                                                >
+                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                </span>
                                                             </div>
-                                                            <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
-                                                                <div class="flex rounded-full">
-                                                                    <button
-                                                                        @click="selected = '3'"
-                                                                        class="rounded-l-full px-3 transition"
-                                                                        :class="
-                                                                            selected === '3'
-                                                                                ? 'bg-[#1E88E5] text-white'
-                                                                                : 'bg-white text-[#1E88E5] hover:bg-sky-200'
-                                                                        "
-                                                                    >
-                                                                        3 days
-                                                                    </button>
-                                                                    <button
-                                                                        @click="selected = '1'"
-                                                                        class="rounded-r-full px-3 transition"
-                                                                        :class="
-                                                                            selected === '1'
-                                                                                ? 'bg-[#1E88E5] text-white'
-                                                                                : 'bg-white text-[#1E88E5] hover:bg-sky-200'
-                                                                        "
-                                                                    >
-                                                                        1 night
-                                                                    </button>
-                                                                </div>
-                                                            </div> -->
+                                                            <div class="flex items-center gap-1 text-3xl font-bold">
+                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
+                                                            </div>
                                                         </div>
                                                     </div>
 
