@@ -395,8 +395,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.amount_per_pax }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/per person</span>
+                                                                <span>₱ {{ value.total_amount }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -700,8 +700,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.amount_per_pax }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/per person</span>
+                                                                <span>₱ {{ value.total_amount }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -1005,8 +1005,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.amount_per_pax }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/per person</span>
+                                                                <span>₱ {{ value.total_amount }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -1310,8 +1310,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span>₱ {{ value.amount_per_pax }}</span>
-                                                                <span class="text-lg font-normal text-gray-600">/per person</span>
+                                                                <span>₱ {{ value.total_amount }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">/Total Package Price</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">

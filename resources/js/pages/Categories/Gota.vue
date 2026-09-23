@@ -179,8 +179,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                             </div>
 
                                             <div class="mb-8 flex items-baseline gap-2">
-                                                <span class="text-3xl font-black text-blue-900">₱ {{ item.amount_per_pax?.toLocaleString() }}</span>
-                                                <span class="text-sm text-gray-400">/ Night</span>
+                                                <span class="text-3xl font-black text-blue-900">₱ {{ item.total_amount?.toLocaleString() }}</span>
+                                                <span class="text-sm text-gray-400">/Per Night</span>
                                             </div>
                                         </div>
 
