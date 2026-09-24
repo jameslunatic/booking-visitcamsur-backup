@@ -1559,6 +1559,16 @@ const guestError = computed(() => {
     return '';
 });
 
+// const guestError = computed(() => {
+//     const maxGuests = isAccommodation ? packageData.value?.number_of_pax || selectedTier.value : selectedTier.value;
+//     if (totalGuests.value > maxGuests) return `No more than ${maxGuests} guests allowed for this package.`;
+//     // if (!isAccommodation && totalGuests.value < selectedTier.value) return `Please select ${selectedTier.value} guests for this package.`;
+//     if (totalGuests.value < 1) {
+//         return 'Please select at least 1 guest.';
+//     }
+//     return '';
+// });
+
 const tomorrowDate = computed(() => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -1622,6 +1632,8 @@ function decrement(type: 'adult' | 'child' | 'senior') {
     }
 }
 
+
+
 const ageSelectionDisplay = computed(() => {
     const groupText = selectedTier.value === 1 ? 'Solo' : selectedTier.value ? `Group of ${selectedTier.value}` : 'None';
     const maxGuests = isAccommodation ? totalGuests : selectedTier.value;
@@ -1643,24 +1655,26 @@ async function checkAvailability() {
         availability.value = { available: true };
         return;
     }
-    if (!bookingForm.value.bookDate || !totalGuests.value) return;
+
+    if (!bookingForm.value.bookDate || !selectedTier.value) return;
 
     try {
         const url = new URL(`${API_BASE}/tour-packages/${props.id}/availability/check`);
+
         url.searchParams.set('date', bookingForm.value.bookDate);
-        url.searchParams.set('number_of_people', totalGuests.value.toString());
+        url.searchParams.set('number_of_people', selectedTier.value.toString());
 
         const res = await fetch(url.toString(), {
             headers: {
                 Accept: 'application/json',
             },
         });
+
         if (!res.ok) throw new Error('Failed to fetch availability');
+
         const data = await res.json();
-        // console.log('Full API response:', data);
-        // Handle both direct response and nested data structure
+
         availability.value = data.data || data;
-        // console.log('Set availability.value to:', availability.value);
     } catch {
         availability.value = null;
     }
