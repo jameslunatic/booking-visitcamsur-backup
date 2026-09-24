@@ -318,7 +318,15 @@
                                         <div v-else class="mb-3 text-sm text-gray-600">
                                             {{ ageSelectionDisplay }}
                                         </div>
-                                        <div class="flex flex-col gap-4 rounded-xl border border-blue-100 bg-white p-4 shadow-lg">
+                                        <div
+                                            id="guest-count-section"
+                                            :class="[
+                                                'flex flex-col gap-4 rounded-xl border bg-white p-4 shadow-lg',
+                                                guestCountError
+                                                    ? 'border-red-400'
+                                                    : 'border-blue-100',
+                                            ]"
+                                        >
                                             <div class="flex items-center justify-between">
                                                 <div>
                                                     <span class="text-base font-bold text-black md:text-lg">Adult</span>
@@ -401,7 +409,13 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                        </div>
+                                            <div
+                                                v-if="guestCountError"
+                                                class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600"
+                                            >
+                                                {{ guestCountError }}
+                                            </div>
+                                        </div>  
                                     </div>
                                 </div>
                                 <!-- Availability Status -->
@@ -587,27 +601,65 @@
                             <!-- Guest Names & Ages -->
                             <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
                                 <div v-if="isAccommodation && packageData?.has_shuttle_service !== 0" class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                                    
-                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
-                                        <div class="space-y-6">
-                                            <div class="">
-                                                <div class="grid grid-cols-1 gap-4">
-                                                    <div v-for="n in Math.max(totalGuests - 1, 0)" :key="'traveler-' + n" class="flex items-center gap-2">
+                                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                                    <div class="space-y-6">
+                                        <div class="">
+                                                <div
+                                                    v-for="n in Math.max(totalGuests, 0)"
+                                                    :key="'traveler-' + n"
+                                                    class="flex items-start gap-2"
+                                                >
+                                                    <div class="flex-1">
                                                         <input
                                                             type="text"
-                                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                                            :placeholder="`Traveler ${n} Name`"
+                                                            :class="[
+                                                                'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
+                                                                travelerErrors[n - 1]?.name
+                                                                    ? 'border-red-500 focus:border-red-500'
+                                                                    : 'border-gray-300 focus:border-primary',
+                                                            ]"
+                                                            :placeholder="n === 1 ? 'Group Contact Person' : `Traveler ${n} Name`"
                                                             :value="ensureTraveler(n - 1).name"
-                                                            @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
+                                                            :readonly="n === 1"
+                                                            @input="
+                                                                n > 1 &&
+                                                                (ensureTraveler(n - 1).name =
+                                                                    ($event.target as HTMLInputElement).value)
+                                                            "
                                                         />
+
+                                                        <p
+                                                            v-if="travelerErrors[n - 1]?.name"
+                                                            class="mt-1 text-xs text-red-600"
+                                                        >
+                                                            {{ travelerErrors[n - 1].name }}
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="w-24">
                                                         <input
                                                             type="number"
-                                                            min="0"
-                                                            class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                            min="1"
+                                                            :class="[
+                                                                'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
+                                                                travelerErrors[n - 1]?.age
+                                                                    ? 'border-red-500 focus:border-red-500'
+                                                                    : 'border-gray-300 focus:border-primary',
+                                                            ]"
                                                             placeholder="Age"
-                                                            :value="ensureTraveler(n - 1).age"
-                                                            @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
+                                                            :value="ensureTraveler(n - 1).age ?? ''"
+                                                            @input="
+                                                                ensureTraveler(n - 1).age =
+                                                                    parseInt(($event.target as HTMLInputElement).value) || null
+                                                            "
                                                         />
+
+                                                        <p
+                                                            v-if="travelerErrors[n - 1]?.age"
+                                                            class="mt-1 text-xs text-red-600"
+                                                        >
+                                                            {{ travelerErrors[n - 1].age }}
+                                                        </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -645,22 +697,63 @@
                                     <div class="space-y-6">
                                         <div class="">
                                             <div class="grid grid-cols-1 gap-4">
-                                                <div v-for="n in Math.max(totalGuests - 1, 0)" :key="'traveler-' + n" class="flex items-center gap-2">
-                                                    <input
-                                                        type="text"
-                                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                                        :placeholder="`Traveler ${n} Name`"
-                                                        :value="ensureTraveler(n - 1).name"
-                                                        @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
-                                                    />
-                                                    <input
-                                                        type="number"
-                                                        min="0"
-                                                        class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                                        placeholder="Age"
-                                                        :value="ensureTraveler(n - 1).age"
-                                                        @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
-                                                    />
+                                                <div
+                                                    v-for="n in Math.max(totalGuests, 0)"
+                                                    :key="'traveler-' + n"
+                                                    class="flex items-start gap-2"
+                                                >
+                                                    <div class="flex-1">
+                                                        <input
+                                                            type="text"
+                                                            :class="[
+                                                                'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
+                                                                travelerErrors[n - 1]?.name
+                                                                    ? 'border-red-500 focus:border-red-500'
+                                                                    : 'border-gray-300 focus:border-primary',
+                                                            ]"
+                                                            :placeholder="n === 1 ? 'Group Contact Person' : `Traveler ${n} Name`"
+                                                            :value="ensureTraveler(n - 1).name"
+                                                            :readonly="n === 1"
+                                                            @input="
+                                                                n > 1 &&
+                                                                (ensureTraveler(n - 1).name =
+                                                                    ($event.target as HTMLInputElement).value)
+                                                            "
+                                                        />
+
+                                                        <p
+                                                            v-if="travelerErrors[n - 1]?.name"
+                                                            class="mt-1 text-xs text-red-600"
+                                                        >
+                                                            {{ travelerErrors[n - 1].name }}
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="w-24">
+                                                        <input
+                                                            type="number"
+                                                            min="1"
+                                                            :class="[
+                                                                'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
+                                                                travelerErrors[n - 1]?.age
+                                                                    ? 'border-red-500 focus:border-red-500'
+                                                                    : 'border-gray-300 focus:border-primary',
+                                                            ]"
+                                                            placeholder="Age"
+                                                            :value="ensureTraveler(n - 1).age ?? ''"
+                                                            @input="
+                                                                ensureTraveler(n - 1).age =
+                                                                    parseInt(($event.target as HTMLInputElement).value) || null
+                                                            "
+                                                        />
+
+                                                        <p
+                                                            v-if="travelerErrors[n - 1]?.age"
+                                                            class="mt-1 text-xs text-red-600"
+                                                        >
+                                                            {{ travelerErrors[n - 1].age }}
+                                                        </p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1232,6 +1325,26 @@ const guestMaxInputLength = computed(() => {
     return areaCodeMap[code] || 15;
 });
 
+
+const guestCountError = computed(() => {
+    if (isAccommodation) {
+        return '';
+    }
+
+    const minPeople = packageData.value?.min_people ?? 1;
+    const maxPeople = packageData.value?.max_people ?? Infinity;
+
+    if (totalGuests.value < minPeople) {
+        return `This package requires at least ${minPeople} guest${minPeople > 1 ? 's' : ''}.`;
+    }
+
+    if (totalGuests.value > maxPeople) {
+        return `This package allows a maximum of ${maxPeople} guest${maxPeople > 1 ? 's' : ''}.`;
+    }
+
+    return '';
+});
+
 const countryCodeSearch = ref('');
 const guestCountryCodeSearch = ref('');
 // --- Props ---
@@ -1348,6 +1461,11 @@ const contactErrors = ref({
     email: '',
     mobile_no: '',
 });
+
+// --- guest validation state ---
+const travelerErrors = ref<
+    { name: string; age: string }[]
+>([]);
 
 // --- Refs for Inputs ---
 const firstNameInput = ref<HTMLInputElement | null>(null);
@@ -1518,15 +1636,23 @@ const availabilityDotClass = computed(() => {
 
 const totalGuests = computed(() => guestCounts.value.adult + guestCounts.value.child + guestCounts.value.senior);
 
-watch(totalGuests, (newCount) => {
-    while (travelers.value.length < newCount) {
-        travelers.value.push({ name: '', age: null });
-    }
+watch(
+    [totalGuests, contactPersonFullName],
+    ([newCount, newContactName]) => {
+        while (travelers.value.length < newCount) {
+            travelers.value.push({ name: '', age: null });
+        }
 
-    if (travelers.value.length > newCount) {
-        travelers.value.splice(newCount);
-    }
-});
+        if (travelers.value.length > newCount) {
+            travelers.value.splice(newCount);
+        }
+
+        if (travelers.value.length > 0) {
+            travelers.value[0].name = newContactName;
+        }
+    },
+    { immediate: true },
+);
 
 // Ensure traveler exists at index, used by template input bindings to avoid undefined access
 function ensureTraveler(index: number) {
@@ -1539,6 +1665,23 @@ function ensureTraveler(index: number) {
         }
     }
     return travelers.value[index];
+}
+//travelers array should have the same number of entries as totalGuests
+function syncTravelersWithGuests() {
+    const count = Math.max(1, totalGuests.value);
+
+    while (travelers.value.length < count) {
+        travelers.value.push({
+            name: '',
+            age: null,
+        });
+    }
+
+    if (travelers.value.length > count) {
+        travelers.value.splice(count);
+    }
+
+    travelers.value[0].name = contactPersonFullName.value;
 }
 
 const travelerCount = computed(() => (isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value));
@@ -1968,6 +2111,16 @@ async function proceedToPayment() {
         alert('Please select an available date before proceeding.');
         return;
     }
+    if (!isAccommodation && guestCountError.value) {
+        await nextTick();
+
+        document.getElementById('guest-count-section')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center',
+        });
+
+        return;
+    }
 
     // Reset errors
     contactErrors.value = {
@@ -1976,7 +2129,7 @@ async function proceedToPayment() {
         email: '',
         mobile_no: '',
     };
-
+contactErrors 
     const contact = bookingForm.value.contactPerson;
     let hasError = false;
     let firstErrorField = '';
@@ -2007,12 +2160,55 @@ async function proceedToPayment() {
         hasError = true;
     }
 
-    if (hasError) {
+    // Validate guest names and ages
+    travelerErrors.value = [];
+
+    for (let i = 0; i < totalGuests.value; i++) {
+        const traveler = travelers.value[i];
+
+        const errors = {
+            name: '',
+            age: '',
+        };
+
+        if (!traveler?.name?.trim()) {
+            errors.name = i === 0
+                ? 'Group contact person name is required.'
+                : 'Traveler name is required.';
+        }
+
+        if (
+            traveler?.age === null ||
+            traveler?.age === undefined ||
+            traveler.age < 1
+        ) {
+            errors.age = 'Please enter a valid age.';
+        }
+
+        travelerErrors.value.push(errors);
+
+        if (errors.name || errors.age) {
+            hasError = true;
+
+            if (!firstErrorField) {
+                firstErrorField = `traveler-${i}`;
+            }
+        }
+    }
+
+   if (hasError) {
         await nextTick();
+
+        // Your existing contact-field scrolling can remain here.
         if (firstErrorField && eval(firstErrorField)?.value) {
-            eval(firstErrorField).value.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            eval(firstErrorField).value.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            });
+
             eval(firstErrorField).value.focus();
         }
+
         return;
     }
 

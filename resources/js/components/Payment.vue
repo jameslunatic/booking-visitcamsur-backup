@@ -186,6 +186,41 @@ const paymentLogo = computed(() => {
     }
 });
 
+function getApiErrorMessage(errorData: any, status?: number): string {
+    if (!errorData) {
+        return 'Something went wrong. Please try again.';
+    }
+
+    if (errorData.errors && typeof errorData.errors === 'object') {
+        const errors = Object.entries(errorData.errors)
+            .flatMap(([field, messages]) => {
+                const fieldName = field
+                    .replace(/_/g, ' ')
+                    .replace(/\b\w/g, char => char.toUpperCase());
+
+                const messageList = Array.isArray(messages)
+                    ? messages
+                    : [messages];
+
+                return messageList.map(message =>
+                    `${fieldName}: ${message}`
+                );
+            });
+
+        if (errors.length) {
+            return errors.join('\n');
+        }
+    }
+
+    if (errorData.message) {
+        return errorData.message;
+    }
+
+    return status
+        ? `Request failed with status ${status}. Please try again.`
+        : 'Something went wrong. Please try again.';
+}
+
 async function confirmPayment() {
     const requestId = crypto.randomUUID();
 
@@ -258,9 +293,13 @@ async function confirmPayment() {
             );
 
             if (!bookingResponse.ok) {
-                const errorData = await bookingResponse.json();
-                console.error('API Validation Errors: ', errorData.errors || errorData);
-                throw new Error(errorData.message || `Booking creation failed with status: ${bookingResponse.status}`);
+                const errorData = await bookingResponse.json().catch(() => null);
+
+                console.error('API Validation Errors:', errorData);
+
+                throw new Error(
+                    getApiErrorMessage(errorData, bookingResponse.status)
+                );
             }
 
             const bookingData = await bookingResponse.json();
@@ -401,14 +440,7 @@ async function confirmPayment() {
                 ? err.message
                 : 'Payment confirmation failed. Please check your connection and try again.';
 
-        // Show specific error messages
-        if (errorMessage.includes('No booking reference')) {
-            showError('Unable to create booking. Please try again or contact support.');
-        } else if (errorMessage.includes('Booking creation failed')) {
-            showError('Failed to create booking: ' + errorMessage);
-        } else {
-            showError(errorMessage);
-        }
+        showError(errorMessage);
     }
 }
 </script>
