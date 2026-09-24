@@ -584,81 +584,85 @@
                                 </div>
                             </div>
 
-                            <!-- Guest Details -->
-                            <div v-if="!isWakefestPackage" class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                                <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Details</h2>
-                                <div class="space-y-3 md:space-y-4">
-                                    <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
-                                        <input
-                                            type="text"
-                                            v-model="bookingForm.guestDetails.fullName"
-                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="Enter your first name"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
-                                        <input
-                                            type="email"
-                                            v-model="bookingForm.guestDetails.email"
-                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="Enter your email address"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
-                                        <div class="flex">
-                                            <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-6 py-2">
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center">
-                                                        <img
-                                                            :src="`https://flagcdn.com/w20/${guestSelectCountryCode.code.toLowerCase()}.png`"
-                                                            alt="Philippines"
-                                                            class="mr-2 h-2 w-4 md:h-4 md:w-6"
-                                                            @error="onImageError"
+                            <!-- Guest Names & Ages -->
+                            <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
+                                <div v-if="isAccommodation && packageData?.has_shuttle_service !== 0" class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                                    
+                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                                        <div class="space-y-6">
+                                            <div class="">
+                                                <div class="grid grid-cols-1 gap-4">
+                                                    <div v-for="n in Math.max(totalGuests - 1, 0)" :key="'traveler-' + n" class="flex items-center gap-2">
+                                                        <input
+                                                            type="text"
+                                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                            :placeholder="`Traveler ${n} Name`"
+                                                            :value="ensureTraveler(n - 1).name"
+                                                            @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
                                                         />
-                                                        <span class="md:text -sm text-xs text-gray-700">+{{ guestSelectCountryCode.dial }}</span>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent class="w-40">
-                                                        <div class="sticky top-0 z-10 bg-white">
-                                                            <input
-                                                                type="text"
-                                                                v-model="guestCountryCodeSearch"
-                                                                placeholder="Search Country"
-                                                                class="h-full w-full rounded border border-gray-300 px-2 py-1 text-sm focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                                            />
-                                                        </div>
-                                                        <div>
-                                                            <DropdownMenuItem
-                                                                v-for="area in guestFilteredCountryCodes"
-                                                                :key="area.code"
-                                                                class="cursor-pointer hover:bg-gray-50"
-                                                                @click="guestSelectCountry(area)"
-                                                            >
-                                                                <div class="my-2 flex items-center gap-3">
-                                                                    <img
-                                                                        :src="`https://flagcdn.com/w20/${area.code.toLowerCase()}.png`"
-                                                                        :alt="area.name"
-                                                                        class="h-3 w-5 md:h-4 md:w-6"
-                                                                        @error="onImageError"
-                                                                    />
-                                                                    <span class="text-xs text-gray-700">+{{ area.dial }}</span>
-                                                                    <span class="truncate text-xs text-gray-700">{{ area.name }}</span>
-                                                                </div>
-                                                            </DropdownMenuItem>
-                                                        </div>
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
+                                                        <input
+                                                            type="number"
+                                                            min="0"
+                                                            class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                            placeholder="Age"
+                                                            :value="ensureTraveler(n - 1).age"
+                                                            @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
+                                                        />
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <input
-                                                type="tel"
-                                                v-model="bookingForm.guestDetails.mobile_no"
-                                                class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                                placeholder="9XXXXXXXXX"
-                                                pattern="9[0-9]{9}"
-                                                :maxlength="guestMaxInputLength"
-                                            />
+                                        </div>
+                                    <!-- Shuttle Service Section -->
+                                    <div
+                                        v-if="packageData?.has_shuttle_service !== false"
+                                        class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6"
+                                    >
+                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service Option</h2>
+                                        <div class="space-y-6">
+                                            <div class="">
+                                                <div class="grid grid-cols-1 gap-4">
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <div>
+                                                            <div>Add Shuttle Service (₱ 800.00 per pax)</div>
+                                                        </div>
+                                                        <label class="inline-flex cursor-pointer items-center">
+                                                            <input type="checkbox" v-model="shuttleService" class="peer sr-only" aria-label="Toggle option" />
+                                                            <div
+                                                                class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-[var(--color-skyblue)] peer-focus:ring-2 peer-focus:ring-[var(--color-skyblue)] after:absolute after:top-1 after:left-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200 after:content-[''] peer-checked:after:translate-x-4.5"
+                                                            ></div>
+                                                        </label>
+                                                    </div>
+                                                    <div v-if="shuttleService" class="mt-2 text-sm text-gray-600">
+                                                        Shuttle service will be added to your booking for ₱ 800 per person.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div v-else class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                                    <div class="space-y-6">
+                                        <div class="">
+                                            <div class="grid grid-cols-1 gap-4">
+                                                <div v-for="n in Math.max(totalGuests - 1, 0)" :key="'traveler-' + n" class="flex items-center gap-2">
+                                                    <input
+                                                        type="text"
+                                                        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                        :placeholder="`Traveler ${n} Name`"
+                                                        :value="ensureTraveler(n - 1).name"
+                                                        @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
+                                                    />
+                                                    <input
+                                                        type="number"
+                                                        min="0"
+                                                        class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
+                                                        placeholder="Age"
+                                                        :value="ensureTraveler(n - 1).age"
+                                                        @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
+                                                    />
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -667,90 +671,7 @@
                     </div>
                 </div>
 
-                <!-- Guest Names & Ages Section -->
-                <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
-                    <div v-if="isAccommodation && packageData?.has_shuttle_service !== 0" class="flex flex-col gap-6 md:flex-row">
-                        <div class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
-                            <div class="space-y-6">
-                                <div class="">
-                                    <div class="grid grid-cols-1 gap-4">
-                                        <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex items-center gap-2">
-                                            <input
-                                                type="text"
-                                                class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                                :placeholder="`Traveler ${n} Name`"
-                                                :value="ensureTraveler(n - 1).name"
-                                                @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
-                                            />
-                                            <input
-                                                type="number"
-                                                min="0"
-                                                class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                                placeholder="Age"
-                                                :value="ensureTraveler(n - 1).age"
-                                                @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Shuttle Service Section -->
-                        <div
-                            v-if="packageData?.has_shuttle_service !== false"
-                            class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6"
-                        >
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service Option</h2>
-                            <div class="space-y-6">
-                                <div class="">
-                                    <div class="grid grid-cols-1 gap-4">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <div>
-                                                <div>Add Shuttle Service (₱ 800.00 per pax)</div>
-                                            </div>
-                                            <label class="inline-flex cursor-pointer items-center">
-                                                <input type="checkbox" v-model="shuttleService" class="peer sr-only" aria-label="Toggle option" />
-                                                <div
-                                                    class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-[var(--color-skyblue)] peer-focus:ring-2 peer-focus:ring-[var(--color-skyblue)] after:absolute after:top-1 after:left-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200 after:content-[''] peer-checked:after:translate-x-4.5"
-                                                ></div>
-                                            </label>
-                                        </div>
-                                        <div v-if="shuttleService" class="mt-2 text-sm text-gray-600">
-                                            Shuttle service will be added to your booking for ₱ 800 per person.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div v-else class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
-                        <div class="space-y-6">
-                            <div class="">
-                                <div class="grid grid-cols-1 gap-4">
-                                    <div v-for="n in travelerCount" :key="'traveler-' + n" class="flex items-center gap-2">
-                                        <input
-                                            type="text"
-                                            class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                            :placeholder="`Traveler ${n} Name`"
-                                            :value="ensureTraveler(n - 1).name"
-                                            @input="(e) => (ensureTraveler(n - 1).name = (e.target as HTMLInputElement).value)"
-                                        />
-                                        <input
-                                            type="number"
-                                            min="0"
-                                            class="block w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
-                                            placeholder="Age"
-                                            :value="ensureTraveler(n - 1).age"
-                                            @input="(e) => (ensureTraveler(n - 1).age = parseInt((e.target as HTMLInputElement).value) || null)"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
 
                 <!-- Shuttle Selectors Row -->
                 <div v-if="shuttleService" class="container mx-auto mb-4 max-w-6xl px-4">
@@ -1623,9 +1544,18 @@ function ensureTraveler(index: number) {
 const travelerCount = computed(() => (isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value));
 
 const guestError = computed(() => {
-    const maxGuests = isAccommodation ? packageData.value?.number_of_pax || selectedTier.value : selectedTier.value;
-    if (totalGuests.value > maxGuests) return `No more than ${maxGuests} guests allowed for this package.`;
-    if (!isAccommodation && totalGuests.value < selectedTier.value) return `Please select ${selectedTier.value} guests for this package.`;
+    const maxGuests = isAccommodation
+        ? packageData.value?.number_of_pax || selectedTier.value
+        : selectedTier.value;
+
+    if (totalGuests.value > maxGuests) {
+        return `No more than ${maxGuests} guests allowed for this package.`;
+    }
+
+    if (totalGuests.value < 1) {
+        return 'Please select at least 1 guest.';
+    }
+
     return '';
 });
 
