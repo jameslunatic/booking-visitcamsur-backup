@@ -220,10 +220,10 @@
                                 </button>
                             </div>
                         </div>
-
                         <!-- Inclusions -->
                         <div class="my-6 md:my-8">
                             <div v-if="pkg && pkg.inclusions">
+                                
                                 <div class="mb-3 flex items-center gap-2 md:mb-4">
                                     <!-- Plus Icon with Box Background -->
                                     <div class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]">

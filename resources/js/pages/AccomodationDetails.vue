@@ -214,14 +214,111 @@
                 <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
                 <div>
                     <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
-                    <p class="mb-1 text-slate-500">{{ pkg.description }}</p>
                 </div>
+                <div class="mb-6 rounded-lg bg-blue-50 p-3 text-slate-700 md:rounded-xl md:p-4">
+                    <div class="text-sm md:text-base">
+                        <span >
+                            {{ pkg.description }}
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Inclusions -->
+                <div class="my-6 md:my-8">
+                    <div v-if="pkg && pkg.inclusion && pkg.inclusion.length">
+                        <div class="mb-3 flex items-center gap-2 md:mb-4">
+                            <!-- Plus Icon with Box Background -->
+                            <div
+                                class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="h-4 w-4 text-white"
+                                >
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
 
-                <!-- Default Title and Description -->
-                <!-- <div v-else>
-                    <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.description }}</h1>
-                    <p class="mb-1 text-slate-500">{{ pkg.title }}</p>
-                </div> -->
+                            <span class="text-base font-semibold text-slate-900 md:text-lg">
+                                Inclusions
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
+                            <div
+                                v-for="inc in pkg.inclusion"
+                                :key="inc.title"
+                                class="flex items-center gap-3 rounded-lg border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 transition-colors hover:border-blue-200"
+                            >
+                                <div class="flex-shrink-0">
+                                    <div
+                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-skyblue)]"
+                                    >
+                                        <svg
+                                            class="h-4 w-4 text-white"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M5 13l4 4L19 7"
+                                            />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span class="text-sm font-medium text-slate-800 md:text-base">
+                                        {{ inc.title }}
+                                    </span>
+
+                                    <p
+                                        v-if="inc.description"
+                                        class="mt-0.5 text-xs text-slate-500 md:text-sm"
+                                    >
+                                        {{ inc.description }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        v-else
+                        class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8"
+                    >
+                        <div class="mb-3">
+                            <svg
+                                class="h-12 w-12 text-slate-400"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                            </svg>
+                        </div>
+
+                        <h3 class="mb-1 text-sm font-medium text-slate-600">
+                            No Inclusions Listed
+                        </h3>
+
+                        <p class="max-w-xs text-center text-xs text-slate-500">
+                            Package inclusions and details will be provided upon booking confirmation.
+                        </p>
+                    </div>
+                </div>
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 mt-3 text-slate-500" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
