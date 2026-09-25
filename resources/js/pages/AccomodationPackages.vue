@@ -166,6 +166,48 @@ const filterPackages = computed(() => {
     return list;
 });
 
+const groupedPackages = computed(() => {
+    const groups = new Map<string, any>();
+
+    filterPackages.value.forEach((item) => {
+        const groupName = item.package_group?.trim();
+
+        // Packages without a group remain individually displayed.
+        if (!groupName) {
+            groups.set(`package-${item.id}`, {
+                ...item,
+                lowestPricePackage: item,
+            });
+            return;
+        }
+
+        if (!groups.has(groupName)) {
+            groups.set(groupName, {
+                ...item,
+                lowestPricePackage: item,
+            });
+            return;
+        }
+
+        const group = groups.get(groupName);
+
+        const currentPrice = Number(
+            item.total_amount ?? Number.MAX_SAFE_INTEGER,
+        );
+
+        const lowestPrice = Number(
+            group.lowestPricePackage?.total_amount ??
+                Number.MAX_SAFE_INTEGER,
+        );
+
+        if (currentPrice < lowestPrice) {
+            group.lowestPricePackage = item;
+        }
+    });
+
+    return Array.from(groups.values());
+});
+
 const allTags = computed(() => {
     const map = new Map();
 
@@ -255,6 +297,16 @@ function bookNow(accommodation: any) {
     if (!accommodation) return;
     // Navigate to booking page
     router.visit(`/packages/${accommodation.id}/book?type=accommodation`);
+}
+function viewPackage(accommodation: any) {
+    if (!accommodation) return;
+
+    router.visit(
+        route(
+            'accommodations.show',
+            accommodation.lowestPricePackage?.id ?? accommodation.id,
+        ),
+    );
 }
 </script>
 <template>
@@ -386,9 +438,18 @@ function bookNow(accommodation: any) {
                     </div>
                 </div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-
-                <Link
+                
+                <!-- Accommodation Packages displayed -->
+                <!-- <Link
                     v-for="item in filterPackages"
+                    :key="item.id"
+                    :href="route('accommodations.show', item.id)"
+                    class="w-full flex-shrink-0"
+                > -->
+                
+                 <!-- Package_Group displayed -->
+                <Link
+                    v-for="item in groupedPackages"
                     :key="item.id"
                     :href="route('accommodations.show', item.id)"
                     class="w-full flex-shrink-0"
@@ -437,24 +498,22 @@ function bookNow(accommodation: any) {
                                 :href="route('accommodations.show', item.id)"
                                 class="min-w-0 hover:underline "
                             >
-                                <div
-                                    class="mb-1 line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-5 md:text-sm md:leading-5"
-                                >
-                                    <div v-if="item.slug !== 'N/A'">
+                                <div class="mb-1 line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-5 md:text-sm md:leading-5">
+                                        {{ item.package_group || item.title }}
+                                    <!-- Old Packages dispalyed -->
+                                    <!-- <div v-if="item.slug !== 'N/A'">
                                         {{ item.slug }}
                                     </div>
                                     <div v-else>
                                         {{ item.title }}
-                                    </div>
+                                    </div> -->
                                 </div>
                             </Link>
 
                             <!-- Description -->
-                            <div
-                                class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600"
-                            >
+                            <div class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600">
                                 <span class="line-clamp-2">
-                                    {{ item.description }}
+                                    {{ item.description_2 || item.description }}
                                 </span>
                             </div>
 
@@ -583,69 +642,25 @@ function bookNow(accommodation: any) {
                                     "
                                     class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5"
                                 >
-                                    <div
-                                        class="flex flex-1 items-center justify-between gap-2"
-                                    >
-                                        <!-- Price -->
                                         <div class="min-w-0">
-                                            <div
-                                                class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
-                                            >
-                                                Total Package Price
+                                            <div class="text-[9px] font-bold uppercase tracking-wide text-gray-400">
+                                                Total Package Price starts at
                                             </div>
 
-                                            <div
-                                                class="mt-0.5 flex flex-wrap items-baseline gap-x-1"
-                                            >
-                                                <span
-                                                    class="text-lg font-extrabold leading-none text-skyblue"
-                                                >
-                                                    ${{
-                                                        Number(
-                                                            item.total_amount_usd || 0,
-                                                        ).toLocaleString()
-                                                    }}
+                                            <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+                                                <span class="text-lg font-extrabold leading-none text-skyblue">
+                                                    ${{ Number(item.lowestPricePackage?.total_amount_usd || 0).toLocaleString() }}
                                                 </span>
 
-                                                <span
-                                                    class="text-[10px] font-medium text-gray-500"
-                                                >
-                                                    ≈ ₱{{
-                                                        Number(
-                                                            item.total_amount || 0,
-                                                        ).toLocaleString()
-                                                    }}
-                                                    PHP
+                                                <span class="text-[10px] font-medium text-gray-500">
+                                                    ≈ ₱{{ Number(item.lowestPricePackage?.total_amount || 0).toLocaleString() }} PHP
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <!-- Guests -->
-                                        <div
-                                            class="shrink-0 rounded-md bg-white px-2 py-1 text-center shadow-sm"
-                                        >
-                                            <div
-                                                class="text-[8px] uppercase tracking-wide text-gray-400"
-                                            >
-                                                Guests
-                                            </div>
-
-                                            <div class="text-xs font-bold text-gray-700">
-                                                {{ item.number_of_pax }}
-                                            </div>
+                                        <div class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400">
+                                            Lowest price among available packages
                                         </div>
-                                    </div>
-
-                                    <div
-                                        class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
-                                    >
-                                        Package price for {{ item.number_of_pax }}
-                                        {{
-                                            item.number_of_pax === 1
-                                                ? 'guest'
-                                                : 'guests'
-                                        }}
-                                    </div>
                                 </div>
 
                                 <!-- Actions -->
@@ -658,7 +673,7 @@ function bookNow(accommodation: any) {
                                     class="mt-2 flex w-full items-center gap-1.5"
                                 >
                                     <!-- Add to Trip -->
-                                    <button
+                                    <!-- <button
                                         @click.stop.prevent="addToTripCart(item)"
                                         :disabled="item._isInCart"
                                         :class="[
@@ -688,14 +703,14 @@ function bookNow(accommodation: any) {
                                                 />
                                             </svg>
                                         </span>
-                                    </button>
+                                    </button> -->
 
                                     <!-- Book Now -->
                                     <button
-                                        @click.stop.prevent="bookNow(item)"
+                                        @click.stop.prevent="viewPackage(item)"
                                         class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                     >
-                                        Book Now
+                                        View Packages
                                     </button>
                                 </div>
                             </div>

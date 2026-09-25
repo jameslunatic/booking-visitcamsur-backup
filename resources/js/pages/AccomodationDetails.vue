@@ -32,6 +32,7 @@
             <!-- <CategoryIcons /> -->
             <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+            
             <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
                 <!-- Title -->
@@ -111,7 +112,7 @@
                         ></iframe>
 
                         <!-- Book Now overlay -->
-                        <div
+                        <!-- <div
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
@@ -125,7 +126,7 @@
                                 </button>
 
                             </div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <!-- NORMAL PHOTO GALLERY -->
@@ -160,7 +161,7 @@
                             </div>
 
                         </div>
-                        <div
+                        <!-- <div
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
@@ -172,7 +173,7 @@
                                     Book Now
                                 </button>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Fallback -->
                         <div
@@ -210,27 +211,120 @@
                     </div>
 
                 </Card>
+                <div
+                    v-if="groupedPackages.length > 1"
+                    class="mt-6 md:mt-8"
+                >
+                    <div class="mb-5 md:mb-6">
+                        <p class="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
+                            Accommodation Collection
+                        </p>
+
+                        <h2 class="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
+                            {{ pkg.package_group }}
+                        </h2>
+
+                        <p class="mt-1.5 text-sm text-slate-500 md:text-base">
+                            Choose the accommodation that best fits your stay.
+                        </p>
+                    </div>
+
+                    <div
+                        v-if="loadingGroupedPackages"
+                        class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-6"
+                    >
+                        <span class="text-sm text-gray-500">
+                            Loading available packages...
+                        </span>
+                    </div>
+
+                    <div
+                        v-else
+                        class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                    >
+                        <button
+                            v-for="packageItem in groupedPackages"
+                            :key="packageItem.id"
+                            type="button"
+                            @click="selectPackage(packageItem)"
+                            class="group min-w-[190px] snap-start rounded-xl border bg-white p-4 text-left transition-all duration-200 md:min-w-0"
+                            :class="
+                                packageItem.id === pkg?.id
+                                    ? 'border-2 border-[#2eb9f2] bg-sky-50/70 shadow-sm'
+                                    : 'border-slate-200 hover:border-sky-200 hover:bg-sky-50/30 hover:shadow-sm'
+                            "
+                        >
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <p class="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-sky-500">
+                                        {{ packageItem.room_type }}
+                                    </p>
+
+                                    <p class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 md:text-base">
+                                        {{ packageItem.title }}
+                                    </p>
+                                </div>
+
+                                <div
+                                    v-if="packageItem.id === pkg?.id"
+                                    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-skyblue)] text-xs text-white"
+                                    aria-label="Selected package"
+                                >
+                                    ✓
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+                                <span class="text-xs text-slate-500">
+                                    Up to {{ packageItem.number_of_pax }} guests
+                                </span> 
+
+                                <span class="text-xs text-slate-500">
+                                    {{ packageItem.duration_text }}
+                                </span>
+                            </div>
+
+                            <div class="mt-4 border-t border-slate-100 pt-3">
+                                <p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                                    Total Package Price
+                                </p>
+
+                                <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+                                    <span class="text-lg font-extrabold leading-none text-skyblue">
+                                        ${{ Number(packageItem.total_amount_usd || 0).toLocaleString() }}
+                                    </span>
+
+                                    <span class="text-lg font-bold text-gray-500">
+                                        ≈ ₱{{ Number(packageItem.total_amount || 0).toLocaleString() }} PHP
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
                 <!-- Seasonal Title & Description -->
                 <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
                 <div>
-                    <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
+                    <p class="pt-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
+                        Accommodation
+                    </p>
+                    <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ pkg.title }}</h1>
                 </div>
-                <div class="mb-6 rounded-lg bg-blue-50 p-3 text-slate-700 md:rounded-xl md:p-4">
-                    <div class="text-sm md:text-base">
-                        <span >
+                <div class="mb-7 rounded-xl border border-sky-100 bg-sky-50/70 p-4 md:mb-8 md:p-5">
+                    <div class="border-l-2 border-sky-400 pl-4">
+                        <p class="text-sm leading-6 text-slate-600 md:text-base">
                             {{ pkg.description }}
-                        </span>
+                        </p>
                     </div>
                 </div>
+                
                 
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="pkg && pkg.inclusion && pkg.inclusion.length">
-                        <div class="mb-3 flex items-center gap-2 md:mb-4">
+                        <div class="mb-4 flex items-center gap-3 md:mb-5">
                             <!-- Plus Icon with Box Background -->
-                            <div
-                                class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]"
-                            >
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-500">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
@@ -243,7 +337,7 @@
                                 </svg>
                             </div>
 
-                            <span class="text-base font-semibold text-slate-900 md:text-lg">
+                            <span class="text-base font-bold text-slate-900 md:text-lg">
                                 Inclusions
                             </span>
                         </div>
@@ -318,7 +412,54 @@
                             Package inclusions and details will be provided upon booking confirmation.
                         </p>
                     </div>
+                    <!-- Package Actions -->
+                    <div
+                        class="mt-8 border-t border-slate-100 pt-6 md:mt-10 md:pt-8"
+                    >
+                        <div class="flex flex-col gap-3 sm:flex-row">
+                            <button
+                                @click="addToTripCart"
+                                :disabled="isInCart"
+                                :class="[
+                                    'flex-1 rounded-lg border py-3 text-sm font-semibold transition-all duration-200',
+                                    isInCart
+                                        ? 'cursor-not-allowed border-green-200 bg-green-50 text-green-700'
+                                        : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:shadow-sm',
+                                ]"
+                            >
+                                <span
+                                    v-if="isInCart"
+                                    class="flex items-center justify-center gap-2"
+                                >
+                                    <svg
+                                        class="h-4 w-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M5 13l4 4L19 7"
+                                        />
+                                    </svg>
+                                    Added to Cart
+                                </span>
+
+                                <span v-else>Add to Trip Cart</span>
+                            </button>
+
+                            <button
+                                @click="bookNow"
+                                class="flex-1 rounded-lg bg-[#2eb9f2] py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-500"
+                            >
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
                 </div>
+                
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 mt-3 text-slate-500" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
@@ -367,34 +508,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="my-6 md:my-8" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
-                    <div class="flex flex-col gap-3 sm:flex-row">
-                        <button
-                            @click="addToTripCart"
-                            :disabled="isInCart"
-                            :class="[
-                                'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
-                                isInCart
-                                    ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-                            ]"
-                        >
-                            <span v-if="isInCart" class="flex items-center justify-center gap-2">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                                Added to Cart
-                            </span>
-                            <span v-else>Add to Trip Cart</span>
-                        </button>
-                        <button
-                            @click="bookNow"
-                            class="flex-1 rounded-lg bg-[#2eb9f2] py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-500"
-                        >
-                            Book Now
-                        </button>
-                    </div>
-                </div>
+                
 
                 <!-- Comment Section -->
                 <div class="my-6 md:my-8">
@@ -553,7 +667,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
@@ -577,6 +691,9 @@ const props = defineProps<{ id: string; fallback?: any; pkg: Package }>();
 const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
+
+const groupedPackages = ref<any[]>([]);
+const loadingGroupedPackages = ref(false);
 
 const SITE_URL = 'https://qa.book.visitcamsur.com';
 
@@ -821,13 +938,31 @@ onMounted(async () => {
     await fetchPackageDetails(true);
 });
 
-onMounted(() => {
+function startImageCarousel() {
+    if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+    }
+
     if (pkg.value?.images?.length > 1) {
-        intervalId = setInterval(() => {
-            currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
+        intervalId = window.setInterval(() => {
+            if (!pkg.value?.images?.length) return;
+
+            currentIndex.value =
+                (currentIndex.value + 1) % pkg.value.images.length;
         }, 3500);
     }
-});
+}
+watch(
+    () => pkg.value?.id,
+    async () => {
+        currentIndex.value = 0;
+        showVirtualTour.value = false;
+        startImageCarousel();
+
+        await fetchComments();
+    },
+);
 
 onBeforeUnmount(() => {
     if (intervalId) {
@@ -848,14 +983,18 @@ async function fetchPackageDetails(updateCache = true) {
 
         const freshPackage = data.data || data;
 
-        console.log('API package:', freshPackage);
-        console.log('API virtual tour:', freshPackage?.virtual_tour_url);
+        // console.log('API package:', freshPackage);
+        // console.log('API virtual tour:', freshPackage?.virtual_tour_url);
 
         // Always update Vue with the latest API data
         pkg.value = freshPackage;
 
-        console.log('Vue package:', pkg.value);
-        console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
+        // console.log('Vue package:', pkg.value);
+        // console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
+
+        //call the package_group 
+        await fetchGroupedPackages();
+        // console.log('Vue package:', pkg.value);
 
         // Save fresh data to cache when requested
         if (updateCache) {
@@ -882,6 +1021,60 @@ async function fetchPackageDetails(updateCache = true) {
         error.value = e.message || 'Error loading package';
     } finally {
         loading.value = false;
+    }
+}
+
+async function fetchGroupedPackages() {
+    const packageGroup = pkg.value?.package_group?.trim();
+
+    console.log('Current package:', pkg.value);
+    console.log('Package group:', packageGroup);
+
+    if (!packageGroup) {
+        groupedPackages.value = [];
+        return;
+    }
+
+    loadingGroupedPackages.value = true;
+
+    try {
+        const params = new URLSearchParams({
+            package_group: packageGroup,
+            per_page: '300',
+        });
+
+        const url = `${API_BASE}/accommodation-packages?${params.toString()}`;
+
+        console.log('Grouped packages URL:', url);
+
+        const res = await fetch(url, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+
+        if (!res.ok) {
+            throw new Error('Failed to fetch grouped packages');
+        }
+
+        const data = await res.json();
+
+        console.log('Grouped packages API response:', data);
+
+        const packages = Array.isArray(data.data) ? data.data : [];
+
+        groupedPackages.value = packages.sort(
+            (a: any, b: any) =>
+                Number(a.total_amount ?? Number.MAX_SAFE_INTEGER) -
+                Number(b.total_amount ?? Number.MAX_SAFE_INTEGER),
+        );
+
+        // console.log('Grouped packages:', groupedPackages.value);
+    } catch (e) {
+        console.error('Grouped packages fetch error:', e);
+        groupedPackages.value = [];
+    } finally {
+        loadingGroupedPackages.value = false;
     }
 }
 
@@ -1184,6 +1377,15 @@ async function incrementShare(packageId: number, event: Event) {
     } finally {
         sharingPackages.value.delete(packageId);
     }
+}
+
+
+function selectPackage(selectedPackage: any) {
+    if (!selectedPackage || selectedPackage.id === pkg.value?.id) {
+        return;
+    }
+
+    pkg.value = selectedPackage;
 }
 </script>
 
