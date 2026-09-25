@@ -2163,6 +2163,23 @@ contactErrors
     // Validate guest names and ages
     travelerErrors.value = [];
 
+    // Ensure traveler count matches the selected tour tier
+    if (!isAccommodation && selectedTier.value?.pax) {
+        const requiredTravelerCount = Number(selectedTier.value.pax);
+        const firstTraveler = travelers.value[0];
+
+        while (travelers.value.length < requiredTravelerCount) {
+            travelers.value.push({
+                name: firstTraveler?.name || '',
+                age: firstTraveler?.age ?? null,
+            });
+        }
+
+        if (travelers.value.length > requiredTravelerCount) {
+            travelers.value.splice(requiredTravelerCount);
+        }
+    }
+
     for (let i = 0; i < totalGuests.value; i++) {
         const traveler = travelers.value[i];
 
