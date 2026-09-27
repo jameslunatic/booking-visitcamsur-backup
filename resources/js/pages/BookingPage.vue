@@ -919,13 +919,13 @@
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Lead Guest:</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ contactPersonFullName || 'Dela Cruz, Juanito' }}
+                                            {{ contactPersonFullName || 'Surname, First Name' }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">Email:</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ bookingForm.contactPerson.email || 'mail@gmail.com' }}
+                                            {{ bookingForm.contactPerson.email || 'mail@mail.com' }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
@@ -934,7 +934,7 @@
                                             v-if="bookingForm.contactPerson.mobile_no === ''"
                                             class="text-sm font-medium text-gray-400 md:text-base"
                                         >
-                                            {{ '+' + selectCountryCode.dial + ' 999 897 5412' }}
+                                            {{ '+' + selectCountryCode.dial + ' 123 456 7890' }}
                                         </span>
                                         <span v-else class="text-sm font-medium text-gray-400 md:text-base">
                                             {{ '+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no }}
@@ -1083,7 +1083,7 @@
                                             number_of_nights: accommodationStayNights,
                                             stay_nights: accommodationStayNights,
                                             booking_type: isAccommodation ? 'accommodation_package' : 'tour_package',
-                                            number_of_people: totalGuests,
+                                            number_of_people: isAccommodation ? totalGuests : selectedTier,
                                             contact_email: bookingForm.contactPerson.email,
                                             group_contact_person: {
                                                 fullname: `${bookingForm.contactPerson.first_name} ${bookingForm.contactPerson.last_name}`.trim(),

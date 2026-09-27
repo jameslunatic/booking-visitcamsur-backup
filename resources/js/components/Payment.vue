@@ -63,7 +63,7 @@
                             <span class="font-semibold text-gray-900">Amount:</span>
                             <span>
                                 <span class="text-lg font-bold text-green-700">{{ formatCurrency(amount) }}</span>
-                                <span v-if="pax >= 2 && pax <= 6" class="ml-2 text-xs font-bold text-gray-500">each person</span>
+                                <!-- <span v-if="pax >= 2 && pax <= 6" class="ml-2 text-xs font-bold text-gray-500">total Package Price</span> -->
                             </span>
                         </div>
                     </div>
