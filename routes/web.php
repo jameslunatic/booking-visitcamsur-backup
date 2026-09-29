@@ -20,6 +20,10 @@ Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
 
+Route::get('/home_test', function () {
+    return Inertia::render('home_test');
+})->name('home_test');
+
 // CamSur Pickleball now lives on its own site. Redirect every request for the
 // old internal URL to the external site. Inertia::location() returns a 409 with
 // an X-Inertia-Location header for Inertia (XHR) visits and a 302 for direct
