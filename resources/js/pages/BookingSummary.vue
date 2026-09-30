@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { useCart } from '@/composables/useCart';
@@ -108,7 +109,7 @@ const batchAnyConfirmed = computed(() => (batchBookings.value || []).some((b) =>
 
 const paymentStatusText = computed(() => {
     if (!paymentData.value) {
-        return 'Payment Status Unknown';
+        return t('paymentStatus.unknown');
     }
 
     // Check actual payment method and gateway status
@@ -118,16 +119,16 @@ const paymentStatusText = computed(() => {
     if (isUPayment) {
         // For UPAY payments, check gateway webhook data
         if (paymentData.value.gateway_webhook_data === null || paymentData.value.gateway_webhook_data === undefined) {
-            return 'Payment Pending or Cancelled';
+            return t('paymentStatus.pendingOrCancelled');
         }
         
         if (paymentData.value.payment_status === 'paid') {
             if (isBatch.value) {
-                if (batchAllConfirmed.value) return 'Online Payment Confirmed';
-                if (batchAnyConfirmed.value) return 'Online Payment Partially Confirmed';
-                return 'Online Payment Processing';
+                if (batchAllConfirmed.value) return t('paymentStatus.onlineConfirmed');
+                if (batchAnyConfirmed.value) return t('paymentStatus.onlinePartial');
+                return t('paymentStatus.onlineProcessing');
             }
-            return 'Online Payment Confirmed';
+            return t('paymentStatus.onlineConfirmed');
         }
     }
 
@@ -135,14 +136,14 @@ const paymentStatusText = computed(() => {
     const status = paymentData.value.status?.toLowerCase();
     if (status === 'completed' || paymentData.value.payment_status === 'paid') {
         if (isBatch.value) {
-            if (batchAllConfirmed.value) return 'Online Payment Confirmed';
-            if (batchAnyConfirmed.value) return 'Online Payment Partially Confirmed';
-            return 'Online Payment Processing';
+            if (batchAllConfirmed.value) return t('paymentStatus.onlineConfirmed');
+            if (batchAnyConfirmed.value) return t('paymentStatus.onlinePartial');
+            return t('paymentStatus.onlineProcessing');
         }
-        return 'Online Payment Confirmed';
+        return t('paymentStatus.onlineConfirmed');
     }
 
-    return 'Online Payment Pending';
+    return t('paymentStatus.onlinePending');
 });
 
 const paymentAmount = computed(() => {
@@ -227,33 +228,33 @@ const timeRemaining = computed(() => {
     const now = new Date();
     const travelDate = currentBooking.value?.travel_date || currentBooking.value?.checkin_date;
     if (!travelDate) {
-        return { text: 'Date not available', type: 'unknown' };
+        return { text: t('summary.dateNotAvailable'), type: 'unknown' };
     }
     const bookingDate = new Date(travelDate);
     const diffTime = bookingDate.getTime() - now.getTime();
 
     if (diffTime <= 0) {
-        return { text: 'Your adventure is here!', type: 'today' };
+        return { text: t('summary.adventureHere'), type: 'today' };
     }
 
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays === 1) {
-        return { text: 'JUST 1 DAY TO GO!', type: 'day' };
+        return { text: t('summary.countdown.day'), type: 'day' };
     } else if (diffDays < 7) {
-        return { text: `JUST ${diffDays} DAYS TO GO!`, type: 'days' };
+        return { text: t('summary.countdown.days', { count: diffDays }), type: 'days' };
     } else if (diffDays < 14) {
         const weeks = Math.floor(diffDays / 7);
-        return { text: `JUST ${weeks} WEEK TO GO!`, type: 'week' };
+        return { text: t('summary.countdown.week', { count: weeks }), type: 'week' };
     } else if (diffDays < 30) {
         const weeks = Math.floor(diffDays / 7);
-        return { text: `JUST ${weeks} WEEKS TO GO!`, type: 'weeks' };
+        return { text: t('summary.countdown.weeks', { count: weeks }), type: 'weeks' };
     } else if (diffDays < 60) {
         const months = Math.floor(diffDays / 30);
-        return { text: `JUST ${months} MONTH TO GO!`, type: 'month' };
+        return { text: t('summary.countdown.month', { count: months }), type: 'month' };
     } else {
         const months = Math.floor(diffDays / 30);
-        return { text: `JUST ${months} MONTHS TO GO!`, type: 'months' };
+        return { text: t('summary.countdown.months', { count: months }), type: 'months' };
     }
 });
 
@@ -283,7 +284,7 @@ const fetchUser = async () => {
 // Validate payment gateway status
 function validatePaymentGateway(paymentPayload: any): { isValid: boolean; reason?: string } {
     if (!paymentPayload) {
-        return { isValid: false, reason: 'Payment data not found' };
+        return { isValid: false, reason: t('summary.paymentDataNotFound') };
     }
 
     // Check if payment method is UPAY (online payment)
@@ -296,7 +297,7 @@ function validatePaymentGateway(paymentPayload: any): { isValid: boolean; reason
         
         // If gateway_webhook_data is null, payment has not been confirmed by gateway
         if (gatewayWebhookData === null || gatewayWebhookData === undefined) {
-            return { isValid: false, reason: 'Payment not confirmed by payment gateway. Payment may have been cancelled or not completed.' };
+            return { isValid: false, reason: t('summary.paymentNotConfirmedReason') };
         }
 
         // Check if payment_status is "paid"
@@ -398,7 +399,7 @@ const fetchBookingData = async () => {
         }
     } catch (err) {
         console.error('Error fetching booking data:', err);
-        error.value = err instanceof Error ? err.message : 'Failed to load booking data';
+        error.value = err instanceof Error ? err.message : t('errors.loadBooking');
     } finally {
         isLoading.value = false;
     }
@@ -425,7 +426,7 @@ onUnmounted(() => {
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
-        <Head title="Booking Summary" />
+        <Head :title="$t('booking.summaryTitle')" />
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <div class="mx-auto flex max-w-6xl flex-col">
@@ -433,7 +434,7 @@ onUnmounted(() => {
             <div v-if="isLoading" class="flex min-h-screen items-center justify-center">
                 <div class="text-center">
                     <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
-                    <p class="text-slate-600">Loading booking details...</p>
+                    <p class="text-slate-600">{{ $t('common.loadingBookingDetails') }}</p>
                 </div>
             </div>
 
@@ -441,9 +442,9 @@ onUnmounted(() => {
             <div v-else-if="error" class="flex min-h-screen items-center justify-center">
                 <div class="text-center">
                     <div class="mb-4 text-6xl text-red-600">⚠️</div>
-                    <h2 class="mb-2 text-xl font-semibold text-slate-900">Unable to load booking</h2>
+                    <h2 class="mb-2 text-xl font-semibold text-slate-900">{{ $t('summary.unableToLoad') }}</h2>
                     <p class="mb-4 text-slate-600">{{ error }}</p>
-                    <button @click="fetchBookingData" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Try Again</button>
+                    <button @click="fetchBookingData" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">{{ $t('actions.tryAgain') }}</button>
                 </div>
             </div>
 
@@ -456,7 +457,7 @@ onUnmounted(() => {
                         <template v-if="isBatch && batchImages.length">
                             <img
                                 :src="batchImages[carouselIndex]"
-                                :alt="packageInfo?.title || 'Package'"
+                                :alt="packageInfo?.title || $t('booking.package')"
                                 class="h-full w-full bg-gray-200 object-cover"
                                 @error="
                                     (e: any) => {
@@ -468,7 +469,7 @@ onUnmounted(() => {
                         <template v-else>
                             <img
                                 :src="getFeaturedImage()"
-                                :alt="packageInfo?.title || 'Package'"
+                                :alt="packageInfo?.title || $t('booking.package')"
                                 class="h-full w-full bg-gray-200 object-cover"
                                 @error="
                                     (e: any) => {
@@ -499,16 +500,14 @@ onUnmounted(() => {
                         <div class="text-center text-white" v-if="paymentData && (paymentData.status === 'completed' || paymentData.payment_status === 'paid') && (paymentData.gateway_webhook_data !== null && paymentData.gateway_webhook_data !== undefined)">
                             <h1 class="mb-4 text-3xl font-bold uppercase md:text-4xl">{{ timeRemaining.text }}</h1>
                             <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
-                                Your adventure is almost here. Get ready for an unforgettable experience! We can't wait to welcome you. Start counting
-                                down... the thrill begins soon!
+                                {{ $t('summary.confirmedMessage') }}
                             </p>
                         </div>
                         <!-- pending (awaiting for payment) -->
                         <div class="text-center text-white" v-else>
-                            <h1 class="mb-4 text-3xl font-bold uppercase md:text-4xl">Booking Pending</h1>
+                            <h1 class="mb-4 text-3xl font-bold uppercase md:text-4xl">{{ $t('summary.bookingPending') }}</h1>
                             <p class="mx-auto max-w-md text-sm leading-relaxed opacity-90 md:text-base">
-                                We will confirm your booking soon. Please check back later. Thank you for your patience. If you have any questions,
-                                please contact us at <a href="mailto:info@visitcamsur.com" class="text-blue-300">info@visitcamsur.com</a>.
+                                {{ $t('summary.pendingMessage') }} <a href="mailto:info@visitcamsur.com" class="text-blue-300">info@visitcamsur.com</a>.
                             </p>
                         </div>
 
@@ -521,37 +520,37 @@ onUnmounted(() => {
                 <section class="bg-white px-6 py-8">
                     <!-- Booking Details -->
                     <div class="mb-8">
-                        <h2 class="mb-2 text-center text-lg font-bold text-slate-900">Booking Details</h2>
+                        <h2 class="mb-2 text-center text-lg font-bold text-slate-900">{{ $t('booking.details') }}</h2>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="space-y-3">
                                 <div v-if="!isBatch">
-                                    <div class="text-sm text-slate-500">Confirmation No.</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.confirmationNo') }}</div>
                                     <div class="font-semibold text-slate-900">{{ currentBooking.booking_reference }}</div>
                                 </div>
                                 <div v-else>
-                                    <div class="text-sm text-slate-500">Batch Reference</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.batchReference') }}</div>
                                     <div class="font-semibold text-slate-900">{{ batchReference }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-slate-500">Booking ID</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.bookingId') }}</div>
                                     <div class="font-semibold text-slate-900">{{ currentBooking.id }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-slate-500">Book Date</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.bookDate') }}</div>
                                     <div class="font-semibold text-slate-900">{{ formatDate(currentBooking.booking_date) }}</div>
                                 </div>
                             </div>
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-slate-500">Transaction ID</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.transactionId') }}</div>
                                     <div class="font-semibold text-slate-900">{{ paymentData?.id ?? 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-slate-500">Ref. No.</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.refNo') }}</div>
                                     <div class="font-semibold text-slate-900">{{ paymentReferenceNumber }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-slate-500">Booking Time</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.bookingTime') }}</div>
                                     <div class="font-semibold text-slate-900">{{ formatTime(currentBooking.booking_date) }}</div>
                                 </div>
                             </div>
@@ -565,25 +564,25 @@ onUnmounted(() => {
 
                     <!-- Guest Information -->
                     <div class="mb-8">
-                        <h2 class="mb-6 text-center text-lg font-bold text-slate-900">Guest Information</h2>
+                        <h2 class="mb-6 text-center text-lg font-bold text-slate-900">{{ $t('cartBooking.guestInformation') }}</h2>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-slate-500">Lead Guest</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.leadGuest') }}</div>
                                     <div class="font-semibold text-slate-900">{{ contactPerson?.fullname || 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-slate-500">Country</div>
-                                    <div class="font-semibold text-slate-900">Philippines</div>
+                                    <div class="text-sm text-slate-500">{{ $t('summary.country') }}</div>
+                                    <div class="font-semibold text-slate-900">{{ $t('summary.philippines') }}</div>
                                 </div>
                             </div>
                             <div class="space-y-3">
                                 <div>
-                                    <div class="text-sm text-slate-500">Email</div>
+                                    <div class="text-sm text-slate-500">{{ $t('booking.email') }}</div>
                                     <div class="font-semibold text-slate-900">{{ contactPerson?.email || 'N/A' }}</div>
                                 </div>
                                 <div>
-                                    <div class="text-sm text-slate-500">Contact No.</div>
+                                    <div class="text-sm text-slate-500">{{ $t('booking.contactNo') }}</div>
                                     <div class="font-semibold text-slate-900">{{ contactPerson?.phone || 'N/A' }}</div>
                                 </div>
                             </div>
@@ -597,23 +596,23 @@ onUnmounted(() => {
 
                     <!-- Package Description -->
                     <div class="mb-8">
-                        <h2 class="mb-6 text-center text-lg font-bold text-slate-900">Package Description</h2>
+                        <h2 class="mb-6 text-center text-lg font-bold text-slate-900">{{ $t('summary.packageDescription') }}</h2>
                         <!-- Single booking summary -->
                         <template v-if="!batchBookings || !batchBookings.length">
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="space-y-3">
                                     <div>
-                                        <div class="text-sm text-slate-500">Package</div>
+                                        <div class="text-sm text-slate-500">{{ $t('booking.package') }}</div>
                                         <div class="font-semibold text-slate-900">{{ packageInfo?.title || 'N/A' }}</div>
                                     </div>
                                     <div>
-                                        <div class="text-sm text-slate-500">No. of Guest</div>
+                                        <div class="text-sm text-slate-500">{{ $t('summary.noOfGuest') }}</div>
                                         <div class="font-semibold text-slate-900">{{ currentBooking.number_of_people }} Pax</div>
                                     </div>
                                 </div>
                                 <div class="space-y-3">
                                     <div class="text-right">
-                                        <div class="text-sm text-slate-500">Total Price</div>
+                                        <div class="text-sm text-slate-500">{{ $t('summary.totalPrice') }}</div>
                                         <div class="text-lg font-bold text-slate-900">{{ formatCurrency(currentBooking.final_amount) }}</div>
                                     </div>
                                 </div>
@@ -626,21 +625,21 @@ onUnmounted(() => {
                                 <div class="space-y-3" v-for="b in batchBookings" :key="b.booking_reference">
                                     <div class="flex justify-between">
                                         <div>
-                                            <div class="text-sm text-slate-500">Package</div>
+                                            <div class="text-sm text-slate-500">{{ $t('booking.package') }}</div>
                                             <div class="font-semibold text-slate-900">{{ b.bookable.title || 'N/A' }}</div>
                                         </div>
                                         <div>
-                                            <div class="text-right text-sm text-slate-500">Booking Reference</div>
+                                            <div class="text-right text-sm text-slate-500">{{ $t('summary.bookingReference') }}</div>
                                             <div class="font-semibold text-slate-900">{{ b.booking_reference || 'N/A' }}</div>
                                         </div>
                                     </div>
                                     <div class="flex justify-between">
                                         <div>
-                                            <div class="text-sm text-slate-500">No. of Guest</div>
+                                            <div class="text-sm text-slate-500">{{ $t('summary.noOfGuest') }}</div>
                                             <div class="font-semibold text-slate-900">{{ b.number_of_people }} Pax</div>
                                         </div>
                                         <div>
-                                            <div class="text-sm text-slate-500">Total Price</div>
+                                            <div class="text-sm text-slate-500">{{ $t('summary.totalPrice') }}</div>
                                             <div class="text-right font-semibold text-slate-900">{{ formatCurrency(b.final_amount) }}</div>
                                         </div>
                                     </div>
@@ -659,11 +658,11 @@ onUnmounted(() => {
                     <div class="mb-8">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <div class="text-sm text-slate-500">Payment Status</div>
+                                <div class="text-sm text-slate-500">{{ $t('summary.paymentStatus') }}</div>
                                 <div class="font-semibold text-slate-900">{{ paymentStatusText }}</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm text-slate-500">Amount</div>
+                                <div class="text-sm text-slate-500">{{ $t('bookingDetails.amount') }}</div>
                                 <div class="text-lg font-bold text-blue-600">{{ formatCurrency(paymentAmount) }}</div>
                             </div>
                         </div>

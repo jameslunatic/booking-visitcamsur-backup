@@ -1,19 +1,19 @@
 <template>
     <Head>
-        <title>CamSur Articles — Travel Guides & Stories from Camarines Sur | VisitCamSur</title>
-        <meta name="description" content="Read curated articles about Camarines Sur: travel guides, local insights, destination spotlights, and stories from CamSur on VisitCamSur." />
+        <title>{{ $t('meta.articles.title') }}</title>
+        <meta name="description" :content="$t('meta.articles.description')" />
         <meta name="keywords" content="CamSur articles, Camarines Sur travel guide, Bicol travel stories, CamSur blog, VisitCamSur articles" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/articles" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/articles" />
-        <meta property="og:title" content="CamSur Articles — Travel Guides & Stories" />
-        <meta property="og:description" content="Curated articles about Camarines Sur — travel guides, destination spotlights, and stories." />
+        <meta property="og:title" :content="$t('meta.articles.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.articles.description')" />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CamSur Articles" />
-        <meta name="twitter:description" content="Travel guides and stories from Camarines Sur." />
+        <meta name="twitter:title" :content="$t('meta.articles.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.articles.description')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -34,15 +34,15 @@
                 <!-- Temporary Search Input -->
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">CamSur Articles</h2>
-                        <p class="text-xs text-slate-500 md:text-sm">Curated articles for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('articles.title') }}</h2>
+                        <p class="text-xs text-slate-500 md:text-sm">{{ $t('articles.subtitle') }}</p>
                     </div>
                 </div>
                 <div class="relative mb-4 w-full max-w-md">
                     <input
                         v-model="searchQuery"
                         type="text"
-                        placeholder="Search articles..."
+                        :placeholder="$t('articles.searchPlaceholder')"
                         class="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pr-4 pl-10 text-black transition focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     />
                     <span class="absolute top-1/2 left-3 -translate-y-1/2 transform text-slate-400">

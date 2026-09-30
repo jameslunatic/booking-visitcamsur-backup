@@ -16,8 +16,8 @@
             <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">CamSur Reviews</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">Curated reviews for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('reviews.pageTitle') }}</h2>
+                        <p class="text-xs text-slate-700 md:text-sm">{{ $t('reviews.pageSubtitle') }}</p>
                     </div>
                 </div>
                 <template v-if="loadingReviews">
@@ -44,7 +44,7 @@
                                 </div>
                                 <div class="flex-1">
                                     <div class="text-sm font-semibold text-gray-900">
-                                        {{ pkg.user.first_name + ' ' + pkg.user.last_name || 'Anonymous' }}
+                                        {{ pkg.user.first_name + ' ' + pkg.user.last_name || $t('comments.anonymous') }}
                                     </div>
                                     <div class="flex gap-2 text-xs text-gray-500">
                                         <span>{{ formatDate(pkg.created_at) }}</span>
@@ -82,7 +82,7 @@
                                     v-for="(img, idx) in pkg.images"
                                     :key="idx"
                                     :src="getImageUrl(img)"
-                                    alt="Review Image"
+                                    :alt="$t('reviews.imageAlt')"
                                     class="h-20 w-20 rounded-lg border object-cover"
                                 />
                             </div>
@@ -96,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import axios from 'axios';
@@ -193,7 +194,7 @@ async function fetchReviews(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        reviewsError.value = e.message || 'Error loading tour reviews';
+        reviewsError.value = t('reviews.loadFailed');
         // Try cache as fallback
         const cache = localStorage.getItem('reviewList');
         if (cache) {

@@ -9,7 +9,7 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <Head title="Package Selection - Visit CamSur" />
+            <Head :title="$t('meta.booking.title')" />
 
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
@@ -17,8 +17,8 @@
             <main class="flex-1">
                 <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
                     <!-- Breadcrumb -->
-                    <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" aria-label="Breadcrumb">
-                        <span>Tour Packages</span>
+                    <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" :aria-label="$t('common.breadcrumb')">
+                        <span>{{ $t('nav.tourPackages') }}</span>
                         <span class="mx-1">&gt;</span>
                         <span>{{ packageData?.category || 'Falls' }}</span>
                         <span class="mx-1">&gt;</span>
@@ -26,7 +26,7 @@
                     </nav>
 
                     <!-- Page Title -->
-                    <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">Package Selection</h1>
+                    <h1 class="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">{{ $t('booking.packageSelection') }}</h1>
 
                     <!-- Package Image/Name and Booking Details Row -->
                     <div
@@ -56,7 +56,7 @@
                             </div>
                         </div>
                         <div v-if="isWakefestPackage" class="flex flex-col rounded-lg border border-gray-200 bg-white p-6 md:rounded-xl">
-                            <h2 class="mb-3 text-xl font-semibold text-gray-900 md:mb-6 md:text-xl">Booking & Registration Process</h2>
+                            <h2 class="mb-3 text-xl font-semibold text-gray-900 md:mb-6 md:text-xl">{{ $t('booking.registrationProcess') }}</h2>
                             <div class="flex flex-col items-center gap-6 md:flex-row">
                                 <div>
                                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAmmxM5tBNygfiWkMJRENZFzVDgtl4GDMBCKSOZP50mbIatQ/viewform">
@@ -69,21 +69,18 @@
                                     </a>
                                 </div>
                                 <div class="h-full w-3/4 items-center text-lg">
-                                    Users must first scan the QR code or access the provided link to proceed with the booking process. After selecting
-                                    and booking a package, a booking confirmation will be generated. Before completing the registration form, this
-                                    confirmation must be attached as proof of booking. Submission will only be accepted once the booking confirmation
-                                    is provided and verified.
+                                    {{ $t('booking.registrationInstructions') }}
                                 </div>
                             </div>
                         </div>
 
                         <!-- Right Column: Booking Details -->
                         <div class="h-full rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Booking Details</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.details') }}</h2>
                             <div class="space-y-3 md:space-y-4">
                                 <!-- Tour Date Selection -->
                                 <div v-if="!isAccommodation">
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Select Tour Date</label>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.selectTourDate') }}</label>
                                     <!-- <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label> -->
                                     <div class="relative">
                                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
@@ -107,7 +104,7 @@
                                 </div>
                                 <div v-else class="mb-3 grid grid-cols-2 gap-4">
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Check-in Date</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.checkIn') }}</label>
                                         <div class="relative">
                                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                                 <svg
@@ -134,7 +131,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Check-out Date</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.checkOut') }}</label>
                                         <div class="relative">
                                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                                 <svg
@@ -171,7 +168,7 @@
                                         <div v-if="isWakefestPackage"></div>
                                         <div v-else>
                                             <label class="mb-2 block text-sm font-medium text-gray-700">{{
-                                                isAccommodation ? 'Bed Type' : 'Package Type'
+                                                isAccommodation ? $t('booking.bedType') : $t('booking.packageType')
                                             }}</label>
                                             <label
                                                 class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40"
@@ -199,7 +196,7 @@
                                                         </svg>
                                                     </svg>
                                                 </div>
-                                                <span class="text-sm font-medium text-gray-900">Queen Sized Bed</span>
+                                                <span class="text-sm font-medium text-gray-900">{{ $t('booking.queenBed') }}</span>
                                             </label>
                                             <label
                                                 class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 transition-colors hover:border-[var(--color-skyblue)] hover:bg-[var(--color-skyblue-light)]/40"
@@ -227,7 +224,7 @@
                                                         </svg>
                                                     </svg>
                                                 </div>
-                                                <span class="text-sm font-medium text-gray-900">Twin Sized Bed</span>
+                                                <span class="text-sm font-medium text-gray-900">{{ $t('booking.twinBed') }}</span>
                                             </label>
                                         </div>
                                     </div>
@@ -261,7 +258,7 @@
                                                 </svg>
                                             </div>
                                             <span class="mr-auto text-[10px] font-medium text-gray-900 md:mr-15 md:text-base xl:mr-20">
-                                                {{ tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}` }}
+                                                {{ tier.pax === 1 ? $t('booking.solo') : $t('booking.groupOf', { count: tier.pax }) }}
                                             </span>
                                             <span class="mr-auto flex gap-3.5">
                                                 <span v-for="i in tier.pax" :key="i" class="-mx-3 flex items-center">
@@ -276,24 +273,24 @@
                                             <div v-if="isWinterPackage">
                                                 <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
                                                     $ {{ tier.price?.toLocaleString() }}
-                                                    <span class="text-[10px] text-gray-500 md:text-sm">per person</span>
+                                                    <span class="text-[10px] text-gray-500 md:text-sm">{{ $t('common.perPerson') }}</span>
                                                 </span>
                                             </div>
                                             <div v-else>
                                                 <span class="ml-auto font-bold text-gray-600 md:text-sm">
                                                     ₱ {{ ((tier.price ?? 0) * (tier.pax ?? 0)).toLocaleString() }}
                                                     <span class="text- font-medium text-gray-500 md:text-sm">
-                                                        Total Package
+                                                        {{ $t('booking.totalPackage') }}
                                                     </span>
                                                 </span>
                                                 <!-- <span class="ml-auto text-[10px] font-medium text-gray-600 md:text-sm">
                                                     ₱ {{ tier.price?.toLocaleString() }}
-                                                    <span class="text-[10px] text-gray-500 md:text-sm">per person</span>
+                                                    <span class="text-[10px] text-gray-500 md:text-sm">{{ $t('common.perPerson') }}</span>
                                                 </span> -->
                                             </div>
                                         </label>
                                         <div v-if="pricingTiers.length === 0" class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500">
-                                            No package options available
+                                            {{ $t('booking.noPackageOptions') }}
                                         </div>
                                     </div>
                                 </div>
@@ -302,17 +299,17 @@
                                 <div>
                                     <div v-if="isWakefestPackage"></div>
                                     <div v-else>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Age Selection</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.ageSelection') }}</label>
                                         <div v-if="isAccommodation">
                                             <div class="mb-3 text-sm text-gray-600">
-                                                Selected:
+                                                {{ $t('booking.selected') }}
                                                 <span class="font-bold text-[var(--color-skyblue)]">
                                                     {{ packageData?.number_of_days ?? 0 }}
-                                                    {{ (packageData?.number_of_days ?? 0) > 1 ? 'Days' : 'Day' }},
+                                                    {{ (packageData?.number_of_days ?? 0) > 1 ? $t('common.days') : $t('common.day') }},
                                                     {{ packageData?.number_of_nights ?? 0 }}
-                                                    {{ (packageData?.number_of_nights ?? 0) > 1 ? 'Nights' : 'Night' }}
+                                                    {{ (packageData?.number_of_nights ?? 0) > 1 ? $t('common.nights') : $t('common.night') }}
                                                 </span>
-                                                <span v-if="packageData?.number_of_pax"> | Max guests: {{ packageData?.number_of_pax }}</span>
+                                                <span v-if="packageData?.number_of_pax"> | {{ $t('booking.maxGuests') }} {{ packageData?.number_of_pax }}</span>
                                             </div>
                                         </div>
                                         <div v-else class="mb-3 text-sm text-gray-600">
@@ -329,8 +326,8 @@
                                         >
                                             <div class="flex items-center justify-between">
                                                 <div>
-                                                    <span class="text-base font-bold text-black md:text-lg">Adult</span>
-                                                    <span class="block text-xs text-gray-500">(Age 13+)</span>
+                                                    <span class="text-base font-bold text-black md:text-lg">{{ $t('booking.adult') }}</span>
+                                                    <span class="block text-xs text-gray-500">{{ $t('booking.adultAge') }}</span>
                                                 </div>
                                                 <div class="flex items-center gap-2">
                                                     <button
@@ -357,8 +354,8 @@
                                             </div>
                                             <div class="flex items-center justify-between">
                                                 <div>
-                                                    <span class="text-base font-bold text-black md:text-lg">Children</span>
-                                                    <span class="block text-xs text-gray-500">(Age 12 Below)</span>
+                                                    <span class="text-base font-bold text-black md:text-lg">{{ $t('booking.children') }}</span>
+                                                    <span class="block text-xs text-gray-500">{{ $t('booking.childAge') }}</span>
                                                 </div>
                                                 <div class="flex items-center gap-2">
                                                     <button
@@ -384,8 +381,8 @@
                                             </div>
                                             <div class="flex items-center justify-between">
                                                 <div>
-                                                    <span class="text-base font-bold text-black md:text-lg">Senior</span>
-                                                    <span class="block text-xs text-gray-500">(Age 60+)</span>
+                                                    <span class="text-base font-bold text-black md:text-lg">{{ $t('booking.senior') }}</span>
+                                                    <span class="block text-xs text-gray-500">{{ $t('booking.seniorAge') }}</span>
                                                 </div>
                                                 <div class="flex items-center gap-2">
                                                     <button
@@ -492,47 +489,47 @@
                             <!-- Group Contact Person -->
                             <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                                 <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">
-                                    {{ isWakefestPackage ? 'Contact Person' : 'Group Contact Person' }}
+                                    {{ isWakefestPackage ? $t('booking.contactPerson') : $t('booking.groupContactPerson') }}
                                 </h2>
                                 <div class="space-y-3 md:space-y-4">
                                     <!-- First Name -->
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">First Name</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.firstName') }}</label>
                                         <input
                                             ref="firstNameInput"
                                             type="text"
                                             v-model="bookingForm.contactPerson.first_name"
                                             class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="Enter your first name"
+                                            :placeholder="$t('booking.firstNamePlaceholder')"
                                         />
                                         <a v-if="contactErrors.first_name" class="mt-1 block text-xs text-red-600">{{ contactErrors.first_name }}</a>
                                     </div>
 
                                     <!-- Last Name -->
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Last Name</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.lastName') }}</label>
                                         <input
                                             ref="lastNameInput"
                                             type="text"
                                             v-model="bookingForm.contactPerson.last_name"
                                             class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="Enter your last name"
+                                            :placeholder="$t('booking.lastNamePlaceholder')"
                                         />
                                         <a v-if="contactErrors.last_name" class="mt-1 block text-xs text-red-600">{{ contactErrors.last_name }}</a>
                                     </div>
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Email</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.email') }}</label>
                                         <input
                                             ref="emailInput"
                                             type="email"
                                             v-model="bookingForm.contactPerson.email"
                                             class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500 md:py-3 md:text-base"
-                                            placeholder="Enter your email address"
+                                            :placeholder="$t('booking.emailPlaceholder')"
                                         />
                                         <a v-if="contactErrors.email" class="mt-1 block text-xs text-red-600">{{ contactErrors.email }}</a>
                                     </div>
                                     <div>
-                                        <label class="mb-2 block text-sm font-medium text-gray-700">Contact No.</label>
+                                        <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.contactNo') }}</label>
                                         <div class="flex">
                                             <div class="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-6 py-2">
                                                 <DropdownMenu>
@@ -550,7 +547,7 @@
                                                             <input
                                                                 type="text"
                                                                 v-model="countryCodeSearch"
-                                                                placeholder="Search Country"
+                                                                :placeholder="$t('booking.searchCountry')"
                                                                 class="h-full w-full rounded border border-gray-300 px-2 py-1 text-sm focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-blue-500"
                                                             />
                                                         </div>
@@ -593,7 +590,7 @@
                                             v-model="bookingForm.sameAsAccount"
                                             class="h-4 w-4 rounded border-gray-300 text-[var(--color-skyblue)] focus:ring-blue-500"
                                         />
-                                        <label class="ml-2 text-sm text-gray-700">Same As Account</label>
+                                        <label class="ml-2 text-sm text-gray-700">{{ $t('booking.sameAsAccount') }}</label>
                                     </div>
                                 </div>
                             </div>
@@ -601,7 +598,7 @@
                             <!-- Guest Names & Ages -->
                             <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
                                 <div v-if="isAccommodation && packageData?.has_shuttle_service !== 0" class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.guestDetails') }}</h2>
                                     <div class="space-y-6">
                                         <div class="">
                                                 <div
@@ -618,7 +615,7 @@
                                                                     ? 'border-red-500 focus:border-red-500'
                                                                     : 'border-gray-300 focus:border-primary',
                                                             ]"
-                                                            :placeholder="n === 1 ? 'Group Contact Person' : `Traveler ${n} Name`"
+                                                            :placeholder="n === 1 ? $t('booking.groupContactPerson') : $t('booking.travelerName', { n })"
                                                             :value="ensureTraveler(n - 1).name"
                                                             :readonly="n === 1"
                                                             @input="
@@ -646,7 +643,7 @@
                                                                     ? 'border-red-500 focus:border-red-500'
                                                                     : 'border-gray-300 focus:border-primary',
                                                             ]"
-                                                            placeholder="Age"
+                                                            :placeholder="$t('booking.age')"
                                                             :value="ensureTraveler(n - 1).age ?? ''"
                                                             @input="
                                                                 ensureTraveler(n - 1).age =
@@ -669,23 +666,23 @@
                                         v-if="packageData?.has_shuttle_service !== false"
                                         class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6"
                                     >
-                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service Option</h2>
+                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.shuttleOption') }}</h2>
                                         <div class="space-y-6">
                                             <div class="">
                                                 <div class="grid grid-cols-1 gap-4">
                                                     <div class="flex items-center justify-between gap-2">
                                                         <div>
-                                                            <div>Add Shuttle Service (₱ 800.00 per pax)</div>
+                                                            <div>{{ $t('booking.addShuttle', { price: '₱ 800.00' }) }}</div>
                                                         </div>
                                                         <label class="inline-flex cursor-pointer items-center">
-                                                            <input type="checkbox" v-model="shuttleService" class="peer sr-only" aria-label="Toggle option" />
+                                                            <input type="checkbox" v-model="shuttleService" class="peer sr-only" :aria-label="$t('booking.toggleOption')" />
                                                             <div
                                                                 class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-[var(--color-skyblue)] peer-focus:ring-2 peer-focus:ring-[var(--color-skyblue)] after:absolute after:top-1 after:left-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200 after:content-[''] peer-checked:after:translate-x-4.5"
                                                             ></div>
                                                         </label>
                                                     </div>
                                                     <div v-if="shuttleService" class="mt-2 text-sm text-gray-600">
-                                                        Shuttle service will be added to your booking for ₱ 800 per person.
+                                                        {{ $t('booking.shuttleAddedNote', { price: '₱ 800' }) }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -693,7 +690,7 @@
                                     </div>
                                 </div>
                                 <div v-else class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Guest Names & Ages</h2>
+                                    <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.guestDetails') }}</h2>
                                     <div class="space-y-6">
                                         <div class="">
                                             <div class="grid grid-cols-1 gap-4">
@@ -711,7 +708,7 @@
                                                                     ? 'border-red-500 focus:border-red-500'
                                                                     : 'border-gray-300 focus:border-primary',
                                                             ]"
-                                                            :placeholder="n === 1 ? 'Group Contact Person' : `Traveler ${n} Name`"
+                                                            :placeholder="n === 1 ? $t('booking.groupContactPerson') : $t('booking.travelerName', { n })"
                                                             :value="ensureTraveler(n - 1).name"
                                                             :readonly="n === 1"
                                                             @input="
@@ -739,7 +736,7 @@
                                                                     ? 'border-red-500 focus:border-red-500'
                                                                     : 'border-gray-300 focus:border-primary',
                                                             ]"
-                                                            placeholder="Age"
+                                                            :placeholder="$t('booking.age')"
                                                             :value="ensureTraveler(n - 1).age ?? ''"
                                                             @input="
                                                                 ensureTraveler(n - 1).age =
@@ -771,38 +768,38 @@
                     <div class="flex flex-col gap-6 md:flex-row">
                         <!-- Shuttle Service Selection (Left Box) -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Shuttle Service</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.shuttleService') }}</h2>
 
                             <div class="space-y-4">
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-gray-700">Shuttle From..</label>
+                                    <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.shuttleFrom') }}</label>
                                     <select
                                         v-model="selectedRouteId"
                                         :disabled="!shuttleService"
                                         class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
                                     >
-                                        <option :value="null" disabled>Select an origin route</option>
+                                        <option :value="null" disabled>{{ $t('booking.selectOrigin') }}</option>
                                         <option v-for="route in validShuttleRoutes" :key="route.id" :value="route.id">
-                                            {{ route.origin }} to {{ route.destination }}
+                                            {{ $t('booking.routeFromTo', { origin: route.origin, destination: route.destination }) }}
                                         </option>
                                     </select>
                                 </div>
 
                                 <!-- Additional fields displayed if a route is selected -->
                                 <div v-if="selectedRouteId" class="space-y-1 text-xs text-gray-500">
-                                    <div><strong>Destination:</strong> {{ selectedRouteDetails?.destination }}</div>
-                                    <div><strong>Base Fare:</strong> ₱ {{ selectedRouteDetails?.base_fare }} / pax</div>
+                                    <div><strong>{{ $t('booking.destination') }}</strong> {{ selectedRouteDetails?.destination }}</div>
+                                    <div><strong>{{ $t('booking.baseFare') }}</strong> ₱ {{ selectedRouteDetails?.base_fare }} / {{ $t('booking.pax') }}</div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Auto-Assigned Shuttle (Right Box) -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Auto-Assigned Shuttle</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.autoAssignedShuttle') }}</h2>
 
                             <div class="space-y-3">
                                 <div v-if="filteredSchedules.length === 0" class="py-4 text-center text-sm text-gray-400">
-                                    Please choose a route origin to view active schedule allocations.
+                                    {{ $t('booking.chooseRouteHint') }}
                                 </div>
 
                                 <label
@@ -826,23 +823,22 @@
                                         <div>
                                             <!-- departure_time parsing can be refined via helpers, e.g., 14:00:00 -> 2:00 PM -->
                                             <div class="text-sm font-semibold text-gray-900 md:text-base">
-                                                {{ sched.departure_time }} - {{ sched.label?.split(' - ')[0] || 'Default Route' }}
+                                                {{ sched.departure_time }} - {{ sched.label?.split(' - ')[0] || $t('booking.defaultRoute') }}
                                             </div>
-                                            <div class="text-xs text-gray-500">Max Capacity: {{ sched.max_capacity }} seats</div>
+                                            <div class="text-xs text-gray-500">{{ $t('booking.maxCapacity', { count: sched.max_capacity }) }}</div>
                                         </div>
                                         <div class="text-right">
                                             <span class="text-base font-bold text-blue-900 md:text-lg">
                                                 ₱ {{ selectedRouteDetails?.base_fare }}
                                             </span>
-                                            <span class="block text-xs text-gray-500">/ pax</span>
+                                            <span class="block text-xs text-gray-500">/ {{ $t('booking.pax') }}</span>
                                         </div>
                                     </div>
                                 </label>
 
                                 <!-- Calculation Breakdown Message Summary -->
                                 <div v-if="selectedScheduleId && totalGuests > 0" class="pt-2 text-center text-sm text-blue-700 italic">
-                                    ₱ {{ shuttlePrice.toLocaleString() }} will be added ({{ totalGuests }} pax x ₱
-                                    {{ selectedRouteDetails?.base_fare }})
+                                    {{ $t('booking.shuttleWillBeAdded', { amount: '₱ ' + shuttlePrice.toLocaleString(), count: totalGuests, fare: '₱ ' + selectedRouteDetails?.base_fare }) }}
                                 </div>
                             </div>
                         </div>
@@ -855,81 +851,80 @@
                         <!-- Package Summary -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
                             <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">
-                                {{ isAccommodation ? 'Accommodation Package' : 'Tour Package' }}
+                                {{ isAccommodation ? $t('booking.accommodationPackage') : $t('booking.tourPackage') }}
                             </h2>
                             <div class="space-y-2 md:space-y-3">
                                 <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Package:</span>
+                                    <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.package') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
                                         {{ packageData?.title || 'Nalalata Falls Package' }}
                                     </span>
                                 </div>
                                 <template v-if="isAccommodation">
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Duration:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.duration') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
                                             {{
                                                 packageData?.duration_text ||
-                                                `${packageData?.number_of_days || 0} Days,
-                                            ${packageData?.number_of_nights || 0} Nights`
+                                                $t('booking.daysNights', { days: packageData?.number_of_days || 0, nights: packageData?.number_of_nights || 0 })
                                             }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Max Pax:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.maxPax') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
                                             {{ packageData?.number_of_pax || '—' }}
                                         </span>
                                     </div>
                                 </template>
                                 <div class="flex justify-between" v-if="!isAccommodation">
-                                    <span class="text-sm text-gray-600 md:text-base">Location:</span>
+                                    <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.location') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
                                         {{ packageData?.location || 'Bula, Camarines Sur' }}
                                     </span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Book Date:</span>
+                                    <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.bookDate') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
                                         {{ formatDate(bookingForm.bookDate) }}
                                     </span>
                                 </div>
                                 <div v-if="!isAccommodation" class="flex justify-between">
-                                    <span class="text-sm text-gray-600 md:text-base">Time:</span>
+                                    <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.time') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
                                 </div>
 
                                 <!-- Number of Guests Section -->
                                 <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Adults:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.adults') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.adult }}</span>
                                     </div>
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Children:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.children') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.child }}</span>
                                     </div>
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Seniors:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.seniors') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">{{ guestCounts.senior }}</span>
                                     </div>
                                 </div>
 
                                 <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Lead Guest:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.leadGuest') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
                                             {{ contactPersonFullName || 'Surname, First Name' }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Email:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.email') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
                                             {{ bookingForm.contactPerson.email || 'mail@mail.com' }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
-                                        <span class="text-sm text-gray-600 md:text-base">Contact:</span>
+                                        <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.contact') }}</span>
                                         <span
                                             v-if="bookingForm.contactPerson.mobile_no === ''"
                                             class="text-sm font-medium text-gray-400 md:text-base"
@@ -945,7 +940,7 @@
                                 <div class="mt-3 border-t border-dashed border-gray-300 pt-3">
                                     <template v-if="isAccommodation">
                                         <div class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Package Price:</span>
+                                            <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.packagePrice') }}</span>
                                             <div v-if="!isWinterPackage">
                                                 <span class="text-sm font-medium text-gray-400 md:text-base">
                                                     ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
@@ -958,7 +953,7 @@
                                             </div>
                                         </div>
                                         <div v-if="shuttleService !== false" class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Shuttle Service ({{ totalGuests }} pax):</span>
+                                            <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.shuttle', { count: totalGuests }) }}</span>
                                             <div v-if="!isWinterPackage">
                                                 <span class="text-sm font-medium text-gray-400 md:text-base">
                                                     ₱
@@ -973,7 +968,7 @@
                                             </div>
                                         </div>
                                         <div class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                            <span>Total Amount:</span>
+                                            <span>{{ $t('booking.summary.totalAmount') }}</span>
                                             <div v-if="!isWinterPackage">
                                                 <span>
                                                     ₱ {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
@@ -989,20 +984,20 @@
                                     <template v-else>
                                         <div class="flex justify-between">
                                             <span class="text-sm text-gray-600 md:text-base">
-                                                {{ selectedTier === 1 ? 'Solo' : `Group of ${selectedTier}` }}:
+                                                {{ selectedTier === 1 ? $t('booking.solo') : $t('booking.groupOf', { count: selectedTier }) }}:
                                             </span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
                                                 ₱ {{ basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                                             </span>
                                         </div>
                                         <div v-if="shuttleService" class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">Shuttle Service ({{ totalGuests }} pax):</span>
+                                            <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.shuttle', { count: totalGuests }) }}</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
                                                 ₱ {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                                             </span>
                                         </div>
                                         <div class="flex justify-between text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                            <span>Total Amount:</span>
+                                            <span>{{ $t('booking.summary.totalAmount') }}</span>
                                             <span
                                                 >₱
                                                 {{ totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span
@@ -1015,7 +1010,7 @@
 
                         <!-- Mode of Payment -->
                         <div class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
-                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Mode of Payments</h2>
+                            <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.modeOfPayments') }}</h2>
                             <div class="mb-3 grid grid-cols-2 gap-3 md:grid-cols-2">
                                 <div
                                     v-for="method in paymentMethods"
@@ -1111,7 +1106,7 @@
                             <!-- Payment Method Title and Buttons -->
                             <!-- COMMENTED OUT: 10/25/2025 -->
                             <!-- <div class="mb-4">
-                                <h3 class="mb-2 text-base font-semibold text-gray-900">Select Payment Method</h3>
+                                <h3 class="mb-2 text-base font-semibold text-gray-900">{{ $t('booking.selectPaymentMethod') }}</h3>
 
                                 <div class="flex gap-3">
                                     <button
@@ -1124,7 +1119,7 @@
                                                 : 'border-gray-200 bg-white text-[var(--color-skyblue-dark)] hover:bg-[var(--color-skyblue)]/10',
                                         ]"
                                     >
-                                        QR Code
+                                        {{ $t('booking.qrCode') }}
                                     </button>
 
                                     <button
@@ -1137,16 +1132,16 @@
                                                 : 'border-gray-200 bg-white text-[var(--color-skyblue-dark)] hover:bg-[var(--color-skyblue)]/10',
                                         ]"
                                     >
-                                        Online Payment
+                                        {{ $t('booking.onlinePayment') }}
                                     </button>
                                 </div>
                             </div> -->
 
                             <div class="mb-4 text-xs text-gray-600 md:mb-6">
-                                By clicking "Proceed to Payment", you have agreed, read and accepted our
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">Terms and Conditions</a>
-                                and
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">Reservation Policy</a>.
+                                {{ $t('booking.agreePrefix') }}
+                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.termsAndConditions') }}</a>
+                                {{ $t('common.and') }}
+                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.reservationPolicy') }}</a>.
                             </div>
 
                             <button
@@ -1161,10 +1156,10 @@
                             >
                                 {{
                                     !bookingForm.bookDate
-                                        ? 'Select Date First'
+                                        ? $t('booking.selectDateFirst')
                                         : availabilityStatus === 'Available'
-                                          ? 'Proceed to Payment'
-                                          : 'Date Not Available'
+                                          ? $t('booking.proceedToPayment')
+                                          : $t('booking.dateNotAvailable')
                                 }}
                             </button>
                         </div>
@@ -1187,6 +1182,7 @@ import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuConte
 import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
 import DropdownMenuTrigger from '@/components/ui/dropdown-menu/DropdownMenuTrigger.vue';
 import { Head } from '@inertiajs/vue3';
+import { t } from '@/utils/i18n';
 import axios from 'axios';
 import * as countryCodes from 'country-codes-list';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
@@ -1610,15 +1606,15 @@ const availabilityStatus = computed(() => {
 const availabilityStatusDisplay = computed(() => {
     // Age selection error takes priority
     if (totalGuests.value === 0 && !isWakefestPackage) {
-        return 'Age Selection not yet selected. Please select at least one guest.';
+        return t('booking.noGuestsSelectedHint');
     }
-    if (availabilityStatus.value === 'Available') return 'Date is available for booking';
+    if (availabilityStatus.value === 'Available') return t('booking.dateAvailable');
     if (availabilityStatus.value === 'Unavailable') {
-        return 'Date is not available for booking';
+        return t('booking.dateUnavailable');
     }
-    if (availabilityStatus.value === 'Checking...') return 'Checking availability...';
+    if (availabilityStatus.value === 'Checking...') return t('booking.checkingAvailability');
 
-    return 'Please select a date';
+    return t('booking.pleaseSelectDate');
 });
 
 const availabilityDotClass = computed(() => {
@@ -1692,11 +1688,11 @@ const guestError = computed(() => {
         : selectedTier.value;
 
     if (totalGuests.value > maxGuests) {
-        return `No more than ${maxGuests} guests allowed for this package.`;
+        return t('booking.tooManyGuests', { max: maxGuests });
     }
 
     if (totalGuests.value < 1) {
-        return 'Please select at least 1 guest.';
+        return t('booking.atLeastOneGuest');
     }
 
     return '';
@@ -1778,7 +1774,7 @@ function decrement(type: 'adult' | 'child' | 'senior') {
 
 
 const ageSelectionDisplay = computed(() => {
-    const groupText = selectedTier.value === 1 ? 'Solo' : selectedTier.value ? `Group of ${selectedTier.value}` : 'None';
+    const groupText = selectedTier.value === 1 ? t('booking.solo') : selectedTier.value ? t('booking.groupOf', { count: selectedTier.value }) : t('booking.none');
     const maxGuests = isAccommodation ? totalGuests : selectedTier.value;
 
     //  Show error if no guests selected
@@ -1786,10 +1782,10 @@ const ageSelectionDisplay = computed(() => {
         guestCounts.value.adult = packageData.value?.number_of_pax || 6;
     }
     if (totalGuests.value === 0) {
-        return 'Age Selection not yet selected';
+        return t('booking.noGuestsSelected');
     }
 
-    return `Selected: ${groupText} | Max guests: ${maxGuests}`;
+    return `${t('booking.selected')} ${groupText} | ${t('booking.maxGuests')} ${maxGuests}`;
 });
 
 // Check availability for specific date and guest count
@@ -2096,19 +2092,19 @@ const cancelPendingBooking = async (reference: any, email: any) => {
 async function proceedToPayment() {
     // Check availability first
     if (!bookingForm.value.bookDate) {
-        alert(isAccommodation ? 'Please select a check-in date before proceeding.' : 'Please select a tour date before proceeding.');
+        alert(isAccommodation ? t('booking.selectCheckInFirst') : t('booking.selectTourDateFirst'));
         return;
     }
     if (isAccommodation && !bookingForm.value.checkOutDate) {
-        alert('Please select a check-out date before proceeding.');
+        alert(t('booking.selectCheckOutFirst'));
         return;
     }
     if (isAccommodation && bookingForm.value.checkOutDate <= bookingForm.value.bookDate) {
-        alert('Check-out date must be later than the check-in date.');
+        alert(t('booking.checkOutAfterCheckIn'));
         return;
     }
     if (!isAccommodation && availabilityStatus.value !== 'Available') {
-        alert('Please select an available date before proceeding.');
+        alert(t('booking.selectAvailableDate'));
         return;
     }
     if (!isAccommodation && guestCountError.value) {
@@ -2135,21 +2131,21 @@ contactErrors
     let firstErrorField = '';
 
     if (!contact.first_name) {
-        contactErrors.value.first_name = 'First name is required.';
+        contactErrors.value.first_name = t('validation.firstNameRequired');
         hasError = true;
         firstErrorField = 'firstNameInput';
     }
     if (!contact.last_name) {
-        contactErrors.value.last_name = 'Last name is required.';
+        contactErrors.value.last_name = t('validation.lastNameRequired');
         if (!hasError) firstErrorField = 'lastNameInput';
         hasError = true;
     }
     if (!contact.email) {
-        contactErrors.value.email = 'Email is required.';
+        contactErrors.value.email = t('validation.emailRequired');
         if (!hasError) firstErrorField = 'emailInput';
         hasError = true;
     } else if (!contact.email.includes('@')) {
-        contactErrors.value.email = 'Please enter a valid email address.';
+        contactErrors.value.email = t('validation.emailInvalid');
         if (!hasError) firstErrorField = 'emailInput';
         hasError = true;
     }
@@ -2190,8 +2186,8 @@ contactErrors
 
         if (!traveler?.name?.trim()) {
             errors.name = i === 0
-                ? 'Group contact person name is required.'
-                : 'Traveler name is required.';
+                ? t('validation.groupContactRequired')
+                : t('validation.travelerNameRequired');
         }
 
         if (
@@ -2199,7 +2195,7 @@ contactErrors
             traveler?.age === undefined ||
             traveler.age < 1
         ) {
-            errors.age = 'Please enter a valid age.';
+            errors.age = t('validation.ageInvalid');
         }
 
         travelerErrors.value.push(errors);

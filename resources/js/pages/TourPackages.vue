@@ -7,6 +7,7 @@ import { useToast } from '@/composables/useToast';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
+import { t } from '@/utils/i18n';
 
 defineOptions({
     name: 'TourPackages',
@@ -275,7 +276,7 @@ async function fetchPackages(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading tour packages';
+        packagesError.value = t('errors.loadTourPackages');
         // Try cache as fallback
         // const cache = localStorage.getItem('packageList');
         // if (cache) {
@@ -393,7 +394,7 @@ function addToCart(pkg: TourPackage) {
     };
 
     addToCartComposable(cartItem);
-    showSuccess(`"${pkg.title || pkg.name}" added to your trip cart!`, 'Added to Cart');
+    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name }), t('cart.addedTitle'));
 }
 
 function bookNow(pkg: TourPackage) {
@@ -412,7 +413,7 @@ async function toggleLike(packageId: number, event: Event) {
     const token = localStorage.getItem('token');
     if (!token) {
         // Redirect to login or show login modal
-        // alert('Please login to like packages');
+        // alert(t('errors.loginToLike'));
         // return;
         window.location.href = '/login';
     }
@@ -452,7 +453,7 @@ async function toggleLike(packageId: number, event: Event) {
         }
     } catch (error) {
         console.error('Error toggling like:', error);
-        alert('Failed to update like. Please try again.');
+        alert(t('errors.likeFailed'));
     } finally {
         likingPackages.value.delete(packageId);
     }
@@ -584,20 +585,20 @@ onMounted(() => {
         ></div>
 
         <Head>
-            <title>CamSur Tour Packages — Curated Adventures Across Camarines Sur | VisitCamSur</title>
-            <meta name="description" content="Browse and book curated tour packages across Camarines Sur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more. Best prices on VisitCamSur." />
+            <title>{{ $t('meta.tourPackages.title') }}</title>
+            <meta name="description" :content="$t('meta.tourPackages.description')" />
             <meta name="keywords" content="CamSur tour packages, Camarines Sur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours, island hopping packages, adventure tours Philippines" />
             <link rel="canonical" href="https://qa.book.visitcamsur.com/tour-package" />
 
             <meta property="og:type" content="website" />
             <meta property="og:url" content="https://qa.book.visitcamsur.com/tour-package" />
-            <meta property="og:title" content="CamSur Tour Packages — Curated Adventures Across Camarines Sur" />
-            <meta property="og:description" content="Browse curated tour packages — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more." />
+            <meta property="og:title" :content="$t('meta.tourPackages.ogTitle')" />
+            <meta property="og:description" :content="$t('meta.tourPackages.description')" />
             <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
             <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content="CamSur Tour Packages — Curated Adventures Across Camarines Sur" />
-            <meta name="twitter:description" content="Browse curated tour packages — Caramoan island hopping, Mt. Isarog hikes, and more." />
+            <meta name="twitter:title" :content="$t('meta.tourPackages.ogTitle')" />
+            <meta name="twitter:description" :content="$t('meta.tourPackages.description')" />
             <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
         </Head>
         <ToastContainer />
@@ -607,8 +608,8 @@ onMounted(() => {
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <div class="flex justify-between">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">Tour Packages</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('nav.tourPackages') }}</h2>
+                        <p class="text-xs text-slate-700 md:text-sm">{{ $t('tours.subtitle') }}</p>
                     </div>
 
                     <div class="p-3">
@@ -617,11 +618,11 @@ onMounted(() => {
                                 v-model="sortBy"
                                 class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             >
-                            <option value="recommended">Recommended</option>
-                            <option value="price-asc">Price: Low to High</option>
-                            <option value="price-desc">Price: High to Low</option>
-                            <option value="rating-desc">Rating: High to Low</option>
-                            <option value="rating-asc">Rating: Low to High</option>
+                            <option value="recommended">{{ $t('sort.recommended') }}</option>
+                            <option value="price-asc">{{ $t('sort.priceAsc') }}</option>
+                            <option value="price-desc">{{ $t('sort.priceDesc') }}</option>
+                            <option value="rating-desc">{{ $t('sort.ratingDesc') }}</option>
+                            <option value="rating-asc">{{ $t('sort.ratingAsc') }}</option>
                         </select>
 
                             <!-- Dropdown Icon -->
@@ -653,7 +654,7 @@ onMounted(() => {
                                     "
                                 />
                                 <div class="absolute top-2 left-2 rounded bg-[var(--color-skyblue)] px-2 py-1 text-xs font-semibold text-white">
-                                    Special Offer
+                                    {{ $t('tours.specialOffer') }}
                                 </div>
                             </div>
                             <div class="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 md:text-base">{{ pkg.title }}</div>
@@ -686,10 +687,10 @@ onMounted(() => {
                                     {{ pkg.rating }}
                                 </span>
                                 <span class="text-slate-400">|</span>
-                                <span class="text-slate-500">{{ pkg.booked }} Booked</span>
+                                <span class="text-slate-500">{{ $t('common.bookedCount', { count: pkg.booked }) }}</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-slate-500 md:text-sm">per person</span>
+                                {{ $t('common.from') }} ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-slate-500 md:text-sm">{{ $t('common.perPerson') }}</span>
                             </div>
                         </div>
                     </template>
@@ -814,7 +815,7 @@ onMounted(() => {
                                         </span>
 
                                         <span class="text-[10px] text-slate-500">
-                                            {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} Booked
+                                            {{ $t('common.bookedCount', { count: pkg.booked ? pkg.booked.toLocaleString() : '0' }) }}
                                         </span>
                                     </div>
                                 </div>
@@ -857,7 +858,7 @@ onMounted(() => {
                                                 <div
                                                     class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
                                                 >
-                                                    Total Package Price
+                                                    {{ $t('tours.totalPackagePrice') }}
                                                 </div>
 
                                                 <div
@@ -883,7 +884,7 @@ onMounted(() => {
                                                 <div
                                                     class="text-[8px] uppercase tracking-wide text-gray-400"
                                                 >
-                                                    {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                                    {{ pkg.min_people === 1 ? $t('common.guest') : $t('common.guests') }}
                                                 </div>
 
                                                 <div class="text-xs font-bold text-gray-700">
@@ -895,8 +896,7 @@ onMounted(() => {
                                         <div
                                             class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                         >
-                                            Starting price for {{ pkg.min_people }}
-                                            {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                            {{ $t(pkg.min_people === 1 ? 'tours.startingPriceForOne' : 'tours.startingPriceFor', { count: pkg.min_people }) }}
                                         </div>
                                     </div>
 
@@ -940,7 +940,7 @@ onMounted(() => {
                                             @click.stop.prevent="bookNow(pkg)"
                                             class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                         >
-                                            Book Now
+                                            {{ $t('actions.book') }}
                                         </button>
                                     </div>
 
@@ -997,14 +997,14 @@ onMounted(() => {
                 </template>
             </div>
             <div class="col-span-full my-10 flex justify-center gap-3 md:gap-4">
-                <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingPackages" @click="fetchPackages(currentPage - 1)">Previous</button>
-                <span class="flex items-center text-sm text-slate-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingPackages" @click="fetchPackages(currentPage - 1)">{{ $t('pagination.previous') }}</button>
+                <span class="flex items-center text-sm text-slate-600">{{ $t('pagination.pageOf', { current: currentPage, last: lastPage }) }}</span>
                 <button
                     class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                     :disabled="currentPage === lastPage || loadingPackages"
                     @click="fetchPackages(currentPage + 1)"
                 >
-                    Next
+                    {{ $t('pagination.next') }}
                 </button>
             </div>
         </section>
