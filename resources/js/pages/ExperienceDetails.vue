@@ -12,7 +12,7 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
-            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
@@ -66,7 +66,7 @@
                     </div>
                     <!-- Sidebar Articles (1/3 width) -->
                     <div class="max-h-screen overflow-x-hidden overflow-y-auto md:col-span-1">
-                        <h2 class="mb-4 text-lg font-semibold text-gray-800">Related Articles</h2>
+                        <h2 class="mb-4 text-lg font-semibold text-gray-800">{{ $t('experiences.relatedArticles') }}</h2>
                         <div v-if="pkg.articles.length - 1 >= 1">
                             <Link
                                 v-for="(item, index) in pkg.articles"
@@ -79,7 +79,7 @@
                             >
                                 <img
                                     :src="getImageUrl(item.images[0])"
-                                    alt="Thumbnail"
+                                    :alt="$t('experiences.thumbnailAlt')"
                                     class="h-16 w-16 rounded object-cover"
                                     @error="onImageError"
                                 />
@@ -88,7 +88,7 @@
                                 </div>
                             </Link>
                         </div>
-                        <div v-else class="text-gray-400">No related articles found.</div>
+                        <div v-else class="text-gray-400">{{ $t('experiences.noRelatedArticles') }}</div>
                     </div>
                 </div>
             </div>
@@ -98,6 +98,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -170,8 +171,8 @@ function onImageError(event: Event) {
 }
 
 const breadcrumbItems = computed(() => [
-    { title: 'Experiences', href: '/experiences' },
-    { title: pkg.value?.title || 'Experience Details', href: '#' },
+    { title: t('nav.experiences'), href: '/experiences' },
+    { title: pkg.value?.title || t('experiences.details'), href: '#' },
 ]);
 
 onMounted(async () => {
@@ -230,7 +231,7 @@ async function fetchExperienceDetails(updateCache = true) {
         if (props.fallback) {
             pkg.value = props.fallback;
         }
-        error.value = e.message || 'Error loading experience';
+        error.value = t('errors.loadExperience');
     } finally {
         loading.value = false;
     }

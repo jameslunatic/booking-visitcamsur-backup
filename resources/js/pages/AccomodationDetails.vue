@@ -30,7 +30,7 @@
             <ToastContainer />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
             <!-- <CategoryIcons /> -->
-            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             
             <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
@@ -53,14 +53,14 @@
                     >
                         <div>
                             <h2 class="text-sm font-semibold text-slate-900 md:text-base">
-                                {{ showVirtualTour ? '360° Virtual Tour' : 'Photos' }}
+                                {{ showVirtualTour ? $t('accommodationDetails.virtualTour') : $t('accommodationDetails.photos') }}
                             </h2>
 
                             <p class="text-xs text-slate-500">
                                 {{
                                     showVirtualTour
                                         ? 'Explore this accommodation in 360°'
-                                        : 'View accommodation photos'
+                                        : $t('accommodationDetails.viewPhotos')
                                 }}
                             </p>
                         </div>
@@ -77,7 +77,7 @@
                                         : 'text-slate-500 hover:text-slate-700'
                                 ]"
                             >
-                                Photos
+                                {{ $t('accommodationDetails.photos') }}
                             </button>
 
                             <button
@@ -122,7 +122,7 @@
                                     @click="bookNow"
                                     class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
                                 >
-                                    Book Now
+                                    {{ $t('actions.book') }}
                                 </button>
 
                             </div>
@@ -170,7 +170,7 @@
                                     @click="bookNow"
                                     class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
                                 >
-                                    Book Now
+                                    {{ $t('actions.book') }}
                                 </button>
                             </div>
                         </div> -->
@@ -217,7 +217,7 @@
                 >
                     <div class="mb-5 md:mb-6">
                         <p class="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
-                            Accommodation Collection
+                            {{ $t('accommodationDetails.collection') }}
                         </p>
 
                         <h2 class="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
@@ -225,7 +225,7 @@
                         </h2>
 
                         <p class="mt-1.5 text-sm text-slate-500 md:text-base">
-                            Choose the accommodation that best fits your stay.
+                            {{ $t('accommodationDetails.collectionHint') }}
                         </p>
                     </div>
 
@@ -234,7 +234,7 @@
                         class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-6"
                     >
                         <span class="text-sm text-gray-500">
-                            Loading available packages...
+                            {{ $t('accommodationDetails.loadingPackages') }}
                         </span>
                     </div>
 
@@ -268,7 +268,7 @@
                                 <div
                                     v-if="packageItem.id === pkg?.id"
                                     class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-skyblue)] text-xs text-white"
-                                    aria-label="Selected package"
+                                    :aria-label="$t('accommodationDetails.selectedPackage')"
                                 >
                                     ✓
                                 </div>
@@ -276,7 +276,7 @@
 
                             <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                                 <span class="text-xs text-slate-500">
-                                    Up to {{ packageItem.number_of_pax }} guests
+                                    {{ $t('accommodationDetails.upToGuests', { count: packageItem.number_of_pax }) }}
                                 </span> 
 
                                 <span class="text-xs text-slate-500">
@@ -286,7 +286,7 @@
 
                             <div class="mt-4 border-t border-slate-100 pt-3">
                                 <p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">
-                                    Total Package Price
+                                    {{ $t('tours.totalPackagePrice') }}
                                 </p>
 
                                 <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
@@ -306,7 +306,7 @@
                 <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
                 <div>
                     <p class="pt-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
-                        Accommodation
+                        {{ $t('accommodationDetails.accommodation') }}
                     </p>
                     <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ pkg.title }}</h1>
                 </div>
@@ -338,7 +338,7 @@
                             </div>
 
                             <span class="text-base font-bold text-slate-900 md:text-lg">
-                                Inclusions
+                                {{ $t('packageDetails.inclusions') }}
                             </span>
                         </div>
 
@@ -405,11 +405,11 @@
                         </div>
 
                         <h3 class="mb-1 text-sm font-medium text-slate-600">
-                            No Inclusions Listed
+                            {{ $t('packageDetails.noInclusions') }}
                         </h3>
 
                         <p class="max-w-xs text-center text-xs text-slate-500">
-                            Package inclusions and details will be provided upon booking confirmation.
+                            {{ $t('packageDetails.inclusionsHint') }}
                         </p>
                     </div>
                     <!-- Package Actions -->
@@ -444,17 +444,17 @@
                                             d="M5 13l4 4L19 7"
                                         />
                                     </svg>
-                                    Added to Cart
+                                    {{ $t('cart.added') }}
                                 </span>
 
-                                <span v-else>Add to Trip Cart</span>
+                                <span v-else>{{ $t('actions.addToTripCart') }}</span>
                             </button>
 
                             <button
                                 @click="bookNow"
                                 class="flex-1 rounded-lg bg-[#2eb9f2] py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-500"
                             >
-                                Book Now
+                                {{ $t('actions.book') }}
                             </button>
                         </div>
                     </div>
@@ -492,7 +492,7 @@
                             </svg>
                         </div>
 
-                        <div class="mx-3 mt-0.5 justify-center font-semibold">Inclusions</div>
+                        <div class="mx-3 mt-0.5 justify-center font-semibold">{{ $t('packageDetails.inclusions') }}</div>
                     </div>
                     <div class="grid grid-cols-1">
                         <div class="mx-3 mt-3 flex" v-for="(item, idx) in pkg.inclusion" :key="item?.id || item?.title || idx">
@@ -513,7 +513,7 @@
                 <!-- Comment Section -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">Comments ({{ comments.length }})</h3>
+                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">{{ $t('comments.titleCount', { count: comments.length }) }}</h3>
 
                         <!-- Add Comment Form -->
                         <div class="mb-4 flex gap-3">
@@ -521,7 +521,7 @@
                                 v-model="commentInput"
                                 @keyup.enter="addComment"
                                 type="text"
-                                placeholder="Share your thoughts about this accommodation..."
+                                :placeholder="$t('comments.placeholder')"
                                 class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                 :disabled="isCommenting"
                             />
@@ -530,16 +530,16 @@
                                 :disabled="!commentInput?.trim() || isCommenting"
                                 class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
-                                {{ isCommenting ? 'Posting...' : 'Post' }}
+                                {{ isCommenting ? $t('comments.posting') : $t('comments.post') }}
                             </button>
                         </div>
 
                         <!-- Comments List -->
                         <div v-if="loadingComments" class="flex items-center justify-center py-4">
-                            <div class="text-sm text-slate-500">Loading comments...</div>
+                            <div class="text-sm text-slate-500">{{ $t('comments.loading') }}</div>
                         </div>
                         <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-slate-500">
-                            No comments yet. Be the first to share your thoughts!
+                            {{ $t('comments.empty') }}
                         </div>
                         <div v-else class="space-y-3">
                             <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-slate-100 bg-slate-50 p-3">
@@ -550,14 +550,14 @@
                                     <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                                         <div>
                                             <div class="text-sm font-medium text-slate-900">
-                                                {{ comment.user?.name || 'Anonymous' }}
+                                                {{ comment.user?.name || $t('comments.anonymous') }}
                                             </div>
                                             <div class="text-xs text-slate-500">
                                                 {{ formatDate(comment.created_at) }}
                                             </div>
                                         </div>
                                         <div class="relative ml-auto">
-                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" aria-label="Comment options" class="mx-1 mb-5">
+                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" :aria-label="$t('comments.options')" class="mx-1 mb-5">
                                                 <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         fill-rule="evenodd"
@@ -588,7 +588,7 @@
                                         v-model="commentEditInput"
                                         @keyup.enter="editComment"
                                         type="text"
-                                        placeholder="Share your thoughts about this accommodation..."
+                                        :placeholder="$t('comments.placeholder')"
                                         class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                         :disabled="isCommenting"
                                     />
@@ -597,7 +597,7 @@
                                         :disabled="!commentEditInput?.trim() || isCommenting"
                                         class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
                                     >
-                                        {{ isCommenting ? 'Editing...' : 'Edit' }}
+                                        {{ isCommenting ? $t('comments.editing') : $t('comments.edit') }}
                                     </button>
                                 </div>
                                 <div v-else class="text-sm text-slate-700">
@@ -614,9 +614,9 @@
                         <!-- <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                         <div>
                             <div v-for="item in accordionItems" :key="item.title" class="mb-1 border-b border-gray-300 last:border-b-0">
-                                <span class="text-sm font-medium text-slate-800 md:text-base">{{ item.title }}</span>
+                                <span class="text-sm font-medium text-slate-800 md:text-base">{{ $t('packageDetails.accordion.terms') }}</span>
                                 <div class="px-2 text-xs text-slate-600 md:text-sm">
-                                    {{ item.content }}
+                                    {{ $t('accommodationDetails.termsContent') }}
                                 </div>
                             </div>
                         </div>
@@ -625,7 +625,7 @@
 
                 <!-- Info Row: Rating, Duration, Max -->
                 <div v-if="recommendations.length" class="mt-8 md:my-10">
-                    <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">Don't miss these</h2>
+                    <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">{{ $t('packageDetails.dontMiss') }}</h2>
                     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
                         <Link
                             v-for="rec in recommendations"
@@ -658,6 +658,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -700,10 +701,11 @@ const SITE_URL = 'https://qa.book.visitcamsur.com';
 const seoTitle = computed(() => {
     const name = pkg.value?.title || pkg.value?.name;
     if (name) {
-        const loc = pkg.value?.location ? ` in ${pkg.value.location}` : '';
-        return `${name}${loc} — Book Your Stay on VisitCamSur`;
+        return pkg.value?.location
+            ? t('meta.accommodationDetails.titleWithLocation', { name, location: pkg.value.location })
+            : t('meta.accommodationDetails.titleNamed', { name });
     }
-    return 'Accommodation — VisitCamSur';
+    return t('meta.accommodationDetails.title');
 });
 
 const seoDescription = computed(() => {
@@ -712,7 +714,7 @@ const seoDescription = computed(() => {
         const text = String(summary).replace(/\s+/g, ' ').trim();
         return text.length > 160 ? text.substring(0, 157) + '...' : text;
     }
-    return 'Book this Camarines Sur accommodation on VisitCamSur — your CamSur getaway awaits.';
+    return t('meta.accommodationDetails.description');
 });
 
 const seoImage = computed(() => {
@@ -829,7 +831,7 @@ function addToTripCart() {
 
     // addToCart({ ...old minimal payload... })
     addToCart(cartItem);
-    showSuccess('Added to Trip Cart');
+    showSuccess(t('cart.addedTitle'));
 }
 
 function bookNow() {
@@ -1018,7 +1020,7 @@ async function fetchPackageDetails(updateCache = true) {
             pkg.value = props.fallback;
         }
 
-        error.value = e.message || 'Error loading package';
+        error.value = t('errors.loadPackage');
     } finally {
         loading.value = false;
     }
@@ -1124,7 +1126,7 @@ async function toggleLike(packageId: number, event: Event) {
         }
     } catch (error) {
         console.error('Error toggling like:', error);
-        alert('Failed to update like. Please try again.');
+        alert(t('errors.likeFailed'));
     } finally {
         likingPackages.value.delete(packageId);
     }
@@ -1172,7 +1174,7 @@ async function addComment() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Please login to add comments');
+        alert(t('comments.loginToAdd'));
         return;
     }
 
@@ -1205,10 +1207,10 @@ async function addComment() {
         // Refresh comments to show the new one
         await fetchComments();
 
-        alert('Comment added successfully!');
+        alert(t('comments.added'));
     } catch (error) {
         console.error('Error adding comment:', error);
-        alert('Failed to add comment. Please try again.');
+        alert(t('comments.addFailed'));
     } finally {
         isCommenting.value = false;
     }
@@ -1243,7 +1245,7 @@ async function deleteComment() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Please login to delete comments');
+        alert(t('comments.loginToDelete'));
         return;
     }
 
@@ -1261,11 +1263,11 @@ async function deleteComment() {
             },
         );
 
-        alert('Comment deleted successfully!');
+        alert(t('comments.deleted'));
         await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error deleting comment:', error);
-        alert('Failed to delete comment. Please try again.');
+        alert(t('comments.deleteFailed'));
     }
 }
 
@@ -1277,7 +1279,7 @@ async function editComment() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Please login to edit comments');
+        alert(t('comments.loginToEdit'));
         return;
     }
 
@@ -1295,13 +1297,13 @@ async function editComment() {
             },
         );
 
-        alert('Comment edited successfully!');
+        alert(t('comments.edited'));
         commentEditInput.value = '';
         isEditingComment.value = false;
         await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error editing comment:', error);
-        alert('Failed to edit comment. Please try again.');
+        alert(t('comments.editFailed'));
     }
 }
 
@@ -1343,7 +1345,7 @@ async function incrementShare(packageId: number, event: Event) {
     const token = localStorage.getItem('token');
     if (!token) {
         // Redirect to login or show login modal
-        alert('Please login to share packages');
+        alert(t('share.loginRequired'));
         return;
     }
 
@@ -1370,10 +1372,10 @@ async function incrementShare(packageId: number, event: Event) {
         }
 
         // Show success message
-        alert('Package shared successfully!');
+        alert(t('share.success'));
     } catch (error) {
         console.error('Error incrementing share:', error);
-        alert('Failed to share package. Please try again.');
+        alert(t('share.failed'));
     } finally {
         sharingPackages.value.delete(packageId);
     }

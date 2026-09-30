@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import { computed, ref, onMounted } from 'vue';
 
 const comments = ref<any[]>([]);
@@ -58,7 +59,7 @@ async function submitComment() {
         const data = await res.json();
         comments.value.push(data.data);
     } catch (e: any) {
-        submitError.value = e.message || 'Error posting comment';
+        submitError.value = t('comments.addFailed');
     } finally {
         newComment.value = '';
         submitting.value = false;
@@ -78,7 +79,7 @@ async function deleteComment(idx: number, comment: any){
         if (!res.ok) throw new Error('Failed to delete comment');
         comments.value.splice(idx, 1);
     } catch (e: any) {
-        commentsError.value = e.message || 'Error deleting comment';
+        commentsError.value = t('comments.deleteFailed');
     }   
 }
 
@@ -106,7 +107,7 @@ async function fetchComments() {
         const data = await res.json();
         comments.value = data.data;
     } catch (e: any) {
-        commentsError.value = e.message || 'Error loading comments';
+        commentsError.value = t('comments.loadFailed');
     } finally {
         loadingComments.value = false;
     }
@@ -160,7 +161,7 @@ async function updateComment(idx: number, comment: any) {
         comments.value[idx].updated_at = data.data.updated_at;
         cancelEdit();
     } catch (e: any) {
-        editingError.value = e.message || 'Error updating comment';
+        editingError.value = t('comments.editFailed');
     } finally {
         updating.value = false;
     }
@@ -190,7 +191,7 @@ async function updateComment(idx: number, comment: any) {
     </div>
     <div v-else>
         
-    <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">{{ comments.length }} {{ comments.length === 1 ? 'Comment' : 'Comments' }}</div>
+    <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">{{ $t(comments.length === 1 ? 'comments.countOne' : 'comments.count', { count: comments.length }) }}</div>
         <!-- Submit Comment Section -->
         <div class="mb-4" v-if="props.user">
             <form @submit.prevent="submitComment" class="flex gap-3 items-start">
@@ -206,7 +207,7 @@ async function updateComment(idx: number, comment: any) {
                 v-model="newComment"
                 class="border border-gray-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 rounded-lg p-2 w-full text-sm text-black transition-all outline-none resize-none"
                 rows="1"
-                placeholder="Write a comment..."
+                :placeholder="$t('comments.writePlaceholder')"
                 :disabled="submitting"
                 ></textarea>
                 <button
@@ -248,14 +249,14 @@ async function updateComment(idx: number, comment: any) {
                                 class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 disabled:opacity-50"
                                 :disabled="!editingContent.trim() || updating"
                             >
-                                {{ updating ? 'Saving...' : 'Save' }}
+                                {{ updating ? $t('common.saving') : $t('common.save') }}
                             </button>
                             <button
                                 @click="cancelEdit"
                                 class="bg-gray-200 text-gray-700 px-3 py-1 rounded hover:bg-gray-300"
                                 :disabled="updating"
                             >
-                                Cancel
+                                {{ $t('actions.cancel') }}
                             </button>
                         </div>
                         <div v-if="editingError" class="text-red-500 text-xs mt-1">{{ editingError }}</div>
@@ -268,22 +269,22 @@ async function updateComment(idx: number, comment: any) {
                         v-if="editingIdx !== idx"
                         @click="editComment(idx, comment)"
                         class="text-blue-500 hover:text-blue-700 text-xs md:text-sm px-2 py-1 rounded border border-blue-200 bg-blue-50"
-                        title="Edit comment"
+                        :title="$t('comments.editTitle')"
                     >
-                        Edit
+                        {{ $t('comments.edit') }}
                     </button>
                     <button
                         @click="deleteComment(idx, comment)"
                         class="text-red-500 hover:text-red-700 text-xs md:text-sm px-2 py-1 rounded border border-red-200 bg-red-50"
-                        title="Delete comment"
+                        :title="$t('comments.deleteTitle')"
                         :disabled="editingIdx === idx"
                     >
-                        Delete
+                        {{ $t('comments.delete') }}
                     </button>
                 </div>
             </div>
         </div>
-    <div v-else class="text-slate-400 text-sm md:text-base">No comments</div>
+    <div v-else class="text-slate-400 text-sm md:text-base">{{ $t('comments.none') }}</div>
     </div>
 </div>
 

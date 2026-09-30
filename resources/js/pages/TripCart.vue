@@ -9,14 +9,14 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <Head title="Trip Cart" />
+            <Head :title="$t('tripCart.title')" />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- Main Content -->
             <main class="flex-1">
                 <!-- Page Header -->
                 <div class="mx-auto max-w-6xl px-4 py-4 md:p-4">
-                    <h1 class="mb-2 text-lg font-bold text-slate-900 md:text-xl">Trip Cart</h1>
+                    <h1 class="mb-2 text-lg font-bold text-slate-900 md:text-xl">{{ $t('tripCart.title') }}</h1>
                 </div>
 
                 <!-- Cart Content -->
@@ -56,7 +56,7 @@
                                                     d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
                                                 />
                                             </svg>
-                                            <span>Group of {{ item.pax }}</span>
+                                            <span>{{ $t('booking.groupOf', { count: item.pax }) }}</span>
                                         </div>
                                         <div v-if="item.date" class="flex items-center gap-2">
                                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -110,7 +110,7 @@
                                     :disabled="selectedCount === 0"
                                     class="mt-2 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:mt-0"
                                 >
-                                    Book now
+                                    {{ $t('actions.book') }}
                                 </button>
                             </div>
                         </div>
@@ -161,25 +161,25 @@
                             </defs>
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-lg font-medium text-slate-900">Your cart is empty</h3>
-                        <p class="mb-1 text-slate-700">Checkout some packages below</p>
-                        <p class="mb-4 text-slate-500">you might find just what you're looking for!</p>
+                        <h3 class="mb-2 text-lg font-medium text-slate-900">{{ $t('cart.empty') }}</h3>
+                        <p class="mb-1 text-slate-700">{{ $t('tripCart.emptyHint1') }}</p>
+                        <p class="mb-4 text-slate-500">{{ $t('tripCart.emptyHint2') }}</p>
                         <Link
                             :href="route('home')"
                             class="inline-flex items-center rounded-md border border-transparent bg-[var(--color-skyblue)] px-4 py-2 mb-3 text-sm font-medium text-white hover:bg-[var(--color-skyblue-dark)]"
                         >
-                            Explore Packages
+                            {{ $t('tripCart.explorePackages') }}
                         </Link>
                     </div>
 
                     <!-- You might also like -->
                     <div v-if="recommendations.length > 0" class="mb-6">
-                        <h2 class="mb-4 text-lg font-bold text-black">You might also like</h2>
+                        <h2 class="mb-4 text-lg font-bold text-black">{{ $t('tripCart.youMightLike') }}</h2>
                         <div class="relative">
                             <!-- <button
                                 class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(recRowRef, -1)"
-                                aria-label="Scroll left"
+                                :aria-label="$t('common.scrollLeft')"
                             >
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -205,14 +205,14 @@
                                             </svg>
                                             <span>{{ rec.rating || '0.0' }} ({{ rec.reviews_count || 0 }}) {{ rec.booked || 0 }} Booked</span> -->
                                         </div>
-                                        <div class="mt-2 text-sm font-bold">from {{ formatPriceNoDecimals(getLowestPrice(rec.pricing_tiers)) }}</div>
+                                        <div class="mt-2 text-sm font-bold">{{ $t('common.from') }} {{ formatPriceNoDecimals(getLowestPrice(rec.pricing_tiers)) }}</div>
                                     </div>
                                 </Link>
                             </div>
                             <!-- <button
                                 class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(recRowRef, 1)"
-                                aria-label="Scroll right"
+                                :aria-label="$t('common.scrollRight')"
                             >
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -223,12 +223,12 @@
 
                     <!-- Featured Destinations -->
                     <div v-if="featuredDestinations.length > 0" class="mb-6">
-                        <h2 class="mb-4 text-lg font-bold text-black">Featured Destinations</h2>
+                        <h2 class="mb-4 text-lg font-bold text-black">{{ $t('tripCart.featuredDestinations') }}</h2>
                         <div class="relative">
                             <!-- <button
                                 class="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(destRowRef, -1)"
-                                aria-label="Scroll left"
+                                :aria-label="$t('common.scrollLeft')"
                             >
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -271,7 +271,7 @@
                             <!-- <button
                                 class="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white"
                                 @click="scrollRow(destRowRef, 1)"
-                                aria-label="Scroll right"
+                                :aria-label="$t('common.scrollRight')"
                             >
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -285,18 +285,18 @@
             <!-- Edit Modal -->
             <div v-if="isEditOpen" class="modal-overlay overflow-hidden overflow-y-auto">
                 <div class="modal-card m-5 p-4 md:p-5">
-                    <div class="mb-3 text-base font-semibold text-slate-900">Booking Details</div>
+                    <div class="mb-3 text-base font-semibold text-slate-900">{{ $t('booking.details') }}</div>
 
                     <!-- Package Title -->
                     <div class="mb-4 rounded-lg bg-gray-50 p-3">
-                        <h3 class="font-medium text-slate-900">{{ editPkg?.title || 'Package' }}</h3>
+                        <h3 class="font-medium text-slate-900">{{ editPkg?.title || $t('booking.package') }}</h3>
                     </div>
                     <div class="space-y-4">
                         <div class="grid gap-4 md:grid-cols-2">
                             <div class="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4">
                                 <!-- Date -->
                                 <div>
-                                    <label class="mb-2 block text-sm font-medium text-slate-700">Select check-in date</label>
+                                    <label class="mb-2 block text-sm font-medium text-slate-700">{{ $t('tripCart.selectCheckIn') }}</label>
                                     <!-- <input type="date" v-model="editDate" :min="todayStr" -->
                                     <input
                                         type="date"
@@ -312,13 +312,13 @@
                                         (editOriginal && cartItems.find((it) => it.id === editOriginal.id)?.type === 'accommodation')
                                     "
                                 >
-                                    <div class="mb-2 text-sm font-medium text-slate-700">Bed type</div>
+                                    <div class="mb-2 text-sm font-medium text-slate-700">{{ $t('tripCart.bedType') }}</div>
                                     <select
                                         v-model="editBedType"
                                         class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                                     >
-                                        <option value="queen">Queen</option>
-                                        <option value="twin">Twin</option>
+                                        <option value="queen">{{ $t('tripCart.queen') }}</option>
+                                        <option value="twin">{{ $t('tripCart.twin') }}</option>
                                     </select>
                                 </div>
                                 <!-- Tiers (hidden for accommodation) -->
@@ -330,7 +330,7 @@
                                         )
                                     "
                                 >
-                                    <div class="mb-2 text-sm font-medium text-slate-700">Select package</div>
+                                    <div class="mb-2 text-sm font-medium text-slate-700">{{ $t('tripCart.selectPackage') }}</div>
                                     <div class="space-y-2">
                                         <label
                                             v-for="tier in editTiers"
@@ -350,14 +350,14 @@
                                                 </svg>
                                             </div>
                                             <span class="text-sm font-medium text-slate-900">{{ 
-                                                tier.pax === 1 ? 'Solo' : `Group of ${tier.pax}`
+                                                tier.pax === 1 ? $t('booking.solo') : $t('booking.groupOf', { count: tier.pax })
                                             }}</span>
                                             <span class="ml-auto text-sm font-medium text-slate-600"
                                                 >{{ formatPriceNoDecimals(tier.price) }} per person</span
                                             >
                                         </label>
                                         <div v-if="!editTiers.length" class="rounded-lg border border-slate-200 p-3 text-sm text-slate-500">
-                                            No packages available
+                                            {{ $t('tripCart.noPackages') }}
                                         </div>
                                     </div>
                                 </div>
@@ -365,7 +365,7 @@
 
                             <!-- Guest Names & Ages Section -->
                             <div class="rounded-lg border border-gray-200 bg-white p-4">
-                                <h4 class="mb-3 text-sm font-medium text-slate-900">Guest Information</h4>
+                                <h4 class="mb-3 text-sm font-medium text-slate-900">{{ $t('cartBooking.guestInformation') }}</h4>
                                 <div class="space-y-4">
                                     <div
                                         v-for="n in editGuestCount"
@@ -373,7 +373,7 @@
                                         class="mb-5 flex flex-col gap-2 md:mb-3 md:flex-row md:gap-3"
                                     >
                                         <div class="w-full md:flex-1">
-                                            <label :for="'guest-name-' + n" class="mb-1 block text-xs text-slate-500">Guest {{ n }} Name</label>
+                                            <label :for="'guest-name-' + n" class="mb-1 block text-xs text-slate-500">{{ $t('tripCart.guestName', { n }) }}</label>
                                             <input
                                                 :id="'guest-name-' + n"
                                                 type="text"
@@ -384,14 +384,14 @@
                                             />
                                         </div>
                                         <div class="w-full md:w-24">
-                                            <label :for="'guest-age-' + n" class="mb-1 block text-xs text-slate-500">Age</label>
+                                            <label :for="'guest-age-' + n" class="mb-1 block text-xs text-slate-500">{{ $t('booking.ageLabel') }}</label>
                                             <input
                                                 :id="'guest-age-' + n"
                                                 type="number"
                                                 min="0"
                                                 class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                                                 v-model.number="editGuests[n - 1].age"
-                                                placeholder="Age"
+                                                :placeholder="$t('booking.age')"
                                                 required
                                             />
                                         </div>
@@ -411,7 +411,7 @@
                             class="rounded-lg border border-gray-200 bg-blue-50 p-3"
                         >
                             <div class="flex items-center justify-between">
-                                <span class="text-sm font-medium text-slate-700">Total Amount</span>
+                                <span class="text-sm font-medium text-slate-700">{{ $t('booking.totalAmount') }}</span>
                                 <span class="text-lg font-bold text-blue-600">{{ formatPriceNoDecimals(editTotalAmount) }}</span>
                             </div>
                         </div>
@@ -421,10 +421,10 @@
                             @click="closeEditModal"
                             class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                         >
-                            Cancel
+                            {{ $t('actions.cancel') }}
                         </button>
                         <button @click="saveEditChanges" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-                            Save changes
+                            {{ $t('tripCart.saveChanges') }}
                         </button>
                     </div>
                 </div>
@@ -436,6 +436,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { useCart } from '@/composables/useCart';
@@ -704,7 +705,7 @@ watch(editTier, (newTier) => {
 
 function proceedToBooking() {
     if (selectedCount.value === 0) {
-        alert('Please select at least one item to book.');
+        alert(t('tripCart.selectItem'));
         return;
     }
 

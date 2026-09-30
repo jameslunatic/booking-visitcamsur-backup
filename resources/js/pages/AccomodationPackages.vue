@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { locale, t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
@@ -106,7 +107,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading tour packages';
+        packagesError.value = t('errors.loadAccommodations');
         // Try cache as fallback
         const cache = localStorage.getItem('packageList');
         if (cache) {
@@ -205,7 +206,30 @@ const groupedPackages = computed(() => {
         }
     });
 
-    return Array.from(groups.values());
+    return Array.from(groups.values()).sort((a, b) => {
+        const aIsWinter = a.seasonal_tags?.some(
+            (tag: any) => tag.slug?.toLowerCase() === 'winter-package',
+        );
+
+        const bIsWinter = b.seasonal_tags?.some(
+            (tag: any) => tag.slug?.toLowerCase() === 'winter-package',
+        );
+
+        // Winter packages first
+        if (aIsWinter && !bIsWinter) return -1;
+        if (!aIsWinter && bIsWinter) return 1;
+
+        // Then lowest starting price first
+        const aPrice = Number(
+            a.lowestPricePackage?.total_amount ?? a.total_amount ?? Number.MAX_SAFE_INTEGER,
+        );
+
+        const bPrice = Number(
+            b.lowestPricePackage?.total_amount ?? b.total_amount ?? Number.MAX_SAFE_INTEGER,
+        );
+
+        return aPrice - bPrice;
+    });
 });
 
 const allTags = computed(() => {
@@ -290,7 +314,7 @@ function addToTripCart(item: any) {
     };
 
     addToCart(cartItem);
-    showSuccess(`"${cartItem.title}" added to your trip cart!`, 'Added to Cart');
+    showSuccess(t('cart.addedMessage', { title: cartItem.title }), t('cart.addedTitle'));
 }
 
 function bookNow(accommodation: any) {
@@ -311,10 +335,10 @@ function viewPackage(accommodation: any) {
 </script>
 <template>
     <Head>
-        <title>CamSur Accommodation Packages — Book Hotels, Villas & Resorts | VisitCamSur</title>
+        <title>{{ $t('meta.accommodations.title') }}</title>
         <meta
             name="description"
-            content="Find and book the best accommodation packages in Camarines Sur — villas, cabins, resorts, and hotels. Curated stays from Villa Del Rey, Gota Village Resort, and more on VisitCamSur."
+            :content="$t('meta.accommodations.description')"
         />
         <meta
             name="keywords"
@@ -324,13 +348,13 @@ function viewPackage(accommodation: any) {
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/accommodations" />
-        <meta property="og:title" content="CamSur Accommodation Packages — Book Hotels, Villas & Resorts" />
-        <meta property="og:description" content="Find and book the best accommodations in Camarines Sur. Villas, cabins, resorts, and hotels." />
+        <meta property="og:title" :content="$t('meta.accommodations.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.accommodations.description')" />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CamSur Accommodation Packages" />
-        <meta name="twitter:description" content="Find and book the best accommodations in Camarines Sur." />
+        <meta name="twitter:title" :content="$t('meta.accommodations.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.accommodations.description')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -370,7 +394,7 @@ function viewPackage(accommodation: any) {
                                                                 />
                                                             </svg>
                                                         </span>
-                                                        <span>Featured Package</span>
+                                                        <span>{{ $t('accommodations.featuredPackage') }}</span>
                                                     </div>
                                                     <img :src="item.featured_image.url" alt="" />
                                                     <div class="absolute bottom-0 z-10 w-full bg-gray-900/50 pt-5 pb-10 text-white">
@@ -389,7 +413,7 @@ function viewPackage(accommodation: any) {
                             </div>
                             <button
                                 @click="introBanner = false"
-                                aria-label="Close intro banner"
+                                :aria-label="$t('accommodations.closeBanner')"
                                 class="absolute top-6 right-6 z-20 rounded-full bg-black/60 p-3 text-white transition-all hover:bg-black/80"
                             >
                                 <svg width="24" height="24" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -412,8 +436,8 @@ function viewPackage(accommodation: any) {
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
                 <div class="flex justify-between">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">Experiences Packages</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">Rest well. Explore more.</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('accommodations.title') }}</h2>
+                        <p class="text-xs text-slate-700 md:text-sm">{{ $t('accommodations.subtitle') }}</p>
                     </div>
 
                     <div class="p-3">
@@ -422,7 +446,7 @@ function viewPackage(accommodation: any) {
                                 v-model="selectedTag"
                                 class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             >
-                                <option value="">All Packages</option>
+                                <option value="">{{ $t('accommodations.allPackages') }}</option>
                                 <option v-for="tag in allTags" :key="tag" :value="tag.slug">
                                     {{ tag.name }}
                                 </option>
@@ -486,7 +510,7 @@ function viewPackage(accommodation: any) {
                                 <div
                                     class="absolute top-2 left-2 rounded-md bg-[var(--color-skyblue)] px-2 py-1 text-[11px] font-semibold text-white capitalize shadow-sm"
                                 >
-                                    Featured
+                                    {{ $t('accommodations.featured') }}
                                 </div>
                             </template>
                         </div>
@@ -587,7 +611,7 @@ function viewPackage(accommodation: any) {
                                         {{
                                             new Date(
                                                 item.recommended_start_date,
-                                            ).toLocaleDateString('en-US', {
+                                            ).toLocaleDateString(locale, {
                                                 month: 'short',
                                                 day: '2-digit',
                                             })
@@ -596,7 +620,7 @@ function viewPackage(accommodation: any) {
                                         {{
                                             new Date(
                                                 item.recommended_end_date,
-                                            ).toLocaleDateString('en-US', {
+                                            ).toLocaleDateString(locale, {
                                                 month: 'short',
                                                 day: '2-digit',
                                             })
@@ -627,7 +651,7 @@ function viewPackage(accommodation: any) {
                                         </svg>
                                     </span>
 
-                                    <span>Shuttle included</span>
+                                    <span>{{ $t('accommodations.shuttleIncluded') }}</span>
                                 </div>
                             </div>
 
@@ -644,7 +668,7 @@ function viewPackage(accommodation: any) {
                                 >
                                         <div class="min-w-0">
                                             <div class="text-[9px] font-bold uppercase tracking-wide text-gray-400">
-                                                Total Package Price starts at
+                                                {{ $t('accommodations.priceStartsAt') }}
                                             </div>
 
                                             <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
@@ -659,7 +683,7 @@ function viewPackage(accommodation: any) {
                                         </div>
 
                                         <div class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400">
-                                            Lowest price among available packages
+                                            {{ $t('accommodations.lowestPriceNote') }}
                                         </div>
                                 </div>
 
@@ -710,7 +734,7 @@ function viewPackage(accommodation: any) {
                                         @click.stop.prevent="viewPackage(item)"
                                         class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                     >
-                                        View Packages
+                                        {{ $t('actions.viewPackages') }}
                                     </button>
                                 </div>
                             </div>

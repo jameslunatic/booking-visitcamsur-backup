@@ -4,7 +4,7 @@
         <div class="vc-modal-background" @click="closeModal"></div>
         <div class="vc-modal-card">
             <header class="vc-modal-card-head">
-                <h2 class="vc-modal-card-title">Booking Summary</h2>
+                <h2 class="vc-modal-card-title">{{ $t('booking.summaryTitle') }}</h2>
             </header>
             <section class="vc-modal-card-body">
                 <!-- <img v-if="paymentLogo" :src="paymentLogo" alt="Payment Logo" class="vc-payment-logo" @error="onImageError" />
@@ -14,53 +14,53 @@
                 <div class="vc-payment-details rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">
                     <div class="flex flex-col gap-2 text-sm text-gray-700">
                         <div class="flex justify-between">
-                            <span class="font-medium">Package:</span><span class="text-gray-900">{{ packageName }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.package') }}</span><span class="text-gray-900">{{ packageName }}</span>
                         </div>
                         <div class="flex justify-between" v-if="location">
-                            <span class="font-medium">Location:</span><span class="text-gray-900">{{ location }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.location') }}</span><span class="text-gray-900">{{ location }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="font-medium">Date:</span><span class="text-gray-900">{{ date }}</span>
+                            <span class="font-medium">{{ $t('booking.date') }}</span><span class="text-gray-900">{{ date }}</span>
                         </div>
                         <div class="flex justify-between" v-if="time">
-                            <span class="font-medium">Time:</span><span class="text-gray-900">{{ time }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.time') }}</span><span class="text-gray-900">{{ time }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="font-medium">Pax:</span><span class="text-gray-900">{{ pax }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.pax') }}</span><span class="text-gray-900">{{ pax }}</span>
                         </div>
                         <div class="flex justify-between" v-if="leadGuest">
-                            <span class="font-medium">Lead Guest:</span><span class="text-gray-900">{{ leadGuest }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.leadGuest') }}</span><span class="text-gray-900">{{ leadGuest }}</span>
                         </div>
                         <div class="flex justify-between" v-if="email">
-                            <span class="font-medium">Email:</span><span class="text-gray-900">{{ email }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.email') }}</span><span class="text-gray-900">{{ email }}</span>
                         </div>
                         <div class="flex justify-between" v-if="contact">
-                            <span class="font-medium">Contact:</span><span class="text-gray-900">{{ contact }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.contact') }}</span><span class="text-gray-900">{{ contact }}</span>
                         </div>
                         <div class="flex justify-between" v-if="description">
-                            <span class="font-medium">Description:</span><span class="text-gray-900">{{ description }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.description') }}</span><span class="text-gray-900">{{ description }}</span>
                         </div>
                         <div class="flex justify-between" v-if="referenceNo">
-                            <span class="font-medium">Reference No.:</span><span class="font-mono text-gray-900">{{ referenceNo }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.referenceNo') }}</span><span class="font-mono text-gray-900">{{ referenceNo }}</span>
                         </div>
                         <div class="flex justify-between" v-if="paymentMethod">
-                            <span class="font-medium">Payment Method:</span>
+                            <span class="font-medium">{{ $t('booking.summary.paymentMethod') }}</span>
                                 <span class="font-mono text-gray-900">{{ paymentMethodLabel }}</span>
                         </div>
                         <div class="flex justify-between" v-if="packagePrice">
-                            <span class="font-medium">Package Price:</span
+                            <span class="font-medium">{{ $t('booking.summary.packagePrice') }}</span
                             ><span class="font-mono text-gray-900">{{
                                 packagePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                             }}</span>
                         </div>
                         <div class="flex justify-between" v-if="shuttle">
-                            <span class="font-medium">Shuttle Service:</span
+                            <span class="font-medium">{{ $t('booking.summary.shuttleService') }}</span
                             ><span class="font-mono text-gray-900">{{
                                 shuttle.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                             }}</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="font-semibold text-gray-900">Amount:</span>
+                            <span class="font-semibold text-gray-900">{{ $t('booking.summary.amount') }}</span>
                             <span>
                                 <span class="text-lg font-bold text-green-700">{{ formatCurrency(amount) }}</span>
                                 <!-- <span v-if="pax >= 2 && pax <= 6" class="ml-2 text-xs font-bold text-gray-500">total Package Price</span> -->
@@ -70,7 +70,7 @@
                 </div>
             </section>
             <footer class="vc-modal-card-foot">
-                <button class="vc-btn vc-btn-secondary" @click="closeModal">Cancel</button>
+                <button class="vc-btn vc-btn-secondary" @click="closeModal">{{ $t('actions.cancel') }}</button>
                 <button
                     class="vc-btn vc-btn-success"
                     style="width: 100%"
@@ -78,7 +78,7 @@
                     :disabled="isConfirmingPayment"
                     :class="{ 'vc-btn-loading': isConfirmingPayment }"
                 >
-                    {{ isConfirmingPayment ? 'Processing...' : 'Complete Payment' }}
+                    {{ isConfirmingPayment ? $t('common.processing') : $t('booking.submitPayment') }}
                 </button>
             </footer>
         </div>
@@ -91,6 +91,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import axios from 'axios';
 import { computed, ref } from 'vue';
+import { t } from '@/utils/i18n';
 
 
 const { showSuccess, showError } = useToast();
@@ -188,7 +189,7 @@ const paymentLogo = computed(() => {
 
 function getApiErrorMessage(errorData: any, status?: number): string {
     if (!errorData) {
-        return 'Something went wrong. Please try again.';
+        return t('errors.generic');
     }
 
     if (errorData.errors && typeof errorData.errors === 'object') {
@@ -217,8 +218,8 @@ function getApiErrorMessage(errorData: any, status?: number): string {
     }
 
     return status
-        ? `Request failed with status ${status}. Please try again.`
-        : 'Something went wrong. Please try again.';
+        ? t('errors.requestFailed', { status })
+        : t('errors.generic');
 }
 
 async function confirmPayment() {
@@ -316,7 +317,7 @@ async function confirmPayment() {
 
             if (!bookingReference) {
                 console.error('Full booking response:', JSON.stringify(bookingData, null, 2));
-                throw new Error('No booking reference found in booking response. Please check the API response structure.');
+                throw new Error(t('errors.generic'));
             }
 
             localStorage.setItem('pending_booking_ref', String(bookingReference));
@@ -352,7 +353,7 @@ async function confirmPayment() {
             const data = response.data;
 
             if (!data) {
-                throw new Error('Invalid payment URL response.');
+                throw new Error(t('errors.paymentUrlFailed'));
             } 
             if (data.success && data.data?.payment_url) {
                 const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
@@ -374,7 +375,7 @@ async function confirmPayment() {
                 console.error('Payment URL not found in response:', data);
 
                 throw new Error(
-                    data.message || 'Payment URL creation failed.'
+                    data.message || t('errors.paymentUrlFailed')
                 );
             }
         } else if (props.referenceNo) {
@@ -421,10 +422,10 @@ async function confirmPayment() {
                 window.location.href = data.data.payment_url;
             } else {
                 console.error('Payment URL not found in response:', data);
-                alert(data.message || 'Payment URL creation failed.');
+                alert(data.message || t('errors.paymentUrlFailed'));
             }
         } else {
-            throw new Error('Booking data is missing. Please try again.');
+            throw new Error(t('errors.bookingDataMissing'));
         }
     } catch (err) {
         console.error(
@@ -438,7 +439,7 @@ async function confirmPayment() {
         const errorMessage =
             err instanceof Error
                 ? err.message
-                : 'Payment confirmation failed. Please check your connection and try again.';
+                : t('errors.paymentMessage');
 
         showError(errorMessage);
     }
