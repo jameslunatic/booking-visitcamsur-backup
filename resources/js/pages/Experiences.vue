@@ -1,19 +1,19 @@
 <template>
     <Head>
-        <title>CamSur Experiences — Adventures, Tours & Activities in Camarines Sur | VisitCamSur</title>
-        <meta name="description" content="Discover unforgettable experiences in Camarines Sur: mountain biking, ATV adventures, island hopping, waterfall trekking, wakeboarding, and more on VisitCamSur." />
+        <title>{{ $t('meta.experiences.title') }}</title>
+        <meta name="description" :content="$t('meta.experiences.description')" />
         <meta name="keywords" content="CamSur experiences, Camarines Sur activities, island hopping Caramoan, mountain biking CamSur, ATV adventures, waterfall trekking, wakeboarding Philippines" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/experiences" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/experiences" />
-        <meta property="og:title" content="CamSur Experiences — Adventures, Tours & Activities" />
-        <meta property="og:description" content="Discover unforgettable experiences in Camarines Sur — mountain biking, ATV, island hopping, waterfall trekking, and more." />
+        <meta property="og:title" :content="$t('meta.experiences.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.experiences.description')" />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CamSur Experiences" />
-        <meta name="twitter:description" content="Adventures, tours, and activities across Camarines Sur." />
+        <meta name="twitter:title" :content="$t('meta.experiences.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.experiences.description')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -45,7 +45,7 @@
                             <div class="inset-0 overflow-hidden w-full h-full">
                                 <img
                                     src="images/zeach.jpg"
-                                    alt="Coming Soon"
+                                    :alt="$t('common.comingSoon')"
                                     class="absolute inset-0 w-full h-full object-cover"
                                 />
                             </div>
@@ -54,8 +54,8 @@
                                 <div class="absolute inset-0 z-10 flex items-center justify-center p-6 md:p-24">
                                     <div class="max-w-full w-full flex items-center md:flex-col gap-6 md:gap-0 md:items-start">
                                         <div class="mt-10 mb-6 md:mb-8">
-                                            <h2 class="text-xl md:text-xl lg:text-4xl font-bold text-white">Discover CamSur</h2>
-                                            <p class="text-sm md:text-lg text-slate-200 mt-2">Explore the Philippines’ best kept secret.</p>
+                                            <h2 class="text-xl md:text-xl lg:text-4xl font-bold text-white">{{ $t('nav.discoverCamSur') }}</h2>
+                                            <p class="text-sm md:text-lg text-slate-200 mt-2">{{ $t('experiences.tagline') }}</p>
                                         </div>
                                         <div class="flex md:flex-row gap-4 md:gap-6 items-start">
                                             
@@ -125,7 +125,7 @@
                                     <div class="w-full overflow-hidden rounded-lg bg-gray-200 h-40 sm:h-48 md:h-64 flex items-center justify-center">
                                         <img
                                             :src="getExperienceImage(item)"
-                                            alt="Experience Image"
+                                            :alt="$t('experiences.imageAlt')"
                                             class="h-full w-full object-cover rounded-lg"
                                             
                                         />

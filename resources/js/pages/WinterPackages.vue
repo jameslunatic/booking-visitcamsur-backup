@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
@@ -92,7 +93,7 @@ async function fetchWinterPackages(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading winter packages';
+        packagesError.value = t('errors.loadAccommodations');
         // Try cache as fallback
         const cache = localStorage.getItem('winterPackagesList');
         if (cache) {
@@ -140,7 +141,7 @@ function addToTripCart(item: any) {
     };
 
     addToCart(cartItem);
-    showSuccess(`"${cartItem.title}" added to your trip cart!`, 'Added to Cart');
+    showSuccess(t('cart.addedMessage', { title: cartItem.title }), t('cart.addedTitle'));
 }
 </script>
 
@@ -157,12 +158,12 @@ function addToTripCart(item: any) {
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
-            <h2 class="text-lg font-bold text-black md:text-xl">Winter Packages</h2>
-            <p class="text-xs text-slate-700 md:text-sm">Special winter season accommodation packages for your CamSur Adventure</p>
+            <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('winter.title') }}</h2>
+            <p class="text-xs text-slate-700 md:text-sm">{{ $t('winter.subtitle') }}</p>
 
             <!-- Loading State -->
             <div v-if="loadingPackages" class="mt-8 flex items-center justify-center">
-                <div class="text-lg text-gray-500">Loading winter packages...</div>
+                <div class="text-lg text-gray-500">{{ $t('winter.loading') }}</div>
             </div>
 
             <!-- Error State -->
@@ -219,7 +220,7 @@ function addToTripCart(item: any) {
                         <!-- Days, Nights, and Pax Information -->
                         <div class="px-5">
                             <CardDescription>{{ item.duration_text }}</CardDescription>
-                            <CardDescription>Good for {{ item.number_of_pax }} Pax</CardDescription>
+                            <CardDescription>{{ $t('accommodations.goodForPax', { count: item.number_of_pax }) }}</CardDescription>
                         </div>
 
                         <!-- Price Section -->
@@ -235,13 +236,13 @@ function addToTripCart(item: any) {
                                     @click.stop.prevent="addToTripCart(item)"
                                     class="flex-1 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
                                 >
-                                    Add to Trip Cart
+                                    {{ $t('actions.addToTripCart') }}
                                 </button>
                                 <button
                                     @click.stop.prevent="router.visit(`${route('packages.book', item.id)}?type=accommodation`)"
                                     class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
                                 >
-                                    Book Now
+                                    {{ $t('actions.book') }}
                                 </button>
                             </div>
                         </div>
@@ -256,15 +257,15 @@ function addToTripCart(item: any) {
                     :disabled="currentPage === 1 || loadingPackages"
                     @click="fetchWinterPackages(currentPage - 1)"
                 >
-                    Previous
+                    {{ $t('pagination.previous') }}
                 </button>
-                <span class="flex items-center text-sm text-gray-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                <span class="flex items-center text-sm text-gray-600">{{ $t('pagination.pageOf', { current: currentPage, last: lastPage }) }}</span>
                 <button
                     class="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 disabled:opacity-50"
                     :disabled="currentPage === lastPage || loadingPackages"
                     @click="fetchWinterPackages(currentPage + 1)"
                 >
-                    Next
+                    {{ $t('pagination.next') }}
                 </button>
             </div>
         </section>

@@ -20,7 +20,7 @@
             ></video>
             <button
                 @click="isVideoModalOpen = false"
-                aria-label="Close video"
+                :aria-label="$t('common.close')"
                 class="absolute top-4 right-4 text-white bg-opacity-75 rounded-full p-2 hover:bg-opacity-100 transition"
             >
                 <svg width="20" height="20" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +53,7 @@
 
                 <!-- <CategoryIcons /> -->
                 <main class="flex-1">
-                    <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+                    <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
                     <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
                     <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                         <!-- Breadcrumb -->
@@ -61,7 +61,7 @@
                         <!-- Title -->
                         <h1 class="mb-2 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
 
-                        <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? 'Adventure' }}</span>
+                        <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? $t('packageDetails.adventure') }}</span>
                         <!-- Info Row: Location, Heart, Comment, Share -->
                         <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
                             <div class="flex items-center gap-1">
@@ -156,7 +156,7 @@
                                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                                     />
                                 </svg>
-                                <span class="text-sm md:text-base">1 Day</span>
+                                <span class="text-sm md:text-base">{{ $t('packageDetails.oneDay') }}</span>
                             </div>
                             <div class="flex items-center gap-1">
                                 <svg class="h-4 w-4 text-slate-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -166,7 +166,7 @@
                                         d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0z"
                                     />
                                 </svg>
-                                <span class="text-sm md:text-base">Max {{ pkg.max_people || 8 }}</span>
+                                <span class="text-sm md:text-base">{{ $t('packageDetails.maxPeople', { count: pkg.max_people || 8 }) }}</span>
                             </div>
                         </div>
                         <!-- Description Box -->
@@ -179,13 +179,13 @@
                                         @click="showFullDescription = true"
                                         class="ml-2 text-sm font-semibold text-blue-600 md:text-base"
                                     >
-                                        See More
+                                        {{ $t('common.seeMore') }}
                                     </button>
                                 </span>
                                 <span v-else>
                                     {{ pkg.description }}
                                     <button @click="showFullDescription = false" class="ml-2 text-sm font-semibold text-blue-600 md:text-base">
-                                        See Less
+                                        {{ $t('common.seeLess') }}
                                     </button>
                                 </span>
                             </div>
@@ -208,15 +208,15 @@
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                         </svg>
-                                        Added to Cart
+                                        {{ $t('cart.added') }}
                                     </span>
-                                    <span v-else>Add to Trip Cart</span>
+                                    <span v-else>{{ $t('actions.addToTripCart') }}</span>
                                 </button>
                                 <button
                                     @click="navigateToBooking"
                                     class="flex-1 rounded-lg bg-[var(--color-skyblue)] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]"
                                 >
-                                    Book Now
+                                    {{ $t('actions.book') }}
                                 </button>
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                         </svg>
                                     </div>
-                                        <span class="text-base font-semibold text-slate-900 md:text-lg">Inclusions</span>
+                                        <span class="text-base font-semibold text-slate-900 md:text-lg">{{ $t('packageDetails.inclusions') }}</span>
                                 </div>
                                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
                                     <div
@@ -271,9 +271,9 @@
                                         />
                                     </svg>
                                 </div>
-                                <h3 class="mb-1 text-sm font-medium text-slate-600">No Inclusions Listed</h3>
+                                <h3 class="mb-1 text-sm font-medium text-slate-600">{{ $t('packageDetails.noInclusions') }}</h3>
                                 <p class="max-w-xs text-center text-xs text-slate-500">
-                                    Package inclusions and details will be provided upon booking confirmation.
+                                    {{ $t('packageDetails.inclusionsHint') }}
                                 </p>
                             </div>
                         </div>
@@ -288,7 +288,7 @@
                                         </svg>
 
                                     </div>
-                                        <span class="text-base font-semibold text-slate-900 md:text-lg">Itinerary</span>
+                                        <span class="text-base font-semibold text-slate-900 md:text-lg">{{ $t('packageDetails.itinerary') }}</span>
                                 </div>
                                 <div v-if="pkg.duration_days > 1" class="flex flex-col gap-10 lg:grid lg:grid-cols-3">
                                     <div
@@ -298,7 +298,7 @@
                                         >
                                         <!-- Day header -->
                                         <div class="mt-6 bg-[var(--color-skyblue)] text-white w-fit px-6 rounded-xl py-1">
-                                            Day {{ day }}
+                                            {{ $t('packageDetails.dayN', { n: day }) }}
                                         </div>
 
                                         <!-- Activities -->
@@ -370,7 +370,7 @@
                                         >
                                             <span class="flex items-center justify-center text-sm font-medium text-gray-800 md:text-base">
                                                 <div class="mx-3" v-html="item.icon"></div>
-                                                {{ item.title }}
+                                                {{ $t('packageDetails.accordion.' + item.key) }}
                                             </span>
                                             <svg
                                                 :class="[
@@ -398,7 +398,7 @@
                         <!-- Comment Section -->
                         <div class="my-6 md:my-8">
                             <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                                <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">Comments ({{ comments.length }})</h3>
+                                <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">{{ $t('comments.titleCount', { count: comments.length }) }}</h3>
 
                                 <!-- Add Comment Form -->
                                 <div class="mb-4 flex gap-3">
@@ -406,7 +406,7 @@
                                         v-model="commentInput"
                                         @keyup.enter="addComment"
                                         type="text"
-                                        placeholder="Share your thoughts about this accommodation..."
+                                        :placeholder="$t('comments.placeholder')"
                                         class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                         :disabled="isCommenting"
                                     />
@@ -415,16 +415,16 @@
                                         :disabled="!commentInput?.trim() || isCommenting"
                                         class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
                                     >
-                                        {{ isCommenting ? 'Posting...' : 'Post' }}
+                                        {{ isCommenting ? $t('comments.posting') : $t('comments.post') }}
                                     </button>
                                 </div>
 
                                 <!-- Comments List -->
                                 <div v-if="loadingComments" class="flex items-center justify-center py-4">
-                                    <div class="text-sm text-slate-500">Loading comments...</div>
+                                    <div class="text-sm text-slate-500">{{ $t('comments.loading') }}</div>
                                 </div>
                                 <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-slate-500">
-                                    No comments yet. Be the first to share your thoughts!
+                                    {{ $t('comments.empty') }}
                                 </div>
                                 <div v-else class="space-y-3">
                                     <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-slate-100 bg-gray-50 p-3">
@@ -437,14 +437,14 @@
                                             <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                                                 <div>
                                                     <div class="text-sm font-medium text-slate-900">
-                                                        {{ comment.user?.name || 'Anonymous' }}
+                                                        {{ comment.user?.name || $t('comments.anonymous') }}
                                                     </div>
                                                     <div class="text-xs text-slate-500">
                                                         {{ formatDate(comment.created_at) }}
                                                     </div>
                                                 </div>
                                                 <div class="relative ml-auto">
-                                                    <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" aria-label="Comment options" class="mx-1 mb-5">
+                                                    <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" :aria-label="$t('comments.options')" class="mx-1 mb-5">
                                                         <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 fill-rule="evenodd"
@@ -475,7 +475,7 @@
                                                 v-model="commentEditInput"
                                                 @keyup.enter="editComment"
                                                 type="text"
-                                                placeholder="Share your thoughts about this accommodation..."
+                                                :placeholder="$t('comments.placeholder')"
                                                 class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                                 :disabled="isCommenting"
                                             />
@@ -484,7 +484,7 @@
                                                 :disabled="!commentEditInput?.trim() || isCommenting"
                                                 class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
                                             >
-                                                {{ isCommenting ? 'Editing...' : 'Edit' }}
+                                                {{ isCommenting ? $t('comments.editing') : $t('comments.edit') }}
                                             </button>
                                         </div>
                                         <div v-else class="text-sm text-slate-700">
@@ -511,7 +511,7 @@
                                         </defs>
                                         </svg>
                                     </span>
-                                    <span>Here's what's ahead</span>
+                                    <span>{{ $t('packageDetails.whatsAhead') }}</span>
                                 </div>
                                 <div v-if="previewImages.length" class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
                                     <div
@@ -521,13 +521,13 @@
                                     >
                                         <img
                                             :src="getImageUrl(img)"
-                                            alt="Preview image"
+                                            :alt="$t('packageDetails.previewAlt')"
                                             class="h-full w-full object-cover"
                                             @error="onImageError($event)"
                                         />
                                     </div>
                                 </div>
-                                <div v-else class="text-sm text-slate-400 md:text-base">No preview images available.</div>
+                                <div v-else class="text-sm text-slate-400 md:text-base">{{ $t('packageDetails.noPreviewImages') }}</div>
                             </div>
                         </div>
                         <!-- Reviews (hidden as requested) -->
@@ -541,7 +541,7 @@
                                     </svg>
 
                                 </h2>
-                                <h2 class="text-base font-bold text-slate-900 md:text-lg">Don't miss these</h2>
+                                <h2 class="text-base font-bold text-slate-900 md:text-lg">{{ $t('packageDetails.dontMiss') }}</h2>
                             </div>
                             
                             <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
@@ -569,7 +569,7 @@
                                             <span class="text-slate-400">|</span>
                                             <!-- Set rec as price_per_person -->
                                             <span>{{ rec.formatted_price }}</span>
-                                            <span class="text-xs text-slate-400">per person</span>
+                                            <span class="text-xs text-slate-400">{{ $t('common.perPerson') }}</span>
                                         </div>
                                     </div>
                                 </Link>
@@ -584,6 +584,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -608,10 +609,11 @@ const SITE_URL = 'https://qa.book.visitcamsur.com';
 const seoTitle = computed(() => {
     const name = pkg.value?.title || pkg.value?.name;
     if (name) {
-        const loc = pkg.value?.location ? ` in ${pkg.value.location}` : '';
-        return `${name}${loc} — Book on VisitCamSur`;
+        return pkg.value?.location
+            ? t('meta.packageDetails.titleWithLocation', { name, location: pkg.value.location })
+            : t('meta.packageDetails.titleNamed', { name });
     }
-    return 'Tour Package — VisitCamSur';
+    return t('meta.packageDetails.title');
 });
 
 const seoDescription = computed(() => {
@@ -620,7 +622,7 @@ const seoDescription = computed(() => {
         const text = String(summary).replace(/\s+/g, ' ').trim();
         return text.length > 160 ? text.substring(0, 157) + '...' : text;
     }
-    return 'Book this Camarines Sur tour package on VisitCamSur — Home of Survivor, Home of Adventure.';
+    return t('meta.packageDetails.description');
 });
 
 const seoImage = computed(() => {
@@ -796,9 +798,9 @@ const isDescriptionLong = computed(() => {
 
 const breadcrumbItems = computed(() => [
     { title: 'Home', href: '/'},
-    { title: 'Tour Packages', href: '/tour-package' },
+    { title: t('nav.tourPackages'), href: route('tour-package') },
     { title: pkg.value?.activity === 'Rides' ? 'Riders' : pkg.value?.activity || 'Adventure', href: '#' },
-    { title: pkg.value?.title || 'Package Details', href: '#' },
+    { title: pkg.value?.title || t('packageDetails.title'), href: '#' },
 ]);
 
 async function fetchRecommendations() {
@@ -818,21 +820,25 @@ const openAccordion = ref<number | null>(null);
 const accordionItems = [
     {
         icon: '<svg width="25" height="25" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M45.6707 60.8945C41.1617 65.6945 34.9537 77.5341 34.9537 77.5341C34.7038 78.1167 34.2898 78.6142 33.7624 78.9658C33.2349 79.3173 32.6165 79.5077 31.9827 79.5141C31.341 79.5442 30.7066 79.3684 30.172 79.0122C29.6375 78.6559 29.2309 78.1379 29.0117 77.5341C23.8927 67.8341 18.8677 62.2843 16.5227 59.9843C10.2386 56.514 5.30462 51.0307 2.51459 44.4165C-0.275437 37.8022 -0.759305 30.4416 1.14084 23.519C3.04098 16.5964 7.21465 10.5141 12.9903 6.25094C18.766 1.98782 25.808 -0.208423 32.9831 0.0155851C40.1582 0.239593 47.0494 2.8707 52.548 7.4858C58.0465 12.1009 61.8326 18.4318 63.2972 25.4594C64.7619 32.4871 63.8198 39.8031 60.6226 46.2304C57.4254 52.6578 52.159 57.8229 45.6707 60.8945ZM31.9827 15.1445C28.6533 15.1447 25.3987 16.1317 22.6304 17.9814C19.8622 19.8312 17.7045 22.4602 16.4303 25.5361C15.1562 28.612 14.8226 31.9967 15.4719 35.2622C16.1212 38.5276 17.7242 41.5273 20.0781 43.8818C22.4321 46.2363 25.4313 47.8401 28.6966 48.4902C31.9619 49.1403 35.3467 48.8076 38.4229 47.5341C41.4991 46.2607 44.1287 44.1037 45.9791 41.3359C47.8295 38.5681 48.8177 35.3137 48.8187 31.9843C48.8189 29.7731 48.3837 27.5835 47.5377 25.5405C46.6918 23.4975 45.4517 21.6413 43.8883 20.0776C42.325 18.5139 40.4689 17.2731 38.4261 16.4267C36.3834 15.5803 34.1939 15.1448 31.9827 15.1445Z" fill="#2eb9f2"/></svg>',
+        key: 'pickup',
         title: 'Pick-up & Meet-up Instructions',
         content: '',
     },
     {
         icon: '<svg width="25" height="25" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M32.141 -0.0200195C38.4976 -0.0198218 44.7115 1.86526 49.9968 5.39697C55.282 8.92868 59.4013 13.9485 61.8338 19.8213C64.2662 25.6941 64.9026 32.1566 63.6623 38.3911C62.4221 44.6256 59.361 50.3519 54.8661 54.8467C50.3712 59.3414 44.6444 62.4025 38.4098 63.6426C32.1753 64.8826 25.7131 64.2461 19.8403 61.8135C13.9676 59.3808 8.94804 55.2614 5.4165 49.9761C1.88495 44.6907 3.07712e-09 38.4768 0 32.1201C0.000265211 23.596 3.38666 15.4209 9.41423 9.39355C15.4418 3.36616 23.6168 -0.0200195 32.141 -0.0200195ZM39 17.5601L37.96 32.6602C37.821 34.6802 35.831 36.25 33.51 36.25H30.486C28.165 36.25 26.175 34.6802 26.036 32.6602L25 17.5601C24.9451 16.8645 25.0351 16.1653 25.2643 15.5063C25.4935 14.8474 25.857 14.2432 26.3317 13.7319C26.8065 13.2206 27.3821 12.813 28.0223 12.5356C28.6625 12.2582 29.3533 12.1168 30.051 12.1201H33.951C34.6485 12.1171 35.3391 12.2591 35.9791 12.5366C36.619 12.8141 37.1944 13.2212 37.669 13.7324C38.1435 14.2437 38.5068 14.848 38.7359 15.5068C38.965 16.1657 39.0549 16.8647 39 17.5601ZM32.176 41.2803C33.2469 41.2817 34.2933 41.6002 35.183 42.1963C36.0727 42.7924 36.7657 43.639 37.1743 44.6289C37.5829 45.6188 37.6889 46.7077 37.4787 47.7578C37.2686 48.8079 36.7518 49.7719 35.9937 50.5283C35.2357 51.2847 34.2703 51.7995 33.2198 52.0073C32.1692 52.2151 31.0807 52.1066 30.0917 51.6958C29.1027 51.285 28.2578 50.5902 27.6637 49.6992C27.0696 48.8082 26.753 47.7608 26.754 46.6899C26.7545 45.9789 26.8951 45.2749 27.1677 44.6182C27.4404 43.9614 27.8397 43.3652 28.3429 42.8628C28.8461 42.3604 29.4434 41.962 30.1005 41.6904C30.7577 41.4189 31.4619 41.2796 32.173 41.2803H32.176Z" fill="#2eb9f2"/></svg>',
+        key: 'knowBefore',
         title: 'Know before booking',
         content: 'Please ensure you have read and understood all requirements, restrictions, and reccomendations before making your booking.',
     },
     {
         icon: '<svg width="25" height="25" viewBox="0 0 64 71" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M58.918 69.02C58.2684 69.6461 57.4022 69.9972 56.5 70H13C13 70 0 72.08 0 61V15C0 11.0218 1.58035 7.2066 4.3934 4.39355C7.20644 1.58051 11.0218 0 15 0H49C52.9782 0 56.7936 1.58051 59.6066 4.39355C62.4197 7.2066 64 11.0218 64 15V60.8901C64 65.5901 61.632 67.91 58.918 69.02ZM31.5 10C30.61 10 29.74 10.2638 28.9999 10.7583C28.2599 11.2528 27.6831 11.9556 27.3425 12.7778C27.0019 13.6001 26.9128 14.505 27.0865 15.3779C27.2601 16.2508 27.6887 17.0528 28.318 17.6821C28.9474 18.3115 29.7492 18.7399 30.6221 18.9136C31.495 19.0872 32.3998 18.9978 33.2221 18.6572C34.0443 18.3166 34.7472 17.74 35.2416 17C35.7361 16.26 36 15.39 36 14.5C36 13.3065 35.5259 12.1618 34.682 11.3179C33.8381 10.474 32.6935 10 31.5 10ZM36 29.5C36 28.3065 35.5259 27.1618 34.682 26.3179C33.8381 25.474 32.6935 25 31.5 25C30.3065 25 29.1619 25.474 28.318 26.3179C27.4741 27.1618 27 28.3065 27 29.5V42.5C27 43.6935 27.4741 44.8382 28.318 45.6821C29.1619 46.526 30.3065 47 31.5 47C32.6935 47 33.8381 46.526 34.682 45.6821C35.5259 44.8382 36 43.6935 36 42.5V29.5ZM57.058 53.6401C54.6538 55.183 51.8567 56.0021 49 56H15C14.3383 55.9957 13.6778 55.9457 13.023 55.8501L13 56C13 56 7 55.74 7 60C7 62.87 9.712 63.2299 11.49 63.1699C11.8161 63.0624 12.1567 63.0051 12.5 63H51V62.8799C51 62.8799 51.34 62.95 51.851 63H53.7C55.255 62.83 56.917 62.1301 57 59.8901C57.062 58.1501 57.069 55.9701 57.058 53.6401Z" fill="#2eb9f2"/></svg>',
+        key: 'useGuide',
         title: 'Use Guide',
         content: 'Instructions on how to use your booking confirmation, what to bring, and how to prepare for your tour experience.',
     },
     {
         icon: '<svg width="25" height="25" viewBox="0 0 66 71" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15 0H51C54.9782 0 58.7936 1.58051 61.6066 4.39355C64.4197 7.2066 66 11.0218 66 15V56C66 59.9782 64.4197 63.7934 61.6066 66.6064C58.7936 69.4195 54.9782 71 51 71H15C11.0218 71 7.20644 69.4195 4.3934 66.6064C1.58035 63.7934 0 59.9782 0 56V15C0 11.0218 1.58035 7.2066 4.3934 4.39355C7.20644 1.58051 11.0218 0 15 0ZM47.5 39H19.5C18.5717 39 17.6815 38.6315 17.0251 37.9751C16.3687 37.3187 16 36.4283 16 35.5C16 34.5717 16.3687 33.6813 17.0251 33.0249C17.6815 32.3685 18.5717 32 19.5 32H47.5C48.4283 32 49.3185 32.3685 49.9749 33.0249C50.6313 33.6813 51 34.5717 51 35.5C51 36.4283 50.6313 37.3187 49.9749 37.9751C49.3185 38.6315 48.4283 39 47.5 39ZM36.5 22H19.5C18.5717 22 17.6815 21.6315 17.0251 20.9751C16.3687 20.3187 16 19.4283 16 18.5C16 17.5717 16.3687 16.6813 17.0251 16.0249C17.6815 15.3685 18.5717 15 19.5 15H36.5C37.4283 15 38.3185 15.3685 38.9749 16.0249C39.6313 16.6813 40 17.5717 40 18.5C40 19.4283 39.6313 20.3187 38.9749 20.9751C38.3185 21.6315 37.4283 22 36.5 22ZM19.5 48H47.5C48.4283 48 49.3185 48.3685 49.9749 49.0249C50.6313 49.6813 51 50.5717 51 51.5C51 52.4283 50.6313 53.3187 49.9749 53.9751C49.3185 54.6315 48.4283 55 47.5 55H19.5C18.5717 55 17.6815 54.6315 17.0251 53.9751C16.3687 53.3187 16 52.4283 16 51.5C16 50.5717 16.3687 49.6813 17.0251 49.0249C17.6815 48.3685 18.5717 48 19.5 48Z" fill="#2eb9f2"/></svg>',
+        key: 'terms',
         title: 'Terms and Conditions',
         content: 'By booking this tour, you agree to our terms and conditions. Cancellation policy, refund policy, and other important terms apply.',
     },
@@ -971,7 +977,7 @@ async function fetchPackageDetails(updateCache = true) {
         // if (props.fallback) {
         //     pkg.value = props.fallback;
         // }
-        error.value = e.message || 'Error loading package';
+        error.value = t('errors.loadPackage');
     } finally {
         loading.value = false;
     }
@@ -981,7 +987,7 @@ function addToTripCart() {
     // Get the lowest price tier as default
     const tiers = Array.isArray(pkg.value?.pricing_tiers) ? pkg.value?.pricing_tiers : [];
     if (tiers.length === 0) {
-        alert('No pricing information available for this package.');
+        alert(t('packageDetails.noPricing'));
         return;
     }
 
@@ -1003,7 +1009,7 @@ function addToTripCart() {
     };
 
     addToCart(cartItem);
-    showSuccess(`"${pkg.value?.title || pkg.value?.name}" added to your trip cart!`, 'Added to Cart');
+    showSuccess(t('cart.addedMessage', { title: pkg.value?.title || pkg.value?.name }), t('cart.addedTitle'));
 }
 
 // Like functionality
@@ -1016,7 +1022,7 @@ async function toggleLike(packageId: number, event: Event) {
     const token = localStorage.getItem('token');
     if (!token) {
         // Redirect to login or show login modal
-        // alert('Please login to like packages');
+        // alert(t('errors.loginToLike'));
         // return;
         window.location.href = '/login';
     }

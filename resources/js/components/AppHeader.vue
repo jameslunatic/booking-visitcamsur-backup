@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import LanguageSelector from '@/components/LanguageSelector.vue';
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
@@ -197,7 +198,7 @@ onUnmounted(() => {
     >
         <div class="container mx-auto flex max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
-            <button @click="toggleMobileMenu" :aria-label="isMobileMenuOpen ? 'Close menu' : 'Open menu'" :aria-expanded="isMobileMenuOpen" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-3">
+            <button @click="toggleMobileMenu" :aria-label="isMobileMenuOpen ? $t('nav.closeMenu') : $t('nav.openMenu')" :aria-expanded="isMobileMenuOpen" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-3">
                 <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -282,27 +283,27 @@ onUnmounted(() => {
             <nav class="flex w-full items-center justify-center gap-6 text-white">
                 <!-- Menu Links -->
                 <div class="hidden items-center gap-6 lg:flex">
-                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Home</Link>
+                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('nav.home') }}</Link>
                     <Link
                         :href="route('tour-package')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
                         :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
-                        Tour Packages
+                        {{ $t('nav.tourPackages') }}
                     </Link>
                     <Link
                         :href="route('accommodations')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
                         :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
-                        Experiences
+                        {{ $t('nav.experiences') }}
                     </Link>
                     <Link
                         :href="route('experiences')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
                         :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
                     >
-                        Discover CamSur
+                        {{ $t('nav.discoverCamSur') }}
                     </Link>
                 </div>
 
@@ -317,24 +318,24 @@ onUnmounted(() => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent class="mt-2 w-56">
                             <div class="px-3 py-2">
-                                <div class="text-sm font-medium">{{ props.user.first_name + ' ' + props.user.last_name || 'User' }}</div>
+                                <div class="text-sm font-medium">{{ props.user.first_name + ' ' + props.user.last_name || $t('common.user') }}</div>
                                 <div class="text-xs text-slate-500">{{ props.user.email || 'user@example.com' }}</div>
                             </div>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <Link :href="route('home')" class="px-3 py-2 text-sm">Home</Link>
+                                <Link :href="route('home')" class="px-3 py-2 text-sm">{{ $t('nav.home') }}</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <Link :href="route('profile.edit')" class="px-3 py-2 text-sm">Profile</Link>
+                                <Link :href="route('profile.edit')" class="px-3 py-2 text-sm">{{ $t('account.profile') }}</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <Link :href="route('my-bookings')" class="px-3 py-2 text-sm">My Bookings</Link>
+                                <Link :href="route('my-bookings')" class="px-3 py-2 text-sm">{{ $t('account.myBookings') }}</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <button @click="logout" class="w-full px-3 py-2 text-left text-sm text-red-600">Logout</button>
+                                <button @click="logout" class="w-full px-3 py-2 text-left text-sm text-red-600">{{ $t('account.logout') }}</button>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -342,8 +343,13 @@ onUnmounted(() => {
 
                 <!-- Guest User -->
                 <div v-else class="hidden items-center gap-4 lg:flex">
-                    <a href="/register" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Sign Up</a>
-                    <a href="/login" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">Login</a>
+                    <a href="/register" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.signUp') }}</a>
+                    <a href="/login" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.login') }}</a>
+                </div>
+
+                <!-- Language (desktop) -->
+                <div class="hidden lg:block">
+                    <LanguageSelector :light="!isScrolled" />
                 </div>
 
                 <!-- Cart (desktop only, stays in nav) -->
@@ -386,8 +392,8 @@ onUnmounted(() => {
                     >
                         <div class="p-4">
                             <div class="mb-3 flex items-center justify-between">
-                                <h3 class="text-lg font-semibold text-slate-900">Shopping Cart</h3>
-                                <span class="text-sm text-slate-500">{{ cartItemCount }} item{{ cartItemCount !== 1 ? 's' : '' }}</span>
+                                <h3 class="text-lg font-semibold text-slate-900">{{ $t('cart.title') }}</h3>
+                                <span class="text-sm text-slate-500">{{ $t('cart.itemCount', { count: cartItemCount }) }}</span>
                             </div>
 
                             <!-- Cart Items -->
@@ -403,7 +409,7 @@ onUnmounted(() => {
                                         <p v-if="item.date" class="text-xs text-slate-500">{{ item.date }}</p>
                                         <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
                                     </div>
-                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" aria-label="Remove from cart" class="text-red-500 hover:text-red-700">
+                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" :aria-label="$t('actions.removeFromCart')" class="text-red-500 hover:text-red-700">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -413,21 +419,21 @@ onUnmounted(() => {
 
                             <!-- Empty Cart -->
                             <div v-else class="py-8 text-center">
-                                <img src="/images/Cart.svg" alt="Empty Cart" class="mx-auto h-12 w-12 text-slate-300" />
-                                <p class="mt-2 text-sm text-slate-500">Your cart is empty</p>
+                                <img src="/images/Cart.svg" :alt="$t('cart.emptyAlt')" class="mx-auto h-12 w-12 text-slate-300" />
+                                <p class="mt-2 text-sm text-slate-500">{{ $t('cart.empty') }}</p>
                             </div>
 
                             <!-- Cart Footer -->
                             <div v-if="cartItems.length > 0" class="mt-4 border-t border-gray-200 pt-4">
                                 <div class="mb-3 flex items-center justify-between">
-                                    <span class="text-lg font-semibold text-slate-900">Total:</span>
+                                    <span class="text-lg font-semibold text-slate-900">{{ $t('common.total') }}</span>
                                     <span class="text-lg font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
                                 </div>
                                 <a
                                     :href="route('trip-cart')"
                                     class="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-blue-700"
                                 >
-                                    View Cart
+                                    {{ $t('actions.viewCart') }}
                                 </a>
                             </div>
                         </div>
@@ -475,8 +481,8 @@ onUnmounted(() => {
                     >
                         <div class="p-4">
                             <div class="mb-3 flex items-center justify-between">
-                                <h3 class="text-lg font-semibold text-slate-900">Shopping Cart</h3>
-                                <span class="text-sm text-slate-500">{{ cartItemCount }} item{{ cartItemCount !== 1 ? 's' : '' }}</span>
+                                <h3 class="text-lg font-semibold text-slate-900">{{ $t('cart.title') }}</h3>
+                                <span class="text-sm text-slate-500">{{ $t('cart.itemCount', { count: cartItemCount }) }}</span>
                             </div>
 
                             <!-- Cart Items -->
@@ -492,7 +498,7 @@ onUnmounted(() => {
                                         <p v-if="item.date" class="text-xs text-slate-500">{{ item.date }}</p>
                                         <p class="text-sm font-semibold text-blue-600">₱{{ item.price?.toLocaleString() }}</p>
                                     </div>
-                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" aria-label="Remove from cart" class="text-red-500 hover:text-red-700">
+                                    <button @click="removeCartItem(item.id, item.date, item.cartItemId)" :aria-label="$t('actions.removeFromCart')" class="text-red-500 hover:text-red-700">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -502,21 +508,21 @@ onUnmounted(() => {
 
                             <!-- Empty Cart -->
                             <div v-else class="py-8 text-center">
-                                <img src="/images/Cart.svg" alt="Empty Cart" class="mx-auto h-12 w-12 text-slate-300" />
-                                <p class="mt-2 text-sm text-slate-500">Your cart is empty</p>
+                                <img src="/images/Cart.svg" :alt="$t('cart.emptyAlt')" class="mx-auto h-12 w-12 text-slate-300" />
+                                <p class="mt-2 text-sm text-slate-500">{{ $t('cart.empty') }}</p>
                             </div>
 
                             <!-- Cart Footer -->
                             <div v-if="cartItems.length > 0" class="mt-4 border-t border-gray-200 pt-4">
                                 <div class="mb-3 flex items-center justify-between">
-                                    <span class="text-lg font-semibold text-slate-900">Total:</span>
+                                    <span class="text-lg font-semibold text-slate-900">{{ $t('common.total') }}</span>
                                     <span class="text-lg font-bold text-blue-600">₱{{ cartTotal.toLocaleString() }}</span>
                                 </div>
                                 <a
                                     :href="route('trip-cart')"
                                     class="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-blue-700"
                                 >
-                                    View Cart
+                                    {{ $t('actions.viewCart') }}
                                 </a>
                             </div>
                         </div>
@@ -524,7 +530,7 @@ onUnmounted(() => {
                 </div>
                 <Link :href="props.user === null ? route('tour-package') : route('login')">
                 <div class="bg-[#3d7ad1] font-semibold text-[#fadc3f] px-2 md:px-4 py-2 rounded-lg hover:bg-[#255bb5] whitespace-nowrap">
-                    BOOK NOW
+                    {{ $t('actions.bookNow') }}
                 </div>
                 </Link>
             </div>
@@ -576,14 +582,14 @@ onUnmounted(() => {
 
             <!-- Mobile Navigation -->
             <nav class="p-4">
-                <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Home</Link>
+                <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">{{ $t('nav.home') }}</Link>
                 <!-- <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link> -->
-                <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Tour Packages</Link>
+                <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('nav.tourPackages') }}</Link>
                 <Link :href="route('accommodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700"
-                    >Experiences</Link
+                    >{{ $t('nav.experiences') }}</Link
                 >
                 <Link :href="route('experiences')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">
-                        Discover CamSur
+                        {{ $t('nav.discoverCamSur') }}
                 </Link>
 
                 <!-- <a :href="route('trip-cart')" class="flex items-center gap-2 py-2 text-gray-700 transition-colors hover:text-blue-600">
@@ -596,6 +602,10 @@ onUnmounted(() => {
                         {{ cartItemCount > 99 ? '99+' : cartItemCount }}
                     </span>
                 </a> -->
+
+                <div class="my-2 border-t border-gray-100 pt-2">
+                    <LanguageSelector block />
+                </div>
 
                 <!-- Mobile Loading State -->
                 <div v-if="props.isLoading" class="space-y-2">
@@ -615,7 +625,7 @@ onUnmounted(() => {
                             <span class="text-sm font-medium text-blue-600">{{ props.user.first_name?.charAt(0).toUpperCase() || 'U' }}</span>
                         </div>
                         <div>
-                            <div class="text-sm font-medium">{{ props.user.first_name || 'User' }}</div>
+                            <div class="text-sm font-medium">{{ props.user.first_name || $t('common.user') }}</div>
                             <div class="text-xs text-gray-500">{{ props.user.email || 'user@example.com' }}</div>
                         </div>
                     </div>
@@ -628,7 +638,7 @@ onUnmounted(() => {
                             />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        Profile
+                        {{ $t('account.profile') }}
                     </Link>
                     <button @click="logout" class="flex w-full items-center gap-2 py-2 text-left text-red-600 transition-colors hover:text-red-700">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -638,16 +648,16 @@ onUnmounted(() => {
                                 d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                             />
                         </svg>
-                        Logout
+                        {{ $t('account.logout') }}
                     </button>
                 </div>
 
                 <!-- Mobile Guest User Links -->
                 <div v-else class="space-y-0">
-                    <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Sign Up</a> -->
-                    <!-- <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">Login</a> -->
-                    <Link :href="route('register')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Sign Up</Link>
-                    <Link :href="route('login')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">Login</Link>
+                    <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">{{ $t('account.signUp') }}</a> -->
+                    <!-- <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">{{ $t('account.login') }}</a> -->
+                    <Link :href="route('register')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('account.signUp') }}</Link>
+                    <Link :href="route('login')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('account.login') }}</Link>
                 </div>
             </nav>
         </div>

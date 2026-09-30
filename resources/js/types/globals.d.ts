@@ -22,5 +22,8 @@ declare module 'vue' {
         $inertia: typeof Router;
         $page: Page;
         $headManager: ReturnType<typeof createHeadManager>;
+        $t: typeof import("@/utils/i18n").t;
+        $tf: typeof import("@/utils/i18n").getTranslatedField;
+        $status: typeof import("@/utils/i18n").statusLabel;
     }
 }

@@ -30,8 +30,9 @@
             <ToastContainer />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
             <!-- <CategoryIcons /> -->
-            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
+            
             <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
                 <!-- Title -->
@@ -52,14 +53,14 @@
                     >
                         <div>
                             <h2 class="text-sm font-semibold text-slate-900 md:text-base">
-                                {{ showVirtualTour ? '360° Virtual Tour' : 'Photos' }}
+                                {{ showVirtualTour ? $t('accommodationDetails.virtualTour') : $t('accommodationDetails.photos') }}
                             </h2>
 
                             <p class="text-xs text-slate-500">
                                 {{
                                     showVirtualTour
                                         ? 'Explore this accommodation in 360°'
-                                        : 'View accommodation photos'
+                                        : $t('accommodationDetails.viewPhotos')
                                 }}
                             </p>
                         </div>
@@ -76,7 +77,7 @@
                                         : 'text-slate-500 hover:text-slate-700'
                                 ]"
                             >
-                                Photos
+                                {{ $t('accommodationDetails.photos') }}
                             </button>
 
                             <button
@@ -111,7 +112,7 @@
                         ></iframe>
 
                         <!-- Book Now overlay -->
-                        <div
+                        <!-- <div
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
@@ -121,11 +122,11 @@
                                     @click="bookNow"
                                     class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
                                 >
-                                    Book Now
+                                    {{ $t('actions.book') }}
                                 </button>
 
                             </div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <!-- NORMAL PHOTO GALLERY -->
@@ -160,7 +161,7 @@
                             </div>
 
                         </div>
-                        <div
+                        <!-- <div
                             class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
                             <div class="mx-auto flex max-w-6xl justify-end">
@@ -169,10 +170,10 @@
                                     @click="bookNow"
                                     class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
                                 >
-                                    Book Now
+                                    {{ $t('actions.book') }}
                                 </button>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- Fallback -->
                         <div
@@ -210,27 +211,120 @@
                     </div>
 
                 </Card>
+                <div
+                    v-if="groupedPackages.length > 1"
+                    class="mt-6 md:mt-8"
+                >
+                    <div class="mb-5 md:mb-6">
+                        <p class="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
+                            {{ $t('accommodationDetails.collection') }}
+                        </p>
+
+                        <h2 class="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">
+                            {{ pkg.package_group }}
+                        </h2>
+
+                        <p class="mt-1.5 text-sm text-slate-500 md:text-base">
+                            {{ $t('accommodationDetails.collectionHint') }}
+                        </p>
+                    </div>
+
+                    <div
+                        v-if="loadingGroupedPackages"
+                        class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-6"
+                    >
+                        <span class="text-sm text-gray-500">
+                            {{ $t('accommodationDetails.loadingPackages') }}
+                        </span>
+                    </div>
+
+                    <div
+                        v-else
+                        class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                    >
+                        <button
+                            v-for="packageItem in groupedPackages"
+                            :key="packageItem.id"
+                            type="button"
+                            @click="selectPackage(packageItem)"
+                            class="group min-w-[190px] snap-start rounded-xl border bg-white p-4 text-left transition-all duration-200 md:min-w-0"
+                            :class="
+                                packageItem.id === pkg?.id
+                                    ? 'border-2 border-[#2eb9f2] bg-sky-50/70 shadow-sm'
+                                    : 'border-slate-200 hover:border-sky-200 hover:bg-sky-50/30 hover:shadow-sm'
+                            "
+                        >
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <p class="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-sky-500">
+                                        {{ packageItem.room_type }}
+                                    </p>
+
+                                    <p class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 md:text-base">
+                                        {{ packageItem.title }}
+                                    </p>
+                                </div>
+
+                                <div
+                                    v-if="packageItem.id === pkg?.id"
+                                    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-skyblue)] text-xs text-white"
+                                    :aria-label="$t('accommodationDetails.selectedPackage')"
+                                >
+                                    ✓
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+                                <span class="text-xs text-slate-500">
+                                    {{ $t('accommodationDetails.upToGuests', { count: packageItem.number_of_pax }) }}
+                                </span> 
+
+                                <span class="text-xs text-slate-500">
+                                    {{ packageItem.duration_text }}
+                                </span>
+                            </div>
+
+                            <div class="mt-4 border-t border-slate-100 pt-3">
+                                <p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                                    {{ $t('tours.totalPackagePrice') }}
+                                </p>
+
+                                <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+                                    <span class="text-lg font-extrabold leading-none text-skyblue">
+                                        ${{ Number(packageItem.total_amount_usd || 0).toLocaleString() }}
+                                    </span>
+
+                                    <span class="text-lg font-bold text-gray-500">
+                                        ≈ ₱{{ Number(packageItem.total_amount || 0).toLocaleString() }} PHP
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
                 <!-- Seasonal Title & Description -->
                 <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
                 <div>
-                    <h1 class="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
+                    <p class="pt-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
+                        {{ $t('accommodationDetails.accommodation') }}
+                    </p>
+                    <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ pkg.title }}</h1>
                 </div>
-                <div class="mb-6 rounded-lg bg-blue-50 p-3 text-slate-700 md:rounded-xl md:p-4">
-                    <div class="text-sm md:text-base">
-                        <span >
+                <div class="mb-7 rounded-xl border border-sky-100 bg-sky-50/70 p-4 md:mb-8 md:p-5">
+                    <div class="border-l-2 border-sky-400 pl-4">
+                        <p class="text-sm leading-6 text-slate-600 md:text-base">
                             {{ pkg.description }}
-                        </span>
+                        </p>
                     </div>
                 </div>
+                
                 
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="pkg && pkg.inclusion && pkg.inclusion.length">
-                        <div class="mb-3 flex items-center gap-2 md:mb-4">
+                        <div class="mb-4 flex items-center gap-3 md:mb-5">
                             <!-- Plus Icon with Box Background -->
-                            <div
-                                class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]"
-                            >
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-500">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
@@ -243,8 +337,8 @@
                                 </svg>
                             </div>
 
-                            <span class="text-base font-semibold text-slate-900 md:text-lg">
-                                Inclusions
+                            <span class="text-base font-bold text-slate-900 md:text-lg">
+                                {{ $t('packageDetails.inclusions') }}
                             </span>
                         </div>
 
@@ -311,14 +405,61 @@
                         </div>
 
                         <h3 class="mb-1 text-sm font-medium text-slate-600">
-                            No Inclusions Listed
+                            {{ $t('packageDetails.noInclusions') }}
                         </h3>
 
                         <p class="max-w-xs text-center text-xs text-slate-500">
-                            Package inclusions and details will be provided upon booking confirmation.
+                            {{ $t('packageDetails.inclusionsHint') }}
                         </p>
                     </div>
+                    <!-- Package Actions -->
+                    <div
+                        class="mt-8 border-t border-slate-100 pt-6 md:mt-10 md:pt-8"
+                    >
+                        <div class="flex flex-col gap-3 sm:flex-row">
+                            <button
+                                @click="addToTripCart"
+                                :disabled="isInCart"
+                                :class="[
+                                    'flex-1 rounded-lg border py-3 text-sm font-semibold transition-all duration-200',
+                                    isInCart
+                                        ? 'cursor-not-allowed border-green-200 bg-green-50 text-green-700'
+                                        : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:shadow-sm',
+                                ]"
+                            >
+                                <span
+                                    v-if="isInCart"
+                                    class="flex items-center justify-center gap-2"
+                                >
+                                    <svg
+                                        class="h-4 w-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M5 13l4 4L19 7"
+                                        />
+                                    </svg>
+                                    {{ $t('cart.added') }}
+                                </span>
+
+                                <span v-else>{{ $t('actions.addToTripCart') }}</span>
+                            </button>
+
+                            <button
+                                @click="bookNow"
+                                class="flex-1 rounded-lg bg-[#2eb9f2] py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-500"
+                            >
+                                {{ $t('actions.book') }}
+                            </button>
+                        </div>
+                    </div>
                 </div>
+                
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 mt-3 text-slate-500" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
@@ -351,7 +492,7 @@
                             </svg>
                         </div>
 
-                        <div class="mx-3 mt-0.5 justify-center font-semibold">Inclusions</div>
+                        <div class="mx-3 mt-0.5 justify-center font-semibold">{{ $t('packageDetails.inclusions') }}</div>
                     </div>
                     <div class="grid grid-cols-1">
                         <div class="mx-3 mt-3 flex" v-for="(item, idx) in pkg.inclusion" :key="item?.id || item?.title || idx">
@@ -367,39 +508,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="my-6 md:my-8" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
-                    <div class="flex flex-col gap-3 sm:flex-row">
-                        <button
-                            @click="addToTripCart"
-                            :disabled="isInCart"
-                            :class="[
-                                'flex-1 rounded-lg py-3 text-sm font-semibold transition-colors',
-                                isInCart
-                                    ? 'cursor-not-allowed border border-green-300 bg-green-50 text-green-700'
-                                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-                            ]"
-                        >
-                            <span v-if="isInCart" class="flex items-center justify-center gap-2">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                                Added to Cart
-                            </span>
-                            <span v-else>Add to Trip Cart</span>
-                        </button>
-                        <button
-                            @click="bookNow"
-                            class="flex-1 rounded-lg bg-[#2eb9f2] py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-500"
-                        >
-                            Book Now
-                        </button>
-                    </div>
-                </div>
+                
 
                 <!-- Comment Section -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">Comments ({{ comments.length }})</h3>
+                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">{{ $t('comments.titleCount', { count: comments.length }) }}</h3>
 
                         <!-- Add Comment Form -->
                         <div class="mb-4 flex gap-3">
@@ -407,7 +521,7 @@
                                 v-model="commentInput"
                                 @keyup.enter="addComment"
                                 type="text"
-                                placeholder="Share your thoughts about this accommodation..."
+                                :placeholder="$t('comments.placeholder')"
                                 class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                 :disabled="isCommenting"
                             />
@@ -416,16 +530,16 @@
                                 :disabled="!commentInput?.trim() || isCommenting"
                                 class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-300"
                             >
-                                {{ isCommenting ? 'Posting...' : 'Post' }}
+                                {{ isCommenting ? $t('comments.posting') : $t('comments.post') }}
                             </button>
                         </div>
 
                         <!-- Comments List -->
                         <div v-if="loadingComments" class="flex items-center justify-center py-4">
-                            <div class="text-sm text-slate-500">Loading comments...</div>
+                            <div class="text-sm text-slate-500">{{ $t('comments.loading') }}</div>
                         </div>
                         <div v-else-if="comments.length === 0" class="py-4 text-center text-sm text-slate-500">
-                            No comments yet. Be the first to share your thoughts!
+                            {{ $t('comments.empty') }}
                         </div>
                         <div v-else class="space-y-3">
                             <div v-for="comment in comments" :key="comment.id" class="rounded-lg border border-slate-100 bg-slate-50 p-3">
@@ -436,14 +550,14 @@
                                     <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                                         <div>
                                             <div class="text-sm font-medium text-slate-900">
-                                                {{ comment.user?.name || 'Anonymous' }}
+                                                {{ comment.user?.name || $t('comments.anonymous') }}
                                             </div>
                                             <div class="text-xs text-slate-500">
                                                 {{ formatDate(comment.created_at) }}
                                             </div>
                                         </div>
                                         <div class="relative ml-auto">
-                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" aria-label="Comment options" class="mx-1 mb-5">
+                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" :aria-label="$t('comments.options')" class="mx-1 mb-5">
                                                 <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         fill-rule="evenodd"
@@ -474,7 +588,7 @@
                                         v-model="commentEditInput"
                                         @keyup.enter="editComment"
                                         type="text"
-                                        placeholder="Share your thoughts about this accommodation..."
+                                        :placeholder="$t('comments.placeholder')"
                                         class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                                         :disabled="isCommenting"
                                     />
@@ -483,7 +597,7 @@
                                         :disabled="!commentEditInput?.trim() || isCommenting"
                                         class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-gray-300"
                                     >
-                                        {{ isCommenting ? 'Editing...' : 'Edit' }}
+                                        {{ isCommenting ? $t('comments.editing') : $t('comments.edit') }}
                                     </button>
                                 </div>
                                 <div v-else class="text-sm text-slate-700">
@@ -500,9 +614,9 @@
                         <!-- <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                         <div>
                             <div v-for="item in accordionItems" :key="item.title" class="mb-1 border-b border-gray-300 last:border-b-0">
-                                <span class="text-sm font-medium text-slate-800 md:text-base">{{ item.title }}</span>
+                                <span class="text-sm font-medium text-slate-800 md:text-base">{{ $t('packageDetails.accordion.terms') }}</span>
                                 <div class="px-2 text-xs text-slate-600 md:text-sm">
-                                    {{ item.content }}
+                                    {{ $t('accommodationDetails.termsContent') }}
                                 </div>
                             </div>
                         </div>
@@ -511,7 +625,7 @@
 
                 <!-- Info Row: Rating, Duration, Max -->
                 <div v-if="recommendations.length" class="mt-8 md:my-10">
-                    <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">Don't miss these</h2>
+                    <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">{{ $t('packageDetails.dontMiss') }}</h2>
                     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
                         <Link
                             v-for="rec in recommendations"
@@ -544,6 +658,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -553,7 +668,7 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
@@ -578,15 +693,19 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 
+const groupedPackages = ref<any[]>([]);
+const loadingGroupedPackages = ref(false);
+
 const SITE_URL = 'https://qa.book.visitcamsur.com';
 
 const seoTitle = computed(() => {
     const name = pkg.value?.title || pkg.value?.name;
     if (name) {
-        const loc = pkg.value?.location ? ` in ${pkg.value.location}` : '';
-        return `${name}${loc} — Book Your Stay on VisitCamSur`;
+        return pkg.value?.location
+            ? t('meta.accommodationDetails.titleWithLocation', { name, location: pkg.value.location })
+            : t('meta.accommodationDetails.titleNamed', { name });
     }
-    return 'Accommodation — VisitCamSur';
+    return t('meta.accommodationDetails.title');
 });
 
 const seoDescription = computed(() => {
@@ -595,7 +714,7 @@ const seoDescription = computed(() => {
         const text = String(summary).replace(/\s+/g, ' ').trim();
         return text.length > 160 ? text.substring(0, 157) + '...' : text;
     }
-    return 'Book this Camarines Sur accommodation on VisitCamSur — your CamSur getaway awaits.';
+    return t('meta.accommodationDetails.description');
 });
 
 const seoImage = computed(() => {
@@ -712,7 +831,7 @@ function addToTripCart() {
 
     // addToCart({ ...old minimal payload... })
     addToCart(cartItem);
-    showSuccess('Added to Trip Cart');
+    showSuccess(t('cart.addedTitle'));
 }
 
 function bookNow() {
@@ -821,13 +940,31 @@ onMounted(async () => {
     await fetchPackageDetails(true);
 });
 
-onMounted(() => {
+function startImageCarousel() {
+    if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+    }
+
     if (pkg.value?.images?.length > 1) {
-        intervalId = setInterval(() => {
-            currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
+        intervalId = window.setInterval(() => {
+            if (!pkg.value?.images?.length) return;
+
+            currentIndex.value =
+                (currentIndex.value + 1) % pkg.value.images.length;
         }, 3500);
     }
-});
+}
+watch(
+    () => pkg.value?.id,
+    async () => {
+        currentIndex.value = 0;
+        showVirtualTour.value = false;
+        startImageCarousel();
+
+        await fetchComments();
+    },
+);
 
 onBeforeUnmount(() => {
     if (intervalId) {
@@ -848,14 +985,18 @@ async function fetchPackageDetails(updateCache = true) {
 
         const freshPackage = data.data || data;
 
-        console.log('API package:', freshPackage);
-        console.log('API virtual tour:', freshPackage?.virtual_tour_url);
+        // console.log('API package:', freshPackage);
+        // console.log('API virtual tour:', freshPackage?.virtual_tour_url);
 
         // Always update Vue with the latest API data
         pkg.value = freshPackage;
 
-        console.log('Vue package:', pkg.value);
-        console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
+        // console.log('Vue package:', pkg.value);
+        // console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
+
+        //call the package_group 
+        await fetchGroupedPackages();
+        // console.log('Vue package:', pkg.value);
 
         // Save fresh data to cache when requested
         if (updateCache) {
@@ -879,9 +1020,63 @@ async function fetchPackageDetails(updateCache = true) {
             pkg.value = props.fallback;
         }
 
-        error.value = e.message || 'Error loading package';
+        error.value = t('errors.loadPackage');
     } finally {
         loading.value = false;
+    }
+}
+
+async function fetchGroupedPackages() {
+    const packageGroup = pkg.value?.package_group?.trim();
+
+    console.log('Current package:', pkg.value);
+    console.log('Package group:', packageGroup);
+
+    if (!packageGroup) {
+        groupedPackages.value = [];
+        return;
+    }
+
+    loadingGroupedPackages.value = true;
+
+    try {
+        const params = new URLSearchParams({
+            package_group: packageGroup,
+            per_page: '300',
+        });
+
+        const url = `${API_BASE}/accommodation-packages?${params.toString()}`;
+
+        console.log('Grouped packages URL:', url);
+
+        const res = await fetch(url, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+
+        if (!res.ok) {
+            throw new Error('Failed to fetch grouped packages');
+        }
+
+        const data = await res.json();
+
+        console.log('Grouped packages API response:', data);
+
+        const packages = Array.isArray(data.data) ? data.data : [];
+
+        groupedPackages.value = packages.sort(
+            (a: any, b: any) =>
+                Number(a.total_amount ?? Number.MAX_SAFE_INTEGER) -
+                Number(b.total_amount ?? Number.MAX_SAFE_INTEGER),
+        );
+
+        // console.log('Grouped packages:', groupedPackages.value);
+    } catch (e) {
+        console.error('Grouped packages fetch error:', e);
+        groupedPackages.value = [];
+    } finally {
+        loadingGroupedPackages.value = false;
     }
 }
 
@@ -931,7 +1126,7 @@ async function toggleLike(packageId: number, event: Event) {
         }
     } catch (error) {
         console.error('Error toggling like:', error);
-        alert('Failed to update like. Please try again.');
+        alert(t('errors.likeFailed'));
     } finally {
         likingPackages.value.delete(packageId);
     }
@@ -979,7 +1174,7 @@ async function addComment() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Please login to add comments');
+        alert(t('comments.loginToAdd'));
         return;
     }
 
@@ -1012,10 +1207,10 @@ async function addComment() {
         // Refresh comments to show the new one
         await fetchComments();
 
-        alert('Comment added successfully!');
+        alert(t('comments.added'));
     } catch (error) {
         console.error('Error adding comment:', error);
-        alert('Failed to add comment. Please try again.');
+        alert(t('comments.addFailed'));
     } finally {
         isCommenting.value = false;
     }
@@ -1050,7 +1245,7 @@ async function deleteComment() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Please login to delete comments');
+        alert(t('comments.loginToDelete'));
         return;
     }
 
@@ -1068,11 +1263,11 @@ async function deleteComment() {
             },
         );
 
-        alert('Comment deleted successfully!');
+        alert(t('comments.deleted'));
         await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error deleting comment:', error);
-        alert('Failed to delete comment. Please try again.');
+        alert(t('comments.deleteFailed'));
     }
 }
 
@@ -1084,7 +1279,7 @@ async function editComment() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Please login to edit comments');
+        alert(t('comments.loginToEdit'));
         return;
     }
 
@@ -1102,13 +1297,13 @@ async function editComment() {
             },
         );
 
-        alert('Comment edited successfully!');
+        alert(t('comments.edited'));
         commentEditInput.value = '';
         isEditingComment.value = false;
         await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error editing comment:', error);
-        alert('Failed to edit comment. Please try again.');
+        alert(t('comments.editFailed'));
     }
 }
 
@@ -1150,7 +1345,7 @@ async function incrementShare(packageId: number, event: Event) {
     const token = localStorage.getItem('token');
     if (!token) {
         // Redirect to login or show login modal
-        alert('Please login to share packages');
+        alert(t('share.loginRequired'));
         return;
     }
 
@@ -1177,13 +1372,22 @@ async function incrementShare(packageId: number, event: Event) {
         }
 
         // Show success message
-        alert('Package shared successfully!');
+        alert(t('share.success'));
     } catch (error) {
         console.error('Error incrementing share:', error);
-        alert('Failed to share package. Please try again.');
+        alert(t('share.failed'));
     } finally {
         sharingPackages.value.delete(packageId);
     }
+}
+
+
+function selectPackage(selectedPackage: any) {
+    if (!selectedPackage || selectedPackage.id === pkg.value?.id) {
+        return;
+    }
+
+    pkg.value = selectedPackage;
 }
 </script>
 

@@ -31,7 +31,7 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
-            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
@@ -46,7 +46,7 @@
                         <span class="text-xs text-slate-600 md:text-sm">{{ pkg.address }}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <span class="text-xs text-slate-600 md:text-sm">Published:</span>
+                        <span class="text-xs text-slate-600 md:text-sm">{{ $t('articles.published') }}</span>
                         <span class="text-xs font-medium text-slate-600 md:text-sm">
                             {{ formatDate(pkg.created_at) }}
                         </span>
@@ -126,6 +126,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -267,14 +268,14 @@ function onImageError(event: Event) {
 }
 
 const wtdBreadcrumbs = [
-    { title: 'Experiences', href: '/experiences' },
-    { title: 'What to do', href: '/what-to-do' },
-    { title: pkg.value?.title || 'Article Details', href: '#' },
+    { title: t('nav.experiences'), href: '/experiences' },
+    { title: t('articles.whatToDo'), href: '/what-to-do' },
+    { title: pkg.value?.title || t('articles.details'), href: '#' },
 ];
 
 const breadcrumbItems = computed(() => [
-    { title: 'Experiences', href: '/experiences' },
-    { title: pkg.value?.title || 'Article Details', href: '#' },
+    { title: t('nav.experiences'), href: '/experiences' },
+    { title: pkg.value?.title || t('articles.details'), href: '#' },
 ]);
 
 onMounted(async () => {
@@ -333,7 +334,7 @@ async function fetchArticleDetails(updateCache = true) {
         if (props.fallback) {
             pkg.value = props.fallback;
         }
-        error.value = e.message || 'Error loading article';
+        error.value = t('errors.loadArticle');
     } finally {
         loading.value = false;
     }

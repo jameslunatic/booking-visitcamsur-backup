@@ -1,4 +1,5 @@
 ddddddd<script setup lang="ts">
+import { t } from '@/utils/i18n';
 import { computed, ref, onMounted } from 'vue';
 
 const reviews = ref<any[]>([]);
@@ -39,7 +40,7 @@ async function fetchReviews() {
         const data = await res.json();
         reviews.value = data.data;
     } catch (e: any) {
-        reviewsError.value = e.message || 'Error loading reviews';
+        reviewsError.value = t('reviews.loadFailed');
     } finally {
         loadingReviews.value = false;
     }
@@ -102,7 +103,7 @@ function onImageError(event: Event) {
         </div>
     </div>
         <div v-else class="rounded-lg md:rounded-xl bg-white p-3 md:p-4 shadow">
-    <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Rating & Reviews</div>
+    <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">{{ $t('reviews.title') }}</div>
         <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
             <div class="flex items-center gap-2">
                 <span class="text-2xl md:text-3xl font-bold text-yellow-500">{{ (reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length).toFixed(2) }}</span>
@@ -157,7 +158,7 @@ function onImageError(event: Event) {
                 </div>
             </div>
         </div>
-    <div v-else class="text-slate-400 text-sm md:text-base">No reviews yet.</div>
+    <div v-else class="text-slate-400 text-sm md:text-base">{{ $t('reviews.empty') }}</div>
     </div>
 </div>
 

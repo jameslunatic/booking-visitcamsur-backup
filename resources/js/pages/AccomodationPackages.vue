@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { locale, t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
@@ -106,7 +107,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading tour packages';
+        packagesError.value = t('errors.loadAccommodations');
         // Try cache as fallback
         const cache = localStorage.getItem('packageList');
         if (cache) {
@@ -164,6 +165,48 @@ const filterPackages = computed(() => {
     }
 
     return list;
+});
+
+const groupedPackages = computed(() => {
+    const groups = new Map<string, any>();
+
+    filterPackages.value.forEach((item) => {
+        const groupName = item.package_group?.trim();
+
+        // Packages without a group remain individually displayed.
+        if (!groupName) {
+            groups.set(`package-${item.id}`, {
+                ...item,
+                lowestPricePackage: item,
+            });
+            return;
+        }
+
+        if (!groups.has(groupName)) {
+            groups.set(groupName, {
+                ...item,
+                lowestPricePackage: item,
+            });
+            return;
+        }
+
+        const group = groups.get(groupName);
+
+        const currentPrice = Number(
+            item.total_amount ?? Number.MAX_SAFE_INTEGER,
+        );
+
+        const lowestPrice = Number(
+            group.lowestPricePackage?.total_amount ??
+                Number.MAX_SAFE_INTEGER,
+        );
+
+        if (currentPrice < lowestPrice) {
+            group.lowestPricePackage = item;
+        }
+    });
+
+    return Array.from(groups.values());
 });
 
 const allTags = computed(() => {
@@ -248,7 +291,7 @@ function addToTripCart(item: any) {
     };
 
     addToCart(cartItem);
-    showSuccess(`"${cartItem.title}" added to your trip cart!`, 'Added to Cart');
+    showSuccess(t('cart.addedMessage', { title: cartItem.title }), t('cart.addedTitle'));
 }
 
 function bookNow(accommodation: any) {
@@ -256,13 +299,23 @@ function bookNow(accommodation: any) {
     // Navigate to booking page
     router.visit(`/packages/${accommodation.id}/book?type=accommodation`);
 }
+function viewPackage(accommodation: any) {
+    if (!accommodation) return;
+
+    router.visit(
+        route(
+            'accommodations.show',
+            accommodation.lowestPricePackage?.id ?? accommodation.id,
+        ),
+    );
+}
 </script>
 <template>
     <Head>
-        <title>CamSur Accommodation Packages — Book Hotels, Villas & Resorts | VisitCamSur</title>
+        <title>{{ $t('meta.accommodations.title') }}</title>
         <meta
             name="description"
-            content="Find and book the best accommodation packages in Camarines Sur — villas, cabins, resorts, and hotels. Curated stays from Villa Del Rey, Gota Village Resort, and more on VisitCamSur."
+            :content="$t('meta.accommodations.description')"
         />
         <meta
             name="keywords"
@@ -272,13 +325,13 @@ function bookNow(accommodation: any) {
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/accommodations" />
-        <meta property="og:title" content="CamSur Accommodation Packages — Book Hotels, Villas & Resorts" />
-        <meta property="og:description" content="Find and book the best accommodations in Camarines Sur. Villas, cabins, resorts, and hotels." />
+        <meta property="og:title" :content="$t('meta.accommodations.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.accommodations.description')" />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CamSur Accommodation Packages" />
-        <meta name="twitter:description" content="Find and book the best accommodations in Camarines Sur." />
+        <meta name="twitter:title" :content="$t('meta.accommodations.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.accommodations.description')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -318,7 +371,7 @@ function bookNow(accommodation: any) {
                                                                 />
                                                             </svg>
                                                         </span>
-                                                        <span>Featured Package</span>
+                                                        <span>{{ $t('accommodations.featuredPackage') }}</span>
                                                     </div>
                                                     <img :src="item.featured_image.url" alt="" />
                                                     <div class="absolute bottom-0 z-10 w-full bg-gray-900/50 pt-5 pb-10 text-white">
@@ -337,7 +390,7 @@ function bookNow(accommodation: any) {
                             </div>
                             <button
                                 @click="introBanner = false"
-                                aria-label="Close intro banner"
+                                :aria-label="$t('accommodations.closeBanner')"
                                 class="absolute top-6 right-6 z-20 rounded-full bg-black/60 p-3 text-white transition-all hover:bg-black/80"
                             >
                                 <svg width="24" height="24" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -360,8 +413,8 @@ function bookNow(accommodation: any) {
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
                 <div class="flex justify-between">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">Experiences Packages</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">Rest well. Explore more.</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('accommodations.title') }}</h2>
+                        <p class="text-xs text-slate-700 md:text-sm">{{ $t('accommodations.subtitle') }}</p>
                     </div>
 
                     <div class="p-3">
@@ -370,7 +423,7 @@ function bookNow(accommodation: any) {
                                 v-model="selectedTag"
                                 class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             >
-                                <option value="">All Packages</option>
+                                <option value="">{{ $t('accommodations.allPackages') }}</option>
                                 <option v-for="tag in allTags" :key="tag" :value="tag.slug">
                                     {{ tag.name }}
                                 </option>
@@ -386,9 +439,18 @@ function bookNow(accommodation: any) {
                     </div>
                 </div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-
-                <Link
+                
+                <!-- Accommodation Packages displayed -->
+                <!-- <Link
                     v-for="item in filterPackages"
+                    :key="item.id"
+                    :href="route('accommodations.show', item.id)"
+                    class="w-full flex-shrink-0"
+                > -->
+                
+                 <!-- Package_Group displayed -->
+                <Link
+                    v-for="item in groupedPackages"
                     :key="item.id"
                     :href="route('accommodations.show', item.id)"
                     class="w-full flex-shrink-0"
@@ -425,7 +487,7 @@ function bookNow(accommodation: any) {
                                 <div
                                     class="absolute top-2 left-2 rounded-md bg-[var(--color-skyblue)] px-2 py-1 text-[11px] font-semibold text-white capitalize shadow-sm"
                                 >
-                                    Featured
+                                    {{ $t('accommodations.featured') }}
                                 </div>
                             </template>
                         </div>
@@ -437,24 +499,22 @@ function bookNow(accommodation: any) {
                                 :href="route('accommodations.show', item.id)"
                                 class="min-w-0 hover:underline "
                             >
-                                <div
-                                    class="mb-1 line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-5 md:text-sm md:leading-5"
-                                >
-                                    <div v-if="item.slug !== 'N/A'">
+                                <div class="mb-1 line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-5 md:text-sm md:leading-5">
+                                        {{ item.package_group || item.title }}
+                                    <!-- Old Packages dispalyed -->
+                                    <!-- <div v-if="item.slug !== 'N/A'">
                                         {{ item.slug }}
                                     </div>
                                     <div v-else>
                                         {{ item.title }}
-                                    </div>
+                                    </div> -->
                                 </div>
                             </Link>
 
                             <!-- Description -->
-                            <div
-                                class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600"
-                            >
+                            <div class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600">
                                 <span class="line-clamp-2">
-                                    {{ item.description }}
+                                    {{ item.description_2 || item.description }}
                                 </span>
                             </div>
 
@@ -528,7 +588,7 @@ function bookNow(accommodation: any) {
                                         {{
                                             new Date(
                                                 item.recommended_start_date,
-                                            ).toLocaleDateString('en-US', {
+                                            ).toLocaleDateString(locale, {
                                                 month: 'short',
                                                 day: '2-digit',
                                             })
@@ -537,7 +597,7 @@ function bookNow(accommodation: any) {
                                         {{
                                             new Date(
                                                 item.recommended_end_date,
-                                            ).toLocaleDateString('en-US', {
+                                            ).toLocaleDateString(locale, {
                                                 month: 'short',
                                                 day: '2-digit',
                                             })
@@ -568,7 +628,7 @@ function bookNow(accommodation: any) {
                                         </svg>
                                     </span>
 
-                                    <span>Shuttle included</span>
+                                    <span>{{ $t('accommodations.shuttleIncluded') }}</span>
                                 </div>
                             </div>
 
@@ -583,69 +643,25 @@ function bookNow(accommodation: any) {
                                     "
                                     class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5"
                                 >
-                                    <div
-                                        class="flex flex-1 items-center justify-between gap-2"
-                                    >
-                                        <!-- Price -->
                                         <div class="min-w-0">
-                                            <div
-                                                class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
-                                            >
-                                                Total Package Price
+                                            <div class="text-[9px] font-bold uppercase tracking-wide text-gray-400">
+                                                {{ $t('accommodations.priceStartsAt') }}
                                             </div>
 
-                                            <div
-                                                class="mt-0.5 flex flex-wrap items-baseline gap-x-1"
-                                            >
-                                                <span
-                                                    class="text-lg font-extrabold leading-none text-skyblue"
-                                                >
-                                                    ${{
-                                                        Number(
-                                                            item.total_amount_usd || 0,
-                                                        ).toLocaleString()
-                                                    }}
+                                            <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+                                                <span class="text-lg font-extrabold leading-none text-skyblue">
+                                                    ${{ Number(item.lowestPricePackage?.total_amount_usd || 0).toLocaleString() }}
                                                 </span>
 
-                                                <span
-                                                    class="text-[10px] font-medium text-gray-500"
-                                                >
-                                                    ≈ ₱{{
-                                                        Number(
-                                                            item.total_amount || 0,
-                                                        ).toLocaleString()
-                                                    }}
-                                                    PHP
+                                                <span class="text-[10px] font-medium text-gray-500">
+                                                    ≈ ₱{{ Number(item.lowestPricePackage?.total_amount || 0).toLocaleString() }} PHP
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <!-- Guests -->
-                                        <div
-                                            class="shrink-0 rounded-md bg-white px-2 py-1 text-center shadow-sm"
-                                        >
-                                            <div
-                                                class="text-[8px] uppercase tracking-wide text-gray-400"
-                                            >
-                                                Guests
-                                            </div>
-
-                                            <div class="text-xs font-bold text-gray-700">
-                                                {{ item.number_of_pax }}
-                                            </div>
+                                        <div class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400">
+                                            {{ $t('accommodations.lowestPriceNote') }}
                                         </div>
-                                    </div>
-
-                                    <div
-                                        class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
-                                    >
-                                        Package price for {{ item.number_of_pax }}
-                                        {{
-                                            item.number_of_pax === 1
-                                                ? 'guest'
-                                                : 'guests'
-                                        }}
-                                    </div>
                                 </div>
 
                                 <!-- Actions -->
@@ -658,7 +674,7 @@ function bookNow(accommodation: any) {
                                     class="mt-2 flex w-full items-center gap-1.5"
                                 >
                                     <!-- Add to Trip -->
-                                    <button
+                                    <!-- <button
                                         @click.stop.prevent="addToTripCart(item)"
                                         :disabled="item._isInCart"
                                         :class="[
@@ -688,14 +704,14 @@ function bookNow(accommodation: any) {
                                                 />
                                             </svg>
                                         </span>
-                                    </button>
+                                    </button> -->
 
                                     <!-- Book Now -->
                                     <button
-                                        @click.stop.prevent="bookNow(item)"
+                                        @click.stop.prevent="viewPackage(item)"
                                         class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                     >
-                                        Book Now
+                                        {{ $t('actions.viewPackages') }}
                                     </button>
                                 </div>
                             </div>
