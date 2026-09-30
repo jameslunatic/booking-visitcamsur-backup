@@ -206,7 +206,30 @@ const groupedPackages = computed(() => {
         }
     });
 
-    return Array.from(groups.values());
+    return Array.from(groups.values()).sort((a, b) => {
+        const aIsWinter = a.seasonal_tags?.some(
+            (tag: any) => tag.slug?.toLowerCase() === 'winter-package',
+        );
+
+        const bIsWinter = b.seasonal_tags?.some(
+            (tag: any) => tag.slug?.toLowerCase() === 'winter-package',
+        );
+
+        // Winter packages first
+        if (aIsWinter && !bIsWinter) return -1;
+        if (!aIsWinter && bIsWinter) return 1;
+
+        // Then lowest starting price first
+        const aPrice = Number(
+            a.lowestPricePackage?.total_amount ?? a.total_amount ?? Number.MAX_SAFE_INTEGER,
+        );
+
+        const bPrice = Number(
+            b.lowestPricePackage?.total_amount ?? b.total_amount ?? Number.MAX_SAFE_INTEGER,
+        );
+
+        return aPrice - bPrice;
+    });
 });
 
 const allTags = computed(() => {
