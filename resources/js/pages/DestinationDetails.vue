@@ -12,7 +12,7 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
-            <div v-if="loading" class="flex h-96 items-center justify-center">Loading...</div>
+            <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
@@ -90,13 +90,13 @@
                                 @click="showFullDescription = true"
                                 class="ml-2 text-sm font-semibold text-blue-600 md:text-base"
                             >
-                                See More
+                                {{ $t('common.seeMore') }}
                             </button>
                         </span>
                         <span v-else>
                             {{ pkg.description }}
                             <button @click="showFullDescription = false" class="ml-2 text-sm font-semibold text-blue-600 md:text-base">
-                                See Less
+                                {{ $t('common.seeLess') }}
                             </button>
                         </span>
                     </div>
@@ -108,33 +108,33 @@
                         <!--
                         Destination Information Section (Left) -->
                         <div class="flex-1 rounded-lg bg-white p-6 shadow md:rounded-xl">
-                            <div class="mb-3 text-2xl font-semibold text-gray-900">Destination Information</div>
+                            <div class="mb-3 text-2xl font-semibold text-gray-900">{{ $t('destinations.information') }}</div>
                             <div class="flex flex-col gap-2 text-gray-700">
                                 <div>
-                                    <span class="font-medium">Contact Number:&nbsp;</span>
+                                    <span class="font-medium">{{ $t('destinations.contactNumber') }}</span>
                                     <span v-if="pkg.contact_number">{{ pkg.contact_number }}</span>
-                                    <span v-else class="text-gray-400">Not available</span>
+                                    <span v-else class="text-gray-400">{{ $t('common.notAvailable') }}</span>
                                 </div>
                                 <div>
-                                    <span class="font-medium">Website:&nbsp;</span>
+                                    <span class="font-medium">{{ $t('destinations.website') }}</span>
                                     <span v-if="pkg.website">
                                         <a :href="pkg.website" target="_blank" rel="noopener" class="text-blue-600 underline">{{ pkg.website }}</a>
                                     </span>
-                                    <span v-else class="text-gray-400">Not available</span>
+                                    <span v-else class="text-gray-400">{{ $t('common.notAvailable') }}</span>
                                 </div>
                                 <div>
-                                    <span class="font-medium">Status:&nbsp;</span>
+                                    <span class="font-medium">{{ $t('destinations.status') }}</span>
                                     <span>{{ pkg.status || 'active' }}</span>
                                 </div>
                                 <div>
-                                    <span class="font-medium">Has Accommodation:&nbsp;</span>
-                                    <span>{{ pkg.has_accommodation === false ? 'No' : 'Yes' }}</span>
+                                    <span class="font-medium">{{ $t('destinations.hasAccommodation') }}</span>
+                                    <span>{{ pkg.has_accommodation === false ? $t('common.no') : $t('common.yes') }}</span>
                                 </div>
                             </div>
                         </div>
                         <!-- Opening Hours (Right) -->
                         <div class="flex-1 rounded-lg bg-white p-4 shadow md:rounded-xl md:p-6">
-                            <div class="mb-2 text-2xl font-semibold text-gray-900 md:mb-3">Opening Hours</div>
+                            <div class="mb-2 text-2xl font-semibold text-gray-900 md:mb-3">{{ $t('destinations.openingHours') }}</div>
                             <div>
                                 <table class="w-full text-sm md:text-base">
                                     <tbody>
@@ -145,7 +145,7 @@
                                         >
                                             <td class="py-2 font-medium text-gray-700 capitalize">{{ day }}</td>
                                             <td class="py-2 text-right text-gray-600">
-                                                {{ pkg.opening_hours?.[day] || 'Closed' }}
+                                                {{ pkg.opening_hours?.[day] || $t('destinations.closed') }}
                                             </td>
                                         </tr>
                                     </tbody>
@@ -158,7 +158,7 @@
                     <!-- Reviews -->
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                            <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">Rating & Reviews</div>
+                            <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('reviews.title') }}</div>
                             <div class="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">
                                 <div class="flex items-center gap-2">
                                     <span class="text-2xl font-bold text-yellow-500 md:text-3xl">{{ pkg.value?.average_rating || '4.9' }}</span>
@@ -230,7 +230,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div v-else class="text-sm text-gray-400 md:text-base">No reviews yet.</div>
+                            <div v-else class="text-sm text-gray-400 md:text-base">{{ $t('reviews.empty') }}</div>
                         </div>
                     </div>
                 </div>
@@ -244,6 +244,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -325,8 +326,8 @@ const isDescriptionLong = computed(() => {
 });
 
 const breadcrumbItems = computed(() => [
-    { title: 'Destinations', href: '/destination' },
-    { title: pkg.value?.title || 'Destination Details', href: '#' },
+    { title: t('destinations.breadcrumb'), href: '/destination' },
+    { title: pkg.value?.title || t('destinations.details'), href: '#' },
 ]);
 
 // Preview images for 'Here's what's ahead'
@@ -429,7 +430,7 @@ async function fetchDestinationDetails(updateCache = true) {
         if (props.fallback) {
             pkg.value = props.fallback;
         }
-        error.value = e.message || 'Error loading destination';
+        error.value = t('errors.loadDestination');
     } finally {
         loading.value = false;
     }

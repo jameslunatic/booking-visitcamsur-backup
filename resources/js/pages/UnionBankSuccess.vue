@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import { onMounted, ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
 
@@ -16,7 +17,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
  */
 function validatePaymentGateway(paymentPayload: any): { isValid: boolean; reason?: string } {
     if (!paymentPayload) {
-        return { isValid: false, reason: 'Payment data not found' };
+        return { isValid: false, reason: t('summary.paymentDataNotFound') };
     }
 
     // Check if payment method is UPAY (online payment)
@@ -29,7 +30,7 @@ function validatePaymentGateway(paymentPayload: any): { isValid: boolean; reason
         
         // If gateway_webhook_data is null, payment has not been confirmed by gateway
         if (gatewayWebhookData === null || gatewayWebhookData === undefined) {
-            return { isValid: false, reason: 'Payment not confirmed by payment gateway. You may have cancelled the transaction or the session expired.' };
+            return { isValid: false, reason: t('unionbank.notConfirmedReason') };
         }
 
         // Check if payment_status is "paid"
@@ -78,7 +79,7 @@ onMounted(async () => {
 
         if (!paymentValidation.isValid) {
             // Payment was not confirmed - redirect back to booking page
-            error.value = paymentValidation.reason || 'Payment validation failed';
+            error.value = paymentValidation.reason || t('unionbank.validationFailed');
             
             // Store the error message and redirect back
             localStorage.setItem('paymentError', error.value);
@@ -99,7 +100,7 @@ onMounted(async () => {
         }
     } catch (err) {
         console.error('Payment validation error:', err);
-        error.value = err instanceof Error ? err.message : 'An error occurred while validating your payment';
+        error.value = err instanceof Error ? err.message : t('unionbank.validationError');
         
         // Redirect to trip cart after a brief delay to show error
         setTimeout(() => {
@@ -111,20 +112,20 @@ onMounted(async () => {
 
 <template>
     <div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent">
-        <Head title="Processing Payment" />
+        <Head :title="$t('unionbank.processing')" />
         
         <div class="text-center">
             <div v-if="isValidating && !error" class="space-y-4">
                 <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
-                <p class="text-slate-600 text-lg">Validating your payment...</p>
-                <p class="text-slate-500 text-sm">Please wait while we confirm your transaction</p>
+                <p class="text-slate-600 text-lg">{{ $t('unionbank.validating') }}</p>
+                <p class="text-slate-500 text-sm">{{ $t('unionbank.pleaseWait') }}</p>
             </div>
 
             <div v-else-if="error" class="space-y-4 bg-white rounded-lg p-8 max-w-md shadow-lg">
                 <div class="text-6xl text-yellow-500">⚠️</div>
-                <h2 class="text-xl font-semibold text-slate-900">Payment Not Confirmed</h2>
+                <h2 class="text-xl font-semibold text-slate-900">{{ $t('unionbank.notConfirmed') }}</h2>
                 <p class="text-slate-600">{{ error }}</p>
-                <p class="text-sm text-slate-500">You will be redirected back to complete your booking...</p>
+                <p class="text-sm text-slate-500">{{ $t('unionbank.redirecting') }}</p>
             </div>
         </div>
     </div>

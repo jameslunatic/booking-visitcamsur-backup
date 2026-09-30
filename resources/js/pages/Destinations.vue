@@ -1,19 +1,19 @@
 <template>
     <Head>
-        <title>CamSur Destinations — Top Places to Visit in Camarines Sur | VisitCamSur</title>
-        <meta name="description" content="Explore the best destinations in Camarines Sur: Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy. Beaches, waterfalls, mountains, hot springs, and more on VisitCamSur." />
+        <title>{{ $t('meta.destinations.title') }}</title>
+        <meta name="description" :content="$t('meta.destinations.description')" />
         <meta name="keywords" content="Camarines Sur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit, Bicol destinations" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/destinations" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/destinations" />
-        <meta property="og:title" content="CamSur Destinations — Top Places to Visit in Camarines Sur" />
-        <meta property="og:description" content="Explore the best destinations in Camarines Sur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy." />
+        <meta property="og:title" :content="$t('meta.destinations.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.destinations.description')" />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CamSur Destinations" />
-        <meta name="twitter:description" content="Top places to visit in Camarines Sur." />
+        <meta name="twitter:title" :content="$t('meta.destinations.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.destinations.description')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -32,8 +32,8 @@
             <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">
                     <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">CamSur Destinations</h2>
-                        <p class="text-xs text-slate-500 md:text-sm">Curated experiences for the perfect CamSur adventure</p>
+                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('destinations.title') }}</h2>
+                        <p class="text-xs text-slate-500 md:text-sm">{{ $t('tours.subtitle') }}</p>
                     </div>
                 </div>
                 <template v-if="loadingDestinations">
@@ -118,15 +118,15 @@
                     <!-- Pagination Controls -->
                     <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                         <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingDestinations" @click="fetchDestinations(currentPage - 1)">
-                            Previous
+                            {{ $t('pagination.previous') }}
                         </button>
-                        <span class="flex items-center text-sm text-slate-600">Page {{ currentPage }} of {{ lastPage }}</span>
+                        <span class="flex items-center text-sm text-slate-600">{{ $t('pagination.pageOf', { current: currentPage, last: lastPage }) }}</span>
                         <button
                             class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === lastPage || loadingDestinations"
                             @click="fetchDestinations(currentPage + 1)"
                         >
-                            Next
+                            {{ $t('pagination.next') }}
                         </button>
                     </div>
                 </template>

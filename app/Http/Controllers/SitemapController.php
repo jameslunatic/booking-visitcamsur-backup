@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -80,7 +81,8 @@ class SitemapController extends Controller
      */
     public function buildSitemap(): string
     {
-        $site = $this->siteUrl();
+        // Public pages are served under a locale prefix; list the default-locale URLs.
+        $site = $this->siteUrl() . '/' . SetLocale::DEFAULT;
         $urls = [];
 
         $this->addStaticRoutes($urls, $site);
@@ -101,7 +103,7 @@ class SitemapController extends Controller
         $now = now()->toAtomString();
 
         $routes = [
-            ['/',                                '1.0', 'daily'],
+            ['',                                 '1.0', 'daily'],
             ['/tour-package',                    '0.9', 'daily'],
             ['/accommodations',                  '0.9', 'daily'],
             ['/destinations',                    '0.9', 'weekly'],

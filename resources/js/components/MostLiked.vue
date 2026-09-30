@@ -43,7 +43,7 @@ function getPackageImage(pkg: any) {
 
 <template>
     <h2>Most Liked Widget</h2>
-    <div v-if="loading">Loading...</div>
+    <div v-if="loading">{{ $t('common.loading') }}</div>
     <div v-else-if="entities.length" class="flex flex-col gap-6 md:gap-8">
         <div v-for="pkg in entities" :key="pkg.id">
             <Link v-if="pkg.type == 'article'"
@@ -183,6 +183,6 @@ function getPackageImage(pkg: any) {
         </div>
     </div>
     <div v-else>
-        No data found.
+        {{ $t('common.noResultsFound') }}
     </div>
 </template>

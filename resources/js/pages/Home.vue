@@ -1,9 +1,9 @@
 <template>
     <Head>
-        <title>VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences</title>
+        <title>{{ $t('meta.home.title') }}</title>
         <meta
             name="description"
-            content="VisitCamSur is the official tourism and booking platform for Camarines Sur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort."
+            :content="$t('meta.home.description')"
         />
         <meta
             name="keywords"
@@ -13,16 +13,16 @@
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/" />
-        <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure" />
+        <meta property="og:title" :content="$t('meta.home.ogTitle')" />
         <meta
             property="og:description"
-            content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota."
+            :content="$t('meta.home.description')"
         />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure" />
-        <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across Camarines Sur." />
+        <meta name="twitter:title" :content="$t('meta.home.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.home.description')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <component
@@ -95,7 +95,7 @@
                                                         />
                                                     </svg>
                                                 </span>
-                                                <span>Limited-time Festival</span>
+                                                <span>{{ $t('home.limitedFestival') }}</span>
                                             </div>
                                             <div class="absolute inset-0 bg-black/20"></div>
                                             <div class="relative z-10 flex h-full w-full flex-col justify-end gap-4 text-white">
@@ -135,7 +135,7 @@
 
                                                                     const diff = (start - today) / (1000 * 60 * 60 * 24);
 
-                                                                    return diff > 0 ? diff + ' days left' : 'Started';
+                                                                    return diff > 0 ? $t('home.daysLeft', { count: diff }) : $t('home.started');
                                                                 })()
                                                             }}
                                                         </span>
@@ -165,10 +165,10 @@
                                                 <!-- <div class="flex items-center justify-between">
                                             <div class="flex flex-col">
                                                 <span class="text-lg md:text-2xl font-bold">{{ formatPriceNoDecimals(item.amount_per_pax || item.price_per_person || item.total_amount || 0) }}</span>
-                                                <span class="text-xs md:text-sm text-gray-300">per person</span>
+                                                <span class="text-xs md:text-sm text-gray-300">{{ $t('common.perPerson') }}</span>
                                             </div>
                                              <div class="flex flex-col items-center gap-2">
-                                                <p class="text-2xl font-bold">BOOK NOW</p>
+                                                <p class="text-2xl font-bold">{{ $t('actions.bookNow') }}</p>
                                                 <div id="countdown"></div>
                                             </div>
                                         </div> -->
@@ -181,7 +181,7 @@
                     </div>
                     <button
                         @click="introBanner = false"
-                        aria-label="Close intro banner"
+                        :aria-label="$t('accommodations.closeBanner')"
                         class="absolute top-6 right-6 z-20 rounded-full bg-black/60 p-3 text-white transition-all hover:bg-black/80"
                     >
                         <svg width="24" height="24" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -237,20 +237,20 @@
 
                 <div class="z-10 mx-auto flex h-[700px] flex-col items-center justify-center px-4 text-center">
                     <div class="flex flex-col justify-center gap-6">
-                        <i class="text-xl font-extrabold text-yellow-400 md:text-xl lg:text-xl">Home of Survivor, Home of Adventure.</i>
-                        <i class="md:text-md lg:text-md -mt-4 mb-4 text-white">Get ready. Get soaked. Get unstoppable.</i>
+                        <i class="text-xl font-extrabold text-yellow-400 md:text-xl lg:text-xl">{{ $t('home.tagline') }}</i>
+                        <i class="md:text-md lg:text-md -mt-4 mb-4 text-white">{{ $t('home.taglineSub') }}</i>
                         <div class="mx-10 w-auto items-center justify-center">
-                            <p class="mb-6 text-xl text-white">Let's get Started!</p>
+                            <p class="mb-6 text-xl text-white">{{ $t('home.letsGetStarted') }}</p>
                             <div class="flex w-auto rounded-full border border-gray-200 bg-gray-100">
                                 <input
                                     v-model="searchQuery"
                                     @keyup.enter="handleSearch"
                                     @keydown="handleSearchKeydown"
                                     type="text"
-                                    placeholder="Where to go"
+                                    :placeholder="$t('home.wherePlaceholder')"
                                     class="w-full rounded-full border py-2.5 text-center text-sm text-black placeholder-gray-400 placeholder:text-center focus:outline-none"
                                 />
-                                <button @click="handleSearch" aria-label="Search destinations" class="h-full w-auto items-center justify-center p-3">
+                                <button @click="handleSearch" :aria-label="$t('home.searchDestinations')" class="h-full w-auto items-center justify-center p-3">
                                     <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path
                                             stroke-linecap="round"
@@ -301,8 +301,8 @@
         >
             <div class="mb-10 flex flex-col gap-6 md:m-10">
                 <div class="flex justify-between text-xl font-semibold text-gray-700">
-                    <p>Upcoming Events</p>
-                    <Link :href="route('upcoming-events')"> View All </Link>
+                    <p>{{ $t('home.upcomingEvents') }}</p>
+                    <Link :href="route('upcoming-events')"> {{ $t('home.viewAll') }} </Link>
                 </div>
                 <div class="relative h-200 w-full overflow-hidden rounded-xl">
                     <!-- <div v-if="upcomingWithCart && upcomingWithCart.length > 0"> -->
@@ -339,14 +339,14 @@
                                                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z" />
                                                     <circle cx="12" cy="10" r="3" />
                                                 </svg>
-                                                {{ item.location || item.address || item.destination_name || 'Location' }}
+                                                {{ item.location || item.address || item.destination_name || $t('home.location') }}
                                             </p>
                                         </div>
                                         <div class="flex justify-between">
                                             <div class="flex flex-col gap-2">
                                                 <h3 class="text-xl font-bold md:text-2xl">{{ item.title || item.name }}</h3>
                                                 <p class="text-md line-clamp-2 w-4/5">
-                                                    {{ item.description || item.summary || 'This is a description' }}
+                                                    {{ item.description || item.summary || '' }}
                                                 </p>
                                             </div>
                                             <div class="mr-3 flex items-center justify-end gap-1 pt-2 whitespace-nowrap">
@@ -380,8 +380,8 @@
                         ></div>
                         <div class="absolute inset-0 bg-black opacity-30"></div>
                         <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3">
-                            <p class="text-3xl text-white">Coming Soon</p>
-                            <p class="text-lg text-white">No upcoming events at the moment. Check out other packages available.</p>
+                            <p class="text-3xl text-white">{{ $t('common.comingSoon') }}</p>
+                            <p class="text-lg text-white">{{ $t('home.noUpcomingEvents') }}</p>
                         </div>
                         <div class="absolute inset-0 bg-black opacity-50"></div>
                     </div> -->
@@ -423,7 +423,7 @@
                     </Link>
                 </div>
                 <div class="flex w-full flex-col lg:w-1/2">
-                    <!-- <p class="font-semibold mb-6 text-xl text-gray-700">Tour Packages</p> -->
+                    <!-- <p class="font-semibold mb-6 text-xl text-gray-700">{{ $t('nav.tourPackages') }}</p> -->
                     <Link :href="route('tour-package')">
                         <Card class="relative w-full overflow-hidden rounded-xl">
                             <div class="relative w-full">
@@ -445,14 +445,14 @@
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-[#035095]">Accommodation Packages</p>
-                <p class="text-gray-500">Rest well. Explore more.</p>
+                <p class="text-xl font-semibold text-[#035095]">{{ $t('home.accommodationPackages') }}</p>
+                <p class="text-gray-500">{{ $t('accommodations.subtitle') }}</p>
             </div>
 
             <div class="relative h-full w-full items-center gap-50">
                 <button
                     @click="accommodationscrollLeft"
-                    aria-label="Scroll accommodations left"
+                    :aria-label="$t('home.scrollAccLeft')"
                     class="absolute top-55 left-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] sm:left-2 lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -463,7 +463,7 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="accommodationscrollRight"
-                    aria-label="Scroll accommodations right"
+                    :aria-label="$t('home.scrollAccRight')"
                     class="absolute top-55 right-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] sm:right-4 lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 scale-x-[-1] md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -495,7 +495,7 @@
                                         }
                                     "
                                 />
-                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
+                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">{{ $t('tours.specialOffer') }}</div>
                             </div>
                             <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
@@ -531,7 +531,7 @@
                             </div>
                             <div class="mt-auto text-base font-bold md:text-lg">
                                 from ₱ {{ pkg.total_amount }}
-                                <span class="text-xs font-normal text-gray-500 md:text-sm">Package Price</span>
+                                <span class="text-xs font-normal text-gray-500 md:text-sm">{{ $t('home.packagePrice') }}</span>
                             </div>
                         </div>
                     </template>
@@ -675,7 +675,7 @@
                                     <svg width="15" height="10" viewBox="0 0 88 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path fill-rule="evenodd" clip-rule="evenodd" d="M23.8836 43.6196H60.0423C60.0423 43.6196 59.0891 31.7906 70.1071 31.7906C81.125 31.7906 79.7991 43.6196 79.7991 43.6196H85.3906C85.3906 43.6196 88 42.8116 88 40.6624V24.7671L85.0178 5.54487C85.0178 5.54487 84.0047 0 78.6808 0H3.00852C3.00852 0 0.0263668 0.503104 0.0263668 4.06624V39.1837C0.0263668 39.1837 -0.589076 43.6196 4.12683 43.6196C4.12683 42.2711 3.43535 31.7906 13.8188 31.7906C24.8569 31.7906 23.8836 43.6196 23.8836 43.6196ZM23.8836 4.06624H39.9127V19.9615H23.8836V4.06624ZM44.0132 4.06624H60.0423V19.9615H44.0132V4.06624ZM64.1427 4.06624H77.1897C77.1897 4.06624 80.3769 4.39893 80.9174 7.0235C81.4579 9.64807 83.8995 25.876 83.8995 25.876H69.7343L64.1427 19.9615M5.99068 4.06624H20.1559V19.9615H4.12683V5.91453C4.12683 5.42433 4.3232 4.95421 4.67274 4.60759C5.02228 4.26097 5.49636 4.06624 5.99068 4.06624ZM14.0052 34.9123C15.4101 34.9123 16.7834 35.3254 17.9515 36.0994C19.1196 36.8734 20.03 37.9735 20.5677 39.2606C21.1053 40.5477 21.2459 41.964 20.9719 43.3304C20.6978 44.6967 20.0213 45.9518 19.0279 46.9369C18.0345 47.922 16.7689 48.5929 15.391 48.8646C14.0131 49.1364 12.5849 48.9969 11.287 48.4638C9.98905 47.9307 8.8797 47.0279 8.0992 45.8695C7.3187 44.7112 6.9021 43.3493 6.9021 41.9562C6.9021 40.088 7.65047 38.2964 8.98256 36.9754C10.3147 35.6544 12.1214 34.9123 14.0052 34.9123ZM69.9975 34.9123C71.4023 34.9123 72.7756 35.3254 73.9437 36.0994C75.1119 36.8734 76.0223 37.9735 76.5599 39.2606C77.0975 40.5477 77.2382 41.964 76.9641 43.3304C76.69 44.6967 76.0135 45.9518 75.0201 46.9369C74.0267 47.922 72.7611 48.5929 71.3832 48.8646C70.0053 49.1364 68.5771 48.9969 67.2792 48.4638C65.9813 47.9307 64.8719 47.0279 64.0914 45.8695C63.3109 44.7112 62.8943 43.3493 62.8943 41.9562C62.8943 40.088 63.6427 38.2964 64.9748 36.9754C66.3069 35.6544 68.1136 34.9123 69.9975 34.9123Z" fill="#008236"/>
                                     </svg>
-                                    <span>Shuttle included</span>
+                                    <span>{{ $t('accommodations.shuttleIncluded') }}</span>
                                 </div> -->
                             </div>
 
@@ -739,7 +739,7 @@
                                             <div
                                                 class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
                                             >
-                                                Total Package Price
+                                                {{ $t('tours.totalPackagePrice') }}
                                             </div>
                                             
 
@@ -765,7 +765,7 @@
                                             <div
                                                 class="text-[8px] uppercase tracking-wide text-gray-400"
                                             >
-                                                Guests
+                                                {{ $t('common.guestsLabel') }}
                                             </div>
 
                                             <div class="text-xs font-bold text-gray-700">
@@ -777,8 +777,7 @@
                                     <div
                                         class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                     >
-                                        Package price for {{ pkg.number_of_pax }}
-                                        {{ pkg.number_of_pax === 1 ? 'guest' : 'guests' }}
+                                        {{ $t(pkg.number_of_pax === 1 ? 'home.packagePriceForOne' : 'home.packagePriceFor', { count: pkg.number_of_pax }) }}
                                     </div>
                                 </div>
 
@@ -823,7 +822,7 @@
                                         @click.stop.prevent="bookNow(pkg)"
                                         class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                     >
-                                        Book Now
+                                        {{ $t('actions.book') }}
                                     </button>
                                 </div>
                             </div>
@@ -833,7 +832,7 @@
             </div>
             <Link :href="route('accommodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                 <div class="flex items-center gap-3 rounded-3xl border border-[#035095] bg-gray-50 px-6 py-3 text-[#035095] hover:bg-gray-200">
-                    See More
+                    {{ $t('common.seeMore') }}
                     <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round" />
                     </svg>
@@ -844,14 +843,14 @@
         <!-- Tour Packages Carousel -->
         <section class="container mx-auto max-w-full flex-1 bg-[#035095] px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-white">Tour Packages</p>
-                <p class="text-white">Curated experiences for the perfect CamSur adventure</p>
+                <p class="text-xl font-semibold text-white">{{ $t('nav.tourPackages') }}</p>
+                <p class="text-white">{{ $t('tours.subtitle') }}</p>
             </div>
 
             <div class="relative h-full w-full items-center gap-50">
                 <button
                     @click="scrollLeft"
-                    aria-label="Scroll tour packages left"
+                    :aria-label="$t('home.scrollToursLeft')"
                     class="absolute top-55 left-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white hover:bg-white sm:left-2 lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -862,7 +861,7 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="scrollRight"
-                    aria-label="Scroll tour packages right"
+                    :aria-label="$t('home.scrollToursRight')"
                     class="absolute top-55 right-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white sm:right-4 lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 scale-x-[-1] md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -891,7 +890,7 @@
                                         }
                                     "
                                 />
-                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">Special Offer</div>
+                                <div class="absolute top-2 left-2 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white">{{ $t('tours.specialOffer') }}</div>
                             </div>
                             <div class="mb-1 line-clamp-2 text-sm font-semibold text-gray-800 md:text-base">{{ pkg.title }}</div>
                             <div class="mb-2 flex items-center gap-1 text-xs text-gray-500">
@@ -927,7 +926,7 @@
                             </div>
                             <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
                                 from ₱ {{ pkg.total_amount.toLocaleString() }}
-                                <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
+                                <span class="text-xs font-normal text-gray-500 md:text-sm">{{ $t('common.perPerson') }}</span>
                             </div>
                         </div>
                     </template>
@@ -1066,7 +1065,7 @@
                                             <div
                                                 class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
                                             >
-                                                Total Package Price
+                                                {{ $t('tours.totalPackagePrice') }}
                                             </div>
 
                                             <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
@@ -1097,8 +1096,7 @@
                                     <div
                                         class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                     >
-                                        Starting price for {{ pkg.min_people }}
-                                        {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                        {{ $t(pkg.min_people === 1 ? 'tours.startingPriceForOne' : 'tours.startingPriceFor', { count: pkg.min_people }) }}
                                     </div>
                                 </div>
 
@@ -1159,7 +1157,7 @@
                                         @click.stop.prevent="bookNow(pkg)"
                                         class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                     >
-                                        Book Now
+                                        {{ $t('actions.book') }}
                                     </button>
                                 </div>
 
@@ -1216,7 +1214,7 @@
             </div>
             <Link :href="route('tour-package')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                 <div class="flex items-center gap-3 rounded-3xl border border-white px-6 py-3 text-white">
-                    See More
+                    {{ $t('common.seeMore') }}
                     <svg width="8" class="scale-x-[-1]" height="16" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
                     </svg>
@@ -1226,14 +1224,14 @@
 
         <section class="container mx-auto mt-8 max-w-full flex-1 px-4 md:my-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-gray-700">Discover CamSur</p>
-                <p>Explore the Philippines’ best kept secret.</p>
+                <p class="text-xl font-semibold text-gray-700">{{ $t('nav.discoverCamSur') }}</p>
+                <p>{{ $t('experiences.tagline') }}</p>
             </div>
 
             <div class="relative h-full w-full items-center gap-50">
                 <button
                     @click="experienceScrollLeft"
-                    aria-label="Scroll experiences left"
+                    :aria-label="$t('home.scrollExpLeft')"
                     class="absolute top-55 left-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] bg-white/80 hover:bg-white sm:left-2 lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1244,7 +1242,7 @@
                 <!-- RIGHT ARROW -->
                 <button
                     @click="experienceScrollRight"
-                    aria-label="Scroll experiences right"
+                    :aria-label="$t('home.scrollExpRight')"
                     class="absolute top-55 right-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] bg-white/80 hover:bg-white sm:right-4 lg:flex lg:h-10 lg:w-10"
                 >
                     <svg class="h-3 w-2 scale-x-[-1] md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1309,15 +1307,15 @@
             </div>
             <!-- <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
                     <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
-                        See More
+                        {{ $t('common.seeMore') }}
                         <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
                     </div>
                 </div> -->
         </section>
         <section class="container mx-auto max-w-full flex-col bg-gray-100 px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-gray-700">How to Get Here</p>
-                <!-- <p>Explore the Philippines’ best kept secret.</p> -->
+                <p class="text-xl font-semibold text-gray-700">{{ $t('home.howToGetHere') }}</p>
+                <!-- <p>{{ $t('experiences.tagline') }}</p> -->
             </div>
             <div class="mx-4 mt-4 flex gap-6 sm:mx-8 md:flex-row lg:mx-18">
                 <div class="flex w-full flex-col gap-4 md:flex-row">
@@ -1906,8 +1904,8 @@
                             </svg>
                         </div>
                         <div class="flex flex-col">
-                            <p class="font-semibold text-gray-700">By Air</p>
-                            <p class="text-sm text-gray-500">45 mins flight from Manila to Daraga Airport (DRP).</p>
+                            <p class="font-semibold text-gray-700">{{ $t('home.byAir') }}</p>
+                            <p class="text-sm text-gray-500">{{ $t('home.byAirHint') }}</p>
                         </div>
                     </Link>
 
@@ -1925,8 +1923,8 @@
                             </svg>
                         </div>
                         <div class="flex flex-col">
-                            <p class="font-semibold text-gray-700">By Bus</p>
-                            <p class="text-sm text-gray-500">8-10 hours bus ride from Cubao or Pasay terminals.</p>
+                            <p class="font-semibold text-gray-700">{{ $t('home.byBus') }}</p>
+                            <p class="text-sm text-gray-500">{{ $t('home.byBusHint') }}</p>
                         </div>
                     </Link>
 
@@ -1947,8 +1945,8 @@
                         </div>
 
                         <div class="flex flex-col">
-                            <p class="font-semibold text-gray-700">Private Vehicle</p>
-                            <p class="text-sm text-gray-500">Scenic drive via Pan-Philipine Highway</p>
+                            <p class="font-semibold text-gray-700">{{ $t('home.privateVehicle') }}</p>
+                            <p class="text-sm text-gray-500">{{ $t('home.privateVehicleHint') }}</p>
                         </div>
                     </Link>
                 </div>
@@ -1964,6 +1962,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
@@ -2180,7 +2179,7 @@ function addToTripCart(item: any) {
     };
 
     addToCart(cartItem);
-    showSuccess(`"${cartItem.title}" added to your trip cart!`, 'Added to Cart');
+    showSuccess(t('cart.addedMessage', { title: cartItem.title }), t('cart.addedTitle'));
 }
 
 function bookNow(item: any) {
@@ -2393,7 +2392,7 @@ async function fetchPackages(page = 1, useCache = true) {
         // Fetch user's liked packages after loading packages
         await fetchUserLikedPackages();
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading tour packages';
+        packagesError.value = t('errors.loadTourPackages');
         // Try cache as fallback
         // const cache = localStorage.getItem('packageList'); // old cache key
         const cache = localStorage.getItem(`packageList:${sortBy.value}`);
@@ -2452,7 +2451,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        packagesError.value = e.message || 'Error loading tour packages';
+        packagesError.value = t('errors.loadTourPackages');
         // Try cache as fallback
         const cache = localStorage.getItem('packageList');
         if (cache) {
@@ -2508,7 +2507,7 @@ async function fetchExperiences(page = 1, useCache = true) {
             }),
         );
     } catch (e: any) {
-        experiencesError.value = e.message || 'Error loading tour experiences';
+        experiencesError.value = t('errors.loadExperiences');
         // Try cache as fallback
         const cache = localStorage.getItem('packageList');
         if (cache) {
@@ -2684,7 +2683,7 @@ async function toggleLike(packageId: number, event: Event) {
         }
     } catch (error) {
         console.error('Error toggling like:', error);
-        alert('Failed to update like. Please try again.');
+        alert(t('errors.likeFailed'));
     } finally {
         likingPackages.value.delete(packageId);
     }
@@ -2744,7 +2743,7 @@ async function fetchWinterPackages() {
         }
     } catch (error) {
         console.error('Error fetching winter packages:', error);
-        winterPackagesError.value = 'Failed to load winter packages';
+        winterPackagesError.value = t('errors.loadWinterPackages');
     } finally {
         loadingWinterPackages.value = false;
     }

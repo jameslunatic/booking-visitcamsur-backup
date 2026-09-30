@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { Link } from '@inertiajs/vue3';
@@ -107,7 +108,7 @@ async function fetchBookings(page = 1) {
         setAllStatusCount();
         // Update tab counts
     } catch (e: any) {
-        error.value = e.message || 'Error loading bookings';
+        error.value = t('errors.loadBookings');
     } finally {
         loading.value = false;
     }
@@ -225,11 +226,11 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
         <main class="container mx-auto max-w-6xl px-4 py-6">
             <div class="mb-5 flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">My Bookings</h1>
-                    <p class="text-sm text-gray-500">Track your tours and accommodation reservations</p>
+                    <h1 class="text-2xl font-bold text-gray-900">{{ $t('account.myBookings') }}</h1>
+                    <p class="text-sm text-gray-500">{{ $t('bookings.subtitle') }}</p>
                 </div>
                 <div v-if="totalItems" class="rounded-full bg-[var(--color-skyblue)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-skyblue)]">
-                    {{ totalItems }} total
+                    {{ $t('bookings.totalCount', { count: totalItems }) }}
                 </div>
             </div>
             <div v-if="error" class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ error }}</div>
@@ -256,7 +257,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                     : 'text-gray-600 hover:border-b-2 hover:border-gray-300 hover:text-gray-900',
                             ]"
                         >
-                            {{ tab.name }}
+                            {{ $t('bookings.tabs.' + tab.name.toLowerCase()) }}
                             <span
                                 v-if="tab.count !== undefined"
                                 class="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium"
@@ -289,9 +290,9 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                         </defs>
                         </svg>
 
-                        <h3 class="mt-3 text-xl font-medium text-gray-900"><strong>No Bookings Found</strong></h3>
+                        <h3 class="mt-3 text-xl font-medium text-gray-900"><strong>{{ $t('bookings.emptyAll') }}</strong></h3>
                         <p class="mt-1 text-sm text-gray-500">
-                            You haven't made any bookings yet. Start exploring amazing destinations!
+                            {{ $t('bookings.emptyAllHint') }}
                         </p>
                     </div>
                     <div
@@ -312,24 +313,24 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                             {{ b.booking_reference }}
                                         </h3>
                                         <span class="ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ring-1" :class="badgeClass(b.status)">{{
-                                            b.status || '—'
+                                            $status(b.status)
                                         }}</span>
                                     </div>
                                     <div>
                                         <h3 class="truncate text-base font-semibold text-gray-900 md:text-lg">
-                                            {{ b.bookable?.title || 'Booking' }}
+                                            {{ b.bookable?.title || $t('booking.booking') }}
                                         </h3>
                                     </div>
                                     <div class="text-sm text-gray-600">
-                                        {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_', ' ') || 'Package' }}
+                                        {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_', ' ') || $t('booking.package') }}
                                     </div>
                                     <div class="my-1 text-sm text-gray-600">
-                                        <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
+                                        <span class="font-medium">{{ $t('booking.date') }}</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
                                         <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
                                     </div>
                                     <div class="mt-2 flex items-center border-t border-gray-300 pt-2">
                                         <div>
-                                            <div class="mt-1 text-xs text-gray-500">Total Amount</div>
+                                            <div class="mt-1 text-xs text-gray-500">{{ $t('booking.totalAmount') }}</div>
                                             <div class="text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                                 PHP {{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}.00
                                             </div>
@@ -338,7 +339,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                             <span
                                                 class="rounded-full px-2 py-0.5 text-xs font-semibold ring-1"
                                                 :class="badgeClass(b.payment_status)"
-                                                >{{ b.payment_status || '—' }}</span
+                                                >{{ $status(b.payment_status) }}</span
                                             >
                                         </div>
                                     </div>
@@ -352,7 +353,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                             :disabled="currentPage === 1"
                             @click="goto(currentPage - 1)"
                         >
-                            Prev
+                            {{ $t('pagination.previous') }}
                         </button>
                         <div class="text-sm text-gray-600">
                             Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span>
@@ -362,7 +363,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                             :disabled="currentPage === lastPage"
                             @click="goto(currentPage + 1)"
                         >
-                            Next
+                            {{ $t('pagination.next') }}
                         </button>
                     </div>
                 </div>
@@ -390,9 +391,9 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
 
 
 
-                        <h3 class="mt-3 text-xl font-medium text-gray-900"><strong>No Past Bookings Found</strong></h3>
+                        <h3 class="mt-3 text-xl font-medium text-gray-900"><strong>{{ $t('bookings.emptyPast') }}</strong></h3>
                         <p class="mt-1 text-sm text-gray-500">
-                            You'll see all your past bookings here once your adventures are done.
+                            {{ $t('bookings.emptyPastHint') }}
                         </p>
                     </div>
                     <div
@@ -413,24 +414,24 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                             {{ b.booking_reference }}
                                         </h3>
                                         <span class="ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ring-1" :class="badgeClass(b.status)">{{
-                                            b.status || '—'
+                                            $status(b.status)
                                         }}</span>
                                     </div>
                                     <div>
                                         <h3 class="truncate text-base font-semibold text-gray-900 md:text-lg">
-                                            {{ b.bookable?.title || 'Booking' }}
+                                            {{ b.bookable?.title || $t('booking.booking') }}
                                         </h3>
                                     </div>
                                     <div class="text-sm text-gray-600">
-                                        {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_', ' ') || 'Package' }}
+                                        {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_', ' ') || $t('booking.package') }}
                                     </div>
                                     <div class="my-1 text-sm text-gray-600">
-                                        <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
+                                        <span class="font-medium">{{ $t('booking.date') }}</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
                                         <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
                                     </div>
                                     <div class="mt-2 flex items-center border-t border-gray-300 pt-2">
                                         <div>
-                                            <div class="mt-1 text-xs text-gray-500">Total Amount</div>
+                                            <div class="mt-1 text-xs text-gray-500">{{ $t('booking.totalAmount') }}</div>
                                             <div class="text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                                 PHP {{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}.00
                                             </div>
@@ -439,7 +440,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                             <span
                                                 class="rounded-full px-2 py-0.5 text-xs font-semibold ring-1"
                                                 :class="badgeClass(b.payment_status)"
-                                                >{{ b.payment_status || '—' }}</span
+                                                >{{ $status(b.payment_status) }}</span
                                             >
                                         </div>
                                     </div>
@@ -453,7 +454,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                             :disabled="currentPage === 1"
                             @click="goto(currentPage - 1)"
                         >
-                            Prev
+                            {{ $t('pagination.previous') }}
                         </button>
                         <div class="text-sm text-gray-600">
                             Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span>
@@ -463,7 +464,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                             :disabled="currentPage === lastPage"
                             @click="goto(currentPage + 1)"
                         >
-                            Next
+                            {{ $t('pagination.next') }}
                         </button>
                     </div>
                 </div>
@@ -502,9 +503,9 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                         </defs>
                         </svg>
 
-                        <h3 class="mt-3 text-xl font-medium text-gray-900"><strong>No Upcoming Bookings Found</strong></h3>
+                        <h3 class="mt-3 text-xl font-medium text-gray-900"><strong>{{ $t('bookings.emptyUpcoming') }}</strong></h3>
                         <p class="mt-1 text-sm text-gray-500">
-                            No Upcoming bookings yet. Start planning and book your next adventure!
+                            {{ $t('bookings.emptyUpcomingHint') }}
                         </p>
                     </div>
                     <div
@@ -525,24 +526,24 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                             {{ b.booking_reference }}
                                         </h3>
                                         <span class="ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ring-1" :class="badgeClass(b.status)">{{
-                                            b.status || '—'
+                                            $status(b.status)
                                         }}</span>
                                     </div>
                                     <div>
                                         <h3 class="truncate text-base font-semibold text-gray-900 md:text-lg">
-                                            {{ b.bookable?.title || 'Booking' }}
+                                            {{ b.bookable?.title || $t('booking.booking') }}
                                         </h3>
                                     </div>
                                     <div class="text-sm text-gray-600">
-                                        {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_', ' ') || 'Package' }}
+                                        {{ b.booking_type?.display_name || (b.booking_type?.name || '').replace('_', ' ') || $t('booking.package') }}
                                     </div>
                                     <div class="my-1 text-sm text-gray-600">
-                                        <span class="font-medium">Date:</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
+                                        <span class="font-medium">{{ $t('booking.date') }}</span> {{ formatDate(b.travel_date || b.booking_date || b.created_at) }}
                                         <span v-if="b.travel_end_date"> → {{ formatDate(b.travel_end_date) }}</span>
                                     </div>
                                     <div class="mt-2 flex items-center border-t border-gray-300 pt-2">
                                         <div>
-                                            <div class="mt-1 text-xs text-gray-500">Total Amount</div>
+                                            <div class="mt-1 text-xs text-gray-500">{{ $t('booking.totalAmount') }}</div>
                                             <div class="text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                                 PHP {{ Number(b.final_amount || b.total_amount || b.amount || 0).toLocaleString() }}.00
                                             </div>
@@ -551,7 +552,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                                             <span
                                                 class="rounded-full px-2 py-0.5 text-xs font-semibold ring-1"
                                                 :class="badgeClass(b.payment_status)"
-                                                >{{ b.payment_status || '—' }}</span
+                                                >{{ $status(b.payment_status) }}</span
                                             >
                                         </div>
                                     </div>
@@ -565,7 +566,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                             :disabled="currentPage === 1"
                             @click="goto(currentPage - 1)"
                         >
-                            Prev
+                            {{ $t('pagination.previous') }}
                         </button>
                         <div v-if="currentTabFilter === 'Upcoming'" class="text-sm text-gray-600">
                             Page {{ currentPage }} of {{ lastPage }}<span v-if="totalItems"> • {{ totalItems }} total</span>
@@ -575,7 +576,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
                             :disabled="currentPage === lastPage"
                             @click="goto(currentPage + 1)"
                         >
-                            Next
+                            {{ $t('pagination.next') }}
                         </button>
                     </div>
                 </div>

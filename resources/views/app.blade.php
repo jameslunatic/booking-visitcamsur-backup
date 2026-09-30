@@ -17,7 +17,26 @@
     {{-- Open Graph / Twitter defaults (per-page <Head> overrides these when SSR is on) --}}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="VisitCamSur">
-    <meta property="og:locale" content="en_PH">
+    @php
+        $ogLocales = ['en' => 'en_PH', 'ko' => 'ko_KR', 'ja' => 'ja_JP', 'zh' => 'zh_CN', 'de' => 'de_DE', 'fr' => 'fr_FR'];
+        $currentLocale = app()->getLocale();
+        // Path without the /{locale} prefix, used to build the alternate-language URLs.
+        $segments = request()->segments();
+        $isLocalized = in_array($segments[0] ?? null, array_keys($ogLocales), true);
+        $unprefixedPath = implode('/', $isLocalized ? array_slice($segments, 1) : $segments);
+    @endphp
+    <meta property="og:locale" content="{{ $ogLocales[$currentLocale] ?? 'en_PH' }}">
+    @foreach ($ogLocales as $code => $og)
+        @if ($code !== $currentLocale)
+    <meta property="og:locale:alternate" content="{{ $og }}">
+        @endif
+    @endforeach
+    @if ($isLocalized)
+        @foreach (array_keys($ogLocales) as $code)
+    <link rel="alternate" hreflang="{{ $code }}" href="{{ url($code . ($unprefixedPath !== '' ? '/' . $unprefixedPath : '')) }}">
+        @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ url('en' . ($unprefixedPath !== '' ? '/' . $unprefixedPath : '')) }}">
+    @endif
     <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
     <meta property="og:description" content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota.">
     <meta property="og:image" content="{{ asset('images/logo_blue.png') }}">
