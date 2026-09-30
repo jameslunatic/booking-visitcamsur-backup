@@ -1,18 +1,18 @@
 <template>
     <Head>
-        <title>Visit CamSur — Adventure Begins Here</title>
+        <title>{{ $t('homeTest.meta.title') }}</title>
         <meta
             name="description"
-            content="Discover Camarines Sur—from Caramoan and CWC to Mount Isarog, Lake Buhi, local festivals, resorts, and travel essentials."
+            :content="$t('homeTest.meta.description')"
         />
         <meta name="theme-color" content="#035095" />
     </Head>
 
     <div class="vc-home">
-        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="skip-link" href="#main">{{ $t('homeTest.hero.skip') }}</a>
 
         <div class="hero" id="top">
-            <img class="hero-poster" :src="heroPoster" alt="Adventure in Camarines Sur" />
+            <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" />
             <video :key="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" :poster="heroPoster" aria-hidden="true">
                 <source :src="heroVideo" type="video/mp4" />
             </video>
@@ -24,34 +24,33 @@
 
             <div class="shell hero-content">
                 <div class="hero-copy">
-                    <p class="eyebrow">Camarines Sur, Philippines</p>
-                    <h1>Adventure<br />begins here.</h1>
+                    <p class="eyebrow">{{ $t('homeTest.hero.eyebrow') }}</p>
+                    <h1>{{ $t('homeTest.hero.titleLine1') }}<br />{{ $t('homeTest.hero.titleLine2') }}</h1>
                     <p class="hero-lead">
-                        From Caramoan’s turquoise coves to world-class wakeboarding, mountain trails and living Bicolano traditions—find your own
-                        rhythm in CamSur.
+                        {{ $t('homeTest.hero.lead') }}
                     </p>
                     <div class="hero-actions">
-                        <a class="button" href="#discover">Explore CamSur <span class="arrow">↓</span></a>
-                        <a class="button secondary" href="https://visitcamsur.com/" target="_blank" rel="noopener">Official visitor information</a>
+                        <a class="button" href="#discover">{{ $t('homeTest.hero.explore') }} <span class="arrow">↓</span></a>
+                        <a class="button secondary" href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.hero.officialInfo') }}</a>
                     </div>
                 </div>
                 <div class="hero-note">
                     <span>{{ COORDINATES }}</span>
-                    <button type="button" class="copy-coords" :aria-label="coordsCopied ? 'Coordinates copied' : 'Copy coordinates'" @click="copyCoordinates">
+                    <button type="button" class="copy-coords" :aria-label="coordsCopied ? $t('homeTest.hero.coordsCopied') : $t('homeTest.hero.copyCoords')" @click="copyCoordinates">
                         <Check v-if="coordsCopied" :size="14" :stroke-width="2.5" />
                         <Copy v-else :size="14" :stroke-width="2.2" />
                     </button>
-                    <span class="sr-only" aria-live="polite">{{ coordsCopied ? 'Copied' : '' }}</span>
+                    <span class="sr-only" aria-live="polite">{{ coordsCopied ? $t('homeTest.hero.copied') : '' }}</span>
                 </div>
             </div>
 
             <!-- Jump links to this page's sections (moved here from the old top bar). -->
-            <nav class="hero-dock" aria-label="On this page">
-                <div class="dock-intro"><strong>Choose your CamSur</strong><span>Coast, mountain, culture or adrenaline</span></div>
+            <nav class="hero-dock" :aria-label="$t('homeTest.dock.label')">
+                <div class="dock-intro"><strong>{{ $t('homeTest.dock.introTitle') }}</strong><span>{{ $t('homeTest.dock.introHint') }}</span></div>
                 <a v-for="item in dockLinks" :key="item.href" class="dock-item" :href="item.href">
-                    <strong>{{ item.label }}</strong><span>{{ item.hint }}</span>
+                    <strong>{{ $t(`homeTest.dock.${item.key}.label`) }}</strong><span>{{ $t(`homeTest.dock.${item.key}.hint`) }}</span>
                 </a>
-                <a class="button dock-cta" :href="BOOKING_URL" target="_blank" rel="noopener">Book your stay <span class="arrow">↗</span></a>
+                <a class="button dock-cta" :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.dock.bookStay') }} <span class="arrow">↗</span></a>
             </nav>
         </div>
 
@@ -60,23 +59,20 @@
                 <div class="shell">
                     <div class="intro-grid reveal">
                         <div>
-                            <p class="eyebrow">Discover CamSur</p>
-                            <h2>Wild by nature.<br />Warm by heart.</h2>
+                            <p class="eyebrow">{{ $t('promo.eyebrow') }}</p>
+                            <h2>{{ $t('promo.titleLine1') }}<br />{{ $t('promo.titleLine2') }}</h2>
                         </div>
                         <p class="intro-copy">
-                            Camarines Sur brings the Bicol landscape into one remarkable journey: island limestone, volcanic forests, quiet lakes, river
-                            valleys and lively communities. Start with these signature places, then follow the road wherever it feels most alive.
+                            {{ $t('promo.body') }}
                         </p>
                     </div>
 
-                    <div class="mosaic">
-                        <a v-for="place in places" :key="place.title" class="place-card reveal" :id="place.id" :href="place.url">
-                            <img :src="media[place.media]" :alt="place.alt" loading="lazy" />
-                            <span class="place-arrow" aria-hidden="true">↗</span>
-                            <div class="card-copy">
-                                <small>{{ place.kicker }}</small>
-                                <h3>{{ place.title }}</h3>
-                            </div>
+                    <div class="banner-pair">
+                        <a class="banner-link reveal" :href="route('accommodations', { tag: 'winter-package' })">
+                            <img class="banner" src="/images/banners/cwc-winter-packages.jpg" :alt="$t('promo.cwcAlt')" loading="lazy" />
+                        </a>
+                        <a class="banner-link reveal" :href="route('tour-package')">
+                            <img class="banner" src="/images/banners/ad2.png" :alt="$t('promo.adAlt')" loading="lazy" />
                         </a>
                     </div>
                 </div>
@@ -86,10 +82,10 @@
                 <div class="shell">
                     <div class="adventure-head reveal">
                         <div>
-                            <p class="eyebrow">See &amp; do</p>
-                            <h2>Make the landscape your playground.</h2>
+                            <p class="eyebrow">{{ $t('homeTest.seeDo.eyebrow') }}</p>
+                            <h2>{{ $t('homeTest.seeDo.title') }}</h2>
                         </div>
-                        <div v-if="experiences.length" class="activity-list" role="group" aria-label="CamSur experiences">
+                        <div v-if="experiences.length" class="activity-list" role="group" :aria-label="$t('homeTest.seeDo.experiencesLabel')">
                             <button
                                 v-for="(experience, index) in experiences"
                                 :key="experience.id"
@@ -102,7 +98,7 @@
                                 {{ experience.title }}
                             </button>
                         </div>
-                        <div v-else class="activity-list" aria-label="Popular CamSur activities">
+                        <div v-else class="activity-list" :aria-label="$t('homeTest.seeDo.popularLabel')">
                             <span v-for="activity in activities" :key="activity" class="activity-pill">{{ activity }}</span>
                         </div>
                     </div>
@@ -111,7 +107,7 @@
                         class="experience-carousel reveal"
                         role="region"
                         aria-roledescription="carousel"
-                        :aria-label="currentExperience ? `${currentExperience.title}: places and activities` : 'Featured activities'"
+                        :aria-label="currentExperience ? $t('homeTest.seeDo.carouselLabel', { title: currentExperience.title }) : $t('homeTest.seeDo.featuredLabel')"
                         tabindex="0"
                         @keydown.left.prevent="prevSlide"
                         @keydown.right.prevent="nextSlide"
@@ -195,16 +191,15 @@
                 <div class="shell">
                     <div class="packages-head reveal">
                         <div>
-                            <p class="eyebrow">Stay &amp; experience</p>
-                            <h2>Packages made for the way you travel.</h2>
+                            <p class="eyebrow">{{ $t('homeTest.packages.eyebrow') }}</p>
+                            <h2>{{ $t('homeTest.packages.title') }}</h2>
                         </div>
                         <p>
-                            Pair a comfortable CamSur stay with wakeboarding, golf, island time or an inland adventure. Browse featured official listings,
-                            then complete availability and booking through Visit CamSur.
+                            {{ $t('homeTest.packages.body') }}
                         </p>
                     </div>
 
-                    <div class="package-tabs reveal" role="tablist" aria-label="CamSur package types">
+                    <div class="package-tabs reveal" role="tablist" :aria-label="$t('homeTest.packages.tabsLabel')">
                         <button
                             class="package-tab"
                             id="stay-tab"
@@ -214,7 +209,7 @@
                             aria-controls="stay-packages"
                             @click="activeTab = 'stay'"
                         >
-                            Accommodation packages
+                            {{ $t('homeTest.packages.stayTab') }}
                         </button>
                         <button
                             class="package-tab"
@@ -225,31 +220,42 @@
                             aria-controls="activity-packages"
                             @click="activeTab = 'activity'"
                         >
-                            Activity packages
+                            {{ $t('homeTest.packages.activityTab') }}
                         </button>
                     </div>
 
                     <div class="package-panel" id="stay-packages" role="tabpanel" aria-labelledby="stay-tab" v-show="activeTab === 'stay'">
-                        <div class="package-grid">
-                            <article v-for="pkg in stayPackages" :key="pkg.title" class="package-card reveal">
-                                <div class="package-image">
-                                    <img :src="pkg.image" :alt="pkg.alt" loading="lazy" /><span class="package-badge">{{ pkg.badge }}</span>
-                                </div>
-                                <div class="package-body">
-                                    <span class="package-kicker">{{ pkg.kicker }}</span>
-                                    <h3>{{ pkg.title }}</h3>
-                                    <p class="package-description">{{ pkg.description }}</p>
-                                    <div class="package-meta">
-                                        <span v-for="meta in pkg.meta" :key="meta">{{ meta }}</span>
+                        <div class="stay-carousel">
+                            <div ref="stayTrack" class="package-track" @scroll.passive="updateStayArrows">
+                                <article v-for="pkg in stayPackages" :key="pkg.title" class="package-card reveal">
+                                    <div class="package-image">
+                                        <img :src="pkg.image" :alt="pkg.alt" loading="lazy" /><span class="package-badge">{{ label(pkg.badge) }}</span>
                                     </div>
-                                    <div class="package-footer">
-                                        <div class="package-price">
-                                            <small>Listed package price</small><strong>{{ pkg.price }}</strong>
+                                    <div class="package-body">
+                                        <h3>{{ pkg.title }}</h3>
+                                        <p class="package-description">{{ pkg.description }}</p>
+                                        <div v-if="pkg.meta.length" class="package-meta">
+                                            <span v-for="(meta, m) in pkg.meta" :key="m">{{ label(meta) }}</span>
                                         </div>
-                                        <a class="book-link" v-bind="linkAttrs(pkg.url)">View package <span>↗</span></a>
+                                        <div class="package-footer">
+                                            <div class="package-price">
+                                                <template v-if="pkg.priceUsd">
+                                                    <small>{{ $t('homeTest.packages.totalStartsAt') }}</small>
+                                                    <strong>{{ pkg.priceUsd }}</strong><span class="package-price-php">{{ pkg.pricePhp }}</span>
+                                                </template>
+                                                <template v-else>
+                                                    <small>{{ $t('homeTest.packages.listedPrice') }}</small><strong>{{ pkg.price }}</strong>
+                                                </template>
+                                            </div>
+                                            <a class="book-link" v-bind="linkAttrs(pkg.url)">{{ $t('homeTest.packages.viewPackages') }} <span>↗</span></a>
+                                        </div>
                                     </div>
-                                </div>
-                            </article>
+                                </article>
+                            </div>
+                            <div v-show="stayCanPrev || stayCanNext" class="carousel-buttons stay-buttons">
+                                <button type="button" class="carousel-arrow" :aria-label="$t('homeTest.seeDo.previousSlide')" :disabled="!stayCanPrev" @click="scrollStay(-1)">←</button>
+                                <button type="button" class="carousel-arrow" :aria-label="$t('homeTest.seeDo.nextSlide')" :disabled="!stayCanNext" @click="scrollStay(1)">→</button>
+                            </div>
                         </div>
                     </div>
 
@@ -257,20 +263,20 @@
                         <div class="package-grid activities-grid">
                             <article v-for="pkg in activityPackages" :key="pkg.title" class="package-card">
                                 <div class="package-image">
-                                    <img :src="pkg.image" :alt="pkg.alt" loading="lazy" /><span class="package-badge">{{ pkg.badge }}</span>
+                                    <img :src="pkg.image" :alt="pkg.alt" loading="lazy" /><span class="package-badge">{{ label(pkg.badge) }}</span>
                                 </div>
                                 <div class="package-body">
-                                    <span class="package-kicker">{{ pkg.kicker }}</span>
+                                    <span class="package-kicker">{{ label(pkg.kicker) }}</span>
                                     <h3>{{ pkg.title }}</h3>
                                     <p class="package-description">{{ pkg.description }}</p>
                                     <div class="package-meta">
-                                        <span v-for="meta in pkg.meta" :key="meta">{{ meta }}</span>
+                                        <span v-for="(meta, m) in pkg.meta" :key="m">{{ label(meta) }}</span>
                                     </div>
                                     <div class="package-footer">
                                         <div class="package-price">
-                                            <small>From, per person</small><strong>{{ pkg.price }}</strong>
+                                            <small>{{ $t('homeTest.packages.fromPerPerson') }}</small><strong>{{ pkg.price }}</strong>
                                         </div>
-                                        <a class="book-link" v-bind="linkAttrs(pkg.url)">View package <span>↗</span></a>
+                                        <a class="book-link" v-bind="linkAttrs(pkg.url)">{{ $t('homeTest.packages.viewPackage') }} <span>↗</span></a>
                                     </div>
                                 </div>
                             </article>
@@ -278,8 +284,7 @@
                     </div>
 
                     <p class="package-note">
-                        Package details, rates and availability were listed by Visit CamSur when this page was updated. Confirm current inclusions and final
-                        pricing on the official booking page.
+                        {{ $t('homeTest.packages.note') }}
                     </p>
                 </div>
             </section>
@@ -288,22 +293,21 @@
                 <div class="shell">
                     <div class="culture-head reveal">
                         <div>
-                            <p class="eyebrow">Culture &amp; community</p>
-                            <h2>Meet CamSur in celebration.</h2>
+                            <p class="eyebrow">{{ $t('homeTest.culture.eyebrow') }}</p>
+                            <h2>{{ $t('homeTest.culture.title') }}</h2>
                         </div>
                         <p>
-                            Travel beyond scenery. CamSur’s festivals, faith and community traditions carry the energy of the province from the streets of
-                            Pili to the riverbanks and churches of Naga.
+                            {{ $t('homeTest.culture.body') }}
                         </p>
                     </div>
                     <div class="culture-grid">
                         <article v-for="item in culture" :key="item.key" class="culture-card reveal">
                             <img :src="item.image" :alt="item.alt" loading="lazy" />
                             <div class="culture-copy">
-                                <span>{{ item.when }}</span>
+                                <span>{{ item.whenKey ? $t(item.whenKey, item.whenParams) : item.when }}</span>
                                 <h3>{{ item.title }}</h3>
                                 <p>{{ item.description }}</p>
-                                <a v-if="item.url" class="book-link culture-link" :href="item.url">{{ item.linkLabel }} <span>→</span></a>
+                                <a v-if="item.url" class="book-link culture-link" :href="item.url">{{ item.linkKey ? $t(item.linkKey) : item.linkLabel }} <span>→</span></a>
                             </div>
                         </article>
                     </div>
@@ -313,10 +317,10 @@
             <section class="journey" id="guide">
                 <div class="shell journey-grid">
                     <div class="reveal">
-                        <p class="eyebrow">How to get there</p>
-                        <h2>Getting here is part of the story.</h2>
+                        <p class="eyebrow">{{ $t('homeTest.guide.eyebrow') }}</p>
+                        <h2>{{ $t('homeTest.guide.title') }}</h2>
                         <!-- Each step opens its "How to get here" page; hovering or focusing it previews its photo. -->
-                        <nav class="guide-list" aria-label="Ways to get to CamSur">
+                        <nav class="guide-list" :aria-label="$t('homeTest.guide.navLabel')">
                             <Link
                                 v-for="(step, index) in guide"
                                 :key="step.title"
@@ -344,7 +348,7 @@
                             :aria-hidden="activeGuide !== index"
                             loading="lazy"
                         />
-                        <div class="journey-badge" aria-hidden="true">Nature, culture<br />&amp; adventure<br />in one province</div>
+                        <div class="journey-badge" aria-hidden="true">{{ $t('homeTest.guide.badgeLine1') }}<br />{{ $t('homeTest.guide.badgeLine2') }}<br />{{ $t('homeTest.guide.badgeLine3') }}</div>
                         <!-- Quick facts for the selected mode, same content as the home page's travel strip. -->
                         <Link :key="guide[activeGuide].href" :href="guide[activeGuide].href" class="journey-detail">
                             <span class="journey-detail-icon" aria-hidden="true">
@@ -365,10 +369,10 @@
                     <div class="cta-panel reveal">
                         <img :src="media.cta" alt="" loading="lazy" />
                         <div class="cta-content">
-                            <p class="eyebrow" style="justify-content: center; color: var(--sun)">Your CamSur story</p>
-                            <h2>Ready to go beyond the ordinary?</h2>
-                            <p>Find official accommodation packages, destination experiences and current booking information.</p>
-                            <a class="button" :href="BOOKING_URL" target="_blank" rel="noopener">Explore official bookings <span class="arrow">↗</span></a>
+                            <p class="eyebrow" style="justify-content: center; color: var(--sun)">{{ $t('homeTest.cta.eyebrow') }}</p>
+                            <h2>{{ $t('homeTest.cta.title') }}</h2>
+                            <p>{{ $t('homeTest.cta.body') }}</p>
+                            <a class="button" :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.cta.button') }} <span class="arrow">↗</span></a>
                         </div>
                     </div>
                 </div>
@@ -379,27 +383,26 @@
             <div class="shell">
                 <div class="footer-grid">
                     <div class="footer-brand">
-                        <a class="brand" href="#top"><img class="brand-logo footer-logo" src="/images/logo_yellow.png" alt="Visit CamSur Logo" /></a>
-                        <p>Beaches, mountains, lakes, festivals and world-class adventure in Camarines Sur, at the heart of the Bicol Region.</p>
+                        <a class="brand" href="#top"><img class="brand-logo footer-logo" src="/images/logo_yellow.png" :alt="$t('footer.logoAlt')" /></a>
+                        <p>{{ $t('homeTest.footer.tagline') }}</p>
                     </div>
                     <div class="footer-col">
-                        <h3>Explore</h3>
+                        <h3>{{ $t('homeTest.footer.explore') }}</h3>
                         <div class="footer-links">
-                            <a href="#discover">Places to go</a><a href="#adventure">Activities</a><a href="#packages">Packages</a><a href="#culture">Culture</a
-                            ><a href="#guide">Travel guide</a>
+                            <a v-for="item in dockLinks" :key="item.href" :href="item.href">{{ $t(`homeTest.dock.${item.key}.label`) }}</a>
                         </div>
                     </div>
                     <div class="footer-col">
-                        <h3>Visitor information</h3>
+                        <h3>{{ $t('homeTest.footer.visitorInfo') }}</h3>
                         <div class="footer-links">
-                            <a href="https://visitcamsur.com/" target="_blank" rel="noopener">Official Visit CamSur site</a
-                            ><a :href="BOOKING_URL" target="_blank" rel="noopener">Bookings</a><span>Capitol Complex, Cadlan, Pili, CamSur 4418</span
+                            <a href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.footer.officialSite') }}</a
+                            ><a :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.footer.bookings') }}</a><span>Capitol Complex, Cadlan, Pili, CamSur 4418</span
                             ><a href="tel:+639772944189">+63 977 294 4189</a>
                         </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <span>Tourism concept site for Camarines Sur.</span><span>Travel responsibly · Respect local communities and natural places.</span>
+                    <span>{{ $t('homeTest.footer.concept') }}</span><span>{{ $t('homeTest.footer.responsible') }}</span>
                 </div>
             </div>
         </footer>
@@ -409,6 +412,7 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { t } from '@/utils/i18n';
 import axios from 'axios';
 import { Bus, Car, Check, Copy, PlaneTakeoff } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
@@ -425,8 +429,6 @@ const HERO_VIDEOS = {
 };
 const PORTRAIT_QUERY = '(max-width: 600px)';
 // Accommodation package group shown under "Accommodation packages".
-const STAY_GROUP = 'The Ultimate Three-Day Escape';
-
 // Page images, keyed by slot. Local copies are the fallback until (or if) the API responds.
 const media = reactive<Record<string, string>>({
     caramoan: asset('caramoan.jpg'),
@@ -477,15 +479,28 @@ const pickHeroVideo = () => {
 
 type ApiImage = { url?: string; full_url?: string };
 
+// Card text is either API data (shown as-is) or a translation key, so labels follow a language switch after load.
+type Label = string | { key: string; params?: Record<string, string | number> };
+const label = (value: Label) => (typeof value === 'string' ? value : t(value.key, value.params));
+
+// "3 Days, 2 Nights" from the API → translated; any other duration text is kept as-is.
+const durationLabel = (text?: string | null): Label | null => {
+    const match = text?.match(/(\d+)\s*days?\D+(\d+)\s*nights?/i);
+    return match ? { key: 'booking.daysNights', params: { days: Number(match[1]), nights: Number(match[2]) } } : (text ?? null);
+};
+
 type PackageCard = {
     image: string;
     alt: string;
-    badge: string;
-    kicker: string;
+    badge: Label;
+    kicker: Label;
     title: string;
     description: string;
-    meta: string[];
+    meta: Label[];
     price: string;
+    /** USD price range with its PHP equivalent (accommodation group cards). */
+    priceUsd?: string;
+    pricePhp?: string;
     url: string;
 };
 const imageUrl = (image?: ApiImage | null) => {
@@ -555,28 +570,13 @@ const fetchUser = async () => {
 
 // Jump links in the hero's bottom strip.
 const dockLinks = [
-    { href: '#discover', label: 'Discover', hint: 'Signature places' },
-    { href: '#adventure', label: 'See & do', hint: 'Things to experience' },
-    { href: '#packages', label: 'Packages', hint: 'Stays & tours' },
-    { href: '#culture', label: 'Culture', hint: 'Festivals & faith' },
-    { href: '#guide', label: 'Travel guide', hint: 'How to get there' },
+    { href: '#discover', key: 'promotions' },
+    { href: '#adventure', key: 'seeDo' },
+    { href: '#packages', key: 'packages' },
+    { href: '#culture', key: 'culture' },
+    { href: '#guide', key: 'guide' },
 ];
 
-// Each card opens the article its photo comes from (see ARTICLE_MEDIA); CWC opens this site's own CWC page instead.
-const articlePage = (slot: string) => `/articles/${ARTICLE_MEDIA[slot][0]}`;
-const places = [
-    {
-        id: 'caramoan',
-        media: 'caramoan',
-        url: articlePage('caramoan'),
-        alt: 'Turquoise water and limestone islands in Caramoan',
-        kicker: 'Islands & beaches',
-        title: 'Caramoan Islands',
-    },
-    { id: 'cwc', media: 'cwc', url: '/cwc', alt: 'Wakeboarder riding across the CamSur Watersports Complex', kicker: 'Action', title: 'CamSur Watersports Complex' },
-    { id: undefined, media: 'isarog', url: articlePage('isarog'), alt: 'The lush slopes of Mount Isarog', kicker: 'Mountain', title: 'Mount Isarog' },
-    { id: undefined, media: 'buhi', url: articlePage('buhi'), alt: 'Calm waters of Lake Buhi', kicker: 'Lake', title: 'Lake Buhi' },
-];
 
 // Static pills and cards, shown only if /experiences fails.
 const activities = ['Wakeboarding', 'Island hopping', 'Trekking', 'Golf', 'ATV'];
@@ -751,12 +751,12 @@ const prevSlide = () => {
 };
 
 const nextLabel = computed(() =>
-    slideIndex.value + 1 < slideCount.value ? 'Next slide' : `Next: ${experiences.value[(activeExperience.value + 1) % Math.max(experiences.value.length, 1)]?.title ?? ''}`,
+    slideIndex.value + 1 < slideCount.value ? t('homeTest.seeDo.nextSlide') : t('homeTest.seeDo.nextExperience', { title: experiences.value[(activeExperience.value + 1) % Math.max(experiences.value.length, 1)]?.title ?? '' }),
 );
 const prevLabel = computed(() =>
     slideIndex.value > 0
-        ? 'Previous slide'
-        : `Previous: ${experiences.value[(activeExperience.value - 1 + experiences.value.length) % Math.max(experiences.value.length, 1)]?.title ?? ''}`,
+        ? t('homeTest.seeDo.previousSlide')
+        : t('homeTest.seeDo.previousExperience', { title: experiences.value[(activeExperience.value - 1 + experiences.value.length) % Math.max(experiences.value.length, 1)]?.title ?? '' }),
 );
 
 // Only the visible slide and its neighbours load images; the rest stay empty until the carousel gets close.
@@ -925,6 +925,10 @@ type CultureCard = {
     image: string;
     alt: string;
     when: string;
+    /** Translation key for `when`/`linkLabel`, so labels follow a language switch after load. */
+    whenKey?: string;
+    whenParams?: Record<string, string | number>;
+    linkKey?: string;
     title: string;
     description: string;
     url?: string;
@@ -962,42 +966,62 @@ const fallbackCulture: CultureCard[] = [
 const culture = ref<CultureCard[]>(fallbackCulture);
 
 // label/detail/href mirror the home page's travel strip (Home.vue) and its /how-to-get-here/* pages.
-const guide = [
+const guide = computed(() => [
     {
-        title: 'By air',
+        title: t('homeTest.guide.air.title'),
         media: 'air',
-        alt: 'View of a plane wing and farmland from an airplane window',
-        description: 'Fly from Manila to Bicol International Airport, then continue overland to Naga, Pili and other CamSur destinations.',
+        alt: t('homeTest.guide.air.alt'),
+        description: t('homeTest.guide.air.description'),
         icon: PlaneTakeoff,
-        label: 'By Air',
-        detail: '45 mins flight from Manila to Daraga Airport (DRP).',
-        href: '/how-to-get-here/airplane',
+        label: t('home.byAir'),
+        detail: t('home.byAirHint'),
+        href: route('how-to-get-here.airplane'),
     },
     {
-        title: 'By bus',
+        title: t('homeTest.guide.bus.title'),
         media: 'bus',
-        alt: 'A long-distance coach bus on a provincial road',
-        description: 'Several bus operators connect Metro Manila with Naga and key towns across the province; overnight services are widely used.',
+        alt: t('homeTest.guide.bus.alt'),
+        description: t('homeTest.guide.bus.description'),
         icon: Bus,
-        label: 'By Bus',
-        detail: '8-10 hours bus ride from Cubao or Pasay terminals.',
-        href: '/how-to-get-here/bus',
+        label: t('home.byBus'),
+        detail: t('home.byBusHint'),
+        href: route('how-to-get-here.bus'),
     },
     {
-        title: 'By road',
+        title: t('homeTest.guide.road.title'),
         media: 'road',
-        alt: 'A Philippine highway leading into green mountains',
-        description: 'Drive south via the Pan-Philippine Highway for a scenic route through Southern Luzon and the Bicol peninsula.',
+        alt: t('homeTest.guide.road.alt'),
+        description: t('homeTest.guide.road.description'),
         icon: Car,
-        label: 'By Road',
-        detail: 'Scenic drive via Pan-Philippine Highway.',
-        href: '/how-to-get-here/private-vehicle',
+        label: t('homeTest.guide.road.label'),
+        detail: t('home.privateVehicleHint'),
+        href: route('how-to-get-here.private-vehicle'),
     },
-];
+]);
 
 const activeGuide = ref(0);
 
 const stayPackages = ref<PackageCard[]>(fallbackStay);
+
+// Accommodation carousel: a scroll-snap track; the arrows move one card and hide when everything fits.
+const stayTrack = ref<HTMLElement | null>(null);
+const stayCanPrev = ref(false);
+const stayCanNext = ref(false);
+const updateStayArrows = () => {
+    const track = stayTrack.value;
+    if (!track) return;
+    stayCanPrev.value = track.scrollLeft > 4;
+    stayCanNext.value = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+};
+const scrollStay = (direction: 1 | -1) => {
+    const track = stayTrack.value;
+    const card = track?.querySelector<HTMLElement>('.package-card');
+    if (!track || !card) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
+};
+// A hidden tab panel measures 0 wide, so re-check once the accommodation tab is shown again.
+watch(activeTab, (tab) => tab === 'stay' && nextTick(updateStayArrows));
 const activityPackages = ref<PackageCard[]>(fallbackActivity);
 
 // "WAKECATION GETAWAY" → "Wakecation Getaway"; mixed-case titles are left alone.
@@ -1016,10 +1040,15 @@ type AccommodationPackage = {
     id: number;
     title: string;
     description?: string | null;
+    description_2?: string | null;
+    amount_per_pax?: string | number | null;
+    amount_per_pax_usd?: string | number | null;
     room_type?: string | null;
     package_group?: string | null;
+    seasonal_tags?: { slug?: string | null }[];
     number_of_pax?: number | null;
     total_amount?: string | number | null;
+    total_amount_usd?: string | number | null;
     duration_text?: string | null;
     is_active?: boolean;
     featured_image?: ApiImage | null;
@@ -1043,17 +1072,26 @@ type TourPackage = {
     tags?: { name: string; type?: string }[];
 };
 
-const toStayCard = (pkg: AccommodationPackage): PackageCard => ({
-    image: imageUrl(pkg.featured_image ?? pkg.images?.[0]) ?? asset('villa-del-rey.jpg'),
-    alt: `${tidyTitle(pkg.title)} at Villa del Rey`,
-    badge: pkg.room_type ?? 'Stay',
-    kicker: pkg.room_type ? `${pkg.room_type} stay` : 'Stay',
-    title: tidyTitle(pkg.title),
-    description: truncate(pkg.description ?? ''),
-    meta: [pkg.duration_text, pkg.number_of_pax ? `${pkg.number_of_pax} guest${pkg.number_of_pax > 1 ? 's' : ''}` : null].filter(Boolean) as string[],
-    price: peso(Number(pkg.total_amount ?? 0)),
-    url: `/accommodations/${pkg.id}`,
-});
+// One card per package_group (as on the Accommodations page). The card opens the group's cheapest package and
+// shows its total package price, the "starts at" price, in USD and PHP.
+const usd = (amount: number) => `$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const toStayGroupCard = (group: string, packages: AccommodationPackage[]): PackageCard => {
+    const cheapest = [...packages].sort((a, b) => Number(a.total_amount ?? 0) - Number(b.total_amount ?? 0))[0];
+    const php = peso(Number(cheapest.total_amount ?? 0));
+    return {
+        image: imageUrl(cheapest.featured_image ?? cheapest.images?.[0]) ?? asset('villa-del-rey.jpg'),
+        alt: group,
+        badge: durationLabel(cheapest.duration_text) ?? { key: 'homeTest.packages.stay' },
+        kicker: '',
+        title: group,
+        description: truncate(cheapest.description_2 || cheapest.description || ''),
+        meta: [],
+        price: php,
+        priceUsd: usd(Number(cheapest.total_amount_usd ?? 0)),
+        pricePhp: `≈ ${php} PHP`,
+        url: route('accommodations.show', cheapest.id, false),
+    };
+};
 
 const toActivityCard = (pkg: TourPackage): PackageCard => {
     // price_range is "₱1,556.67 - ₱2,870.00"; the low end is the "from" price.
@@ -1063,12 +1101,12 @@ const toActivityCard = (pkg: TourPackage): PackageCard => {
         image: imageUrl(pkg.featured_image ?? pkg.images?.[0]) ?? asset('caramoan.jpg'),
         alt: tidyTitle(pkg.title),
         badge: municipality(pkg.location) || 'CamSur',
-        kicker: pkg.activity || tags[0] || 'Experience',
+        kicker: pkg.activity || tags[0] || { key: 'homeTest.culture.experience' },
         title: tidyTitle(pkg.title),
         description: truncate(pkg.description ?? ''),
-        meta: [pkg.duration_text, ...tags.slice(0, 1)].filter(Boolean) as string[],
+        meta: [durationLabel(pkg.duration_text), ...tags.slice(0, 1)].filter(Boolean) as Label[],
         price: peso(from),
-        url: `/packages/${pkg.id}`,
+        url: route('packages.show', pkg.id, false),
     };
 };
 
@@ -1076,11 +1114,24 @@ const loadPackages = async () => {
     const [stay, tours] = await Promise.allSettled([getJson('/accommodation-packages'), getJson('/tour-packages')]);
 
     if (stay.status === 'fulfilled') {
-        const cards = ((stay.value?.data ?? []) as AccommodationPackage[])
-            .filter((pkg) => pkg.is_active !== false && pkg.package_group === STAY_GROUP)
-            .sort((a, b) => Number(a.total_amount) - Number(b.total_amount))
-            .map(toStayCard);
+        // Same grouping as the Accommodations page: packages without a group get their own card.
+        const groups = new Map<string, { name: string; list: AccommodationPackage[] }>();
+        for (const pkg of (stay.value?.data ?? []) as AccommodationPackage[]) {
+            if (pkg.is_active === false) continue;
+            const group = pkg.package_group?.trim();
+            const key = group || `package-${pkg.id}`;
+            const entry = groups.get(key) ?? { name: group || pkg.title.trim(), list: [] };
+            entry.list.push(pkg);
+            groups.set(key, entry);
+        }
+        const minPrice = (list: AccommodationPackage[]) => Math.min(...list.map((pkg) => Number(pkg.total_amount ?? Infinity)));
+        const isWinter = (list: AccommodationPackage[]) => list.some((pkg) => pkg.seasonal_tags?.some((tag) => tag.slug?.toLowerCase() === 'winter-package'));
+        const cards = [...groups.values()]
+            // Winter packages first, then the lowest starting price (as on the Accommodations page).
+            .sort((a, b) => Number(isWinter(b.list)) - Number(isWinter(a.list)) || minPrice(a.list) - minPrice(b.list))
+            .map(({ name, list }) => toStayGroupCard(name, list));
         if (cards.length) stayPackages.value = cards;
+        nextTick(updateStayArrows);
     }
 
     if (tours.status === 'fulfilled') {
@@ -1147,11 +1198,12 @@ const toEventCard = (event: ApiEvent): CultureCard => ({
     key: `event-${event.id}`,
     image: imageUrl(event.images?.[0]) ?? imageUrl({ url: event.first_image_url ?? undefined }) ?? asset('kaogma.jpg'),
     alt: event.title,
-    when: [event.date_range_text, event.venue].filter(Boolean).join(' · ') || 'Upcoming event',
+    when: [event.date_range_text, event.venue].filter(Boolean).join(' · '),
+    whenKey: event.date_range_text || event.venue ? undefined : 'homeTest.culture.upcomingEvent',
     title: event.title,
     description: truncate(stripHtml(event.short_description || event.description || '')),
-    url: '/upcoming-events-packages',
-    linkLabel: 'See upcoming events',
+    url: route('upcoming-events'),
+    linkKey: 'homeTest.culture.seeUpcomingEvents',
 });
 
 const toExperienceCard = (experience: ApiExperience): CultureCard | null => {
@@ -1163,11 +1215,13 @@ const toExperienceCard = (experience: ApiExperience): CultureCard | null => {
         key: `experience-${experience.id}`,
         image,
         alt: cover?.title ?? experience.title,
-        when: articles.length ? `${articles.length} places to visit` : 'Experience',
+        when: '',
+        whenKey: articles.length ? 'homeTest.culture.placesToVisit' : 'homeTest.culture.experience',
+        whenParams: { count: articles.length },
         title: experience.title,
         description: truncate(stripHtml(experience.excerpt || experience.description || '')),
-        url: articles[0] ? `/experiences/${experience.id}/articles/${articles[0].id}` : '/experiences',
-        linkLabel: 'Explore',
+        url: articles[0] ? route('experiences.show', { id: experience.id, articleID: articles[0].id }) : route('experiences'),
+        linkKey: 'homeTest.culture.explore',
     };
 };
 
@@ -1231,6 +1285,8 @@ onMounted(() => {
     portraitQuery = window.matchMedia(PORTRAIT_QUERY);
     pickHeroVideo();
     portraitQuery.addEventListener('change', pickHeroVideo);
+    window.addEventListener('resize', updateStayArrows, { passive: true });
+    updateStayArrows();
 
     if (!API_BASE) return;
     loadArticleMedia().catch(() => {});
@@ -1245,6 +1301,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
     observer?.disconnect();
     portraitQuery?.removeEventListener('change', pickHeroVideo);
+    window.removeEventListener('resize', updateStayArrows);
 });
 </script>
 
@@ -1578,110 +1635,32 @@ section {
     color: #5a6b7d;
     max-width: 620px;
 }
-.mosaic {
+.banner-pair {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr 0.75fr;
-    grid-template-rows: 280px 280px;
+    grid-template-columns: 1fr 1fr;
     gap: 1rem;
 }
-.place-card {
-    position: relative;
-    border-radius: var(--radius);
-    overflow: hidden;
-    min-height: 240px;
-    isolation: isolate;
+.banner-link {
     display: block;
-    cursor: pointer;
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+    border-radius: var(--radius);
+    /* Clips the zoomed image to the rounded frame. */
+    overflow: hidden;
+    isolation: isolate;
 }
-.place-card:hover,
-.place-card:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 46px rgba(3, 80, 149, 0.18);
-}
-.place-card:focus-visible {
+.banner-link:focus-visible {
     outline: 3px solid var(--teal);
     outline-offset: 3px;
 }
-.place-arrow {
-    position: absolute;
-    z-index: 2;
-    top: 1.1rem;
-    right: 1.1rem;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 50%;
-    background: rgba(2, 24, 50, 0.25);
-    color: white;
-    font-size: 1.1rem;
-    backdrop-filter: blur(6px);
-    opacity: 0;
-    transform: translateY(-4px);
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        background 0.25s ease,
-        color 0.25s ease;
-}
-.place-card:hover .place-arrow,
-.place-card:focus-visible .place-arrow {
-    opacity: 1;
-    transform: translateY(0);
-    background: var(--sun);
-    border-color: var(--sun);
-    color: var(--deep);
-}
-@media (hover: none) {
-    /* Touch screens have no hover, so keep the arrow visible as the "tap me" cue. */
-    .place-arrow {
-        opacity: 1;
-        transform: none;
-    }
-}
-.place-card:first-child {
-    grid-row: 1 / 3;
-}
-.place-card:last-child {
-    grid-column: 2 / 4;
-}
-.place-card img {
+.banner {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.2, 1);
+    transition: transform 0.7s ease-in-out;
 }
-.place-card:hover img {
-    transform: scale(1.045);
-}
-.place-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(0deg, rgba(2, 24, 50, 0.76), transparent 62%);
-}
-.card-copy {
-    position: absolute;
-    z-index: 2;
-    left: 1.4rem;
-    right: 1.4rem;
-    bottom: 1.35rem;
-    color: white;
-}
-.card-copy small {
-    color: var(--sun);
-    text-transform: uppercase;
-    letter-spacing: 0.13em;
-    font-weight: 800;
-}
-.card-copy h3 {
-    margin-top: 0.25rem;
-    font-size: clamp(1.25rem, 2vw, 2rem);
+.banner-link:hover .banner,
+.banner-link:focus-visible .banner {
+    transform: scale(1.06);
 }
 
 .adventure {
@@ -1949,6 +1928,43 @@ button.activity-pill {
 .package-grid.activities-grid {
     grid-template-columns: repeat(3, 1fr);
 }
+/* Accommodation carousel: native horizontal scroll with snap points. */
+.package-track {
+    --per-view: 4;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /* Room for the card hover lift and shadow, which the scroll area would otherwise clip. */
+    padding: 8px 2px 24px;
+    margin: -8px -2px -24px;
+    scrollbar-width: none;
+}
+.package-track::-webkit-scrollbar {
+    display: none;
+}
+.package-track > .package-card {
+    flex: 0 0 calc((100% - (var(--per-view) - 1) * 1rem) / var(--per-view));
+    scroll-snap-align: start;
+}
+.stay-buttons {
+    justify-content: flex-end;
+    margin-top: 1.2rem;
+}
+.stay-buttons .carousel-arrow {
+    border-color: var(--line);
+    color: var(--deep);
+}
+.stay-buttons .carousel-arrow:hover:not(:disabled) {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: white;
+}
+.stay-buttons .carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
 .package-card {
     display: flex;
     flex-direction: column;
@@ -2051,6 +2067,13 @@ button.activity-pill {
     color: var(--deep);
     font-size: 1.28rem;
     line-height: 1.2;
+}
+.package-price-php {
+    display: block;
+    margin-top: 0.1rem;
+    color: #5a6b7d;
+    font-size: 0.72rem;
+    font-weight: 600;
 }
 .vc-home .book-link {
     display: inline-flex;
@@ -2452,22 +2475,14 @@ footer {
 }
 
 @media (max-width: 900px) {
+    .package-track {
+        --per-view: 2;
+    }
     .intro-grid,
     .culture-head,
     .journey-grid {
         grid-template-columns: 1fr;
         gap: 1.6rem;
-    }
-    .mosaic {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 380px 260px 260px;
-    }
-    .place-card:first-child {
-        grid-column: 1 / 3;
-        grid-row: auto;
-    }
-    .place-card:last-child {
-        grid-column: 1 / 3;
     }
     .adventure-head {
         align-items: start;
@@ -2533,6 +2548,9 @@ footer {
 }
 
 @media (max-width: 620px) {
+    .package-track {
+        --per-view: 1.15;
+    }
     .shell {
         width: min(100% - 28px, 1180px);
     }
@@ -2559,14 +2577,8 @@ footer {
     .dock-item {
         padding: 0.9rem 1rem;
     }
-    .mosaic {
-        display: grid;
+    .banner-pair {
         grid-template-columns: 1fr;
-        grid-template-rows: repeat(4, 300px);
-    }
-    .place-card:first-child,
-    .place-card:last-child {
-        grid-column: auto;
     }
     .package-tabs {
         display: grid;

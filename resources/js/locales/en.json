@@ -29,7 +29,8 @@
         "close": "Close",
         "breadcrumb": "Breadcrumb",
         "scrollLeft": "Scroll left",
-        "scrollRight": "Scroll right"
+        "scrollRight": "Scroll right",
+        "backToTop": "Back to top"
     },
     "nav": {
         "home": "Home",
@@ -650,6 +651,138 @@
         },
         "cartBooking": {
             "title": "Complete Your Booking - Visit CamSur"
+        }
+    },
+    "promo": {
+        "eyebrow": "Promotion Package",
+        "titleLine1": "Limited offers.",
+        "titleLine2": "Lasting memories.",
+        "body": "Make the most of your trip with seasonal deals on stays, tours and adventures across Camarines Sur. From CWC's winter packages to exclusive bundles, these promotions won't last long, so book while slots are open.",
+        "cwcAlt": "CWC Tropicable Winter Packages 2026–2027",
+        "adAlt": "CamSur Sports Getaway package"
+    },
+    "homeTest": {
+        "meta": {
+            "title": "Visit CamSur — Adventure Begins Here",
+            "description": "Discover Camarines Sur—from Caramoan and CWC to Mount Isarog, Lake Buhi, local festivals, resorts, and travel essentials."
+        },
+        "hero": {
+            "skip": "Skip to content",
+            "posterAlt": "Adventure in Camarines Sur",
+            "eyebrow": "Camarines Sur, Philippines",
+            "titleLine1": "Adventure",
+            "titleLine2": "begins here.",
+            "lead": "From Caramoan’s turquoise coves to world-class wakeboarding, mountain trails and living Bicolano traditions—find your own rhythm in CamSur.",
+            "explore": "Explore CamSur",
+            "officialInfo": "Official visitor information",
+            "copyCoords": "Copy coordinates",
+            "coordsCopied": "Coordinates copied",
+            "copied": "Copied"
+        },
+        "dock": {
+            "label": "On this page",
+            "introTitle": "Choose your CamSur",
+            "introHint": "Coast, mountain, culture or adrenaline",
+            "bookStay": "Book your stay",
+            "promotions": {
+                "label": "Promotions",
+                "hint": "Seasonal deals"
+            },
+            "seeDo": {
+                "label": "See & do",
+                "hint": "Things to experience"
+            },
+            "packages": {
+                "label": "Packages",
+                "hint": "Stays & tours"
+            },
+            "culture": {
+                "label": "Culture",
+                "hint": "Festivals & faith"
+            },
+            "guide": {
+                "label": "Travel guide",
+                "hint": "How to get there"
+            }
+        },
+        "seeDo": {
+            "eyebrow": "See & do",
+            "title": "Make the landscape your playground.",
+            "experiencesLabel": "CamSur experiences",
+            "popularLabel": "Popular CamSur activities",
+            "carouselLabel": "{title}: places and activities",
+            "featuredLabel": "Featured activities",
+            "nextSlide": "Next slide",
+            "nextExperience": "Next: {title}",
+            "previousSlide": "Previous slide",
+            "previousExperience": "Previous: {title}"
+        },
+        "culture": {
+            "eyebrow": "Culture & community",
+            "title": "Meet CamSur in celebration.",
+            "body": "Travel beyond scenery. CamSur’s festivals, faith and community traditions carry the energy of the province from the streets of Pili to the riverbanks and churches of Naga.",
+            "upcomingEvent": "Upcoming event",
+            "seeUpcomingEvents": "See upcoming events",
+            "placesToVisit": "{count} places to visit",
+            "experience": "Experience",
+            "explore": "Explore"
+        },
+        "guide": {
+            "eyebrow": "How to get there",
+            "title": "Getting here is part of the story.",
+            "navLabel": "Ways to get to CamSur",
+            "badgeLine1": "Nature, culture",
+            "badgeLine2": "& adventure",
+            "badgeLine3": "in one province",
+            "air": {
+                "title": "By air",
+                "alt": "View of a plane wing and farmland from an airplane window",
+                "description": "Fly from Manila to Bicol International Airport, then continue overland to Naga, Pili and other CamSur destinations."
+            },
+            "bus": {
+                "title": "By bus",
+                "alt": "A long-distance coach bus on a provincial road",
+                "description": "Several bus operators connect Metro Manila with Naga and key towns across the province; overnight services are widely used."
+            },
+            "road": {
+                "title": "By road",
+                "alt": "A Philippine highway leading into green mountains",
+                "description": "Drive south via the Pan-Philippine Highway for a scenic route through Southern Luzon and the Bicol peninsula.",
+                "label": "By Road"
+            }
+        },
+        "cta": {
+            "eyebrow": "Your CamSur story",
+            "title": "Ready to go beyond the ordinary?",
+            "body": "Find official accommodation packages, destination experiences and current booking information.",
+            "button": "Explore official bookings"
+        },
+        "footer": {
+            "tagline": "Beaches, mountains, lakes, festivals and world-class adventure in Camarines Sur, at the heart of the Bicol Region.",
+            "explore": "Explore",
+            "visitorInfo": "Visitor information",
+            "officialSite": "Official Visit CamSur site",
+            "bookings": "Bookings",
+            "concept": "Tourism concept site for Camarines Sur.",
+            "responsible": "Travel responsibly · Respect local communities and natural places."
+        },
+        "packages": {
+            "eyebrow": "Stay & experience",
+            "title": "Packages made for the way you travel.",
+            "body": "Pair a comfortable CamSur stay with wakeboarding, golf, island time or an inland adventure. Browse featured official listings, then complete availability and booking through Visit CamSur.",
+            "tabsLabel": "CamSur package types",
+            "stayTab": "Accommodation packages",
+            "activityTab": "Activity packages",
+            "listedPrice": "Listed package price",
+            "fromPerPerson": "From, per person",
+            "viewPackage": "View package",
+            "note": "Package details, rates and availability were listed by Visit CamSur when this page was updated. Confirm current inclusions and final pricing on the official booking page.",
+            "stay": "Stay",
+            "roomStay": "{room} stay",
+            "guest": "{count} guest",
+            "guests": "{count} guests",
+            "totalStartsAt": "Total package price starts at",
+            "viewPackages": "View packages"
         }
     }
 }
