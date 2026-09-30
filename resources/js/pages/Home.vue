@@ -368,7 +368,7 @@
                                 <h3
                                     class="text-xl font-bold md:text-2xl"
                                 >
-                                    {{ banner.name || banner.title }}
+                                    <!-- {{ banner.name || banner.title }} -->
                                 </h3>
                             </div>
                         </div>
