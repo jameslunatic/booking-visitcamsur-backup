@@ -117,6 +117,7 @@
                         @keydown.right.prevent="nextSlide"
                         @pointerdown="onPointerDown"
                         @pointerup="onPointerUp"
+                        @click.capture="onCarouselClick"
                     >
                         <div class="carousel-viewport">
                             <div class="carousel-track" :style="{ transform: `translateX(-${slideIndex * 100}%)` }">
@@ -129,7 +130,14 @@
                                     :aria-label="`${s + 1} of ${slideCount}`"
                                     :aria-hidden="s !== slideIndex"
                                 >
-                                    <article v-if="slide[0]" class="feature-card">
+                                    <a
+                                        v-if="slide[0]"
+                                        class="feature-card"
+                                        :href="slide[0].url"
+                                        :aria-label="slide[0].linkLabel"
+                                        :tabindex="s === slideIndex ? undefined : -1"
+                                        draggable="false"
+                                    >
                                         <img
                                             v-if="isNearSlide(s) && cardImage(slide[0])"
                                             :src="cardImage(slide[0])"
@@ -138,21 +146,20 @@
                                             @error="markImageFailed(slide[0])"
                                         />
                                         <div class="feature-info">
-                                            <div>
-                                                <h3>{{ slide[0].title }}</h3>
-                                                <p>{{ slide[0].description }}</p>
-                                            </div>
-                                            <a
-                                                class="round-link"
-                                                :href="slide[0].url"
-                                                :aria-label="slide[0].linkLabel"
-                                                :tabindex="s === slideIndex ? undefined : -1"
-                                                >↗</a
-                                            >
+                                            <h3>{{ slide[0].title }}</h3>
+                                            <p>{{ slide[0].description }}</p>
                                         </div>
-                                    </article>
+                                    </a>
                                     <div class="feature-stack">
-                                        <article v-for="feature in slide.slice(1, 3)" :key="feature.url" class="feature-card small">
+                                        <a
+                                            v-for="feature in slide.slice(1, 3)"
+                                            :key="feature.url"
+                                            class="feature-card small"
+                                            :href="feature.url"
+                                            :aria-label="feature.linkLabel"
+                                            :tabindex="s === slideIndex ? undefined : -1"
+                                            draggable="false"
+                                        >
                                             <img
                                                 v-if="isNearSlide(s) && cardImage(feature)"
                                                 :src="cardImage(feature)"
@@ -161,19 +168,10 @@
                                                 @error="markImageFailed(feature)"
                                             />
                                             <div class="feature-info">
-                                                <div>
-                                                    <h3>{{ feature.title }}</h3>
-                                                    <p>{{ feature.description }}</p>
-                                                </div>
-                                                <a
-                                                    class="round-link"
-                                                    :href="feature.url"
-                                                    :aria-label="feature.linkLabel"
-                                                    :tabindex="s === slideIndex ? undefined : -1"
-                                                    >↗</a
-                                                >
+                                                <h3>{{ feature.title }}</h3>
+                                                <p>{{ feature.description }}</p>
                                             </div>
-                                        </article>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -767,16 +765,26 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
 // Swipe on touch screens and with a mouse drag.
 let pointerStartX: number | null = null;
+let swiped = false;
 const onPointerDown = (event: PointerEvent) => {
     pointerStartX = event.clientX;
+    swiped = false;
 };
 const onPointerUp = (event: PointerEvent) => {
     if (pointerStartX === null) return;
     const distance = event.clientX - pointerStartX;
     pointerStartX = null;
     if (Math.abs(distance) < 50) return;
+    swiped = true;
     if (distance < 0) nextSlide();
     else prevSlide();
+};
+// The cards are links, so a drag that ends on one must not also open it.
+const onCarouselClick = (event: MouseEvent) => {
+    if (!swiped) return;
+    swiped = false;
+    event.preventDefault();
+    event.stopPropagation();
 };
 
 watch(activeExperience, () => {
@@ -1750,11 +1758,19 @@ button.activity-pill {
 }
 .feature-card {
     position: relative;
+    display: block;
     min-height: 540px;
     border-radius: 32px;
     overflow: hidden;
     /* Shown behind the photo, and on its own if a photo can't be loaded. */
     background: linear-gradient(135deg, var(--teal), var(--deep));
+    color: white;
+    cursor: pointer;
+    isolation: isolate;
+}
+.feature-card:focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: -2px;
 }
 .feature-card.small {
     min-height: 260px;
@@ -1769,12 +1785,20 @@ button.activity-pill {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+.feature-card:hover img {
+    transform: scale(1.06);
 }
 .feature-card::after {
     content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(0deg, rgba(1, 20, 45, 0.84), rgba(1, 20, 45, 0.05) 68%);
+    transition: opacity 0.35s ease;
+}
+.feature-card:hover::after {
+    opacity: 0.85;
 }
 .feature-info {
     position: absolute;
@@ -1782,10 +1806,12 @@ button.activity-pill {
     left: 1.6rem;
     right: 1.6rem;
     bottom: 1.6rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 1rem;
+}
+.feature-info h3 {
+    transition: color 0.25s ease;
+}
+.feature-card:hover .feature-info h3 {
+    color: var(--sun);
 }
 .feature-info p {
     color: rgba(255, 255, 255, 0.75);
@@ -1874,21 +1900,6 @@ button.activity-pill {
 .carousel-arrow:focus-visible {
     outline: 2px solid var(--sun);
     outline-offset: 2px;
-}
-.round-link {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 50%;
-    font-size: 1.25rem;
-}
-.vc-home .round-link:hover {
-    background: var(--sun);
-    color: var(--deep);
-    border-color: var(--sun);
 }
 
 .packages {
@@ -2571,9 +2582,6 @@ footer {
     }
     .culture-card:last-child {
         grid-column: auto;
-    }
-    .feature-info {
-        align-items: start;
     }
     .footer-grid {
         grid-template-columns: 1fr;
