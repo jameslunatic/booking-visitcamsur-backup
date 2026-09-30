@@ -29,7 +29,8 @@
         "close": "关闭",
         "breadcrumb": "导航路径",
         "scrollLeft": "向左滚动",
-        "scrollRight": "向右滚动"
+        "scrollRight": "向右滚动",
+        "backToTop": "返回顶部"
     },
     "nav": {
         "home": "首页",
@@ -650,6 +651,138 @@
         },
         "cartBooking": {
             "title": "完成预订 - Visit CamSur"
+        }
+    },
+    "promo": {
+        "eyebrow": "促销套餐",
+        "titleLine1": "限时优惠。",
+        "titleLine2": "难忘回忆。",
+        "body": "南甘马粦各地住宿、旅游和探险季节性优惠，让您的旅程物超所值。从 CWC 冬季套餐到独家组合，促销即将结束，趁还有名额赶快预订。",
+        "cwcAlt": "CWC Tropicable 冬季套餐 2026–2027",
+        "adAlt": "南甘马粦运动度假套餐"
+    },
+    "homeTest": {
+        "meta": {
+            "title": "Visit CamSur — 探险从这里开始",
+            "description": "探索南甘马粦——从卡拉莫安和 CWC 到伊萨罗格山、布希湖、当地节庆、度假村及旅行须知。"
+        },
+        "hero": {
+            "skip": "跳至正文",
+            "posterAlt": "南甘马粦探险",
+            "eyebrow": "菲律宾南甘马粦省",
+            "titleLine1": "探险",
+            "titleLine2": "从这里开始。",
+            "lead": "从卡拉莫安的碧绿海湾到世界级尾波滑水、山间步道和鲜活的比科尔传统——在南甘马粦找到属于你的节奏。",
+            "explore": "探索南甘马粦",
+            "officialInfo": "官方游客信息",
+            "copyCoords": "复制坐标",
+            "coordsCopied": "坐标已复制",
+            "copied": "已复制"
+        },
+        "dock": {
+            "label": "本页导航",
+            "introTitle": "选择你的南甘马粦",
+            "introHint": "海岸、山川、文化或刺激",
+            "bookStay": "预订住宿",
+            "promotions": {
+                "label": "促销",
+                "hint": "季节优惠"
+            },
+            "seeDo": {
+                "label": "玩乐",
+                "hint": "精彩体验"
+            },
+            "packages": {
+                "label": "套餐",
+                "hint": "住宿与旅游"
+            },
+            "culture": {
+                "label": "文化",
+                "hint": "节庆与信仰"
+            },
+            "guide": {
+                "label": "旅行指南",
+                "hint": "交通方式"
+            }
+        },
+        "seeDo": {
+            "eyebrow": "玩乐",
+            "title": "让山水成为你的游乐场。",
+            "experiencesLabel": "南甘马粦体验",
+            "popularLabel": "热门南甘马粦活动",
+            "carouselLabel": "{title}：景点与活动",
+            "featuredLabel": "精选活动",
+            "nextSlide": "下一张",
+            "nextExperience": "下一个：{title}",
+            "previousSlide": "上一张",
+            "previousExperience": "上一个：{title}"
+        },
+        "culture": {
+            "eyebrow": "文化与社区",
+            "title": "在节庆中邂逅南甘马粦。",
+            "body": "旅行不止于风景。南甘马粦的节庆、信仰和社区传统，从皮利的街道到那牙的河岸与教堂，传递着这片土地的活力。",
+            "upcomingEvent": "近期活动",
+            "seeUpcomingEvents": "查看近期活动",
+            "placesToVisit": "{count} 个值得去的地方",
+            "experience": "体验",
+            "explore": "去看看"
+        },
+        "guide": {
+            "eyebrow": "交通指南",
+            "title": "旅途本身也是故事的一部分。",
+            "navLabel": "前往南甘马粦的方式",
+            "badgeLine1": "自然、文化",
+            "badgeLine2": "与探险",
+            "badgeLine3": "尽在一省",
+            "air": {
+                "title": "飞机",
+                "alt": "从飞机舷窗看到的机翼和农田",
+                "description": "从马尼拉飞往比科尔国际机场，再经陆路前往那牙、皮利及南甘马粦其他目的地。"
+            },
+            "bus": {
+                "title": "巴士",
+                "alt": "行驶在省道上的长途巴士",
+                "description": "多家巴士公司连接马尼拉大都会与那牙及省内主要城镇，夜班车十分普遍。"
+            },
+            "road": {
+                "title": "自驾",
+                "alt": "通往青山的菲律宾公路",
+                "description": "沿泛菲律宾公路南下，途经南吕宋和比科尔半岛，沿途风景秀丽。",
+                "label": "自驾"
+            }
+        },
+        "cta": {
+            "eyebrow": "你的南甘马粦故事",
+            "title": "准备好超越平凡了吗？",
+            "body": "查看官方住宿套餐、目的地体验和最新预订信息。",
+            "button": "浏览官方预订"
+        },
+        "footer": {
+            "tagline": "比科尔地区中心——南甘马粦的海滩、山川、湖泊、节庆和世界级探险。",
+            "explore": "探索",
+            "visitorInfo": "游客信息",
+            "officialSite": "Visit CamSur 官方网站",
+            "bookings": "预订",
+            "concept": "南甘马粦旅游概念网站。",
+            "responsible": "负责任地旅行 · 尊重当地社区与自然。"
+        },
+        "packages": {
+            "eyebrow": "住宿与体验",
+            "title": "为你的旅行方式量身打造的套餐。",
+            "body": "将舒适的南甘马粦住宿与尾波滑水、高尔夫、海岛时光或内陆探险相结合。浏览官方精选产品，然后通过 Visit CamSur 查询空位并完成预订。",
+            "tabsLabel": "南甘马粦套餐类型",
+            "stayTab": "住宿套餐",
+            "activityTab": "活动套餐",
+            "listedPrice": "套餐标价",
+            "fromPerPerson": "每人起价",
+            "viewPackage": "查看套餐",
+            "note": "套餐详情、价格和空位为本页更新时 Visit CamSur 上列出的信息。请在官方预订页面确认最新包含项目和最终价格。",
+            "stay": "住宿",
+            "roomStay": "{room}住宿",
+            "guest": "{count} 位",
+            "guests": "{count} 位",
+            "totalStartsAt": "套餐总价起",
+            "viewPackages": "查看套餐"
         }
     }
 }

@@ -29,7 +29,8 @@
         "close": "닫기",
         "breadcrumb": "탐색 경로",
         "scrollLeft": "왼쪽으로 스크롤",
-        "scrollRight": "오른쪽으로 스크롤"
+        "scrollRight": "오른쪽으로 스크롤",
+        "backToTop": "맨 위로"
     },
     "nav": {
         "home": "홈",
@@ -650,6 +651,138 @@
         },
         "cartBooking": {
             "title": "예약 완료하기 - Visit CamSur"
+        }
+    },
+    "promo": {
+        "eyebrow": "프로모션 패키지",
+        "titleLine1": "한정 특가.",
+        "titleLine2": "오래 남을 추억.",
+        "body": "카마리네스수르 전역의 숙박, 투어, 어드벤처 시즌 특가로 여행을 알차게 즐기세요. CWC 겨울 패키지부터 단독 번들까지, 프로모션은 곧 마감되니 자리가 있을 때 예약하세요.",
+        "cwcAlt": "CWC 트로피커블 겨울 패키지 2026–2027",
+        "adAlt": "캠수르 스포츠 겟어웨이 패키지"
+    },
+    "homeTest": {
+        "meta": {
+            "title": "Visit CamSur — 모험은 여기서 시작됩니다",
+            "description": "카라모안과 CWC부터 이사로그산, 부히 호수, 지역 축제, 리조트, 여행 필수 정보까지 카마리네스수르를 만나 보세요."
+        },
+        "hero": {
+            "skip": "본문으로 건너뛰기",
+            "posterAlt": "카마리네스수르에서의 모험",
+            "eyebrow": "필리핀 카마리네스수르",
+            "titleLine1": "모험은",
+            "titleLine2": "여기서 시작됩니다.",
+            "lead": "카라모안의 청록빛 만에서 세계적인 웨이크보드, 산길, 살아 있는 비콜 전통까지 — 캠수르에서 나만의 리듬을 찾아보세요.",
+            "explore": "캠수르 둘러보기",
+            "officialInfo": "공식 방문자 정보",
+            "copyCoords": "좌표 복사",
+            "coordsCopied": "좌표가 복사되었습니다",
+            "copied": "복사됨"
+        },
+        "dock": {
+            "label": "이 페이지",
+            "introTitle": "나만의 캠수르 선택",
+            "introHint": "바다, 산, 문화 또는 스릴",
+            "bookStay": "숙소 예약",
+            "promotions": {
+                "label": "프로모션",
+                "hint": "시즌 특가"
+            },
+            "seeDo": {
+                "label": "즐길 거리",
+                "hint": "체험 활동"
+            },
+            "packages": {
+                "label": "패키지",
+                "hint": "숙박 및 투어"
+            },
+            "culture": {
+                "label": "문화",
+                "hint": "축제와 신앙"
+            },
+            "guide": {
+                "label": "여행 가이드",
+                "hint": "오시는 길"
+            }
+        },
+        "seeDo": {
+            "eyebrow": "즐길 거리",
+            "title": "자연을 나만의 놀이터로.",
+            "experiencesLabel": "캠수르 체험",
+            "popularLabel": "인기 캠수르 액티비티",
+            "carouselLabel": "{title}: 명소 및 액티비티",
+            "featuredLabel": "추천 액티비티",
+            "nextSlide": "다음 슬라이드",
+            "nextExperience": "다음: {title}",
+            "previousSlide": "이전 슬라이드",
+            "previousExperience": "이전: {title}"
+        },
+        "culture": {
+            "eyebrow": "문화와 공동체",
+            "title": "축제 속의 캠수르를 만나세요.",
+            "body": "풍경 너머로 여행하세요. 캠수르의 축제, 신앙, 공동체 전통은 필리의 거리에서 나가의 강변과 성당까지 이 지역의 활기를 전합니다.",
+            "upcomingEvent": "다가오는 이벤트",
+            "seeUpcomingEvents": "다가오는 이벤트 보기",
+            "placesToVisit": "방문할 곳 {count}곳",
+            "experience": "체험",
+            "explore": "둘러보기"
+        },
+        "guide": {
+            "eyebrow": "오시는 길",
+            "title": "여정도 이야기의 일부입니다.",
+            "navLabel": "캠수르로 가는 방법",
+            "badgeLine1": "자연, 문화",
+            "badgeLine2": "그리고 모험을",
+            "badgeLine3": "한 지역에서",
+            "air": {
+                "title": "항공",
+                "alt": "비행기 창밖으로 보이는 날개와 농지",
+                "description": "마닐라에서 비콜 국제공항까지 비행한 후 육로로 나가, 필리 및 캠수르의 다른 여행지로 이동하세요."
+            },
+            "bus": {
+                "title": "버스",
+                "alt": "지방 도로를 달리는 장거리 버스",
+                "description": "여러 버스 회사가 메트로 마닐라와 나가 및 주요 도시를 연결하며, 야간 버스가 널리 이용됩니다."
+            },
+            "road": {
+                "title": "자동차",
+                "alt": "푸른 산으로 이어지는 필리핀 고속도로",
+                "description": "범필리핀 고속도로를 따라 남쪽으로 달리며 남부 루손과 비콜 반도의 경치를 즐기세요.",
+                "label": "자동차"
+            }
+        },
+        "cta": {
+            "eyebrow": "나의 캠수르 이야기",
+            "title": "평범함을 넘어설 준비가 되셨나요?",
+            "body": "공식 숙박 패키지, 여행지 체험, 최신 예약 정보를 확인하세요.",
+            "button": "공식 예약 둘러보기"
+        },
+        "footer": {
+            "tagline": "비콜 지방의 중심, 카마리네스수르의 해변, 산, 호수, 축제, 세계적인 어드벤처.",
+            "explore": "둘러보기",
+            "visitorInfo": "방문자 정보",
+            "officialSite": "Visit CamSur 공식 사이트",
+            "bookings": "예약",
+            "concept": "카마리네스수르 관광 콘셉트 사이트.",
+            "responsible": "책임 있는 여행 · 지역 사회와 자연을 존중해 주세요."
+        },
+        "packages": {
+            "eyebrow": "숙박과 체험",
+            "title": "여행 스타일에 맞춘 패키지.",
+            "body": "편안한 캠수르 숙박에 웨이크보드, 골프, 섬 여행 또는 내륙 어드벤처를 더해 보세요. 공식 추천 상품을 둘러본 뒤 Visit CamSur에서 예약 가능 여부 확인과 예약을 완료하세요.",
+            "tabsLabel": "캠수르 패키지 유형",
+            "stayTab": "숙박 패키지",
+            "activityTab": "액티비티 패키지",
+            "listedPrice": "패키지 표시 가격",
+            "fromPerPerson": "1인당 최저가",
+            "viewPackage": "패키지 보기",
+            "note": "패키지 세부 정보, 요금 및 예약 가능 여부는 이 페이지가 업데이트될 당시 Visit CamSur에 게시된 내용입니다. 최신 포함 사항과 최종 가격은 공식 예약 페이지에서 확인하세요.",
+            "stay": "숙박",
+            "roomStay": "{room} 숙박",
+            "guest": "{count}명",
+            "guests": "{count}명",
+            "totalStartsAt": "패키지 총액 시작가",
+            "viewPackages": "패키지 보기"
         }
     }
 }

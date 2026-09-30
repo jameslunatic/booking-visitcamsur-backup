@@ -29,7 +29,8 @@
         "close": "Fermer",
         "breadcrumb": "Fil d'Ariane",
         "scrollLeft": "Faire défiler vers la gauche",
-        "scrollRight": "Faire défiler vers la droite"
+        "scrollRight": "Faire défiler vers la droite",
+        "backToTop": "Retour en haut"
     },
     "nav": {
         "home": "Accueil",
@@ -650,6 +651,138 @@
         },
         "cartBooking": {
             "title": "Finaliser votre réservation - Visit CamSur"
+        }
+    },
+    "promo": {
+        "eyebrow": "Offres promotionnelles",
+        "titleLine1": "Offres limitées.",
+        "titleLine2": "Souvenirs durables.",
+        "body": "Profitez au maximum de votre voyage grâce aux offres de saison sur les hébergements, circuits et aventures partout à Camarines Sur. Des forfaits d'hiver de CWC aux formules exclusives, ces promotions ne dureront pas : réservez tant qu'il reste des places.",
+        "cwcAlt": "Forfaits d'hiver Tropicable CWC 2026–2027",
+        "adAlt": "Forfait CamSur Sports Getaway"
+    },
+    "homeTest": {
+        "meta": {
+            "title": "Visit CamSur — L’aventure commence ici",
+            "description": "Découvrez Camarines Sur — de Caramoan et CWC au mont Isarog, au lac Buhi, aux fêtes locales, aux resorts et aux infos pratiques."
+        },
+        "hero": {
+            "skip": "Aller au contenu",
+            "posterAlt": "Aventure à Camarines Sur",
+            "eyebrow": "Camarines Sur, Philippines",
+            "titleLine1": "L’aventure",
+            "titleLine2": "commence ici.",
+            "lead": "Des criques turquoise de Caramoan au wakeboard de classe mondiale, des sentiers de montagne aux traditions bicolanos vivantes — trouvez votre propre rythme à CamSur.",
+            "explore": "Explorer CamSur",
+            "officialInfo": "Informations officielles pour les visiteurs",
+            "copyCoords": "Copier les coordonnées",
+            "coordsCopied": "Coordonnées copiées",
+            "copied": "Copié"
+        },
+        "dock": {
+            "label": "Sur cette page",
+            "introTitle": "Choisissez votre CamSur",
+            "introHint": "Côte, montagne, culture ou adrénaline",
+            "bookStay": "Réserver votre séjour",
+            "promotions": {
+                "label": "Promotions",
+                "hint": "Offres de saison"
+            },
+            "seeDo": {
+                "label": "À voir & à faire",
+                "hint": "Expériences à vivre"
+            },
+            "packages": {
+                "label": "Forfaits",
+                "hint": "Séjours & circuits"
+            },
+            "culture": {
+                "label": "Culture",
+                "hint": "Fêtes & foi"
+            },
+            "guide": {
+                "label": "Guide pratique",
+                "hint": "Comment venir"
+            }
+        },
+        "seeDo": {
+            "eyebrow": "À voir & à faire",
+            "title": "Faites du paysage votre terrain de jeu.",
+            "experiencesLabel": "Expériences à CamSur",
+            "popularLabel": "Activités populaires à CamSur",
+            "carouselLabel": "{title} : lieux et activités",
+            "featuredLabel": "Activités à la une",
+            "nextSlide": "Diapositive suivante",
+            "nextExperience": "Suivant : {title}",
+            "previousSlide": "Diapositive précédente",
+            "previousExperience": "Précédent : {title}"
+        },
+        "culture": {
+            "eyebrow": "Culture & communauté",
+            "title": "Découvrez CamSur en fête.",
+            "body": "Voyagez au-delà des paysages. Les fêtes, la foi et les traditions de CamSur portent l’énergie de la province, des rues de Pili aux berges et aux églises de Naga.",
+            "upcomingEvent": "Événement à venir",
+            "seeUpcomingEvents": "Voir les événements à venir",
+            "placesToVisit": "{count} lieux à visiter",
+            "experience": "Expérience",
+            "explore": "Découvrir"
+        },
+        "guide": {
+            "eyebrow": "Comment venir",
+            "title": "Le voyage fait partie de l’histoire.",
+            "navLabel": "Comment rejoindre CamSur",
+            "badgeLine1": "Nature, culture",
+            "badgeLine2": "& aventure",
+            "badgeLine3": "dans une seule province",
+            "air": {
+                "title": "En avion",
+                "alt": "Vue d’une aile d’avion et de terres agricoles depuis un hublot",
+                "description": "Envolez-vous de Manille vers l’aéroport international de Bicol, puis poursuivez par la route vers Naga, Pili et les autres destinations de CamSur."
+            },
+            "bus": {
+                "title": "En bus",
+                "alt": "Un autocar longue distance sur une route de province",
+                "description": "Plusieurs compagnies relient Metro Manila à Naga et aux principales villes de la province ; les trajets de nuit sont très courants."
+            },
+            "road": {
+                "title": "En voiture",
+                "alt": "Une route philippine menant vers des montagnes verdoyantes",
+                "description": "Descendez vers le sud par la route panphilippine pour un trajet panoramique à travers le sud de Luçon et la péninsule de Bicol.",
+                "label": "En voiture"
+            }
+        },
+        "cta": {
+            "eyebrow": "Votre histoire à CamSur",
+            "title": "Prêt à sortir de l’ordinaire ?",
+            "body": "Trouvez les forfaits hébergement officiels, les expériences sur place et les informations de réservation à jour.",
+            "button": "Voir les réservations officielles"
+        },
+        "footer": {
+            "tagline": "Plages, montagnes, lacs, fêtes et aventures de classe mondiale à Camarines Sur, au cœur de la région de Bicol.",
+            "explore": "Explorer",
+            "visitorInfo": "Informations visiteurs",
+            "officialSite": "Site officiel Visit CamSur",
+            "bookings": "Réservations",
+            "concept": "Site concept touristique pour Camarines Sur.",
+            "responsible": "Voyagez de manière responsable · Respectez les communautés locales et la nature."
+        },
+        "packages": {
+            "eyebrow": "Séjour & expériences",
+            "title": "Des forfaits pensés pour votre façon de voyager.",
+            "body": "Associez un séjour confortable à CamSur au wakeboard, au golf, aux îles ou à une aventure dans les terres. Parcourez les offres officielles à la une, puis vérifiez les disponibilités et réservez via Visit CamSur.",
+            "tabsLabel": "Types de forfaits à CamSur",
+            "stayTab": "Forfaits hébergement",
+            "activityTab": "Forfaits activités",
+            "listedPrice": "Prix affiché du forfait",
+            "fromPerPerson": "À partir de, par personne",
+            "viewPackage": "Voir le forfait",
+            "note": "Les détails, tarifs et disponibilités des forfaits sont ceux indiqués par Visit CamSur lors de la mise à jour de cette page. Vérifiez les prestations et le prix final sur la page de réservation officielle.",
+            "stay": "Séjour",
+            "roomStay": "Séjour {room}",
+            "guest": "{count} voyageur",
+            "guests": "{count} voyageurs",
+            "totalStartsAt": "Prix total du forfait à partir de",
+            "viewPackages": "Voir les forfaits"
         }
     }
 }

@@ -123,7 +123,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
             tabindex="-1"
             :aria-label="t('languageSelector.label')"
             :aria-activedescendant="`${listId}-${SUPPORTED_LOCALES[activeIndex]}`"
-            class="z-50 mt-1 min-w-40 rounded-lg border border-gray-200 bg-white py-1 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7ad1]"
+            class="z-50 mt-1 min-w-40 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7ad1]"
             :class="props.block ? 'relative w-full' : 'absolute right-0 top-full'"
             @keydown="onListKeydown"
         >
@@ -134,7 +134,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
                 role="option"
                 :lang="code"
                 :aria-selected="code === locale"
-                class="flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm text-slate-800"
+                class="flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm first:pt-3 last:pb-3 text-slate-800"
                 :class="[index === activeIndex ? 'bg-blue-50' : '', code === locale ? 'font-semibold text-[#3d7ad1]' : '']"
                 @click="select(code)"
                 @mouseenter="activeIndex = index"
