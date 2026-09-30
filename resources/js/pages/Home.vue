@@ -120,12 +120,12 @@
                                                 </div>
 
                                                 <!-- Date -->
-                                                <div
-                                                    v-if="item.date_range_text"
-                                                    class="mb-3 text-sm font-medium text-teal-200 md:text-base"
+                                                <span
+                                                    v-if="upcomingWithCart[0].date_range_text"
+                                                    class="rounded-full bg-white/20 px-4 py-2 font-medium backdrop-blur-md"
                                                 >
-                                                    {{ item.date_range_text }}
-                                                </div>
+                                                    {{ getEventEndDate(upcomingWithCart[0].date_range_text) }}
+                                                </span>
 
                                                 <!-- Title -->
                                                 <h2
@@ -473,7 +473,7 @@
                                         v-if="upcomingWithCart[0].date_range_text"
                                         class="rounded-full bg-white/20 px-4 py-2 font-medium backdrop-blur-md"
                                     >
-                                        {{ upcomingWithCart[0].date_range_text }}
+                                        {{ getEventEndDate(upcomingWithCart[0].date_range_text) }}
                                     </span>
 
                                     <span
@@ -603,12 +603,12 @@
                                     ></div>
 
                                     <!-- Date -->
-                                    <div
-                                        v-if="item.date_range_text"
-                                        class="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-gray-800 shadow-md backdrop-blur-md"
+                                    <span
+                                        v-if="upcomingWithCart[0].date_range_text"
+                                        class="rounded-full bg-white/20 px-4 py-2 font-medium backdrop-blur-md"
                                     >
-                                        {{ item.date_range_text }}
-                                    </div>
+                                        {{ getEventEndDate(upcomingWithCart[0].date_range_text) }}
+                                    </span>
 
                                     <!-- Free -->
                                     <div
@@ -3161,6 +3161,16 @@ async function fetchUpcomingEvents() {
         console.error('Error fetching upcoming events:', error);
         upcomingEvents.value = [];
     }
+}
+
+function getEventEndDate(dateRange: string | null | undefined) {
+    if (!dateRange) return '';
+
+    // Handles "October 1 - October 4, 2026", "October 1 – October 4, 2026",
+    // and similar ranges regardless of spacing.
+    const parts = dateRange.split(/\s*[-–—]\s*/);
+
+    return parts.length > 1 ? parts[parts.length - 1].trim() : dateRange;
 }
 
 onMounted(async () => {
