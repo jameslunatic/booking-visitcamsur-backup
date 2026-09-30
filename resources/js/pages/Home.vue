@@ -805,9 +805,10 @@
                     </template>
                 </template>
                 <template v-else>
-                    <div
+                    <Link
                         v-for="pkg in accomodationWithCart"
                         :key="pkg.id"
+                        :href="route('accommodations.show', pkg.id)"
                         class="relative flex min-h-[20rem] w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg md:min-h-[20rem] md:w-72"
                     >
                         <!-- Image -->
@@ -816,7 +817,7 @@
                         >
                             <img
                                 :src="getPackageImage(pkg)"
-                                :alt="pkg.title || pkg.name"
+                                :alt="getAccommodationGroupTitle(pkg)"
                                 class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
                                 loading="lazy"
                                 decoding="async"
@@ -834,12 +835,12 @@
                             >
                                 <span
                                     class="flex cursor-pointer items-center transition-transform hover:scale-110"
-                                    @click="toggleLike(pkg.id, $event)"
+                                    @click.stop.prevent="toggleLike(pkg.id, $event)"
                                     :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
                                 >
                                     <img
-                                        :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
-                                        alt="Vector"
+                                        :src="'/images/heart.svg'"
+                                        alt="Like accommodation"
                                         class="h-3.5 w-3.5"
                                         :class="{ 'filter-red': isLiked(pkg.id) }"
                                     />
@@ -861,238 +862,99 @@
                                     {{ pkg.status }}
                                 </div>
                             </template>
-                            </div>
-                            
+                        </div>
+
                         <!-- Card Content -->
-                        <div class="flex flex-1 flex-col p-2.5">
+                        <div class="flex flex-1 flex-col p-3 md:p-3.5">
 
-                            <!-- Title -->
-                            <Link
-                                :href="route('accommodations.show', pkg.id)"
-                                class="min-w-0 hover:underline"
-                            >
-                                <div
-                                    class="mb-1 line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-5 md:text-sm md:leading-5"
-                                >
-                                    <div v-if="pkg.slug !== 'N/A'">
-                                        {{ pkg.slug }}
-                                    </div>
-                                    <div v-else>
-                                        {{ pkg.title }}
-                                    </div>
-                                </div>
-                            </Link>
-
-                            <!-- Description -->
+                            <!-- Group Title -->
                             <div
-                                class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600"
+                                class="mb-1.5 line-clamp-2 min-h-[2.5rem] text-[13px] font-semibold leading-5 text-gray-800 md:text-sm md:leading-5"
+                            >
+                                {{ getAccommodationGroupTitle(pkg) }}
+                            </div>
+
+                            <!-- Group Description -->
+                            <div
+                                class="mb-2 h-[2.5rem] overflow-hidden text-[11px] leading-4 text-gray-600"
                             >
                                 <span class="line-clamp-2">
-                                    {{ pkg.description }}
+                                    {{ pkg.description_2 }}
                                 </span>
                             </div>
 
-                            <!-- Package Details -->
-                            <div class="mb-1.5 flex flex-wrap items-center gap-1">
-
-                                <!-- Duration -->
+                            <!-- Duration -->
+                            <div class="mb-2 flex items-center">
                                 <div
-                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-gray-100 px-1.5 text-[10px] font-medium text-gray-500"
+                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-gray-100 px-2 text-[10px] font-medium text-gray-500"
                                 >
-                                    <span class="pl-1">
-                                        <svg width="12" height="14" viewBox="0 0 148 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <g clip-path="url(#clip0_663_331)">
-                                                <path
-                                                    fill-rule="evenodd"
-                                                    clip-rule="evenodd"
-                                                    d="M118 150H30C22.0435 150 14.4129 146.839 8.78679 141.213C3.1607 135.587 0 127.956 0 120V44C0 36.0435 3.1607 28.4129 8.78679 22.7868C14.4129 17.1607 22.0435 14 30 14H36V5.5C36 4.04131 36.5795 2.64237 37.6109 1.61092C38.6424 0.579466 40.0413 0 41.5 0C42.9587 0 44.3576 0.579466 45.3891 1.61092C46.4205 2.64237 47 4.04131 47 5.5V14H103V5.5C103 4.04131 103.579 2.64237 104.611 1.61092C105.642 0.579466 107.041 0 108.5 0C109.959 0 111.358 0.579466 112.389 1.61092C113.421 2.64237 114 4.04131 114 5.5V14H118C125.956 14 133.587 17.1607 139.213 22.7868C144.839 28.4129 148 36.0435 148 44V120C148 127.956 144.839 135.587 139.213 141.213C133.587 146.839 125.956 150 118 150ZM137 47C137 44.1109 136.431 41.2501 135.325 38.581C134.22 35.9118 132.599 33.4865 130.556 31.4436C128.513 29.4008 126.088 27.7803 123.419 26.6747C120.75 25.569 117.889 25 115 25H114V35.5C114 36.9587 113.421 38.3576 112.389 39.3891C111.358 40.4205 109.959 41 108.5 41C107.041 41 105.642 40.4205 104.611 39.3891C103.579 38.3576 103 36.9587 103 35.5V25H47V35.5C47 36.9587 46.4205 38.3576 45.3891 39.3891C44.3576 40.4205 42.9587 41 41.5 41C40.0413 41 38.6424 40.4205 37.6109 39.3891C36.5795 38.3576 36 36.9587 36 35.5V25H33C27.1652 25 21.5695 27.3178 17.4436 31.4436C13.3178 35.5695 11 41.1652 11 47V50H137V47ZM137 61H11V117C11 122.835 13.3178 128.431 17.4436 132.556C21.5695 136.682 27.1652 139 33 139H115C117.889 139 120.75 138.431 123.419 137.325C126.088 136.22 128.513 134.599 130.556 132.556C132.599 130.513 134.22 128.088 135.325 125.419C136.431 122.75 137 119.889 137 117V61ZM113.5 119H99.5C98.0413 119 96.6423 118.421 95.6109 117.389C94.5795 116.358 94 114.959 94 113.5C94 112.041 94.5795 110.642 95.6109 109.611C96.6423 108.579 98.0413 108 99.5 108H113.5C114.959 108 116.358 108.579 117.389 109.611C118.421 110.642 119 112.041 119 113.5C119 114.959 118.421 116.358 117.389 117.389C116.358 118.421 114.959 119 113.5 119ZM113.5 89H99.5C98.0413 89 96.6423 88.4205 95.6109 87.3891C94.5795 86.3576 94 84.9587 94 83.5C94 82.0413 94.5795 80.6424 95.6109 79.6109C96.6423 78.5795 98.0413 78 99.5 78H113.5C114.959 78 116.358 78.5795 117.389 79.6109C118.421 80.6424 119 82.0413 119 83.5C119 84.9587 118.421 86.3576 117.389 87.3891C116.358 88.4205 114.959 89 113.5 89ZM80.5 119H66.5C65.0413 119 63.6424 118.421 62.6109 117.389C61.5795 116.358 61 114.959 61 113.5C61 112.041 61.5795 110.642 62.6109 109.611C63.6424 108.579 65.0413 108 66.5 108H80.5C81.9587 108 83.3577 108.579 84.3891 109.611C85.4205 110.642 86 112.041 86 113.5C86 114.959 85.4205 116.358 84.3891 117.389C83.3577 118.421 81.9587 119 80.5 119ZM80.5 89H66.5C65.0413 89 63.6424 88.4205 62.6109 87.3891C61.5795 86.3576 61 84.9587 61 83.5C61 82.0413 61.5795 80.6424 62.6109 79.6109C63.6424 78.5795 65.0413 78 66.5 78H80.5C81.9587 78 83.3577 78.5795 84.3891 79.6109C85.4205 80.6424 86 82.0413 86 83.5C86 84.9587 85.4205 86.3576 84.3891 87.3891C83.3577 88.4205 81.9587 89 80.5 89ZM47.5 119H33.5C32.0413 119 30.6424 118.421 29.6109 117.389C28.5795 116.358 28 114.959 28 113.5C28 112.041 28.5795 110.642 29.6109 109.611C30.6424 108.579 32.0413 108 33.5 108H47.5C48.9587 108 50.3576 108.579 51.3891 109.611C52.4205 110.642 53 112.041 53 113.5C53 114.959 52.4205 116.358 51.3891 117.389C50.3576 118.421 48.9587 119 47.5 119ZM47.5 89H33.5C32.0413 89 30.6424 88.4205 29.6109 87.3891C28.5795 86.3576 28 84.9587 28 83.5C28 82.0413 28.5795 80.6424 29.6109 79.6109C30.6424 78.5795 32.0413 78 33.5 78H47.5C48.9587 78 50.3576 78.5795 51.3891 79.6109C52.4205 80.6424 53 82.0413 53 83.5C53 84.9587 52.4205 86.3576 51.3891 87.3891C50.3576 88.4205 48.9587 89 47.5 89Z"
-                                                    fill="grey"
-                                                />
-                                            </g>
-                                            <defs>
-                                                <clipPath id="clip0_663_331">
-                                                    <rect width="148" height="150" fill="white" />
-                                                </clipPath>
-                                            </defs>
-                                        </svg>
-                                    </span>
-                                    <span class="truncate">
+                                    <!-- Calendar icon -->
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M7 3V5M17 3V5M4 9H20M5 4H19C19.5523 4 20 4.44772 20 5V20C20 20.5523 19.5523 21 19 21H5C4.44772 21 4 20.5523 4 20V5C4 4.44772 4.44772 4 5 4Z"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+
+                                    <span>
                                         {{ pkg.duration_text }}
                                     </span>
                                 </div>
-
-                                <!-- Recommended Date -->
-                                <!-- <div
-                                    v-if="
-                                        pkg.recommended_start_date !== null &&
-                                        pkg.recommended_end_date !== null
-                                    "
-                                    class="inline-flex h-6 items-center justify-center rounded-md bg-[#eff6ff] px-1.5 text-[#155dfc]"
-                                > -->
-                                    <!-- KEEP YOUR EXISTING RECOMMENDED DATE SVG -->
-                                <!-- </div> -->
-
-                                <!-- Shuttle -->
-                                <!-- <div
-                                    v-if="pkg.has_shuttle_service !== false"
-                                    class="inline-flex h-6 items-center gap-1 rounded-md bg-green-50 px-1.5 text-[10px] font-medium text-green-700"
-                                >
-                                    <svg width="15" height="10" viewBox="0 0 88 49" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M23.8836 43.6196H60.0423C60.0423 43.6196 59.0891 31.7906 70.1071 31.7906C81.125 31.7906 79.7991 43.6196 79.7991 43.6196H85.3906C85.3906 43.6196 88 42.8116 88 40.6624V24.7671L85.0178 5.54487C85.0178 5.54487 84.0047 0 78.6808 0H3.00852C3.00852 0 0.0263668 0.503104 0.0263668 4.06624V39.1837C0.0263668 39.1837 -0.589076 43.6196 4.12683 43.6196C4.12683 42.2711 3.43535 31.7906 13.8188 31.7906C24.8569 31.7906 23.8836 43.6196 23.8836 43.6196ZM23.8836 4.06624H39.9127V19.9615H23.8836V4.06624ZM44.0132 4.06624H60.0423V19.9615H44.0132V4.06624ZM64.1427 4.06624H77.1897C77.1897 4.06624 80.3769 4.39893 80.9174 7.0235C81.4579 9.64807 83.8995 25.876 83.8995 25.876H69.7343L64.1427 19.9615M5.99068 4.06624H20.1559V19.9615H4.12683V5.91453C4.12683 5.42433 4.3232 4.95421 4.67274 4.60759C5.02228 4.26097 5.49636 4.06624 5.99068 4.06624ZM14.0052 34.9123C15.4101 34.9123 16.7834 35.3254 17.9515 36.0994C19.1196 36.8734 20.03 37.9735 20.5677 39.2606C21.1053 40.5477 21.2459 41.964 20.9719 43.3304C20.6978 44.6967 20.0213 45.9518 19.0279 46.9369C18.0345 47.922 16.7689 48.5929 15.391 48.8646C14.0131 49.1364 12.5849 48.9969 11.287 48.4638C9.98905 47.9307 8.8797 47.0279 8.0992 45.8695C7.3187 44.7112 6.9021 43.3493 6.9021 41.9562C6.9021 40.088 7.65047 38.2964 8.98256 36.9754C10.3147 35.6544 12.1214 34.9123 14.0052 34.9123ZM69.9975 34.9123C71.4023 34.9123 72.7756 35.3254 73.9437 36.0994C75.1119 36.8734 76.0223 37.9735 76.5599 39.2606C77.0975 40.5477 77.2382 41.964 76.9641 43.3304C76.69 44.6967 76.0135 45.9518 75.0201 46.9369C74.0267 47.922 72.7611 48.5929 71.3832 48.8646C70.0053 49.1364 68.5771 48.9969 67.2792 48.4638C65.9813 47.9307 64.8719 47.0279 64.0914 45.8695C63.3109 44.7112 62.8943 43.3493 62.8943 41.9562C62.8943 40.088 63.6427 38.2964 64.9748 36.9754C66.3069 35.6544 68.1136 34.9123 69.9975 34.9123Z" fill="#008236"/>
-                                    </svg>
-                                    <span>{{ $t('accommodations.shuttleIncluded') }}</span>
-                                </div> -->
                             </div>
 
                             <!-- Bottom Content -->
                             <div class="mt-auto w-full">
 
-                                <!-- Promo Tag -->
-                                <template v-if="getFirstPromoTag(pkg)">
-                                    <div
-                                        :class="[
-                                            'mb-1 flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-semibold',
-                                            getFirstPromoTag(pkg)?.name === 'Discounted Price'
-                                                ? 'bg-green-100 text-[#4CAF50]'
-                                                : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                                ? 'bg-sky-100 text-[#00BCD4]'
-                                                : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
-                                                ? 'bg-amber-100 text-[#795548]'
-                                                : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                                ? 'bg-blue-100 text-[#607D8B]'
-                                                : getFirstPromoTag(pkg)?.name === 'Special Offer'
-                                                ? 'bg-blue-100 text-[#2196F3]'
-                                                : getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                                ? 'bg-orange-100 text-[#FF5722]'
-                                                : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
-                                                ? 'bg-lime-100 text-[#CDDC39]'
-                                                : getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                                ? 'bg-indigo-100 text-[#3F51B5]'
-                                                : getFirstPromoTag(pkg)?.name === 'Flash Sale'
-                                                ? 'bg-pink-100 text-[#E91E63]'
-                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                                ? 'bg-yellow-100 text-[#FFC107]'
-                                                : getFirstPromoTag(pkg)?.name === 'Best Price'
-                                                ? 'bg-cyan-100 text-[#009688]'
-                                                : 'bg-gray-100 text-gray-700',
-                                        ]"
-                                    >
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                            class="h-3.5 w-3.5"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
-                                                clip-rule="evenodd"
-                                            />
-                                        </svg>
-                                        {{ getFirstPromoTag(pkg)?.name }}
-                                    </div>
-                                </template>
-
                                 <!-- Price -->
                                 <div
-                                    class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5"
+                                    class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-2"
                                 >
-                                    <div class="flex flex-1 items-center justify-between gap-2">
+                                    <div
+                                        class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
+                                    >
+                                        Starting Package Price
+                                    </div>
 
-                                        <!-- Price -->
-                                        <div class="min-w-0">
-                                            <div
-                                                class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
-                                            >
-                                                {{ $t('tours.totalPackagePrice') }}
-                                            </div>
-                                            
-
-                                            <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
-                                                <span
-                                                    class="text-lg font-extrabold leading-none text-skyblue"
-                                                >
-                                                    ${{ Number(pkg.total_amount_usd || 0).toLocaleString() }}
-                                                </span>
-
-                                                <span
-                                                    class="text-[10px] font-medium text-gray-500"
-                                                >
-                                                    ≈ ₱{{ Number(pkg.total_amount || 0).toLocaleString() }} PHP
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <!-- Guests -->
-                                        <div
-                                            class="shrink-0 rounded-md bg-white px-2 py-1 text-center shadow-sm"
+                                    <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+                                        <span
+                                            class="text-lg font-extrabold leading-none text-skyblue"
                                         >
-                                            <div
-                                                class="text-[8px] uppercase tracking-wide text-gray-400"
-                                            >
-                                                {{ $t('common.guestsLabel') }}
-                                            </div>
+                                            ${{ Number(pkg.total_amount_usd || 0).toLocaleString() }}
+                                        </span>
 
-                                            <div class="text-xs font-bold text-gray-700">
-                                                {{ pkg.number_of_pax }}
-                                            </div>
-                                        </div>
+                                        <span
+                                            class="text-[10px] font-medium text-gray-500"
+                                        >
+                                            ≈ ₱{{ Number(pkg.total_amount || 0).toLocaleString() }} PHP
+                                        </span>
                                     </div>
 
                                     <div
+                                        v-if="pkg.group_packages?.length > 1"
                                         class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                     >
-                                        {{ $t(pkg.number_of_pax === 1 ? 'home.packagePriceForOne' : 'home.packagePriceFor', { count: pkg.number_of_pax }) }}
+                                        Multiple accommodation options available
                                     </div>
                                 </div>
 
-                                <!-- Actions -->
-                                <div class="mt-2 flex w-full items-center gap-1.5">
-
-                                    <!-- Cart -->
-                                    <button
-                                        @click.stop.prevent="addToTripCart(pkg)"
-                                        :disabled="pkg._isInCart"
-                                        :class="[
-                                            'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold transition-colors',
-                                            pkg._isInCart
-                                                ? 'cursor-not-allowed border border-green-300 bg-green-100 text-green-700'
-                                                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-                                        ]"
-                                    >
-                                        <span v-if="pkg._isInCart" class="mx-auto flex items-center justify-center gap-1">
-                                            <svg width="20" height="20" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    fill-rule="evenodd"
-                                                    clip-rule="evenodd"
-                                                    d="M33.5 67C26.8743 67 20.3975 65.0353 14.8884 61.3542C9.37937 57.6732 5.08559 52.4412 2.55005 46.3199C0.0145142 40.1986 -0.648896 33.4629 0.643708 26.9645C1.93631 20.4661 5.12688 14.497 9.81194 9.81194C14.497 5.12688 20.4661 1.93631 26.9645 0.643708C33.4629 -0.648896 40.1986 0.0145142 46.3199 2.55005C52.4412 5.08559 57.6732 9.37937 61.3542 14.8884C65.0353 20.3975 67 26.8743 67 33.5C67 42.3848 63.4706 50.9056 57.1881 57.1881C50.9056 63.4706 42.3848 67 33.5 67ZM52.733 21.856C52.3152 21.4382 51.8191 21.1067 51.2731 20.8805C50.7271 20.6544 50.142 20.538 49.551 20.538C48.9601 20.538 48.3749 20.6544 47.8289 20.8805C47.283 21.1067 46.7869 21.4382 46.369 21.856L27.341 40.886L19.116 32.661C18.6981 32.2432 18.2021 31.9117 17.6561 31.6855C17.1101 31.4594 16.525 31.343 15.934 31.343C15.3431 31.343 14.7579 31.4594 14.2119 31.6855C13.666 31.9117 13.1699 32.2432 12.752 32.661C12.3341 33.0789 12.0027 33.575 11.7765 34.1209C11.5504 34.6669 11.434 35.252 11.434 35.843C11.434 36.434 11.5504 37.0191 11.7765 37.5651C12.0027 38.1111 12.3341 38.6071 12.752 39.025L24.066 50.339C25.0161 51.1462 26.2318 51.5726 27.478 51.5357C28.7241 51.4987 29.9124 51.0011 30.813 50.139L52.733 28.219C53.576 27.3752 54.0496 26.2313 54.0496 25.0385C54.0496 23.8458 53.576 22.7018 52.733 21.858V21.856Z"
-                                                    fill="green"
-                                                />
-                                            </svg>
-                                        </span>
-                                        <span v-else class="mx-auto flex items-center justify-center gap-1">
-                                            <svg width="20" height="20" viewBox="0 0 145 131" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    fill-rule="evenodd"
-                                                    clip-rule="evenodd"
-                                                    d="M144.33 30.792L131.842 83.975C131.677 84.6785 131.375 85.3425 130.954 85.9293C130.532 86.5161 129.999 87.0141 129.385 87.3948C128.771 87.7756 128.088 88.0316 127.375 88.1483C126.662 88.265 125.933 88.2401 125.23 88.075C125.115 88.048 125.014 87.996 124.903 87.962C124.768 87.972 124.638 88.003 124.503 88.003H42.503C41.8822 87.9965 41.2671 87.8842 40.684 87.671C39.4187 87.6899 38.1856 87.2719 37.1927 86.4875C36.1997 85.7031 35.5076 84.6003 35.233 83.365L19.131 11H5.5C4.04131 11 2.64237 10.4205 1.61092 9.38908C0.579466 8.35763 0 6.95869 0 5.5C0 4.04131 0.579466 2.64237 1.61092 1.61092C2.64237 0.579466 4.04131 0 5.5 0H22.5C23.9267 0.123663 25.2914 0.639655 26.443 1.49088C27.5946 2.3421 28.4882 3.49535 29.025 4.823L33.292 24H138.5C138.661 24 138.812 24.034 138.969 24.047C139.8 24.0377 140.623 24.2186 141.373 24.5757C142.124 24.9328 142.783 25.4567 143.3 26.1075C143.817 26.7582 144.179 27.5186 144.358 28.3305C144.536 29.1424 144.527 29.9843 144.33 30.792ZM35.739 35L45.084 77H122.184L132.047 35H35.747H35.739ZM49 95C52.5601 95 56.0402 96.0557 59.0003 98.0335C61.9603 100.011 64.2675 102.823 65.6298 106.112C66.9922 109.401 67.3487 113.02 66.6541 116.512C65.9596 120.003 64.2453 123.211 61.7279 125.728C59.2106 128.245 56.0033 129.96 52.5116 130.654C49.02 131.349 45.4008 130.992 42.1117 129.63C38.8226 128.267 36.0114 125.96 34.0336 123C32.0557 120.04 31 116.56 31 113C31 108.226 32.8964 103.648 36.2721 100.272C39.6477 96.8964 44.2261 95 49 95ZM49 120.02C50.3884 120.02 51.7457 119.608 52.9001 118.837C54.0545 118.066 54.9543 116.969 55.4856 115.686C56.017 114.404 56.156 112.992 55.8851 111.63C55.6143 110.269 54.9456 109.018 53.9639 108.036C52.9821 107.054 51.7313 106.386 50.3695 106.115C49.0078 105.844 47.5963 105.983 46.3136 106.514C45.0308 107.046 43.9345 107.945 43.1631 109.1C42.3917 110.254 41.98 111.612 41.98 113C41.98 114.862 42.7196 116.647 44.0361 117.964C45.3526 119.28 47.1382 120.02 49 120.02ZM114 95C117.56 95 121.04 96.0557 124 98.0335C126.96 100.011 129.267 102.823 130.63 106.112C131.992 109.401 132.349 113.02 131.654 116.512C130.96 120.003 129.245 123.211 126.728 125.728C124.211 128.245 121.003 129.96 117.512 130.654C114.02 131.349 110.401 130.992 107.112 129.63C103.823 128.267 101.011 125.96 99.0336 123C97.0557 120.04 96 116.56 96 113C96 108.226 97.8964 103.648 101.272 100.272C104.648 96.8964 109.226 95 114 95ZM114 120.02C115.388 120.02 116.746 119.608 117.9 118.837C119.055 118.066 119.954 116.969 120.486 115.686C121.017 114.404 121.156 112.992 120.885 111.63C120.614 110.269 119.946 109.018 118.964 108.036C117.982 107.054 116.731 106.386 115.37 106.115C114.008 105.844 112.596 105.983 111.314 106.514C110.031 107.046 108.934 107.945 108.163 109.1C107.392 110.254 106.98 111.612 106.98 113C106.98 114.862 107.72 116.647 109.036 117.964C110.353 119.28 112.138 120.02 114 120.02Z"
-                                                    fill="#252618"
-                                                />
-                                            </svg>
-                                        </span>
-                                    </button>
-
-                                    <!-- Book -->
-                                    <button
-                                        @click.stop.prevent="bookNow(pkg)"
-                                        class="flex h-9 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
-                                    >
-                                        {{ $t('actions.book') }}
-                                    </button>
+                                <!-- View Package -->
+                                <div
+                                    class="mt-2 flex h-9 w-full items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
+                                >
+                                    View Accommodation
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </Link>
                 </template>
             </div>
             <Link :href="route('accommodations')" class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
@@ -2374,13 +2236,70 @@ const tourWithCart = computed(() => {
     }));
 });
 
+// const accomodationWithCart = computed(() => {
+//     return accomodation.value
+//         .filter((item) => !item.seasonal_tags?.some((tag) => tag.slug === 'featured-event'))
+//         .map((item) => ({
+//             ...item,
+//             _isInCart: !!getCartItems.value.find((cartItem) => cartItem.id === String(item.id) && cartItem.type === 'accommodation'),
+//         }));
+// });
+
 const accomodationWithCart = computed(() => {
-    return accomodation.value
-        .filter((item) => !item.seasonal_tags?.some((tag) => tag.slug === 'featured-event'))
-        .map((item) => ({
-            ...item,
-            _isInCart: !!getCartItems.value.find((cartItem) => cartItem.id === String(item.id) && cartItem.type === 'accommodation'),
-        }));
+    const accommodations = accomodation.value.filter(
+        (item) => !item.seasonal_tags?.some((tag) => tag.slug === 'featured-event'),
+    );
+
+    const groups = new Map<string, any>();
+
+    accommodations.forEach((item) => {
+        // Packages with a package_group are grouped together.
+        // Packages without one remain as individual cards.
+        const groupKey = item.package_group?.trim()
+            ? `group:${item.package_group.trim()}`
+            : `package:${item.id}`;
+
+        if (!groups.has(groupKey)) {
+            groups.set(groupKey, {
+                ...item,
+                id: item.id,
+                package_group: item.package_group || null,
+                group_packages: [],
+                _isGroup: !!item.package_group?.trim(),
+            });
+        }
+
+        groups.get(groupKey).group_packages.push(item);
+    });
+
+    return Array.from(groups.values())
+    .map((group) => ({
+        ...group,
+        _isInCart: !!getCartItems.value.find(
+            (cartItem) =>
+                cartItem.id === String(group.id) &&
+                cartItem.type === 'accommodation',
+        ),
+    }))
+    .sort((a, b) => {
+        const aIsWinter = a.package_group
+            ?.toLowerCase()
+            .includes('winter');
+
+        const bIsWinter = b.package_group
+            ?.toLowerCase()
+            .includes('winter');
+
+        // Winter packages always come first
+        if (aIsWinter && !bIsWinter) return -1;
+        if (!aIsWinter && bIsWinter) return 1;
+
+        // Within the same category, sort by starting price
+        const aPrice = Number(a.total_amount_usd || a.total_amount || 0);
+        const bPrice = Number(b.total_amount_usd || b.total_amount || 0);
+
+        return aPrice - bPrice;
+    });
 });
 
 const { showSuccess } = useToast();
@@ -2837,6 +2756,25 @@ function getPackageImage(item: any) {
     }
 
     return '/images/logo_blue.png';
+}
+
+function getAccommodationGroupTitle(pkg: any) {
+    if (pkg.package_group?.trim()) {
+        return pkg.package_group.trim();
+    }
+
+    if (pkg.slug && pkg.slug !== 'N/A') {
+        return pkg.slug;
+    }
+
+    return pkg.title || pkg.name || 'Accommodation Package';
+}
+function getAccommodationGroupDescription(pkg: any) {
+    if (pkg.package_group && pkg.group_packages?.length > 1) {
+        return `${pkg.group_packages.length} accommodation options available`;
+    }
+
+    return pkg.description || '';
 }
 // function getPackageImage(pkg: any) {
 //     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
