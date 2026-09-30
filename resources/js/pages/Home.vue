@@ -812,7 +812,9 @@
                         class="relative flex min-h-[20rem] w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg md:min-h-[20rem] md:w-72"
                     >
                         <!-- Image -->
-                        <div class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-40">
+                        <div
+                            class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-40"
+                        >
                             <img
                                 :src="getPackageImage(pkg)"
                                 :alt="getAccommodationGroupTitle(pkg)"
@@ -912,8 +914,6 @@
                             <!-- Bottom Content -->
                             <div class="mt-auto w-full">
 
-                            <!-- Bottom Content -->
-                            <div class="mt-auto w-full">
                                 <!-- Price -->
                                 <div
                                     class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-2"
@@ -1069,7 +1069,9 @@
                         class="relative flex min-h-[20rem] w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg md:min-h-[20rem] md:w-72"
                     >
                         <!-- Image -->
-                        <div class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden bg-gray-200 md:h-44">
+                        <div
+                            class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden bg-gray-200 md:h-44"
+                        >
                             <img
                                 :src="getPackageImage(pkg)"
                                 :alt="pkg.title || pkg.name"
@@ -1103,9 +1105,16 @@
                             </div>
 
                             <!-- Status -->
-                            <template v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())">
+                            <template
+                                v-if="
+                                    pkg.status &&
+                                    ['special offer', 'discounted', 'discount', 'offer'].includes(
+                                        pkg.status.toLowerCase(),
+                                    )
+                                "
+                            >
                                 <div
-                                    class="absolute top-2 left-2 rounded-md bg-[var(--color-skyblue)] px-2 py-1 text-[10px] font-semibold text-white capitalize"
+                                    class="absolute top-2 left-2 rounded-md bg-[var(--color-skyblue)] px-2 py-1 text-[10px] font-semibold capitalize text-white"
                                 >
                                     {{ pkg.status }}
                                 </div>
@@ -1115,16 +1124,22 @@
                         <!-- Content -->
                         <div class="flex flex-1 flex-col p-2.5">
                             <!-- Title + Rating -->
-                            <div class="min-h-[2.5 rem] mb-1 flex items-start justify-between gap-2">
+                            <div class="mb-1 flex min-h-[2.5 rem] items-start justify-between gap-2">
                                 <!-- LEFT -->
-                                <div class="line-clamp-2 min-w-0 flex-1 text-[13px] leading-4.5 font-semibold text-slate-800">
+                                <div
+                                    class="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-4.5 text-slate-800"
+                                >
                                     {{ pkg.title || pkg.name }}
                                 </div>
 
                                 <!-- RIGHT -->
                                 <div class="flex shrink-0 flex-col items-end gap-0">
                                     <span class="flex items-center gap-0.5 whitespace-nowrap">
-                                        <svg class="-mt-0.5 h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg
+                                            class="-mt-0.5 h-3 w-3 text-yellow-500"
+                                            fill="currentColor"
+                                            viewBox="0 0 20 20"
+                                        >
                                             <path
                                                 d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                             />
@@ -1132,15 +1147,21 @@
                                         <span class="text-[11px] text-yellow-500">
                                             {{ pkg.average_rating ? formatRating(pkg.average_rating) : '0.0' }}
                                         </span>
-                                        <span class="text-[10px] text-slate-300"> ({{ pkg.total_reviews ?? 0 }}) </span>
+                                        <span class="text-[10px] text-slate-300">
+                                            ({{ pkg.total_reviews ?? 0 }})
+                                        </span>
                                     </span>
 
-                                    <span class="text-[9px] text-slate-500"> {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} Booked </span>
+                                    <span class="text-[9px] text-slate-500">
+                                        {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} Booked
+                                    </span>
                                 </div>
                             </div>
 
                             <!-- Description -->
-                            <div class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600">
+                            <div
+                                class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600"
+                            >
                                 <span class="line-clamp-2">
                                     {{ pkg.description || pkg.summary || '' }}
                                 </span>
@@ -1150,7 +1171,11 @@
                             <div
                                 class="mb-2 flex max-w-full items-center gap-1 self-start rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-700"
                             >
-                                <img src="/images/location.svg" alt="Vector" class="ml-0.5 h-3 w-3 shrink-0" />
+                                <img
+                                    src="/images/location.svg"
+                                    alt="Vector"
+                                    class="ml-0.5 h-3 w-3 shrink-0"
+                                />
                                 <span class="min-w-0 truncate">
                                     {{ pkg.location || pkg.address || pkg.destination_name || '' }}
                                 </span>
@@ -1159,7 +1184,9 @@
                             <!-- Price + Actions -->
                             <div class="mt-auto">
                                 <!-- Price -->
-                                <div class="rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5">
+                                <div
+                                    class="rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5"
+                                >
                                     <div class="flex items-center justify-between gap-2">
                                         <div class="min-w-0">
                                             <div
@@ -1169,16 +1196,21 @@
                                             </div>
 
                                             <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
-                                                <span class="text-lg leading-none font-extrabold text-skyblue">
+                                                <span
+                                                    class="text-lg font-extrabold leading-none text-skyblue"
+                                                >
                                                     ₱ {{ getSmallestPaxTier(pkg.pricing_tiers) }}
                                                 </span>
 
-                                                <span class="text-[10px] font-medium text-gray-500"> </span>
+                                                <span class="text-[10px] font-medium text-gray-500">
+                                                </span>
                                             </div>
                                         </div>
 
-                                        <div class="shrink-0 rounded-md bg-white px-2 py-1 text-center">
-                                            <div class="text-[8px] text-gray-400 uppercase">
+                                        <div
+                                            class="shrink-0 rounded-md bg-white px-2 py-1 text-center"
+                                        >
+                                            <div class="text-[8px] uppercase text-gray-400">
                                                 {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
                                             </div>
 
@@ -1207,8 +1239,17 @@
                                                 : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                                         ]"
                                     >
-                                        <span v-if="pkg._isInCart" class="mx-auto flex items-center justify-center gap-1">
-                                            <svg width="20" height="20" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <span
+                                            v-if="pkg._isInCart"
+                                            class="mx-auto flex items-center justify-center gap-1"
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 67 67"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
                                                 <path
                                                     fill-rule="evenodd"
                                                     clip-rule="evenodd"
@@ -1218,8 +1259,17 @@
                                             </svg>
                                         </span>
 
-                                        <span v-else class="mx-auto flex items-center justify-center gap-1">
-                                            <svg width="20" height="20" viewBox="0 0 145 131" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <span
+                                            v-else
+                                            class="mx-auto flex items-center justify-center gap-1"
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 145 131"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
                                                 <path
                                                     fill-rule="evenodd"
                                                     clip-rule="evenodd"
@@ -1246,29 +1296,34 @@
                                             getFirstPromoTag(pkg)?.name === 'Discounted Price'
                                                 ? 'bg-green-100 text-[#4CAF50]'
                                                 : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                                  ? 'bg-sky-100 text-[#00BCD4]'
-                                                  : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
-                                                    ? 'bg-amber-100 text-[#795548]'
-                                                    : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                                      ? 'bg-blue-100 text-[#607D8B]'
-                                                      : getFirstPromoTag(pkg)?.name === 'Special Offer'
-                                                        ? 'bg-blue-100 text-[#2196F3]'
-                                                        : getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                                          ? 'bg-orange-100 text-[#FF5722]'
-                                                          : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
-                                                            ? 'bg-lime-100 text-[#CDDC39]'
-                                                            : getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                                              ? 'bg-indigo-100 text-[#3F51B5]'
-                                                              : getFirstPromoTag(pkg)?.name === 'Flash Sale'
-                                                                ? 'bg-pink-100 text-[#E91E63]'
-                                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                                                  ? 'bg-yellow-100 text-[#FFC107]'
-                                                                  : getFirstPromoTag(pkg)?.name === 'Best Price'
-                                                                    ? 'bg-cyan-100 text-[#009688]'
-                                                                    : 'bg-gray-100 text-gray-700',
+                                                ? 'bg-sky-100 text-[#00BCD4]'
+                                                : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                ? 'bg-amber-100 text-[#795548]'
+                                                : getFirstPromoTag(pkg)?.name === 'Save Now'
+                                                ? 'bg-blue-100 text-[#607D8B]'
+                                                : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                ? 'bg-blue-100 text-[#2196F3]'
+                                                : getFirstPromoTag(pkg)?.name === 'Hot Deal'
+                                                ? 'bg-orange-100 text-[#FF5722]'
+                                                : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                ? 'bg-lime-100 text-[#CDDC39]'
+                                                : getFirstPromoTag(pkg)?.name === 'Price Drop'
+                                                ? 'bg-indigo-100 text-[#3F51B5]'
+                                                : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                ? 'bg-pink-100 text-[#E91E63]'
+                                                : getFirstPromoTag(pkg)?.name === 'Member Price'
+                                                ? 'bg-yellow-100 text-[#FFC107]'
+                                                : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                ? 'bg-cyan-100 text-[#009688]'
+                                                : 'bg-gray-100 text-gray-700',
                                         ]"
                                     >
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3 w-3">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            class="h-3 w-3"
+                                        >
                                             <path
                                                 fill-rule="evenodd"
                                                 d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
@@ -2039,6 +2094,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
+import Card from '@/components/ui/card/Card.vue';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
@@ -2560,7 +2616,7 @@ async function fetchAccomodationPackages(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`${API_BASE}/accommodation-packages?page=${page}`, {
+        const res = await fetch(`${API_BASE}/accommodation-packages`, {
             headers: {
                 Accept: 'application/json',
             },
@@ -2748,19 +2804,28 @@ function getLowestPrice(pricingTiers: string | null | undefined) {
     return 0;
 }
 
+
 function getSmallestPaxTier(pricingTiers: string | null | undefined): string {
     if (!pricingTiers) return '0';
 
     try {
-        const tiers = typeof pricingTiers === 'string' ? JSON.parse(pricingTiers) : pricingTiers;
+        const tiers = typeof pricingTiers === 'string'
+            ? JSON.parse(pricingTiers)
+            : pricingTiers;
 
         if (!Array.isArray(tiers) || !tiers.length) {
             return '0';
         }
 
-        const smallest = tiers.reduce((smallest, current) => (Number(current.pax) < Number(smallest.pax) ? current : smallest));
+        const smallest = tiers.reduce((smallest, current) =>
+            Number(current.pax) < Number(smallest.pax)
+                ? current
+                : smallest
+        );
 
-        const total = Math.round(Number(smallest.price) * Number(smallest.pax));
+        const total = Math.round(
+            Number(smallest.price) * Number(smallest.pax)
+        );
 
         return total.toLocaleString('en-PH', {
             maximumFractionDigits: 0,
