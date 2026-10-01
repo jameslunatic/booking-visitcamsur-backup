@@ -12,8 +12,8 @@
         <a class="skip-link" href="#main">{{ $t('homeTest.hero.skip') }}</a>
 
         <div class="hero" id="top">
-            <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" />
-            <video :key="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" :poster="heroPoster" aria-hidden="true">
+            <!-- <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" /> -->
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
                 <source :src="heroVideo" type="video/mp4" />
             </video>
 
@@ -385,6 +385,13 @@
                     <div class="footer-brand">
                         <a class="brand" href="#top"><img class="brand-logo footer-logo" src="/images/logo_yellow.png" :alt="$t('footer.logoAlt')" /></a>
                         <p>{{ $t('homeTest.footer.tagline') }}</p>
+                        <nav class="footer-social" :aria-label="$t('footer.socialMedia')">
+                            <a href="https://www.facebook.com/VisitCamsur/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                            <a href="https://x.com/visitcamsur" target="_blank" rel="noopener noreferrer">X</a>
+                            <a href="https://www.instagram.com/visitcamsur/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <a href="https://www.youtube.com/@VisitCamSurPH" target="_blank" rel="noopener noreferrer">YouTube</a>
+                            <a href="https://www.tiktok.com/@visitcamsurph" target="_blank" rel="noopener noreferrer">TikTok</a>
+                        </nav>
                     </div>
                     <div class="footer-col">
                         <h3>{{ $t('homeTest.footer.explore') }}</h3>
@@ -395,9 +402,11 @@
                     <div class="footer-col">
                         <h3>{{ $t('homeTest.footer.visitorInfo') }}</h3>
                         <div class="footer-links">
-                            <a href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.footer.officialSite') }}</a
-                            ><a :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.footer.bookings') }}</a><span>Capitol Complex, Cadlan, Pili, CamSur 4418</span
-                            ><a href="tel:+639772944189">+63 977 294 4189</a>
+                            <a href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.footer.officialSite') }}</a>
+                            <a :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.footer.bookings') }}</a>
+                            <a :href="route('contact')">{{ $t('footer.contactUs') }}</a>
+                            <a href="tel:+639695918533">(+63) 969 591 8533</a>
+                            <a href="mailto:booking@visitcamsur.com">booking@visitcamsur.com</a>
                         </div>
                     </div>
                 </div>
@@ -421,13 +430,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const BOOKING_URL = 'https://book.visitcamsur.com/';
 const asset = (file: string) => `/images/home_test/${file}`;
 
-// Hero background video from the official visitcamsur.com home page: landscape cut above 600px, portrait cut below
-// (the same breakpoint that site uses). Both are ~20 MB and stream progressively.
-const HERO_VIDEOS = {
-    landscape: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+LS_2.mp4',
-    portrait: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+POR_2.mp4',
-};
-const PORTRAIT_QUERY = '(max-width: 600px)';
+const heroVideo = 'https://d39671ltvq7nin.cloudfront.net/videos/This+is+CamSur+(no+text).mp4';
 // Accommodation package group shown under "Accommodation packages".
 // Page images, keyed by slot. Local copies are the fallback until (or if) the API responds.
 const media = reactive<Record<string, string>>({
@@ -469,13 +472,7 @@ const TRAVEL_GUIDE_MATCHERS: Record<string, RegExp> = {
 // Experiences shown after the featured event in "Culture & community": Religious & Spiritual Journeys, Cultural Heritage Tours.
 const CULTURE_EXPERIENCE_IDS = [5, 2];
 
-const heroPoster = ref(asset('caramoan.jpg'));
-const heroVideo = ref(HERO_VIDEOS.landscape);
-
-let portraitQuery: MediaQueryList | null = null;
-const pickHeroVideo = () => {
-    heroVideo.value = portraitQuery?.matches ? HERO_VIDEOS.portrait : HERO_VIDEOS.landscape;
-};
+// const heroPoster = ref(asset('caramoan.jpg'));
 
 type ApiImage = { url?: string; full_url?: string };
 
@@ -1282,9 +1279,6 @@ onMounted(() => {
 
     fetchUser();
 
-    portraitQuery = window.matchMedia(PORTRAIT_QUERY);
-    pickHeroVideo();
-    portraitQuery.addEventListener('change', pickHeroVideo);
     window.addEventListener('resize', updateStayArrows, { passive: true });
     updateStayArrows();
 
@@ -1300,7 +1294,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     observer?.disconnect();
-    portraitQuery?.removeEventListener('change', pickHeroVideo);
     window.removeEventListener('resize', updateStayArrows);
 });
 </script>
@@ -2432,6 +2425,18 @@ footer {
     gap: 0.55rem;
     color: rgba(255, 255, 255, 0.76);
 }
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.76);
+}
+.footer-links a {
+    overflow-wrap: anywhere;
+}
+.vc-home .footer-social a:hover,
 .vc-home .footer-links a:hover {
     color: var(--sun);
 }
