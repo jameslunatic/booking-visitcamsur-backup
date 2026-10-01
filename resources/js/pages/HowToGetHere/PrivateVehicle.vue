@@ -48,13 +48,13 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head title="How to Get Here?" />
+        <Head :title="$t('howToGetHere.privateVehicleTitle')" />
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
         <section class="container mx-auto mt-4 font-sans md:mt-6">
             <div class="relative z-10 mx-10 flex min-h-screen flex-col py-8">
-                <h1 class="mb-10 text-3xl font-bold text-gray-800">Travel by Private Vehicle</h1>
+                <h1 class="mb-10 text-3xl font-bold text-gray-800">{{ $t('howToGetHere.privateVehicleTitle') }}</h1>
                 <div class="flex flex-col items-center gap-4 md:flex-row">
                     <!-- <p class="text-gray-600">Discover the best ways to reach our destination, whether by air, bus, or private vehicle. Plan your trip with ease and enjoy a seamless travel experience.</p> -->
                     <div class="flex w-full flex-col rounded-3xl bg-white p-6 shadow-lg md:w-1/2">
@@ -70,8 +70,8 @@ const fetchUser = async () => {
                                 <path d="M11 8V13H16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </div>
-                        <div>Average Travel Time</div>
-                        <div class="font-semibold md:text-3xl">8 to 10 Hours</div>
+                        <div>{{ $t('howToGetHere.averageTravelTime') }}</div>
+                        <div class="font-semibold md:text-3xl">{{ $t('howToGetHere.drivingTravelTime') }}</div>
                     </div>
                     <div class="flex w-full flex-col rounded-3xl bg-white p-6 shadow-lg md:w-1/2">
                         <div class="mb-3 w-fit rounded-full bg-skyblue p-4">
@@ -84,12 +84,12 @@ const fetchUser = async () => {
                                 />
                             </svg>
                         </div>
-                        <div>Distance from Manila</div>
-                        <div class="font-semibold md:text-3xl">~400 Kilometers</div>
+                        <div>{{ $t('howToGetHere.distanceFromManila') }}</div>
+                        <div class="font-semibold md:text-3xl">{{ $t('howToGetHere.distanceValue') }}</div>
                     </div>
                 </div>
 
-                <div class="mt-10 items-start text-2xl font-bold">Trip Overview</div>
+                <div class="mt-10 items-start text-2xl font-bold">{{ $t('howToGetHere.tripOverview') }}</div>
                 <div class="my-10 flex h-full items-center justify-center">
                     <div class="flex flex-wrap items-center justify-center gap-6 lg:flex-row 2xl:gap-0">
                         <!-- Card 1 -->
@@ -103,11 +103,8 @@ const fetchUser = async () => {
                                 </svg>
                             </div>
                             <div class="flex flex-1 flex-col gap-2">
-                                <span class="text-lg font-semibold">Metro Manila</span>
-                                <span class="text-sm"
-                                    >Start your journey early to avoid city traffic. Head south via SLEX (South Luzon Expressway) and connect to STAR
-                                    Tollway.</span
-                                >
+                                <span class="text-lg font-semibold">{{ $t('howToGetHere.metroManila') }}</span>
+                                <span class="text-sm">{{ $t('howToGetHere.metroManilaDescription') }}</span>
                             </div>
                         </div>
 
@@ -124,11 +121,8 @@ const fetchUser = async () => {
                                 </svg>
                             </div>
                             <div class="flex flex-1 flex-col gap-2">
-                                <span class="text-lg font-semibold">Quezon Province</span>
-                                <span class="text-sm"
-                                    >Exit at Sto. Tomas, Batangas and drive through the Pan-Philippine Highway via San Pablo, Lucena, and the scenic
-                                    Atimonan Zigzag Road.</span
-                                >
+                                <span class="text-lg font-semibold">{{ $t('howToGetHere.quezonProvince') }}</span>
+                                <span class="text-sm">{{ $t('howToGetHere.quezonDescription') }}</span>
                             </div>
                         </div>
                         <div class="hidden h-1 bg-slate-400 px-15 2xl:flex"></div>
@@ -144,11 +138,8 @@ const fetchUser = async () => {
                                 </svg>
                             </div>
                             <div class="flex flex-1 flex-col gap-2">
-                                <span class="text-lg font-semibold">Andaya Highway</span>
-                                <span class="text-sm"
-                                    >From Quezon, take the Rolando Andaya Highway (formerly Quirino Highway). This is a faster route connecting Quezon
-                                    directly to Camarines Sur.</span
-                                >
+                                <span class="text-lg font-semibold">{{ $t('howToGetHere.andayaHighway') }}</span>
+                                <span class="text-sm">{{ $t('howToGetHere.andayaDescription') }}</span>
                             </div>
                         </div>
                         <div class="hidden h-1 bg-slate-400 px-15 2xl:flex"></div>
@@ -164,11 +155,8 @@ const fetchUser = async () => {
                                 </svg>
                             </div>
                             <div class="flex flex-1 flex-col gap-2">
-                                <span class="text-lg font-semibold">Camarines Sur</span>
-                                <span class="text-sm"
-                                    >Welcome to CamSur! Follow the local highway to reach Naga City, Pili (Capitol), or your specific resort
-                                    destination.</span
-                                >
+                                <span class="text-lg font-semibold">{{ $t('howToGetHere.camarinesSur') }}</span>
+                                <span class="text-sm">{{ $t('howToGetHere.camarinesSurDescription') }}</span>
                             </div>
                         </div>
                     </div>
@@ -205,22 +193,22 @@ const fetchUser = async () => {
                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
                             />
                         </svg>
-                        Open Route in Google Maps
+                        {{ $t('howToGetHere.openRoute') }}
                     </a>
                 </div>
-                <div class="mt-12 mb-4 items-start text-2xl font-bold">Travel Tips</div>
+                <div class="mt-12 mb-4 items-start text-2xl font-bold">{{ $t('howToGetHere.travelTips') }}</div>
                 <div class="flex flex-col items-center gap-4 md:flex-row">
                     <div class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/3">
-                        <div class="text-lg font-semibold">Travel Early</div>
-                        <div>Leave Manila around 3:00 AM or 4:00 AM to beat the heavy traffic in Laguna and Quezon provinces.</div>
+                        <div class="text-lg font-semibold">{{ $t('howToGetHere.travelEarly') }}</div>
+                        <div>{{ $t('howToGetHere.travelEarlyDescription') }}</div>
                     </div>
                     <div class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/3">
-                        <div class="text-lg font-semibold">Gas Stops</div>
-                        <div>Fill up your tank before entering Andaya Highway, as gas stations and rest stops are limited in that stretch.</div>
+                        <div class="text-lg font-semibold">{{ $t('howToGetHere.gasStops') }}</div>
+                        <div>{{ $t('howToGetHere.gasStopsDescription') }}</div>
                     </div>
                     <div class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/3">
-                        <div class="text-lg font-semibold">Road Conditions</div>
-                        <div>Drive carefully along Atimonan and Tagkawayan areas due to winding roads and large provincial buses.</div>
+                        <div class="text-lg font-semibold">{{ $t('howToGetHere.roadConditions') }}</div>
+                        <div>{{ $t('howToGetHere.roadConditionsDescription') }}</div>
                     </div>
                 </div>
             </div>
