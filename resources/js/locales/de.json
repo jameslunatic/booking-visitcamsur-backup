@@ -29,7 +29,8 @@
         "close": "Schließen",
         "breadcrumb": "Brotkrümelnavigation",
         "scrollLeft": "Nach links scrollen",
-        "scrollRight": "Nach rechts scrollen"
+        "scrollRight": "Nach rechts scrollen",
+        "backToTop": "Nach oben"
     },
     "nav": {
         "home": "Startseite",
@@ -650,6 +651,138 @@
         },
         "cartBooking": {
             "title": "Buchung abschließen - Visit CamSur"
+        }
+    },
+    "promo": {
+        "eyebrow": "Aktionspaket",
+        "titleLine1": "Begrenzte Angebote.",
+        "titleLine2": "Bleibende Erinnerungen.",
+        "body": "Holen Sie das Beste aus Ihrer Reise heraus – mit saisonalen Angeboten für Unterkünfte, Touren und Abenteuer in ganz Camarines Sur. Von den CWC-Winterpaketen bis zu exklusiven Kombiangeboten: Diese Aktionen gelten nicht lange, also buchen Sie, solange Plätze frei sind.",
+        "cwcAlt": "CWC Tropicable Winterpakete 2026–2027",
+        "adAlt": "CamSur Sports Getaway Paket"
+    },
+    "homeTest": {
+        "meta": {
+            "title": "Visit CamSur — Das Abenteuer beginnt hier",
+            "description": "Entdecken Sie Camarines Sur – von Caramoan und CWC bis zum Mt. Isarog, dem Buhi-See, lokalen Festen, Resorts und Reiseinfos."
+        },
+        "hero": {
+            "skip": "Zum Inhalt springen",
+            "posterAlt": "Abenteuer in Camarines Sur",
+            "eyebrow": "Camarines Sur, Philippinen",
+            "titleLine1": "Das Abenteuer",
+            "titleLine2": "beginnt hier.",
+            "lead": "Von Caramoans türkisfarbenen Buchten über erstklassiges Wakeboarden und Bergpfade bis zu lebendigen Bicolano-Traditionen – finden Sie Ihren eigenen Rhythmus in CamSur.",
+            "explore": "CamSur entdecken",
+            "officialInfo": "Offizielle Besucherinformationen",
+            "copyCoords": "Koordinaten kopieren",
+            "coordsCopied": "Koordinaten kopiert",
+            "copied": "Kopiert"
+        },
+        "dock": {
+            "label": "Auf dieser Seite",
+            "introTitle": "Ihr CamSur wählen",
+            "introHint": "Küste, Berge, Kultur oder Adrenalin",
+            "bookStay": "Aufenthalt buchen",
+            "promotions": {
+                "label": "Aktionen",
+                "hint": "Saisonangebote"
+            },
+            "seeDo": {
+                "label": "Erleben",
+                "hint": "Aktivitäten"
+            },
+            "packages": {
+                "label": "Pakete",
+                "hint": "Unterkünfte & Touren"
+            },
+            "culture": {
+                "label": "Kultur",
+                "hint": "Feste & Glaube"
+            },
+            "guide": {
+                "label": "Reiseinfos",
+                "hint": "Anreise"
+            }
+        },
+        "seeDo": {
+            "eyebrow": "Erleben",
+            "title": "Machen Sie die Landschaft zu Ihrem Spielplatz.",
+            "experiencesLabel": "CamSur-Erlebnisse",
+            "popularLabel": "Beliebte Aktivitäten in CamSur",
+            "carouselLabel": "{title}: Orte und Aktivitäten",
+            "featuredLabel": "Ausgewählte Aktivitäten",
+            "nextSlide": "Nächste Folie",
+            "nextExperience": "Weiter: {title}",
+            "previousSlide": "Vorherige Folie",
+            "previousExperience": "Zurück: {title}"
+        },
+        "culture": {
+            "eyebrow": "Kultur & Gemeinschaft",
+            "title": "Erleben Sie CamSur beim Feiern.",
+            "body": "Reisen Sie über die Landschaft hinaus. CamSurs Feste, Glaube und Gemeinschaftstraditionen tragen die Energie der Provinz von den Straßen Pilis bis zu den Flussufern und Kirchen Nagas.",
+            "upcomingEvent": "Kommende Veranstaltung",
+            "seeUpcomingEvents": "Kommende Veranstaltungen ansehen",
+            "placesToVisit": "{count} sehenswerte Orte",
+            "experience": "Erlebnis",
+            "explore": "Entdecken"
+        },
+        "guide": {
+            "eyebrow": "Anreise",
+            "title": "Schon die Anreise gehört zur Geschichte.",
+            "navLabel": "Wege nach CamSur",
+            "badgeLine1": "Natur, Kultur",
+            "badgeLine2": "& Abenteuer",
+            "badgeLine3": "in einer Provinz",
+            "air": {
+                "title": "Mit dem Flugzeug",
+                "alt": "Blick aus dem Flugzeugfenster auf Tragfläche und Felder",
+                "description": "Fliegen Sie von Manila zum Bicol International Airport und reisen Sie auf dem Landweg weiter nach Naga, Pili und zu anderen Zielen in CamSur."
+            },
+            "bus": {
+                "title": "Mit dem Bus",
+                "alt": "Ein Fernbus auf einer Provinzstraße",
+                "description": "Mehrere Busunternehmen verbinden Metro Manila mit Naga und wichtigen Orten der Provinz; Nachtbusse sind weit verbreitet."
+            },
+            "road": {
+                "title": "Mit dem Auto",
+                "alt": "Eine philippinische Straße, die in grüne Berge führt",
+                "description": "Fahren Sie über den Pan-Philippine Highway nach Süden – eine malerische Route durch Süd-Luzon und die Bicol-Halbinsel.",
+                "label": "Mit dem Auto"
+            }
+        },
+        "cta": {
+            "eyebrow": "Ihre CamSur-Geschichte",
+            "title": "Bereit, über das Gewöhnliche hinauszugehen?",
+            "body": "Finden Sie offizielle Unterkunftspakete, Erlebnisse vor Ort und aktuelle Buchungsinformationen.",
+            "button": "Offizielle Buchungen ansehen"
+        },
+        "footer": {
+            "tagline": "Strände, Berge, Seen, Feste und erstklassige Abenteuer in Camarines Sur, im Herzen der Bicol-Region.",
+            "explore": "Entdecken",
+            "visitorInfo": "Besucherinformationen",
+            "officialSite": "Offizielle Visit-CamSur-Website",
+            "bookings": "Buchungen",
+            "concept": "Tourismus-Konzeptseite für Camarines Sur.",
+            "responsible": "Reisen Sie verantwortungsvoll · Respektieren Sie lokale Gemeinschaften und die Natur."
+        },
+        "packages": {
+            "eyebrow": "Übernachten & erleben",
+            "title": "Pakete, die zu Ihrer Art zu reisen passen.",
+            "body": "Kombinieren Sie einen komfortablen Aufenthalt in CamSur mit Wakeboarden, Golf, Inselzeit oder einem Abenteuer im Landesinneren. Stöbern Sie in ausgewählten offiziellen Angeboten und schließen Sie Verfügbarkeitsprüfung und Buchung über Visit CamSur ab.",
+            "tabsLabel": "Paketarten in CamSur",
+            "stayTab": "Unterkunftspakete",
+            "activityTab": "Aktivitätspakete",
+            "listedPrice": "Angegebener Paketpreis",
+            "fromPerPerson": "Ab, pro Person",
+            "viewPackage": "Paket ansehen",
+            "note": "Paketdetails, Preise und Verfügbarkeit entsprechen den Angaben von Visit CamSur zum Zeitpunkt der Aktualisierung dieser Seite. Bitte prüfen Sie aktuelle Leistungen und Endpreise auf der offiziellen Buchungsseite.",
+            "stay": "Aufenthalt",
+            "roomStay": "{room}-Aufenthalt",
+            "guest": "{count} Gast",
+            "guests": "{count} Gäste",
+            "totalStartsAt": "Paket-Gesamtpreis ab",
+            "viewPackages": "Pakete ansehen"
         }
     }
 }

@@ -5,6 +5,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
+import ScrollToTop from './components/ScrollToTop.vue';
 import { initializeTheme } from './composables/useAppearance';
 import { i18n } from './utils/i18n';
 import axios from 'axios';
@@ -20,7 +21,7 @@ createInertiaApp({
             axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
         }
 
-        createApp({ render: () => h(App, props) })
+        createApp({ render: () => [h(App, props), h(ScrollToTop)] })
             .use(plugin)
             .use(ZiggyVue)
             .use(i18n, { initialLocale: props.initialPage.props.currentLocale })

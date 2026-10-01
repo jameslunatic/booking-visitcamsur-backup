@@ -29,7 +29,8 @@
         "close": "閉じる",
         "breadcrumb": "パンくずリスト",
         "scrollLeft": "左にスクロール",
-        "scrollRight": "右にスクロール"
+        "scrollRight": "右にスクロール",
+        "backToTop": "トップへ戻る"
     },
     "nav": {
         "home": "ホーム",
@@ -650,6 +651,138 @@
         },
         "cartBooking": {
             "title": "予約を完了する - Visit CamSur"
+        }
+    },
+    "promo": {
+        "eyebrow": "プロモーションパッケージ",
+        "titleLine1": "期間限定のお得なプラン。",
+        "titleLine2": "いつまでも残る思い出。",
+        "body": "カマリネス・スル州各地の宿泊、ツアー、アドベンチャーの季節限定プランで旅を満喫しましょう。CWCのウィンターパッケージから限定セットまで、プロモーションはまもなく終了します。空きがあるうちにご予約ください。",
+        "cwcAlt": "CWC トロピカブル・ウィンターパッケージ 2026–2027",
+        "adAlt": "カムスール・スポーツ・ゲッタウェイ パッケージ"
+    },
+    "homeTest": {
+        "meta": {
+            "title": "Visit CamSur — 冒険はここから",
+            "description": "カラモアンやCWCからイサログ山、ブヒ湖、地元の祭り、リゾート、旅の基本情報まで、カマリネス・スル州を発見しましょう。"
+        },
+        "hero": {
+            "skip": "本文へスキップ",
+            "posterAlt": "カマリネス・スル州での冒険",
+            "eyebrow": "フィリピン・カマリネス・スル州",
+            "titleLine1": "冒険は",
+            "titleLine2": "ここから始まる。",
+            "lead": "カラモアンのターコイズブルーの入り江から世界クラスのウェイクボード、山道、息づくビコールの伝統まで——カムスールで自分だけのリズムを見つけましょう。",
+            "explore": "カムスールを探す",
+            "officialInfo": "公式観光案内",
+            "copyCoords": "座標をコピー",
+            "coordsCopied": "座標をコピーしました",
+            "copied": "コピーしました"
+        },
+        "dock": {
+            "label": "このページ",
+            "introTitle": "あなたのカムスールを選ぼう",
+            "introHint": "海、山、文化、それともスリル",
+            "bookStay": "宿泊を予約",
+            "promotions": {
+                "label": "プロモーション",
+                "hint": "季節限定プラン"
+            },
+            "seeDo": {
+                "label": "見どころ・体験",
+                "hint": "体験すること"
+            },
+            "packages": {
+                "label": "パッケージ",
+                "hint": "宿泊とツアー"
+            },
+            "culture": {
+                "label": "文化",
+                "hint": "祭りと信仰"
+            },
+            "guide": {
+                "label": "旅行ガイド",
+                "hint": "アクセス"
+            }
+        },
+        "seeDo": {
+            "eyebrow": "見どころ・体験",
+            "title": "大自然を遊び場に。",
+            "experiencesLabel": "カムスールの体験",
+            "popularLabel": "人気のカムスールアクティビティ",
+            "carouselLabel": "{title}: スポットとアクティビティ",
+            "featuredLabel": "注目のアクティビティ",
+            "nextSlide": "次のスライド",
+            "nextExperience": "次へ: {title}",
+            "previousSlide": "前のスライド",
+            "previousExperience": "前へ: {title}"
+        },
+        "culture": {
+            "eyebrow": "文化とコミュニティ",
+            "title": "お祭りの中のカムスールへ。",
+            "body": "景色の先へ旅しましょう。カムスールの祭り、信仰、地域の伝統は、ピリの街並みからナガの川辺や教会まで、この州の活気を伝えています。",
+            "upcomingEvent": "今後のイベント",
+            "seeUpcomingEvents": "今後のイベントを見る",
+            "placesToVisit": "訪れたい場所 {count}か所",
+            "experience": "体験",
+            "explore": "見てみる"
+        },
+        "guide": {
+            "eyebrow": "アクセス",
+            "title": "ここへの道のりも物語の一部。",
+            "navLabel": "カムスールへの行き方",
+            "badgeLine1": "自然、文化",
+            "badgeLine2": "そして冒険が",
+            "badgeLine3": "ひとつの州に",
+            "air": {
+                "title": "飛行機",
+                "alt": "飛行機の窓から見える翼と農地",
+                "description": "マニラからビコール国際空港まで飛び、陸路でナガ、ピリなどカムスールの各地へ。"
+            },
+            "bus": {
+                "title": "バス",
+                "alt": "地方道路を走る長距離バス",
+                "description": "複数のバス会社がマニラ首都圏とナガや州内の主要な町を結んでおり、夜行便が広く利用されています。"
+            },
+            "road": {
+                "title": "車",
+                "alt": "緑の山々へと続くフィリピンの幹線道路",
+                "description": "パン・フィリピン・ハイウェイを南下し、南ルソンとビコール半島を抜ける景色の良いルートでドライブ。",
+                "label": "車"
+            }
+        },
+        "cta": {
+            "eyebrow": "あなたのカムスール物語",
+            "title": "ありきたりを超える準備はできましたか？",
+            "body": "公式の宿泊パッケージ、観光地での体験、最新の予約情報をご覧ください。",
+            "button": "公式予約を見る"
+        },
+        "footer": {
+            "tagline": "ビコール地方の中心、カマリネス・スル州のビーチ、山、湖、祭り、そして世界クラスのアドベンチャー。",
+            "explore": "探す",
+            "visitorInfo": "観光案内",
+            "officialSite": "Visit CamSur 公式サイト",
+            "bookings": "予約",
+            "concept": "カマリネス・スル州の観光コンセプトサイト。",
+            "responsible": "責任ある旅を · 地域社会と自然を大切に。"
+        },
+        "packages": {
+            "eyebrow": "宿泊と体験",
+            "title": "あなたの旅のスタイルに合わせたパッケージ。",
+            "body": "快適なカムスールでの滞在に、ウェイクボード、ゴルフ、島での時間、内陸のアドベンチャーを組み合わせましょう。公式のおすすめプランを見て、Visit CamSur で空き状況の確認と予約を完了できます。",
+            "tabsLabel": "カムスールのパッケージの種類",
+            "stayTab": "宿泊パッケージ",
+            "activityTab": "アクティビティパッケージ",
+            "listedPrice": "掲載パッケージ料金",
+            "fromPerPerson": "1人あたり最低料金",
+            "viewPackage": "パッケージを見る",
+            "note": "パッケージの内容、料金、空き状況は、このページの更新時に Visit CamSur に掲載されていたものです。最新の内容と最終料金は公式予約ページでご確認ください。",
+            "stay": "宿泊",
+            "roomStay": "{room}宿泊",
+            "guest": "{count}名",
+            "guests": "{count}名",
+            "totalStartsAt": "パッケージ合計金額（最低）",
+            "viewPackages": "パッケージを見る"
         }
     }
 }
