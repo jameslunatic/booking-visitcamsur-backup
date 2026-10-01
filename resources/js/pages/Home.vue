@@ -402,7 +402,7 @@
                         <p
                             class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-teal-700"
                         >
-                            Discover Camarines Sur
+                            Discover Cam Sur
                         </p>
 
                         <h2
@@ -1011,7 +1011,7 @@
                                 <div
                                     class="mt-2 flex h-9 w-full items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                 >
-                                    View Accommodation
+                                    View Package
                                 </div>
                             </div>
                         </div>
@@ -1432,19 +1432,37 @@
         </section>
 
         <section class="container mx-auto mt-8 max-w-full flex-1 px-4 md:my-10">
+            <!-- Section Header -->
             <div class="mx-4 sm:mx-8 lg:mx-18">
-                <p class="text-xl font-semibold text-gray-700">{{ $t('nav.discoverCamSur') }}</p>
-                <p>{{ $t('experiences.tagline') }}</p>
+                <p class="text-2xl font-bold text-gray-700 md:text-3xl">
+                    {{ $t('nav.discoverCamSur') }}
+                </p>
+
+                <p class="mt-1 text-sm text-gray-500 md:text-base">
+                    {{ $t('experiences.tagline') }}
+                </p>
             </div>
 
-            <div class="relative h-full w-full items-center gap-50">
+            <!-- Carousel Area -->
+            <div class="relative mt-4 w-full">
+                <!-- LEFT ARROW -->
                 <button
                     @click="experienceScrollLeft"
                     :aria-label="$t('home.scrollExpLeft')"
-                    class="absolute top-55 left-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] bg-white/80 hover:bg-white sm:left-2 lg:flex lg:h-10 lg:w-10"
+                    class="absolute top-1/2 left-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] bg-white/90 shadow-sm transition hover:bg-white sm:left-2 lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg class="h-3 w-2 md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round" />
+                    <svg
+                        class="h-3 w-2 md:h-4 md:w-2"
+                        viewBox="0 0 22 32"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M17.9497 3.5L4.94971 16.5L16.9497 28.5"
+                            stroke="#035095"
+                            stroke-width="7"
+                            stroke-linecap="round"
+                        />
                     </svg>
                 </button>
 
@@ -1452,74 +1470,150 @@
                 <button
                     @click="experienceScrollRight"
                     :aria-label="$t('home.scrollExpRight')"
-                    class="absolute top-55 right-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] bg-white/80 hover:bg-white sm:right-4 lg:flex lg:h-10 lg:w-10"
+                    class="absolute top-1/2 right-1 z-50 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#035095] bg-white/90 shadow-sm transition hover:bg-white sm:right-4 lg:flex lg:h-10 lg:w-10"
                 >
-                    <svg class="h-3 w-2 scale-x-[-1] md:h-4 md:w-2" viewBox="0 0 22 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.9497 3.5L4.94971 16.5L16.9497 28.5" stroke="#035095" stroke-width="7" stroke-linecap="round" />
+                    <svg
+                        class="h-3 w-2 scale-x-[-1] md:h-4 md:w-2"
+                        viewBox="0 0 22 32"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M17.9497 3.5L4.94971 16.5L16.9497 28.5"
+                            stroke="#035095"
+                            stroke-width="7"
+                            stroke-linecap="round"
+                        />
                     </svg>
                 </button>
-            </div>
-            <div
-                class="carousel-experience no-scrollbar mx-4 my-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth py-2 sm:mx-8 lg:mx-18"
-            >
-                <template v-if="loadingPackages">
-                    <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-gray-100 md:h-56"></div>
-                </template>
-                <template v-else>
-                    <Link
-                        v-for="pkg in experiences"
-                        :key="pkg.id"
-                        :href="route('experiences.show', { id: pkg.id, articleID: pkg.articles[0].id })"
-                        class="relative flex min-h-[16rem] w-64 shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-black shadow-sm transition hover:shadow-lg md:min-h-[20rem] md:w-64"
+
+                <!-- Scroll Container -->
+                <div
+                    class="carousel-experience no-scrollbar mt-4 overflow-x-auto scroll-smooth py-2"
+                >
+                    <!-- Inner Flex Container -->
+                    <div
+                        :class="[
+                            'flex snap-x snap-mandatory gap-4',
+                            experiences.length <= 2
+                                ? 'w-full justify-center px-4 sm:px-8 lg:px-18'
+                                : 'px-4 sm:px-8 lg:px-18',
+                        ]"
                     >
-                        <div class="relative flex h-[24rem] items-center justify-center overflow-hidden rounded">
-                            <img
-                                :src="getPackageImage(pkg.articles[0])"
-                                :alt="pkg.title || pkg.name"
-                                class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
-                                loading="lazy"
-                                decoding="async"
-                                @error="
-                                    (event) => {
-                                        const target = event.target as HTMLImageElement;
-                                        if (target) target.src = '/images/logo_blue.png';
-                                    }
-                                "
-                            />
+                        <!-- Loading -->
+                        <template v-if="loadingPackages">
                             <div
-                                class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
+                                v-for="n in 4"
+                                :key="n"
+                                class="h-80 w-[calc(100vw-5rem)] shrink-0 animate-pulse rounded-xl bg-gray-100 sm:w-64 md:h-96 md:w-[calc((100vw-7rem)/2.2)] lg:w-[calc((100vw-17rem)/4.25)]"
+                            ></div>
+                        </template>
+
+                        <!-- Experiences -->
+                        <template v-else>
+                            <Link
+                                v-for="pkg in experiences"
+                                :key="pkg.id"
+                                :href="
+                                    route('experiences.show', {
+                                        id: pkg.id,
+                                        articleID: pkg.articles[0].id,
+                                    })
+                                "
+                                class="relative flex min-h-[20rem] w-[calc(100vw-5rem)] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-black shadow-sm transition-shadow duration-200 hover:shadow-lg sm:w-64 md:min-h-[24rem] md:w-[calc((100vw-7rem)/2.2)] lg:w-[calc((100vw-17rem)/4.25)]"
                             >
-                                <span
-                                    class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
-                                    @click="toggleLike(pkg.id, $event)"
-                                    :class="{ 'opacity-50': likingPackages.has(pkg.id) }"
+                                <!-- Image -->
+                                <div
+                                    class="relative flex h-[24rem] items-center justify-center overflow-hidden rounded md:h-[28rem]"
                                 >
                                     <img
-                                        :src="isLiked(pkg.id) ? '/images/heart.svg' : '/images/heart.svg'"
-                                        alt="Vector"
-                                        class="h-3 w-3"
-                                        :class="{ 'filter-red': isLiked(pkg.id) }"
+                                        :src="getPackageImage(pkg.articles[0])"
+                                        :alt="pkg.title || pkg.name"
+                                        class="h-full w-full object-cover duration-[4500ms] ease-in-out hover:scale-110 hover:transition-transform"
+                                        loading="lazy"
+                                        decoding="async"
+                                        @error="
+                                            (event) => {
+                                                const target =
+                                                    event.target as HTMLImageElement;
+
+                                                if (target) {
+                                                    target.src = '/images/logo_blue.png';
+                                                }
+                                            }
+                                        "
                                     />
-                                    <!-- {{ pkg.likes_count ?? 0 }} -->
-                                </span>
-                            </div>
-                            <div>
-                                <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black via-transparent to-transparent p-4">
-                                    <div class="text-white">
-                                        <div class="mb-1 line-clamp-2 text-sm font-semibold md:text-base">{{ pkg.title || pkg.name }}</div>
+
+                                    <!-- Like -->
+                                    <div
+                                        class="absolute top-2 right-2 flex items-center gap-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-medium text-gray-700 shadow"
+                                    >
+                                        <span
+                                            class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
+                                            @click.stop.prevent="
+                                                toggleLike(pkg.id, $event)
+                                            "
+                                            :class="{
+                                                'opacity-50':
+                                                    likingPackages.has(pkg.id),
+                                            }"
+                                        >
+                                            <img
+                                                :src="'/images/heart.svg'"
+                                                alt="Like experience"
+                                                class="h-3 w-3"
+                                                :class="{
+                                                    'filter-red': isLiked(pkg.id),
+                                                }"
+                                            />
+                                        </span>
+                                    </div>
+
+                                    <!-- Bottom Gradient + Title -->
+                                    <div
+                                        class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black via-black/40 to-transparent p-4 pt-16"
+                                    >
+                                        <div class="text-white">
+                                            <div
+                                                class="mb-1 line-clamp-2 text-sm font-semibold md:text-base"
+                                            >
+                                                {{ pkg.title || pkg.name }}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </Link>
-                </template>
-            </div>
-            <!-- <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                    <div class="px-6 py-3 bg-gray-50 text-gray-400 hover:bg-gray-200 rounded-3xl">
-                        {{ $t('common.seeMore') }}
-                        <img src="/images/Home Assets/Next.svg" alt="Vector" class="inline-block h-3 w-3 ml-2" />
+                            </Link>
+                        </template>
                     </div>
-                </div> -->
+                </div>
+            </div>
+
+            <!-- See More -->
+            <Link
+                :href="route('experiences')"
+                class="col-span-full mt-6 flex justify-center gap-3 md:gap-4"
+            >
+                <div
+                    class="flex items-center gap-3 rounded-3xl border border-[#035095] bg-gray-50 px-6 py-3 text-[#035095] transition-colors hover:bg-gray-200"
+                >
+                    {{ $t('common.seeMore') }}
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="h-4 w-4"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                        />
+                    </svg>
+                </div>
+            </Link>
         </section>
         <section class="container mx-auto max-w-full flex-col bg-gray-100 px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
