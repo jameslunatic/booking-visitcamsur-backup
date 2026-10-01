@@ -8,8 +8,10 @@ import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 import { CheckCircle, ChevronLeft, ChevronRight, Eye, EyeOff, LoaderCircle } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
+import { useI18n } from '@/utils/i18n';
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+const { t } = useI18n();
 const form = useForm({
     email: '',
     username: '',
@@ -40,10 +42,10 @@ const showConfirmPassword = ref(false);
 const registrationSuccess = ref(false);
 const isSubmitting = ref(false);
 const steps = [
-    { number: 1, title: 'Account Details', description: 'Basic account information' },
-    { number: 2, title: 'Personal Info', description: 'Personal information' },
-    { number: 3, title: 'Contact Details', description: 'Contact information' },
-    { number: 4, title: 'Address', description: 'Complete address' },
+    { number: 1, title: t('authPages.stepAccount'), description: t('authPages.stepAccountDescription') },
+    { number: 2, title: t('authPages.stepPersonal'), description: t('authPages.stepPersonalDescription') },
+    { number: 3, title: t('authPages.stepContact'), description: t('authPages.stepContactDescription') },
+    { number: 4, title: t('authPages.stepAddress'), description: t('authPages.stepAddressDescription') },
 ];
 
 const nextStep = () => {
@@ -145,12 +147,12 @@ const getBarangays = async () => {
 
 <template>
     <div class="relative min-h-screen overflow-hidden">
-        <Head title="Register - Visit CamSur" />
+        <Head :title="`${$t('authPages.registerTitle')} - Visit CamSur`" />
 
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
             <div class="relative h-full w-full bg-gradient-to-br from-blue-900/20 to-teal-900/20">
-                <img src="/images/banners/Banner.jpg" alt="Beautiful mountain landscape" class="h-full w-full object-cover" />
+                <img src="/images/banners/Banner.jpg" :alt="$t('authPages.landscapeAlt')" class="h-full w-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-r from-blue-900/30 via-transparent to-blue-900/50"></div>
             </div>
         </div>
@@ -164,34 +166,34 @@ const getBarangays = async () => {
                         <div class="mb-8 flex justify-center">
                             <img
                             src="/images/logo_white.png"
-                            alt="Visit CamSur Logo"
+                            :alt="$t('authPages.logoAlt')"
                             class="w-48 sm:w-56 md:w-64 lg:w-72 xl:w-80 h-auto"
                             />
                         </div>
 
                         <p class="text-md mb-8 leading-relaxed text-white/90">
-                            Join thousands of travelers discovering the beauty of CamSur. Create your account and start your adventure today.
+                            {{ $t('authPages.registerDescription') }}
                         </p>
                     </div>
 
                     <div class="flex gap-4">
                         <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
                             <div class="mb-2 text-2xl">
-                                <img src="/images/Mountains.svg" alt="Mountain" class="h-10 w-10" />
+                                <img src="/images/Mountains.svg" :alt="$t('authPages.mountainAdventures')" class="h-10 w-10" />
                             </div>
-                            <p class="text-sm font-medium text-white">Mountain Adventures</p>
+                            <p class="text-sm font-medium text-white">{{ $t('authPages.mountainAdventures') }}</p>
                         </div>
                         <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
                             <div class="mb-2 text-2xl">
-                                <img src="/images/Beches.svg" alt="Beach" class="h-10 w-10" />
+                                <img src="/images/Beches.svg" :alt="$t('authPages.beachEscapes')" class="h-10 w-10" />
                             </div>
-                            <p class="text-sm font-medium text-white">Beach Escapes</p>
+                            <p class="text-sm font-medium text-white">{{ $t('authPages.beachEscapes') }}</p>
                         </div>
                         <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
                             <div class="mb-2 text-2xl">
-                                <img src="/images/What to do.svg" alt="Activities" class="h-10 w-10" />
+                                <img src="/images/What to do.svg" :alt="$t('authPages.activities')" class="h-10 w-10" />
                             </div>
-                            <p class="text-sm font-medium text-white">Activities</p>
+                            <p class="text-sm font-medium text-white">{{ $t('authPages.activities') }}</p>
                         </div>
                     </div>
                 </div>
@@ -202,14 +204,14 @@ const getBarangays = async () => {
                 <div class="w-full max-w-2xl">
                     <!-- Mobile Logo -->
                     <div class="flex flex-col items-center justify-center text-center lg:hidden">
-                        <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="-mt-12 h-40 w-auto" />
+                        <img src="/images/logo_white.png" :alt="$t('authPages.logoAlt')" class="-mt-12 h-40 w-auto" />
                     </div>
 
                     <!-- Registration Card -->
                     <div class="rounded-3xl border border-white/50 bg-white/95 p-8 shadow-2xl backdrop-blur-xl">
                         <div class="mb-8 text-center">
-                            <h3 class="text-md mb-2 font-bold text-gray-900 md:text-2xl">Create Your Account</h3>
-                            <p class="text-sm text-gray-600 md:text-base">Join the adventure in just a few steps</p>
+                            <h3 class="text-md mb-2 font-bold text-gray-900 md:text-2xl">{{ $t('authPages.createAccount') }}</h3>
+                            <p class="text-sm text-gray-600 md:text-base">{{ $t('authPages.registerIntro') }}</p>
                         </div>
 
                         <!-- Stepper Progress -->
@@ -242,7 +244,7 @@ const getBarangays = async () => {
                             <div v-if="currentStep === 1" class="space-y-6">
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="email" class="text-sm font-semibold text-gray-700">Email Address</Label>
+                                        <Label for="email" class="text-sm font-semibold text-gray-700">{{ $t('authPages.emailAddress') }}</Label>
                                         <Input
                                             id="email"
                                             type="email"
@@ -250,21 +252,21 @@ const getBarangays = async () => {
                                             autofocus
                                             autocomplete="email"
                                             v-model="form.email"
-                                            placeholder="Enter your email"
+                                            :placeholder="$t('authPages.enterEmail')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.email" />
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="username" class="text-sm font-semibold text-gray-700">Username</Label>
+                                        <Label for="username" class="text-sm font-semibold text-gray-700">{{ $t('authPages.username') }}</Label>
                                         <Input
                                             id="username"
                                             type="text"
                                             required
                                             autocomplete="username"
                                             v-model="form.username"
-                                            placeholder="Choose a username"
+                                            :placeholder="$t('authPages.chooseUsername')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.username" />
@@ -273,7 +275,7 @@ const getBarangays = async () => {
 
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="password" class="text-sm font-semibold text-gray-700">Password</Label>
+                                        <Label for="password" class="text-sm font-semibold text-gray-700">{{ $t('authPages.password') }}</Label>
                                         <div class="relative">
                                             <Input
                                                 id="password"
@@ -281,7 +283,7 @@ const getBarangays = async () => {
                                                 required
                                                 autocomplete="new-password"
                                                 v-model="form.password"
-                                                placeholder="Create a password"
+                                                :placeholder="$t('authPages.createPassword')"
                                                 class="h-12 w-full rounded-xl border-2 border-gray-200 pr-12 pl-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                             />
                                             <button
@@ -297,7 +299,7 @@ const getBarangays = async () => {
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="password_confirmation" class="text-sm font-semibold text-gray-700">Confirm Password</Label>
+                                        <Label for="password_confirmation" class="text-sm font-semibold text-gray-700">{{ $t('authPages.confirmPassword') }}</Label>
                                         <div class="relative">
                                             <Input
                                                 id="password_confirmation"
@@ -305,7 +307,7 @@ const getBarangays = async () => {
                                                 required
                                                 autocomplete="new-password"
                                                 v-model="form.password_confirmation"
-                                                placeholder="Confirm your password"
+                                                :placeholder="$t('authPages.confirmYourPassword')"
                                                 class="h-12 w-full rounded-xl border-2 border-gray-200 pr-12 pl-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                             />
                                             <button
@@ -326,41 +328,41 @@ const getBarangays = async () => {
                             <div v-if="currentStep === 2" class="space-y-6">
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
                                     <div class="space-y-2">
-                                        <Label for="first_name" class="text-sm font-semibold text-gray-700">First Name</Label>
+                                        <Label for="first_name" class="text-sm font-semibold text-gray-700">{{ $t('authPages.firstName') }}</Label>
                                         <Input
                                             id="first_name"
                                             type="text"
                                             required
                                             autocomplete="given-name"
                                             v-model="form.first_name"
-                                            placeholder="First name"
+                                            :placeholder="$t('authPages.enterFirstName')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.first_name" />
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="middle_name" class="text-sm font-semibold text-gray-700">Middle Name</Label>
+                                        <Label for="middle_name" class="text-sm font-semibold text-gray-700">{{ $t('authPages.middleName') }}</Label>
                                         <Input
                                             id="middle_name"
                                             type="text"
                                             autocomplete="additional-name"
                                             v-model="form.middle_name"
-                                            placeholder="Middle name (optional)"
+                                            :placeholder="$t('authPages.middleNameOptional')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.middle_name" />
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="last_name" class="text-sm font-semibold text-gray-700">Last Name</Label>
+                                        <Label for="last_name" class="text-sm font-semibold text-gray-700">{{ $t('authPages.lastName') }}</Label>
                                         <Input
                                             id="last_name"
                                             type="text"
                                             required
                                             autocomplete="family-name"
                                             v-model="form.last_name"
-                                            placeholder="Last name"
+                                            :placeholder="$t('authPages.enterLastName')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.last_name" />
@@ -369,7 +371,7 @@ const getBarangays = async () => {
 
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="birthdate" class="text-sm font-semibold text-gray-700">Birth Date</Label>
+                                        <Label for="birthdate" class="text-sm font-semibold text-gray-700">{{ $t('authPages.birthDate') }}</Label>
                                         <Input
                                             id="birthdate"
                                             type="date"
@@ -382,7 +384,7 @@ const getBarangays = async () => {
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="gender" class="text-sm font-semibold text-gray-700">Gender</Label>
+                                        <Label for="gender" class="text-sm font-semibold text-gray-700">{{ $t('authPages.gender') }}</Label>
                                         <select
                                             id="gender"
                                             v-model="form.gender"
@@ -390,10 +392,10 @@ const getBarangays = async () => {
                                             autocomplete="sex"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 text-slate-900 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         >
-                                            <option value="">Select gender</option>
-                                            <option value="male">Male</option>
-                                            <option value="female">Female</option>
-                                            <option value="other">Other</option>
+                                            <option value="">{{ $t('authPages.selectGender') }}</option>
+                                            <option value="male">{{ $t('authPages.male') }}</option>
+                                            <option value="female">{{ $t('authPages.female') }}</option>
+                                            <option value="other">{{ $t('authPages.other') }}</option>
                                         </select>
                                         <InputError :message="form.errors.gender" />
                                     </div>
@@ -404,28 +406,28 @@ const getBarangays = async () => {
                             <div v-if="currentStep === 3" class="space-y-6">
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="mobile_no" class="text-sm font-semibold text-gray-700">Mobile Number</Label>
+                                        <Label for="mobile_no" class="text-sm font-semibold text-gray-700">{{ $t('authPages.mobileNumber') }}</Label>
                                         <Input
                                             id="mobile_no"
                                             type="tel"
                                             required
                                             autocomplete="tel"
                                             v-model="form.mobile_no"
-                                            placeholder="Enter mobile number"
+                                            :placeholder="$t('authPages.enterMobileNumber')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.mobile_no" />
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="nationality" class="text-sm font-semibold text-gray-700">Nationality</Label>
+                                        <Label for="nationality" class="text-sm font-semibold text-gray-700">{{ $t('authPages.nationality') }}</Label>
                                         <Input
                                             id="nationality"
                                             type="text"
                                             required
                                             autocomplete="country"
                                             v-model="form.nationality"
-                                            placeholder="Enter nationality"
+                                            :placeholder="$t('authPages.enterNationality')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         />
                                         <InputError :message="form.errors.nationality" />
@@ -437,7 +439,7 @@ const getBarangays = async () => {
                             <div v-if="currentStep === 4" class="space-y-6">
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="country" class="text-sm font-semibold text-gray-700">Country</Label>
+                                        <Label for="country" class="text-sm font-semibold text-gray-700">{{ $t('authPages.country') }}</Label>
                                         <select
                                             id="country"
                                             v-model="form.country"
@@ -446,7 +448,7 @@ const getBarangays = async () => {
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 text-slate-900 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                             @change="getStates()"
                                         >
-                                            <option value="">Select country</option>
+                                            <option value="">{{ $t('authPages.selectCountry') }}</option>
                                             <option v-for="country in form.countries" :key="country.id" :value="country.name">
                                                 {{ country.name }}
                                             </option>
@@ -455,7 +457,7 @@ const getBarangays = async () => {
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="state_province" class="text-sm font-semibold text-gray-700">State/Province</Label>
+                                        <Label for="state_province" class="text-sm font-semibold text-gray-700">{{ $t('authPages.stateProvince') }}</Label>
                                         <select
                                             id="state_province"
                                             v-model="form.state_province"
@@ -464,7 +466,7 @@ const getBarangays = async () => {
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 text-slate-900 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                             @change="getCities()"
                                         >
-                                            <option value="">Select state/province</option>
+                                            <option value="">{{ $t('authPages.selectStateProvince') }}</option>
                                             <option v-for="province in form.provinces" :key="province.id" :value="province.name">
                                                 {{ province.name }}
                                             </option>
@@ -475,18 +477,18 @@ const getBarangays = async () => {
 
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="city_municipality" class="text-sm font-semibold text-gray-700">City/Municipality</Label>
+                                        <Label for="city_municipality" class="text-sm font-semibold text-gray-700">{{ $t('authPages.cityMunicipality') }}</Label>
                                         <select
                                             id="city_municipality"
                                             type="text"
                                             required
                                             autocomplete="address-level2"
                                             v-model="form.city_municipality"
-                                            placeholder="Enter city/municipality"
+                                            :placeholder="$t('authPages.enterCityMunicipality')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 text-slate-900 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                             @change="getBarangays()"
                                         >
-                                            <option value="">Select city/municipality</option>
+                                            <option value="">{{ $t('authPages.selectCityMunicipality') }}</option>
                                             <option v-for="city in form.cities" :key="city.id" :value="city.name">
                                                 {{ city.name }}
                                             </option>
@@ -495,16 +497,16 @@ const getBarangays = async () => {
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="barangay" class="text-sm font-semibold text-gray-700">Barangay</Label>
+                                        <Label for="barangay" class="text-sm font-semibold text-gray-700">{{ $t('authPages.barangay') }}</Label>
                                         <select
                                             id="barangay"
                                             type="text"
                                             autocomplete="address-level3"
                                             v-model="form.barangay"
-                                            placeholder="Enter barangay"
+                                            :placeholder="$t('authPages.enterBarangay')"
                                             class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 text-slate-900 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                         >
-                                            <option value="">Select barangay</option>
+                                            <option value="">{{ $t('authPages.selectBarangay') }}</option>
                                             <option v-for="barangay in form.barangays" :key="barangay.id" :value="barangay.name">
                                                 {{ barangay.name }}
                                             </option>
@@ -514,13 +516,13 @@ const getBarangays = async () => {
                                 </div>
 
                                 <div class="space-y-2">
-                                    <Label for="house_no" class="text-sm font-semibold text-gray-700">House/Street Number</Label>
+                                    <Label for="house_no" class="text-sm font-semibold text-gray-700">{{ $t('authPages.houseStreetNumber') }}</Label>
                                     <Input
                                         id="house_no"
                                         type="text"
                                         autocomplete="street-address"
                                         v-model="form.house_no"
-                                        placeholder="Enter house/street number"
+                                        :placeholder="$t('authPages.enterHouseStreetNumber')"
                                         class="h-12 w-full rounded-xl border-2 border-gray-200 px-4 text-slate-900 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                                     />
                                     <InputError :message="form.errors.house_no" />
@@ -537,7 +539,7 @@ const getBarangays = async () => {
                                     class="flex items-center gap-2 px-6 py-3"
                                 >
                                     <ChevronLeft class="h-4 w-4" />
-                                    Previous
+                                    {{ $t('authPages.previous') }}
                                 </Button>
                                 <div v-else></div>
 
@@ -548,7 +550,7 @@ const getBarangays = async () => {
                                     :disabled="!isStepValid(currentStep)"
                                     class="flex items-center gap-2 bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
                                 >
-                                    Next
+                                    {{ $t('authPages.next') }}
                                     <ChevronRight class="h-4 w-4" />
                                 </Button>
 
@@ -559,8 +561,8 @@ const getBarangays = async () => {
                                     class="flex items-center gap-2 bg-blue-600 px-6 py-3 hover:bg-blue-700"
                                 >
                                     <LoaderCircle v-if="isSubmitting" class="h-4 w-4 animate-spin" />
-                                    <span v-if="!isSubmitting">Create Account</span>
-                                    <span v-else>Creating Account...</span>
+                                    <span v-if="!isSubmitting">{{ $t('authPages.createAccount') }}</span>
+                                    <span v-else>{{ $t('authPages.creatingAccount') }}</span>
                                 </Button>
                             </div>
                         </form>
@@ -571,33 +573,30 @@ const getBarangays = async () => {
                                 <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
                                     <CheckCircle class="h-8 w-8 text-green-600" />
                                 </div>
-                                <h3 class="mb-2 text-2xl font-bold text-gray-900">Registration Successful!</h3>
-                                <p class="mb-6 text-base text-gray-600">
-                                    Welcome to Visit CamSur! Your account has been created successfully. You can now sign in to start exploring the
-                                    beautiful destinations of CamSur.
-                                </p>
+                                <h3 class="mb-2 text-2xl font-bold text-gray-900">{{ $t('authPages.registrationSuccess') }}</h3>
+                                <p class="mb-6 text-base text-gray-600">{{ $t('authPages.registrationWelcome') }}</p>
                             </div>
 
                             <Button
                                 @click="goToLogin"
                                 class="w-full rounded-xl bg-blue-600 px-8 py-3 text-base font-semibold text-white hover:bg-blue-700"
                             >
-                                Continue to Login
+                                {{ $t('authPages.continueToLogin') }}
                             </Button>
                         </div>
 
                         <!-- Login Link -->
                         <div class="mt-8 border-t border-gray-100 pt-6 text-center" v-if="!registrationSuccess">
-                            <p class="mb-3 text-sm text-gray-600">Already have an account?</p>
+                            <p class="mb-3 text-sm text-gray-600">{{ $t('authPages.alreadyHaveAccount') }}</p>
                             <TextLink :href="route('login')" class="text-sm font-semibold text-blue-600 hover:text-blue-700">
-                                Sign in to your account →
+                                {{ $t('authPages.signInToAccount') }}
                             </TextLink>
                         </div>
                     </div>
 
                     <!-- Footer -->
                     <div class="mt-6 text-center">
-                        <p class="text-xs text-white/60">© 2025 Visit CamSur. Discover the beauty of CamSur.</p>
+                        <p class="text-xs text-white/60">{{ $t('authPages.copyright') }}</p>
                     </div>
                 </div>
             </div>

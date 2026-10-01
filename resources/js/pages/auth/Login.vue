@@ -11,6 +11,8 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { LoaderCircle, Eye, EyeOff } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
+import { useI18n } from '@/utils/i18n';
+const { t } = useI18n();
 defineProps<{
     status?: string;
     canResetPassword: boolean;
@@ -45,7 +47,7 @@ const submit = async () => {
             window.location.href = '/';
         }
     } catch (error: any) {
-        const message = error.response?.data?.errors?.error?.[0] || error.response?.data?.message || 'Invalid credentials';
+        const message = error.response?.data?.errors?.error?.[0] || error.response?.data?.message || t('authPages.invalidCredentials');
         form.errors.username = message;
         form.password = '';
     } finally {
@@ -69,9 +71,9 @@ const provider = new GoogleAuthProvider();
 auth.useDeviceLanguage();
 
 const loginWithGoogle = async () => {
-    const result = await signInWithPopup(auth, provider);
+    const result = await signInWithPopup(auth, provider); 
     const idToken = await result.user.getIdToken();
-
+    
     const res = await axios.post(`${API_BASE}/google-auth`, {
         headers: {Accept: 'application/json'},
         'id_token': idToken,
@@ -85,7 +87,7 @@ const loginWithGoogle = async () => {
 
         // The result is available immediately in the same function
         const user = result.user;
-
+        
         console.log("Sign-in successful via Popup!", result);
 };
 
@@ -117,7 +119,7 @@ async function redirectIfAuthenticated() {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
         const res = await axios.get(`${API_BASE}/user`);
         console.log("Redirected");
-
+        
         if (res && res.status === 200) {
             window.location.href = '/';
         }
@@ -156,14 +158,14 @@ onMounted(() => {
 
 <template>
     <div class="min-h-screen relative overflow-hidden">
-        <Head title="Log in - Visit CamSur" />
+        <Head :title="`${$t('authPages.loginTitle')} - Visit CamSur`" />
 
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
             <div class="w-full h-full bg-gradient-to-br from-blue-900/20 to-teal-900/20 relative">
                 <img
                     src="/images/banners/Banner.jpg"
-                    alt="Beautiful mountain landscape"
+                    :alt="$t('authPages.landscapeAlt')"
                     class="w-full h-full object-cover"
                 />
                 <div class="absolute inset-0 bg-gradient-to-r from-blue-900/30 via-transparent to-blue-900/50"></div>
@@ -177,31 +179,31 @@ onMounted(() => {
                 <div class="max-w-lg">
                     <div class="mb-8">
                         <div class="flex justify-center items-center">
-                            <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="w-96 h-96" />
+                            <img src="/images/logo_white.png" :alt="$t('authPages.logoAlt')" class="w-96 h-96" />
                         </div>
                         <p class="text-md text-white/90 mb-8 leading-relaxed">
-                            From pristine beaches to thrilling adventures, experience the natural beauty and rich culture of CamSur. Book your perfect getaway today.
+                            {{ $t('authPages.loginDescription') }}
                         </p>
                     </div>
 
                     <div class="grid grid-cols-3 gap-4">
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                             <div class="text-2xl mb-2">
-                                <img src="/images/Mountains.svg" alt="Mountain" class="w-10 h-10" />
+                                <img src="/images/Mountains.svg" :alt="$t('authPages.mountainAdventures')" class="w-10 h-10" />
                             </div>
-                            <p class="text-white text-sm font-medium">Mountain Adventures</p>
+                            <p class="text-white text-sm font-medium">{{ $t('authPages.mountainAdventures') }}</p>
                         </div>
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                             <div class="text-2xl mb-2">
-                                <img src="/images/Beches.svg" alt="Beach" class="w-10 h-10" />
+                                <img src="/images/Beches.svg" :alt="$t('authPages.beachEscapes')" class="w-10 h-10" />
                             </div>
-                            <p class="text-white text-sm font-medium">Beach Escapes</p>
+                            <p class="text-white text-sm font-medium">{{ $t('authPages.beachEscapes') }}</p>
                         </div>
                         <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                             <div class="text-2xl mb-2">
-                                <img src="/images/What to do.svg" alt="Activities" class="w-10 h-10" />
+                                <img src="/images/What to do.svg" :alt="$t('authPages.activities')" class="w-10 h-10" />
                             </div>
-                            <p class="text-white text-sm font-medium">Activities</p>
+                            <p class="text-white text-sm font-medium">{{ $t('authPages.activities') }}</p>
                         </div>
                     </div>
                 </div>
@@ -212,14 +214,14 @@ onMounted(() => {
                 <div class="w-full max-w-md">
                     <!-- Mobile Logo -->
                     <div class="flex flex-col justify-center items-center lg:hidden text-center">
-                        <img src="/images/logo_white.png" alt="Visit CamSur Logo" class="w-40 h-40 -mt-12" />
+                        <img src="/images/logo_white.png" :alt="$t('authPages.logoAlt')" class="w-40 h-40 -mt-12" />
                     </div>
 
                     <!-- Login Card -->
                     <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 p-8">
                         <div class="text-center mb-8">
-                            <h3 class="text-md md:text-2xl font-bold text-gray-900 mb-2">Welcome Back!</h3>
-                            <p class="text-gray-600 text-sm md:text-base">Sign in to continue your journey</p>
+                            <h3 class="text-md md:text-2xl font-bold text-gray-900 mb-2">{{ $t('authPages.welcomeBack') }}</h3>
+                            <p class="text-gray-600 text-sm md:text-base">{{ $t('authPages.signInPrompt') }}</p>
                         </div>
 
                         <!-- Status Message -->
@@ -239,7 +241,7 @@ onMounted(() => {
                                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                             </svg>
-                            Continue with Google
+                            {{ $t('authPages.continueGoogle') }}
                         </Button>
 
                         <!-- Divider -->
@@ -248,7 +250,7 @@ onMounted(() => {
                                 <div class="w-full border-t border-gray-200"></div>
                             </div>
                             <div class="relative flex justify-center text-sm">
-                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-xs">Or continue with username</span>
+                                <span class="px-4 bg-white text-gray-500 font-medium rounded-xl text-xs">{{ $t('authPages.orUsername') }}</span>
                             </div>
                         </div>
 
@@ -256,7 +258,7 @@ onMounted(() => {
                         <form @submit.prevent="submit" class="space-y-6">
                             <!-- Email Field -->
                             <div class="space-y-2">
-                                <Label for="username" class="text-sm font-semibold text-gray-700">Username</Label>
+                                <Label for="username" class="text-sm font-semibold text-gray-700">{{ $t('authPages.username') }}</Label>
                                 <Input
                                     id="username"
                                     type="text"
@@ -265,7 +267,7 @@ onMounted(() => {
                                     :tabindex="1"
                                     autocomplete="email"
                                     v-model="form.username"
-                                    placeholder="Enter your username"
+                                    :placeholder="$t('authPages.enterUsername')"
                                     class="w-full h-12 px-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                     :class="{ 'border-red-500': form.errors.username }"
                                 />
@@ -275,14 +277,14 @@ onMounted(() => {
                             <!-- Password Field -->
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <Label for="password" class="text-sm font-semibold text-gray-700">Password</Label>
+                                    <Label for="password" class="text-sm font-semibold text-gray-700">{{ $t('authPages.password') }}</Label>
                                     <TextLink
                                         v-if="canResetPassword"
                                         :href="route('password.request')"
                                         class="text-sm text-blue-600 hover:text-blue-700 font-medium"
                                         :tabindex="5"
                                     >
-                                        Forgot password?
+                                        {{ $t('authPages.forgotPassword') }}
                                     </TextLink>
                                 </div>
                                 <div class="relative">
@@ -293,7 +295,7 @@ onMounted(() => {
                                         :tabindex="2"
                                         autocomplete="current-password"
                                         v-model="form.password"
-                                        placeholder="Enter your password"
+                                        :placeholder="$t('authPages.enterPassword')"
                                         class="w-full h-12 pl-4 pr-12 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
                                         :class="{ 'border-red-500': form.errors.password }"
                                     />
@@ -318,7 +320,7 @@ onMounted(() => {
                                         :tabindex="3"
                                         class="w-5 h-5 text-blue-600 border-2 border-gray-300 rounded focus:ring-2 focus:ring-blue-200"
                                     />
-                                    <span class="text-sm text-gray-700">Keep me signed in</span>
+                                    <span class="text-sm text-gray-700">{{ $t('authPages.keepSignedIn') }}</span>
                                 </Label>
                             </div>
 
@@ -330,27 +332,27 @@ onMounted(() => {
                                 :disabled="isLoading"
                             >
                                 <LoaderCircle v-if="isLoading" class="w-5 h-5 animate-spin mr-2" />
-                                <span v-if="!isLoading">Sign In</span>
-                                <span v-else>Signing In...</span>
+                                <span v-if="!isLoading">{{ $t('authPages.signIn') }}</span>
+                                <span v-else>{{ $t('authPages.signingIn') }}</span>
                             </Button>
                         </form>
 
                         <!-- Sign Up Link -->
                         <div class="text-center mt-8 pt-6 border-t border-gray-100">
-                            <p class="text-gray-600 text-sm mb-3">Don't have an account?</p>
+                            <p class="text-gray-600 text-sm mb-3">{{ $t('authPages.noAccount') }}</p>
                             <TextLink
                                 :href="route('register')"
                                 :tabindex="6"
                                 class="text-blue-600 hover:text-blue-700 font-semibold text-sm"
                             >
-                                Create your free account →
+                                {{ $t('authPages.createFreeAccount') }}
                             </TextLink>
                         </div>
                     </div>
 
                     <!-- Footer -->
                     <div class="text-center mt-6">
-                        <p class="text-white/60 text-xs">© 2025 Visit CamSur. Discover the beauty of CamSur.</p>
+                        <p class="text-white/60 text-xs">{{ $t('authPages.copyright') }}</p>
                     </div>
                 </div>
             </div>
