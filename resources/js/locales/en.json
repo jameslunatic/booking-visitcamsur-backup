@@ -767,12 +767,12 @@
             "responsible": "Travel responsibly · Respect local communities and natural places."
         },
         "packages": {
-            "eyebrow": "Stay & experience",
+            "eyebrow": "Stay & Experience",
             "title": "Packages made for the way you travel.",
             "body": "Pair a comfortable CamSur stay with wakeboarding, golf, island time or an inland adventure. Browse featured official listings, then complete availability and booking through Visit CamSur.",
             "tabsLabel": "CamSur package types",
             "stayTab": "Accommodation packages",
-            "activityTab": "Activity packages",
+            "activityTab": "Tour Packages",
             "listedPrice": "Listed package price",
             "fromPerPerson": "From, per person",
             "viewPackage": "View package",

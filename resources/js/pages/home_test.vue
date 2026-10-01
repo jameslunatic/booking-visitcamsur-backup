@@ -421,11 +421,15 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const BOOKING_URL = 'https://book.visitcamsur.com/';
 const asset = (file: string) => `/images/home_test/${file}`;
 
-// Hero background video from the official visitcamsur.com home page: landscape cut above 600px, portrait cut below
-// (the same breakpoint that site uses). Both are ~20 MB and stream progressively.
+// Previous hero video sources, kept for reference.
+// const HERO_VIDEOS = {
+//     landscape: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+LS_2.mp4',
+//     portrait: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+POR_2.mp4',
+// };
+// Use the VisitCamSur video on desktop and mobile.
 const HERO_VIDEOS = {
-    landscape: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+LS_2.mp4',
-    portrait: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+POR_2.mp4',
+    landscape: 'https://d39671ltvq7nin.cloudfront.net/videos/VisitCamSur.mp4',
+    portrait: 'https://d39671ltvq7nin.cloudfront.net/videos/VisitCamSur.mp4',
 };
 const PORTRAIT_QUERY = '(max-width: 600px)';
 // Accommodation package group shown under "Accommodation packages".
