@@ -74,6 +74,8 @@
                             }"
                             :speed="700"
                             :navigation="upcomingWithCart.length > 1"
+                            :prevent-clicks="false"
+                            :prevent-clicks-propagation="false"
                             class="w-full"
                         >
                             <SwiperSlide
@@ -81,9 +83,9 @@
                                 :key="`intro-event-${item.id || index}`"
                             >
                                 <Link
-                                    :href="route('upcoming-events')"
+                                    :href="eventPageHref(item)"
                                     class="group block"
-                                    @click="introBanner = false"
+                                    @click.prevent="router.visit(eventPageHref(item))"
                                 >
                                     <article
                                         class="relative min-h-[520px] overflow-hidden bg-gray-900 sm:min-h-[580px] md:min-h-[620px]"
@@ -434,7 +436,7 @@
                     class="flex flex-1"
                 >
                     <Link
-                        :href="route('upcoming-events')"
+                        :href="eventPageHref(upcomingWithCart[0])"
                         class="group block w-full"
                     >
                         <article
@@ -573,7 +575,7 @@
                             class="h-auto"
                         >
                             <Link
-                                :href="route('upcoming-events')"
+                                :href="eventPageHref(item)"
                                 class="group block h-full"
                             >
                                 <article
@@ -3343,6 +3345,12 @@ async function fetchUpcomingEvents() {
         console.error('Error fetching upcoming events:', error);
         upcomingEvents.value = [];
     }
+}
+
+function eventPageHref(item: any) {
+    const key = item?.slug || item?.id;
+    if (!key) return route('upcoming-events');
+    return `${route('upcoming-events')}?event=${encodeURIComponent(String(key))}`;
 }
 
 function getEventEndDate(dateRange: string | null | undefined) {

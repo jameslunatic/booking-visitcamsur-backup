@@ -1,0 +1,253 @@
+<script setup lang="ts">
+import AppFooter from '@/components/AppFooter.vue';
+import AppHeader from '@/components/AppHeader.vue';
+import Card from '@/components/ui/card/Card.vue';
+import { Head, Link } from '@inertiajs/vue3';
+import axios from 'axios';
+import { computed, onMounted, ref, watch } from 'vue';
+
+const props = defineProps<{ id: string }>();
+
+const EVENTS_API = 'https://admin.visitcamsur.com/api/events';
+
+const user = ref(null);
+const isLoadingUser = ref(true);
+const event = ref<any>(null);
+const loading = ref(true);
+const error = ref('');
+const currentIndex = ref(0);
+
+const images = computed(() => {
+    const list = (event.value?.images || [])
+        .map((img: any) => img?.full_url || img?.url)
+        .filter(Boolean);
+    if (list.length) return list;
+    if (event.value?.first_image_url) return [event.value.first_image_url];
+    return [];
+});
+
+const SECTION_LABELS = ['About the Course', 'Plan Your Visit', 'Race briefing', 'Categories', 'Organizer', 'Date', 'Venue'];
+
+const descriptionParts = computed(() => {
+    const raw = String(event.value?.description || '')
+        .replace(/\u2028/g, '\n')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (!raw) return { intro: '', sections: [] as { title: string; body: string }[] };
+
+    const pattern = new RegExp(`(${SECTION_LABELS.join('|')})\\s*:?\\s*`, 'g');
+    const matches = [...raw.matchAll(pattern)];
+    if (!matches.length) return { intro: raw, sections: [] as { title: string; body: string }[] };
+
+    const intro = raw.slice(0, matches[0].index).trim();
+    const sections = matches
+        .map((match, index) => {
+            const start = (match.index ?? 0) + match[0].length;
+            const end = index + 1 < matches.length ? (matches[index + 1].index ?? raw.length) : raw.length;
+            return { title: match[1], body: raw.slice(start, end).trim() };
+        })
+        .filter((section) => section.body && !['Date', 'Venue', 'Organizer'].includes(section.title));
+
+    return { intro, sections };
+});
+
+const typeLabel = computed(() => {
+    const type = String(event.value?.type || 'Upcoming event');
+    return type.charAt(0).toUpperCase() + type.slice(1);
+});
+
+function showPhoto(index: number) {
+    if (!images.value.length) return;
+    currentIndex.value = (index + images.value.length) % images.value.length;
+}
+
+async function fetchUser() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        isLoadingUser.value = false;
+        return;
+    }
+
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+    try {
+        const res = await axios.get(`${import.meta.env.VITE_EXTERNAL_API_BASE}/user`);
+        user.value = res.data;
+    } catch (err) {
+        console.error('Invalid token or expired', err);
+    } finally {
+        isLoadingUser.value = false;
+    }
+}
+
+async function fetchEvent() {
+    loading.value = true;
+    error.value = '';
+    event.value = null;
+    currentIndex.value = 0;
+
+    try {
+        const res = await fetch(`${EVENTS_API}/${props.id}`, {
+            headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('Failed to load event');
+
+        const payload = await res.json();
+        const item = payload?.data ?? payload;
+        if (!item?.id) throw new Error('Event not found');
+        event.value = item;
+    } catch (e) {
+        console.error(e);
+        error.value = 'This event could not be loaded.';
+    } finally {
+        loading.value = false;
+    }
+}
+
+function onImageError(e: Event) {
+    const target = e.target as HTMLImageElement | null;
+    if (target) target.src = '/images/logo_blue.png';
+}
+
+onMounted(() => {
+    document.body.style.overflow = 'auto';
+    fetchUser();
+    fetchEvent();
+});
+
+watch(() => props.id, fetchEvent);
+</script>
+
+<template>
+    <div
+        class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
+        style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
+    >
+        <div
+            class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
+            style="background-image: url('/images/bgg.png')"
+        ></div>
+
+        <Head>
+            <title>{{ event?.title || 'Event' }}</title>
+            <meta name="description" :content="event?.short_description || event?.description || ''" />
+        </Head>
+
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+
+        <div v-if="loading" class="flex h-96 items-center justify-center text-xl font-semibold text-slate-800">
+            {{ $t('common.loading') }}
+        </div>
+        <div v-else-if="error" class="flex h-96 items-center justify-center px-6 text-center text-xl font-semibold text-red-700">
+            {{ error }}
+        </div>
+
+        <div v-else class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
+            <Link
+                :href="route('upcoming-events')"
+                class="mb-5 inline-flex min-h-12 items-center text-lg font-semibold text-[#035095] underline-offset-4 hover:underline"
+            >
+                ← All upcoming events
+            </Link>
+
+            <Card class="gap-0 overflow-hidden rounded-3xl border-0 bg-white shadow-md">
+                <div class="relative h-[280px] w-full overflow-hidden bg-slate-200 sm:h-[380px] md:h-[460px]">
+                    <div
+                        class="flex h-full transition-transform duration-500 ease-in-out"
+                        :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
+                    >
+                        <div v-for="(src, index) in images" :key="`${src}-${index}`" class="h-full min-w-full">
+                            <img
+                                :src="src"
+                                :alt="`${event.title} - Photo ${index + 1}`"
+                                class="h-full w-full object-cover"
+                                @error="onImageError"
+                            />
+                        </div>
+                    </div>
+
+                    <div v-if="!images.length" class="flex h-full w-full items-center justify-center bg-white">
+                        <img src="/images/logo_blue.png" :alt="event.title" class="max-h-40 object-contain" />
+                    </div>
+
+                    <template v-if="images.length > 1">
+                        <button
+                            type="button"
+                            aria-label="Previous photo"
+                            class="absolute top-1/2 left-3 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-slate-900 shadow-md"
+                            @click="showPhoto(currentIndex - 1)"
+                        >
+                            ‹
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Next photo"
+                            class="absolute top-1/2 right-3 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-slate-900 shadow-md"
+                            @click="showPhoto(currentIndex + 1)"
+                        >
+                            ›
+                        </button>
+                        <div class="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/40 px-3 py-2">
+                            <button
+                                v-for="(src, index) in images"
+                                :key="`dot-${index}`"
+                                type="button"
+                                :aria-label="`View photo ${index + 1}`"
+                                class="h-3.5 w-3.5 rounded-full"
+                                :class="index === currentIndex ? 'bg-white' : 'bg-white/50'"
+                                @click="currentIndex = index"
+                            ></button>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="px-5 py-6 md:px-8 md:py-8">
+                    <p class="text-base font-bold tracking-wide text-[#035095] uppercase">
+                        {{ typeLabel }}
+                    </p>
+                    <h1 class="mt-2 text-3xl leading-tight font-bold text-slate-950 md:text-5xl">
+                        {{ event.title }}
+                    </h1>
+                    <p v-if="event.short_description" class="mt-4 max-w-4xl text-xl leading-relaxed text-slate-800">
+                        {{ event.short_description }}
+                    </p>
+
+                    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <div v-if="event.date_range_text" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
+                            <p class="text-base font-bold text-[#035095]">When</p>
+                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.date_range_text }}</p>
+                        </div>
+                        <div v-if="event.venue || event.address" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
+                            <p class="text-base font-bold text-[#035095]">Where</p>
+                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.venue || event.address }}</p>
+                        </div>
+                        <div v-if="event.organizer_name" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
+                            <p class="text-base font-bold text-[#035095]">Organizer</p>
+                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.organizer_name }}</p>
+                        </div>
+                        <div v-if="event.is_free" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
+                            <p class="text-base font-bold text-[#035095]">Price</p>
+                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">Free</p>
+                        </div>
+                        <div v-else-if="event.price != null" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
+                            <p class="text-base font-bold text-[#035095]">Price</p>
+                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.price }}</p>
+                        </div>
+                    </div>
+
+                    <div v-if="descriptionParts.intro" class="mt-8 max-w-4xl">
+                        <h2 class="text-2xl font-bold text-slate-950">About this event</h2>
+                        <p class="mt-3 text-lg leading-8 text-slate-800">{{ descriptionParts.intro }}</p>
+                    </div>
+
+                    <div v-for="section in descriptionParts.sections" :key="section.title" class="mt-8 max-w-4xl">
+                        <h2 class="text-2xl font-bold text-slate-950">{{ section.title }}</h2>
+                        <p class="mt-3 text-lg leading-8 text-slate-800">{{ section.body }}</p>
+                    </div>
+                </div>
+            </Card>
+        </div>
+
+        <AppFooter />
+    </div>
+</template>
