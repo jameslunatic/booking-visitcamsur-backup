@@ -8,7 +8,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 
 const props = defineProps<{ id: string }>();
 
-const EVENTS_API = `${String(import.meta.env.VITE_EXTERNAL_API_BASE || 'https://qa.admin.visitcamsur.com/api').replace(/\/$/, '')}/events`;
+const EVENTS_API = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const user = ref(null);
 const isLoadingUser = ref(true);
