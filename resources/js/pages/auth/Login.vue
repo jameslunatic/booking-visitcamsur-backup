@@ -69,9 +69,9 @@ const provider = new GoogleAuthProvider();
 auth.useDeviceLanguage();
 
 const loginWithGoogle = async () => {
-    const result = await signInWithPopup(auth, provider); 
+    const result = await signInWithPopup(auth, provider);
     const idToken = await result.user.getIdToken();
-    
+
     const res = await axios.post(`${API_BASE}/google-auth`, {
         headers: {Accept: 'application/json'},
         'id_token': idToken,
@@ -85,7 +85,7 @@ const loginWithGoogle = async () => {
 
         // The result is available immediately in the same function
         const user = result.user;
-        
+
         console.log("Sign-in successful via Popup!", result);
 };
 
@@ -117,7 +117,7 @@ async function redirectIfAuthenticated() {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
         const res = await axios.get(`${API_BASE}/user`);
         console.log("Redirected");
-        
+
         if (res && res.status === 200) {
             window.location.href = '/';
         }
@@ -350,7 +350,7 @@ onMounted(() => {
 
                     <!-- Footer -->
                     <div class="text-center mt-6">
-                        <p class="text-white/60 text-xs">© 2025 Visit CamSur. Discover the beauty of Camarines Sur.</p>
+                        <p class="text-white/60 text-xs">© 2025 Visit CamSur. Discover the beauty of CamSur.</p>
                     </div>
                 </div>
             </div>

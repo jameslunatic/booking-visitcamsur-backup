@@ -75,7 +75,7 @@ const demoPackages = [
     {
         id: 1,
         title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, Camarines Sur',
+        location: 'Bula, CamSur',
         description: 'Cool off, unwind, and enjoy nature at its best.',
         rating: 4.9,
         booked: 100,
@@ -85,7 +85,7 @@ const demoPackages = [
     {
         id: 2,
         title: 'Caramoan Island Hopping',
-        location: 'Caramoan, Camarines Sur',
+        location: 'Caramoan, CamSur',
         description: 'Explore the stunning islands and beaches of Caramoan.',
         rating: 4.8,
         booked: 85,
@@ -95,7 +95,7 @@ const demoPackages = [
     {
         id: 3,
         title: 'Mt. Isarog Adventure',
-        location: 'Naga City, Camarines Sur',
+        location: 'Naga City, CamSur',
         description: 'Hike and discover the beauty of Mt. Isarog National Park.',
         rating: 4.7,
         booked: 60,
@@ -105,7 +105,7 @@ const demoPackages = [
     {
         id: 4,
         title: 'CWC Wakeboarding Experience',
-        location: 'Pili, Camarines Sur',
+        location: 'Pili, CamSur',
         description: 'Try wakeboarding at the world-class CWC park.',
         rating: 4.9,
         booked: 150,
@@ -587,7 +587,7 @@ onMounted(() => {
         <Head>
             <title>{{ $t('meta.tourPackages.title') }}</title>
             <meta name="description" :content="$t('meta.tourPackages.description')" />
-            <meta name="keywords" content="CamSur tour packages, Camarines Sur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours, island hopping packages, adventure tours Philippines" />
+            <meta name="keywords" content="CamSur tour packages, CamSur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours, island hopping packages, adventure tours Philippines" />
             <link rel="canonical" href="https://qa.book.visitcamsur.com/tour-package" />
 
             <meta property="og:type" content="website" />

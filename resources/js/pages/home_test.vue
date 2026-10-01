@@ -421,11 +421,15 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const BOOKING_URL = 'https://book.visitcamsur.com/';
 const asset = (file: string) => `/images/home_test/${file}`;
 
-// Hero background video from the official visitcamsur.com home page: landscape cut above 600px, portrait cut below
-// (the same breakpoint that site uses). Both are ~20 MB and stream progressively.
+// Previous hero video sources, kept for reference.
+// const HERO_VIDEOS = {
+//     landscape: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+LS_2.mp4',
+//     portrait: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+POR_2.mp4',
+// };
+// Use the VisitCamSur video on desktop and mobile.
 const HERO_VIDEOS = {
-    landscape: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+LS_2.mp4',
-    portrait: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+POR_2.mp4',
+    landscape: 'https://d39671ltvq7nin.cloudfront.net/videos/VisitCamSur.mp4',
+    portrait: 'https://d39671ltvq7nin.cloudfront.net/videos/VisitCamSur.mp4',
 };
 const PORTRAIT_QUERY = '(max-width: 600px)';
 // Accommodation package group shown under "Accommodation packages".
@@ -628,7 +632,7 @@ const fallbackFeatures = computed<FeatureCard[]>(() => [
     },
     {
         image: media.golf,
-        alt: 'Golfer on the fairway in Camarines Sur',
+        alt: 'Golfer on the fairway in CamSur',
         title: 'Pili Grove Golf Club',
         description: 'Play a relaxed round with Mount Isarog on the horizon.',
         url: '/pili-grove',
@@ -844,7 +848,7 @@ const fallbackActivity: PackageCard[] = [
     {
         image: asset('lake-buhi.jpg'),
         url: BOOKING_URL,
-        alt: 'Golden-hour landscape in Camarines Sur',
+        alt: 'Golden-hour landscape in CamSur',
         badge: 'Baao',
         kicker: 'Sunset escape',
         title: 'The Golden Hour Getaway',
@@ -877,7 +881,7 @@ const fallbackActivity: PackageCard[] = [
     {
         image: asset('mt-isarog.jpg'),
         url: BOOKING_URL,
-        alt: 'Panoramic trekking landscape in Camarines Sur',
+        alt: 'Panoramic trekking landscape in CamSur',
         badge: 'Pasacao',
         kicker: 'Intermediate trek',
         title: 'Hill & Thrill Escape',
@@ -1033,7 +1037,7 @@ const municipality = (location?: string | null) =>
     (location ?? '')
         .split(',')
         .map((part) => part.trim())
-        .filter((part) => part && !/^(camsur|camarines sur)$/i.test(part))
+        .filter((part) => part && !/^(camsur|CamSur)$/i.test(part))
         .pop() ?? '';
 
 type AccommodationPackage = {

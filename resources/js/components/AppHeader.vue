@@ -124,7 +124,7 @@ const props = defineProps<{
     isLoading?: boolean;
 }>();
 
-console.log(props.user);
+// console.log(props.user);
 
 const logout = async () => {
     try {
@@ -558,7 +558,7 @@ onUnmounted(() => {
                             />
                         </svg>
                     </button>
-                    
+
                     <div
                         v-if="suggestions.length && searchQuery"
                         class="absolute top-full left-0 z-20 mt-2 w-full rounded-lg border border-gray-200 bg-white shadow-lg"

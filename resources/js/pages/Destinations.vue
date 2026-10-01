@@ -2,7 +2,7 @@
     <Head>
         <title>{{ $t('meta.destinations.title') }}</title>
         <meta name="description" :content="$t('meta.destinations.description')" />
-        <meta name="keywords" content="Camarines Sur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit, Bicol destinations" />
+        <meta name="keywords" content="CamSur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit, Bicol destinations" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/destinations" />
 
         <meta property="og:type" content="website" />

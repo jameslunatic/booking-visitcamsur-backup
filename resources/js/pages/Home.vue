@@ -7,7 +7,7 @@
         />
         <meta
             name="keywords"
-            content="VisitCamSur, Camarines Sur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
+            content="VisitCamSur, CamSur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
         />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/" />
 
@@ -33,9 +33,9 @@
                     '@context': 'https://schema.org',
                     '@type': 'WebSite',
                     name: 'VisitCamSur',
-                    alternateName: 'Visit Camarines Sur',
+                    alternateName: 'Visit CamSur',
                     url: 'https://qa.book.visitcamsur.com/',
-                    description: 'Official tourism and booking platform for Camarines Sur — Home of Survivor, Home of Adventure.',
+                    description: 'Official tourism and booking platform for CamSur — Home of Survivor, Home of Adventure.',
                     inLanguage: 'en-PH',
                     publisher: {
                         '@type': 'Organization',
@@ -174,7 +174,7 @@
                                                         {{
                                                             item.venue ||
                                                             item.address ||
-                                                            'Camarines Sur'
+                                                            'CamSur'
                                                         }}
                                                     </span>
                                                 </div>
@@ -402,7 +402,7 @@
                         <p
                             class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-teal-700"
                         >
-                            Discover Camarines Sur
+                            Discover CamSur
                         </p>
 
                         <h2
@@ -413,7 +413,7 @@
 
                         <p class="mt-2 max-w-xl text-gray-600">
                             Discover festivals, sports, celebrations, and experiences
-                            happening across Camarines Sur.
+                            happening across CamSur.
                         </p>
                     </div>
 
@@ -524,7 +524,7 @@
                                     {{
                                         upcomingWithCart[0].venue ||
                                         upcomingWithCart[0].address ||
-                                        'Camarines Sur'
+                                        'CamSur'
                                     }}
                                 </div>
 
@@ -647,7 +647,7 @@
                                                 {{
                                                     item.venue ||
                                                     item.address ||
-                                                    'Camarines Sur'
+                                                    'CamSur'
                                                 }}
                                             </span>
                                         </div>
@@ -706,7 +706,7 @@
                 </div>
             </div>
         </section>
-        
+
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-12 md:py-14">
     <!-- Section Header -->
@@ -2468,7 +2468,7 @@ const demoPackages = [
     {
         id: 1,
         title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, Camarines Sur',
+        location: 'Bula, CamSur',
         description: 'Cool off, unwind, and enjoy nature at its best.',
         rating: 4.9,
         booked: 100,
@@ -2478,7 +2478,7 @@ const demoPackages = [
     {
         id: 2,
         title: 'Caramoan Island Hopping',
-        location: 'Caramoan, Camarines Sur',
+        location: 'Caramoan, CamSur',
         description: 'Explore the stunning islands and beaches of Caramoan.',
         rating: 4.8,
         booked: 85,
@@ -2488,7 +2488,7 @@ const demoPackages = [
     {
         id: 3,
         title: 'Mt. Isarog Adventure',
-        location: 'Naga City, Camarines Sur',
+        location: 'Naga City, CamSur',
         description: 'Hike and discover the beauty of Mt. Isarog National Park.',
         rating: 4.7,
         booked: 60,
@@ -2498,7 +2498,7 @@ const demoPackages = [
     {
         id: 4,
         title: 'CWC Wakeboarding Experience',
-        location: 'Pili, Camarines Sur',
+        location: 'Pili, CamSur',
         description: 'Try wakeboarding at the world-class CWC park.',
         rating: 4.9,
         booked: 150,
@@ -2508,7 +2508,7 @@ const demoPackages = [
     {
         id: 5,
         title: 'Malabsay Falls Tour',
-        location: 'Naga City, Camarines Sur',
+        location: 'Naga City, CamSur',
         description: 'Refresh yourself at the scenic Malabsay Falls.',
         rating: 4.6,
         booked: 70,
@@ -2518,7 +2518,7 @@ const demoPackages = [
     {
         id: 6,
         title: 'Lake Buhi Eco Tour',
-        location: 'Buhi, Camarines Sur',
+        location: 'Buhi, CamSur',
         description: 'Enjoy a relaxing boat tour and see the sinarapan fish.',
         rating: 4.5,
         booked: 55,
@@ -2528,7 +2528,7 @@ const demoPackages = [
     {
         id: 7,
         title: 'Mt. Iriga Trekking',
-        location: 'Iriga City, Camarines Sur',
+        location: 'Iriga City, CamSur',
         description: 'Trek to the summit of Mt. Iriga for breathtaking views.',
         rating: 4.7,
         booked: 40,
@@ -2538,7 +2538,7 @@ const demoPackages = [
     {
         id: 8,
         title: 'Sabang Beach Surfing',
-        location: 'Calabanga, Camarines Sur',
+        location: 'Calabanga, CamSur',
         description: 'Catch the waves at Sabang Beach, a local surf spot.',
         rating: 4.8,
         booked: 90,

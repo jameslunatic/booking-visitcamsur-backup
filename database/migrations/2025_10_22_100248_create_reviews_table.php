@@ -16,7 +16,8 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->tinyInteger('rating');
-            $table->foreignId('booking_id')->constrained();
+            // Bookings belong to the external admin API, not this database.
+            $table->unsignedBigInteger('booking_id')->index();
             $table->foreignId('user_id')->constrained();
             $table->unsignedBigInteger('reviewable_id');
             $table->string('reviewable_type');

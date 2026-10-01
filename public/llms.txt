@@ -1,21 +1,21 @@
 # VisitCamSur
 
-> Official tourism and booking platform for Camarines Sur, Philippines — Home of Survivor, Home of Adventure. Book tour packages, accommodations, and experiences across CamSur Watersports Complex (CWC), Pili Grove Golf Club, CamSur Pickleball Club, Villa Del Rey, and Gota Village Resort.
+> Official tourism and booking platform for CamSur, Philippines — Home of Survivor, Home of Adventure. Book tour packages, accommodations, and experiences across CamSur Watersports Complex (CWC), Pili Grove Golf Club, CamSur Pickleball Club, Villa Del Rey, and Gota Village Resort.
 
-VisitCamSur is the official destination booking site for Camarines Sur in the Bicol region of the Philippines. The site lets travelers discover and book tour packages, accommodations, watersports, golf, pickleball, island-hopping in Caramoan, and other CamSur experiences directly from partner brands.
+VisitCamSur is the official destination booking site for CamSur in the Bicol region of the Philippines. The site lets travelers discover and book tour packages, accommodations, watersports, golf, pickleball, island-hopping in Caramoan, and other CamSur experiences directly from partner brands.
 
 ## Brand Destinations
 
 - [CamSur Watersports Complex (CWC)](https://qa.book.visitcamsur.com/cwc): World-class cable park for wakeboarding and water sports — the largest cable park in the Philippines.
 - [Zeach Bar at CWC](https://qa.book.visitcamsur.com/cwc/zeach-bar): Beachfront bar and dining destination inside CWC.
 - [Pili Grove Golf Club](https://qa.book.visitcamsur.com/pili-grove): The newest 9-hole executive golf course south of Luzon.
-- [CamSur Pickleball Club](https://qa.book.visitcamsur.com/camsur-pickleball): Premier pickleball facility in Camarines Sur.
-- [Gota Village Resort](https://qa.book.visitcamsur.com/gota): Beachfront resort in Caramoan, Camarines Sur — Home of Survivor, gateway to island-hopping.
-- [Villa Del Rey](https://qa.book.visitcamsur.com/villa-del-rey): Premium villas, cabins, Dwell units, and cabanas in Camarines Sur.
+- [CamSur Pickleball Club](https://qa.book.visitcamsur.com/camsur-pickleball): Premier pickleball facility in CamSur.
+- [Gota Village Resort](https://qa.book.visitcamsur.com/gota): Beachfront resort in Caramoan, CamSur — Home of Survivor, gateway to island-hopping.
+- [Villa Del Rey](https://qa.book.visitcamsur.com/villa-del-rey): Premium villas, cabins, Dwell units, and cabanas in CamSur.
 
 ## Booking
 
-- [Tour Packages](https://qa.book.visitcamsur.com/tour-package): Curated tour adventures across Camarines Sur.
+- [Tour Packages](https://qa.book.visitcamsur.com/tour-package): Curated tour adventures across CamSur.
 - [Accommodations](https://qa.book.visitcamsur.com/accommodations): Hotels, villas, and resort accommodations.
 - [Villas](https://qa.book.visitcamsur.com/villas): Villa Del Rey villas, cabins, Dwell, and cabanas.
 - [Winter Packages](https://qa.book.visitcamsur.com/winter-packages): Seasonal getaway offers.
@@ -23,9 +23,9 @@ VisitCamSur is the official destination booking site for Camarines Sur in the Bi
 
 ## Discover
 
-- [Destinations](https://qa.book.visitcamsur.com/destinations): Top places to visit across Camarines Sur — beaches, mountains, lakes, hot springs, waterfalls, islands.
+- [Destinations](https://qa.book.visitcamsur.com/destinations): Top places to visit across CamSur — beaches, mountains, lakes, hot springs, waterfalls, islands.
 - [Experiences](https://qa.book.visitcamsur.com/experiences): Adventures, tours, and activities — wakeboarding, golf, island-hopping, hiking Mt. Isarog, and more.
-- [Articles](https://qa.book.visitcamsur.com/articles): Travel guides and stories from Camarines Sur.
+- [Articles](https://qa.book.visitcamsur.com/articles): Travel guides and stories from CamSur.
 - [Reviews](https://qa.book.visitcamsur.com/reviews): Guest reviews and ratings from previous travelers.
 
 ## How to Get Here

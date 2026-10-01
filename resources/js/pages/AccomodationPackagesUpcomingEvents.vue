@@ -213,7 +213,7 @@ function bookNow(accommodation: any) {
     <Head>
         <title>{{ $t('meta.upcomingEvents.title') }}</title>
         <meta name="description" :content="$t('meta.upcomingEvents.description')" />
-        <meta name="keywords" content="CamSur events, Camarines Sur festivals, event packages CamSur, Bicol festivals, festival packages Philippines" />
+        <meta name="keywords" content="CamSur events, CamSur festivals, event packages CamSur, Bicol festivals, festival packages Philippines" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/upcoming-events-packages" />
 
         <meta property="og:type" content="website" />
@@ -347,17 +347,17 @@ function bookNow(accommodation: any) {
                                     </svg>
                                 </span>
 
-                                <span>{{ 
+                                <span>{{
                                     new Date(item.recommended_start_date).toLocaleDateString('en-US', {
                                     month: 'short',
                                     day: '2-digit'
-                                    })  
-                                }} - 
-                                {{ 
+                                    })
+                                }} -
+                                {{
                                     new Date(item.recommended_end_date).toLocaleDateString('en-US', {
                                     month: 'short',
                                     day: '2-digit'
-                                    }) 
+                                    })
                                 }}</span>
                             </div>
                             <div v-if="item.has_shuttle_service !== 0" class="flex gap-2 text-xs text-green-700 rounded-xl bg-[#dbfce7] p-1 px-2 items-center justify-center">
@@ -384,7 +384,7 @@ function bookNow(accommodation: any) {
                                             per person
                                         </span>
                                     </div>
-                                    
+
                                     <!-- <span class="text-xs font-normal text-gray-500 md:text-sm">{{pkg.room_type}} Stay, good for {{ pkg.number_of_pax }} pax</span> -->
                                 </div>
                                 <div v-else class="flex flex-col leading-tight">
@@ -392,7 +392,7 @@ function bookNow(accommodation: any) {
                                         <span class="text-base text-skyblue font-extrabold  md:text-lg">₱ {{
                                         (item.amount_per_pax)
                                         }}</span>
-                                        
+
                                     </div>
                                     <div class="text-xs text-gray-400">
                                         <span v-if="item.number_of_pax === 1">{{ $t('accommodations.perNight') }}</span>
@@ -441,7 +441,7 @@ function bookNow(accommodation: any) {
                             per person
                         </div>
 
-                        
+
                         <div class="mx-5 mb-6">
                             <div class="flex flex-col gap-2 sm:flex-row">
                                 <button
@@ -459,7 +459,7 @@ function bookNow(accommodation: any) {
                                     {{ $t('actions.book') }}
                                 </button>
                             </div> -->
-                        </div> 
+                        </div>
                     </Card>
                 </Link>
             </div>

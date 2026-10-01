@@ -75,7 +75,7 @@ onMounted(() => {
     <div class="flex min-h-screen flex-col overflow-x-hidden" style="overflow:hidden;">
         <AppHeader :user="user" :isLoading="isLoadingUser" />
         <div class="relative max-w-full overflow-hidden h-100 md:h-screen z-10 md:-mt-22">
-            <div class="absolute z-10 inset-0 w-screen h-full object-cover">    
+            <div class="absolute z-10 inset-0 w-screen h-full object-cover">
                 <img
                     src="images/Pickleball Assets/pickleball/bg.png"
                     :alt="categoryData?.name || ''"
@@ -97,12 +97,12 @@ onMounted(() => {
                     class="mx-auto w-40 md:w-sm h-auto mt-10"
                     />
                 </div>
-                
+
             </div>
         </div>
         <!-- Intro -->
         <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
-            <div class="absolute z-10 h-full justify-center items-center flex flex-col space-y-6">    
+            <div class="absolute z-10 h-full justify-center items-center flex flex-col space-y-6">
                 <div class="text-white text-sm mx-10 md:text-2xl leading-relaxed md:mx-20 ">
                     Pickleball Club is a vibrant and inclusive association dedicated to
                     fostering community, competition, and a lifelong love for the sport of
@@ -110,7 +110,7 @@ onMounted(() => {
                     club provides a welcoming environment where members can learn, play, and
                     grow both on and off the court.
                 </div>
-                
+
             </div>
         </div>
         <!-- Label -->
@@ -120,7 +120,7 @@ onMounted(() => {
             </div>
         </div> -->
 
-        <!-- Pickleball Calendar: TO BE FOLLOWED 
+        <!-- Pickleball Calendar: TO BE FOLLOWED
         <div class="relative max-w-full overflow-hidden min-h-screen py-20 z-0">
 
              Header
@@ -138,7 +138,7 @@ onMounted(() => {
                 </div>
             </div>
 
-            Days row 
+            Days row
             <div class="flex gap-4 sm:gap-6
                         overflow-x-auto
                         px-6 sm:px-10 lg:px-2
@@ -172,13 +172,13 @@ onMounted(() => {
                 </div>
         </div>
 
-         Events grid 
+         Events grid
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
                     gap-6 sm:gap-8 lg:gap-10
                     text-center
                     text-xl sm:text-2xl lg:text-3xl
                     px-6 sm:px-10 lg:px-20
-                    mt-10 
+                    mt-10
                     text-white">
 
             <div class="flex gap-1 rounded-3xl p-4 sm:p-5 border border-orange-500 text-orange-600">
@@ -274,7 +274,7 @@ onMounted(() => {
         <!-- INTRO: Membership Packages -->
         <div class="relative h-[2500px] sm:h-[2200px] md:h-[1800px] xl:h-[1200px] z-10 text-white bg-no-repeat bg-center bg-cover"
             style="background-image: url('images/Pickleball Assets/pickleball/bg-blue.png');">
-            <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">    
+            <div class="absolute z-10 w-full h-full justify-center flex flex-col space-y-10">
                 <div class="mx-auto px-20 py-4 text-2xl md:px-20 rounded-full bg-[#1e4b85] shadow-[6px_6px_0px_#c7e150] text-white md:text-3xl font-extrabold">
                     <div class="flex gap-6 items-center">
                         <div class="">
@@ -295,7 +295,7 @@ onMounted(() => {
                                     EQUIPMENTS
                                 </div>
                                 <!-- card content -->
-                                
+
                                 <!-- Paddle -->
                                 <div class="rounded-b-2xl">
                                     <!-- card item title -->
@@ -319,7 +319,7 @@ onMounted(() => {
                                         <div class="flex flex-col sm:flex-row items-center justify-between">
                                             <div class="text-left">Non-branded</div>
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 100.00</strong> 
+                                                <strong>Php 100.00</strong>
                                                 <span class="text-xs"> /per paddle (per hour)</span>
                                             </div>
                                         </div>
@@ -336,7 +336,7 @@ onMounted(() => {
                                             <!-- card item text -->
 
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 100.00</strong> 
+                                                <strong>Php 100.00</strong>
                                                 <span class="text-xs"> /per hour</span>
                                             </div>
                                         </div>
@@ -372,7 +372,7 @@ onMounted(() => {
 
 
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 600.00</strong> 
+                                                <strong>Php 600.00</strong>
                                                 <span class="text-xs"> /per hour</span>
                                             </div>
                                         </div>
@@ -390,7 +390,7 @@ onMounted(() => {
                                             <!-- card item text -->
 
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 50.00</strong> 
+                                                <strong>Php 50.00</strong>
                                                 <span class="text-xs">(for 3 hours)</span>
                                             </div>
                                         </div>
@@ -407,7 +407,7 @@ onMounted(() => {
                                             </div>
                                             <!-- card item text -->
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 100.00</strong> 
+                                                <strong>Php 100.00</strong>
                                                 <span class="text-xs"> /per hour</span>
                                             </div>
                                         </div>
@@ -416,7 +416,7 @@ onMounted(() => {
 
                             </div>
 
-                            
+
                         </div>
 
                         <div class="flex flex-col">
@@ -428,7 +428,7 @@ onMounted(() => {
                                     <div class="text-xs">(FOR CHECKED IN GUESTS)</div>
                                 </div>
                                 <!-- card content -->
-                                
+
                                 <!-- Paddle -->
                                 <div class=" rounded-b-2xl">
                                     <!-- card item title -->
@@ -449,10 +449,10 @@ onMounted(() => {
                                                 </div>
                                             </div>
                                             <!-- card item text -->
-                                            
+
 
                                             <div class="flex items-center rounded-full bg-[#c7e150] px-4 py-2">
-                                                <strong>Php 400.00</strong> 
+                                                <strong>Php 400.00</strong>
                                                 <span class="text-xs"> /per court</span>
                                             </div>
                                         </div>
@@ -505,12 +505,12 @@ onMounted(() => {
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                 </div>
 
                             </div>
 
-                            
+
                         </div>
                     </div>
                     <div class="flex flex-col rounded-4xl gap-12">
@@ -522,7 +522,7 @@ onMounted(() => {
                                     WEEKDAYS
                                 </div>
                                 <!-- card content -->
-                                
+
                                 <!-- Paddle -->
                                 <div class=" rounded-b-2xl">
                                     <!-- card item title -->
@@ -599,12 +599,12 @@ onMounted(() => {
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                 </div>
 
                             </div>
 
-                            
+
                         </div>
 
                         <div class="flex flex-col">
@@ -615,7 +615,7 @@ onMounted(() => {
                                     WEEKENDS
                                 </div>
                                 <!-- card content -->
-                                
+
                                 <!-- Paddle -->
                                 <div class=" rounded-b-2xl">
                                     <!-- card item title -->
@@ -692,17 +692,17 @@ onMounted(() => {
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                 </div>
 
                             </div>
 
-                            
+
                         </div>
                     </div>
                 </div>
             </div>
-            
+
         </div>
 
         <!-- Watch Live Tournaments -->
@@ -758,7 +758,7 @@ onMounted(() => {
                     :autoplay="{
                     delay: 2500,
                     disableOnInteraction: false
-                    
+
                     }"
                     navigation
                     class="w-full"
@@ -843,7 +843,7 @@ onMounted(() => {
                     :autoplay="{
                     delay: 2500,
                     disableOnInteraction: false
-                    
+
                     }"
                     navigation
                     class="w-full mx-10"
@@ -861,7 +861,7 @@ onMounted(() => {
             </div>
         </div>
         <!-- <div class="relative max-w-full overflow-hidden h-100 z-0 bg-amber-600">
-            <div class="absolute flex z-10 h-full">    
+            <div class="absolute flex z-10 h-full">
                 <div class="flex flex-col gap-8 p-20 mt-10 ">
                     <div class="font-semibold text-5xl">
                         Discover Players
@@ -872,7 +872,7 @@ onMounted(() => {
                 </div>
                 <div v-for="value in 3">
                     <div  class="flex flex-row  rounded-full p-25 items-center bg-white mt-25 ml-25">
-                        
+
                     </div>
                 </div>
             </div>
@@ -1084,7 +1084,7 @@ onMounted(() => {
                                      style="filter: invert(19%) sepia(94%) saturate(1831%) hue-rotate(188deg) brightness(91%) contrast(101%);">
                             </div>
                             <div class="text-lg text-[#274e7f] font-semibold">
-                                Fuerte CamSur Sports Complex, Capitol Complex, Cadlan, Pili, Camarines Sur.
+                                Fuerte CamSur Sports Complex, Capitol Complex, Cadlan, Pili, CamSur.
                             </div>
                         </div>
                         <div class="flex gap-3 items-center">

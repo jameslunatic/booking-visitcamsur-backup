@@ -124,9 +124,9 @@ const accomodationWithCart = computed(() => {
         .filter(item => item.seasonal_tags?.some(tag => tag.slug === 'winter-package'))
         .map(item => ({
             ...item,
-            _isInCart: !!getCartItems.value.find((cartItem) => 
-                cartItem.id === String(item.id) && 
-                cartItem.type === 'accommodation' && 
+            _isInCart: !!getCartItems.value.find((cartItem) =>
+                cartItem.id === String(item.id) &&
+                cartItem.type === 'accommodation' &&
                 cartItem.seasonal_tags?.some(tag => tag.slug === 'winter-package')
             )
         }));
@@ -158,7 +158,7 @@ function addToTripCart(item: any) {
         type: 'accommodation' as const,
         seasonal_tags: item.seasonal_tags || [],
     };
-    
+
     addToCart(cartItem);
     showSuccess(t('cart.addedMessage', { title: cartItem.title }), t('cart.addedTitle'));
 }
@@ -173,7 +173,7 @@ function bookNow(accommodation: any) {
     <Head>
         <title>{{ $t('meta.winter.title') }}</title>
         <meta name="description" :content="$t('meta.winter.description')" />
-        <meta name="keywords" content="CamSur winter packages, Camarines Sur seasonal offers, holiday packages CamSur, winter getaway Philippines, CamSur deals" />
+        <meta name="keywords" content="CamSur winter packages, CamSur seasonal offers, holiday packages CamSur, winter getaway Philippines, CamSur deals" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/winter-packages" />
 
         <meta property="og:type" content="website" />
@@ -346,7 +346,7 @@ function bookNow(accommodation: any) {
                     >
                         {{ $t('actions.book') }}
                     </button>
-                </div> 
+                </div>
                         </Card>
                 </Link>
             </div>

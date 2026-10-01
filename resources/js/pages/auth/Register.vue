@@ -574,7 +574,7 @@ const getBarangays = async () => {
                                 <h3 class="mb-2 text-2xl font-bold text-gray-900">Registration Successful!</h3>
                                 <p class="mb-6 text-base text-gray-600">
                                     Welcome to Visit CamSur! Your account has been created successfully. You can now sign in to start exploring the
-                                    beautiful destinations of Camarines Sur.
+                                    beautiful destinations of CamSur.
                                 </p>
                             </div>
 
@@ -597,7 +597,7 @@ const getBarangays = async () => {
 
                     <!-- Footer -->
                     <div class="mt-6 text-center">
-                        <p class="text-xs text-white/60">© 2025 Visit CamSur. Discover the beauty of Camarines Sur.</p>
+                        <p class="text-xs text-white/60">© 2025 Visit CamSur. Discover the beauty of CamSur.</p>
                     </div>
                 </div>
             </div>
