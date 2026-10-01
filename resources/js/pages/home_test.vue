@@ -1198,15 +1198,44 @@ type ApiEvent = {
     featured_tags?: { slug: string }[];
 };
 
+const formatEventDate = (date?: string | null): string => {
+    if (!date) return '';
+
+    return new Intl.DateTimeFormat('en-PH', {
+        timeZone: 'Asia/Manila',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour12: true,
+    }).format(new Date(date));
+};
+
 const toEventCard = (event: ApiEvent): CultureCard => ({
     key: `event-${event.id}`,
-    image: imageUrl(event.images?.[0]) ?? imageUrl({ url: event.first_image_url ?? undefined }) ?? asset('kaogma.jpg'),
+    image:
+        imageUrl(event.images?.[0]) ??
+        imageUrl({ url: event.first_image_url ?? undefined }) ??
+        asset('kaogma.jpg'),
+
     alt: event.title,
-    when: [event.date_range_text, event.venue].filter(Boolean).join(' · '),
-    whenKey: event.date_range_text || event.venue ? undefined : 'homeTest.culture.upcomingEvent',
+
+    when: [
+        formatEventDate(event.end_date),
+        event.venue,
+    ].filter(Boolean).join(' · '),
+
+    whenKey: event.end_date || event.venue
+        ? undefined
+        : 'homeTest.culture.upcomingEvent',
+
     title: event.title,
-    description: truncate(stripHtml(event.short_description || event.description || '')),
+
+    description: truncate(
+        stripHtml(event.short_description || event.description || '')
+    ),
+
     url: route('upcoming-events'),
+
     linkKey: 'homeTest.culture.seeUpcomingEvents',
 });
 
