@@ -628,7 +628,7 @@ const fallbackFeatures = computed<FeatureCard[]>(() => [
     },
     {
         image: media.golf,
-        alt: 'Golfer on the fairway in Camarines Sur',
+        alt: 'Golfer on the fairway in CamSur',
         title: 'Pili Grove Golf Club',
         description: 'Play a relaxed round with Mount Isarog on the horizon.',
         url: '/pili-grove',
@@ -844,7 +844,7 @@ const fallbackActivity: PackageCard[] = [
     {
         image: asset('lake-buhi.jpg'),
         url: BOOKING_URL,
-        alt: 'Golden-hour landscape in Camarines Sur',
+        alt: 'Golden-hour landscape in CamSur',
         badge: 'Baao',
         kicker: 'Sunset escape',
         title: 'The Golden Hour Getaway',
@@ -877,7 +877,7 @@ const fallbackActivity: PackageCard[] = [
     {
         image: asset('mt-isarog.jpg'),
         url: BOOKING_URL,
-        alt: 'Panoramic trekking landscape in Camarines Sur',
+        alt: 'Panoramic trekking landscape in CamSur',
         badge: 'Pasacao',
         kicker: 'Intermediate trek',
         title: 'Hill & Thrill Escape',
@@ -1033,7 +1033,7 @@ const municipality = (location?: string | null) =>
     (location ?? '')
         .split(',')
         .map((part) => part.trim())
-        .filter((part) => part && !/^(camsur|camarines sur)$/i.test(part))
+        .filter((part) => part && !/^(camsur|CamSur)$/i.test(part))
         .pop() ?? '';
 
 type AccommodationPackage = {

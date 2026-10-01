@@ -595,56 +595,56 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences",
+            "title": "VisitCamSur — Home of Survivor, Home of Adventure | CamSur Tour Packages, Hotels & Experiences",
             "ogTitle": "VisitCamSur — Home of Survivor, Home of Adventure",
-            "description": "VisitCamSur is the official tourism and booking platform for Camarines Sur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort."
+            "description": "VisitCamSur is the official tourism and booking platform for CamSur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort."
         },
         "tourPackages": {
-            "title": "CamSur Tour Packages — Curated Adventures Across Camarines Sur | VisitCamSur",
-            "ogTitle": "CamSur Tour Packages — Curated Adventures Across Camarines Sur",
-            "description": "Browse and book curated tour packages across Camarines Sur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more."
+            "title": "CamSur Tour Packages — Curated Adventures Across CamSur | VisitCamSur",
+            "ogTitle": "CamSur Tour Packages — Curated Adventures Across CamSur",
+            "description": "Browse and book curated tour packages across CamSur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more."
         },
         "accommodations": {
             "title": "CamSur Accommodation Packages — Book Hotels, Villas & Resorts | VisitCamSur",
             "ogTitle": "CamSur Accommodation Packages — Book Hotels, Villas & Resorts",
-            "description": "Find and book the best accommodation packages in Camarines Sur — villas, cabins, resorts, and hotels."
+            "description": "Find and book the best accommodation packages in CamSur — villas, cabins, resorts, and hotels."
         },
         "winter": {
-            "title": "CamSur Winter Packages — Seasonal Getaway Offers in Camarines Sur | VisitCamSur",
+            "title": "CamSur Winter Packages — Seasonal Getaway Offers in CamSur | VisitCamSur",
             "ogTitle": "CamSur Winter Packages — Seasonal Getaway Offers",
-            "description": "Limited-time winter packages in Camarines Sur — cool-season getaways and holiday escapes."
+            "description": "Limited-time winter packages in CamSur — cool-season getaways and holiday escapes."
         },
         "upcomingEvents": {
             "title": "CamSur Upcoming Events Packages — Festivals & Event Getaways | VisitCamSur",
             "ogTitle": "CamSur Upcoming Events Packages — Festivals & Event Getaways",
-            "description": "Book accommodation packages tied to upcoming festivals and events in Camarines Sur."
+            "description": "Book accommodation packages tied to upcoming festivals and events in CamSur."
         },
         "experiences": {
-            "title": "CamSur Experiences — Adventures, Tours & Activities in Camarines Sur | VisitCamSur",
+            "title": "CamSur Experiences — Adventures, Tours & Activities in CamSur | VisitCamSur",
             "ogTitle": "CamSur Experiences — Adventures, Tours & Activities",
-            "description": "Discover unforgettable experiences in Camarines Sur — mountain biking, ATV, island hopping, waterfall trekking, wakeboarding, and more."
+            "description": "Discover unforgettable experiences in CamSur — mountain biking, ATV, island hopping, waterfall trekking, wakeboarding, and more."
         },
         "articles": {
-            "title": "CamSur Articles — Travel Guides & Stories from Camarines Sur | VisitCamSur",
+            "title": "CamSur Articles — Travel Guides & Stories from CamSur | VisitCamSur",
             "ogTitle": "CamSur Articles — Travel Guides & Stories",
-            "description": "Curated articles about Camarines Sur — travel guides, local insights, destination spotlights, and stories."
+            "description": "Curated articles about CamSur — travel guides, local insights, destination spotlights, and stories."
         },
         "destinations": {
-            "title": "CamSur Destinations — Top Places to Visit in Camarines Sur | VisitCamSur",
-            "ogTitle": "CamSur Destinations — Top Places to Visit in Camarines Sur",
-            "description": "Explore the best destinations in Camarines Sur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
+            "title": "CamSur Destinations — Top Places to Visit in CamSur | VisitCamSur",
+            "ogTitle": "CamSur Destinations — Top Places to Visit in CamSur",
+            "description": "Explore the best destinations in CamSur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
         },
         "packageDetails": {
             "title": "Tour Package — VisitCamSur",
             "titleNamed": "{name} — Book on VisitCamSur",
             "titleWithLocation": "{name} in {location} — Book on VisitCamSur",
-            "description": "Book this Camarines Sur tour package on VisitCamSur — Home of Survivor, Home of Adventure."
+            "description": "Book this CamSur tour package on VisitCamSur — Home of Survivor, Home of Adventure."
         },
         "accommodationDetails": {
             "title": "Accommodation — VisitCamSur",
             "titleNamed": "{name} — Book Your Stay on VisitCamSur",
             "titleWithLocation": "{name} in {location} — Book Your Stay on VisitCamSur",
-            "description": "Book this Camarines Sur accommodation on VisitCamSur — your CamSur getaway awaits."
+            "description": "Book this CamSur accommodation on VisitCamSur — your CamSur getaway awaits."
         },
         "booking": {
             "title": "Package Selection - Visit CamSur"
@@ -657,19 +657,19 @@
         "eyebrow": "Promotion Package",
         "titleLine1": "Limited offers.",
         "titleLine2": "Lasting memories.",
-        "body": "Make the most of your trip with seasonal deals on stays, tours and adventures across Camarines Sur. From CWC's winter packages to exclusive bundles, these promotions won't last long, so book while slots are open.",
+        "body": "Make the most of your trip with seasonal deals on stays, tours and adventures across CamSur. From CWC's winter packages to exclusive bundles, these promotions won't last long, so book while slots are open.",
         "cwcAlt": "CWC Tropicable Winter Packages 2026–2027",
         "adAlt": "CamSur Sports Getaway package"
     },
     "homeTest": {
         "meta": {
             "title": "Visit CamSur — Adventure Begins Here",
-            "description": "Discover Camarines Sur—from Caramoan and CWC to Mount Isarog, Lake Buhi, local festivals, resorts, and travel essentials."
+            "description": "Discover CamSur—from Caramoan and CWC to Mount Isarog, Lake Buhi, local festivals, resorts, and travel essentials."
         },
         "hero": {
             "skip": "Skip to content",
-            "posterAlt": "Adventure in Camarines Sur",
-            "eyebrow": "Camarines Sur, Philippines",
+            "posterAlt": "Adventure in CamSur",
+            "eyebrow": "CamSur, Philippines",
             "titleLine1": "Adventure",
             "titleLine2": "begins here.",
             "lead": "From Caramoan’s turquoise coves to world-class wakeboarding, mountain trails and living Bicolano traditions—find your own rhythm in CamSur.",
@@ -758,12 +758,12 @@
             "button": "Explore official bookings"
         },
         "footer": {
-            "tagline": "Beaches, mountains, lakes, festivals and world-class adventure in Camarines Sur, at the heart of the Bicol Region.",
+            "tagline": "Beaches, mountains, lakes, festivals and world-class adventure in CamSur, at the heart of the Bicol Region.",
             "explore": "Explore",
             "visitorInfo": "Visitor information",
             "officialSite": "Official Visit CamSur site",
             "bookings": "Bookings",
-            "concept": "Tourism concept site for Camarines Sur.",
+            "concept": "Tourism concept site for CamSur.",
             "responsible": "Travel responsibly · Respect local communities and natural places."
         },
         "packages": {

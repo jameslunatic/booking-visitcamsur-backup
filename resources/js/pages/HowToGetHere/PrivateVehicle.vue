@@ -147,7 +147,7 @@ const fetchUser = async () => {
                                 <span class="text-lg font-semibold">Andaya Highway</span>
                                 <span class="text-sm"
                                     >From Quezon, take the Rolando Andaya Highway (formerly Quirino Highway). This is a faster route connecting Quezon
-                                    directly to Camarines Sur.</span
+                                    directly to CamSur.</span
                                 >
                             </div>
                         </div>
@@ -164,7 +164,7 @@ const fetchUser = async () => {
                                 </svg>
                             </div>
                             <div class="flex flex-1 flex-col gap-2">
-                                <span class="text-lg font-semibold">Camarines Sur</span>
+                                <span class="text-lg font-semibold">CamSur</span>
                                 <span class="text-sm"
                                     >Welcome to CamSur! Follow the local highway to reach Naga City, Pili (Capitol), or your specific resort
                                     destination.</span

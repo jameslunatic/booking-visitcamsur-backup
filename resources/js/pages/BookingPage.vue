@@ -412,7 +412,7 @@
                                             >
                                                 {{ guestCountError }}
                                             </div>
-                                        </div>  
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- Availability Status -->
@@ -761,7 +761,7 @@
                     </div>
                 </div>
 
-                
+
 
                 <!-- Shuttle Selectors Row -->
                 <div v-if="shuttleService" class="container mx-auto mb-4 max-w-6xl px-4">
@@ -880,7 +880,7 @@
                                 <div class="flex justify-between" v-if="!isAccommodation">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.location') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.location || 'Bula, Camarines Sur' }}
+                                        {{ packageData?.location || 'Bula, CamSur' }}
                                     </span>
                                 </div>
                                 <div class="flex justify-between">
@@ -1233,7 +1233,7 @@ onMounted(async () => {
         packageData.value = {
             title: 'Nalalata Falls Day Tour Package',
             category: 'Falls',
-            location: 'Bula, Camarines Sur',
+            location: 'Bula, CamSur',
             images: [{ url: '/images/banners/CWC 1.png' }],
             pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
         };
@@ -1530,7 +1530,7 @@ const basePrice = computed(() => {
     if (isAccommodation) {
         const perPax = isWinterPackage.value ? Number(packageData.value?.amount_per_pax_usd || 0) : Number(packageData.value?.amount_per_pax || 0);
         const pkgTotal = isWinterPackage.value ? Number(packageData.value?.total_amount_usd || 0) : Number(packageData.value?.total_amount || 0);
-        
+
 
         if (perPax > 0) return pkgTotal;
         return pkgTotal > 0 ? pkgTotal  : 0;
@@ -2125,7 +2125,7 @@ async function proceedToPayment() {
         email: '',
         mobile_no: '',
     };
-contactErrors 
+contactErrors
     const contact = bookingForm.value.contactPerson;
     let hasError = false;
     let firstErrorField = '';
