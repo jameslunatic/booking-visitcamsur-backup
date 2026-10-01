@@ -8,35 +8,35 @@ import axios from 'axios';
 const faqs = [
     {
         question: 'What is VisitCamSur?',
-        answer: 'VisitCamSur is the official tourism and booking platform for Camarines Sur, Philippines. It offers curated tour packages, accommodation bookings, event listings, and discovery content across the province under the tagline "Home of Survivor, Home of Adventure."',
+        answer: 'VisitCamSur is the official tourism and booking platform for CamSur, Philippines. It offers curated tour packages, accommodation bookings, event listings, and discovery content across the province under the tagline "Home of Survivor, Home of Adventure."',
     },
     {
-        question: 'What is Camarines Sur famous for?',
-        answer: 'Camarines Sur is known as the "Home of Survivor, Home of Adventure." It is famous for the Caramoan group of islands (a filming location for the international Survivor TV series), CamSur Watersports Complex (CWC) — the largest cable park in the country — Mt. Isarog, pristine beaches, waterfalls, and the Bicolano cuisine.',
+        question: 'What is CamSur famous for?',
+        answer: 'CamSur is known as the "Home of Survivor, Home of Adventure." It is famous for the Caramoan group of islands (a filming location for the international Survivor TV series), CamSur Watersports Complex (CWC) — the largest cable park in the country — Mt. Isarog, pristine beaches, waterfalls, and the Bicolano cuisine.',
     },
     {
-        question: 'What activities can I do in Camarines Sur?',
-        answer: 'Popular activities in Camarines Sur include wakeboarding and wakeskating at CWC, golf at Pili Grove Golf Club, pickleball at CamSur Pickleball Club, island hopping in Caramoan, mountain biking, ATV adventures, waterfall trekking, and Mt. Isarog hiking.',
+        question: 'What activities can I do in CamSur?',
+        answer: 'Popular activities in CamSur include wakeboarding and wakeskating at CWC, golf at Pili Grove Golf Club, pickleball at CamSur Pickleball Club, island hopping in Caramoan, mountain biking, ATV adventures, waterfall trekking, and Mt. Isarog hiking.',
     },
     {
-        question: 'What are the main destinations in Camarines Sur?',
+        question: 'What are the main destinations in CamSur?',
         answer: 'The main destinations covered by VisitCamSur include Caramoan, Tigaon, Libmanan, Pasacao, Siruma, and Lagonoy. Each offers unique experiences — from island hopping and beaches to mountains, hot springs, lakes, and waterfalls.',
     },
     {
         question: 'What is CamSur Watersports Complex (CWC)?',
-        answer: 'CamSur Watersports Complex (CWC) is the largest cable park in the Philippines, sprawling over 6 hectares. It is a world-class wakeboarding and wakeskating facility located in Camarines Sur, favored by international athletes and home to the Zeach Bar.',
+        answer: 'CamSur Watersports Complex (CWC) is the largest cable park in the Philippines, sprawling over 6 hectares. It is a world-class wakeboarding and wakeskating facility located in CamSur, favored by international athletes and home to the Zeach Bar.',
     },
     {
         question: 'Where is Pili Grove Golf Club located?',
-        answer: 'Pili Grove Golf Club is the newest 9-hole executive golf course south of Luzon, located in Camarines Sur overlooking Mt. Isarog. It offers premium facilities and easy gear rentals, making it suitable for both beginners and seasoned golfers.',
+        answer: 'Pili Grove Golf Club is the newest 9-hole executive golf course south of Luzon, located in CamSur overlooking Mt. Isarog. It offers premium facilities and easy gear rentals, making it suitable for both beginners and seasoned golfers.',
     },
     {
         question: 'Where is Gota Village Resort?',
-        answer: 'Gota Village Resort is located in Caramoan, Camarines Sur. It is a beachfront resort with cabana accommodations, known as the filming home of the international Survivor TV series. Island hopping tours are available directly from the resort.',
+        answer: 'Gota Village Resort is located in Caramoan, CamSur. It is a beachfront resort with cabana accommodations, known as the filming home of the international Survivor TV series. Island hopping tours are available directly from the resort.',
     },
     {
         question: 'What accommodations does Villa Del Rey offer?',
-        answer: 'Villa Del Rey in Camarines Sur offers four main accommodation types: Villas (premium spacious units), Cabins (cozy retreats), Dwell rooms (modern compact stays), and Cabanas (beach-style suites). All are bookable through VisitCamSur.',
+        answer: 'Villa Del Rey in CamSur offers four main accommodation types: Villas (premium spacious units), Cabins (cozy retreats), Dwell rooms (modern compact stays), and Cabanas (beach-style suites). All are bookable through VisitCamSur.',
     },
 ];
 
@@ -94,15 +94,15 @@ const fetchUser = async () => {
         ></div>
 
         <Head>
-            <title>Help Center & FAQ — VisitCamSur | Camarines Sur Tourism Questions Answered</title>
-            <meta name="description" content="Frequently asked questions about VisitCamSur and Camarines Sur tourism — CWC, Pili Grove, Gota, Villa Del Rey, Caramoan island hopping, and more. Get the answers you need before you book." />
-            <meta name="keywords" content="VisitCamSur FAQ, Camarines Sur FAQ, CamSur help, CWC FAQ, Pili Grove FAQ, Caramoan questions, CamSur tourism information" />
+            <title>Help Center & FAQ — VisitCamSur | CamSur Tourism Questions Answered</title>
+            <meta name="description" content="Frequently asked questions about VisitCamSur and CamSur tourism — CWC, Pili Grove, Gota, Villa Del Rey, Caramoan island hopping, and more. Get the answers you need before you book." />
+            <meta name="keywords" content="VisitCamSur FAQ, CamSur FAQ, CamSur help, CWC FAQ, Pili Grove FAQ, Caramoan questions, CamSur tourism information" />
             <link rel="canonical" href="https://qa.book.visitcamsur.com/help-center" />
 
             <meta property="og:type" content="website" />
             <meta property="og:url" content="https://qa.book.visitcamsur.com/help-center" />
             <meta property="og:title" content="Help Center & FAQ — VisitCamSur" />
-            <meta property="og:description" content="Frequently asked questions about VisitCamSur and Camarines Sur tourism." />
+            <meta property="og:description" content="Frequently asked questions about VisitCamSur and CamSur tourism." />
             <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
             <component :is="'script'" type="application/ld+json" v-html="faqStructuredData"></component>
@@ -112,7 +112,7 @@ const fetchUser = async () => {
 
         <section class="container font-sans mx-auto mt-4 md:mt-6">
         <div class="flex min-h-screen flex-col py-8  relative z-10 ">
-            
+
             <div class="relative flex h-100 items-center overflow-hidden rounded-xl bg-gray-200 md:rounded-2xl">
                 <img
                     src="../../img/new-cover.jpg"
@@ -149,7 +149,7 @@ const fetchUser = async () => {
                 <h1 class="text-3xl font-bold mb-8 text-gray-900">Adventure in Every Tap</h1>
                 <section class="mb-8 text-xl">
                     <p class="text-gray-700 mb-4">
-                        Ready to experience Camarines Sur like never before? The Visit CamSur App is your ultimate travel buddy — brought to life by a fun, passionate team of foodies, shopaholics, thrill-seekers, travel junkies, and aviation geeks who love CamSur as much as you will!
+                        Ready to experience CamSur like never before? The Visit CamSur App is your ultimate travel buddy — brought to life by a fun, passionate team of foodies, shopaholics, thrill-seekers, travel junkies, and aviation geeks who love CamSur as much as you will!
                     </p>
                     <p class="text-gray-700 mb-4">
                         We're always on the move, uncovering the best eats, coolest shops, epic adventures, and hidden gems — just for you. Whether you're here for the food, the thrill, the views, or the vibe, this app is packed with everything you need to make every visit unforgettable.
@@ -256,5 +256,5 @@ const fetchUser = async () => {
         </section>
         <AppFooter />
     </div>
-    
+
 </template>

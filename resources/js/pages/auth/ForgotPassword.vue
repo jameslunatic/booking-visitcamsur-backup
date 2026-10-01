@@ -385,7 +385,7 @@ onMounted(() => {
 
                     <!-- Footer -->
                     <div class="text-center mt-6">
-                        <p class="text-white/60 text-xs">© 2025 Visit CamSur. Discover the beauty of Camarines Sur.</p>
+                        <p class="text-white/60 text-xs">© 2025 Visit CamSur. Discover the beauty of CamSur.</p>
                     </div>
                 </div>
             </div>

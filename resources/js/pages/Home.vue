@@ -7,23 +7,23 @@
         />
         <meta
             name="keywords"
-            content="VisitCamSur, Camarines Sur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
+            content="VisitCamSur, CamSur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
         />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/" />
+        <link rel="canonical" href="{API_BASE}/" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/" />
+        <meta property="og:url" content="{API_BASE}/" />
         <meta property="og:title" :content="$t('meta.home.ogTitle')" />
         <meta
             property="og:description"
             :content="$t('meta.home.description')"
         />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="{API_BASE}/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="$t('meta.home.ogTitle')" />
         <meta name="twitter:description" :content="$t('meta.home.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="{API_BASE}/images/logo_blue.png" />
 
         <component
             :is="'script'"
@@ -33,16 +33,16 @@
                     '@context': 'https://schema.org',
                     '@type': 'WebSite',
                     name: 'VisitCamSur',
-                    alternateName: 'Visit Camarines Sur',
-                    url: 'https://qa.book.visitcamsur.com/',
-                    description: 'Official tourism and booking platform for Camarines Sur — Home of Survivor, Home of Adventure.',
+                    alternateName: 'Visit CamSur',
+                    url: '{API_BASE}/',
+                    description: 'Official tourism and booking platform for CamSur — Home of Survivor, Home of Adventure.',
                     inLanguage: 'en-PH',
                     publisher: {
                         '@type': 'Organization',
                         name: 'VisitCamSur',
                         logo: {
                             '@type': 'ImageObject',
-                            url: 'https://qa.book.visitcamsur.com/images/logo_blue.png',
+                            url: '{API_BASE}/images/logo_blue.png',
                         },
                     },
                 })
@@ -74,6 +74,8 @@
                             }"
                             :speed="700"
                             :navigation="upcomingWithCart.length > 1"
+                            :prevent-clicks="false"
+                            :prevent-clicks-propagation="false"
                             class="w-full"
                         >
                             <SwiperSlide
@@ -81,9 +83,9 @@
                                 :key="`intro-event-${item.id || index}`"
                             >
                                 <Link
-                                    :href="route('upcoming-events')"
+                                    :href="eventPageHref(item)"
                                     class="group block"
-                                    @click="introBanner = false"
+                                    @click.prevent="router.visit(eventPageHref(item))"
                                 >
                                     <article
                                         class="relative min-h-[520px] overflow-hidden bg-gray-900 sm:min-h-[580px] md:min-h-[620px]"
@@ -174,7 +176,7 @@
                                                         {{
                                                             item.venue ||
                                                             item.address ||
-                                                            'Camarines Sur'
+                                                            'CamSur'
                                                         }}
                                                     </span>
                                                 </div>
@@ -402,7 +404,7 @@
                         <p
                             class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-teal-700"
                         >
-                            Discover Cam Sur
+                            Discover CamSur
                         </p>
 
                         <h2
@@ -413,7 +415,7 @@
 
                         <p class="mt-2 max-w-xl text-gray-600">
                             Discover festivals, sports, celebrations, and experiences
-                            happening across Camarines Sur.
+                            happening across CamSur.
                         </p>
                     </div>
 
@@ -434,7 +436,7 @@
                     class="flex flex-1"
                 >
                     <Link
-                        :href="route('upcoming-events')"
+                        :href="eventPageHref(upcomingWithCart[0])"
                         class="group block w-full"
                     >
                         <article
@@ -524,7 +526,7 @@
                                     {{
                                         upcomingWithCart[0].venue ||
                                         upcomingWithCart[0].address ||
-                                        'Camarines Sur'
+                                        'CamSur'
                                     }}
                                 </div>
 
@@ -573,7 +575,7 @@
                             class="h-auto"
                         >
                             <Link
-                                :href="route('upcoming-events')"
+                                :href="eventPageHref(item)"
                                 class="group block h-full"
                             >
                                 <article
@@ -647,7 +649,7 @@
                                                 {{
                                                     item.venue ||
                                                     item.address ||
-                                                    'Camarines Sur'
+                                                    'CamSur'
                                                 }}
                                             </span>
                                         </div>
@@ -706,7 +708,7 @@
                 </div>
             </div>
         </section>
-        
+
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-12 md:py-14">
     <!-- Section Header -->
@@ -2562,7 +2564,7 @@ const demoPackages = [
     {
         id: 1,
         title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, Camarines Sur',
+        location: 'Bula, CamSur',
         description: 'Cool off, unwind, and enjoy nature at its best.',
         rating: 4.9,
         booked: 100,
@@ -2572,7 +2574,7 @@ const demoPackages = [
     {
         id: 2,
         title: 'Caramoan Island Hopping',
-        location: 'Caramoan, Camarines Sur',
+        location: 'Caramoan, CamSur',
         description: 'Explore the stunning islands and beaches of Caramoan.',
         rating: 4.8,
         booked: 85,
@@ -2582,7 +2584,7 @@ const demoPackages = [
     {
         id: 3,
         title: 'Mt. Isarog Adventure',
-        location: 'Naga City, Camarines Sur',
+        location: 'Naga City, CamSur',
         description: 'Hike and discover the beauty of Mt. Isarog National Park.',
         rating: 4.7,
         booked: 60,
@@ -2592,7 +2594,7 @@ const demoPackages = [
     {
         id: 4,
         title: 'CWC Wakeboarding Experience',
-        location: 'Pili, Camarines Sur',
+        location: 'Pili, CamSur',
         description: 'Try wakeboarding at the world-class CWC park.',
         rating: 4.9,
         booked: 150,
@@ -2602,7 +2604,7 @@ const demoPackages = [
     {
         id: 5,
         title: 'Malabsay Falls Tour',
-        location: 'Naga City, Camarines Sur',
+        location: 'Naga City, CamSur',
         description: 'Refresh yourself at the scenic Malabsay Falls.',
         rating: 4.6,
         booked: 70,
@@ -2612,7 +2614,7 @@ const demoPackages = [
     {
         id: 6,
         title: 'Lake Buhi Eco Tour',
-        location: 'Buhi, Camarines Sur',
+        location: 'Buhi, CamSur',
         description: 'Enjoy a relaxing boat tour and see the sinarapan fish.',
         rating: 4.5,
         booked: 55,
@@ -2622,7 +2624,7 @@ const demoPackages = [
     {
         id: 7,
         title: 'Mt. Iriga Trekking',
-        location: 'Iriga City, Camarines Sur',
+        location: 'Iriga City, CamSur',
         description: 'Trek to the summit of Mt. Iriga for breathtaking views.',
         rating: 4.7,
         booked: 40,
@@ -2632,7 +2634,7 @@ const demoPackages = [
     {
         id: 8,
         title: 'Sabang Beach Surfing',
-        location: 'Calabanga, Camarines Sur',
+        location: 'Calabanga, CamSur',
         description: 'Catch the waves at Sabang Beach, a local surf spot.',
         rating: 4.8,
         booked: 90,
@@ -3311,7 +3313,9 @@ async function fetchUpcomingEvents() {
         const response = await axios.get(`${API_BASE}/events`, {
             headers: {
                 Accept: 'application/json',
+                'Cache-Control': 'no-cache',
             },
+            params: { _: Date.now() },
         });
 
         const data = Array.isArray(response.data?.data?.data)
@@ -3343,6 +3347,12 @@ async function fetchUpcomingEvents() {
         console.error('Error fetching upcoming events:', error);
         upcomingEvents.value = [];
     }
+}
+
+function eventPageHref(item: any) {
+    const key = item?.slug || item?.id;
+    if (!key) return route('upcoming-events');
+    return `${route('upcoming-events')}?event=${encodeURIComponent(String(key))}`;
 }
 
 function getEventEndDate(dateRange: string | null | undefined) {

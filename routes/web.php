@@ -108,6 +108,10 @@ Route::prefix('{locale}')->where(['locale' => implode('|', SetLocale::SUPPORTED)
         return Inertia::render('AccomodationPackagesUpcomingEvents');
     })->name('upcoming-events');
 
+    Route::get('/events/{id}', function (string $id) {
+        return Inertia::render('EventDetails', ['id' => $id]);
+    })->name('events.show');
+
     Route::get('/accommodations/{id}', [DetailPageController::class, 'accommodation'])->name('accommodations.show');
 
     Route::get('/destinations/{id}', function ($id) {

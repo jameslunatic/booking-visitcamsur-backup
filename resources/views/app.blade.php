@@ -9,8 +9,8 @@
          when SSR is not running. When the Inertia SSR server is up, each page's
          <Head> adds its own page-specific tags via @inertiaHead (rendered later
          in <head>, so the per-page <title> wins). --}}
-    <title>VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences</title>
-    <meta name="description" content="Plan your Camarines Sur adventure with VisitCamSur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, CamSur Pickleball, Villa Del Rey, and Gota Village Resort.">
+    <title>VisitCamSur — Home of Survivor, Home of Adventure | CamSur Tour Packages, Hotels & Experiences</title>
+    <meta name="description" content="Plan your CamSur adventure with VisitCamSur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, CamSur Pickleball, Villa Del Rey, and Gota Village Resort.">
     <meta name="author" content="VisitCamSur">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
@@ -38,11 +38,11 @@
     <link rel="alternate" hreflang="x-default" href="{{ url('en' . ($unprefixedPath !== '' ? '/' . $unprefixedPath : '')) }}">
     @endif
     <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
-    <meta property="og:description" content="The official tourism and booking platform for Camarines Sur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota.">
+    <meta property="og:description" content="The official tourism and booking platform for CamSur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota.">
     <meta property="og:image" content="{{ asset('images/logo_blue.png') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
-    <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across Camarines Sur.">
+    <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across CamSur.">
     <meta name="twitter:image" content="{{ asset('images/logo_blue.png') }}">
 
     {{-- Theme color for mobile browsers --}}
@@ -117,13 +117,13 @@
         "@@context": "https://schema.org",
         "@@type": "Organization",
         "name": "VisitCamSur",
-        "alternateName": "Visit Camarines Sur",
+        "alternateName": "Visit CamSur",
         "url": "{{ url('/') }}",
         "logo": "{{ asset('images/logo_blue.png') }}",
-        "description": "Official tourism and booking platform for Camarines Sur, Philippines — Home of Survivor, Home of Adventure.",
+        "description": "Official tourism and booking platform for CamSur, Philippines — Home of Survivor, Home of Adventure.",
         "address": {
             "@@type": "PostalAddress",
-            "addressRegion": "Camarines Sur",
+            "addressRegion": "CamSur",
             "addressCountry": "PH"
         },
         "sameAs": [
@@ -151,6 +151,7 @@
     </script>
 
     @routes
+    <script>window.Ziggy = Ziggy;</script>
     @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
     @inertiaHead
 </head>

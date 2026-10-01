@@ -47,13 +47,13 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head title="How to Get Here?" />
+        <Head :title="$t('howToGetHere.busTitle')" />
 
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
         <section class="container font-sans mx-auto mt-4 md:mt-6">
         <div class="flex min-h-screen flex-col mx-10 py-8 relative z-10 ">
-            <h1 class="text-3xl font-bold text-gray-800 mb-10">Travel by Provincial Bus</h1>
+            <h1 class="text-3xl font-bold text-gray-800 mb-10">{{ $t('howToGetHere.busTitle') }}</h1>
             <div class="flex flex-col md:flex-row items-center gap-4">
                 <!-- <p class="text-gray-600">Discover the best ways to reach our destination, whether by air, bus, or private vehicle. Plan your trip with ease and enjoy a seamless travel experience.</p> -->
                 <div class="w-full md:w-1/2  flex flex-col bg-white rounded-3xl shadow-lg p-6">
@@ -63,8 +63,8 @@ const fetchUser = async () => {
                         <path d="M11 8V13H16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <div>Average Travel Time</div>
-                    <div class="font-semibold md:text-3xl">8 to 10 Hours</div>
+                    <div>{{ $t('howToGetHere.averageTravelTime') }}</div>
+                    <div class="font-semibold md:text-3xl">{{ $t('howToGetHere.busTravelTime') }}</div>
                 </div>
                 <div class="w-full md:w-1/2 flex flex-col bg-white rounded-3xl shadow-lg p-6">
                     <div class="p-4 rounded-full bg-skyblue w-fit mb-3"> 
@@ -72,11 +72,11 @@ const fetchUser = async () => {
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M64.0086 30.0001H63.9976L64.0086 30.0201C64.0086 30.0201 64.2896 40.0001 55.0086 40.0001H11.0086C11.0086 40.0001 6.00864 40.2501 6.00864 44.0001V56.0001C6.00864 56.0101 6.00864 56.0101 6.00864 56.0201C6.00864 59.7601 11.0086 60.0101 11.0086 60.0101H18.0086V60.0001H43.3206C43.9205 57.5507 45.3818 55.399 47.4375 53.9383C49.4932 52.4777 52.006 51.8055 54.5164 52.045C57.0268 52.2845 59.3671 53.4196 61.1096 55.2425C62.8521 57.0655 63.8802 59.4546 64.0062 61.9732C64.1321 64.4919 63.3474 66.9719 61.7954 68.9596C60.2435 70.9473 58.028 72.31 55.554 72.7987C53.08 73.2874 50.5128 72.8693 48.3217 71.6209C46.1305 70.3726 44.4618 68.3775 43.6206 66.0001H9.00864C-0.272358 66.0001 0.00864182 56.0201 0.00864182 56.0201L0.0196434 56.0001H0.00864182V44.0001C0.00864182 44.0001 -0.272358 34.0001 9.00864 34.0001H53.0086V34.0101C53.0086 34.0101 58.0086 33.7601 58.0086 30.0201C58.0086 30.0101 58.0086 30.0101 58.0086 30.0001V18.0001C58.0086 14.2501 53.0086 14.0001 53.0086 14.0001H20.3986C19.5575 16.3775 17.8888 18.3726 15.6976 19.6209C13.5065 20.8693 10.9392 21.2874 8.46525 20.7987C5.99126 20.31 3.77579 18.9473 2.22385 16.9596C0.671908 14.9719 -0.112823 12.4919 0.0131088 9.97324C0.139041 7.4546 1.16722 5.0655 2.9097 3.24253C4.65217 1.41956 6.99253 0.284492 9.50292 0.0450216C12.0133 -0.194449 14.526 0.477678 16.5817 1.93833C18.6374 3.39899 20.0988 5.55069 20.6986 8.0001H55.0086C64.2896 8.0001 64.0086 18.0001 64.0086 18.0001V30.0001Z" fill="white"/>
                         </svg>
                     </div>
-                    <div>Distance from Manila</div>
-                    <div class="font-semibold md:text-3xl">~400 Kilometers</div>
+                    <div>{{ $t('howToGetHere.distanceFromManila') }}</div>
+                    <div class="font-semibold md:text-3xl">{{ $t('howToGetHere.distanceValue') }}</div>
                 </div>
             </div>
-            <div class="text-2xl items-start font-bold mt-10">Popular Bus Operators</div>
+            <div class="text-2xl items-start font-bold mt-10">{{ $t('howToGetHere.popularBusOperators') }}</div>
             <div class="flex flex-col md:flex-row gap-4 my-4">
                 <div class="flex md:w-1/3 bg-skyblue shadow-lg p-4 rounded-xl gap-4 items-center">
                     <div class="rounded-full bg-white p-4">
@@ -88,11 +88,11 @@ const fetchUser = async () => {
                     <div class="flex justify-between w-full">
                         <div class="flex flex-col gap-1">
                             <div class="text-2xl text-white font-bold">Bicol Isarog</div>
-                            <div class="text-md text-gray-200">Manila to Naga City</div>
+                            <div class="text-md text-gray-200">{{ $t('howToGetHere.routeManilaNaga') }}</div>
                             <div class="flex flex-wrap md:flex-row gap-2 text-xs md:text-sm text-slate-600">
-                                <div class="px-3 py-1 bg-blue-50 rounded-full">Sleeper Bed</div>
+                                <div class="px-3 py-1 bg-blue-50 rounded-full">{{ $t('howToGetHere.sleeperBed') }}</div>
                                 <div class="px-3 py-1 bg-blue-50 rounded-full">Lazyboy</div>
-                                <div class="px-3 py-1 bg-blue-50 rounded-full">CR inside</div>
+                                <div class="px-3 py-1 bg-blue-50 rounded-full">{{ $t('howToGetHere.restroomOnboard') }}</div>
                             </div>
                         </div>
                         <div class="flex items-center">
@@ -113,7 +113,7 @@ const fetchUser = async () => {
                     <div class="flex justify-between w-full">
                         <div class="flex flex-col gap-1">
                             <div class="text-2xl text-white font-bold">Peñafrancia Tours</div>
-                            <div class="text-sm text-gray-200">Cubao to Naga City</div>
+                            <div class="text-sm text-gray-200">{{ $t('howToGetHere.routeCubaoNaga') }}</div>
                             <div class="flex flex-wrap md:flex-row gap-2 text-xs md:text-sm text-slate-600">
                                 <div class="px-3 py-1 bg-blue-50 rounded-full">Elite</div>
                                 <div class="px-3 py-1 bg-blue-50 rounded-full">Skybus</div>
@@ -138,9 +138,9 @@ const fetchUser = async () => {
                     <div class="flex justify-between w-full">
                         <div class="flex flex-col gap-1">
                             <div class="text-2xl text-white font-bold">DLTB Co.</div>
-                            <div class="text-sm text-gray-200">Pasay/PITX to Naga</div>
+                            <div class="text-sm text-gray-200">{{ $t('howToGetHere.routePasayNaga') }}</div>
                             <div class="flex gap-2 text-xs md:text-sm text-slate-600">
-                                <div class="px-3 py-1 bg-blue-50 rounded-full">Standard Aircon</div>
+                                <div class="px-3 py-1 bg-blue-50 rounded-full">{{ $t('howToGetHere.standardAircon') }}</div>
                                 <div class="px-3 py-1 bg-blue-50 rounded-full">Greyhound</div>
                                 <!-- <div class="px-3 py-1 bg-blue-50 rounded-full">CR inside</div> -->
                             </div>
@@ -154,19 +154,19 @@ const fetchUser = async () => {
                     </div>
                 </div>
             </div>
-            <div class="text-2xl items-start font-bold my-4">Main Departure Terminals</div>
+            <div class="text-2xl items-start font-bold my-4">{{ $t('howToGetHere.mainDepartureTerminals') }}</div>
             <div class="flex flex-col md:flex-row items-center gap-4">
                 <div class="flex flex-col md:w-1/3 bg-white shadow-lg p-4 rounded-xl gap-4">
-                    <div class="font-semibold text-lg">Araneta Center Cubao</div>
-                    <div>Major hub for Bicol-bound buses. Central location in Quezon City.</div>
+                    <div class="font-semibold text-lg">{{ $t('howToGetHere.cubaoTerminal') }}</div>
+                    <div>{{ $t('howToGetHere.cubaoDescription') }}</div>
                 </div>
                 <div class="flex flex-col md:w-1/3 bg-white shadow-lg p-4 rounded-xl gap-4">
-                    <div class="font-semibold text-lg">PITX(Parañaque)</div>
-                    <div>Modern integrated terminal. Great for travelers from South Metro Manila.</div>
+                    <div class="font-semibold text-lg">{{ $t('howToGetHere.pitxTerminal') }}</div>
+                    <div>{{ $t('howToGetHere.pitxDescription') }}</div>
                 </div>
                 <div class="flex flex-col md:w-1/3 bg-white shadow-lg p-4 rounded-xl gap-4">
-                    <div class="font-semibold text-lg">Araneta Center Cubao</div>
-                    <div>Multiple private terminals along EDSA-Taft area.</div>
+                    <div class="font-semibold text-lg">{{ $t('howToGetHere.otherTerminal') }}</div>
+                    <div>{{ $t('howToGetHere.otherTerminalDescription') }}</div>
                 </div>
             </div>
 

@@ -342,7 +342,7 @@ function viewPackage(accommodation: any) {
         />
         <meta
             name="keywords"
-            content="CamSur accommodations, Camarines Sur hotels, Villa Del Rey, Gota Village Resort, CamSur villas, Caramoan resorts, Camarines Sur stays"
+            content="CamSur accommodations, CamSur hotels, Villa Del Rey, Gota Village Resort, CamSur villas, Caramoan resorts, CamSur stays"
         />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/accommodations" />
 
@@ -399,11 +399,11 @@ function viewPackage(accommodation: any) {
                                                     <img :src="item.featured_image.url" alt="" />
                                                     <div class="absolute bottom-0 z-10 w-full bg-gray-900/50 pt-5 pb-10 text-white">
                                                         <div class="flex flex-col gap-2 px-6">
-                                                            
+
                                                             <h2 class="text-2xl font-bold md:text-3xl">{{ item.slug || item.name }}</h2>
                                                             <p class="line-clamp-2 text-xs md:text-sm">{{ item.description || item.summary || '' }}</p>
                                                         </div>
-                                                        
+
                                                     </div>
                                                 </div>
                                             </Link>
@@ -462,7 +462,7 @@ function viewPackage(accommodation: any) {
                     </div>
                 </div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                
+
                 <!-- Accommodation Packages displayed -->
                 <!-- <Link
                     v-for="item in filterPackages"
@@ -470,7 +470,7 @@ function viewPackage(accommodation: any) {
                     :href="route('accommodations.show', item.id)"
                     class="w-full flex-shrink-0"
                 > -->
-                
+
                  <!-- Package_Group displayed -->
                 <Link
                     v-for="item in groupedPackages"

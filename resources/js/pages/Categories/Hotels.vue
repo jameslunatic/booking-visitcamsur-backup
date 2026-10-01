@@ -65,7 +65,7 @@ const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 
 // Computed properties
 const sortedHotels = computed(() => {
     const sorted = [...hotels.value];
-    
+
     switch (sortBy.value) {
         case 'price-asc':
             return sorted.sort((a, b) => (a.price_per_night || 0) - (b.price_per_night || 0));
@@ -112,7 +112,7 @@ const fetchHotels = async (page = 1) => {
                 per_page: 12,
             },
         });
-        
+
         hotels.value = response.data.data || [];
         currentPage.value = response.data.current_page || 1;
         lastPage.value = response.data.last_page || 1;
@@ -184,7 +184,7 @@ onMounted(() => {
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-sm font-medium text-gray-700">Sort by:</span>
-                <select 
+                <select
                     v-model="sortBy"
                     class="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 >
@@ -204,8 +204,8 @@ onMounted(() => {
         <!-- Error State -->
         <div v-else-if="hotelsError" class="rounded-lg bg-red-50 p-6 text-center">
             <p class="text-red-600">{{ hotelsError }}</p>
-            <button 
-                @click="fetchHotels()" 
+            <button
+                @click="fetchHotels()"
                 class="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
             >
                 Retry
@@ -214,15 +214,15 @@ onMounted(() => {
 
         <!-- Hotels Grid -->
         <div v-else class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <div 
-                v-for="hotel in sortedHotels" 
+            <div
+                v-for="hotel in sortedHotels"
                 :key="hotel.id"
                 class="overflow-hidden rounded-xl bg-white shadow-md transition-shadow duration-300 hover:shadow-lg"
             >
                 <!-- Hotel Image -->
                 <div class="relative h-48 overflow-hidden">
-                    <img 
-                        :src="getHotelImage(hotel)" 
+                    <img
+                        :src="getHotelImage(hotel)"
                         :alt="hotel.title || 'Hotel Image'"
                         class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
@@ -236,21 +236,21 @@ onMounted(() => {
                     <h3 class="mb-1 text-lg font-semibold text-gray-900 line-clamp-1">
                         {{ hotel.title || hotel.name }}
                     </h3>
-                    
+
                     <div class="mb-2 flex items-center text-sm text-gray-600">
                         <svg class="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <span class="line-clamp-1">{{ hotel.location || 'Camarines Sur' }}</span>
+                        <span class="line-clamp-1">{{ hotel.location || 'CamSur' }}</span>
                     </div>
 
                     <div class="mb-3 flex items-center">
                         <div class="flex items-center text-amber-400">
-                            <svg v-for="i in 5" :key="i" 
-                                class="h-4 w-4" 
+                            <svg v-for="i in 5" :key="i"
+                                class="h-4 w-4"
                                 :class="{ 'text-gray-300': i > Math.round(hotel.average_rating || hotel.rating || 0) }"
-                                fill="currentColor" 
+                                fill="currentColor"
                                 viewBox="0 0 20 20"
                             >
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -312,7 +312,7 @@ onMounted(() => {
             <p class="mt-1 text-sm text-gray-500">Try adjusting your search or filter to find what you're looking for.</p>
         </div>
     </div>
-    
+
     <!-- Toast Notifications -->
     <ToastContainer />
 </template>

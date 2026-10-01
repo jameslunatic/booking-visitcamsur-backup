@@ -91,29 +91,29 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 
 <template>
     <Head v-if="isVillasPage">
-        <title>Villa Del Rey — Villas, Cabins, Dwell & Cabanas in Camarines Sur | VisitCamSur</title>
+        <title>Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur | VisitCamSur</title>
         <meta
             name="description"
-            content="Stay at Villa Del Rey in Camarines Sur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur."
+            content="Stay at Villa Del Rey in CamSur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur."
         />
         <meta
             name="keywords"
-            content="Villa Del Rey, Villa Del Rey CamSur, Camarines Sur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation Camarines Sur"
+            content="Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation CamSur"
         />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/villas" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/villas" />
-        <meta property="og:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas in Camarines Sur" />
+        <meta property="og:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur" />
         <meta
             property="og:description"
-            content="Premium Villas, Cabins, Dwell, and Cabana accommodations in Camarines Sur. Book your CamSur getaway."
+            content="Premium Villas, Cabins, Dwell, and Cabana accommodations in CamSur. Book your CamSur getaway."
         />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas" />
-        <meta name="twitter:description" content="Premium accommodations in Camarines Sur." />
+        <meta name="twitter:description" content="Premium accommodations in CamSur." />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -1044,7 +1044,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
                                                                 <span class="text-lg font-normal text-gray-600">Total Package Price</span>
                                                             </div>
-                                                        
+
                                                         </div>
                                                     </div>
 

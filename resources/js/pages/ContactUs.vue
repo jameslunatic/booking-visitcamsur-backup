@@ -47,12 +47,12 @@ const fetchUser = async () => {
 
         <div class="relative z-10 flex min-h-screen flex-col px-4 py-16 text-gray-900 md:px-0">
             <div class="mx-auto max-w-3xl px-2 sm:px-4">
-                <h1 class="mb-12 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">Contact Us</h1>
+                <h1 class="mb-12 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">{{ $t('contactPage.title') }}</h1>
                 <div class="flex w-full flex-col items-start gap-8 md:flex-row md:items-stretch md:gap-32">
                     <section class="mb-2 w-full md:w-1/2">
-                        <h2 class="mb-5 text-xl font-semibold sm:text-2xl">Customer Support</h2>
+                        <h2 class="mb-5 text-xl font-semibold sm:text-2xl">{{ $t('contactPage.customerSupport') }}</h2>
                         <div class="mb-4">
-                            <p class="mt-3 mb-3 text-base font-medium sm:text-lg">Phone:</p>
+                            <p class="mt-3 mb-3 text-base font-medium sm:text-lg">{{ $t('contactPage.phone') }}</p>
                             <ul class="ml-6 list-disc text-base sm:text-lg">
                                 <!-- <li>(+63) 999 889 3697</li> -->
                                 <!-- <li>(+63) 917 895 4156</li> -->
@@ -61,14 +61,14 @@ const fetchUser = async () => {
                             </ul>
                         </div>
                         <div>
-                            <p class="mt-3 mb-3 text-base font-medium sm:text-lg">Email:</p>
+                            <p class="mt-3 mb-3 text-base font-medium sm:text-lg">{{ $t('contactPage.email') }}</p>
                             <ul class="ml-6 list-disc text-base sm:text-lg">
                                 <li>booking@visitcamsur.com</li>
                             </ul>
                         </div>
                     </section>
                     <section class="mr-auto flex w-full flex-col border-2 md:w-1/2">
-                        <h2 class="mb-3 text-xl font-semibold sm:text-2xl">Connect with us</h2>
+                        <h2 class="mb-3 text-xl font-semibold sm:text-2xl">{{ $t('contactPage.connect') }}</h2>
                         <div class="mr-auto flex flex-col">
                             <a
                                 href="https://www.facebook.com/VisitCamsur/"

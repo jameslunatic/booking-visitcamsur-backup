@@ -47,20 +47,20 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head title="How to Get Here?" />
+        <Head :title="$t('howToGetHere.airplaneTitle')" />
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
         <section class="container mx-auto mt-4 font-sans md:mt-6">
             <div class="relative z-10 mx-10 flex min-h-screen flex-col py-8">
-                <h1 class="mb-10 text-3xl font-bold text-gray-800">Travel by Airplane</h1>
+                <h1 class="mb-10 text-3xl font-bold text-gray-800">{{ $t('howToGetHere.airplaneTitle') }}</h1>
                 <div class="flex flex-col items-center gap-4">
                     <!-- <p class="text-gray-600">Discover the best ways to reach our destination, whether by air, bus, or private vehicle. Plan your trip with ease and enjoy a seamless travel experience.</p> -->
                     <div class="flex w-full flex-col rounded-4xl bg-white p-6 shadow-lg md:h-100">
                         <div class="mx-5 my-6 flex justify-between md:mb-32">
                             <div class="flex flex-col">
                                 <div class="text-3xl font-bold md:text-6xl">MNL</div>
-                                <div class="tracking-widest md:text-2xl">Manila</div>
+                                <div class="tracking-widest md:text-2xl">{{ $t('howToGetHere.manila') }}</div>
                             </div>
                             <div class="mt-6 items-center">
                                 <svg class="md:h-15 md:w-15" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -647,7 +647,7 @@ const fetchUser = async () => {
                             </div>
                             <div class="flex flex-col items-end md:items-center">
                                 <div class="text-3xl font-bold md:text-6xl">DRP</div>
-                                <div class="tracking-widest md:text-2xl">Daraga</div>
+                                <div class="tracking-widest md:text-2xl">{{ $t('howToGetHere.daraga') }}</div>
                             </div>
                         </div>
                         <div class="flex border-t border-gray-300">
@@ -662,7 +662,7 @@ const fetchUser = async () => {
                                     />
                                     <path d="M11 8V13H16" stroke="gray" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
-                                <p class="text-sm md:text-2xl">45 mins</p>
+                                <p class="text-sm md:text-2xl">{{ $t('howToGetHere.flightDuration') }}</p>
                             </div>
                             <div class="mt-10 flex w-1/2 items-center justify-center gap-1 text-gray-500">
                                 <svg class="h-auto w-6 md:h-10 md:w-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -671,12 +671,12 @@ const fetchUser = async () => {
                                         fill="gray"
                                     />
                                 </svg>
-                                <p class="text-sm md:text-2xl">Daily Flights</p>
+                                <p class="text-sm md:text-2xl">{{ $t('howToGetHere.dailyFlights') }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="mt-10 items-start text-2xl font-bold">Available Airlines</div>
+                <div class="mt-10 items-start text-2xl font-bold">{{ $t('howToGetHere.availableAirlines') }}</div>
                 <div class="my-4 flex flex-col gap-4 md:flex-row">
                     <div class="flex items-center gap-4 rounded-xl bg-skyblue p-4 shadow-lg md:w-1/2">
                         <div class="rounded-full bg-white p-4">
@@ -690,7 +690,7 @@ const fetchUser = async () => {
                         <div class="flex w-full justify-between">
                             <div class="flex flex-col gap-1">
                                 <div class="text-2xl font-bold text-white">Cebu Pacific (Cebgo)</div>
-                                <div class="text-sm text-gray-200">Departs in NAIA Terminal 4</div>
+                                <div class="text-sm text-gray-200">{{ $t('howToGetHere.departsAtTerminal', { terminal: 4 }) }}</div>
                             </div>
                             <div class="flex items-center">
                                 <svg width="19" height="32" viewBox="0 0 19 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -717,7 +717,7 @@ const fetchUser = async () => {
                         <div class="flex w-full justify-between">
                             <div class="flex flex-col gap-1">
                                 <div class="text-2xl font-bold text-white">PAL Express</div>
-                                <div class="text-sm text-gray-200">Departs in NAIA Terminal 2</div>
+                                <div class="text-sm text-gray-200">{{ $t('howToGetHere.departsAtTerminal', { terminal: 2 }) }}</div>
                             </div>
                             <div class="flex items-center">
                                 <svg width="19" height="32" viewBox="0 0 19 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -733,12 +733,9 @@ const fetchUser = async () => {
                         </div>
                     </div>
                 </div>
-                <div class="my-4 items-start text-2xl font-bold">Airport Information</div>
+                <div class="my-4 items-start text-2xl font-bold">{{ $t('howToGetHere.airportInformation') }}</div>
                 <div class="">
-                    Serving as the premier gateway to Southern Luzon, Bicol International Airport in Daraga, Albay, offers travelers modern terminal
-                    facilities paired with breathtaking, unobstructed views of the iconic Mayon Volcano. Dubbed the country's "most scenic airport,"
-                    this key transportation hub seamlessly connects visitors to the region's top adventure destinations, cultural landmarks, and
-                    world-famous natural wonders. Upon arrival, you'll find taxis and vans ready to take you to your destination.
+                    {{ $t('howToGetHere.airportDescription') }}
                 </div>
             </div>
         </section>
