@@ -3313,7 +3313,9 @@ async function fetchUpcomingEvents() {
         const response = await axios.get(`${API_BASE}/events`, {
             headers: {
                 Accept: 'application/json',
+                'Cache-Control': 'no-cache',
             },
+            params: { _: Date.now() },
         });
 
         const data = Array.isArray(response.data?.data?.data)

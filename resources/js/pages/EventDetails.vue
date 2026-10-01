@@ -8,7 +8,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 
 const props = defineProps<{ id: string }>();
 
-const EVENTS_API = 'https://admin.visitcamsur.com/api/events';
+const EVENTS_API = `${String(import.meta.env.VITE_EXTERNAL_API_BASE || 'https://qa.admin.visitcamsur.com/api').replace(/\/$/, '')}/events`;
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -88,7 +88,11 @@ async function fetchEvent() {
 
     try {
         const res = await fetch(`${EVENTS_API}/${props.id}`, {
-            headers: { Accept: 'application/json' },
+            headers: {
+                Accept: 'application/json',
+                'Cache-Control': 'no-cache',
+            },
+            cache: 'no-store',
         });
         if (!res.ok) throw new Error('Failed to load event');
 

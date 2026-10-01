@@ -10,7 +10,8 @@ defineOptions({
     name: 'AccomodationPackagesUpcomingEvents',
 });
 
-const EVENTS_API = 'https://admin.visitcamsur.com/api/events';
+const EVENTS_API = `${String(import.meta.env.VITE_EXTERNAL_API_BASE || 'https://qa.admin.visitcamsur.com/api').replace(/\/$/, '')}/events`;
+const EVENTS_CACHE_KEY = `upcomingEventsList:${EVENTS_API}`;
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -85,54 +86,69 @@ function formatUsd(value: number) {
     });
 }
 
-async function fetchEvents(page = 1, useCache = true) {
+function applyEventList(list: any[], page = 1, last = 1) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    events.value = list
+        .filter((event: any) => {
+            if (event.is_active === false) return false;
+            if (!event.end_date) return true;
+            const endDate = new Date(event.end_date);
+            endDate.setHours(23, 59, 59, 999);
+            return endDate >= today;
+        })
+        .sort((a: any, b: any) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime());
+
+    currentPage.value = page;
+    lastPage.value = last;
+}
+
+function readEventCache() {
+    const cache = localStorage.getItem(EVENTS_CACHE_KEY);
+    if (!cache) return null;
+    try {
+        const parsed = JSON.parse(cache);
+        if (parsed?.source !== EVENTS_API || !Array.isArray(parsed.data)) return null;
+        return parsed;
+    } catch {
+        return null;
+    }
+}
+
+async function fetchEvents() {
     loadingPackages.value = true;
     packagesError.value = '';
 
-    if (useCache) {
-        const cache = localStorage.getItem('upcomingEventsList');
-        if (cache) {
-            const parsed = JSON.parse(cache);
-            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-                events.value = parsed.data;
-                currentPage.value = parsed.currentPage;
-                lastPage.value = parsed.lastPage;
-                loadingPackages.value = false;
-                fetchEvents(page, false);
-                return;
-            }
-        }
-    }
-
     try {
-        const res = await fetch(`${EVENTS_API}?page=${page}`, {
-            headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) throw new Error('Failed to fetch events');
+        const list: any[] = [];
+        let page = 1;
+        let last = 1;
 
-        const payload = await res.json();
-        const pageData = payload?.data ?? payload;
-        const list = Array.isArray(pageData?.data) ? pageData.data : Array.isArray(pageData) ? pageData : [];
+        do {
+            const res = await fetch(`${EVENTS_API}?page=${page}`, {
+                headers: {
+                    Accept: 'application/json',
+                    'Cache-Control': 'no-cache',
+                },
+                cache: 'no-store',
+            });
+            if (!res.ok) throw new Error('Failed to fetch events');
 
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
+            const payload = await res.json();
+            const pageData = payload?.data ?? payload;
+            const pageItems = Array.isArray(pageData?.data) ? pageData.data : Array.isArray(pageData) ? pageData : [];
+            list.push(...pageItems);
+            last = pageData.last_page || 1;
+            page += 1;
+        } while (page <= last);
 
-        events.value = list
-            .filter((event: any) => {
-                if (event.is_active === false) return false;
-                if (!event.end_date) return true;
-                const endDate = new Date(event.end_date);
-                endDate.setHours(23, 59, 59, 999);
-                return endDate >= today;
-            })
-            .sort((a: any, b: any) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime());
-
-        currentPage.value = pageData.current_page || 1;
-        lastPage.value = pageData.last_page || 1;
-
+        applyEventList(list, 1, last);
+        localStorage.removeItem('upcomingEventsList');
         localStorage.setItem(
-            'upcomingEventsList',
+            EVENTS_CACHE_KEY,
             JSON.stringify({
+                source: EVENTS_API,
                 data: events.value,
                 currentPage: currentPage.value,
                 lastPage: lastPage.value,
@@ -141,13 +157,12 @@ async function fetchEvents(page = 1, useCache = true) {
         );
     } catch (e) {
         console.error(e);
-        packagesError.value = t('errors.loadAccommodations');
-        const cache = localStorage.getItem('upcomingEventsList');
-        if (cache) {
-            const parsed = JSON.parse(cache);
-            events.value = parsed.data;
-            currentPage.value = parsed.currentPage;
-            lastPage.value = parsed.lastPage;
+        const cached = readEventCache();
+        if (cached) {
+            applyEventList(cached.data, cached.currentPage || 1, cached.lastPage || 1);
+            packagesError.value = '';
+        } else {
+            packagesError.value = t('errors.loadAccommodations');
         }
     } finally {
         loadingPackages.value = false;
@@ -219,18 +234,18 @@ onMounted(() => {
         <title>{{ $t('meta.upcomingEvents.title') }}</title>
         <meta name="description" :content="$t('meta.upcomingEvents.description')" />
         <meta name="keywords" content="CamSur events, Camarines Sur festivals, event packages CamSur, Bicol festivals, festival packages Philippines" />
-        <link rel="canonical" href="{EVENTS_API}/upcoming-events-packages" />
+        <link rel="canonical" href="https://book.visitcamsur.com/upcoming-events-packages" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="{EVENTS_API}/upcoming-events-packages" />
+        <meta property="og:url" content="https://book.visitcamsur.com/upcoming-events-packages" />
         <meta property="og:title" :content="$t('meta.upcomingEvents.ogTitle')" />
         <meta property="og:description" :content="$t('meta.upcomingEvents.description')" />
-        <meta property="og:image" content="{EVENTS_API}/images/logo_blue.png" />
+        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="$t('meta.upcomingEvents.ogTitle')" />
         <meta name="twitter:description" :content="$t('meta.upcomingEvents.description')" />
-        <meta name="twitter:image" content="{EVENTS_API}/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
     <div
@@ -279,28 +294,13 @@ onMounted(() => {
                 No upcoming events right now.
             </div>
 
-            <div v-else class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div v-else class="mt-6 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <article
                     v-for="item in filterPackages"
                     :key="item.id"
                     class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm"
                 >
-                    <div
-                        v-if="eventImages(item).length > 1"
-                        class="grid h-44 grid-cols-2 gap-1 overflow-hidden bg-gray-100"
-                        :class="eventImages(item).length > 2 ? 'grid-rows-2' : 'grid-rows-1'"
-                    >
-                        <img
-                            v-for="(src, index) in eventImages(item).slice(0, 4)"
-                            :key="`${item.id}-${index}`"
-                            :src="src"
-                            :alt="item.title"
-                            class="h-full w-full object-cover"
-                            :class="eventImages(item).length === 3 && index === 0 ? 'row-span-2' : ''"
-                            @error="(event) => { const target = event.target as HTMLImageElement; if (target) target.src = '/images/logo_blue.png'; }"
-                        />
-                    </div>
-                    <div v-else class="h-44 overflow-hidden bg-gray-100">
+                    <div class="h-44 shrink-0 overflow-hidden bg-gray-100">
                         <img
                             :src="eventImages(item)[0] || '/images/logo_blue.png'"
                             :alt="item.title"
@@ -310,21 +310,14 @@ onMounted(() => {
                     </div>
 
                     <div class="flex flex-1 flex-col px-5 pt-4 pb-5">
-                        <h3 class="text-base font-bold text-slate-900">{{ item.title }}</h3>
-                        <p class="mt-2 line-clamp-2 text-sm text-slate-500">
-                            {{ item.short_description || item.description }}
+                        <h3 class="line-clamp-2 min-h-12 text-base leading-6 font-bold text-slate-900">
+                            {{ item.title }}
+                        </h3>
+                        <p class="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-slate-500">
+                            {{ item.short_description || item.description || '\u00a0' }}
                         </p>
 
-                        <div class="mt-3 flex flex-wrap gap-2">
-                            <!-- <span
-                                v-if="formatEventDuration(item)"
-                                class="inline-flex items-center gap-1 rounded-lg bg-gray-100 px-2 py-1 text-xs text-gray-500"
-                            >
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 2v3M16 2v3M3.5 9h17M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
-                                </svg>
-                                {{ formatEventDuration(item) }}
-                            </span> -->
+                        <div class="mt-3 flex h-7 items-center">
                             <span
                                 v-if="formatEventDates(item)"
                                 class="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1 text-xs font-medium text-blue-600"
@@ -337,25 +330,23 @@ onMounted(() => {
                             </span>
                         </div>
 
-                        <div class="mt-4 rounded-xl border border-sky-100 bg-sky-50/80 px-3 py-3">
+                        <div class="mt-4 flex min-h-[7.25rem] flex-col rounded-xl border border-sky-100 bg-sky-50/80 px-3 py-3">
                             <p class="text-[10px] font-bold tracking-wide text-gray-400 uppercase">
-                                {{ item.is_free || item.price ? $t('accommodations.priceStartsAt') : 'Venue' }}
+                                {{ $t('accommodations.priceStartsAt') }}
                             </p>
-                            <div v-if="item.is_free" class="mt-1 text-2xl font-extrabold text-sky-500">Free</div>
-                            <div v-else-if="item.price != null" class="mt-1 flex flex-wrap items-baseline gap-2">
-                                <span class="text-2xl font-extrabold text-sky-500">${{ formatUsd(Number(item.price)) }}</span>
-                            </div>
-                            <p v-else class="mt-1 text-sm font-semibold text-slate-700">
-                                {{ item.venue || item.address || 'Camarines Sur' }}
+                            <p class="mt-1 text-2xl leading-none font-extrabold text-sky-500">
+                                <template v-if="item.is_free">Free</template>
+                                <template v-else-if="item.price != null">${{ formatUsd(Number(item.price)) }}</template>
+                                <template v-else>—</template>
                             </p>
-                            <p v-if="item.price != null || item.is_free" class="mt-2 border-t border-sky-100 pt-2 text-[11px] text-gray-400">
+                            <p class="mt-2 line-clamp-2 min-h-8 border-t border-sky-100 pt-2 text-[11px] leading-4 text-gray-400">
                                 {{ item.venue || item.address || $t('accommodations.lowestPriceNote') }}
                             </p>
                         </div>
 
                         <button
                             type="button"
-                            class="mt-4 w-full rounded-lg bg-sky-400 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500"
+                            class="mt-auto w-full rounded-lg bg-sky-400 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500"
                             @click="viewEventPackages(item)"
                         >
                             {{ $t('actions.viewPackages') }}
