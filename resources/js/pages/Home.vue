@@ -91,7 +91,7 @@
                                         <!-- Background -->
                                         <img
                                             :src="item.first_image_url"
-                                            :alt="item.title || 'Upcoming event'"
+                                            :alt="item.title || $t('home.upcomingEventFallback')"
                                             class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                                             loading="eager"
                                             decoding="async"
@@ -116,7 +116,7 @@
                                                 <div
                                                     class="mb-4 inline-flex items-center rounded-full bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gray-800 shadow-lg backdrop-blur-md"
                                                 >
-                                                    Upcoming Event
+                                                    {{ $t('home.promoUpcomingEvent') }}
                                                 </div>
 
                                                 <!-- Date -->
@@ -174,7 +174,7 @@
                                                         {{
                                                             item.venue ||
                                                             item.address ||
-                                                            'Camarines Sur'
+                                                            $t('home.defaultLocation')
                                                         }}
                                                     </span>
                                                 </div>
@@ -183,7 +183,7 @@
                                                 <div
                                                     class="mt-7 inline-flex items-center rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition group-hover:bg-teal-500"
                                                 >
-                                                    Discover Event
+                                                    {{ $t('home.discoverEvent') }}
                                                     <span class="ml-2">→</span>
                                                 </div>
                                             </div>
@@ -198,7 +198,7 @@
                     <button
                         type="button"
                         @click="introBanner = false"
-                        aria-label="Close promotion"
+                        :aria-label="$t('home.closePromotion')"
                         class="absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition hover:bg-black/80 sm:right-5 sm:top-5"
                     >
                         <svg
@@ -224,7 +224,7 @@
             <div class="absolute inset-0">
                 <img
                     :src="bgImages[heroAIndex]"
-                    alt="Camsur Landscape"
+                    :alt="$t('home.landscapeAlt')"
                     class="hero-bg feature-card-img absolute inset-0 h-full w-full object-cover"
                     :class="heroTopIsA ? 'opacity-100' : 'opacity-0'"
                     loading="eager"
@@ -238,7 +238,7 @@
                 />
                 <img
                     :src="bgImages[heroBIndex]"
-                    alt="Camsur Landscape"
+                    :alt="$t('home.landscapeAlt')"
                     class="hero-bg feature-card-img absolute inset-0 h-full w-full object-cover"
                     :class="heroTopIsA ? 'opacity-0' : 'opacity-100'"
                     loading="eager"
@@ -253,7 +253,7 @@
             <div class="absolute inset-0 bg-black/10"></div>
             <div class="flex max-w-full flex-col items-center justify-center">
                 <div class="relative w-full">
-                    <img src="/images/logo_white.png" alt="Camsur Logo" class="absolute left-1/2 h-72 w-auto -translate-x-1/2" />
+                    <img src="/images/logo_white.png" :alt="$t('home.logoAlt')" class="absolute left-1/2 h-72 w-auto -translate-x-1/2" />
                 </div>
 
                 <div class="z-10 mx-auto flex h-[700px] flex-col items-center justify-center px-4 text-center">
@@ -307,7 +307,7 @@
                 </div>
 
                 <div class="absolute inset-x-0 bottom-0 z-0 h-[240px] overflow-hidden">
-                    <img src="/images/Home Assets/Home Line.png" alt="Waves" class="h-full w-full object-cover" />
+                    <img src="/images/Home Assets/Home Line.png" :alt="$t('home.wavesAlt')" class="h-full w-full object-cover" />
                 </div>
             </div>
         </div>
@@ -402,18 +402,17 @@
                         <p
                             class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-teal-700"
                         >
-                            Discover Cam Sur
+                            {{ $t('home.discoverCamSurEyebrow') }}
                         </p>
 
                         <h2
                             class="text-3xl font-bold text-gray-800 md:text-4xl"
                         >
-                            Upcoming Events
+                            {{ $t('home.upcomingEvents') }}
                         </h2>
 
                         <p class="mt-2 max-w-xl text-gray-600">
-                            Discover festivals, sports, celebrations, and experiences
-                            happening across Camarines Sur.
+                            {{ $t('home.upcomingEventsDescription') }}
                         </p>
                     </div>
 
@@ -421,7 +420,7 @@
                         :href="route('upcoming-events')"
                         class="hidden rounded-full border border-teal-700 px-5 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-700 hover:text-white sm:block"
                     >
-                        View All Events
+                        {{ $t('home.viewAllEvents') }}
                     </Link>
                 </div>
 
@@ -445,7 +444,7 @@
                                 :src="upcomingWithCart[0].first_image_url"
                                 :alt="
                                     upcomingWithCart[0].title ||
-                                    'Upcoming event'
+                                    $t('home.upcomingEventFallback')
                                 "
                                 class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                                 loading="lazy"
@@ -480,7 +479,7 @@
                                         v-if="upcomingWithCart[0].is_free"
                                         class="rounded-full bg-teal-500 px-4 py-2 font-bold"
                                     >
-                                        Free Event
+                                        {{ $t('home.freeEvent') }}
                                     </span>
                                 </div>
 
@@ -524,14 +523,14 @@
                                     {{
                                         upcomingWithCart[0].venue ||
                                         upcomingWithCart[0].address ||
-                                        'Camarines Sur'
+                                        $t('home.defaultLocation')
                                     }}
                                 </div>
 
                                 <div
                                     class="mt-6 font-semibold text-white transition group-hover:text-teal-300"
                                 >
-                                    View Event →
+                                    {{ $t('home.viewEvent') }}
                                 </div>
                             </div>
                         </article>
@@ -584,7 +583,7 @@
                                         :src="item.first_image_url"
                                         :alt="
                                             item.title ||
-                                            'Upcoming event'
+                                            $t('home.upcomingEventFallback')
                                         "
                                         class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                                         loading="lazy"
@@ -615,7 +614,7 @@
                                         v-if="item.is_free"
                                         class="absolute right-5 top-5 rounded-full bg-teal-500 px-4 py-2 text-xs font-bold text-white shadow-md"
                                     >
-                                        Free
+                                        {{ $t('home.free') }}
                                     </div>
 
                                     <!-- Content -->
@@ -647,7 +646,7 @@
                                                 {{
                                                     item.venue ||
                                                     item.address ||
-                                                    'Camarines Sur'
+                                                    $t('home.defaultLocation')
                                                 }}
                                             </span>
                                         </div>
@@ -685,7 +684,7 @@
                                             <span
                                                 class="ml-auto font-semibold text-teal-300 transition group-hover:text-white"
                                             >
-                                                View Event →
+                                                {{ $t('home.viewEvent') }}
                                             </span>
                                         </div>
                                     </div>
@@ -701,7 +700,7 @@
                         :href="route('upcoming-events')"
                         class="font-semibold text-teal-700"
                     >
-                        View All Events →
+                        {{ $t('home.viewAllEventsArrow') }}
                     </Link>
                 </div>
             </div>
@@ -883,7 +882,7 @@
                                 >
                                     <img
                                         :src="'/images/heart.svg'"
-                                        alt="Like accommodation"
+                                        :alt="$t('home.likeAccommodation')"
                                         class="h-3.5 w-3.5"
                                         :class="{
                                             'filter-red': isLiked(pkg.id),
@@ -964,7 +963,7 @@
                                     <div
                                         class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
                                     >
-                                        Starting Package Price
+                                        {{ $t('home.startingPackagePrice') }}
                                     </div>
 
                                     <div
@@ -996,14 +995,13 @@
                                         v-if="pkg.group_packages?.length > 1"
                                         class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                     >
-                                        Multiple accommodation options
-                                        available
+                                        {{ $t('home.multipleAccommodationOptions') }}
                                     </div>
                                     <div
                                         v-else
                                         class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
                                     >
-                                        Lowest Price Among Packages
+                                        {{ $t('home.lowestPriceAmongPackages') }}
                                     </div>
                                 </div>
 
@@ -1011,7 +1009,7 @@
                                 <div
                                     class="mt-2 flex h-9 w-full items-center justify-center rounded-lg bg-[var(--color-skyblue)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-skyblue-dark)]/90"
                                 >
-                                    View Package
+                                    {{ $t('home.viewPackage') }}
                                 </div>
                             </div>
                         </div>
@@ -1131,10 +1129,10 @@
                                     {{ pkg.rating }}
                                 </span>
                                 <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                                <span class="text-gray-500">{{ pkg.booked }} {{ $t('home.bookedSuffix') }}</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
-                                from ₱ {{ pkg.total_amount.toLocaleString() }}
+                                {{ $t('common.from') }} ₱ {{ pkg.total_amount.toLocaleString() }}
                                 <span class="text-xs font-normal text-gray-500 md:text-sm">{{ $t('common.perPerson') }}</span>
                             </div>
                         </div>
@@ -1235,7 +1233,7 @@
                                     </span>
 
                                     <span class="text-[9px] text-slate-500">
-                                        {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} Booked
+                                        {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} {{ $t('home.bookedSuffix') }}
                                     </span>
                                 </div>
                             </div>
@@ -1293,7 +1291,7 @@
                                             class="shrink-0 rounded-md bg-white px-2 py-1 text-center"
                                         >
                                             <div class="text-[8px] uppercase text-gray-400">
-                                                {{ pkg.min_people === 1 ? 'guest' : 'guests' }}
+                                                {{ $t(pkg.min_people === 1 ? 'common.guest' : 'common.guests') }}
                                             </div>
 
                                             <div class="text-xs font-bold text-gray-700">
@@ -1560,7 +1558,7 @@
                                         >
                                             <img
                                                 :src="'/images/heart.svg'"
-                                                alt="Like experience"
+                                                :alt="$t('home.likeExperience')"
                                                 class="h-3 w-3"
                                                 :class="{
                                                     'filter-red': isLiked(pkg.id),
@@ -2528,7 +2526,7 @@ function addToTripCart(item: any) {
 
     const cartItem = {
         id: String(item.id),
-        title: item.title || item.name || item.description || (isTourPackage ? 'Tour Package' : 'Accommodation Package'),
+        title: item.title || item.name || item.description || t(isTourPackage ? 'home.tourPackageFallback' : 'home.accommodationPackageFallback'),
         image,
         price: pricePerPerson,
         pax,
@@ -2558,12 +2556,12 @@ function bookNow(item: any) {
     }
 }
 
-const demoPackages = [
+const demoPackages = computed(() => [
     {
         id: 1,
-        title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, Camarines Sur',
-        description: 'Cool off, unwind, and enjoy nature at its best.',
+        title: t('home.demoPackages.nalatala.title'),
+        location: t('home.demoPackages.nalatala.location'),
+        description: t('home.demoPackages.nalatala.description'),
         rating: 4.9,
         booked: 100,
         price: 3500,
@@ -2571,9 +2569,9 @@ const demoPackages = [
     },
     {
         id: 2,
-        title: 'Caramoan Island Hopping',
-        location: 'Caramoan, Camarines Sur',
-        description: 'Explore the stunning islands and beaches of Caramoan.',
+        title: t('home.demoPackages.caramoan.title'),
+        location: t('home.demoPackages.caramoan.location'),
+        description: t('home.demoPackages.caramoan.description'),
         rating: 4.8,
         booked: 85,
         price: 4200,
@@ -2581,9 +2579,9 @@ const demoPackages = [
     },
     {
         id: 3,
-        title: 'Mt. Isarog Adventure',
-        location: 'Naga City, Camarines Sur',
-        description: 'Hike and discover the beauty of Mt. Isarog National Park.',
+        title: t('home.demoPackages.isarog.title'),
+        location: t('home.demoPackages.isarog.location'),
+        description: t('home.demoPackages.isarog.description'),
         rating: 4.7,
         booked: 60,
         price: 3800,
@@ -2591,9 +2589,9 @@ const demoPackages = [
     },
     {
         id: 4,
-        title: 'CWC Wakeboarding Experience',
-        location: 'Pili, Camarines Sur',
-        description: 'Try wakeboarding at the world-class CWC park.',
+        title: t('home.demoPackages.cwc.title'),
+        location: t('home.demoPackages.cwc.location'),
+        description: t('home.demoPackages.cwc.description'),
         rating: 4.9,
         booked: 150,
         price: 5000,
@@ -2601,9 +2599,9 @@ const demoPackages = [
     },
     {
         id: 5,
-        title: 'Malabsay Falls Tour',
-        location: 'Naga City, Camarines Sur',
-        description: 'Refresh yourself at the scenic Malabsay Falls.',
+        title: t('home.demoPackages.malabsay.title'),
+        location: t('home.demoPackages.malabsay.location'),
+        description: t('home.demoPackages.malabsay.description'),
         rating: 4.6,
         booked: 70,
         price: 3200,
@@ -2611,9 +2609,9 @@ const demoPackages = [
     },
     {
         id: 6,
-        title: 'Lake Buhi Eco Tour',
-        location: 'Buhi, Camarines Sur',
-        description: 'Enjoy a relaxing boat tour and see the sinarapan fish.',
+        title: t('home.demoPackages.buhi.title'),
+        location: t('home.demoPackages.buhi.location'),
+        description: t('home.demoPackages.buhi.description'),
         rating: 4.5,
         booked: 55,
         price: 3100,
@@ -2621,9 +2619,9 @@ const demoPackages = [
     },
     {
         id: 7,
-        title: 'Mt. Iriga Trekking',
-        location: 'Iriga City, Camarines Sur',
-        description: 'Trek to the summit of Mt. Iriga for breathtaking views.',
+        title: t('home.demoPackages.iriga.title'),
+        location: t('home.demoPackages.iriga.location'),
+        description: t('home.demoPackages.iriga.description'),
         rating: 4.7,
         booked: 40,
         price: 3600,
@@ -2631,15 +2629,15 @@ const demoPackages = [
     },
     {
         id: 8,
-        title: 'Sabang Beach Surfing',
-        location: 'Calabanga, Camarines Sur',
-        description: 'Catch the waves at Sabang Beach, a local surf spot.',
+        title: t('home.demoPackages.sabang.title'),
+        location: t('home.demoPackages.sabang.location'),
+        description: t('home.demoPackages.sabang.description'),
         rating: 4.8,
         booked: 90,
         price: 4000,
         image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80',
     },
-];
+]);
 
 const currentPage = ref(1);
 const lastPage = ref(1);
@@ -2943,7 +2941,7 @@ function getAccommodationGroupTitle(pkg: any) {
         return pkg.slug;
     }
 
-    return pkg.title || pkg.name || 'Accommodation Package';
+    return pkg.title || pkg.name || t('home.accommodationPackageFallback');
 }
 function getAccommodationGroupDescription(pkg: any) {
     if (pkg.package_group && pkg.group_packages?.length > 1) {
