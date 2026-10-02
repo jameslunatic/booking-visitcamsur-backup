@@ -4,12 +4,12 @@
         <meta name="description" :content="$t('meta.home.description')" />
         <meta
             name="keywords"
-            content="VisitCamSur, Camarines Sur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
+            content="VisitCamSur, CamSur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
         />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/" />
+        <link rel="canonical" href="{API_BASE}/" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/" />
+        <meta property="og:url" content="{API_BASE}/" />
         <meta property="og:title" :content="$t('meta.home.ogTitle')" />
         <meta property="og:description" :content="$t('meta.home.description')" />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
@@ -17,7 +17,7 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="$t('meta.home.ogTitle')" />
         <meta name="twitter:description" :content="$t('meta.home.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="{API_BASE}/images/logo_blue.png" />
 
         <component
             :is="'script'"
@@ -27,16 +27,16 @@
                     '@context': 'https://schema.org',
                     '@type': 'WebSite',
                     name: 'VisitCamSur',
-                    alternateName: 'Visit Camarines Sur',
-                    url: 'https://qa.book.visitcamsur.com/',
-                    description: 'Official tourism and booking platform for Camarines Sur — Home of Survivor, Home of Adventure.',
+                    alternateName: 'Visit CamSur',
+                    url: '{API_BASE}/',
+                    description: 'Official tourism and booking platform for CamSur — Home of Survivor, Home of Adventure.',
                     inLanguage: 'en-PH',
                     publisher: {
                         '@type': 'Organization',
                         name: 'VisitCamSur',
                         logo: {
                             '@type': 'ImageObject',
-                            url: 'https://qa.book.visitcamsur.com/images/logo_blue.png',
+                            url: '{API_BASE}/images/logo_blue.png',
                         },
                     },
                 })
@@ -62,6 +62,8 @@
                             }"
                             :speed="700"
                             :navigation="upcomingWithCart.length > 1"
+                            :prevent-clicks="false"
+                            :prevent-clicks-propagation="false"
                             class="w-full"
                         >
                             <SwiperSlide v-for="(item, index) in upcomingWithCart" :key="`intro-event-${item.id || index}`">
@@ -2909,7 +2911,9 @@ async function fetchUpcomingEvents() {
         const response = await axios.get(`${API_BASE}/events`, {
             headers: {
                 Accept: 'application/json',
+                'Cache-Control': 'no-cache',
             },
+            params: { _: Date.now() },
         });
 
         const data = Array.isArray(response.data?.data?.data) ? response.data.data.data : [];
@@ -2935,6 +2939,12 @@ async function fetchUpcomingEvents() {
         console.error('Error fetching upcoming events:', error);
         upcomingEvents.value = [];
     }
+}
+
+function eventPageHref(item: any) {
+    const key = item?.slug || item?.id;
+    if (!key) return route('upcoming-events');
+    return `${route('upcoming-events')}?event=${encodeURIComponent(String(key))}`;
 }
 
 function getEventEndDate(dateRange: string | null | undefined) {

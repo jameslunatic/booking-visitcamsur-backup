@@ -4,24 +4,50 @@ import { Link } from '@inertiajs/vue3';
 
 <template>
     <footer class="bg-[#338cea] pt-6 md:pt-12 lg:pt-16">
-        <div class="flex flex-col lg:flex-row items-center justify-center px-4 gap-6 md:gap-8 lg:gap-24">
-            <img :src="'/images/logo_yellow.png'" :alt="$t('footer.logoAlt')" class="h-auto w-auto max-w-32 md:max-w-36 lg:max-w-40 mb-4 lg:mb-0" />
-            <div class="flex flex-col sm:flex-row items-start justify-center px-2 sm:px-4 gap-6 md:gap-8 lg:gap-34">
-
+        <div class="flex flex-col items-center justify-center gap-6 px-4 md:gap-8 lg:flex-row lg:gap-24">
+            <img :src="'/images/logo_yellow.png'" :alt="$t('footer.logoAlt')" class="mb-4 h-auto w-auto max-w-32 md:max-w-36 lg:mb-0 lg:max-w-40" />
+            <div class="flex flex-col items-start justify-center gap-6 px-2 sm:flex-row sm:px-4 md:gap-8 lg:gap-34">
                 <div class="flex flex-col gap-y-2 md:gap-y-3">
-                    <h2 class="text-lg md:text-xl lg:text-2xl font-semibold text-slate-100">{{ $t('footer.about') }}</h2>
-                    <Link :href="route('privacy')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">{{ $t('footer.privacyPolicy') }}</p></Link>
-                    <Link :href="route('terms')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">{{ $t('footer.termsOfUse') }}</p></Link>
+                    <h2 class="text-lg font-semibold text-slate-100 md:text-xl lg:text-2xl">{{ $t('footer.about') }}</h2>
+                    <Link :href="route('privacy')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">
+                            {{ $t('footer.privacyPolicy') }}
+                        </p></Link
+                    >
+                    <Link :href="route('terms')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">{{ $t('footer.termsOfUse') }}</p></Link
+                    >
+                    <h2 class="text-lg font-semibold text-slate-100 md:text-xl lg:text-2xl">{{ $t('footer.about') }}</h2>
+                    <Link :href="route('privacy')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">
+                            {{ $t('footer.privacyPolicy') }}
+                        </p></Link
+                    >
+                    <Link :href="route('terms')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">{{ $t('footer.termsOfUse') }}</p></Link
+                    >
                 </div>
 
                 <div class="flex flex-col gap-y-2 md:gap-y-3">
-                    <h2 class="text-lg md:text-xl lg:text-2xl font-semibold text-slate-100">{{ $t('footer.support') }}</h2>
-                    <Link :href="route('help')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">{{ $t('footer.helpCenter') }}</p></Link>
-                    <Link :href="route('contact')"><p class="text-sm md:text-base transition-colors text-slate-100 hover:text-slate-300">{{ $t('footer.contactUs') }}</p></Link>
+                    <h2 class="text-lg font-semibold text-slate-100 md:text-xl lg:text-2xl">{{ $t('footer.support') }}</h2>
+                    <Link :href="route('help')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">{{ $t('footer.helpCenter') }}</p></Link
+                    >
+                    <Link :href="route('contact')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">{{ $t('footer.contactUs') }}</p></Link
+                    >
+                    <h2 class="text-lg font-semibold text-slate-100 md:text-xl lg:text-2xl">{{ $t('footer.support') }}</h2>
+                    <Link :href="route('help')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">{{ $t('footer.helpCenter') }}</p></Link
+                    >
+                    <Link :href="route('contact')"
+                        ><p class="text-sm text-slate-100 transition-colors hover:text-slate-300 md:text-base">{{ $t('footer.contactUs') }}</p></Link
+                    >
                 </div>
 
                 <div class="flex flex-col gap-y-2 md:gap-y-3">
-                    <h2 class="text-lg md:text-xl lg:text-2xl font-semibold text-slate-100">{{ $t('footer.socialMedia') }}</h2>
+                    <h2 class="text-lg font-semibold text-slate-100 md:text-xl lg:text-2xl">{{ $t('footer.socialMedia') }}</h2>
+                    <h2 class="text-lg font-semibold text-slate-100 md:text-xl lg:text-2xl">{{ $t('footer.socialMedia') }}</h2>
                     <div class="flex flex-row gap-x-2 md:gap-x-3">
                         <a
                             target="_blank"
@@ -72,10 +98,11 @@ import { Link } from '@inertiajs/vue3';
                 </div>
             </div>
         </div>
-        <div class="flex flex-row items-center justify-center px-4 gap-24 border-t border-slate-100/20 py-4 md:py-6 max-w-5xl mx-auto mt-6 md:mt-8 lg:mt-10">
-            <p class="text-slate-100 text-xs md:text-sm text-center">{{ $t('footer.copyright', { year: 2025 }) }}</p>
+        <div
+            class="mx-auto mt-6 flex max-w-5xl flex-row items-center justify-center gap-24 border-t border-slate-100/20 px-4 py-4 md:mt-8 md:py-6 lg:mt-10"
+        >
+            <p class="text-center text-xs text-slate-100 md:text-sm">{{ $t('footer.copyright', { year: 2025 }) }}</p>
+            <p class="text-center text-xs text-slate-100 md:text-sm">{{ $t('footer.copyright', { year: 2025 }) }}</p>
         </div>
     </footer>
 </template>
-
-<script setup lang="ts"></script>

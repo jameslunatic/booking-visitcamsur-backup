@@ -32,11 +32,11 @@
             <!-- <CategoryIcons /> -->
             <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
-            
+
             <div v-else class="mx-auto max-w-6xl px-4 py-4 md:p-4">
                 <!-- Breadcrumb -->
                 <!-- Title -->
-            
+
 
 
 
@@ -277,7 +277,7 @@
                             <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                                 <span class="text-xs text-slate-500">
                                     {{ $t('accommodationDetails.upToGuests', { count: packageItem.number_of_pax }) }}
-                                </span> 
+                                </span>
 
                                 <span class="text-xs text-slate-500">
                                     {{ packageItem.duration_text }}
@@ -317,8 +317,8 @@
                         </p>
                     </div>
                 </div>
-                
-                
+
+
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
                     <div v-if="pkg && pkg.inclusion && pkg.inclusion.length">
@@ -459,13 +459,13 @@
                         </div>
                     </div>
                 </div>
-                
+
 
                 <!-- Info Row: Location, Heart, Comment, Share -->
                 <div class="mb-4 flex flex-wrap items-center gap-3 mt-3 text-slate-500" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
                     <div class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
-                        <span class="text-xs text-slate-600 md:text-sm">Camarines Sur Watersports Complex</span>
+                        <span class="text-xs text-slate-600 md:text-sm">CamSur Watersports Complex</span>
                     </div>
                     <div
                         class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
@@ -508,7 +508,7 @@
                         </div>
                     </div>
                 </div>
-                
+
 
                 <!-- Comment Section -->
                 <div class="my-6 md:my-8">
@@ -642,15 +642,15 @@
                             <div class="min-w-0 flex-1" >
                                 <div class="truncate text-sm font-semibold text-slate-900 md:text-base">{{ rec.title }}</div>
                                 <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm">
-                                    
-                                    
+
+
                                 </div>
                             </div>
                         </Link>
                     </div>
                 </div>
                 <!-- Description Box -->
-                
+
             </div>
         </div>
     </div>
@@ -742,7 +742,7 @@ const lodgingStructuredData = computed(() => {
         url: canonicalUrl.value,
         address: {
             '@type': 'PostalAddress',
-            addressRegion: pkg.value.location || 'Camarines Sur',
+            addressRegion: pkg.value.location || 'CamSur',
             addressCountry: 'PH',
         },
     };
@@ -994,7 +994,7 @@ async function fetchPackageDetails(updateCache = true) {
         // console.log('Vue package:', pkg.value);
         // console.log('Vue virtual tour:', pkg.value?.virtual_tour_url);
 
-        //call the package_group 
+        //call the package_group
         await fetchGroupedPackages();
         // console.log('Vue package:', pkg.value);
 

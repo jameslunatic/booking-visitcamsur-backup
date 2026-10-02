@@ -2,7 +2,7 @@
     <Head>
         <title>{{ $t('meta.articles.title') }}</title>
         <meta name="description" :content="$t('meta.articles.description')" />
-        <meta name="keywords" content="CamSur articles, Camarines Sur travel guide, Bicol travel stories, CamSur blog, VisitCamSur articles" />
+        <meta name="keywords" content="CamSur articles, CamSur travel guide, Bicol travel stories, CamSur blog, VisitCamSur articles" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/articles" />
 
         <meta property="og:type" content="website" />
