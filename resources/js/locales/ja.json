@@ -787,7 +787,19 @@
         "helpCenter": "ヘルプセンター",
         "contactUs": "お問い合わせ",
         "socialMedia": "ソーシャルメディア",
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
         "copyright": "© {year} VisitCamSur. All rights reserved."
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "ピリグローブゴルフクラブ",
+        "camSurPickleballClub": "カムスール・ピックルボールクラブ",
+        "villaDelReyAccommodation": "ヴィラ・デル・レイ宿泊",
+        "gotaVillageResort": "ゴタ・ヴィレッジ・リゾート"
     },
     "languageSelector": {
         "label": "言語",

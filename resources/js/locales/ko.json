@@ -787,7 +787,19 @@
         "helpCenter": "고객센터",
         "contactUs": "문의하기",
         "socialMedia": "소셜 미디어",
+        "facebook": "페이스북",
+        "x": "X",
+        "instagram": "인스타그램",
+        "youtube": "유튜브",
+        "tiktok": "틱톡",
         "copyright": "© {year} VisitCamSur. All rights reserved."
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "필리 그로브 골프 클럽",
+        "camSurPickleballClub": "캠수르 피클볼 클럽",
+        "villaDelReyAccommodation": "빌라 델 레이 숙박",
+        "gotaVillageResort": "고타 빌리지 리조트"
     },
     "languageSelector": {
         "label": "언어",

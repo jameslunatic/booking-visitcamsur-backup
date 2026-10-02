@@ -755,7 +755,19 @@
         "helpCenter": "帮助中心",
         "contactUs": "联系我们",
         "socialMedia": "社交媒体",
+        "facebook": "脸书",
+        "x": "X",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
         "copyright": "© {year} VisitCamSur. 保留所有权利。"
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "Pili Grove 高尔夫俱乐部",
+        "camSurPickleballClub": "CamSur 皮克球俱乐部",
+        "villaDelReyAccommodation": "Villa del Rey 住宿",
+        "gotaVillageResort": "Gota Village 度假村"
     },
     "languageSelector": {
         "label": "语言",

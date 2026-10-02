@@ -787,7 +787,19 @@
         "helpCenter": "Hilfe-Center",
         "contactUs": "Kontakt",
         "socialMedia": "Soziale Medien",
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
         "copyright": "© {year} VisitCamSur. Alle Rechte vorbehalten."
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "Pili Grove Golf Club",
+        "camSurPickleballClub": "CamSur Pickleball Club",
+        "villaDelReyAccommodation": "Villa del Rey Unterkunft",
+        "gotaVillageResort": "Gota Village Resort"
     },
     "languageSelector": {
         "label": "Sprache",
