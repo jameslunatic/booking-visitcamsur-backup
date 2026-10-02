@@ -415,14 +415,46 @@
         "tourPackageFallback": "투어 패키지",
         "accommodationPackageFallback": "숙박 패키지",
         "demoPackages": {
-            "nalatala": { "title": "나랏알라 폭포 당일 투어 패키지", "description": "시원하게 더위를 식히고 휴식을 취하며 자연을 만끽하세요.", "location": "불라, 카마리네스수르" },
-            "caramoan": { "title": "카라모안 섬 호핑", "description": "카라모안의 아름다운 섬과 해변을 둘러보세요.", "location": "카라모안, 카마리네스수르" },
-            "isarog": { "title": "이사로그산 모험", "description": "하이킹을 하며 이사로그산 국립공원의 아름다움을 발견하세요.", "location": "나가시, 카마리네스수르" },
-            "cwc": { "title": "CWC 웨이크보딩 체험", "description": "세계적인 수준의 CWC 파크에서 웨이크보딩을 즐겨보세요.", "location": "필리, 카마리네스수르" },
-            "malabsay": { "title": "말랍사이 폭포 투어", "description": "경치 좋은 말랍사이 폭포에서 상쾌한 시간을 보내세요.", "location": "나가시, 카마리네스수르" },
-            "buhi": { "title": "부히 호수 생태 투어", "description": "여유로운 보트 투어를 즐기고 시나라판 물고기를 만나보세요.", "location": "부히, 카마리네스수르" },
-            "iriga": { "title": "이리가산 트레킹", "description": "이리가산 정상까지 올라 숨 막히는 경치를 감상하세요.", "location": "이리가시, 카마리네스수르" },
-            "sabang": { "title": "사방 해변 서핑", "description": "현지 서핑 명소인 사방 해변에서 파도를 타보세요.", "location": "칼라방가, 카마리네스수르" }
+            "nalatala": {
+                "title": "나랏알라 폭포 당일 투어 패키지",
+                "description": "시원하게 더위를 식히고 휴식을 취하며 자연을 만끽하세요.",
+                "location": "불라, 카마리네스수르"
+            },
+            "caramoan": {
+                "title": "카라모안 섬 호핑",
+                "description": "카라모안의 아름다운 섬과 해변을 둘러보세요.",
+                "location": "카라모안, 카마리네스수르"
+            },
+            "isarog": {
+                "title": "이사로그산 모험",
+                "description": "하이킹을 하며 이사로그산 국립공원의 아름다움을 발견하세요.",
+                "location": "나가시, 카마리네스수르"
+            },
+            "cwc": {
+                "title": "CWC 웨이크보딩 체험",
+                "description": "세계적인 수준의 CWC 파크에서 웨이크보딩을 즐겨보세요.",
+                "location": "필리, 카마리네스수르"
+            },
+            "malabsay": {
+                "title": "말랍사이 폭포 투어",
+                "description": "경치 좋은 말랍사이 폭포에서 상쾌한 시간을 보내세요.",
+                "location": "나가시, 카마리네스수르"
+            },
+            "buhi": {
+                "title": "부히 호수 생태 투어",
+                "description": "여유로운 보트 투어를 즐기고 시나라판 물고기를 만나보세요.",
+                "location": "부히, 카마리네스수르"
+            },
+            "iriga": {
+                "title": "이리가산 트레킹",
+                "description": "이리가산 정상까지 올라 숨 막히는 경치를 감상하세요.",
+                "location": "이리가시, 카마리네스수르"
+            },
+            "sabang": {
+                "title": "사방 해변 서핑",
+                "description": "현지 서핑 명소인 사방 해변에서 파도를 타보세요.",
+                "location": "칼라방가, 카마리네스수르"
+            }
         },
         "scrollAccLeft": "숙박 목록 왼쪽으로 스크롤",
         "scrollAccRight": "숙박 목록 오른쪽으로 스크롤",

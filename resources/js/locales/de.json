@@ -415,14 +415,46 @@
         "tourPackageFallback": "Tourpaket",
         "accommodationPackageFallback": "Unterkunftspaket",
         "demoPackages": {
-            "nalatala": { "title": "Tagesausflug zu den Nalatala-Wasserfällen", "description": "Kühlen Sie sich ab, entspannen Sie und genießen Sie die Natur.", "location": "Bula, Camarines Sur" },
-            "caramoan": { "title": "Inselhüpfen in Caramoan", "description": "Entdecken Sie die beeindruckenden Inseln und Strände von Caramoan.", "location": "Caramoan, Camarines Sur" },
-            "isarog": { "title": "Abenteuer am Mt. Isarog", "description": "Wandern Sie und entdecken Sie die Schönheit des Mt.-Isarog-Nationalparks.", "location": "Naga City, Camarines Sur" },
-            "cwc": { "title": "Wakeboard-Erlebnis im CWC", "description": "Probieren Sie Wakeboarden im erstklassigen CWC-Park aus.", "location": "Pili, Camarines Sur" },
-            "malabsay": { "title": "Tour zu den Malabsay-Wasserfällen", "description": "Erfrischen Sie sich an den malerischen Malabsay-Wasserfällen.", "location": "Naga City, Camarines Sur" },
-            "buhi": { "title": "Ökotour am Buhi-See", "description": "Genießen Sie eine entspannte Bootsfahrt und entdecken Sie den Sinarapan-Fisch.", "location": "Buhi, Camarines Sur" },
-            "iriga": { "title": "Trekking am Mt. Iriga", "description": "Wandern Sie zum Gipfel des Mt. Iriga und genießen Sie die atemberaubende Aussicht.", "location": "Iriga City, Camarines Sur" },
-            "sabang": { "title": "Surfen am Sabang Beach", "description": "Reiten Sie die Wellen am Sabang Beach, einem lokalen Surfspot.", "location": "Calabanga, Camarines Sur" }
+            "nalatala": {
+                "title": "Tagesausflug zu den Nalatala-Wasserfällen",
+                "description": "Kühlen Sie sich ab, entspannen Sie und genießen Sie die Natur.",
+                "location": "Bula, Camarines Sur"
+            },
+            "caramoan": {
+                "title": "Inselhüpfen in Caramoan",
+                "description": "Entdecken Sie die beeindruckenden Inseln und Strände von Caramoan.",
+                "location": "Caramoan, Camarines Sur"
+            },
+            "isarog": {
+                "title": "Abenteuer am Mt. Isarog",
+                "description": "Wandern Sie und entdecken Sie die Schönheit des Mt.-Isarog-Nationalparks.",
+                "location": "Naga City, Camarines Sur"
+            },
+            "cwc": {
+                "title": "Wakeboard-Erlebnis im CWC",
+                "description": "Probieren Sie Wakeboarden im erstklassigen CWC-Park aus.",
+                "location": "Pili, Camarines Sur"
+            },
+            "malabsay": {
+                "title": "Tour zu den Malabsay-Wasserfällen",
+                "description": "Erfrischen Sie sich an den malerischen Malabsay-Wasserfällen.",
+                "location": "Naga City, Camarines Sur"
+            },
+            "buhi": {
+                "title": "Ökotour am Buhi-See",
+                "description": "Genießen Sie eine entspannte Bootsfahrt und entdecken Sie den Sinarapan-Fisch.",
+                "location": "Buhi, Camarines Sur"
+            },
+            "iriga": {
+                "title": "Trekking am Mt. Iriga",
+                "description": "Wandern Sie zum Gipfel des Mt. Iriga und genießen Sie die atemberaubende Aussicht.",
+                "location": "Iriga City, Camarines Sur"
+            },
+            "sabang": {
+                "title": "Surfen am Sabang Beach",
+                "description": "Reiten Sie die Wellen am Sabang Beach, einem lokalen Surfspot.",
+                "location": "Calabanga, Camarines Sur"
+            }
         },
         "scrollAccLeft": "Unterkünfte nach links scrollen",
         "scrollAccRight": "Unterkünfte nach rechts scrollen",
