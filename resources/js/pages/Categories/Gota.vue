@@ -68,15 +68,18 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     </section>
     <div class="relative min-h-[10vh] bg-slate-900">
         <div class="fixed inset-0 z-0">
-            <img src="images/Gota Assets/bg-4.jpg" class="h-full w-full object-cover" />
+            <img src="/images/Gota Assets/bg-4.jpg" class="h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
             <div class="absolute inset-0 bg-black/40"></div>
         </div>
 
         <div class="relative z-10">
             <div class="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
                 <img
-                    src="images/Gota Assets/GOTA-White.png"
+                    src="/images/Gota Assets/GOTA-White.png"
                     class="z-50 -mt-30 transition-all duration-1000 ease-in-out"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
                     :class="isShrunk ? '-mb-15 h-40 translate-y-[-35vh]' : 'h-1/2 translate-y-0'"
                 />
 
@@ -103,7 +106,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                             <p
                                                 class="mb-6 inline-block w-full rounded-full text-center font-serif text-3xl font-bold tracking-wide text-blue-900 uppercase italic"
                                             >
-                                                {{ item.title || 'Accommodation' }}
+                                                {{ item.title || $t('venues.gota.fallbackTitle') }}
                                             </p>
 
                                             <!-- <h2 class="text-6xl font-serif italic text-gray-800 mb-2">{{ item.name }}</h2> -->
@@ -194,7 +197,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                         </span>
                                                     </div>
                                                     <div class="flex items-center gap-1 text-3xl font-bold">
-                                                        <span class="text-lg font-normal text-gray-600">Per Night</span>
+                                                        <span class="text-lg font-normal text-gray-600">{{ $t('venues.gota.perNight') }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -204,7 +207,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                             class="w-full rounded-2xl bg-blue-600 py-4 text-lg font-bold text-white shadow-lg shadow-blue-200 transition-all hover:bg-blue-700 active:scale-95"
                                             @click="bookNow(item.id)"
                                         >
-                                            Book Now
+                                            {{ $t('actions.book') }}
                                         </button>
                                     </div>
 

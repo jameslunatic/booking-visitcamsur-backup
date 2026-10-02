@@ -91,29 +91,29 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 
 <template>
     <Head v-if="isVillasPage">
-        <title>Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur | VisitCamSur</title>
+        <title>{{ $t('venues.villas.title') }}</title>
         <meta
             name="description"
-            content="Stay at Villa Del Rey in CamSur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur."
+            :content="$t('venues.villas.description')"
         />
         <meta
             name="keywords"
-            content="Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation CamSur"
+            :content="$t('venues.villas.keywords')"
         />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/villas" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/villas" />
-        <meta property="og:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur" />
+        <meta property="og:title" :content="$t('venues.villas.ogTitle')" />
         <meta
             property="og:description"
-            content="Premium Villas, Cabins, Dwell, and Cabana accommodations in CamSur. Book your CamSur getaway."
+            :content="$t('venues.villas.ogDescription')"
         />
         <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Villa Del Rey — Villas, Cabins, Dwell & Cabanas" />
-        <meta name="twitter:description" content="Premium accommodations in CamSur." />
+        <meta name="twitter:title" :content="$t('venues.villas.twitterTitle')" />
+        <meta name="twitter:description" :content="$t('venues.villas.twitterDescription')" />
         <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
     </Head>
 
@@ -137,8 +137,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                     class="flex flex-col items-center justify-center text-[#035095] transition-all duration-200 ease-in-out"
                     :class="isShrunk && activeCard === 1 ? 'scale-50 opacity-0' : '-mt-10 h-45'"
                 >
-                    <span class="text-4xl">Your Home for Rest and Adventure</span>
-                    <span>"Relax by the water, live the moment."</span>
+                    <span class="text-4xl">{{ $t('venues.villas.tagline') }}</span>
+                    <span>{{ $t('venues.villas.quote') }}</span>
                 </div>
 
                 <div
@@ -408,7 +408,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -443,7 +443,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                         <div
                                                             class="rounded-full bg-[#1E88E5] px-6 py-3 text-2xl font-semibold text-white hover:bg-[#1871be]"
                                                         >
-                                                            Book Now
+                                                            {{ $t('actions.book') }}
                                                         </div>
                                                     </button>
                                                 </div>
@@ -725,7 +725,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -760,7 +760,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                         <div
                                                             class="rounded-full bg-[#1E88E5] px-6 py-3 text-2xl font-semibold text-white hover:bg-[#1871be]"
                                                         >
-                                                            Book Now
+                                                            {{ $t('actions.book') }}
                                                         </div>
                                                     </button>
                                                 </div>
@@ -1042,7 +1042,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
                                                             </div>
 
                                                         </div>
@@ -1052,7 +1052,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                         <div
                                                             class="rounded-full bg-[#1E88E5] px-6 py-3 text-2xl font-semibold text-white hover:bg-[#1871be]"
                                                         >
-                                                            Book Now
+                                                            {{ $t('actions.book') }}
                                                         </div>
                                                     </button>
                                                 </div>
@@ -1334,7 +1334,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">Total Package Price</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1343,7 +1343,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                         <div
                                                             class="rounded-full bg-[#1E88E5] px-6 py-3 text-2xl font-semibold text-white hover:bg-[#1871be]"
                                                         >
-                                                            Book Now
+                                                            {{ $t('actions.book') }}
                                                         </div>
                                                     </button>
                                                 </div>
