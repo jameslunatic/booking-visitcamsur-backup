@@ -1,138 +1,4 @@
 {
-    "howToGetHere": {
-        "airplaneTitle": "Travel by Airplane",
-        "busTitle": "Travel by Provincial Bus",
-        "privateVehicleTitle": "Travel by Private Vehicle",
-        "averageTravelTime": "Average Travel Time",
-        "busTravelTime": "8 to 10 Hours",
-        "drivingTravelTime": "8 to 10 Hours",
-        "distanceFromManila": "Distance from Manila",
-        "distanceValue": "~400 Kilometers",
-        "manila": "Manila",
-        "daraga": "Daraga",
-        "flightDuration": "45 mins",
-        "dailyFlights": "Daily Flights",
-        "availableAirlines": "Available Airlines",
-        "departsAtTerminal": "Departs from NAIA Terminal {terminal}",
-        "airportInformation": "Airport Information",
-        "airportDescription": "Serving as the premier gateway to Southern Luzon, Bicol International Airport in Daraga, Albay, offers travelers modern terminal facilities and breathtaking, unobstructed views of the iconic Mayon Volcano. Dubbed the country's most scenic airport, this transportation hub connects visitors to the region's adventure destinations, cultural landmarks, and natural wonders. Taxis and vans are available on arrival.",
-        "popularBusOperators": "Popular Bus Operators",
-        "routeManilaNaga": "Manila to Naga City",
-        "sleeperBed": "Sleeper Bed",
-        "restroomOnboard": "Restroom on board",
-        "routeCubaoNaga": "Cubao to Naga City",
-        "routePasayNaga": "Pasay/PITX to Naga",
-        "standardAircon": "Standard Air-conditioned",
-        "mainDepartureTerminals": "Main Departure Terminals",
-        "cubaoTerminal": "Araneta Center Cubao",
-        "cubaoDescription": "A major hub for buses bound for Bicol, centrally located in Quezon City.",
-        "pitxTerminal": "PITX (Parañaque)",
-        "pitxDescription": "A modern integrated terminal, convenient for travelers from southern Metro Manila.",
-        "otherTerminal": "Araneta Center Cubao",
-        "otherTerminalDescription": "Several private terminals are located along the EDSA-Taft area.",
-        "tripOverview": "Trip Overview",
-        "metroManila": "Metro Manila",
-        "metroManilaDescription": "Start early to avoid city traffic. Head south via SLEX (South Luzon Expressway) and connect to STAR Tollway.",
-        "quezonProvince": "Quezon Province",
-        "quezonDescription": "Exit at Sto. Tomas, Batangas and follow the Pan-Philippine Highway via San Pablo, Lucena, and the scenic Atimonan Zigzag Road.",
-        "andayaHighway": "Andaya Highway",
-        "andayaDescription": "From Quezon, take the Rolando Andaya Highway (formerly Quirino Highway), a faster route directly to Camarines Sur.",
-        "camarinesSur": "Camarines Sur",
-        "camarinesSurDescription": "Welcome to CamSur! Follow the local highway to Naga City, Pili (Capitol), or your resort destination.",
-        "openRoute": "Open Route in Google Maps",
-        "travelTips": "Travel Tips",
-        "travelEarly": "Travel Early",
-        "travelEarlyDescription": "Leave Manila around 3:00 or 4:00 AM to avoid heavy traffic in Laguna and Quezon provinces.",
-        "gasStops": "Fuel Stops",
-        "gasStopsDescription": "Fill your tank before entering Andaya Highway, where gas stations and rest stops are limited.",
-        "roadConditions": "Road Conditions",
-        "roadConditionsDescription": "Drive carefully around Atimonan and Tagkawayan, where roads are winding and provincial buses are large."
-    },
-    "contactPage": {
-        "title": "Contact Us",
-        "customerSupport": "Customer Support",
-        "phone": "Phone:",
-        "email": "Email:",
-        "connect": "Connect with us"
-    },
-    "authPages": {
-        "loginTitle": "Log in",
-        "registerTitle": "Register",
-        "logoAlt": "Visit CamSur logo",
-        "landscapeAlt": "Mountain landscape",
-        "loginDescription": "From pristine beaches to thrilling adventures, experience the natural beauty and rich culture of CamSur. Book your perfect getaway today.",
-        "registerDescription": "Join thousands of travelers discovering the beauty of CamSur. Create your account and start your adventure today.",
-        "mountainAdventures": "Mountain Adventures",
-        "beachEscapes": "Beach Escapes",
-        "activities": "Activities",
-        "welcomeBack": "Welcome Back!",
-        "signInPrompt": "Sign in to continue your journey",
-        "continueGoogle": "Continue with Google",
-        "orUsername": "Or continue with username",
-        "username": "Username",
-        "enterUsername": "Enter your username",
-        "password": "Password",
-        "enterPassword": "Enter your password",
-        "forgotPassword": "Forgot password?",
-        "keepSignedIn": "Keep me signed in",
-        "signIn": "Sign In",
-        "signingIn": "Signing In...",
-        "noAccount": "Don't have an account?",
-        "createFreeAccount": "Create your free account →",
-        "copyright": "© 2025 Visit CamSur. Discover the beauty of Camarines Sur.",
-        "invalidCredentials": "Invalid credentials",
-        "createAccount": "Create Your Account",
-        "registerIntro": "Join the adventure in just a few steps",
-        "stepAccount": "Account Details",
-        "stepAccountDescription": "Basic account information",
-        "stepPersonal": "Personal Info",
-        "stepPersonalDescription": "Personal information",
-        "stepContact": "Contact Details",
-        "stepContactDescription": "Contact information",
-        "stepAddress": "Address",
-        "stepAddressDescription": "Complete address",
-        "emailAddress": "Email Address",
-        "enterEmail": "Enter your email",
-        "chooseUsername": "Choose a username",
-        "createPassword": "Create a password",
-        "confirmPassword": "Confirm Password",
-        "confirmYourPassword": "Confirm your password",
-        "firstName": "First Name",
-        "enterFirstName": "First name",
-        "middleName": "Middle Name",
-        "middleNameOptional": "Middle name (optional)",
-        "lastName": "Last Name",
-        "enterLastName": "Last name",
-        "birthDate": "Birth Date",
-        "gender": "Gender",
-        "selectGender": "Select gender",
-        "male": "Male",
-        "female": "Female",
-        "other": "Other",
-        "mobileNumber": "Mobile Number",
-        "enterMobileNumber": "Enter mobile number",
-        "nationality": "Nationality",
-        "enterNationality": "Enter nationality",
-        "country": "Country",
-        "selectCountry": "Select country",
-        "stateProvince": "State/Province",
-        "selectStateProvince": "Select state/province",
-        "cityMunicipality": "City/Municipality",
-        "selectCityMunicipality": "Select city/municipality",
-        "barangay": "Barangay",
-        "enterBarangay": "Enter barangay",
-        "selectBarangay": "Select barangay",
-        "houseStreetNumber": "House/Street Number",
-        "enterHouseStreetNumber": "Enter house/street number",
-        "previous": "Previous",
-        "next": "Next",
-        "creatingAccount": "Creating Account...",
-        "registrationSuccess": "Registration Successful!",
-        "registrationWelcome": "Welcome to Visit CamSur! Your account has been created successfully. You can now sign in to start exploring the beautiful destinations of Camarines Sur.",
-        "continueToLogin": "Continue to Login",
-        "alreadyHaveAccount": "Already have an account?",
-        "signInToAccount": "Sign in to your account →"
-    },
     "common": {
         "unavailable": "Translation unavailable",
         "notAvailable": "Not available",
@@ -390,72 +256,6 @@
         "byBusHint": "8-10 hours bus ride from Cubao or Pasay terminals.",
         "privateVehicle": "Private Vehicle",
         "privateVehicleHint": "Scenic drive via Pan-Philippine Highway",
-        "promoUpcomingEvent": "Upcoming Event",
-        "discoverEvent": "Discover Event",
-        "discoverCamSurEyebrow": "Discover Cam Sur",
-        "upcomingEventsDescription": "Discover festivals, sports, celebrations, and experiences happening across Camarines Sur.",
-        "viewAllEvents": "View All Events",
-        "viewAllEventsArrow": "View All Events →",
-        "freeEvent": "Free Event",
-        "free": "Free",
-        "viewEvent": "View Event →",
-        "closePromotion": "Close promotion",
-        "upcomingEventFallback": "Upcoming event",
-        "defaultLocation": "Camarines Sur",
-        "startingPackagePrice": "Starting Package Price",
-        "multipleAccommodationOptions": "Multiple accommodation options available",
-        "lowestPriceAmongPackages": "Lowest Price Among Packages",
-        "viewPackage": "View Package",
-        "bookedSuffix": "Booked",
-        "landscapeAlt": "Camarines Sur landscape",
-        "logoAlt": "Visit CamSur logo",
-        "wavesAlt": "Waves",
-        "likeAccommodation": "Like accommodation",
-        "likeExperience": "Like experience",
-        "tourPackageFallback": "Tour Package",
-        "accommodationPackageFallback": "Accommodation Package",
-        "demoPackages": {
-            "nalatala": {
-                "title": "Nalatala Falls Day Tour Package",
-                "description": "Cool off, unwind, and enjoy nature at its best.",
-                "location": "Bula, Camarines Sur"
-            },
-            "caramoan": {
-                "title": "Caramoan Island Hopping",
-                "description": "Explore the stunning islands and beaches of Caramoan.",
-                "location": "Caramoan, Camarines Sur"
-            },
-            "isarog": {
-                "title": "Mt. Isarog Adventure",
-                "description": "Hike and discover the beauty of Mt. Isarog National Park.",
-                "location": "Naga City, Camarines Sur"
-            },
-            "cwc": {
-                "title": "CWC Wakeboarding Experience",
-                "description": "Try wakeboarding at the world-class CWC park.",
-                "location": "Pili, Camarines Sur"
-            },
-            "malabsay": {
-                "title": "Malabsay Falls Tour",
-                "description": "Refresh yourself at the scenic Malabsay Falls.",
-                "location": "Naga City, Camarines Sur"
-            },
-            "buhi": {
-                "title": "Lake Buhi Eco Tour",
-                "description": "Enjoy a relaxing boat tour and see the sinarapan fish.",
-                "location": "Buhi, Camarines Sur"
-            },
-            "iriga": {
-                "title": "Mt. Iriga Trekking",
-                "description": "Trek to the summit of Mt. Iriga for breathtaking views.",
-                "location": "Iriga City, Camarines Sur"
-            },
-            "sabang": {
-                "title": "Sabang Beach Surfing",
-                "description": "Catch the waves at Sabang Beach, a local surf spot.",
-                "location": "Calabanga, Camarines Sur"
-            }
-        },
         "scrollAccLeft": "Scroll accommodations left",
         "scrollAccRight": "Scroll accommodations right",
         "scrollToursLeft": "Scroll tour packages left",
@@ -787,19 +587,7 @@
         "helpCenter": "Help Center",
         "contactUs": "Contact Us",
         "socialMedia": "Social Media",
-        "facebook": "Facebook",
-        "x": "X",
-        "instagram": "Instagram",
-        "youtube": "YouTube",
-        "tiktok": "TikTok",
         "copyright": "© {year} VisitCamSur. All rights reserved."
-    },
-    "categoryIcons": {
-        "cwc": "CWC",
-        "piliGroveGolfClub": "Pili Grove Golf Club",
-        "camSurPickleballClub": "CamSur Pickleball Club",
-        "villaDelReyAccommodation": "Villa del Rey Accommodation",
-        "gotaVillageResort": "Gota Village Resort"
     },
     "languageSelector": {
         "label": "Language",
@@ -807,56 +595,56 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur — Home of Survivor, Home of Adventure | CamSur Tour Packages, Hotels & Experiences",
+            "title": "VisitCamSur — Home of Survivor, Home of Adventure | Camarines Sur Tour Packages, Hotels & Experiences",
             "ogTitle": "VisitCamSur — Home of Survivor, Home of Adventure",
-            "description": "VisitCamSur is the official tourism and booking platform for CamSur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort."
+            "description": "VisitCamSur is the official tourism and booking platform for Camarines Sur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota Village Resort."
         },
         "tourPackages": {
-            "title": "CamSur Tour Packages — Curated Adventures Across CamSur | VisitCamSur",
-            "ogTitle": "CamSur Tour Packages — Curated Adventures Across CamSur",
-            "description": "Browse and book curated tour packages across CamSur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more."
+            "title": "CamSur Tour Packages — Curated Adventures Across Camarines Sur | VisitCamSur",
+            "ogTitle": "CamSur Tour Packages — Curated Adventures Across Camarines Sur",
+            "description": "Browse and book curated tour packages across Camarines Sur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more."
         },
         "accommodations": {
             "title": "CamSur Accommodation Packages — Book Hotels, Villas & Resorts | VisitCamSur",
             "ogTitle": "CamSur Accommodation Packages — Book Hotels, Villas & Resorts",
-            "description": "Find and book the best accommodation packages in CamSur — villas, cabins, resorts, and hotels."
+            "description": "Find and book the best accommodation packages in Camarines Sur — villas, cabins, resorts, and hotels."
         },
         "winter": {
-            "title": "CamSur Winter Packages — Seasonal Getaway Offers in CamSur | VisitCamSur",
+            "title": "CamSur Winter Packages — Seasonal Getaway Offers in Camarines Sur | VisitCamSur",
             "ogTitle": "CamSur Winter Packages — Seasonal Getaway Offers",
-            "description": "Limited-time winter packages in CamSur — cool-season getaways and holiday escapes."
+            "description": "Limited-time winter packages in Camarines Sur — cool-season getaways and holiday escapes."
         },
         "upcomingEvents": {
             "title": "CamSur Upcoming Events Packages — Festivals & Event Getaways | VisitCamSur",
             "ogTitle": "CamSur Upcoming Events Packages — Festivals & Event Getaways",
-            "description": "Book accommodation packages tied to upcoming festivals and events in CamSur."
+            "description": "Book accommodation packages tied to upcoming festivals and events in Camarines Sur."
         },
         "experiences": {
-            "title": "CamSur Experiences — Adventures, Tours & Activities in CamSur | VisitCamSur",
+            "title": "CamSur Experiences — Adventures, Tours & Activities in Camarines Sur | VisitCamSur",
             "ogTitle": "CamSur Experiences — Adventures, Tours & Activities",
-            "description": "Discover unforgettable experiences in CamSur — mountain biking, ATV, island hopping, waterfall trekking, wakeboarding, and more."
+            "description": "Discover unforgettable experiences in Camarines Sur — mountain biking, ATV, island hopping, waterfall trekking, wakeboarding, and more."
         },
         "articles": {
-            "title": "CamSur Articles — Travel Guides & Stories from CamSur | VisitCamSur",
+            "title": "CamSur Articles — Travel Guides & Stories from Camarines Sur | VisitCamSur",
             "ogTitle": "CamSur Articles — Travel Guides & Stories",
-            "description": "Curated articles about CamSur — travel guides, local insights, destination spotlights, and stories."
+            "description": "Curated articles about Camarines Sur — travel guides, local insights, destination spotlights, and stories."
         },
         "destinations": {
-            "title": "CamSur Destinations — Top Places to Visit in CamSur | VisitCamSur",
-            "ogTitle": "CamSur Destinations — Top Places to Visit in CamSur",
-            "description": "Explore the best destinations in CamSur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
+            "title": "CamSur Destinations — Top Places to Visit in Camarines Sur | VisitCamSur",
+            "ogTitle": "CamSur Destinations — Top Places to Visit in Camarines Sur",
+            "description": "Explore the best destinations in Camarines Sur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
         },
         "packageDetails": {
             "title": "Tour Package — VisitCamSur",
             "titleNamed": "{name} — Book on VisitCamSur",
             "titleWithLocation": "{name} in {location} — Book on VisitCamSur",
-            "description": "Book this CamSur tour package on VisitCamSur — Home of Survivor, Home of Adventure."
+            "description": "Book this Camarines Sur tour package on VisitCamSur — Home of Survivor, Home of Adventure."
         },
         "accommodationDetails": {
             "title": "Accommodation — VisitCamSur",
             "titleNamed": "{name} — Book Your Stay on VisitCamSur",
             "titleWithLocation": "{name} in {location} — Book Your Stay on VisitCamSur",
-            "description": "Book this CamSur accommodation on VisitCamSur — your CamSur getaway awaits."
+            "description": "Book this Camarines Sur accommodation on VisitCamSur — your CamSur getaway awaits."
         },
         "booking": {
             "title": "Package Selection - Visit CamSur"
@@ -869,19 +657,19 @@
         "eyebrow": "Promotion Package",
         "titleLine1": "Limited offers.",
         "titleLine2": "Lasting memories.",
-        "body": "Make the most of your trip with seasonal deals on stays, tours and adventures across CamSur. From CWC's winter packages to exclusive bundles, these promotions won't last long, so book while slots are open.",
+        "body": "Make the most of your trip with seasonal deals on stays, tours and adventures across Camarines Sur. From CWC's winter packages to exclusive bundles, these promotions won't last long, so book while slots are open.",
         "cwcAlt": "CWC Tropicable Winter Packages 2026–2027",
         "adAlt": "CamSur Sports Getaway package"
     },
     "homeTest": {
         "meta": {
             "title": "Visit CamSur — Adventure Begins Here",
-            "description": "Discover CamSur—from Caramoan and CWC to Mount Isarog, Lake Buhi, local festivals, resorts, and travel essentials."
+            "description": "Discover Camarines Sur—from Caramoan and CWC to Mount Isarog, Lake Buhi, local festivals, resorts, and travel essentials."
         },
         "hero": {
             "skip": "Skip to content",
-            "posterAlt": "Adventure in CamSur",
-            "eyebrow": "CamSur, Philippines",
+            "posterAlt": "Adventure in Camarines Sur",
+            "eyebrow": "Camarines Sur, Philippines",
             "titleLine1": "Adventure",
             "titleLine2": "begins here.",
             "lead": "From Caramoan’s turquoise coves to world-class wakeboarding, mountain trails and living Bicolano traditions—find your own rhythm in CamSur.",
@@ -970,21 +758,21 @@
             "button": "Explore official bookings"
         },
         "footer": {
-            "tagline": "Beaches, mountains, lakes, festivals and world-class adventure in CamSur, at the heart of the Bicol Region.",
+            "tagline": "Beaches, mountains, lakes, festivals and world-class adventure in Camarines Sur, at the heart of the Bicol Region.",
             "explore": "Explore",
             "visitorInfo": "Visitor information",
             "officialSite": "Official Visit CamSur site",
             "bookings": "Bookings",
-            "concept": "Tourism concept site for CamSur.",
+            "concept": "© 2026 VisitCamSur. All rights reserved.",
             "responsible": "Travel responsibly · Respect local communities and natural places."
         },
         "packages": {
-            "eyebrow": "Stay & Experience",
+            "eyebrow": "Stay & experience",
             "title": "Packages made for the way you travel.",
             "body": "Pair a comfortable CamSur stay with wakeboarding, golf, island time or an inland adventure. Browse featured official listings, then complete availability and booking through Visit CamSur.",
             "tabsLabel": "CamSur package types",
             "stayTab": "Accommodation packages",
-            "activityTab": "Tour Packages",
+            "activityTab": "Activity packages",
             "listedPrice": "Listed package price",
             "fromPerPerson": "From, per person",
             "viewPackage": "View package",
@@ -995,90 +783,6 @@
             "guests": "{count} guests",
             "totalStartsAt": "Total package price starts at",
             "viewPackages": "View packages"
-        }
-    },
-    "venues": {
-        "cwc": {
-            "intro": "The park offers an action-filled vacation for thrill-seekers of all skill levels, with a variety of obstacles, jumps, and rails to conquer. Despite its world-class reputation, the cable park offers friendly prices, making it an affordable destination for wakeboarding and wakeskating enthusiasts. Whether you're a beginner or a pro, the cable park is the ultimate destination for an unforgettable wakeboarding and wakeskating experience.",
-            "largest": "The world-class cable park is the largest in the country, sprawling over 6 hectares of land. With its state-of-the-art facilities, the cable park has become a favorite among international wakeboarders and wakeskaters.",
-            "wakeboarding": "WAKEBOARDING",
-            "membership": "MEMBERSHIP",
-            "oneWeek": "1 WEEK",
-            "twoWeeks": "2 WEEKs",
-            "oneMonth": "1 month",
-            "threeMonths": "3 months",
-            "sixMonths": "6 months",
-            "oneYear": "1 year",
-            "wholeDay": "Whole day",
-            "dayHours": "( 8:00 AM - 6:00 PM )",
-            "notInclusive": "Not inclusive of rental gear and equipment",
-            "notTransferable": "Not transferable and non-refundable",
-            "equipment": "equipment",
-            "rental": "rental",
-            "lifevest": "Lifevest and helmet with 500 deposit + ID",
-            "massage": "MASSAGE",
-            "lakeside": "Lakeside",
-            "roomService": "Room Service",
-            "swimmingPool": "Swimming POOL",
-            "dayRate": "Day Rate ( 8:00 AM - 6:00 PM )",
-            "adult": "Adult",
-            "children": "Children",
-            "adultAge": "( 11 Years Old and Above )",
-            "childAge": "( 10 Years Old and Below )",
-            "atvTitle": "ATV ADVENTURE TRAIL",
-            "atvIntro": "Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.",
-            "funTrail": "Fun Trail",
-            "snakeTrail": "snake Trail",
-            "enduroTrail": "enduro Trail",
-            "beginner": "BEGINNER",
-            "features": "FEATURES",
-            "terrainLevel": "Level Terrain,",
-            "terrainMuddy": "Slightly Muddy",
-            "atv": "ATV",
-            "backride": "+Backride",
-            "restaurantMenu": "Restaurant Menu",
-            "seeFullMenu": "See Full Menu >",
-            "zeachBlurb": "Grab a bite, sip something cool, and soak in the good vibes at CWC."
-        },
-        "pili": {
-            "headline": "THE NEWEST GOLF COURSE SOUTH OF LUZON",
-            "description": "Escape the city and unwind with a relaxing round of golf at our scenic 9-hole course overlooking Mt. Isarog. Enjoy premium facilities and a peaceful setting perfect for both beginners and seasoned players. No gear? We’ve got you covered with easy rentals—just swing, play, and relax on the greens.",
-            "gallery": "Gallery",
-            "galleryAlt": "Pili Grove Image",
-            "executiveGolf": "EXECUTIVE GOLF",
-            "hole9": "9 HOLE",
-            "hole18": "18 HOLE",
-            "green": "GREEN",
-            "regularRate": "REGULAR RATE",
-            "nightRate": "NIGHT RATE",
-            "regularHours": "6am - 5:29pm",
-            "nightHours": "5:30pm - 9:00pm",
-            "perHour": "PER HOUR",
-            "drivingRange": "DRIVING RANGE",
-            "dayRate": "DAY RATE",
-            "regularAndNight": "REGULAR AND NIGHT RATE",
-            "proCoaching": "PRO GOLF COACHING",
-            "teeGirl": "TEE GIRL",
-            "golfRentals": "GOLF CLUB RENTALS",
-            "maxPlayers": "MAX 2 PLAYERS",
-            "birdies": "BIRDIES BAR",
-            "birdiesBlurb": "Unwind after a round or simply enjoy a peaceful dining experience. Food, drinks, and a perfect atmosphere await."
-        },
-        "gota": {
-            "perNight": "Per Night",
-            "fallbackTitle": "Accommodation"
-        },
-        "villas": {
-            "title": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur | VisitCamSur",
-            "ogTitle": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur",
-            "twitterTitle": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas",
-            "tagline": "Your Home for Rest and Adventure",
-            "quote": "\"Relax by the water, live the moment.\"",
-            "totalPackagePrice": "Total Package Price",
-            "description": "Stay at Villa Del Rey in CamSur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur.",
-            "keywords": "Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation CamSur",
-            "ogDescription": "Premium Villas, Cabins, Dwell, and Cabana accommodations in CamSur. Book your CamSur getaway.",
-            "twitterDescription": "Premium accommodations in CamSur."
         }
     }
 }

@@ -172,6 +172,22 @@
             <div class="fixed top-5 right-5 z-[9999] space-y-3">
                 <ToastContainer />
             </div>
+            <video
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+                poster="https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg"
+            >
+                <source
+                    src="https://d39671ltvq7nin.cloudfront.net/videos/This+is+CamSur+(no+text).mp4"
+                    type="video/mp4"
+                />
+            </video>
+            <!-- Hero image carousel temporarily disabled; retained for restoration.
             <div class="absolute inset-0">
                 <img
                     :src="bgImages[heroAIndex]"
@@ -201,6 +217,7 @@
                     "
                 />
             </div>
+            -->
             <div class="absolute inset-0 bg-black/10"></div>
             <div class="flex max-w-full flex-col items-center justify-center">
                 <div class="relative w-full">
@@ -2781,28 +2798,36 @@ async function fetchWinterPackages() {
 //     '/images/banners/12.jpg',
 // ];
 
-const bgImages = [
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401082548_0358_D.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250403181516_0549_D-Enhanced-NR.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250311151932_0544_D.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250331080140_0240_D.jpg',
-    'https://d39671ltvq7nin.cloudfront.net/front_page/DJI_0123.jpg',
+// const bgImages = [
+//     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg',
+//     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401082548_0358_D.jpg',
+//     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250403181516_0549_D-Enhanced-NR.jpg',
+//     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250311151932_0544_D.jpg',
+//     'https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250331080140_0240_D.jpg',
+//     'https://d39671ltvq7nin.cloudfront.net/front_page/DJI_0123.jpg',
+// ];
+//
+//
+//
+const allowedBannerNames = [
+    'Winter Package Promo',
+    'CWC Promo',
+    'Villas Promo',
+    'Tour Package Promo',
 ];
-
-const allowedBannerNames = ['Winter Package Promo', 'CWC Promo', 'Villas Promo', 'Tour Package Promo'];
 
 const banners = ref<any[]>([]);
 const upcomingEvents = ref<any[]>([]);
 
 // const bannerIndex = ref(0);
 const introBanner = ref(false);
-const heroTopIsA = ref(true);
-const heroAIndex = ref(0);
-const heroBIndex = ref(1);
+// const heroTopIsA = ref(true);
+// const heroAIndex = ref(0);
+// const heroBIndex = ref(1);
+//
 const isZoomed = ref(false);
 let bannerInterval: any = null;
-let heroInterval: any = null;
+// let heroInterval: any = null;
 let introBannerTimeout: any = null;
 
 // Disable scrolling when intro banner is shown
@@ -2824,37 +2849,38 @@ watch(introBanner, (newVal) => {
 // const bg = ref<string[]>([]);
 // const banners = ref<string[]>([]);
 
-function preloadImage(url: string) {
-    return new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve();
-        img.onerror = () => resolve();
-        img.src = url;
-    });
-}
-
-async function advanceHeroBackground() {
-    if (!bgImages.length) return;
-
-    const currentIndex = heroTopIsA.value ? heroAIndex.value : heroBIndex.value;
-    const nextIndex = (currentIndex + 1) % bgImages.length;
-    const nextUrl = bgImages[nextIndex];
-
-    await preloadImage(nextUrl);
-
-    if (heroTopIsA.value) {
-        heroBIndex.value = nextIndex;
-        requestAnimationFrame(() => {
-            heroTopIsA.value = false;
-        });
-    } else {
-        heroAIndex.value = nextIndex;
-        requestAnimationFrame(() => {
-            heroTopIsA.value = true;
-        });
-    }
-}
-
+// function preloadImage(url: string) {
+//     return new Promise<void>((resolve) => {
+//         const img = new Image();
+//         img.onload = () => resolve();
+//         img.onerror = () => resolve();
+//         img.src = url;
+//     });
+// }
+//
+// async function advanceHeroBackground() {
+//     if (!bgImages.length) return;
+//
+//     const currentIndex = heroTopIsA.value ? heroAIndex.value : heroBIndex.value;
+//     const nextIndex = (currentIndex + 1) % bgImages.length;
+//     const nextUrl = bgImages[nextIndex];
+//
+//     await preloadImage(nextUrl);
+//
+//     if (heroTopIsA.value) {
+//         heroBIndex.value = nextIndex;
+//         requestAnimationFrame(() => {
+//             heroTopIsA.value = false;
+//         });
+//     } else {
+//         heroAIndex.value = nextIndex;
+//         requestAnimationFrame(() => {
+//             heroTopIsA.value = true;
+//         });
+//     }
+// }
+//
+//
 function isPackageInCart(pkg): boolean {
     const cartItems = getCartItems.value;
     return cartItems.some((item) => item.id === pkg.id.toString());
@@ -2981,15 +3007,16 @@ function getBannerImage(name: string) {
     return banners.value.find((banner: any) => (banner.name || banner.title) === name)?.image_url || '/images/logo_blue.png';
 }
 
-onMounted(() => {
-    preloadImage(bgImages[0]);
-    preloadImage(bgImages[1] ?? bgImages[0]);
-
-    heroInterval = setInterval(() => {
-        advanceHeroBackground();
-    }, 5000);
-    // Zoom effect interval
-});
+// onMounted(() => {
+//     preloadImage(bgImages[0]);
+//     preloadImage(bgImages[1] ?? bgImages[0]);
+//
+//     heroInterval = setInterval(() => {
+//         advanceHeroBackground();
+//     }, 5000);
+//     // Zoom effect interval
+// });
+//
 onMounted(() => {
     // Test the seasonal events toast with image
     console.log('Testing seasonal events toast with image');
@@ -2998,7 +3025,7 @@ onMounted(() => {
 });
 onUnmounted(() => {
     clearInterval(bannerInterval);
-    clearInterval(heroInterval);
+    // clearInterval(heroInterval);
     // Clean up countdown intervals
 });
 
