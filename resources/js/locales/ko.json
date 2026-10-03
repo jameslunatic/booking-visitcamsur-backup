@@ -415,14 +415,46 @@
         "tourPackageFallback": "투어 패키지",
         "accommodationPackageFallback": "숙박 패키지",
         "demoPackages": {
-            "nalatala": { "title": "나랏알라 폭포 당일 투어 패키지", "description": "시원하게 더위를 식히고 휴식을 취하며 자연을 만끽하세요.", "location": "불라, 카마리네스수르" },
-            "caramoan": { "title": "카라모안 섬 호핑", "description": "카라모안의 아름다운 섬과 해변을 둘러보세요.", "location": "카라모안, 카마리네스수르" },
-            "isarog": { "title": "이사로그산 모험", "description": "하이킹을 하며 이사로그산 국립공원의 아름다움을 발견하세요.", "location": "나가시, 카마리네스수르" },
-            "cwc": { "title": "CWC 웨이크보딩 체험", "description": "세계적인 수준의 CWC 파크에서 웨이크보딩을 즐겨보세요.", "location": "필리, 카마리네스수르" },
-            "malabsay": { "title": "말랍사이 폭포 투어", "description": "경치 좋은 말랍사이 폭포에서 상쾌한 시간을 보내세요.", "location": "나가시, 카마리네스수르" },
-            "buhi": { "title": "부히 호수 생태 투어", "description": "여유로운 보트 투어를 즐기고 시나라판 물고기를 만나보세요.", "location": "부히, 카마리네스수르" },
-            "iriga": { "title": "이리가산 트레킹", "description": "이리가산 정상까지 올라 숨 막히는 경치를 감상하세요.", "location": "이리가시, 카마리네스수르" },
-            "sabang": { "title": "사방 해변 서핑", "description": "현지 서핑 명소인 사방 해변에서 파도를 타보세요.", "location": "칼라방가, 카마리네스수르" }
+            "nalatala": {
+                "title": "나랏알라 폭포 당일 투어 패키지",
+                "description": "시원하게 더위를 식히고 휴식을 취하며 자연을 만끽하세요.",
+                "location": "불라, 카마리네스수르"
+            },
+            "caramoan": {
+                "title": "카라모안 섬 호핑",
+                "description": "카라모안의 아름다운 섬과 해변을 둘러보세요.",
+                "location": "카라모안, 카마리네스수르"
+            },
+            "isarog": {
+                "title": "이사로그산 모험",
+                "description": "하이킹을 하며 이사로그산 국립공원의 아름다움을 발견하세요.",
+                "location": "나가시, 카마리네스수르"
+            },
+            "cwc": {
+                "title": "CWC 웨이크보딩 체험",
+                "description": "세계적인 수준의 CWC 파크에서 웨이크보딩을 즐겨보세요.",
+                "location": "필리, 카마리네스수르"
+            },
+            "malabsay": {
+                "title": "말랍사이 폭포 투어",
+                "description": "경치 좋은 말랍사이 폭포에서 상쾌한 시간을 보내세요.",
+                "location": "나가시, 카마리네스수르"
+            },
+            "buhi": {
+                "title": "부히 호수 생태 투어",
+                "description": "여유로운 보트 투어를 즐기고 시나라판 물고기를 만나보세요.",
+                "location": "부히, 카마리네스수르"
+            },
+            "iriga": {
+                "title": "이리가산 트레킹",
+                "description": "이리가산 정상까지 올라 숨 막히는 경치를 감상하세요.",
+                "location": "이리가시, 카마리네스수르"
+            },
+            "sabang": {
+                "title": "사방 해변 서핑",
+                "description": "현지 서핑 명소인 사방 해변에서 파도를 타보세요.",
+                "location": "칼라방가, 카마리네스수르"
+            }
         },
         "scrollAccLeft": "숙박 목록 왼쪽으로 스크롤",
         "scrollAccRight": "숙박 목록 오른쪽으로 스크롤",
@@ -755,7 +787,19 @@
         "helpCenter": "고객센터",
         "contactUs": "문의하기",
         "socialMedia": "소셜 미디어",
+        "facebook": "페이스북",
+        "x": "X",
+        "instagram": "인스타그램",
+        "youtube": "유튜브",
+        "tiktok": "틱톡",
         "copyright": "© {year} VisitCamSur. All rights reserved."
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "필리 그로브 골프 클럽",
+        "camSurPickleballClub": "캠수르 피클볼 클럽",
+        "villaDelReyAccommodation": "빌라 델 레이 숙박",
+        "gotaVillageResort": "고타 빌리지 리조트"
     },
     "languageSelector": {
         "label": "언어",
@@ -951,6 +995,90 @@
             "guests": "{count}명",
             "totalStartsAt": "패키지 총액 시작가",
             "viewPackages": "패키지 보기"
+        }
+    },
+    "venues": {
+        "cwc": {
+            "intro": "이 파크는 모든 실력의 스릴을 즐기는 분을 위해 장애물, 점프, 레일이 가득한 액션 휴가를 제공합니다. 세계적인 명성에도 요금은 부담 없이 책정되어 웨이크보드와 웨이크스케이트를 즐기기 좋은 곳입니다. 초보자든 숙련자든 잊지 못할 경험을 할 수 있는 케이블 파크입니다.",
+            "largest": "이 세계적 수준의 케이블 파크는 국내 최대 규모로, 6헥타르 부지에 펼쳐져 있습니다. 최신 시설을 갖추어 해외 웨이크보더와 웨이크스케이터에게 사랑받는 곳입니다.",
+            "wakeboarding": "웨이크보드",
+            "membership": "멤버십",
+            "oneWeek": "1주",
+            "twoWeeks": "2주",
+            "oneMonth": "1개월",
+            "threeMonths": "3개월",
+            "sixMonths": "6개월",
+            "oneYear": "1년",
+            "wholeDay": "하루 종일",
+            "dayHours": "( 오전 8:00 - 오후 6:00 )",
+            "notInclusive": "대여 장비는 포함되지 않습니다",
+            "notTransferable": "양도 및 환불 불가",
+            "equipment": "장비",
+            "rental": "대여",
+            "lifevest": "구명조끼와 헬멧, 보증금 500 및 신분증",
+            "massage": "마사지",
+            "lakeside": "레이크사이드",
+            "roomService": "룸서비스",
+            "swimmingPool": "수영장",
+            "dayRate": "주간 요금 ( 오전 8:00 - 오후 6:00 )",
+            "adult": "성인",
+            "children": "어린이",
+            "adultAge": "( 11세 이상 )",
+            "childAge": "( 10세 이하 )",
+            "atvTitle": "ATV 어드벤처 트레일",
+            "atvIntro": "캄수르의 자연을 달리는 ATV 어드벤처 트레일. 굽이마다 모험이 기다립니다.",
+            "funTrail": "펀 트레일",
+            "snakeTrail": "스네이크 트레일",
+            "enduroTrail": "엔듀로 트레일",
+            "beginner": "초급",
+            "features": "특징",
+            "terrainLevel": "평평한 지형,",
+            "terrainMuddy": "약간 진흙",
+            "atv": "ATV",
+            "backride": "+뒷좌석",
+            "restaurantMenu": "레스토랑 메뉴",
+            "seeFullMenu": "전체 메뉴 보기 >",
+            "zeachBlurb": "CWC에서 간단한 식사와 시원한 음료를 즐기며 좋은 분위기를 만끽하세요."
+        },
+        "pili": {
+            "headline": "루손 남부에서 가장 새로운 골프 코스",
+            "description": "이사로그 산이 보이는 경치 좋은 9홀에서 도시를 떠나 여유롭게 골프를 즐기세요. 초보자와 숙련자 모두에게 어울리는 프리미엄 시설입니다. 장비가 없어도 쉽게 대여할 수 있으니, 스윙하고 플레이하고 그린에서 쉬면 됩니다.",
+            "gallery": "갤러리",
+            "galleryAlt": "필리 그로브 사진",
+            "executiveGolf": "이그제큐티브 골프",
+            "hole9": "9홀",
+            "hole18": "18홀",
+            "green": "그린",
+            "regularRate": "일반 요금",
+            "nightRate": "야간 요금",
+            "regularHours": "오전 6시 - 오후 5:29",
+            "nightHours": "오후 5:30 - 오후 9:00",
+            "perHour": "시간당",
+            "drivingRange": "드라이빙 레인지",
+            "dayRate": "일반 요금",
+            "regularAndNight": "일반 및 야간 요금",
+            "proCoaching": "프로 골프 코칭",
+            "teeGirl": "티 걸",
+            "golfRentals": "골프 클럽 대여",
+            "maxPlayers": "최대 2명",
+            "birdies": "버디스 바",
+            "birdiesBlurb": "라운드 후, 또는 편안한 식사를 즐기세요. 음식, 음료, 그리고 완벽한 분위기가 기다립니다."
+        },
+        "gota": {
+            "perNight": "1박당",
+            "fallbackTitle": "숙소"
+        },
+        "villas": {
+            "title": "Villa Del Rey — 캄수르의 빌라, 캐빈, 드웰, 카바나 | VisitCamSur",
+            "ogTitle": "Villa Del Rey — 캄수르의 빌라, 캐빈, 드웰, 카바나",
+            "twitterTitle": "Villa Del Rey — 빌라, 캐빈, 드웰, 카바나",
+            "tagline": "휴식과 모험을 위한 집",
+            "quote": "\"물가에서 쉬고, 이 순간을 살아가세요.\"",
+            "totalPackagePrice": "패키지 총액",
+            "description": "캄수르의 Villa Del Rey에서 머무르세요. 프리미엄 빌라, 캐빈, 드웰, 카바나 중에서 선택할 수 있습니다. VisitCamSur에서 완벽한 캄수르 여행을 예약하세요.",
+            "keywords": "Villa Del Rey, 캄수르 빌라, 캄수르 캐빈, 드웰, 카바나, 럭셔리 숙소",
+            "ogDescription": "캄수르의 프리미엄 빌라, 캐빈, 드웰, 카바나. 캄수르 여행을 예약하세요.",
+            "twitterDescription": "캄수르의 프리미엄 숙소."
         }
     }
 }

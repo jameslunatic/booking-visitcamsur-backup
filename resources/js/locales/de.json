@@ -415,14 +415,46 @@
         "tourPackageFallback": "Tourpaket",
         "accommodationPackageFallback": "Unterkunftspaket",
         "demoPackages": {
-            "nalatala": { "title": "Tagesausflug zu den Nalatala-Wasserfällen", "description": "Kühlen Sie sich ab, entspannen Sie und genießen Sie die Natur.", "location": "Bula, Camarines Sur" },
-            "caramoan": { "title": "Inselhüpfen in Caramoan", "description": "Entdecken Sie die beeindruckenden Inseln und Strände von Caramoan.", "location": "Caramoan, Camarines Sur" },
-            "isarog": { "title": "Abenteuer am Mt. Isarog", "description": "Wandern Sie und entdecken Sie die Schönheit des Mt.-Isarog-Nationalparks.", "location": "Naga City, Camarines Sur" },
-            "cwc": { "title": "Wakeboard-Erlebnis im CWC", "description": "Probieren Sie Wakeboarden im erstklassigen CWC-Park aus.", "location": "Pili, Camarines Sur" },
-            "malabsay": { "title": "Tour zu den Malabsay-Wasserfällen", "description": "Erfrischen Sie sich an den malerischen Malabsay-Wasserfällen.", "location": "Naga City, Camarines Sur" },
-            "buhi": { "title": "Ökotour am Buhi-See", "description": "Genießen Sie eine entspannte Bootsfahrt und entdecken Sie den Sinarapan-Fisch.", "location": "Buhi, Camarines Sur" },
-            "iriga": { "title": "Trekking am Mt. Iriga", "description": "Wandern Sie zum Gipfel des Mt. Iriga und genießen Sie die atemberaubende Aussicht.", "location": "Iriga City, Camarines Sur" },
-            "sabang": { "title": "Surfen am Sabang Beach", "description": "Reiten Sie die Wellen am Sabang Beach, einem lokalen Surfspot.", "location": "Calabanga, Camarines Sur" }
+            "nalatala": {
+                "title": "Tagesausflug zu den Nalatala-Wasserfällen",
+                "description": "Kühlen Sie sich ab, entspannen Sie und genießen Sie die Natur.",
+                "location": "Bula, Camarines Sur"
+            },
+            "caramoan": {
+                "title": "Inselhüpfen in Caramoan",
+                "description": "Entdecken Sie die beeindruckenden Inseln und Strände von Caramoan.",
+                "location": "Caramoan, Camarines Sur"
+            },
+            "isarog": {
+                "title": "Abenteuer am Mt. Isarog",
+                "description": "Wandern Sie und entdecken Sie die Schönheit des Mt.-Isarog-Nationalparks.",
+                "location": "Naga City, Camarines Sur"
+            },
+            "cwc": {
+                "title": "Wakeboard-Erlebnis im CWC",
+                "description": "Probieren Sie Wakeboarden im erstklassigen CWC-Park aus.",
+                "location": "Pili, Camarines Sur"
+            },
+            "malabsay": {
+                "title": "Tour zu den Malabsay-Wasserfällen",
+                "description": "Erfrischen Sie sich an den malerischen Malabsay-Wasserfällen.",
+                "location": "Naga City, Camarines Sur"
+            },
+            "buhi": {
+                "title": "Ökotour am Buhi-See",
+                "description": "Genießen Sie eine entspannte Bootsfahrt und entdecken Sie den Sinarapan-Fisch.",
+                "location": "Buhi, Camarines Sur"
+            },
+            "iriga": {
+                "title": "Trekking am Mt. Iriga",
+                "description": "Wandern Sie zum Gipfel des Mt. Iriga und genießen Sie die atemberaubende Aussicht.",
+                "location": "Iriga City, Camarines Sur"
+            },
+            "sabang": {
+                "title": "Surfen am Sabang Beach",
+                "description": "Reiten Sie die Wellen am Sabang Beach, einem lokalen Surfspot.",
+                "location": "Calabanga, Camarines Sur"
+            }
         },
         "scrollAccLeft": "Unterkünfte nach links scrollen",
         "scrollAccRight": "Unterkünfte nach rechts scrollen",
@@ -755,7 +787,19 @@
         "helpCenter": "Hilfe-Center",
         "contactUs": "Kontakt",
         "socialMedia": "Soziale Medien",
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
         "copyright": "© {year} VisitCamSur. Alle Rechte vorbehalten."
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "Pili Grove Golf Club",
+        "camSurPickleballClub": "CamSur Pickleball Club",
+        "villaDelReyAccommodation": "Villa del Rey Unterkunft",
+        "gotaVillageResort": "Gota Village Resort"
     },
     "languageSelector": {
         "label": "Sprache",
@@ -951,6 +995,90 @@
             "guests": "{count} Gäste",
             "totalStartsAt": "Paket-Gesamtpreis ab",
             "viewPackages": "Pakete ansehen"
+        }
+    },
+    "venues": {
+        "cwc": {
+            "intro": "Der Park bietet ein klar gegliedertes Angebot für Gäste jeden Könnens, mit Hindernissen, Sprüngen und Rails. Bei internationalem Ansehen bleiben die Tarife nachvollziehbar. Einsteiger wie Fortgeschrittene finden hier einen verlässlichen Rahmen für Wakeboard und Wakeskate.",
+            "largest": "Dieser Seilbahnpark zählt zu den größten des Landes und umfasst sechs Hektar. Die gepflegte Ausstattung macht ihn zu einer geschätzten Adresse für internationale Gäste.",
+            "wakeboarding": "WAKEBOARD",
+            "membership": "MITGLIEDSCHAFT",
+            "oneWeek": "1 WOCHE",
+            "twoWeeks": "2 WOCHEN",
+            "oneMonth": "1 Monat",
+            "threeMonths": "3 Monate",
+            "sixMonths": "6 Monate",
+            "oneYear": "1 Jahr",
+            "wholeDay": "GANZTAG",
+            "dayHours": "( 8:00 - 18:00 )",
+            "notInclusive": "Leihausrüstung ist nicht enthalten",
+            "notTransferable": "Nicht übertragbar und nicht erstattungsfähig",
+            "equipment": "Ausrüstung",
+            "rental": "Verleih",
+            "lifevest": "Schwimmweste und Helm gegen eine Kaution von 500 sowie Ausweis",
+            "massage": "MASSAGEN",
+            "lakeside": "SEESEITE",
+            "roomService": "Zimmerservice",
+            "swimmingPool": "SCHWIMMBAD",
+            "dayRate": "Tagestarif ( 8:00 - 18:00 )",
+            "adult": "Erwachsene",
+            "children": "Kinder",
+            "adultAge": "( ab 11 Jahren )",
+            "childAge": "( bis 10 Jahre )",
+            "atvTitle": "QUAD-PARCOURS",
+            "atvIntro": "Der Quad-Parcours von CamSur ist klar ausgewiesen und für eine begleitete Fahrt ausgelegt.",
+            "funTrail": "FREIZEITSTRECKE",
+            "snakeTrail": "SCHLANGENSTRECKE",
+            "enduroTrail": "GELÄNDESTRECKE",
+            "beginner": "EINSTEIGER",
+            "features": "MERKMALE",
+            "terrainLevel": "Ebenes Gelände,",
+            "terrainMuddy": "leicht feucht",
+            "atv": "QUAD",
+            "backride": "+Beifahrer",
+            "restaurantMenu": "Restaurantkarte",
+            "seeFullMenu": "Gesamte Karte ansehen >",
+            "zeachBlurb": "Eine kleine Stärkung und ein erfrischendes Getränk in gepflegter Atmosphäre im CWC."
+        },
+        "pili": {
+            "headline": "DER NEUESTE GOLFPLATZ IM SÜDEN LUZONS",
+            "description": "Eine ruhige Runde auf unserem 9-Loch-Platz mit Blick auf den Mt. Isarog. Gepflegte Anlagen und eine geschützte Lage eignen sich für Einsteiger wie für erfahrene Spieler. Eigene Ausrüstung ist nicht erforderlich; der Verleih ist vorbereitet.",
+            "gallery": "Galerie",
+            "galleryAlt": "Pili-Grove-Bild",
+            "executiveGolf": "KURZPLATZ",
+            "hole9": "9 LOCH",
+            "hole18": "18 LOCH",
+            "green": "GREENFEE",
+            "regularRate": "HAUPTTARIF",
+            "nightRate": "ABENDTARIF",
+            "regularHours": "6:00 - 17:29",
+            "nightHours": "17:30 - 21:00",
+            "perHour": "PRO STUNDE",
+            "drivingRange": "ABSCHLAGANLAGE",
+            "dayRate": "TAGESTARIF",
+            "regularAndNight": "HAUPT- UND ABENDTARIF",
+            "proCoaching": "PROFI-UNTERRICHT",
+            "teeGirl": "ABSCHLAGSERVICE",
+            "golfRentals": "SCHLÄGERVERLEIH",
+            "maxPlayers": "MAX. 2 SPIELER",
+            "birdies": "BIRDIES BAR",
+            "birdiesBlurb": "Nach der Runde oder zu einem ruhigen Essen: Küche, Getränke und ein gepflegtes Ambiente erwarten Sie."
+        },
+        "gota": {
+            "perNight": "Pro Nacht",
+            "fallbackTitle": "Unterkunft"
+        },
+        "villas": {
+            "title": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons in CamSur | VisitCamSur",
+            "ogTitle": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons in CamSur",
+            "twitterTitle": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons",
+            "tagline": "Ihr Haus für Erholung und Entdeckung",
+            "quote": "\"Ruhe am Wasser. Den Augenblick bewusst erleben.\"",
+            "totalPackagePrice": "Gesamtpreis des Pakets",
+            "description": "Übernachten Sie in der Villa Del Rey in CamSur. Zur Wahl stehen Villen, Hütten, Wohnbereiche und Pavillons. Buchen Sie Ihren Aufenthalt mit VisitCamSur.",
+            "keywords": "Villa Del Rey, Villen CamSur, Hütten CamSur, Wohnbereiche, Pavillons, Unterkunft CamSur",
+            "ogDescription": "Villen, Hütten, Wohnbereiche und Pavillons in CamSur. Buchen Sie Ihren Aufenthalt.",
+            "twitterDescription": "Premium-Unterkünfte in CamSur."
         }
     }
 }

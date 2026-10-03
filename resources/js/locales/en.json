@@ -415,14 +415,46 @@
         "tourPackageFallback": "Tour Package",
         "accommodationPackageFallback": "Accommodation Package",
         "demoPackages": {
-            "nalatala": { "title": "Nalatala Falls Day Tour Package", "description": "Cool off, unwind, and enjoy nature at its best.", "location": "Bula, Camarines Sur" },
-            "caramoan": { "title": "Caramoan Island Hopping", "description": "Explore the stunning islands and beaches of Caramoan.", "location": "Caramoan, Camarines Sur" },
-            "isarog": { "title": "Mt. Isarog Adventure", "description": "Hike and discover the beauty of Mt. Isarog National Park.", "location": "Naga City, Camarines Sur" },
-            "cwc": { "title": "CWC Wakeboarding Experience", "description": "Try wakeboarding at the world-class CWC park.", "location": "Pili, Camarines Sur" },
-            "malabsay": { "title": "Malabsay Falls Tour", "description": "Refresh yourself at the scenic Malabsay Falls.", "location": "Naga City, Camarines Sur" },
-            "buhi": { "title": "Lake Buhi Eco Tour", "description": "Enjoy a relaxing boat tour and see the sinarapan fish.", "location": "Buhi, Camarines Sur" },
-            "iriga": { "title": "Mt. Iriga Trekking", "description": "Trek to the summit of Mt. Iriga for breathtaking views.", "location": "Iriga City, Camarines Sur" },
-            "sabang": { "title": "Sabang Beach Surfing", "description": "Catch the waves at Sabang Beach, a local surf spot.", "location": "Calabanga, Camarines Sur" }
+            "nalatala": {
+                "title": "Nalatala Falls Day Tour Package",
+                "description": "Cool off, unwind, and enjoy nature at its best.",
+                "location": "Bula, Camarines Sur"
+            },
+            "caramoan": {
+                "title": "Caramoan Island Hopping",
+                "description": "Explore the stunning islands and beaches of Caramoan.",
+                "location": "Caramoan, Camarines Sur"
+            },
+            "isarog": {
+                "title": "Mt. Isarog Adventure",
+                "description": "Hike and discover the beauty of Mt. Isarog National Park.",
+                "location": "Naga City, Camarines Sur"
+            },
+            "cwc": {
+                "title": "CWC Wakeboarding Experience",
+                "description": "Try wakeboarding at the world-class CWC park.",
+                "location": "Pili, Camarines Sur"
+            },
+            "malabsay": {
+                "title": "Malabsay Falls Tour",
+                "description": "Refresh yourself at the scenic Malabsay Falls.",
+                "location": "Naga City, Camarines Sur"
+            },
+            "buhi": {
+                "title": "Lake Buhi Eco Tour",
+                "description": "Enjoy a relaxing boat tour and see the sinarapan fish.",
+                "location": "Buhi, Camarines Sur"
+            },
+            "iriga": {
+                "title": "Mt. Iriga Trekking",
+                "description": "Trek to the summit of Mt. Iriga for breathtaking views.",
+                "location": "Iriga City, Camarines Sur"
+            },
+            "sabang": {
+                "title": "Sabang Beach Surfing",
+                "description": "Catch the waves at Sabang Beach, a local surf spot.",
+                "location": "Calabanga, Camarines Sur"
+            }
         },
         "scrollAccLeft": "Scroll accommodations left",
         "scrollAccRight": "Scroll accommodations right",
@@ -755,7 +787,19 @@
         "helpCenter": "Help Center",
         "contactUs": "Contact Us",
         "socialMedia": "Social Media",
+        "facebook": "Facebook",
+        "x": "X",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
         "copyright": "© {year} VisitCamSur. All rights reserved."
+    },
+    "categoryIcons": {
+        "cwc": "CWC",
+        "piliGroveGolfClub": "Pili Grove Golf Club",
+        "camSurPickleballClub": "CamSur Pickleball Club",
+        "villaDelReyAccommodation": "Villa del Rey Accommodation",
+        "gotaVillageResort": "Gota Village Resort"
     },
     "languageSelector": {
         "label": "Language",
@@ -951,6 +995,90 @@
             "guests": "{count} guests",
             "totalStartsAt": "Total package price starts at",
             "viewPackages": "View packages"
+        }
+    },
+    "venues": {
+        "cwc": {
+            "intro": "The park offers an action-filled vacation for thrill-seekers of all skill levels, with a variety of obstacles, jumps, and rails to conquer. Despite its world-class reputation, the cable park offers friendly prices, making it an affordable destination for wakeboarding and wakeskating enthusiasts. Whether you're a beginner or a pro, the cable park is the ultimate destination for an unforgettable wakeboarding and wakeskating experience.",
+            "largest": "The world-class cable park is the largest in the country, sprawling over 6 hectares of land. With its state-of-the-art facilities, the cable park has become a favorite among international wakeboarders and wakeskaters.",
+            "wakeboarding": "WAKEBOARDING",
+            "membership": "MEMBERSHIP",
+            "oneWeek": "1 WEEK",
+            "twoWeeks": "2 WEEKs",
+            "oneMonth": "1 month",
+            "threeMonths": "3 months",
+            "sixMonths": "6 months",
+            "oneYear": "1 year",
+            "wholeDay": "Whole day",
+            "dayHours": "( 8:00 AM - 6:00 PM )",
+            "notInclusive": "Not inclusive of rental gear and equipment",
+            "notTransferable": "Not transferable and non-refundable",
+            "equipment": "equipment",
+            "rental": "rental",
+            "lifevest": "Lifevest and helmet with 500 deposit + ID",
+            "massage": "MASSAGE",
+            "lakeside": "Lakeside",
+            "roomService": "Room Service",
+            "swimmingPool": "Swimming POOL",
+            "dayRate": "Day Rate ( 8:00 AM - 6:00 PM )",
+            "adult": "Adult",
+            "children": "Children",
+            "adultAge": "( 11 Years Old and Above )",
+            "childAge": "( 10 Years Old and Below )",
+            "atvTitle": "ATV ADVENTURE TRAIL",
+            "atvIntro": "Experience the wild side of CamSur at ATV Adventure Trail, where adventure awaits around every turn.",
+            "funTrail": "Fun Trail",
+            "snakeTrail": "snake Trail",
+            "enduroTrail": "enduro Trail",
+            "beginner": "BEGINNER",
+            "features": "FEATURES",
+            "terrainLevel": "Level Terrain,",
+            "terrainMuddy": "Slightly Muddy",
+            "atv": "ATV",
+            "backride": "+Backride",
+            "restaurantMenu": "Restaurant Menu",
+            "seeFullMenu": "See Full Menu >",
+            "zeachBlurb": "Grab a bite, sip something cool, and soak in the good vibes at CWC."
+        },
+        "pili": {
+            "headline": "THE NEWEST GOLF COURSE SOUTH OF LUZON",
+            "description": "Escape the city and unwind with a relaxing round of golf at our scenic 9-hole course overlooking Mt. Isarog. Enjoy premium facilities and a peaceful setting perfect for both beginners and seasoned players. No gear? We’ve got you covered with easy rentals—just swing, play, and relax on the greens.",
+            "gallery": "Gallery",
+            "galleryAlt": "Pili Grove Image",
+            "executiveGolf": "EXECUTIVE GOLF",
+            "hole9": "9 HOLE",
+            "hole18": "18 HOLE",
+            "green": "GREEN",
+            "regularRate": "REGULAR RATE",
+            "nightRate": "NIGHT RATE",
+            "regularHours": "6am - 5:29pm",
+            "nightHours": "5:30pm - 9:00pm",
+            "perHour": "PER HOUR",
+            "drivingRange": "DRIVING RANGE",
+            "dayRate": "DAY RATE",
+            "regularAndNight": "REGULAR AND NIGHT RATE",
+            "proCoaching": "PRO GOLF COACHING",
+            "teeGirl": "TEE GIRL",
+            "golfRentals": "GOLF CLUB RENTALS",
+            "maxPlayers": "MAX 2 PLAYERS",
+            "birdies": "BIRDIES BAR",
+            "birdiesBlurb": "Unwind after a round or simply enjoy a peaceful dining experience. Food, drinks, and a perfect atmosphere await."
+        },
+        "gota": {
+            "perNight": "Per Night",
+            "fallbackTitle": "Accommodation"
+        },
+        "villas": {
+            "title": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur | VisitCamSur",
+            "ogTitle": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur",
+            "twitterTitle": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas",
+            "tagline": "Your Home for Rest and Adventure",
+            "quote": "\"Relax by the water, live the moment.\"",
+            "totalPackagePrice": "Total Package Price",
+            "description": "Stay at Villa Del Rey in CamSur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur.",
+            "keywords": "Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation CamSur",
+            "ogDescription": "Premium Villas, Cabins, Dwell, and Cabana accommodations in CamSur. Book your CamSur getaway.",
+            "twitterDescription": "Premium accommodations in CamSur."
         }
     }
 }

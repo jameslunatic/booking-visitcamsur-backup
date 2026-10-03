@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
+
+import { useI18n } from '@/utils/i18n';
+
+const { t } = useI18n();
 
 type Category = {
     label: string;
@@ -9,19 +14,24 @@ type Category = {
     url?: string;
 };
 
-const categories: Category[] = [
+const categories = computed<Category[]>(() => [
     // { label: 'Tour Package', icon: '/images/Tour Package.svg', bg: 'bg-blue-600', slug: 'tour-package'},
     // { label: 'What to do', icon: '/images/What to do.svg', bg: 'bg-green-500', slug: 'what-to-do'},
     // { label: 'Destination', icon: '/images/Destination.svg', bg: 'bg-yellow-400', slug: 'destination' },
     // { label: 'Hotels', icon: '/images/Hotel.svg', bg: 'bg-orange-400', slug: 'hotels' },
     // { label: 'Foods', icon: '/images/Food.svg', bg: 'bg-red-500', slug: 'foods' },
     // { label: 'Lake', icon: '/images/Lake.svg', bg: 'bg-purple-600', slug: 'lake' },
-    { label: 'CWC', icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
-    { label: 'Pili Grove Golf Club', icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
-    { label: 'CamSur Pickleball Club', icon: '/images/Home Assets/Pickleball.png', bg: 'bg-[#4baccf]', url: 'https://pickleball.camsur.com/' },
-    { label: 'Villa del Rey Accommodation', icon: '/images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
-    { label: 'Gota Village Resort', icon: '/images/Home Assets/GOTA-White.png', bg: 'bg-[#5e99e1]', slug: 'gota' },
-];
+    { label: t('categoryIcons.cwc'), icon: '/images/Home Assets/CWC-Black.png', bg: 'bg-[#fadc3f]', slug: 'cwc' },
+    { label: t('categoryIcons.piliGroveGolfClub'), icon: '/images/Home Assets/Pili Groove Logo.png', bg: 'bg-[#226951]', slug: 'pili-grove' },
+    {
+        label: t('categoryIcons.camSurPickleballClub'),
+        icon: '/images/Home Assets/Pickleball.png',
+        bg: 'bg-[#4baccf]',
+        url: 'https://pickleball.camsur.com/',
+    },
+    { label: t('categoryIcons.villaDelReyAccommodation'), icon: '/images/Home Assets/Villa Del Rey.png', bg: 'bg-[#205096]', slug: 'villa-del-rey' },
+    { label: t('categoryIcons.gotaVillageResort'), icon: '/images/Home Assets/GOTA-White.png', bg: 'bg-[#5e99e1]', slug: 'gota' },
+]);
 
 const fallbackIcon = '/images/More.svg';
 
@@ -47,60 +57,28 @@ function isExternalCategory(cat: Category): boolean {
     <section class="z-10">
         <div class="container mx-auto my-10 px-4">
             <div class="flex flex-wrap justify-center gap-3 sm:gap-6">
-                <div
-                    v-for="cat in categories"
-                    :key="cat.label"
-                    class="flex w-full max-w-[105px] flex-col items-center md:max-w-[200px]"
-                >
+                <div v-for="cat in categories" :key="cat.label" class="flex w-full max-w-[105px] flex-col items-center md:max-w-[200px]">
                     <!-- External destination (e.g. CamSur Pickleball) -->
-                    <a
-                        v-if="isExternalCategory(cat)"
-                        :href="cat.url"
-                        class="block w-full cursor-pointer"
-                    >
-                        <div
-                            :class="[
-                                'mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36',
-                                cat.bg,
-                            ]"
-                        >
-                            <img
-                                :src="getCategoryIcon(cat.icon)"
-                                :alt="cat.label"
-                                class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24"
-                            />
+                    <a v-if="isExternalCategory(cat)" :href="cat.url" class="block w-full cursor-pointer">
+                        <div :class="['mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36', cat.bg]">
+                            <img :src="getCategoryIcon(cat.icon)" :alt="cat.label" class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24" />
                         </div>
                         <strong>
                             <span
-                                class="mt-3 block w-full break-words text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg"
+                                class="mt-3 block w-full text-center text-xs leading-tight break-words text-gray-700 sm:text-base md:text-lg"
                                 v-html="cat.label"
                             ></span>
                         </strong>
                     </a>
 
                     <!-- Internal Inertia page -->
-                    <Link
-                        v-else
-                        :href="getInternalHref(cat)"
-                        preserve-scroll
-                        preserve-state
-                        class="block w-full"
-                    >
-                        <div
-                            :class="[
-                                'mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36',
-                                cat.bg,
-                            ]"
-                        >
-                            <img
-                                :src="getCategoryIcon(cat.icon)"
-                                :alt="cat.label"
-                                class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24"
-                            />
+                    <Link v-else :href="getInternalHref(cat)" preserve-scroll preserve-state class="block w-full">
+                        <div :class="['mx-auto flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24 md:h-36 md:w-36', cat.bg]">
+                            <img :src="getCategoryIcon(cat.icon)" :alt="cat.label" class="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-24 md:w-24" />
                         </div>
                         <strong>
                             <span
-                                class="mt-3 block w-full break-words text-center text-xs leading-tight text-gray-700 sm:text-base md:text-lg"
+                                class="mt-3 block w-full text-center text-xs leading-tight break-words text-gray-700 sm:text-base md:text-lg"
                                 v-html="cat.label"
                             ></span>
                         </strong>

@@ -64,16 +64,20 @@ const zeachImages = [
         <AppHeader :user="user" :isLoading="isLoadingUser" class="sticky" />
         <div class="relative max-w-full overflow-hidden h-screen z-10 md:-mt-22 lg:-mt-26">
             <img
-                src="images/Pili Grove Assets/PILI BG.png"
+                src="/images/Pili Grove Assets/PILI BG.png"
                 :alt="categoryData?.name || ''"
                 class="absolute z-10 inset-0 w-screen h-full object-cover"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
             />
             <img
-                src="images/Pili Grove Assets/logo.png"
+                src="/images/Pili Grove Assets/logo.png"
                 :alt="categoryData?.name || ''"
                 class="absolute z-10 inset-0 w-auto h-lg self-center place-self-center object-cover"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
             />
         </div>
 
@@ -82,19 +86,19 @@ const zeachImages = [
             <img src="/images/Pili Grove Assets/PILI BG 2.png" alt="Waves" class="absolute inset-0 h-full w-full object-cover object-bottom overflow-hidden" loading="lazy" />
             <div class="flex flex-col items-center justify-center gap-6 mt-35 lg:block text-white">
                 <div class="relative text-7xl font-potato text-center">
-                    THE NEWEST GOLF COURSE SOUTH OF LUZON
+                    {{ $t('venues.pili.headline') }}
                 </div>
                 <div class="hidden md:block relative max-w-7xl mt-10 text-sm mx-auto lg:text-xl leading-10 overflow-auto">
-                    Escape the city and unwind with a relaxing round of golf at our scenic 9-hole course overlooking Mt. Isarog. Enjoy premium facilities and a peaceful setting perfect for both beginners and seasoned players. No gear? We’ve got you covered with easy rentals—just swing, play, and relax on the greens.
+                    {{ $t('venues.pili.description') }}
                 </div>
             </div>
         </div>
 
         <div class="relative overflow-hidden mx-auto max-w-full -mt-70 md:-mt-60 z-20 my-20">
-            <strong class="block text-white text-xl mx-auto md:max-w-7xl ml-3 text-left overflow-hidden">Gallery</strong>
+            <strong class="block text-white text-xl mx-auto md:max-w-7xl ml-3 text-left overflow-hidden">{{ $t('venues.pili.gallery') }}</strong>
             <div class="relative flex gap-3 md:justify-center p-4 overflow-auto scroll-smooth">
                 <div v-for="(image, index) in piliGroveImages" :key="index" class="rounded-lg">
-                    <img :src="image" alt="Pili Grove Image" class="min-w-[200px] md:w-[100px] h-full object-cover" loading="lazy"/>
+                    <img :src="image" :alt="$t('venues.pili.galleryAlt')" class="min-w-[200px] md:w-[100px] h-full object-cover" loading="lazy"/>
                 </div> 
             </div>
             
@@ -108,8 +112,8 @@ const zeachImages = [
                 <div class="flex flex-col text-white z-10 gap-6 text-xl justify-center items-center h-full ">
                     <div class="mx-4">
                         <div class="p-3 px-4 flex gap-3 w-fit items-center justify-center rounded-full text-white text-sm font-semibold bg-executive-golf-radial mb-4">
-                            <img src="images/Pili Grove Assets/11.png" class="w-1/9 h-auto" style=""/>
-                            <p>EXECUTIVE GOLF</p>
+                            <img src="/images/Pili Grove Assets/11.png" class="w-1/9 h-auto" style=""/>
+                            <p>{{ $t('venues.pili.executiveGolf') }}</p>
                             
                         </div>
                         <div class="flex gap-2">
@@ -121,25 +125,25 @@ const zeachImages = [
                             </div>
                             <div class="ml-3 flex flex-col gap-3 text-center">
                                 <div class="flex flex-col py-3 bg-[#004735] text-lg rounded-2xl">
-                                    <strong>9 HOLE</strong>
-                                    <strong class="-mt-2">GREEN</strong>
+                                    <strong>{{ $t('venues.pili.hole9') }}</strong>
+                                    <strong class="-mt-2">{{ $t('venues.pili.green') }}</strong>
                                 </div>
                                 <div>
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        REGULAR RATE <br> 6am - 5:29pm
+                                        {{ $t('venues.pili.regularRate') }} <br> {{ $t('venues.pili.regularHours') }}
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
-                                        <p class="-mt-2">PER HOUR</p>
+                                        <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                     </div>
                                 </div>
                                 <div>
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        NIGHT RATE <br> 5:30pm - 9:00pm
+                                        {{ $t('venues.pili.nightRate') }} <br> {{ $t('venues.pili.nightHours') }}
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
-                                        <p class="-mt-2">PER HOUR</p>
+                                        <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -156,25 +160,25 @@ const zeachImages = [
                             </div>
                             <div class="ml-3 flex flex-col gap-3 text-center">
                                 <div class="flex flex-col py-3 bg-[#004735] text-lg rounded-2xl">
-                                    <strong>18 HOLE</strong>
-                                    <strong class="-mt-2">GREEN</strong>
+                                    <strong>{{ $t('venues.pili.hole18') }}</strong>
+                                    <strong class="-mt-2">{{ $t('venues.pili.green') }}</strong>
                                 </div>
                                 <div>
                                     <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        REGULAR RATE <br> 6am - 5:29pm
+                                        {{ $t('venues.pili.regularRate') }} <br> {{ $t('venues.pili.regularHours') }}
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 650.00</strong>
-                                        <p class="-mt-2">PER HOUR</p>
+                                        <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                     </div>
                                 </div>
                                 <div>
                                     <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
-                                        NIGHT RATE <br> 5:30pm - 9:00pm
+                                        {{ $t('venues.pili.nightRate') }} <br> {{ $t('venues.pili.nightHours') }}
                                     </div>
                                     <div class="text-[#517b23] text-lg">
                                         <strong>₱ 750.00</strong>
-                                        <p class="-mt-2">PER HOUR</p>
+                                        <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -184,9 +188,9 @@ const zeachImages = [
 
                 <div class="flex flex-col text-white z-10 gap-6 text-xl justify-center items-center h-full">
                         <div class="mx-4">
-                            <div class="p-2 flex gap-3 w-[200px] text-white text-sm font-semibold bg-executive-golf-radial items-center justify-center rounded-full mb-4">
-                                <img src="images/Pili Grove Assets/22.png" class="w-auto h-[30px]" loading="lazy"/>
-                                <p>DRIVING RANGE</p>
+                            <div class="p-2 px-4 flex gap-3 w-fit min-w-[200px] text-white text-sm font-semibold bg-executive-golf-radial items-center justify-center rounded-full mb-4">
+                                <img src="/images/Pili Grove Assets/22.png" class="w-auto h-[30px]" loading="lazy"/>
+                                <p>{{ $t('venues.pili.drivingRange') }}</p>
                                 
                             </div>
                             <div class="flex gap-2">
@@ -195,40 +199,49 @@ const zeachImages = [
                                 </div>
                                 <div class="ml-3 flex flex-col gap-5 text-center">
                                     <div>
-                                        <div class="px-6 py-2 bg-[#517b23] text-xl rounded-3xl">
-                                            REGULAR AND<br> NIGHT RATE
+                                        <div class="py-2.5 bg-[#517b23] text-lg rounded-full">
+                                            {{ $t('venues.pili.regularRate') }} <br> {{ $t('venues.pili.regularHours') }}
                                         </div>
-                                        <div class="text-[#517b23]">
+                                        <div class="text-[#517b23] text-lg">
                                             <strong>₱ 200.00</strong>
-                                            <p>PER HOUR</p>
+                                            <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="px-6 py-2.5 bg-[#517b23] text-lg rounded-full">
+                                            {{ $t('venues.pili.nightRate') }} <br> {{ $t('venues.pili.nightHours') }}
+                                        </div>
+                                        <div class="text-[#517b23] text-lg">
+                                            <strong>₱ 200.00</strong>
+                                            <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                         </div>
                                     </div>
                                     <div>
                                         <div class="px-6 py-2 bg-[#517b23] text-xl rounded-3xl">
-                                            PRO GOLF <br> COACHING
+                                            {{ $t('venues.pili.proCoaching') }}
                                         </div>
                                         <div class="text-[#517b23]">
                                             <strong>₱ 650.00</strong>
-                                            <p>PER HOUR</p>
+                                            <p>{{ $t('venues.pili.perHour') }}</p>
                                         </div>
                                     </div>
                                     <div>
                                         <div class="px-6 py-2 bg-[#517b23] text-xl rounded-full">
-                                            TEE GIRL
+                                            {{ $t('venues.pili.teeGirl') }}
                                         </div>
                                         <div class="text-[#517b23]">
                                             <strong>₱ 50.00</strong>
-                                            <p>PER HOUR</p>
+                                            <p>{{ $t('venues.pili.perHour') }}</p>
                                         </div>
                                     </div>
                                     <div>
                                         <div class="px-6 py-2 bg-[#517b23] text-md rounded-3xl">
-                                            GOLF CLUB<br />RENTALS
-                                            <p class=" text-amber-300">MAX 2 PLAYERS</p>
+                                            {{ $t('venues.pili.golfRentals') }}
+                                            <p class=" text-amber-300">{{ $t('venues.pili.maxPlayers') }}</p>
                                         </div>
                                         <div class="text-[#517b23]">
                                             <strong>₱ 300.00</strong>
-                                            <p>PER HOUR</p>
+                                            <p>{{ $t('venues.pili.perHour') }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -255,7 +268,7 @@ const zeachImages = [
             </div>
             <div class="relative w-full h-full bg-green-600">
                 <div> 
-                <p class="absolute w-full text-4xl mt-25 font-bold object-center text-center text-white">BIRDIES BAR</p>
+                <p class="absolute w-full text-4xl mt-25 font-bold object-center text-center text-white">{{ $t('venues.pili.birdies') }}</p>
                 </div>
                 <div class="grid grid-cols-3 mt-40 mx-30 items-center justify-center absolute">
                     <div v-for="image in zeachImages" class="">
@@ -263,7 +276,7 @@ const zeachImages = [
                     </div>
                 </div>
                 <div> 
-                <p class="absolute w-full text-lg bottom-20 object-center text-center text-white">Unwind after a round or simply enjoy a peaceful dining<br /> experience. Food, drinks, and a perfect atmosphere await.</p>
+                <p class="absolute w-full text-lg bottom-20 object-center text-center text-white">{{ $t('venues.pili.birdiesBlurb') }}</p>
                 </div>
                 <img src="/images/Pili Grove Assets/bgggg.png" alt="Waves" class="h-[803px] w-full z-0" loading="lazy"/>             
                 
