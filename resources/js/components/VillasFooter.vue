@@ -8,36 +8,36 @@ import { Link } from '@inertiajs/vue3';
             <div class="mb-6 border-t border-gray-200/40 pt-4 text-left text-xs text-gray-400 md:mb-8"></div>
 
             <div class="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-12 lg:gap-36">
-                <img src="/images/logo_blue.png" alt="Visit CamSur Logo" class="mr-0 mb-4 h-24 w-24 opacity-70" />
+                <img src="/images/logo_blue.png" :alt="$t('footer.logoAlt')" class="mr-0 mb-4 h-24 w-24 opacity-70" />
 
                 <div class="flex w-full flex-col gap-12 text-sm text-gray-600 sm:flex-row md:w-auto md:gap-24 lg:gap-36">
                     <div class="grid w-full grid-cols-2 gap-6 sm:flex sm:w-auto sm:flex-row md:gap-24 lg:gap-36">
 
                         <div class="text-center sm:text-left">
-                            <div class="mb-2 font-semibold md:mb-1">About</div>
+                            <div class="mb-2 font-semibold md:mb-1">{{ $t('footer.about') }}</div>
                             <ul>
                                 <li class="mb-1">
                                     <Link :href="route('privacy')"
-                                        ><p class="transition-colors hover:text-[var(--color-skyblue)]">Privacy Policy</p></Link
+                                        ><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.privacyPolicy') }}</p></Link
                                     >
                                 </li>
                                 <li class="mb-1">
                                     <Link :href="route('terms')"
-                                        ><p class="transition-colors hover:text-[var(--color-skyblue)]">Terms of Use</p></Link
+                                        ><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.termsOfUse') }}</p></Link
                                     >
                                 </li>
                             </ul>
                         </div>
 
                         <div class="text-center sm:text-left">
-                            <div class="mb-2 font-semibold md:mb-1">Support</div>
+                            <div class="mb-2 font-semibold md:mb-1">{{ $t('footer.support') }}</div>
                             <ul class="space-y-1">
                                 <li class="mb-1">
-                                    <Link :href="route('help')"><p class="transition-colors hover:text-[var(--color-skyblue)]">Help Center</p></Link>
+                                    <Link :href="route('help')"><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.helpCenter') }}</p></Link>
                                 </li>
                                 <li class="mb-1">
                                     <Link :href="route('contact')"
-                                        ><p class="transition-colors hover:text-[var(--color-skyblue)]">Contact Us</p></Link
+                                        ><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.contactUs') }}</p></Link
                                     >
                                 </li>
                             </ul>
@@ -45,7 +45,7 @@ import { Link } from '@inertiajs/vue3';
                     </div>
 
                     <div class="text-center sm:text-left">
-                        <div class="mb-2 font-semibold md:mb-1">Social Media</div>
+                        <div class="mb-2 font-semibold md:mb-1">{{ $t('footer.socialMedia') }}</div>
                         <div class="mt-2 flex justify-center gap-2 sm:justify-start md:mt-1">
                             <a
                                 target="_blank"
@@ -97,7 +97,7 @@ import { Link } from '@inertiajs/vue3';
                 </div>
             </div>
             <div class="mt-6 border-t border-gray-200/40 pt-4 text-center text-xs text-gray-400 md:mt-8 md:text-left">
-                © 2025 VisitCamSur. All rights reserved.
+                {{ $t('footer.copyright', { year: 2025 }) }}
             </div>
         </div>
     </footer>

@@ -1,138 +1,4 @@
 {
-    "howToGetHere": {
-        "airplaneTitle": "Anreise mit dem Flugzeug",
-        "busTitle": "Anreise mit dem Überlandbus",
-        "privateVehicleTitle": "Anreise mit dem eigenen Fahrzeug",
-        "averageTravelTime": "Durchschnittliche Reisezeit",
-        "busTravelTime": "8 bis 10 Stunden",
-        "drivingTravelTime": "8 bis 10 Stunden",
-        "distanceFromManila": "Entfernung von Manila",
-        "distanceValue": "ca. 400 Kilometer",
-        "manila": "Manila",
-        "daraga": "Daraga",
-        "flightDuration": "45 Minuten",
-        "dailyFlights": "Tägliche Flüge",
-        "availableAirlines": "Verfügbare Fluggesellschaften",
-        "departsAtTerminal": "Abflug am NAIA-Terminal {terminal}",
-        "airportInformation": "Informationen zum Flughafen",
-        "airportDescription": "Der internationale Flughafen Bicol in Daraga, Albay, ist das wichtigste Tor zum südlichen Luzon. Er bietet moderne Terminalanlagen und einen freien, beeindruckenden Blick auf den berühmten Vulkan Mayon. Der als „landschaftlich schönster Flughafen“ bekannte Verkehrsknoten verbindet Reisende mit den wichtigsten Abenteuerzielen, Kulturstätten und Naturwundern der Region. Nach der Ankunft stehen Taxis und Vans für die Weiterfahrt bereit.",
-        "popularBusOperators": "Beliebte Busanbieter",
-        "routeManilaNaga": "Manila nach Naga City",
-        "sleeperBed": "Schlafplatz",
-        "restroomOnboard": "Toilette an Bord",
-        "routeCubaoNaga": "Cubao nach Naga City",
-        "routePasayNaga": "Pasay/PITX nach Naga",
-        "standardAircon": "Standard-Klimaanlage",
-        "mainDepartureTerminals": "Wichtige Abfahrtsterminals",
-        "cubaoTerminal": "Araneta Center Cubao",
-        "cubaoDescription": "Ein zentral gelegener wichtiger Knotenpunkt für Busse nach Bicol in Quezon City.",
-        "pitxTerminal": "PITX (Parañaque)",
-        "pitxDescription": "Ein modernes integriertes Terminal, praktisch für Reisende aus dem südlichen Metro Manila.",
-        "otherTerminal": "Araneta Center Cubao",
-        "otherTerminalDescription": "Entlang des EDSA-Taft-Bereichs befinden sich mehrere private Terminals.",
-        "tripOverview": "Reiseübersicht",
-        "metroManila": "Metro Manila",
-        "metroManilaDescription": "Starten Sie früh, um den Stadtverkehr zu vermeiden. Fahren Sie über den SLEX (South Luzon Expressway) nach Süden und weiter auf den STAR Tollway.",
-        "quezonProvince": "Provinz Quezon",
-        "quezonDescription": "Fahren Sie bei Sto. Tomas in Batangas ab und folgen Sie dem Pan-Philippine Highway über San Pablo, Lucena und die landschaftlich reizvolle Atimonan-Zickzackstraße.",
-        "andayaHighway": "Andaya Highway",
-        "andayaDescription": "Nehmen Sie ab Quezon den Rolando-Andaya-Highway (früher Quirino Highway), eine schnellere Direktverbindung nach Camarines Sur.",
-        "camarinesSur": "Camarines Sur",
-        "camarinesSurDescription": "Willkommen in CamSur! Folgen Sie der örtlichen Fernstraße nach Naga City, Pili (Kapitol) oder zu Ihrem Resort.",
-        "openRoute": "Route in Google Maps öffnen",
-        "travelTips": "Reisetipps",
-        "travelEarly": "Früh losfahren",
-        "travelEarlyDescription": "Fahren Sie gegen 3 oder 4 Uhr morgens in Manila los, um den starken Verkehr in Laguna und Quezon zu vermeiden.",
-        "gasStops": "Tankstellen und Rastplätze",
-        "gasStopsDescription": "Tanken Sie vor dem Andaya Highway, da es entlang dieser Strecke nur wenige Tankstellen und Rastplätze gibt.",
-        "roadConditions": "Straßenverhältnisse",
-        "roadConditionsDescription": "Fahren Sie in den Gegenden um Atimonan und Tagkawayan vorsichtig: Die Straßen sind kurvig und es verkehren große Überlandbusse."
-    },
-    "contactPage": {
-        "title": "Kontakt",
-        "customerSupport": "Kundenservice",
-        "phone": "Telefon:",
-        "email": "E-Mail:",
-        "connect": "Folgen Sie uns in den sozialen Medien"
-    },
-    "authPages": {
-        "loginTitle": "Anmelden",
-        "registerTitle": "Registrieren",
-        "logoAlt": "Visit-CamSur-Logo",
-        "landscapeAlt": "Berglandschaft",
-        "loginDescription": "Erleben Sie die Naturschönheit und reiche Kultur von CamSur, von unberührten Stränden bis zu aufregenden Abenteuern. Buchen Sie jetzt Ihre Auszeit.",
-        "registerDescription": "Entdecken Sie mit Tausenden Reisenden die Schönheit von CamSur. Erstellen Sie ein Konto und starten Sie Ihr Abenteuer.",
-        "mountainAdventures": "Bergabenteuer",
-        "beachEscapes": "Strandurlaub",
-        "activities": "Aktivitäten",
-        "welcomeBack": "Willkommen zurück!",
-        "signInPrompt": "Melden Sie sich an, um Ihre Reise fortzusetzen",
-        "continueGoogle": "Mit Google fortfahren",
-        "orUsername": "Oder mit Benutzername fortfahren",
-        "username": "Benutzername",
-        "enterUsername": "Benutzernamen eingeben",
-        "password": "Passwort",
-        "enterPassword": "Passwort eingeben",
-        "forgotPassword": "Passwort vergessen?",
-        "keepSignedIn": "Angemeldet bleiben",
-        "signIn": "Anmelden",
-        "signingIn": "Anmeldung läuft...",
-        "noAccount": "Sie haben noch kein Konto?",
-        "createFreeAccount": "Kostenloses Konto erstellen →",
-        "copyright": "© 2025 Visit CamSur. Entdecken Sie die Schönheit von Camarines Sur.",
-        "invalidCredentials": "Ungültige Anmeldedaten",
-        "createAccount": "Konto erstellen",
-        "registerIntro": "Starten Sie Ihr Abenteuer in wenigen Schritten",
-        "stepAccount": "Kontodaten",
-        "stepAccountDescription": "Grundlegende Kontoinformationen",
-        "stepPersonal": "Persönliche Angaben",
-        "stepPersonalDescription": "Persönliche Informationen",
-        "stepContact": "Kontaktdaten",
-        "stepContactDescription": "Kontaktinformationen",
-        "stepAddress": "Adresse",
-        "stepAddressDescription": "Vollständige Adresse",
-        "emailAddress": "E-Mail-Adresse",
-        "enterEmail": "E-Mail-Adresse eingeben",
-        "chooseUsername": "Benutzernamen wählen",
-        "createPassword": "Passwort erstellen",
-        "confirmPassword": "Passwort bestätigen",
-        "confirmYourPassword": "Passwort erneut eingeben",
-        "firstName": "Vorname",
-        "enterFirstName": "Vorname eingeben",
-        "middleName": "Zweiter Vorname",
-        "middleNameOptional": "Zweiter Vorname (optional)",
-        "lastName": "Nachname",
-        "enterLastName": "Nachname eingeben",
-        "birthDate": "Geburtsdatum",
-        "gender": "Geschlecht",
-        "selectGender": "Geschlecht auswählen",
-        "male": "Männlich",
-        "female": "Weiblich",
-        "other": "Andere",
-        "mobileNumber": "Mobilnummer",
-        "enterMobileNumber": "Mobilnummer eingeben",
-        "nationality": "Staatsangehörigkeit",
-        "enterNationality": "Staatsangehörigkeit eingeben",
-        "country": "Land",
-        "selectCountry": "Land auswählen",
-        "stateProvince": "Bundesland/Provinz",
-        "selectStateProvince": "Bundesland/Provinz auswählen",
-        "cityMunicipality": "Stadt/Gemeinde",
-        "selectCityMunicipality": "Stadt/Gemeinde auswählen",
-        "barangay": "Barangay",
-        "enterBarangay": "Barangay eingeben",
-        "selectBarangay": "Barangay auswählen",
-        "houseStreetNumber": "Haus-/Straßennummer",
-        "enterHouseStreetNumber": "Haus-/Straßennummer eingeben",
-        "previous": "Zurück",
-        "next": "Weiter",
-        "creatingAccount": "Konto wird erstellt...",
-        "registrationSuccess": "Registrierung erfolgreich!",
-        "registrationWelcome": "Willkommen bei Visit CamSur! Ihr Konto wurde erstellt. Sie können sich jetzt anmelden und die schönsten Ziele in Camarines Sur entdecken.",
-        "continueToLogin": "Weiter zur Anmeldung",
-        "alreadyHaveAccount": "Sie haben bereits ein Konto?",
-        "signInToAccount": "Bei Ihrem Konto anmelden →"
-    },
     "common": {
         "unavailable": "Übersetzung nicht verfügbar",
         "notAvailable": "Nicht verfügbar",
@@ -729,56 +595,56 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur — Heimat von Survivor, Heimat des Abenteuers | Tourpakete, Hotels & Erlebnisse in CamSur",
+            "title": "VisitCamSur — Heimat von Survivor, Heimat des Abenteuers | Tourpakete, Hotels & Erlebnisse in Camarines Sur",
             "ogTitle": "VisitCamSur — Heimat von Survivor, Heimat des Abenteuers",
-            "description": "VisitCamSur ist die offizielle Tourismus- und Buchungsplattform für CamSur. Buchen Sie Tourpakete, Unterkünfte und Erlebnisse bei CWC, Pili Grove, Pickleball, Villa Del Rey und Gota Village Resort."
+            "description": "VisitCamSur ist die offizielle Tourismus- und Buchungsplattform für Camarines Sur. Buchen Sie Tourpakete, Unterkünfte und Erlebnisse bei CWC, Pili Grove, Pickleball, Villa Del Rey und Gota Village Resort."
         },
         "tourPackages": {
-            "title": "CamSur-Tourpakete — Ausgewählte Abenteuer in CamSur | VisitCamSur",
-            "ogTitle": "CamSur-Tourpakete — Ausgewählte Abenteuer in CamSur",
-            "description": "Entdecken und buchen Sie ausgewählte Tourpakete in CamSur — Inselhopping in Caramoan, Wanderungen am Mt. Isarog, Wasserfall-Trekking, Wakeboarden und mehr."
+            "title": "CamSur-Tourpakete — Ausgewählte Abenteuer in Camarines Sur | VisitCamSur",
+            "ogTitle": "CamSur-Tourpakete — Ausgewählte Abenteuer in Camarines Sur",
+            "description": "Entdecken und buchen Sie ausgewählte Tourpakete in Camarines Sur — Inselhopping in Caramoan, Wanderungen am Mt. Isarog, Wasserfall-Trekking, Wakeboarden und mehr."
         },
         "accommodations": {
             "title": "CamSur-Unterkunftspakete — Hotels, Villen & Resorts buchen | VisitCamSur",
             "ogTitle": "CamSur-Unterkunftspakete — Hotels, Villen & Resorts buchen",
-            "description": "Finden und buchen Sie die besten Unterkunftspakete in CamSur — Villen, Hütten, Resorts und Hotels."
+            "description": "Finden und buchen Sie die besten Unterkunftspakete in Camarines Sur — Villen, Hütten, Resorts und Hotels."
         },
         "winter": {
-            "title": "CamSur-Winterpakete — Saisonale Angebote in CamSur | VisitCamSur",
+            "title": "CamSur-Winterpakete — Saisonale Angebote in Camarines Sur | VisitCamSur",
             "ogTitle": "CamSur-Winterpakete — Saisonale Angebote",
-            "description": "Zeitlich begrenzte Winterpakete in CamSur — Auszeiten in der kühlen Jahreszeit und Urlaub über die Feiertage."
+            "description": "Zeitlich begrenzte Winterpakete in Camarines Sur — Auszeiten in der kühlen Jahreszeit und Urlaub über die Feiertage."
         },
         "upcomingEvents": {
             "title": "CamSur-Pakete für kommende Veranstaltungen — Festivals & Event-Reisen | VisitCamSur",
             "ogTitle": "CamSur-Pakete für kommende Veranstaltungen — Festivals & Event-Reisen",
-            "description": "Buchen Sie Unterkunftspakete passend zu kommenden Festivals und Veranstaltungen in CamSur."
+            "description": "Buchen Sie Unterkunftspakete passend zu kommenden Festivals und Veranstaltungen in Camarines Sur."
         },
         "experiences": {
-            "title": "CamSur-Erlebnisse — Abenteuer, Touren & Aktivitäten in CamSur | VisitCamSur",
+            "title": "CamSur-Erlebnisse — Abenteuer, Touren & Aktivitäten in Camarines Sur | VisitCamSur",
             "ogTitle": "CamSur-Erlebnisse — Abenteuer, Touren & Aktivitäten",
-            "description": "Entdecken Sie unvergessliche Erlebnisse in CamSur — Mountainbiken, ATV-Touren, Inselhopping, Wasserfall-Trekking, Wakeboarden und mehr."
+            "description": "Entdecken Sie unvergessliche Erlebnisse in Camarines Sur — Mountainbiken, ATV-Touren, Inselhopping, Wasserfall-Trekking, Wakeboarden und mehr."
         },
         "articles": {
-            "title": "CamSur-Artikel — Reiseführer & Geschichten aus CamSur | VisitCamSur",
+            "title": "CamSur-Artikel — Reiseführer & Geschichten aus Camarines Sur | VisitCamSur",
             "ogTitle": "CamSur-Artikel — Reiseführer & Geschichten",
-            "description": "Ausgewählte Artikel über CamSur — Reiseführer, lokale Einblicke, Reiseziel-Porträts und Geschichten."
+            "description": "Ausgewählte Artikel über Camarines Sur — Reiseführer, lokale Einblicke, Reiseziel-Porträts und Geschichten."
         },
         "destinations": {
-            "title": "CamSur-Reiseziele — Die schönsten Orte in CamSur | VisitCamSur",
-            "ogTitle": "CamSur-Reiseziele — Die schönsten Orte in CamSur",
-            "description": "Entdecken Sie die besten Reiseziele in CamSur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
+            "title": "CamSur-Reiseziele — Die schönsten Orte in Camarines Sur | VisitCamSur",
+            "ogTitle": "CamSur-Reiseziele — Die schönsten Orte in Camarines Sur",
+            "description": "Entdecken Sie die besten Reiseziele in Camarines Sur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
         },
         "packageDetails": {
             "title": "Tourpaket — VisitCamSur",
             "titleNamed": "{name} — Auf VisitCamSur buchen",
             "titleWithLocation": "{name} in {location} — Auf VisitCamSur buchen",
-            "description": "Buchen Sie dieses Tourpaket in CamSur auf VisitCamSur — Heimat von Survivor, Heimat des Abenteuers."
+            "description": "Buchen Sie dieses Tourpaket in Camarines Sur auf VisitCamSur — Heimat von Survivor, Heimat des Abenteuers."
         },
         "accommodationDetails": {
             "title": "Unterkunft — VisitCamSur",
             "titleNamed": "{name} — Aufenthalt auf VisitCamSur buchen",
             "titleWithLocation": "{name} in {location} — Aufenthalt auf VisitCamSur buchen",
-            "description": "Buchen Sie diese Unterkunft in CamSur auf VisitCamSur — Ihre CamSur-Auszeit wartet."
+            "description": "Buchen Sie diese Unterkunft in Camarines Sur auf VisitCamSur — Ihre CamSur-Auszeit wartet."
         },
         "booking": {
             "title": "Paketauswahl - Visit CamSur"
@@ -791,19 +657,19 @@
         "eyebrow": "Aktionspaket",
         "titleLine1": "Begrenzte Angebote.",
         "titleLine2": "Bleibende Erinnerungen.",
-        "body": "Holen Sie das Beste aus Ihrer Reise heraus – mit saisonalen Angeboten für Unterkünfte, Touren und Abenteuer in ganz CamSur. Von den CWC-Winterpaketen bis zu exklusiven Kombiangeboten: Diese Aktionen gelten nicht lange, also buchen Sie, solange Plätze frei sind.",
+        "body": "Holen Sie das Beste aus Ihrer Reise heraus – mit saisonalen Angeboten für Unterkünfte, Touren und Abenteuer in ganz Camarines Sur. Von den CWC-Winterpaketen bis zu exklusiven Kombiangeboten: Diese Aktionen gelten nicht lange, also buchen Sie, solange Plätze frei sind.",
         "cwcAlt": "CWC Tropicable Winterpakete 2026–2027",
         "adAlt": "CamSur Sports Getaway Paket"
     },
     "homeTest": {
         "meta": {
             "title": "Visit CamSur — Das Abenteuer beginnt hier",
-            "description": "Entdecken Sie CamSur – von Caramoan und CWC bis zum Mt. Isarog, dem Buhi-See, lokalen Festen, Resorts und Reiseinfos."
+            "description": "Entdecken Sie Camarines Sur – von Caramoan und CWC bis zum Mt. Isarog, dem Buhi-See, lokalen Festen, Resorts und Reiseinfos."
         },
         "hero": {
             "skip": "Zum Inhalt springen",
-            "posterAlt": "Abenteuer in CamSur",
-            "eyebrow": "CamSur, Philippinen",
+            "posterAlt": "Abenteuer in Camarines Sur",
+            "eyebrow": "Camarines Sur, Philippinen",
             "titleLine1": "Das Abenteuer",
             "titleLine2": "beginnt hier.",
             "lead": "Von Caramoans türkisfarbenen Buchten über erstklassiges Wakeboarden und Bergpfade bis zu lebendigen Bicolano-Traditionen – finden Sie Ihren eigenen Rhythmus in CamSur.",
@@ -892,12 +758,12 @@
             "button": "Offizielle Buchungen ansehen"
         },
         "footer": {
-            "tagline": "Strände, Berge, Seen, Feste und erstklassige Abenteuer in CamSur, im Herzen der Bicol-Region.",
+            "tagline": "Strände, Berge, Seen, Feste und erstklassige Abenteuer in Camarines Sur, im Herzen der Bicol-Region.",
             "explore": "Entdecken",
             "visitorInfo": "Besucherinformationen",
             "officialSite": "Offizielle Visit-CamSur-Website",
             "bookings": "Buchungen",
-            "concept": "Tourismus-Konzeptseite für CamSur.",
+            "concept": "© 2026 VisitCamSur. Alle Rechte vorbehalten.",
             "responsible": "Reisen Sie verantwortungsvoll · Respektieren Sie lokale Gemeinschaften und die Natur."
         },
         "packages": {
@@ -906,7 +772,7 @@
             "body": "Kombinieren Sie einen komfortablen Aufenthalt in CamSur mit Wakeboarden, Golf, Inselzeit oder einem Abenteuer im Landesinneren. Stöbern Sie in ausgewählten offiziellen Angeboten und schließen Sie Verfügbarkeitsprüfung und Buchung über Visit CamSur ab.",
             "tabsLabel": "Paketarten in CamSur",
             "stayTab": "Unterkunftspakete",
-            "activityTab": "Tourpakete",
+            "activityTab": "Aktivitätspakete",
             "listedPrice": "Angegebener Paketpreis",
             "fromPerPerson": "Ab, pro Person",
             "viewPackage": "Paket ansehen",

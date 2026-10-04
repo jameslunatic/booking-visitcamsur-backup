@@ -12,8 +12,8 @@
         <a class="skip-link" href="#main">{{ $t('homeTest.hero.skip') }}</a>
 
         <div class="hero" id="top">
-            <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" />
-            <video :key="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" :poster="heroPoster" aria-hidden="true">
+            <!-- <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" /> -->
+            <video :key="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
                 <source :src="heroVideo" type="video/mp4" />
             </video>
 
@@ -30,7 +30,7 @@
                         {{ $t('homeTest.hero.lead') }}
                     </p>
                     <div class="hero-actions">
-                        <a class="button" href="#discover">{{ $t('homeTest.hero.explore') }} <span class="arrow">↓</span></a>
+                        <a class="button" href="#discover" @click.prevent="scrollToPanel('#discover')">{{ $t('homeTest.hero.explore') }} <span class="arrow">↓</span></a>
                         <a class="button secondary" href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.hero.officialInfo') }}</a>
                     </div>
                 </div>
@@ -385,19 +385,38 @@
                     <div class="footer-brand">
                         <a class="brand" href="#top"><img class="brand-logo footer-logo" src="/images/logo_yellow.png" :alt="$t('footer.logoAlt')" /></a>
                         <p>{{ $t('homeTest.footer.tagline') }}</p>
+                        <nav class="footer-social" :aria-label="$t('footer.socialMedia')">
+                            <a href="https://www.facebook.com/VisitCamsur/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                            <a href="https://x.com/visitcamsur" target="_blank" rel="noopener noreferrer">X</a>
+                            <a href="https://www.instagram.com/visitcamsur/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <a href="https://www.youtube.com/@VisitCamSurPH" target="_blank" rel="noopener noreferrer">YouTube</a>
+                            <a href="https://www.tiktok.com/@visitcamsurph" target="_blank" rel="noopener noreferrer">TikTok</a>
+                        </nav>
+                    </div>
+                    <div class="footer-col footer-social-col">
+                        <h3>{{ $t('footer.socialMedia') }}</h3>
+                        <nav class="footer-social" :aria-label="$t('footer.socialMedia')">
+                            <a href="https://www.facebook.com/VisitCamsur/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866FF" /><path fill="#fff" d="M13.6 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.7 1.8-1.7h1.9V3.9c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.5H6.7v3.6h3.1V24Z" /></svg></a>
+                            <a href="https://x.com/visitcamsur" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg></a>
+                            <a href="https://www.instagram.com/visitcamsur/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="footer-instagram-gradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFDC80" /><stop offset="0.35" stop-color="#F77737" /><stop offset="0.65" stop-color="#E1306C" /><stop offset="1" stop-color="#833AB4" /></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#footer-instagram-gradient)" /><path fill="#fff" fill-rule="evenodd" d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm0 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Zm4 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" /><circle cx="16.5" cy="7.5" r="1" fill="#fff" /></svg></a>
+                            <a href="https://www.youtube.com/@VisitCamSurPH" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z" /><path fill="#fff" d="M9.6 8.4v7.2l6.3-3.6Z" /></svg></a>
+                            <a href="https://www.tiktok.com/@visitcamsurph" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#25F4EE" transform="translate(0 2)" d="M16.6 0c.4 3.4 2.3 5.4 5.4 5.6v4a9.9 9.9 0 0 1-5.4-1.6v8.1a7.9 7.9 0 1 1-6.8-7.8v4.1a3.9 3.9 0 1 0 2.8 3.7V0Z" /><path fill="#FE2C55" transform="translate(3 3)" d="M16.6 0c.4 3.4 2.3 5.4 5.4 5.6v4a9.9 9.9 0 0 1-5.4-1.6v8.1a7.9 7.9 0 1 1-6.8-7.8v4.1a3.9 3.9 0 1 0 2.8 3.7V0Z" /><path fill="#fff" transform="translate(1.5 1.5)" d="M16.6 0c.4 3.4 2.3 5.4 5.4 5.6v4a9.9 9.9 0 0 1-5.4-1.6v8.1a7.9 7.9 0 1 1-6.8-7.8v4.1a3.9 3.9 0 1 0 2.8 3.7V0Z" /></svg></a>
+                        </nav>
                     </div>
                     <div class="footer-col">
                         <h3>{{ $t('homeTest.footer.explore') }}</h3>
-                        <div class="footer-links">
-                            <a v-for="item in dockLinks" :key="item.href" :href="item.href">{{ $t(`homeTest.dock.${item.key}.label`) }}</a>
+                        <div class="footer-links footer-explore-links">
+                            <a v-for="item in dockLinks" :key="item.href" :href="item.href" @click.prevent="scrollToPanel(item.href)">{{ $t(item.eyebrowKey) }}</a>
                         </div>
                     </div>
                     <div class="footer-col">
                         <h3>{{ $t('homeTest.footer.visitorInfo') }}</h3>
                         <div class="footer-links">
-                            <a href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.footer.officialSite') }}</a
-                            ><a :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.footer.bookings') }}</a><span>Capitol Complex, Cadlan, Pili, CamSur 4418</span
-                            ><a href="tel:+639772944189">+63 977 294 4189</a>
+                            <a href="https://visitcamsur.com/" target="_blank" rel="noopener">{{ $t('homeTest.footer.officialSite') }}</a>
+                            <a :href="BOOKING_URL" target="_blank" rel="noopener">{{ $t('homeTest.footer.bookings') }}</a>
+                            <a :href="route('contact')">{{ $t('footer.contactUs') }}</a>
+                            <a href="tel:+639695918533">(+63) 969 591 8533</a>
+                            <a href="mailto:booking@visitcamsur.com">booking@visitcamsur.com</a>
                         </div>
                     </div>
                 </div>
@@ -421,17 +440,7 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const BOOKING_URL = 'https://book.visitcamsur.com/';
 const asset = (file: string) => `/images/home_test/${file}`;
 
-// Previous hero video sources, kept for reference.
-// const HERO_VIDEOS = {
-//     landscape: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+LS_2.mp4',
-//     portrait: 'https://camsur-public.s3.ap-east-1.amazonaws.com/camsur+POR_2.mp4',
-// };
-// Use the VisitCamSur video on desktop and mobile.
-const HERO_VIDEOS = {
-    landscape: 'https://d39671ltvq7nin.cloudfront.net/videos/VisitCamSur.mp4',
-    portrait: 'https://d39671ltvq7nin.cloudfront.net/videos/VisitCamSur.mp4',
-};
-const PORTRAIT_QUERY = '(max-width: 600px)';
+const heroVideo = 'https://d39671ltvq7nin.cloudfront.net/videos/This+is+CamSur+(no+text).mp4';
 // Accommodation package group shown under "Accommodation packages".
 // Page images, keyed by slot. Local copies are the fallback until (or if) the API responds.
 const media = reactive<Record<string, string>>({
@@ -473,14 +482,7 @@ const TRAVEL_GUIDE_MATCHERS: Record<string, RegExp> = {
 // Experiences shown after the featured event in "Culture & community": Religious & Spiritual Journeys, Cultural Heritage Tours.
 const CULTURE_EXPERIENCE_IDS = [5, 2];
 
-const heroPoster = ref(asset('caramoan.jpg'));
-const heroVideo = ref(HERO_VIDEOS.landscape);
-
-let portraitQuery: MediaQueryList | null = null;
-const pickHeroVideo = () => {
-    heroVideo.value = portraitQuery?.matches ? HERO_VIDEOS.portrait : HERO_VIDEOS.landscape;
-};
-
+// const heroPoster = ref(asset('caramoan.jpg'));
 type ApiImage = { url?: string; full_url?: string };
 
 // Card text is either API data (shown as-is) or a translation key, so labels follow a language switch after load.
@@ -574,12 +576,60 @@ const fetchUser = async () => {
 
 // Jump links in the hero's bottom strip.
 const dockLinks = [
-    { href: '#discover', key: 'promotions' },
-    { href: '#adventure', key: 'seeDo' },
-    { href: '#packages', key: 'packages' },
-    { href: '#culture', key: 'culture' },
-    { href: '#guide', key: 'guide' },
+    { href: '#discover', key: 'promotions', eyebrowKey: 'promo.eyebrow' },
+    { href: '#adventure', key: 'seeDo', eyebrowKey: 'homeTest.seeDo.eyebrow' },
+    { href: '#packages', key: 'packages', eyebrowKey: 'homeTest.packages.eyebrow' },
+    { href: '#culture', key: 'culture', eyebrowKey: 'homeTest.culture.eyebrow' },
+    { href: '#guide', key: 'guide', eyebrowKey: 'homeTest.guide.eyebrow' },
 ];
+
+let panelScrollFrame: number | undefined;
+const cancelPanelScroll = () => {
+    if (panelScrollFrame !== undefined) cancelAnimationFrame(panelScrollFrame);
+    panelScrollFrame = undefined;
+};
+
+const scrollToPanel = (href: string) => {
+    const panel = document.querySelector<HTMLElement>(href);
+    if (!panel) return;
+    cancelPanelScroll();
+
+    // Align the section's eyebrow with the top of the viewport, leaving breathing room.
+    const eyebrow = panel.querySelector<HTMLElement>('.eyebrow');
+    const heading = eyebrow?.closest<HTMLElement>('.reveal');
+    const start = window.scrollY;
+    // Remove the reveal offset from the measurement, including the mobile travel layout.
+    const revealOffset = heading && !heading.classList.contains('visible') ? 22 : 0;
+    const destination = Math.max(0, Math.min(
+        start + (eyebrow ?? panel).getBoundingClientRect().top - revealOffset - 32,
+        document.documentElement.scrollHeight - window.innerHeight,
+    ));
+    history.replaceState(history.state, '', href);
+    const finish = () => {
+        panel.setAttribute('tabindex', '-1');
+        panel.focus({ preventScroll: true });
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.scrollTo({ top: destination, behavior: 'instant' });
+        finish();
+        return;
+    }
+
+    const startedAt = performance.now();
+    const duration = 1000;
+    const animate = (now: number) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        // Cubic ease-in-out: accelerate gently, then slow down at the panel.
+        const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+        window.scrollTo({ top: start + (destination - start) * eased, behavior: 'instant' });
+        if (progress < 1) panelScrollFrame = requestAnimationFrame(animate);
+        else {
+            panelScrollFrame = undefined;
+            finish();
+        }
+    };
+    panelScrollFrame = requestAnimationFrame(animate);
+};
 
 
 // Static pills and cards, shown only if /experiences fails.
@@ -632,7 +682,7 @@ const fallbackFeatures = computed<FeatureCard[]>(() => [
     },
     {
         image: media.golf,
-        alt: 'Golfer on the fairway in CamSur',
+        alt: 'Golfer on the fairway in Camarines Sur',
         title: 'Pili Grove Golf Club',
         description: 'Play a relaxed round with Mount Isarog on the horizon.',
         url: '/pili-grove',
@@ -848,7 +898,7 @@ const fallbackActivity: PackageCard[] = [
     {
         image: asset('lake-buhi.jpg'),
         url: BOOKING_URL,
-        alt: 'Golden-hour landscape in CamSur',
+        alt: 'Golden-hour landscape in Camarines Sur',
         badge: 'Baao',
         kicker: 'Sunset escape',
         title: 'The Golden Hour Getaway',
@@ -881,7 +931,7 @@ const fallbackActivity: PackageCard[] = [
     {
         image: asset('mt-isarog.jpg'),
         url: BOOKING_URL,
-        alt: 'Panoramic trekking landscape in CamSur',
+        alt: 'Panoramic trekking landscape in Camarines Sur',
         badge: 'Pasacao',
         kicker: 'Intermediate trek',
         title: 'Hill & Thrill Escape',
@@ -1037,7 +1087,7 @@ const municipality = (location?: string | null) =>
     (location ?? '')
         .split(',')
         .map((part) => part.trim())
-        .filter((part) => part && !/^(camsur|CamSur)$/i.test(part))
+        .filter((part) => part && !/^(camsur|camarines sur)$/i.test(part))
         .pop() ?? '';
 
 type AccommodationPackage = {
@@ -1198,44 +1248,15 @@ type ApiEvent = {
     featured_tags?: { slug: string }[];
 };
 
-const formatEventDate = (date?: string | null): string => {
-    if (!date) return '';
-
-    return new Intl.DateTimeFormat('en-PH', {
-        timeZone: 'Asia/Manila',
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        hour12: true,
-    }).format(new Date(date));
-};
-
 const toEventCard = (event: ApiEvent): CultureCard => ({
     key: `event-${event.id}`,
-    image:
-        imageUrl(event.images?.[0]) ??
-        imageUrl({ url: event.first_image_url ?? undefined }) ??
-        asset('kaogma.jpg'),
-
+    image: imageUrl(event.images?.[0]) ?? imageUrl({ url: event.first_image_url ?? undefined }) ?? asset('kaogma.jpg'),
     alt: event.title,
-
-    when: [
-        formatEventDate(event.end_date),
-        event.venue,
-    ].filter(Boolean).join(' · '),
-
-    whenKey: event.end_date || event.venue
-        ? undefined
-        : 'homeTest.culture.upcomingEvent',
-
+    when: [event.date_range_text, event.venue].filter(Boolean).join(' · '),
+    whenKey: event.date_range_text || event.venue ? undefined : 'homeTest.culture.upcomingEvent',
     title: event.title,
-
-    description: truncate(
-        stripHtml(event.short_description || event.description || '')
-    ),
-
+    description: truncate(stripHtml(event.short_description || event.description || '')),
     url: route('upcoming-events'),
-
     linkKey: 'homeTest.culture.seeUpcomingEvents',
 });
 
@@ -1315,10 +1336,10 @@ onMounted(() => {
 
     fetchUser();
 
-    portraitQuery = window.matchMedia(PORTRAIT_QUERY);
-    pickHeroVideo();
-    portraitQuery.addEventListener('change', pickHeroVideo);
     window.addEventListener('resize', updateStayArrows, { passive: true });
+    window.addEventListener('wheel', cancelPanelScroll, { passive: true });
+    window.addEventListener('touchstart', cancelPanelScroll, { passive: true });
+    window.addEventListener('keydown', cancelPanelScroll);
     updateStayArrows();
 
     if (!API_BASE) return;
@@ -1332,8 +1353,11 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+    cancelPanelScroll();
+    window.removeEventListener('wheel', cancelPanelScroll);
+    window.removeEventListener('touchstart', cancelPanelScroll);
+    window.removeEventListener('keydown', cancelPanelScroll);
     observer?.disconnect();
-    portraitQuery?.removeEventListener('change', pickHeroVideo);
     window.removeEventListener('resize', updateStayArrows);
 });
 </script>
@@ -2426,7 +2450,7 @@ button.activity-pill {
 .cta-content {
     position: relative;
     z-index: 2;
-    width: min(760px, calc(100% - 40px));
+    width: min(900px, calc(100% - 40px));
 }
 .cta-content h2 {
     margin-bottom: 1.1rem;
@@ -2445,8 +2469,11 @@ footer {
 }
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr 0.75fr;
-    gap: 4rem;
+    grid-template-columns: 1.2fr 0.7fr 1fr 0.7fr;
+    gap: 2.5rem;
+}
+.footer-social-col {
+    order: 1;
 }
 .footer-brand p {
     margin-top: 1rem;
@@ -2465,8 +2492,47 @@ footer {
     gap: 0.55rem;
     color: rgba(255, 255, 255, 0.76);
 }
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.76);
+}
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+.footer-social svg {
+    width: 28px;
+    height: 28px;
+}
+.footer-social a:focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: 4px;
+}
+.vc-home .footer-links a {
+    display: block;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
 .vc-home .footer-links a:hover {
     color: var(--sun);
+    transform: translateX(4px);
+}
+.footer-links a:focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: 4px;
+}
+.vc-home .footer-social a:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
 }
 .footer-bottom {
     margin-top: 3.5rem;

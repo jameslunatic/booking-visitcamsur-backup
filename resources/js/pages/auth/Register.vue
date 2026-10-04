@@ -4,11 +4,11 @@ import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useI18n } from '@/utils/i18n';
 import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 import { CheckCircle, ChevronLeft, ChevronRight, Eye, EyeOff, LoaderCircle } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
-import { useI18n } from '@/utils/i18n';
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const { t } = useI18n();
@@ -160,15 +160,11 @@ const getBarangays = async () => {
         <!-- Content -->
         <div class="relative z-10 flex min-h-screen">
             <!-- Left Side - Hero Content -->
-            <div class="hidden flex-col justify-center px-12 lg:flex md:w-1/2 ">
-                <div class="max-w-lg mx-auto">
-                    <div class="mb-8 ">
+            <div class="hidden flex-col justify-center px-12 md:w-1/2 lg:flex">
+                <div class="mx-auto max-w-lg">
+                    <div class="mb-8">
                         <div class="mb-8 flex justify-center">
-                            <img
-                            src="/images/logo_white.png"
-                            :alt="$t('authPages.logoAlt')"
-                            class="w-48 sm:w-56 md:w-64 lg:w-72 xl:w-80 h-auto"
-                            />
+                            <img src="/images/logo_white.png" :alt="$t('authPages.logoAlt')" class="h-auto w-48 sm:w-56 md:w-64 lg:w-72 xl:w-80" />
                         </div>
 
                         <p class="text-md mb-8 leading-relaxed text-white/90">
@@ -177,19 +173,19 @@ const getBarangays = async () => {
                     </div>
 
                     <div class="flex gap-4">
-                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
+                        <div class="w-1/3 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
                             <div class="mb-2 text-2xl">
                                 <img src="/images/Mountains.svg" :alt="$t('authPages.mountainAdventures')" class="h-10 w-10" />
                             </div>
                             <p class="text-sm font-medium text-white">{{ $t('authPages.mountainAdventures') }}</p>
                         </div>
-                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
+                        <div class="w-1/3 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
                             <div class="mb-2 text-2xl">
                                 <img src="/images/Beches.svg" :alt="$t('authPages.beachEscapes')" class="h-10 w-10" />
                             </div>
                             <p class="text-sm font-medium text-white">{{ $t('authPages.beachEscapes') }}</p>
                         </div>
-                        <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm w-1/3">
+                        <div class="w-1/3 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
                             <div class="mb-2 text-2xl">
                                 <img src="/images/What to do.svg" :alt="$t('authPages.activities')" class="h-10 w-10" />
                             </div>
@@ -299,7 +295,9 @@ const getBarangays = async () => {
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="password_confirmation" class="text-sm font-semibold text-gray-700">{{ $t('authPages.confirmPassword') }}</Label>
+                                        <Label for="password_confirmation" class="text-sm font-semibold text-gray-700">{{
+                                            $t('authPages.confirmPassword')
+                                        }}</Label>
                                         <div class="relative">
                                             <Input
                                                 id="password_confirmation"
@@ -457,7 +455,9 @@ const getBarangays = async () => {
                                     </div>
 
                                     <div class="space-y-2">
-                                        <Label for="state_province" class="text-sm font-semibold text-gray-700">{{ $t('authPages.stateProvince') }}</Label>
+                                        <Label for="state_province" class="text-sm font-semibold text-gray-700">{{
+                                            $t('authPages.stateProvince')
+                                        }}</Label>
                                         <select
                                             id="state_province"
                                             v-model="form.state_province"
@@ -477,7 +477,9 @@ const getBarangays = async () => {
 
                                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                                     <div class="space-y-2">
-                                        <Label for="city_municipality" class="text-sm font-semibold text-gray-700">{{ $t('authPages.cityMunicipality') }}</Label>
+                                        <Label for="city_municipality" class="text-sm font-semibold text-gray-700">{{
+                                            $t('authPages.cityMunicipality')
+                                        }}</Label>
                                         <select
                                             id="city_municipality"
                                             type="text"

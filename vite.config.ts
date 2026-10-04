@@ -21,9 +21,20 @@ export default defineConfig({
         }),
     ],
     server: {
+    host: '0.0.0.0',
+    port: Number(process.env.VITE_PORT || 5173),
+    strictPort: true,
+    origin: `http://127.0.0.1:${process.env.VITE_PORT || 5173}`,
+    cors: {
+      origin: /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
+    },
+    hmr: {
+      host: '127.0.0.1',
+    },
     watch: {
       usePolling: true,
-      interval: 100
+      interval: 1000,
+      ignored: ['**/vendor/**', '**/storage/**', '**/public/build/**'],
     }
   }
 });
