@@ -1603,33 +1603,137 @@ watch(isWakefestPackage, (val) => {
 //     return availability.value.available ? 'Available' : 'Unavailable';
 // });
 
-//TEMPORARY FIX Add a Blocked accomodation dates 
-const blockedAccommodationDates = ['2026-10-15', '2026-10-16'];
+// (Temporary) Accommodation blocked dates
+const blockedAccommodationDates = ref<string[]>([]);
+
+const blockedAccommodationDateSet = computed(() => {
+    return new Set(blockedAccommodationDates.value);
+});
+
+const getAccommodationAvailabilityRange = () => {
+    const today = new Date();
+
+    const formatDate = (date: Date) => {
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, '0'),
+            String(date.getDate()).padStart(2, '0'),
+        ].join('-');
+    };
+
+    const from = formatDate(today);
+
+    const toDate = new Date(today);
+    toDate.setFullYear(toDate.getFullYear() + 1);
+
+    const to = formatDate(toDate);
+
+    return { from, to };
+};
+
+const fetchBlockedAccommodationDates = async () => {
+    if (!isAccommodation || !packageData.value?.id) {
+        blockedAccommodationDates.value = [];
+        return;
+    }
+
+    const { from, to } = getAccommodationAvailabilityRange();
+
+    try {
+        const url =
+            `${API_BASE}/accommodation-packages/${packageData.value.id}` +
+            `/availability/unavailable-dates?from=${from}&to=${to}`;
+
+        const response = await fetch(url, {
+            headers: {
+                Accept: 'application/json',
+            },
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                `Failed to fetch accommodation availability: HTTP ${response.status}`
+            );
+        }
+
+        const json = await response.json();
+
+        blockedAccommodationDates.value =
+            Array.isArray(json?.data?.unavailable_dates)
+                ? json.data.unavailable_dates
+                    .map((item: { date?: string }) => item?.date)
+                    .filter((date: unknown): date is string => Boolean(date))
+                : [];
+
+        console.log(
+            '(Temporary) Blocked accommodation dates:',
+            blockedAccommodationDates.value
+        );
+    } catch (error) {
+        console.error(
+            '(Temporary) Failed to fetch blocked accommodation dates:',
+            error
+        );
+
+        blockedAccommodationDates.value = [];
+    }
+};
+
+watch(
+    () => packageData.value?.id,
+    () => {
+        fetchBlockedAccommodationDates();
+    },
+    { immediate: true }
+);
 
 const isAccommodationDateBlocked = computed(() => {
-    if (!isAccommodation) return false;
+    if (!isAccommodation) {
+        return false;
+    }
 
     const checkIn = bookingForm.value.bookDate;
 
-    if (!checkIn) return false;
+    if (!checkIn) {
+        return false;
+    }
 
     const startDate = new Date(`${checkIn}T00:00:00`);
 
-    let numberOfNights = Number(packageData?.number_of_nights ?? 0);
-
-    // For dynamic-duration accommodation, calculate nights
-    // from the selected check-in/check-out dates.
-    if (isDynamicDuration && bookingForm.value.checkOutDate) {
-        const checkOut = new Date(`${bookingForm.value.checkOutDate}T00:00:00`);
-        const difference = checkOut.getTime() - startDate.getTime();
-
-        numberOfNights = Math.ceil(difference / (1000 * 60 * 60 * 24));
+    if (Number.isNaN(startDate.getTime())) {
+        return false;
     }
 
+    let numberOfNights = Number(
+        packageData.value?.number_of_nights ?? 0
+    );
+
+    // (Temporary) Dynamic-duration accommodation uses the selected
+    // check-in and check-out dates to determine the occupied nights.
+    if (
+        isDynamicDuration.value && bookingForm.value.checkOutDate
+    ) {
+        const checkOut = new Date(
+            `${bookingForm.value.checkOutDate}T00:00:00`
+        );
+
+        if (!Number.isNaN(checkOut.getTime())) {
+            const difference =
+                checkOut.getTime() - startDate.getTime();
+
+            numberOfNights = Math.ceil(
+                difference / (1000 * 60 * 60 * 24)
+            );
+        }
+    }
+
+    // Fallback for packages where the number of nights is not provided.
     if (numberOfNights <= 0) {
-        return blockedAccommodationDates.includes(checkIn);
+        numberOfNights = 1;
     }
 
+    // (Temporary) Check every occupied night.
+    // Checkout day is not included because the guest leaves that day.
     for (let i = 0; i < numberOfNights; i++) {
         const stayDate = new Date(startDate);
         stayDate.setDate(startDate.getDate() + i);
@@ -1640,7 +1744,7 @@ const isAccommodationDateBlocked = computed(() => {
             String(stayDate.getDate()).padStart(2, '0'),
         ].join('-');
 
-        if (blockedAccommodationDates.includes(dateString)) {
+        if (blockedAccommodationDateSet.value.has(dateString)) {
             return true;
         }
     }
@@ -1653,16 +1757,23 @@ const availabilityStatus = computed(() => {
         return 'Unavailable';
     }
 
-    if (isAccommodation) return 'Available';
+    if (isAccommodation) {
+        return 'Available';
+    }
 
-    if (!bookingForm.value.bookDate) return 'Select date';
-    if (!availability.value) return 'Checking...';
+    if (!bookingForm.value.bookDate) {
+        return 'Select date';
+    }
 
-    return availability.value.available ? 'Available' : 'Unavailable';
+    if (!availability.value) {
+        return 'Checking...';
+    }
+
+    return availability.value.available
+        ? 'Available'
+        : 'Unavailable';
 });
-
-// End Of Temporary fix 
-
+//END OF Temporary accommodation fix 
 
 const availabilityStatusDisplay = computed(() => {
     // Age selection error takes priority
