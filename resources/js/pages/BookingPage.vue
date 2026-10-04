@@ -1596,12 +1596,73 @@ watch(isWakefestPackage, (val) => {
 });
 
 // Availability computed properties
+// const availabilityStatus = computed(() => {
+//     if (isAccommodation) return 'Available';
+//     if (!bookingForm.value.bookDate) return 'Select date';
+//     if (!availability.value) return 'Checking...';
+//     return availability.value.available ? 'Available' : 'Unavailable';
+// });
+
+//TEMPORARY FIX Add a Blocked accomodation dates 
+const blockedAccommodationDates = ['2026-10-15', '2026-10-16'];
+
+const isAccommodationDateBlocked = computed(() => {
+    if (!isAccommodation) return false;
+
+    const checkIn = bookingForm.value.bookDate;
+
+    if (!checkIn) return false;
+
+    const startDate = new Date(`${checkIn}T00:00:00`);
+
+    let numberOfNights = Number(packageData?.number_of_nights ?? 0);
+
+    // For dynamic-duration accommodation, calculate nights
+    // from the selected check-in/check-out dates.
+    if (isDynamicDuration && bookingForm.value.checkOutDate) {
+        const checkOut = new Date(`${bookingForm.value.checkOutDate}T00:00:00`);
+        const difference = checkOut.getTime() - startDate.getTime();
+
+        numberOfNights = Math.ceil(difference / (1000 * 60 * 60 * 24));
+    }
+
+    if (numberOfNights <= 0) {
+        return blockedAccommodationDates.includes(checkIn);
+    }
+
+    for (let i = 0; i < numberOfNights; i++) {
+        const stayDate = new Date(startDate);
+        stayDate.setDate(startDate.getDate() + i);
+
+        const dateString = [
+            stayDate.getFullYear(),
+            String(stayDate.getMonth() + 1).padStart(2, '0'),
+            String(stayDate.getDate()).padStart(2, '0'),
+        ].join('-');
+
+        if (blockedAccommodationDates.includes(dateString)) {
+            return true;
+        }
+    }
+
+    return false;
+});
+
 const availabilityStatus = computed(() => {
+    if (isAccommodation && isAccommodationDateBlocked.value) {
+        return 'Unavailable';
+    }
+
     if (isAccommodation) return 'Available';
+
     if (!bookingForm.value.bookDate) return 'Select date';
     if (!availability.value) return 'Checking...';
+
     return availability.value.available ? 'Available' : 'Unavailable';
 });
+
+// End Of Temporary fix 
+
 
 const availabilityStatusDisplay = computed(() => {
     // Age selection error takes priority
