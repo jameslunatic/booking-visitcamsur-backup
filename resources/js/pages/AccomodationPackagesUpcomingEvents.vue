@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
+import { locale, t } from '@/utils/i18n';
+import { eventCollectionUrls, fetchAllEvents } from '@/utils/eventsApi';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { Head, router } from '@inertiajs/vue3';
@@ -10,8 +11,17 @@ defineOptions({
     name: 'AccomodationPackagesUpcomingEvents',
 });
 
-const EVENTS_API = `${String(import.meta.env.VITE_EXTERNAL_API_BASE || 'https://qa.admin.visitcamsur.com/api').replace(/\/$/, '')}/events`;
+const EVENTS_API = eventCollectionUrls()[0];
 const EVENTS_CACHE_KEY = `upcomingEventsList:${EVENTS_API}`;
+const DATE_LOCALES: Record<string, string> = {
+    en: 'en-US',
+    de: 'de-DE',
+    fr: 'fr-FR',
+    ja: 'ja-JP',
+    ko: 'ko-KR',
+    zh: 'zh-CN',
+};
+const KNOWN_EVENT_TYPES = ['sports', 'cultural', 'festival', 'music', 'food'];
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -64,8 +74,8 @@ function formatEventDuration(item: any) {
     const days = Math.max(1, span + 1);
     const nights = Math.max(0, days - 1);
 
-    if (nights === 0) return days === 1 ? '1 Day' : `${days} Days`;
-    return `${days} ${days === 1 ? 'Day' : 'Days'}, ${nights} ${nights === 1 ? 'Night' : 'Nights'}`;
+    if (nights === 0) return `${days} ${days === 1 ? t('common.day') : t('common.days')}`;
+    return `${days} ${days === 1 ? t('common.day') : t('common.days')}, ${nights} ${nights === 1 ? t('common.night') : t('common.nights')}`;
 }
 
 function formatEventDates(item: any) {
@@ -76,7 +86,14 @@ function formatEventDates(item: any) {
         day: '2-digit',
     };
 
-    return new Date(item.end_date).toLocaleDateString('en-US', opts);
+    return new Date(item.end_date).toLocaleDateString(DATE_LOCALES[locale.value] || 'en-US', opts);
+}
+
+function eventTypeLabel(type: string) {
+    const key = String(type || '').toLowerCase();
+    if (KNOWN_EVENT_TYPES.includes(key)) return t(`events.types.${key}`);
+    const label = key.replace(/[-_]/g, ' ');
+    return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 function formatUsd(value: number) {
@@ -87,17 +104,8 @@ function formatUsd(value: number) {
 }
 
 function applyEventList(list: any[], page = 1, last = 1) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
     events.value = list
-        .filter((event: any) => {
-            if (event.is_active === false) return false;
-            if (!event.end_date) return true;
-            const endDate = new Date(event.end_date);
-            endDate.setHours(23, 59, 59, 999);
-            return endDate >= today;
-        })
+        .filter((event: any) => event?.is_active !== false)
         .sort((a: any, b: any) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime());
 
     currentPage.value = page;
@@ -109,7 +117,7 @@ function readEventCache() {
     if (!cache) return null;
     try {
         const parsed = JSON.parse(cache);
-        if (parsed?.source !== EVENTS_API || !Array.isArray(parsed.data)) return null;
+        if (!eventCollectionUrls().includes(parsed?.source) || !Array.isArray(parsed.data)) return null;
         return parsed;
     } catch {
         return null;
@@ -121,34 +129,13 @@ async function fetchEvents() {
     packagesError.value = '';
 
     try {
-        const list: any[] = [];
-        let page = 1;
-        let last = 1;
-
-        do {
-            const res = await fetch(`${EVENTS_API}?page=${page}`, {
-                headers: {
-                    Accept: 'application/json',
-                    'Cache-Control': 'no-cache',
-                },
-                cache: 'no-store',
-            });
-            if (!res.ok) throw new Error('Failed to fetch events');
-
-            const payload = await res.json();
-            const pageData = payload?.data ?? payload;
-            const pageItems = Array.isArray(pageData?.data) ? pageData.data : Array.isArray(pageData) ? pageData : [];
-            list.push(...pageItems);
-            last = pageData.last_page || 1;
-            page += 1;
-        } while (page <= last);
-
-        applyEventList(list, 1, last);
+        const { items, source } = await fetchAllEvents();
+        applyEventList(items);
         localStorage.removeItem('upcomingEventsList');
         localStorage.setItem(
             EVENTS_CACHE_KEY,
             JSON.stringify({
-                source: EVENTS_API,
+                source,
                 data: events.value,
                 currentPage: currentPage.value,
                 lastPage: lastPage.value,
@@ -162,7 +149,7 @@ async function fetchEvents() {
             applyEventList(cached.data, cached.currentPage || 1, cached.lastPage || 1);
             packagesError.value = '';
         } else {
-            packagesError.value = t('errors.loadAccommodations');
+            packagesError.value = 'events.loadError';
         }
     } finally {
         loadingPackages.value = false;
@@ -199,10 +186,9 @@ const allTags = computed(() => {
 
     events.value.forEach((event) => {
         if (event.type && !map.has(event.type)) {
-            const label = String(event.type).replace(/[-_]/g, ' ');
             map.set(event.type, {
                 slug: event.type,
-                name: label.charAt(0).toUpperCase() + label.slice(1),
+                name: eventTypeLabel(event.type),
             });
         }
 
@@ -218,7 +204,7 @@ const allTags = computed(() => {
 
 function viewEventPackages(item: any) {
     if (!item?.id) return;
-    router.visit(route('events.show', item.id));
+    router.visit(route('events.show', { locale: locale.value, id: item.id }));
 }
 
 onMounted(() => {
@@ -287,18 +273,19 @@ onMounted(() => {
             </div>
 
             <div v-else-if="packagesError && !filterPackages.length" class="mt-10 text-center text-red-600">
-                {{ packagesError }}
+                {{ $t(packagesError) }}
             </div>
 
             <div v-else-if="!filterPackages.length" class="mt-10 text-center text-slate-600">
-                No upcoming events right now.
+                {{ $t('events.empty') }}
             </div>
 
             <div v-else class="mt-6 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <article
                     v-for="item in filterPackages"
                     :key="item.id"
-                    class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm"
+                    class="flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-sm"
+                    @click="viewEventPackages(item)"
                 >
                     <div class="h-44 shrink-0 overflow-hidden bg-gray-100">
                         <img
@@ -335,7 +322,7 @@ onMounted(() => {
                                 {{ $t('accommodations.priceStartsAt') }}
                             </p>
                             <p class="mt-1 text-2xl leading-none font-extrabold text-sky-500">
-                                <template v-if="item.is_free">Free</template>
+                                <template v-if="item.is_free">{{ $t('events.free') }}</template>
                                 <template v-else-if="item.price != null">${{ formatUsd(Number(item.price)) }}</template>
                                 <template v-else>—</template>
                             </p>
@@ -347,7 +334,7 @@ onMounted(() => {
                         <button
                             type="button"
                             class="mt-auto w-full rounded-lg bg-sky-400 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500"
-                            @click="viewEventPackages(item)"
+                            @click.stop="viewEventPackages(item)"
                         >
                             {{ $t('actions.viewPackages') }}
                         </button>

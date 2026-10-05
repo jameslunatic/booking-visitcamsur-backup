@@ -118,7 +118,7 @@
                                                 <div
                                                     class="mb-4 inline-flex items-center rounded-full bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gray-800 shadow-lg backdrop-blur-md"
                                                 >
-                                                    Upcoming Event
+                                                    {{ $t('home.upcomingEventBadge') }}
                                                 </div>
 
                                                 <!-- Date -->
@@ -185,7 +185,7 @@
                                                 <div
                                                     class="mt-7 inline-flex items-center rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition group-hover:bg-teal-500"
                                                 >
-                                                    Discover Event
+                                                    {{ $t('home.discoverEvent') }}
                                                     <span class="ml-2">→</span>
                                                 </div>
                                             </div>
@@ -404,26 +404,25 @@
                         <p
                             class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-teal-700"
                         >
-                            Discover CamSur
+                            {{ $t('home.discoverCamSur') }}
                         </p>
 
                         <h2
                             class="text-3xl font-bold text-gray-800 md:text-4xl"
                         >
-                            Upcoming Events
+                            {{ $t('home.upcomingEvents') }}
                         </h2>
 
                         <p class="mt-2 max-w-xl text-gray-600">
-                            Discover festivals, sports, celebrations, and experiences
-                            happening across CamSur.
+                            {{ $t('home.upcomingEventsIntro') }}
                         </p>
                     </div>
 
                     <Link
-                        :href="route('upcoming-events')"
+                        :href="route('upcoming-events', { locale })"
                         class="hidden rounded-full border border-teal-700 px-5 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-700 hover:text-white sm:block"
                     >
-                        View All Events
+                        {{ $t('home.viewAllEvents') }}
                     </Link>
                 </div>
 
@@ -482,7 +481,7 @@
                                         v-if="upcomingWithCart[0].is_free"
                                         class="rounded-full bg-teal-500 px-4 py-2 font-bold"
                                     >
-                                        Free Event
+                                        {{ $t('home.freeEvent') }}
                                     </span>
                                 </div>
 
@@ -533,7 +532,7 @@
                                 <div
                                     class="mt-6 font-semibold text-white transition group-hover:text-teal-300"
                                 >
-                                    View Event →
+                                    {{ $t('home.viewEvent') }} →
                                 </div>
                             </div>
                         </article>
@@ -617,7 +616,7 @@
                                         v-if="item.is_free"
                                         class="absolute right-5 top-5 rounded-full bg-teal-500 px-4 py-2 text-xs font-bold text-white shadow-md"
                                     >
-                                        Free
+                                        {{ $t('events.free') }}
                                     </div>
 
                                     <!-- Content -->
@@ -687,7 +686,7 @@
                                             <span
                                                 class="ml-auto font-semibold text-teal-300 transition group-hover:text-white"
                                             >
-                                                View Event →
+                                                {{ $t('home.viewEvent') }} →
                                             </span>
                                         </div>
                                     </div>
@@ -700,10 +699,10 @@
                 <!-- Mobile View All -->
                 <div class="mt-4 text-center sm:hidden">
                     <Link
-                        :href="route('upcoming-events')"
+                        :href="route('upcoming-events', { locale })"
                         class="font-semibold text-teal-700"
                     >
-                        View All Events →
+                        {{ $t('home.viewAllEvents') }} →
                     </Link>
                 </div>
             </div>
@@ -2267,7 +2266,8 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
+import { locale, t } from '@/utils/i18n';
+import { fetchAllEvents } from '@/utils/eventsApi';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
@@ -3310,39 +3310,15 @@ async function fetchBanners() {
 // Fetch the Upcomming events
 async function fetchUpcomingEvents() {
     try {
-        const response = await axios.get(`${API_BASE}/events`, {
-            headers: {
-                Accept: 'application/json',
-                'Cache-Control': 'no-cache',
-            },
-            params: { _: Date.now() },
-        });
+        const { items } = await fetchAllEvents();
 
-        const data = Array.isArray(response.data?.data?.data)
-            ? response.data.data.data
-            : [];
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        upcomingEvents.value = data
-            .filter((event: any) => {
-                if (event.is_active === false) {
-                    return false;
-                }
-
-                const endDate = new Date(event.end_date);
-                endDate.setHours(23, 59, 59, 999);
-
-                return endDate >= today;
-            })
+        upcomingEvents.value = items
+            .filter((event: any) => event?.is_active !== false)
             .sort(
                 (a: any, b: any) =>
                     new Date(a.start_date).getTime() -
                     new Date(b.start_date).getTime(),
             );
-
-        console.log('Upcoming events:', upcomingEvents.value);
     } catch (error) {
         console.error('Error fetching upcoming events:', error);
         upcomingEvents.value = [];
@@ -3351,8 +3327,9 @@ async function fetchUpcomingEvents() {
 
 function eventPageHref(item: any) {
     const key = item?.slug || item?.id;
-    if (!key) return route('upcoming-events');
-    return `${route('upcoming-events')}?event=${encodeURIComponent(String(key))}`;
+    const href = route('upcoming-events', { locale: locale.value });
+    if (!key) return href;
+    return `${href}?event=${encodeURIComponent(String(key))}`;
 }
 
 function getEventEndDate(dateRange: string | null | undefined) {

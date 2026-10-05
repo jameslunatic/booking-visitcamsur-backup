@@ -242,6 +242,13 @@
         "wherePlaceholder": "想去哪里",
         "searchDestinations": "搜索目的地",
         "upcomingEvents": "近期活动",
+        "upcomingEventBadge": "即将举行的活动",
+        "discoverEvent": "了解活动",
+        "discoverCamSur": "探索卡马里内斯苏尔",
+        "upcomingEventsIntro": "探索卡马里内斯苏尔各地的节庆、体育、庆典与体验。",
+        "viewAllEvents": "查看全部活动",
+        "freeEvent": "免费活动",
+        "viewEvent": "查看活动",
         "viewAll": "查看全部",
         "location": "地点",
         "noUpcomingEvents": "目前没有近期活动。看看其他可选套餐吧。",
@@ -867,6 +874,38 @@
             "keywords": "Villa Del Rey, 卡马里内斯苏尔别墅, 木屋, Dwell, 卡巴纳, 豪华住宿",
             "ogDescription": "卡马里内斯苏尔的高级别墅、木屋、Dwell 与卡巴纳。预订您的行程。",
             "twitterDescription": "卡马里内斯苏尔的高级住宿。"
+        }
+    },
+    "events": {
+        "empty": "目前没有即将举行的活动。",
+        "loadError": "活动无法加载。",
+        "detailError": "无法加载此活动。",
+        "back": "全部即将举行的活动",
+        "when": "时间",
+        "where": "地点",
+        "organizer": "主办方",
+        "price": "价格",
+        "free": "免费",
+        "about": "关于此活动",
+        "fallbackTitle": "活动",
+        "fallbackType": "即将举行的活动",
+        "previousPhoto": "上一张照片",
+        "nextPhoto": "下一张照片",
+        "viewPhoto": "查看照片 {n}",
+        "photoAlt": "{title} - 照片 {n}",
+        "chooseEvent": "选择活动",
+        "sections": {
+            "aboutCourse": "关于赛道",
+            "planVisit": "规划您的行程",
+            "briefing": "赛前说明",
+            "categories": "组别"
+        },
+        "types": {
+            "sports": "体育",
+            "cultural": "文化",
+            "festival": "节庆",
+            "music": "音乐",
+            "food": "美食"
         }
     }
 }

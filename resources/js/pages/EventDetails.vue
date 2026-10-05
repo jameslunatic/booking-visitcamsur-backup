@@ -2,13 +2,13 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
+import { locale, t } from '@/utils/i18n';
+import { fetchEventById } from '@/utils/eventsApi';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
 
 const props = defineProps<{ id: string }>();
-
-const EVENTS_API = `${String(import.meta.env.VITE_EXTERNAL_API_BASE || 'https://qa.admin.visitcamsur.com/api').replace(/\/$/, '')}/events`;
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -27,6 +27,13 @@ const images = computed(() => {
 });
 
 const SECTION_LABELS = ['About the Course', 'Plan Your Visit', 'Race briefing', 'Categories', 'Organizer', 'Date', 'Venue'];
+const SECTION_KEYS: Record<string, string> = {
+    'About the Course': 'events.sections.aboutCourse',
+    'Plan Your Visit': 'events.sections.planVisit',
+    'Race briefing': 'events.sections.briefing',
+    Categories: 'events.sections.categories',
+};
+const KNOWN_EVENT_TYPES = ['sports', 'cultural', 'festival', 'music', 'food'];
 
 const descriptionParts = computed(() => {
     const raw = String(event.value?.description || '')
@@ -44,7 +51,11 @@ const descriptionParts = computed(() => {
         .map((match, index) => {
             const start = (match.index ?? 0) + match[0].length;
             const end = index + 1 < matches.length ? (matches[index + 1].index ?? raw.length) : raw.length;
-            return { title: match[1], body: raw.slice(start, end).trim() };
+            const label = match[1];
+            return {
+                title: SECTION_KEYS[label] ? t(SECTION_KEYS[label]) : label,
+                body: raw.slice(start, end).trim(),
+            };
         })
         .filter((section) => section.body && !['Date', 'Venue', 'Organizer'].includes(section.title));
 
@@ -52,7 +63,9 @@ const descriptionParts = computed(() => {
 });
 
 const typeLabel = computed(() => {
-    const type = String(event.value?.type || 'Upcoming event');
+    const type = String(event.value?.type || '').toLowerCase();
+    if (!type) return t('events.fallbackType');
+    if (KNOWN_EVENT_TYPES.includes(type)) return t(`events.types.${type}`);
     return type.charAt(0).toUpperCase() + type.slice(1);
 });
 
@@ -87,22 +100,10 @@ async function fetchEvent() {
     currentIndex.value = 0;
 
     try {
-        const res = await fetch(`${EVENTS_API}/${props.id}`, {
-            headers: {
-                Accept: 'application/json',
-                'Cache-Control': 'no-cache',
-            },
-            cache: 'no-store',
-        });
-        if (!res.ok) throw new Error('Failed to load event');
-
-        const payload = await res.json();
-        const item = payload?.data ?? payload;
-        if (!item?.id) throw new Error('Event not found');
-        event.value = item;
+        event.value = await fetchEventById(props.id);
     } catch (e) {
         console.error(e);
-        error.value = 'This event could not be loaded.';
+        error.value = 'events.detailError';
     } finally {
         loading.value = false;
     }
@@ -133,7 +134,7 @@ watch(() => props.id, fetchEvent);
         ></div>
 
         <Head>
-            <title>{{ event?.title || 'Event' }}</title>
+            <title>{{ event?.title || $t('events.fallbackTitle') }}</title>
             <meta name="description" :content="event?.short_description || event?.description || ''" />
         </Head>
 
@@ -143,15 +144,15 @@ watch(() => props.id, fetchEvent);
             {{ $t('common.loading') }}
         </div>
         <div v-else-if="error" class="flex h-96 items-center justify-center px-6 text-center text-xl font-semibold text-red-700">
-            {{ error }}
+            {{ $t(error) }}
         </div>
 
         <div v-else class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
             <Link
-                :href="route('upcoming-events')"
+                :href="route('upcoming-events', { locale })"
                 class="mb-5 inline-flex min-h-12 items-center text-lg font-semibold text-[#035095] underline-offset-4 hover:underline"
             >
-                ← All upcoming events
+                ← {{ $t('events.back') }}
             </Link>
 
             <Card class="gap-0 overflow-hidden rounded-3xl border-0 bg-white shadow-md">
@@ -163,7 +164,7 @@ watch(() => props.id, fetchEvent);
                         <div v-for="(src, index) in images" :key="`${src}-${index}`" class="h-full min-w-full">
                             <img
                                 :src="src"
-                                :alt="`${event.title} - Photo ${index + 1}`"
+                                :alt="$t('events.photoAlt', { title: event.title, n: index + 1 })"
                                 class="h-full w-full object-cover"
                                 @error="onImageError"
                             />
@@ -177,7 +178,7 @@ watch(() => props.id, fetchEvent);
                     <template v-if="images.length > 1">
                         <button
                             type="button"
-                            aria-label="Previous photo"
+                            :aria-label="$t('events.previousPhoto')"
                             class="absolute top-1/2 left-3 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-slate-900 shadow-md"
                             @click="showPhoto(currentIndex - 1)"
                         >
@@ -185,7 +186,7 @@ watch(() => props.id, fetchEvent);
                         </button>
                         <button
                             type="button"
-                            aria-label="Next photo"
+                            :aria-label="$t('events.nextPhoto')"
                             class="absolute top-1/2 right-3 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-slate-900 shadow-md"
                             @click="showPhoto(currentIndex + 1)"
                         >
@@ -196,7 +197,7 @@ watch(() => props.id, fetchEvent);
                                 v-for="(src, index) in images"
                                 :key="`dot-${index}`"
                                 type="button"
-                                :aria-label="`View photo ${index + 1}`"
+                                :aria-label="$t('events.viewPhoto', { n: index + 1 })"
                                 class="h-3.5 w-3.5 rounded-full"
                                 :class="index === currentIndex ? 'bg-white' : 'bg-white/50'"
                                 @click="currentIndex = index"
@@ -218,29 +219,29 @@ watch(() => props.id, fetchEvent);
 
                     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         <div v-if="event.date_range_text" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
-                            <p class="text-base font-bold text-[#035095]">When</p>
+                            <p class="text-base font-bold text-[#035095]">{{ $t('events.when') }}</p>
                             <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.date_range_text }}</p>
                         </div>
                         <div v-if="event.venue || event.address" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
-                            <p class="text-base font-bold text-[#035095]">Where</p>
+                            <p class="text-base font-bold text-[#035095]">{{ $t('events.where') }}</p>
                             <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.venue || event.address }}</p>
                         </div>
                         <div v-if="event.organizer_name" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
-                            <p class="text-base font-bold text-[#035095]">Organizer</p>
+                            <p class="text-base font-bold text-[#035095]">{{ $t('events.organizer') }}</p>
                             <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.organizer_name }}</p>
                         </div>
                         <div v-if="event.is_free" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
-                            <p class="text-base font-bold text-[#035095]">Price</p>
-                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">Free</p>
+                            <p class="text-base font-bold text-[#035095]">{{ $t('events.price') }}</p>
+                            <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ $t('events.free') }}</p>
                         </div>
                         <div v-else-if="event.price != null" class="rounded-2xl border border-sky-100 bg-sky-50 p-5">
-                            <p class="text-base font-bold text-[#035095]">Price</p>
+                            <p class="text-base font-bold text-[#035095]">{{ $t('events.price') }}</p>
                             <p class="mt-1 text-xl leading-snug font-semibold text-slate-950">{{ event.price }}</p>
                         </div>
                     </div>
 
                     <div v-if="descriptionParts.intro" class="mt-8 max-w-4xl">
-                        <h2 class="text-2xl font-bold text-slate-950">About this event</h2>
+                        <h2 class="text-2xl font-bold text-slate-950">{{ $t('events.about') }}</h2>
                         <p class="mt-3 text-lg leading-8 text-slate-800">{{ descriptionParts.intro }}</p>
                     </div>
 

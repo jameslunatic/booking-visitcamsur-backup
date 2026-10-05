@@ -242,6 +242,13 @@
         "wherePlaceholder": "Où aller",
         "searchDestinations": "Rechercher des destinations",
         "upcomingEvents": "Événements à venir",
+        "upcomingEventBadge": "Manifestation à venir",
+        "discoverEvent": "Découvrir la manifestation",
+        "discoverCamSur": "Découvrir CamSur",
+        "upcomingEventsIntro": "Découvrez les festivals, le sport, les célébrations et les expériences à CamSur.",
+        "viewAllEvents": "Toutes les manifestations",
+        "freeEvent": "Manifestation gratuite",
+        "viewEvent": "Voir la manifestation",
         "viewAll": "Tout voir",
         "location": "Lieu",
         "noUpcomingEvents": "Aucun événement à venir pour le moment. Découvrez les autres forfaits disponibles.",
@@ -866,6 +873,38 @@
             "keywords": "Villa Del Rey, villas CamSur, chalets CamSur, logements, pavillons, hébergement CamSur",
             "ogDescription": "Villas, chalets, logements et pavillons à CamSur. Réservez votre séjour.",
             "twitterDescription": "Hébergements premium à CamSur."
+        }
+    },
+    "events": {
+        "empty": "Aucune manifestation à venir pour le moment.",
+        "loadError": "Les manifestations n'ont pas pu être chargées.",
+        "detailError": "Cette manifestation n'a pas pu être chargée.",
+        "back": "Toutes les manifestations à venir",
+        "when": "Quand",
+        "where": "Où",
+        "organizer": "Organisateur",
+        "price": "Tarif",
+        "free": "Gratuit",
+        "about": "À propos de cette manifestation",
+        "fallbackTitle": "Manifestation",
+        "fallbackType": "Manifestation à venir",
+        "previousPhoto": "Photo précédente",
+        "nextPhoto": "Photo suivante",
+        "viewPhoto": "Voir la photo {n}",
+        "photoAlt": "{title} – Photo {n}",
+        "chooseEvent": "Choisir une manifestation",
+        "sections": {
+            "aboutCourse": "Le parcours",
+            "planVisit": "Préparer votre visite",
+            "briefing": "Briefing de course",
+            "categories": "Catégories"
+        },
+        "types": {
+            "sports": "Sport",
+            "cultural": "Culture",
+            "festival": "Festival",
+            "music": "Musique",
+            "food": "Gastronomie"
         }
     }
 }
