@@ -376,6 +376,13 @@
         "wherePlaceholder": "Where to go",
         "searchDestinations": "Search destinations",
         "upcomingEvents": "Upcoming Events",
+        "upcomingEventBadge": "Upcoming Event",
+        "discoverEvent": "Discover Event",
+        "discoverCamSur": "Discover CamSur",
+        "upcomingEventsIntro": "Discover festivals, sports, celebrations, and experiences happening across CamSur.",
+        "viewAllEvents": "View All Events",
+        "freeEvent": "Free Event",
+        "viewEvent": "View Event",
         "viewAll": "View All",
         "location": "Location",
         "noUpcomingEvents": "No upcoming events at the moment. Check out other packages available.",
@@ -1079,6 +1086,38 @@
             "keywords": "Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation CamSur",
             "ogDescription": "Premium Villas, Cabins, Dwell, and Cabana accommodations in CamSur. Book your CamSur getaway.",
             "twitterDescription": "Premium accommodations in CamSur."
+        }
+    },
+    "events": {
+        "empty": "No upcoming events right now.",
+        "loadError": "Events could not be loaded.",
+        "detailError": "This event could not be loaded.",
+        "back": "All upcoming events",
+        "when": "When",
+        "where": "Where",
+        "organizer": "Organizer",
+        "price": "Price",
+        "free": "Free",
+        "about": "About this event",
+        "fallbackTitle": "Event",
+        "fallbackType": "Upcoming event",
+        "previousPhoto": "Previous photo",
+        "nextPhoto": "Next photo",
+        "viewPhoto": "View photo {n}",
+        "photoAlt": "{title} - Photo {n}",
+        "chooseEvent": "Choose an event",
+        "sections": {
+            "aboutCourse": "About the Course",
+            "planVisit": "Plan Your Visit",
+            "briefing": "Race briefing",
+            "categories": "Categories"
+        },
+        "types": {
+            "sports": "Sports",
+            "cultural": "Cultural",
+            "festival": "Festival",
+            "music": "Music",
+            "food": "Food"
         }
     }
 }

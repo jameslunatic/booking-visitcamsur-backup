@@ -376,6 +376,13 @@
         "wherePlaceholder": "어디로 갈까요",
         "searchDestinations": "여행지 검색",
         "upcomingEvents": "다가오는 이벤트",
+        "upcomingEventBadge": "다가오는 행사",
+        "discoverEvent": "행사 살펴보기",
+        "discoverCamSur": "캄수르 둘러보기",
+        "upcomingEventsIntro": "캄수르 전역의 축제, 스포츠, 기념행사와 체험을 만나보세요.",
+        "viewAllEvents": "모든 행사 보기",
+        "freeEvent": "무료 행사",
+        "viewEvent": "행사 보기",
         "viewAll": "모두 보기",
         "location": "위치",
         "noUpcomingEvents": "현재 예정된 이벤트가 없습니다. 다른 패키지를 확인해 보세요.",
@@ -1079,6 +1086,38 @@
             "keywords": "Villa Del Rey, 캄수르 빌라, 캄수르 캐빈, 드웰, 카바나, 럭셔리 숙소",
             "ogDescription": "캄수르의 프리미엄 빌라, 캐빈, 드웰, 카바나. 캄수르 여행을 예약하세요.",
             "twitterDescription": "캄수르의 프리미엄 숙소."
+        }
+    },
+    "events": {
+        "empty": "현재 예정된 행사가 없습니다.",
+        "loadError": "행사를 불러오지 못했습니다.",
+        "detailError": "이 행사를 불러오지 못했습니다.",
+        "back": "예정된 행사 전체",
+        "when": "일시",
+        "where": "장소",
+        "organizer": "주최",
+        "price": "요금",
+        "free": "무료",
+        "about": "행사 안내",
+        "fallbackTitle": "행사",
+        "fallbackType": "예정된 행사",
+        "previousPhoto": "이전 사진",
+        "nextPhoto": "다음 사진",
+        "viewPhoto": "사진 {n} 보기",
+        "photoAlt": "{title} - 사진 {n}",
+        "chooseEvent": "행사 선택",
+        "sections": {
+            "aboutCourse": "코스 안내",
+            "planVisit": "방문 계획",
+            "briefing": "레이스 브리핑",
+            "categories": "종목"
+        },
+        "types": {
+            "sports": "스포츠",
+            "cultural": "문화",
+            "festival": "축제",
+            "music": "음악",
+            "food": "음식"
         }
     }
 }

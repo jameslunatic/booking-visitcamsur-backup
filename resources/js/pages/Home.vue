@@ -182,10 +182,7 @@
                 aria-hidden="true"
                 poster="https://d39671ltvq7nin.cloudfront.net/front_page/Copy%20of%20DJI_20250401081612_0341_D.jpg"
             >
-                <source
-                    src="https://d39671ltvq7nin.cloudfront.net/videos/This+is+CamSur+(no+text).mp4"
-                    type="video/mp4"
-                />
+                <source src="https://d39671ltvq7nin.cloudfront.net/videos/This+is+CamSur+(no+text).mp4" type="video/mp4" />
             </video>
             <!-- Hero image carousel temporarily disabled; retained for restoration.
             <div class="absolute inset-0">
@@ -363,7 +360,7 @@
                     </div>
 
                     <Link
-                        :href="route('upcoming-events')"
+                        :href="route('upcoming-events', { locale })"
                         class="hidden rounded-full border border-teal-700 px-5 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-700 hover:text-white sm:block"
                     >
                         {{ $t('home.viewAllEvents') }}
@@ -1927,7 +1924,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
-import { t } from '@/utils/i18n';
+import { locale, t } from '@/utils/i18n';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
@@ -2809,12 +2806,7 @@ async function fetchWinterPackages() {
 //
 //
 //
-const allowedBannerNames = [
-    'Winter Package Promo',
-    'CWC Promo',
-    'Villas Promo',
-    'Tour Package Promo',
-];
+const allowedBannerNames = ['Winter Package Promo', 'CWC Promo', 'Villas Promo', 'Tour Package Promo'];
 
 const banners = ref<any[]>([]);
 const upcomingEvents = ref<any[]>([]);
@@ -2937,15 +2929,15 @@ async function fetchUpcomingEvents() {
         const response = await axios.get(`${API_BASE}/events`, {
             headers: {
                 Accept: 'application/json',
-                'Cache-Control': 'no-cache',
+                'Cache-Control': 'no-cache', // Ensure we get the latest events
             },
-            params: { _: Date.now() },
+            params: { _: Date.now() }, // Cache-busting query parameter,
         });
 
         const data = Array.isArray(response.data?.data?.data) ? response.data.data.data : [];
-
         const today = new Date();
-        today.setHours(0, 0, 0, 0);
+        today.setHours(0, 0, 0, 0); // Set to start of today for comparison
+        // const { items } = await fetchAllEvents();
 
         upcomingEvents.value = data
             .filter((event: any) => {
@@ -2969,8 +2961,9 @@ async function fetchUpcomingEvents() {
 
 function eventPageHref(item: any) {
     const key = item?.slug || item?.id;
-    if (!key) return route('upcoming-events');
-    return `${route('upcoming-events')}?event=${encodeURIComponent(String(key))}`;
+    const href = route('upcoming-events', { locale: locale.value });
+    if (!key) return href;
+    return `${href}?event=${encodeURIComponent(String(key))}`;
 }
 
 function getEventEndDate(dateRange: string | null | undefined) {

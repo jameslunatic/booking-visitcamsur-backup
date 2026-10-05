@@ -376,6 +376,13 @@
         "wherePlaceholder": "Wohin soll es gehen",
         "searchDestinations": "Reiseziele suchen",
         "upcomingEvents": "Kommende Veranstaltungen",
+        "upcomingEventBadge": "Kommende Veranstaltung",
+        "discoverEvent": "Veranstaltung entdecken",
+        "discoverCamSur": "CamSur entdecken",
+        "upcomingEventsIntro": "Entdecken Sie Feste, Sport, Feiern und Erlebnisse in ganz CamSur.",
+        "viewAllEvents": "Alle Veranstaltungen ansehen",
+        "freeEvent": "Kostenfreie Veranstaltung",
+        "viewEvent": "Veranstaltung ansehen",
         "viewAll": "Alle ansehen",
         "location": "Ort",
         "noUpcomingEvents": "Derzeit keine kommenden Veranstaltungen. Sehen Sie sich andere verfügbare Pakete an.",
@@ -1079,6 +1086,38 @@
             "keywords": "Villa Del Rey, Villen CamSur, Hütten CamSur, Wohnbereiche, Pavillons, Unterkunft CamSur",
             "ogDescription": "Villen, Hütten, Wohnbereiche und Pavillons in CamSur. Buchen Sie Ihren Aufenthalt.",
             "twitterDescription": "Premium-Unterkünfte in CamSur."
+        }
+    },
+    "events": {
+        "empty": "Derzeit sind keine bevorstehenden Veranstaltungen vorhanden.",
+        "loadError": "Die Veranstaltungen konnten nicht geladen werden.",
+        "detailError": "Diese Veranstaltung konnte nicht geladen werden.",
+        "back": "Alle bevorstehenden Veranstaltungen",
+        "when": "Wann",
+        "where": "Wo",
+        "organizer": "Veranstalter",
+        "price": "Preis",
+        "free": "Kostenfrei",
+        "about": "Über diese Veranstaltung",
+        "fallbackTitle": "Veranstaltung",
+        "fallbackType": "Bevorstehende Veranstaltung",
+        "previousPhoto": "Vorheriges Foto",
+        "nextPhoto": "Nächstes Foto",
+        "viewPhoto": "Foto {n} anzeigen",
+        "photoAlt": "{title} – Foto {n}",
+        "chooseEvent": "Veranstaltung wählen",
+        "sections": {
+            "aboutCourse": "Zur Strecke",
+            "planVisit": "Besuch planen",
+            "briefing": "Rennbesprechung",
+            "categories": "Kategorien"
+        },
+        "types": {
+            "sports": "Sport",
+            "cultural": "Kultur",
+            "festival": "Festival",
+            "music": "Musik",
+            "food": "Kulinarik"
         }
     }
 }
