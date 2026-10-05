@@ -544,6 +544,7 @@
         "daysNights": "{days} jours, {nights} nuits",
         "modeOfPayments": "Modes de paiement",
         "selectPaymentMethod": "Choisir un mode de paiement",
+        "selectPaymentMethodHint": "Veuillez choisir un mode de paiement pour continuer.",
         "qrCode": "Code QR",
         "onlinePayment": "Paiement en ligne",
         "agreePrefix": "En cliquant sur « Procéder au paiement », vous confirmez avoir lu et accepté nos",

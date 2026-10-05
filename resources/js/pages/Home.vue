@@ -654,7 +654,7 @@
                             <Link
                                 v-for="pkg in accomodationWithCart"
                                 :key="pkg.id"
-                                :href="route('accommodations.show', pkg.id)"
+                                :href="route('accommodations.show', { locale, id: pkg.id })"
                                 class="relative flex min-h-[20rem] w-[calc((100vw-3rem)/1.15)] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg sm:w-[calc((100vw-5rem)/2.2)] md:w-[calc((100vw-10rem)/3.2)] lg:w-[calc((100vw-14rem)/4.2)]"
                             >
                                 <!-- Image -->
@@ -2195,7 +2195,7 @@ function bookNow(item: any) {
     if (isTourPackage) {
         router.visit(`/packages/${item.id}`);
     } else {
-        router.visit(`/packages/${item.id}/book?type=accommodation`);
+        router.visit(`${route('packages.book', { locale: locale.value, id: item.id })}?type=accommodation`);
     }
 }
 

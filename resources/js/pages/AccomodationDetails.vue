@@ -630,7 +630,7 @@
                         <Link
                             v-for="rec in recommendations"
                             :key="rec.id"
-                            :href="route('accommodations.show', rec.id)"
+                            :href="route('accommodations.show', { locale, id: rec.id })"
                             class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm md:gap-4 md:rounded-xl"
                         >
                             <img
@@ -658,7 +658,7 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
+import { locale, t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -837,7 +837,7 @@ function addToTripCart() {
 function bookNow() {
     if (!pkg.value) return;
 
-    router.visit(`/packages/${pkg.value.id}/book?type=accommodation`);
+    router.visit(`${route('packages.book', { locale: locale.value, id: pkg.value.id })}?type=accommodation`);
 }
 
 // Use Vite env base URL for external API calls

@@ -512,6 +512,7 @@
         "daysNights": "{days} 天 {nights} 晚",
         "modeOfPayments": "付款方式",
         "selectPaymentMethod": "选择付款方式",
+        "selectPaymentMethodHint": "请先选择付款方式后再继续。",
         "qrCode": "二维码",
         "onlinePayment": "在线付款",
         "agreePrefix": "点击“前往付款”即表示您已阅读并接受我们的",

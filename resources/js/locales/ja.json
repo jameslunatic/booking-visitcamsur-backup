@@ -544,6 +544,7 @@
         "daysNights": "{days}日間、{nights}泊",
         "modeOfPayments": "お支払い方法",
         "selectPaymentMethod": "お支払い方法を選択",
+        "selectPaymentMethodHint": "続行するにはお支払い方法を選択してください。",
         "qrCode": "QRコード",
         "onlinePayment": "オンライン決済",
         "agreePrefix": "「お支払いに進む」をクリックすると、次の内容を読み、同意したものとみなされます:",

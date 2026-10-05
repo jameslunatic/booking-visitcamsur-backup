@@ -544,6 +544,7 @@
         "daysNights": "{days}일, {nights}박",
         "modeOfPayments": "결제 방법",
         "selectPaymentMethod": "결제 수단 선택",
+        "selectPaymentMethodHint": "계속하려면 결제 수단을 선택해 주세요.",
         "qrCode": "QR 코드",
         "onlinePayment": "온라인 결제",
         "agreePrefix": "\"결제 진행\"을 클릭하면 다음 내용을 읽고 동의한 것으로 간주됩니다:",

@@ -75,7 +75,7 @@
                     class="vc-btn vc-btn-success"
                     style="width: 100%"
                     @click="confirmPayment"
-                    :disabled="isConfirmingPayment"
+                    :disabled="isConfirmingPayment || !(paymentMethod || selectedMode)"
                     :class="{ 'vc-btn-loading': isConfirmingPayment }"
                 >
                     {{ isConfirmingPayment ? $t('common.processing') : $t('booking.submitPayment') }}
@@ -234,6 +234,10 @@ async function confirmPayment() {
         console.log(
             `[PAYMENT ${requestId}] BLOCKED - already processing`
         );
+        return;
+    }
+
+    if (!props.paymentMethod && !props.selectedMode) {
         return;
     }
 
