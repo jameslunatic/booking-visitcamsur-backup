@@ -103,9 +103,30 @@ function formatUsd(value: number) {
     });
 }
 
+function manilaDateKey(value: string | Date): string {
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Manila',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(typeof value === 'string' ? new Date(value) : value);
+}
+
+function isCurrentEvent(event: any): boolean {
+    if (event?.is_active === false) return false;
+
+    const endValue = event?.end_date || event?.start_date;
+    if (!endValue) return true;
+
+    const end = new Date(endValue);
+    if (Number.isNaN(end.getTime())) return true;
+
+    return manilaDateKey(end) >= manilaDateKey(new Date());
+}
+
 function applyEventList(list: any[], page = 1, last = 1) {
     events.value = list
-        .filter((event: any) => event?.is_active !== false)
+        .filter((event: any) => isCurrentEvent(event))
         .sort((a: any, b: any) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime());
 
     currentPage.value = page;
