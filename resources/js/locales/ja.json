@@ -376,6 +376,13 @@
         "wherePlaceholder": "行き先",
         "searchDestinations": "観光地を検索",
         "upcomingEvents": "今後のイベント",
+        "upcomingEventBadge": "今後のイベント",
+        "discoverEvent": "イベントを見る",
+        "discoverCamSur": "カムスールを発見",
+        "upcomingEventsIntro": "カムスールで開催される祭り、スポーツ、お祝い、体験をご覧ください。",
+        "viewAllEvents": "すべてのイベントを見る",
+        "freeEvent": "無料イベント",
+        "viewEvent": "イベントを見る",
         "viewAll": "すべて見る",
         "location": "所在地",
         "noUpcomingEvents": "現在予定されているイベントはありません。他のパッケージをご覧ください。",
@@ -537,6 +544,7 @@
         "daysNights": "{days}日間、{nights}泊",
         "modeOfPayments": "お支払い方法",
         "selectPaymentMethod": "お支払い方法を選択",
+        "selectPaymentMethodHint": "続行するにはお支払い方法を選択してください。",
         "qrCode": "QRコード",
         "onlinePayment": "オンライン決済",
         "agreePrefix": "「お支払いに進む」をクリックすると、次の内容を読み、同意したものとみなされます:",
@@ -1079,6 +1087,38 @@
             "keywords": "Villa Del Rey, カムスール ヴィラ, カムスール キャビン, ドウェル, カバナ, ラグジュアリー宿泊",
             "ogDescription": "カムスールの上質なヴィラ、キャビン、ドウェル、カバナ。カムスールの旅を予約しましょう。",
             "twitterDescription": "カムスールの上質な宿泊。"
+        }
+    },
+    "events": {
+        "empty": "現在、予定されているイベントはありません。",
+        "loadError": "イベントを読み込めませんでした。",
+        "detailError": "このイベントを読み込めませんでした。",
+        "back": "開催予定のイベント一覧",
+        "when": "日時",
+        "where": "会場",
+        "organizer": "主催",
+        "price": "料金",
+        "free": "無料",
+        "about": "イベントについて",
+        "fallbackTitle": "イベント",
+        "fallbackType": "開催予定のイベント",
+        "previousPhoto": "前の写真",
+        "nextPhoto": "次の写真",
+        "viewPhoto": "写真 {n} を表示",
+        "photoAlt": "{title} - 写真 {n}",
+        "chooseEvent": "イベントを選択",
+        "sections": {
+            "aboutCourse": "コースについて",
+            "planVisit": "訪問の計画",
+            "briefing": "レース説明会",
+            "categories": "カテゴリー"
+        },
+        "types": {
+            "sports": "スポーツ",
+            "cultural": "文化",
+            "festival": "フェスティバル",
+            "music": "音楽",
+            "food": "グルメ"
         }
     }
 }

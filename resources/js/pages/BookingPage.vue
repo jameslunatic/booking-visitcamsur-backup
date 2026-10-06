@@ -1144,24 +1144,33 @@
                                 <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.reservationPolicy') }}</a>.
                             </div>
 
-                            <button
-                                @click="proceedToPayment"
-                                :disabled="!bookingForm.bookDate || availabilityStatus !== 'Available'"
-                                :class="[
-                                    'w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base',
-                                    bookingForm.bookDate && availabilityStatus === 'Available'
-                                        ? 'bg-[var(--color-skyblue)] text-white hover:bg-[var(--color-skyblue-dark)]'
-                                        : 'cursor-not-allowed bg-gray-200 text-gray-400',
-                                ]"
-                            >
-                                {{
-                                    !bookingForm.bookDate
-                                        ? $t('booking.selectDateFirst')
-                                        : availabilityStatus === 'Available'
-                                          ? $t('booking.proceedToPayment')
-                                          : $t('booking.dateNotAvailable')
-                                }}
-                            </button>
+                            <div class="group relative">
+                                <button
+                                    @click="proceedToPayment"
+                                    :disabled="!bookingForm.bookDate || availabilityStatus !== 'Available' || !selectedPaymentMethodCode"
+                                    :class="[
+                                        'w-full rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:px-6 md:py-3 md:text-base',
+                                        bookingForm.bookDate && availabilityStatus === 'Available' && selectedPaymentMethodCode
+                                            ? 'bg-[var(--color-skyblue)] text-white hover:bg-[var(--color-skyblue-dark)]'
+                                            : 'cursor-not-allowed bg-gray-200 text-gray-400',
+                                    ]"
+                                >
+                                    {{
+                                        !bookingForm.bookDate
+                                            ? $t('booking.selectDateFirst')
+                                            : availabilityStatus === 'Available'
+                                              ? $t('booking.proceedToPayment')
+                                              : $t('booking.dateNotAvailable')
+                                    }}
+                                </button>
+                                <p
+                                    v-if="bookingForm.bookDate && availabilityStatus === 'Available' && !selectedPaymentMethodCode"
+                                    role="status"
+                                    class="mt-2 rounded-lg bg-slate-900 px-3 py-2 text-center text-xs font-medium text-white [@media(hover:hover)_and_(min-width:768px)]:pointer-events-none [@media(hover:hover)_and_(min-width:768px)]:absolute [@media(hover:hover)_and_(min-width:768px)]:bottom-full [@media(hover:hover)_and_(min-width:768px)]:left-1/2 [@media(hover:hover)_and_(min-width:768px)]:z-10 [@media(hover:hover)_and_(min-width:768px)]:mt-0 [@media(hover:hover)_and_(min-width:768px)]:mb-2 [@media(hover:hover)_and_(min-width:768px)]:w-max [@media(hover:hover)_and_(min-width:768px)]:max-w-xs [@media(hover:hover)_and_(min-width:768px)]:-translate-x-1/2 [@media(hover:hover)_and_(min-width:768px)]:opacity-0 [@media(hover:hover)_and_(min-width:768px)]:shadow-lg [@media(hover:hover)_and_(min-width:768px)]:transition-opacity [@media(hover:hover)_and_(min-width:768px)]:group-hover:opacity-100"
+                                >
+                                    {{ $t('booking.selectPaymentMethodHint') }}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2277,6 +2286,9 @@ async function proceedToPayment() {
     }
     if (!isAccommodation && availabilityStatus.value !== 'Available') {
         alert(t('booking.selectAvailableDate'));
+        return;
+    }
+    if (!selectedPaymentMethodCode.value) {
         return;
     }
     if (!isAccommodation && guestCountError.value) {

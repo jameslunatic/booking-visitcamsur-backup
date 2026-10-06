@@ -144,12 +144,32 @@ function syncDocument(active: Locale) {
     }
 }
 
+type ZiggyConfig = { defaults?: Record<string, string> };
+
+/** `@routes` declares `const Ziggy`, which route() reads but which is not on globalThis until published. */
+function ziggyConfig(): ZiggyConfig | undefined {
+    const published = (globalThis as { Ziggy?: ZiggyConfig }).Ziggy;
+    if (published) return published;
+
+    try {
+        const lexical = (0, eval)('typeof Ziggy === "undefined" ? undefined : Ziggy') as ZiggyConfig | undefined;
+        if (lexical) {
+            (globalThis as { Ziggy?: ZiggyConfig }).Ziggy = lexical;
+            return lexical;
+        }
+    } catch {
+        // The Blade script is absent during some tests.
+    }
+
+    return undefined;
+}
+
 function applyLocale(value: unknown) {
     const next = isLocale(value) ? value : DEFAULT_LOCALE;
     currentLocale.value = next;
-    // Ziggy's route() reads the global config on each call; keep its {locale}
-    // default on the active language after client-side locale switches.
-    const ziggy = (globalThis as any).Ziggy;
+    // Ziggy's route() reads this config on each call. Replace the locale default
+    // so later visits, including Home, stay on the language chosen on this page.
+    const ziggy = ziggyConfig();
     if (ziggy) ziggy.defaults = { ...(ziggy.defaults ?? {}), locale: next };
     if (typeof document !== 'undefined') syncDocument(next);
 }
