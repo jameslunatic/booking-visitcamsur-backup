@@ -153,6 +153,8 @@ const flushIntervalMs = 30_000;
 const queueStorageKey = 'interaction_tracking_queue';
 const sessionStorageKey = 'interaction_tracking_session_id';
 const anonymousStorageKey = 'interaction_tracking_anonymous_id';
+const maxRetryDelayMs = 5 * 60_000;
+const maxSearchAttributionAgeMs = 30_000;
 
 let queue: QueuedEvent[] = [];
 let sessionId = '';
@@ -162,9 +164,10 @@ let flushInProgress = false;
 let missingApiWarningShown = false;
 let currentPage = '';
 let currentScreen = '';
-let searchResultPending = false;
-const lastInputChange = new WeakMap<Element, number>();
-const startedForms = new WeakSet<HTMLFormElement>();
+let failedFlushAttempts = 0;
+let nextFlushAt = 0;
+let pendingSearch: { page: string; expiresAt: number } | null = null;
+let guestInfoStartedPage = '';
 
 function readStorage(storage: Storage, key: string): string | null {
     try {
@@ -305,8 +308,23 @@ function track(event: InteractionEvent, options: InteractionOptions = {}): void 
     }
 }
 
+function removeQueuedEvents(events: QueuedEvent[]): void {
+    const completed = new Set(events);
+    queue = queue.filter((item) => !completed.has(item));
+    persistQueue();
+}
+
+function retryAfterMs(response: Response): number | undefined {
+    const retryAfter = response.headers.get('Retry-After');
+    if (!retryAfter) return undefined;
+    const seconds = Number(retryAfter);
+    if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+    const retryAt = Date.parse(retryAfter);
+    return Number.isNaN(retryAt) ? undefined : Math.max(0, retryAt - Date.now());
+}
+
 async function flush(keepalive = false): Promise<void> {
-    if (flushInProgress || queue.length === 0) {
+    if (flushInProgress || queue.length === 0 || Date.now() < nextFlushAt) {
         return;
     }
 
@@ -322,6 +340,7 @@ async function flush(keepalive = false): Promise<void> {
     flushInProgress = true;
     const batch = queue.slice(0, maxBatchSize);
     const token = readStorage(window.localStorage, 'token');
+    let serverRetryDelay = 0;
 
     try {
         console.log(`[Interaction tracking] POST ${endpoint}`, {
@@ -345,15 +364,70 @@ async function flush(keepalive = false): Promise<void> {
         });
 
         if (!response.ok) {
-            throw new Error(`Interaction API responded with HTTP ${response.status}.`);
+            const responseBody = await response.text();
+            const error = new Error(`Interaction API responded with HTTP ${response.status}.`);
+            if (response.status === 422) {
+                let rejectedIndexes: number[] = [];
+                try {
+                    const body: unknown = JSON.parse(responseBody);
+                    if (body && typeof body === 'object' && 'errors' in body) {
+                        const errors = (body as { errors?: unknown }).errors;
+                        if (errors && typeof errors === 'object') {
+                            rejectedIndexes = Object.keys(errors)
+                                .map((key) => /^events\.(\d+)\.event_key$/.exec(key))
+                                .filter((match): match is RegExpExecArray => match !== null)
+                                .map((match) => Number(match[1]))
+                                .filter((index) => index >= 0 && index < batch.length);
+                        }
+                    }
+                } catch {
+                    // Keep the original API response available in the explicit error log below.
+                }
+
+                console.error('[Interaction tracking] API rejected the event batch; invalid events are being discarded.', {
+                    status: response.status,
+                    response: responseBody,
+                    eventKeys: batch.map((event) => event.event_key),
+                });
+                if (rejectedIndexes.length > 0) {
+                    removeQueuedEvents(rejectedIndexes.map((index) => batch[index]));
+                } else {
+                    removeQueuedEvents(batch);
+                }
+                failedFlushAttempts = 0;
+                nextFlushAt = 0;
+                return;
+            }
+
+            if (response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429) {
+                console.error('[Interaction tracking] API rejected the event batch; it will not be retried.', {
+                    status: response.status,
+                    response: responseBody,
+                    eventKeys: batch.map((event) => event.event_key),
+                });
+                removeQueuedEvents(batch);
+                failedFlushAttempts = 0;
+                nextFlushAt = 0;
+                return;
+            }
+
+            serverRetryDelay = retryAfterMs(response) ?? 0;
+            throw error;
         }
 
-        queue.splice(0, batch.length);
-        persistQueue();
+        removeQueuedEvents(batch);
+        failedFlushAttempts = 0;
+        nextFlushAt = 0;
     } catch (error) {
-        console.warn('Interaction tracking request failed; events will be retried later.', error);
+        failedFlushAttempts += 1;
+        const exponentialDelay = Math.min(1000 * 2 ** Math.min(failedFlushAttempts, 9), maxRetryDelayMs);
+        nextFlushAt = Date.now() + Math.max(exponentialDelay, serverRetryDelay);
+        console.warn(`Interaction tracking request failed; retrying in ${Math.ceil((nextFlushAt - Date.now()) / 1000)} seconds.`, error);
     } finally {
         flushInProgress = false;
+        if (queue.length > 0 && queue.length >= batchSize && Date.now() >= nextFlushAt) {
+            void flush();
+        }
     }
 }
 
@@ -390,14 +464,53 @@ function getExplicitEvent(element: Element): InteractionEvent | undefined {
     return value && allowedEvents.has(value as InteractionEvent) ? (value as InteractionEvent) : undefined;
 }
 
+function getContentInteraction(element: Element): { event: InteractionEvent; options: InteractionOptions } | undefined {
+    if (!(element instanceof HTMLAnchorElement)) return undefined;
+
+    let destination: URL;
+    try {
+        destination = new URL(element.href, window.location.origin);
+    } catch {
+        return undefined;
+    }
+    if (destination.origin !== window.location.origin) return undefined;
+
+    const path = destination.pathname;
+    const contentPatterns: Array<{
+        pattern: RegExp;
+        event: InteractionEvent;
+        subjectType: string;
+        idGroup?: number;
+    }> = [
+        { pattern: /\/packages\/(\d+)(?:\/|$)/, event: 'clicked_tour', subjectType: 'tour_package' },
+        { pattern: /\/accommodations\/(\d+)(?:\/|$)/, event: 'clicked_accommodation', subjectType: 'accommodation_package' },
+        { pattern: /\/experiences\/(\d+)(?:\/|$)/, event: 'clicked_experience', subjectType: 'experience' },
+        { pattern: /\/events\/(\d+)(?:\/|$)/, event: 'clicked_event', subjectType: 'event' },
+        { pattern: /\/destinations\/(\d+)(?:\/|$)/, event: 'clicked_destination', subjectType: 'destination' },
+    ];
+
+    for (const content of contentPatterns) {
+        const match = content.pattern.exec(path);
+        if (match) {
+            const label = getElementLabel(element);
+            return {
+                event: content.event,
+                options: {
+                    subjectType: content.subjectType,
+                    subjectId: match[content.idGroup ?? 1],
+                    ...(label ? { subjectLabel: label } : {}),
+                },
+            };
+        }
+    }
+    return undefined;
+}
+
 function getInferredAction(element: Element): InteractionEvent | undefined {
     const label = `${getElementLabel(element)} ${element.id} ${element.getAttribute('name') ?? ''}`.toLowerCase();
-    const card = element.closest('article, [data-card], .card') ?? element.parentElement;
-    const linkedElement = element instanceof HTMLAnchorElement ? element : card?.querySelector('a[href]');
-    const href = linkedElement instanceof HTMLAnchorElement ? linkedElement.href.toLowerCase() : '';
+    const href = element instanceof HTMLAnchorElement ? element.href.toLowerCase() : '';
     const explicitEvent = element.getAttribute('data-interaction-event');
     if (explicitEvent && allowedEvents.has(explicitEvent as InteractionEvent)) return explicitEvent as InteractionEvent;
-    if (/search|query/.test(label) && element.closest('form')) return 'used_search';
     if (/filter|apply filters?/.test(label)) return 'applied_filter';
     if (/check availability|availability/.test(label)) return 'clicked_check_availability';
     if (/book package/.test(label)) return 'clicked_book_package';
@@ -433,29 +546,20 @@ function getInferredAction(element: Element): InteractionEvent | undefined {
     if (/pasacao/.test(label)) return 'clicked_pasacao';
     if (/siruma/.test(label)) return 'clicked_siruma';
     if (/lagonoy/.test(label)) return 'clicked_lagonoy';
-    if (!href) return undefined;
-
-    const path = window.location.pathname.toLowerCase();
-    if (/tour|package/.test(path)) return 'clicked_tour';
-    if (/accomm?odation|hotel|villa/.test(path)) return 'clicked_accommodation';
-    if (/experience/.test(path)) return 'clicked_experience';
-    if (/event/.test(path)) return 'clicked_event';
-    if (/destination/.test(path)) return 'clicked_destination';
-    if (/activity/.test(path)) return 'clicked_activity';
-    return undefined;
+    return element instanceof HTMLAnchorElement ? getContentInteraction(element)?.event : undefined;
 }
 
 function getFormEvent(form: HTMLFormElement, submitter?: Element): InteractionEvent | undefined {
     const identifier = `${form.id} ${form.getAttribute('name') ?? ''} ${window.location.pathname}`.toLowerCase();
     const submitLabel = submitter ? getElementLabel(submitter).toLowerCase() : '';
     if (form.matches('[role="search"]') || form.querySelector('input[type="search"], input[name="search"], input[name="query"]')) {
-        return 'used_search';
+        const searchInput = form.querySelector<HTMLInputElement>('input[type="search"], input[name="search"], input[name="query"]');
+        return searchInput?.value.trim() ? 'used_search' : undefined;
     }
     if (/contact|inquir|enquir/.test(identifier) || /send (message|inquiry|enquiry)|submit contact/.test(submitLabel)) {
         return 'clicked_contact_us';
     }
     if (/payment|checkout/.test(identifier) || /\b(pay|payment|checkout)\b/.test(submitLabel)) return 'started_payment';
-    if (/booking|reservation/.test(identifier)) return 'entered_guest_info';
     return undefined;
 }
 
@@ -504,30 +608,31 @@ function captureClick(event: MouseEvent): void {
         metadata: readElementMetadata(interactive),
     };
 
+    const hasPendingSearch = pendingSearch !== null && pendingSearch.page === window.location.pathname && pendingSearch.expiresAt >= Date.now();
+    if (pendingSearch && !hasPendingSearch) pendingSearch = null;
+
     if (button) {
         const semanticEvent = getExplicitEvent(button) ?? getInferredAction(button);
-        const isSearchSubmit = semanticEvent === 'used_search' && Boolean(button.closest('form'));
-        if (isSearchSubmit) {
-            searchResultPending = true;
-        } else if (searchResultPending) {
-            track('clicked_search_result', options);
-            searchResultPending = false;
-        }
-        if (semanticEvent && !isSearchSubmit) {
+        if (semanticEvent) {
             track(semanticEvent, options);
         }
         if (/\b(previous|next)\b/i.test(options.element ?? '') && button.closest('[data-carousel], .swiper, [role="region"]')) {
             track('clicked_carousel', options);
         }
     } else if (link) {
-        if (searchResultPending) {
-            track('clicked_search_result', options);
-            searchResultPending = false;
+        const contentInteraction = getContentInteraction(link);
+        if (contentInteraction) {
+            if (hasPendingSearch) {
+                track('clicked_search_result', { ...options, ...contentInteraction.options });
+            }
+            track(contentInteraction.event, { ...options, ...contentInteraction.options });
+        } else {
+            const eventKey = getInferredAction(link);
+            if (eventKey) track(eventKey, options);
         }
-        const eventKey = getInferredAction(link);
-        if (eventKey) track(eventKey, options);
     }
 
+    pendingSearch = null;
     if (image) {
         track('clicked_gallery', options);
     }
@@ -539,44 +644,20 @@ function captureFocus(event: FocusEvent): void {
         return;
     }
 
-    const form = target.form;
-    if (form && !startedForms.has(form)) {
-        startedForms.add(form);
-        const identifier = `${form.id} ${form.getAttribute('name') ?? ''} ${window.location.pathname}`.toLowerCase();
-        if (/booking|reservation/.test(identifier)) {
-            track('entered_guest_info', {
-                element: form.id || form.getAttribute('name') || 'booking form',
-                elementId: form.id || undefined,
-                metadata: getFormMetadata(form),
-            });
-        }
-    }
-}
-
-function captureInput(event: Event): void {
-    const target = event.target;
-    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
-        return;
-    }
-    if (target.type === 'password' || target.type === 'file' || target.type === 'checkbox' || target.type === 'radio') {
-        return;
-    }
-
-    const now = Date.now();
-    const previous = lastInputChange.get(target) ?? 0;
-    if (now - previous < 1000) {
-        return;
-    }
-    lastInputChange.set(target, now);
-
-    if (target.type === 'date' || /date|check.?in|check.?out/.test(target.name)) {
-        track('selected_date', {
-            element: target.name || 'date',
-            elementId: target.id || undefined,
-        });
-    } else if (/pax|adult|child|guest|person|quantity/i.test(target.name)) {
-        track('selected_pax', {
-            element: target.name,
+    const isGuestField =
+        target instanceof HTMLTextAreaElement || (target instanceof HTMLInputElement && ['text', 'email', 'tel'].includes(target.type));
+    const isBookingScreen = /booking/i.test(currentScreen) || /\/booking\/|\/book\/?$/.test(window.location.pathname);
+    const fieldHint =
+        `${target.name} ${target.id} ${target.getAttribute('placeholder') ?? ''} ${target.getAttribute('aria-label') ?? ''}`.toLowerCase();
+    if (
+        isGuestField &&
+        !/search|country|filter|coupon|promo/.test(fieldHint) &&
+        isBookingScreen &&
+        guestInfoStartedPage !== window.location.pathname
+    ) {
+        guestInfoStartedPage = window.location.pathname;
+        track('entered_guest_info', {
+            element: target.name || target.id || 'guest information field',
             elementId: target.id || undefined,
         });
     }
@@ -588,22 +669,42 @@ function captureChange(event: Event): void {
         return;
     }
 
+    const fieldName = `${target.name} ${target.id} ${target.getAttribute('aria-label') ?? ''}`.toLowerCase();
     const options: InteractionOptions = {
         element: getElementLabel(target) || target.name || target.tagName.toLowerCase(),
         elementId: target.id || undefined,
         metadata: {
             ...(target.name ? { field_name: target.name } : {}),
+            ...(target instanceof HTMLInputElement &&
+            target.type === 'number' &&
+            target.value.trim() &&
+            Number.isFinite(Number(target.value)) &&
+            /pax|adult|child|senior|guest|person|quantity/.test(fieldName)
+                ? { selected_count: Number(target.value) }
+                : {}),
             ...(target instanceof HTMLInputElement && (target.type === 'checkbox' || target.getAttribute('role') === 'switch')
                 ? { checked: target.checked }
                 : {}),
         },
     };
 
-    if (target instanceof HTMLSelectElement) {
-        const name = `${target.name} ${target.id}`.toLowerCase();
-        if (/filter|municipality|category/.test(name)) {
-            track('applied_filter', options);
-        }
+    if (target instanceof HTMLInputElement && target.type === 'date') {
+        track('selected_date', options);
+    } else if (
+        target instanceof HTMLInputElement &&
+        target.type === 'number' &&
+        target.value.trim() &&
+        /pax|adult|child|senior|guest|person|quantity/.test(fieldName)
+    ) {
+        track('selected_pax', options);
+    } else if (target instanceof HTMLSelectElement && /filter|municipality|category/.test(fieldName)) {
+        track('applied_filter', options);
+    } else if (
+        target instanceof HTMLInputElement &&
+        target.type === 'checkbox' &&
+        /filter|municipality|category/.test(fieldName + ' ' + (target.closest('[data-filter], [class*="filter"]')?.textContent ?? '').toLowerCase())
+    ) {
+        track('applied_filter', options);
     }
 }
 
@@ -624,7 +725,10 @@ function captureSubmit(event: SubmitEvent): void {
     if (semanticEvent) {
         track(semanticEvent, options);
         if (semanticEvent === 'used_search') {
-            searchResultPending = true;
+            pendingSearch = {
+                page: window.location.pathname,
+                expiresAt: Date.now() + maxSearchAttributionAgeMs,
+            };
         }
     }
 }
@@ -633,6 +737,10 @@ function handlePageNavigation(pageUrl: string, component?: string): void {
     const path = new URL(pageUrl, window.location.origin).pathname;
     const nextScreen = component ?? getScreen();
     if (currentPage === path && currentScreen === nextScreen) return;
+    if (currentPage !== path) {
+        pendingSearch = null;
+        guestInfoStartedPage = '';
+    }
     currentScreen = component ?? getScreen();
     currentPage = path;
     const browseEvent = getPageEvent(path, component ?? currentScreen);
@@ -657,7 +765,6 @@ function initialize(): void {
 
     document.addEventListener('click', captureClick, true);
     document.addEventListener('focusin', captureFocus, true);
-    document.addEventListener('input', captureInput, true);
     document.addEventListener('change', captureChange, true);
     document.addEventListener('submit', captureSubmit, true);
     window.setInterval(() => void flush(), flushIntervalMs);
