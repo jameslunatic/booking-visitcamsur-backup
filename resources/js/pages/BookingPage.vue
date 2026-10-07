@@ -238,6 +238,7 @@
                                                 type="radio"
                                                 :value="tier.pax"
                                                 v-model="selectedTier"
+                                                @change="trackSelectedTier"
                                                 class="peer hidden h-4 w-4 border-gray-300 text-[var(--color-skyblue)] focus:border-[var(--color-skyblue)] focus:ring-[var(--color-skyblue)]"
                                             />
                                             <div
@@ -1190,6 +1191,7 @@ import DropdownMenu from '@/components/ui/dropdown-menu/DropdownMenu.vue';
 import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuContent.vue';
 import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
 import DropdownMenuTrigger from '@/components/ui/dropdown-menu/DropdownMenuTrigger.vue';
+import interactionTracker from '@/services/interactionTracker';
 import { Head } from '@inertiajs/vue3';
 import { t } from '@/utils/i18n';
 import axios from 'axios';
@@ -1942,13 +1944,38 @@ function increment(type: 'adult' | 'child' | 'senior') {
     // console.log(`Max guests allowed: ${maxGuests}, Current total: ${totalGuests.value}`);
     if (totalGuests.value < maxGuests) {
         guestCounts.value[type]++;
+        interactionTracker.track('selected_pax', {
+            element: type,
+            metadata: {
+                adult_count: guestCounts.value.adult,
+                child_count: guestCounts.value.child,
+                senior_count: guestCounts.value.senior,
+                total_count: totalGuests.value,
+            },
+        });
         console.log(`Incremented ${type} guest count. New counts:`, guestCounts.value);
     }
+}
+
+function trackSelectedTier() {
+    interactionTracker.track('selected_pax', {
+        element: 'pricing tier',
+        metadata: { selected_count: selectedTier.value },
+    });
 }
 
 function decrement(type: 'adult' | 'child' | 'senior') {
     if (guestCounts.value[type] > 0) {
         guestCounts.value[type]--;
+        interactionTracker.track('selected_pax', {
+            element: type,
+            metadata: {
+                adult_count: guestCounts.value.adult,
+                child_count: guestCounts.value.child,
+                senior_count: guestCounts.value.senior,
+                total_count: totalGuests.value,
+            },
+        });
     }
 }
 
