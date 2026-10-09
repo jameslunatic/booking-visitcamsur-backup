@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import InputError from '@/components/InputError.vue';
+import LanguageSelector from '@/components/LanguageSelector.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -204,9 +205,13 @@ const getBarangays = async () => {
                     </div>
 
                     <!-- Registration Card -->
-                    <div class="rounded-3xl border border-white/50 bg-white/95 p-8 shadow-2xl backdrop-blur-xl">
+                    <div class="relative rounded-3xl border border-white/50 bg-white/95 p-8 shadow-2xl backdrop-blur-xl">
+                        <div class="absolute top-4 right-4 z-20">
+                            <LanguageSelector />
+                        </div>
+
                         <div class="mb-8 text-center">
-                            <h3 class="text-md mb-2 font-bold text-gray-900 md:text-2xl">{{ $t('authPages.createAccount') }}</h3>
+                            <h3 class="text-md mt-7 mb-2 font-bold text-gray-900 md:text-2xl">{{ $t('authPages.createAccount') }}</h3>
                             <p class="text-sm text-gray-600 md:text-base">{{ $t('authPages.registerIntro') }}</p>
                         </div>
 

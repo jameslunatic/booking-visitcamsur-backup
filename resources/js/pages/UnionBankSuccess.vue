@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import interactionTracker from '@/services/interactionTracker';
 import { t } from '@/utils/i18n';
-import { onMounted, ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
+import { onMounted, ref } from 'vue';
 
 defineOptions({
     name: 'UnionBankSuccess',
@@ -27,7 +28,7 @@ function validatePaymentGateway(paymentPayload: any): { isValid: boolean; reason
     // For UPAY payments, check gateway webhook data
     if (isUPayment) {
         const gatewayWebhookData = paymentPayload.gateway_webhook_data;
-        
+
         // If gateway_webhook_data is null, payment has not been confirmed by gateway
         if (gatewayWebhookData === null || gatewayWebhookData === undefined) {
             return { isValid: false, reason: t('unionbank.notConfirmedReason') };
@@ -80,10 +81,10 @@ onMounted(async () => {
         if (!paymentValidation.isValid) {
             // Payment was not confirmed - redirect back to booking page
             error.value = paymentValidation.reason || t('unionbank.validationFailed');
-            
+
             // Store the error message and redirect back
             localStorage.setItem('paymentError', error.value);
-            
+
             // Get the booking reference to redirect back to it
             const bookingReference = confirmData?.data?.booking?.booking_reference;
             if (bookingReference) {
@@ -94,6 +95,9 @@ onMounted(async () => {
                 window.location.href = '/trip-cart';
             }
         } else {
+            if (confirmData?.data?.booking) {
+                interactionTracker.track('booking_complete', { element: 'unionbank_payment_validation' });
+            }
             // Payment is valid - redirect to booking summary
             localStorage.setItem('paymentReference', referenceNo);
             window.location.href = '/booking-summary?reference_no=' + referenceNo;
@@ -101,7 +105,7 @@ onMounted(async () => {
     } catch (err) {
         console.error('Payment validation error:', err);
         error.value = err instanceof Error ? err.message : t('unionbank.validationError');
-        
+
         // Redirect to trip cart after a brief delay to show error
         setTimeout(() => {
             window.location.href = '/trip-cart';
@@ -113,7 +117,7 @@ onMounted(async () => {
 <template>
     <div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent">
         <Head :title="$t('unionbank.processing')" />
-        
+
         <div class="text-center">
             <div v-if="isValidating && !error" class="space-y-4">
                 <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
