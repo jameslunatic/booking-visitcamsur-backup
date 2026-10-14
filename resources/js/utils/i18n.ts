@@ -67,7 +67,11 @@ export function t(key: string, params?: Record<string, string | number>): string
  * `entity[`${field}_translations`][locale]` when the backend provides it and
  * falls back to the untranslated `entity[field]` otherwise.
  */
-export function getTranslatedField<T extends Record<string, any>>(entity: T | null | undefined, fieldName: string, forLocale: Locale = currentLocale.value): any {
+export function getTranslatedField<T extends Record<string, any>>(
+    entity: T | null | undefined,
+    fieldName: string,
+    forLocale: Locale = currentLocale.value,
+): any {
     if (!entity) return '';
     const translated = entity[`${fieldName}_translations`]?.[forLocale];
     if (translated !== undefined && translated !== null && translated !== '') return translated;
@@ -99,9 +103,34 @@ function persistLocale(value: Locale) {
 export function localizedUrl(target: Locale, href: string = window.location.href): string {
     const url = new URL(href, window.location.origin);
     const segments = url.pathname.split('/').filter(Boolean);
-    if (isLocale(segments[0])) segments[0] = target;
-    else segments.unshift(target);
-    url.pathname = '/' + segments.join('/');
+    const routeSegments = isLocale(segments[0]) ? segments.slice(1) : segments;
+
+    // Authentication routes are intentionally unprefixed. They use the saved
+    // locale cookie/server fallback instead of a locale path segment.
+    const authRoutes = [
+        'login',
+        'register',
+        'forgot-password',
+        'reset-password',
+        'verify-email',
+        'confirm-password',
+        'email/verification-notification',
+        'auth/google/redirect',
+        'auth/google/callback',
+    ];
+    const authPath = authRoutes.some((path) => routeSegments[0] === path || (routeSegments[0] === path.split('/')[0] && routeSegments.length > 1));
+
+    if (authPath) {
+        // Remove any stale locale prefix from an old cached URL, but keep the
+        // authentication route itself unprefixed.
+        const normalized = isLocale(segments[0]) ? segments.slice(1) : segments;
+        url.pathname = '/' + normalized.join('/');
+    } else {
+        if (isLocale(segments[0])) segments[0] = target;
+        else segments.unshift(target);
+        url.pathname = '/' + segments.join('/');
+    }
+
     return url.pathname + url.search + url.hash;
 }
 
@@ -109,6 +138,10 @@ export function switchLocale(target: Locale) {
     if (!isLocale(target)) return;
     persistLocale(target);
     if (target === currentLocale.value) return;
+
+    // Update the current Vue page immediately. The Inertia visit still
+    // synchronizes the server-side locale and route URL after navigation.
+    applyLocale(target);
     router.visit(localizedUrl(target), { preserveScroll: true });
 }
 
