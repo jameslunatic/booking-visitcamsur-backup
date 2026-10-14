@@ -509,6 +509,14 @@
         "scrollExpLeft": "Scroll experiences left",
         "scrollExpRight": "Scroll experiences right"
     },
+    "faqs": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Your guide to planning the perfect Camarines Sur adventure. Find answers to your questions about wakeboarding, golf, island hopping, and more.",
+        "search": "Search for destinations, activities, or packages...",
+        "browse": "Browse by Topic",
+        "viewAll": "View all FAQs",
+        "empty": "No matching questions."
+    },
     "booking": {
         "booking": "Booking",
         "package": "Package",
@@ -832,6 +840,7 @@
         "termsOfUse": "Terms of Use",
         "support": "Support",
         "helpCenter": "Help Center",
+        "faq": "FAQ",
         "contactUs": "Contact Us",
         "socialMedia": "Social Media",
         "facebook": "Facebook",

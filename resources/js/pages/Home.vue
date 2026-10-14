@@ -1270,6 +1270,49 @@
                 </div>
             </Link>
         </section>
+
+        <section class="bg-[#035095] px-4 py-12 md:py-16">
+            <div class="mx-auto max-w-3xl">
+                <h2 class="text-2xl font-bold text-white md:text-3xl">{{ $t('faqs.title') }}</h2>
+                <div class="mt-6 space-y-3">
+                    <article v-for="item in homeFaqs" :key="item.id" class="overflow-hidden rounded-2xl bg-white">
+                        <button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" @click="toggleHomeFaq(item.id)">
+                            <span class="text-base font-bold leading-6 text-slate-950 md:text-lg">
+                                <template v-for="(part, index) in emphasizeFaqText(item.question)" :key="index">
+                                    <strong v-if="part.emphasis" class="font-extrabold text-[#035095]">{{ part.text }}</strong>
+                                    <template v-else>{{ part.text }}</template>
+                                </template>
+                            </span>
+                            <svg
+                                class="h-4 w-4 shrink-0 text-slate-500 transition-transform"
+                                :class="openHomeFaq === item.id ? 'rotate-180' : ''"
+                                viewBox="0 0 22 32"
+                                fill="none"
+                            >
+                                <path d="M6 3.5L19 16.5L7 28.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <div v-if="openHomeFaq === item.id" class="space-y-3 px-5 pb-5 text-base leading-7 text-slate-800">
+                            <p v-for="(paragraph, index) in item.answer" :key="index">
+                                <template v-for="(part, partIndex) in emphasizeFaqText(paragraph)" :key="partIndex">
+                                    <strong v-if="part.emphasis" class="font-bold text-[#035095]">{{ part.text }}</strong>
+                                    <template v-else>{{ part.text }}</template>
+                                </template>
+                            </p>
+                        </div>
+                    </article>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <Link :href="route('faqs')" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#035095]">
+                        {{ $t('faqs.viewAll') }}
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </Link>
+                </div>
+            </div>
+        </section>
+
         <section class="container mx-auto max-w-full flex-col bg-gray-100 px-4 py-10">
             <div class="mx-4 sm:mx-8 lg:mx-18">
                 <p class="text-xl font-semibold text-gray-700">{{ $t('home.howToGetHere') }}</p>
@@ -1925,6 +1968,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { locale, t } from '@/utils/i18n';
+import { emphasizeFaqText, homeFaqs } from '@/data/faqs';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
@@ -1943,6 +1987,11 @@ const accomodation = ref<any[]>([]);
 const experiences = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
+const openHomeFaq = ref(homeFaqs[0]?.id ?? '');
+
+function toggleHomeFaq(id: string) {
+    openHomeFaq.value = openHomeFaq.value === id ? '' : id;
+}
 const loadingPackages = ref(true);
 const packagesError = ref('');
 const recRowRef = ref<HTMLElement | null>(null);

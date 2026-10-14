@@ -509,6 +509,14 @@
         "scrollExpLeft": "体验列表向左滚动",
         "scrollExpRight": "体验列表向右滚动"
     },
+    "faqs": {
+        "title": "常见问题",
+        "subtitle": "规划卡马里内斯苏尔行程的指南。了解滑水、高尔夫、跳岛等常见问题。",
+        "search": "搜索目的地、活动或套餐...",
+        "browse": "按主题浏览",
+        "viewAll": "查看全部常见问题",
+        "empty": "没有匹配的问题。"
+    },
     "booking": {
         "booking": "预订",
         "package": "套餐",
@@ -832,6 +840,7 @@
         "termsOfUse": "使用条款",
         "support": "支持",
         "helpCenter": "帮助中心",
+        "faq": "常见问题",
         "contactUs": "联系我们",
         "socialMedia": "社交媒体",
         "facebook": "脸书",
