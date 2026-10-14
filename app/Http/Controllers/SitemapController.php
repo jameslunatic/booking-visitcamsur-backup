@@ -37,7 +37,7 @@ class SitemapController extends Controller
      */
     private function siteUrl(): string
     {
-        return 'https://qa.book.visitcamsur.com';
+        return 'https://book.visitcamsur.com';
     }
 
     /**
