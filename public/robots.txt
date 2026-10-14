@@ -1,5 +1,5 @@
 # robots.txt for VisitCamSur
-# https://qa.book.visitcamsur.com
+# https://book.visitcamsur.com
 
 User-agent: *
 Allow: /
@@ -105,4 +105,4 @@ User-agent: CCBot
 Allow: /
 
 # Sitemap
-Sitemap: https://qa.book.visitcamsur.com/sitemap.xml
+Sitemap: https://book.visitcamsur.com/sitemap.xml

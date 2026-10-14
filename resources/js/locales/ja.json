@@ -509,6 +509,14 @@
         "scrollExpLeft": "体験を左にスクロール",
         "scrollExpRight": "体験を右にスクロール"
     },
+    "faqs": {
+        "title": "よくある質問",
+        "subtitle": "カマリネス・スールの旅を計画するための案内です。ウェイクボード、ゴルフ、アイランドホッピングなどの質問への回答をご覧ください。",
+        "search": "目的地、アクティビティ、パッケージを検索...",
+        "browse": "トピックから探す",
+        "viewAll": "すべてのFAQを見る",
+        "empty": "一致する質問がありません。"
+    },
     "booking": {
         "booking": "予約",
         "package": "パッケージ",
@@ -832,6 +840,7 @@
         "termsOfUse": "利用規約",
         "support": "サポート",
         "helpCenter": "ヘルプセンター",
+        "faq": "FAQ",
         "contactUs": "お問い合わせ",
         "socialMedia": "ソーシャルメディア",
         "facebook": "Facebook",

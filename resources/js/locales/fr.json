@@ -509,6 +509,14 @@
         "scrollExpLeft": "Faire défiler les expériences vers la gauche",
         "scrollExpRight": "Faire défiler les expériences vers la droite"
     },
+    "faqs": {
+        "title": "Questions fréquentes",
+        "subtitle": "Votre guide pour préparer l'aventure idéale à Camarines Sur. Réponses sur le wakeboard, le golf, l'île en île et plus encore.",
+        "search": "Rechercher une destination, une activité ou un forfait...",
+        "browse": "Parcourir par thème",
+        "viewAll": "Voir toutes les FAQ",
+        "empty": "Aucune question correspondante."
+    },
     "booking": {
         "booking": "Réservation",
         "package": "Forfait",
@@ -832,6 +840,7 @@
         "termsOfUse": "Conditions d'utilisation",
         "support": "Assistance",
         "helpCenter": "Centre d'aide",
+        "faq": "FAQ",
         "contactUs": "Nous contacter",
         "socialMedia": "Réseaux sociaux",
         "facebook": "Facebook",

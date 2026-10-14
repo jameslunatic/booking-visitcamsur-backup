@@ -509,6 +509,14 @@
         "scrollExpLeft": "Erlebnisse nach links scrollen",
         "scrollExpRight": "Erlebnisse nach rechts scrollen"
     },
+    "faqs": {
+        "title": "Häufig gestellte Fragen",
+        "subtitle": "Ihr Leitfaden für das passende Abenteuer in Camarines Sur. Antworten zu Wakeboarden, Golf, Inselhopping und mehr.",
+        "search": "Reiseziele, Aktivitäten oder Pakete suchen...",
+        "browse": "Nach Thema stöbern",
+        "viewAll": "Alle FAQs ansehen",
+        "empty": "Keine passenden Fragen."
+    },
     "booking": {
         "booking": "Buchung",
         "package": "Paket",
@@ -832,6 +840,7 @@
         "termsOfUse": "Nutzungsbedingungen",
         "support": "Support",
         "helpCenter": "Hilfe-Center",
+        "faq": "FAQ",
         "contactUs": "Kontakt",
         "socialMedia": "Soziale Medien",
         "facebook": "Facebook",

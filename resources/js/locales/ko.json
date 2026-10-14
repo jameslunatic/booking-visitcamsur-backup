@@ -509,6 +509,14 @@
         "scrollExpLeft": "체험 목록 왼쪽으로 스크롤",
         "scrollExpRight": "체험 목록 오른쪽으로 스크롤"
     },
+    "faqs": {
+        "title": "자주 묻는 질문",
+        "subtitle": "카마리네스 수르 여행을 위한 안내입니다. 웨이크보딩, 골프, 아일랜드 호핑 등의 답을 확인하세요.",
+        "search": "목적지, 액티비티 또는 패키지 검색...",
+        "browse": "주제별로 보기",
+        "viewAll": "모든 FAQ 보기",
+        "empty": "일치하는 질문이 없습니다."
+    },
     "booking": {
         "booking": "예약",
         "package": "패키지",
@@ -832,6 +840,7 @@
         "termsOfUse": "이용약관",
         "support": "고객지원",
         "helpCenter": "고객센터",
+        "faq": "FAQ",
         "contactUs": "문의하기",
         "socialMedia": "소셜 미디어",
         "facebook": "페이스북",

@@ -32,6 +32,9 @@ import { Link } from '@inertiajs/vue3';
                                     <Link :href="route('help')"><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.helpCenter') }}</p></Link>
                                 </li>
                                 <li class="mb-1">
+                                    <Link :href="route('faqs')"><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.faq') }}</p></Link>
+                                </li>
+                                <li class="mb-1">
                                     <Link :href="route('contact')"
                                         ><p class="transition-colors hover:text-[var(--color-skyblue)]">{{ $t('footer.contactUs') }}</p></Link
                                     >

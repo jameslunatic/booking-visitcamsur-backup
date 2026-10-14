@@ -178,6 +178,10 @@ Route::prefix('{locale}')->where(['locale' => implode('|', SetLocale::SUPPORTED)
         return Inertia::render('HelpCenter');
     })->name('help');
 
+    Route::get('/faqs', function () {
+        return Inertia::render('FAQS');
+    })->name('faqs');
+
     Route::get('/contact-us', function () {
         return Inertia::render('ContactUs');
     })->name('contact');
