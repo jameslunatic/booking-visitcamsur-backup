@@ -1292,13 +1292,8 @@
                                 <path d="M6 3.5L19 16.5L7 28.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
                             </svg>
                         </button>
-                        <div v-if="openHomeFaq === item.id" class="space-y-3 px-5 pb-5 text-base leading-7 text-slate-800">
-                            <p v-for="(paragraph, index) in item.answer" :key="index">
-                                <template v-for="(part, partIndex) in emphasizeFaqText(paragraph)" :key="partIndex">
-                                    <strong v-if="part.emphasis" class="font-bold text-[#035095]">{{ part.text }}</strong>
-                                    <template v-else>{{ part.text }}</template>
-                                </template>
-                            </p>
+                        <div v-if="openHomeFaq === item.id" class="px-5 pb-5">
+                            <FaqAnswer :blocks="item.answer" />
                         </div>
                     </article>
                 </div>
@@ -1968,6 +1963,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { locale, t } from '@/utils/i18n';
+import FaqAnswer from '@/components/FaqAnswer.vue';
 import { emphasizeFaqText, homeFaqs } from '@/data/faqs';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
