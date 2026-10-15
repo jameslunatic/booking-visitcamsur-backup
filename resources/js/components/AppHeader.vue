@@ -4,7 +4,7 @@ import LanguageSelector from '@/components/LanguageSelector.vue';
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const page = usePage();
 
@@ -19,7 +19,8 @@ const cartItemCount = getCartItemCount;
 const cartItems = getCartItems;
 const cartTotal = getCartTotal;
 const showCartPreview = ref(false);
-const isScrolled = ref(false);
+const scrolled = ref(false);
+const isScrolled = computed(() => scrolled.value || page.component === 'FAQS');
 
 // Track selected suggestion index for keyboard navigation
 const selectedSuggestionIndex = ref(-1);
@@ -178,7 +179,7 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
 // Handle scroll for header transparency
 function handleScroll() {
-    isScrolled.value = window.scrollY > 50;
+    scrolled.value = window.scrollY > 50;
 }
 
 onMounted(() => {
