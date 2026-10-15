@@ -132,52 +132,204 @@
                     <!-- NORMAL PHOTO GALLERY -->
                     <div
                         v-else
-                        class="relative w-full overflow-hidden rounded-xl bg-[#f5f7f9]"
+                        class="relative w-full overflow-hidden rounded-xl bg-white"
                         :class="
                             pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event')
                                 ? 'h-[500px] md:h-[650px]'
                                 : 'h-[400px] md:h-[500px]'
                         "
                     >
-
+                        <!-- Gallery Layout -->
                         <div
-                            class="flex h-full transition-transform duration-500 ease-in-out"
-                            :style="{
-                                transform: `translateX(-${currentIndex * 100}%)`
-                            }"
+                            v-if="pkg.images?.length"
+                            class="grid h-full grid-cols-1 grid-rows-[minmax(0,1fr)_100px] gap-2 md:grid-cols-[2fr_1fr] md:grid-rows-1"
                         >
-
+                            <!-- Main Image -->
                             <div
-                                v-for="(image, index) in pkg.images"
-                                :key="index"
-                                class="flex h-full min-w-full items-center justify-center bg-[#f5f7f9]"
+                                class="group relative min-h-0 cursor-zoom-in overflow-hidden bg-white"
+                                :class="pkg.images.length === 1 ? 'md:col-span-2' : ''"
+                                @click="openImageModal"
                             >
                                 <img
-                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
-                                    :alt="`${pkg.title} - Photo ${index + 1}`"
-                                    class="h-full w-full object-contain"
+                                    :src="
+                                        pkg.images[currentIndex]?.full_url ||
+                                        pkg.images[currentIndex]?.url ||
+                                        '/images/logo_blue.png'
+                                    "
+                                    :alt="`${pkg.title} - Photo ${currentIndex + 1}`"
+                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                                     @error="onImageError"
                                 />
-                            </div>
 
-                        </div>
-                        <!-- <div
-                            class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
-                        >
-                            <div class="mx-auto flex max-w-6xl justify-end">
-                                <button
-                                    type="button"
-                                    @click="bookNow"
-                                    class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
+                                <!-- Image Counter -->
+                                <div
+                                    v-if="pkg.images.length > 1"
+                                    class="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm md:bottom-4 md:left-4"
                                 >
-                                    {{ $t('actions.book') }}
+                                    {{ currentIndex + 1 }} / {{ pkg.images.length }} Photos
+                                </div>
+
+                                <!-- Previous Image -->
+                                <button
+                                    v-if="pkg.images.length > 1"
+                                    type="button"
+                                    aria-label="Previous photo"
+                                    @click="
+                                        currentIndex =
+                                            (currentIndex - 1 + pkg.images.length) %
+                                            pkg.images.length
+                                    "
+                                    class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-white md:left-4 md:h-11 md:w-11"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M15 19l-7-7 7-7"
+                                        />
+                                    </svg>
+                                </button>
+
+                                <!-- Next Image -->
+                                <button
+                                    v-if="pkg.images.length > 1"
+                                    type="button"
+                                    aria-label="Next photo"
+                                    @click="
+                                        currentIndex = (currentIndex + 1) % pkg.images.length
+                                    "
+                                    class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-white md:right-4 md:h-11 md:w-11"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 5l7 7-7 7"
+                                        />
+                                    </svg>
                                 </button>
                             </div>
-                        </div> -->
+
+                            <!-- Secondary Images -->
+                            <div
+                                v-if="pkg.images.length > 1"
+                                class="flex min-h-0 min-w-0 flex-row gap-2 overflow-hidden md:flex-col"
+                            >
+                                <!-- Second Image -->
+                                <button
+                                    type="button"
+                                    class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
+                                    :aria-label="`View photo ${(currentIndex + 1) % pkg.images.length + 1}`"
+                                    @click="currentIndex = (currentIndex + 1) % pkg.images.length"
+                                >
+                                    <img
+                                        :src="
+                                            pkg.images[(currentIndex + 1) % pkg.images.length]?.full_url ||
+                                            pkg.images[(currentIndex + 1) % pkg.images.length]?.url ||
+                                            '/images/logo_blue.png'
+                                        "
+                                        :alt="`${pkg.title} - Additional photo`"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                        @error="onImageError"
+                                    />
+                                    <div
+                                        class="absolute inset-0 bg-black/0 transition group-hover:bg-black/10"
+                                    ></div>
+                                </button>
+
+                                <!-- Third Image -->
+                                <button
+                                    v-if="pkg.images.length > 2"
+                                    type="button"
+                                    class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
+                                    :aria-label="`View photo ${(currentIndex + 2) % pkg.images.length + 1}`"
+                                    @click="currentIndex = (currentIndex + 2) % pkg.images.length"
+                                >
+                                    <img
+                                        :src="
+                                            pkg.images[(currentIndex + 2) % pkg.images.length]?.full_url ||
+                                            pkg.images[(currentIndex + 2) % pkg.images.length]?.url ||
+                                            '/images/logo_blue.png'
+                                        "
+                                        :alt="`${pkg.title} - Additional photo`"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                        @error="onImageError"
+                                    />
+
+                                    <!-- More Photos Overlay -->
+                                    <div
+                                        v-if="pkg.images.length > 3"
+                                        class="absolute inset-0 flex items-center justify-center bg-black/45 text-sm font-semibold text-white transition group-hover:bg-black/55"
+                                    >
+                                        +{{ pkg.images.length - 3 }} more photos
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            v-if="isImageModalOpen"
+                            class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+                            @click.self="closeImageModal"
+                            @keydown.esc="closeImageModal"
+                        >
+                            <button
+                                type="button"
+                                class="absolute right-4 top-4 z-10 rounded-full bg-white/10 px-4 py-2 text-2xl text-white hover:bg-white/20"
+                                aria-label="Close image viewer"
+                                @click="closeImageModal"
+                            >
+                                &times;
+                            </button>
+
+                            <button
+                                v-if="pkg.images?.length > 1"
+                                type="button"
+                                class="absolute left-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:left-6"
+                                aria-label="Previous image"
+                                @click="previousModalImage"
+                            >
+                                &#8249;
+                            </button>
+
+                            <img
+                                :src="
+                                    pkg.images?.[currentIndex]?.full_url ||
+                                    pkg.images?.[currentIndex]?.url ||
+                                    '/images/logo_blue.png'
+                                "
+                                alt="Enlarged package image"
+                                class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain"
+                                @error="onImageError"
+                            />
+
+                            <button
+                                v-if="pkg.images?.length > 1"
+                                type="button"
+                                class="absolute right-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:right-6"
+                                aria-label="Next image"
+                                @click="nextModalImage"
+                            >
+                                &#8250;
+                            </button>
+                        </div>
 
                         <!-- Fallback -->
                         <div
-                            v-if="!pkg.images?.length"
+                            v-else
                             class="flex h-full w-full items-center justify-center bg-white"
                         >
                             <img
@@ -187,27 +339,6 @@
                                 @error="onImageError"
                             />
                         </div>
-
-                        <!-- Indicators -->
-                        <div
-                            v-if="pkg.images?.length > 1"
-                            class="absolute bottom-5 left-5 z-30 flex space-x-2"
-                        >
-                            <button
-                                v-for="(image, index) in pkg.images"
-                                :key="index"
-                                type="button"
-                                :aria-label="`View photo ${index + 1}`"
-                                @click="currentIndex = index"
-                                :class="[
-                                    'h-2.5 w-2.5 rounded-full transition-all md:h-3 md:w-3',
-                                    index === currentIndex
-                                        ? 'bg-white shadow-md'
-                                        : 'bg-slate-400/70'
-                                ]"
-                            ></button>
-                        </div>
-
                     </div>
 
                 </Card>
@@ -918,6 +1049,32 @@ async function fetchRecommendations() {
     } catch {}
 }
 
+// Clicking the image will display it big in modal 
+const isImageModalOpen = ref(false);
+
+const openImageModal = () => {
+    isImageModalOpen.value = true;
+};
+
+const closeImageModal = () => {
+    isImageModalOpen.value = false;
+};
+
+const previousModalImage = () => {
+    if (pkg.images?.length > 1) {
+        currentIndex.value =
+            (currentIndex.value - 1 + pkg.images.length) %
+            pkg.images.length;
+    }
+};
+
+const nextModalImage = () => {
+    if (pkg.images?.length > 1) {
+        currentIndex.value =
+            (currentIndex.value + 1) % pkg.images.length;
+    }
+};
+
 // Preview images for 'Here's what's ahead'
 onMounted(async () => {
     loading.value = true;
@@ -952,7 +1109,7 @@ function startImageCarousel() {
 
             currentIndex.value =
                 (currentIndex.value + 1) % pkg.value.images.length;
-        }, 3500);
+        }, 10000);
     }
 }
 watch(
