@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "乘飞机前往",
+        "airplaneMetaDescription": "从马尼拉飞往比科尔国际机场，再乘车前往那牙、皮利或南甘马粦的度假村。",
         "busTitle": "乘省际巴士前往",
+        "busMetaDescription": "比较从库巴奥、帕赛和PITX前往那牙市的巴士路线，规划南甘马粦之旅。",
         "privateVehicleTitle": "自驾前往",
+        "privateVehicleMetaDescription": "规划从马尼拉大都会出发，经SLEX、STAR Tollway和泛菲律宾公路前往南甘马粦的路线。",
         "averageTravelTime": "平均行程时间",
         "busTravelTime": "8至10小时",
         "drivingTravelTime": "8至10小时",
@@ -1125,16 +1128,16 @@
             "fallbackTitle": "住宿"
         },
         "villas": {
-            "title": "Villa Del Rey — 卡马里内斯苏尔的别墅、木屋、Dwell与卡巴纳 | VisitCamSur",
-            "ogTitle": "Villa Del Rey — 卡马里内斯苏尔的别墅、木屋、Dwell与卡巴纳",
-            "twitterTitle": "Villa Del Rey — 别墅、木屋、Dwell与卡巴纳",
+            "title": "Villa Del Rey 住宿 | VisitCamSur",
+            "ogTitle": "Villa Del Rey 住宿 | VisitCamSur",
+            "twitterTitle": "Villa Del Rey 住宿 | VisitCamSur",
             "tagline": "休憩与冒险的家",
             "quote": "“在水边放松，活在当下。”",
             "totalPackagePrice": "套餐总价",
-            "description": "入住卡马里内斯苏尔的 Villa Del Rey。可选高级别墅、木屋、Dwell 与卡巴纳。通过 VisitCamSur 预订理想行程。",
+            "description": "入住南甘马粦 Villa Del Rey，可选择别墅、木屋、Dwell 客房或卡巴纳。",
             "keywords": "Villa Del Rey, 卡马里内斯苏尔别墅, 木屋, Dwell, 卡巴纳, 豪华住宿",
-            "ogDescription": "卡马里内斯苏尔的高级别墅、木屋、Dwell 与卡巴纳。预订您的行程。",
-            "twitterDescription": "卡马里内斯苏尔的高级住宿。"
+            "ogDescription": "在南甘马粦 Villa Del Rey 选择别墅、木屋、Dwell 客房或卡巴纳。",
+            "twitterDescription": "寻找南甘马粦 Villa Del Rey 的理想住宿。"
         }
     },
     "events": {

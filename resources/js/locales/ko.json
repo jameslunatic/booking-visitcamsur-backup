@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "항공편으로 오시는 길",
+        "airplaneMetaDescription": "마닐라에서 비콜 국제공항으로 이동한 뒤 차량으로 나가, 필리 또는 캠수르 리조트까지 가는 방법을 확인하세요.",
         "busTitle": "시외버스로 오시는 길",
+        "busMetaDescription": "쿠바오, 파사이, PITX에서 나가시티까지 운행하는 버스를 비교하고 캠수르 여행을 계획하세요.",
         "privateVehicleTitle": "자가용으로 오시는 길",
+        "privateVehicleMetaDescription": "SLEX, STAR Tollway, 범필리핀 고속도로를 이용해 메트로 마닐라에서 캠수르까지 운전하는 경로를 확인하세요.",
         "averageTravelTime": "평균 이동 시간",
         "busTravelTime": "8~10시간",
         "drivingTravelTime": "8~10시간",
@@ -1125,16 +1128,16 @@
             "fallbackTitle": "숙소"
         },
         "villas": {
-            "title": "Villa Del Rey — 캄수르의 빌라, 캐빈, 드웰, 카바나 | VisitCamSur",
-            "ogTitle": "Villa Del Rey — 캄수르의 빌라, 캐빈, 드웰, 카바나",
-            "twitterTitle": "Villa Del Rey — 빌라, 캐빈, 드웰, 카바나",
+            "title": "Villa Del Rey 숙소 | VisitCamSur",
+            "ogTitle": "Villa Del Rey 숙소 | VisitCamSur",
+            "twitterTitle": "Villa Del Rey 숙소 | VisitCamSur",
             "tagline": "휴식과 모험을 위한 집",
             "quote": "\"물가에서 쉬고, 이 순간을 살아가세요.\"",
             "totalPackagePrice": "패키지 총액",
-            "description": "캄수르의 Villa Del Rey에서 머무르세요. 프리미엄 빌라, 캐빈, 드웰, 카바나 중에서 선택할 수 있습니다. VisitCamSur에서 완벽한 캄수르 여행을 예약하세요.",
+            "description": "캠수르 Villa Del Rey에서 빌라, 캐빈, 드웰 객실, 카바나 중 원하는 숙소를 선택하고 예약하세요.",
             "keywords": "Villa Del Rey, 캄수르 빌라, 캄수르 캐빈, 드웰, 카바나, 럭셔리 숙소",
-            "ogDescription": "캄수르의 프리미엄 빌라, 캐빈, 드웰, 카바나. 캄수르 여행을 예약하세요.",
-            "twitterDescription": "캄수르의 프리미엄 숙소."
+            "ogDescription": "캠수르 Villa Del Rey에서 빌라, 캐빈, 드웰 객실, 카바나를 선택하세요.",
+            "twitterDescription": "캠수르 Villa Del Rey에서 원하는 숙소를 찾아보세요."
         }
     },
     "events": {

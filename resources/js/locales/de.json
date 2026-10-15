@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "Anreise mit dem Flugzeug",
+        "airplaneMetaDescription": "Fliegen Sie von Manila zum Bicol International Airport und fahren Sie anschließend nach Naga, Pili oder zu Ihrem Resort in CamSur.",
         "busTitle": "Anreise mit dem Überlandbus",
+        "busMetaDescription": "Vergleichen Sie Busverbindungen von Cubao, Pasay und PITX nach Naga City und planen Sie Ihre Reise nach CamSur.",
         "privateVehicleTitle": "Anreise mit dem eigenen Fahrzeug",
+        "privateVehicleMetaDescription": "Planen Sie Ihre Autofahrt von Metro Manila nach CamSur über SLEX, STAR Tollway und den Pan-Philippine Highway.",
         "averageTravelTime": "Durchschnittliche Reisezeit",
         "busTravelTime": "8 bis 10 Stunden",
         "drivingTravelTime": "8 bis 10 Stunden",
@@ -1125,16 +1128,16 @@
             "fallbackTitle": "Unterkunft"
         },
         "villas": {
-            "title": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons in CamSur | VisitCamSur",
-            "ogTitle": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons in CamSur",
-            "twitterTitle": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons",
+            "title": "Villa Del Rey Unterkünfte | VisitCamSur",
+            "ogTitle": "Villa Del Rey Unterkünfte | VisitCamSur",
+            "twitterTitle": "Villa Del Rey Unterkünfte | VisitCamSur",
             "tagline": "Ihr Haus für Erholung und Entdeckung",
             "quote": "\"Ruhe am Wasser. Den Augenblick bewusst erleben.\"",
             "totalPackagePrice": "Gesamtpreis des Pakets",
-            "description": "Übernachten Sie in der Villa Del Rey in CamSur. Zur Wahl stehen Villen, Hütten, Wohnbereiche und Pavillons. Buchen Sie Ihren Aufenthalt mit VisitCamSur.",
+            "description": "Wählen Sie Villen, Hütten, Dwell-Zimmer und Cabanas in der Villa Del Rey in CamSur und buchen Sie Ihren Aufenthalt.",
             "keywords": "Villa Del Rey, Villen CamSur, Hütten CamSur, Wohnbereiche, Pavillons, Unterkunft CamSur",
-            "ogDescription": "Villen, Hütten, Wohnbereiche und Pavillons in CamSur. Buchen Sie Ihren Aufenthalt.",
-            "twitterDescription": "Premium-Unterkünfte in CamSur."
+            "ogDescription": "Wählen Sie Villen, Hütten, Dwell-Zimmer und Cabanas in der Villa Del Rey in CamSur.",
+            "twitterDescription": "Finden Sie Ihre Unterkunft in der Villa Del Rey in CamSur."
         }
     },
     "events": {

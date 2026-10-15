@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "飛行機でのアクセス",
+        "airplaneMetaDescription": "マニラからビコール国際空港へ。到着後は車でナガ、ピリ、またはカムスールのリゾートへ移動できます。",
         "busTitle": "長距離バスでのアクセス",
+        "busMetaDescription": "クバオ、パサイ、PITXからナガ市へのバスを比較して、カムスールへの旅を計画しましょう。",
         "privateVehicleTitle": "自家用車でのアクセス",
+        "privateVehicleMetaDescription": "SLEX、STAR Tollway、パン・フィリピン・ハイウェイを通る、マニラ首都圏からカムスールへの道順をご案内します。",
         "averageTravelTime": "平均所要時間",
         "busTravelTime": "8～10時間",
         "drivingTravelTime": "8～10時間",
@@ -1125,16 +1128,16 @@
             "fallbackTitle": "宿泊"
         },
         "villas": {
-            "title": "Villa Del Rey — カムスールのヴィラ、キャビン、ドウェル、カバナ | VisitCamSur",
-            "ogTitle": "Villa Del Rey — カムスールのヴィラ、キャビン、ドウェル、カバナ",
-            "twitterTitle": "Villa Del Rey — ヴィラ、キャビン、ドウェル、カバナ",
+            "title": "Villa Del Reyの宿泊 | VisitCamSur",
+            "ogTitle": "Villa Del Reyの宿泊 | VisitCamSur",
+            "twitterTitle": "Villa Del Reyの宿泊 | VisitCamSur",
             "tagline": "休息と冒険のための住まい",
             "quote": "「水辺でくつろぎ、この瞬間を生きる。」",
             "totalPackagePrice": "パッケージ合計料金",
-            "description": "カムスールのVilla Del Reyに滞在。ヴィラ、キャビン、ドウェル、カバナからお選びいただけます。VisitCamSurで理想の滞在を予約しましょう。",
+            "description": "カムスールのVilla Del Reyで、ヴィラ、キャビン、ドウェル、カバナからお好みの宿泊施設をお選びください。",
             "keywords": "Villa Del Rey, カムスール ヴィラ, カムスール キャビン, ドウェル, カバナ, ラグジュアリー宿泊",
-            "ogDescription": "カムスールの上質なヴィラ、キャビン、ドウェル、カバナ。カムスールの旅を予約しましょう。",
-            "twitterDescription": "カムスールの上質な宿泊。"
+            "ogDescription": "カムスールのVilla Del Reyで、ヴィラ、キャビン、ドウェル、カバナをお選びください。",
+            "twitterDescription": "Villa Del Reyでカムスールの滞在先を見つけましょう。"
         }
     },
     "events": {

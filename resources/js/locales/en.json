@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "Travel by Airplane",
+        "airplaneMetaDescription": "Fly from Manila to Bicol International Airport, then continue by road to Naga, Pili, and CamSur resorts.",
         "busTitle": "Travel by Provincial Bus",
+        "busMetaDescription": "Compare bus routes from Cubao, Pasay, and PITX to Naga City, with practical details for your trip to CamSur.",
         "privateVehicleTitle": "Travel by Private Vehicle",
+        "privateVehicleMetaDescription": "Plan the drive from Metro Manila to CamSur via SLEX, STAR Tollway, and the Pan-Philippine Highway.",
         "averageTravelTime": "Average Travel Time",
         "busTravelTime": "8 to 10 Hours",
         "drivingTravelTime": "8 to 10 Hours",
@@ -1125,16 +1128,16 @@
             "fallbackTitle": "Accommodation"
         },
         "villas": {
-            "title": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur | VisitCamSur",
-            "ogTitle": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur",
-            "twitterTitle": "Villa Del Rey — Villas, Cabins, Dwell & Cabanas",
+            "title": "Villa Del Rey Stays | VisitCamSur",
+            "ogTitle": "Villa Del Rey Stays | VisitCamSur",
+            "twitterTitle": "Villa Del Rey Stays | VisitCamSur",
             "tagline": "Your Home for Rest and Adventure",
             "quote": "\"Relax by the water, live the moment.\"",
             "totalPackagePrice": "Total Package Price",
-            "description": "Stay at Villa Del Rey in CamSur. Choose from premium Villas, Cabins, Dwell, and Cabana accommodations. Book your perfect CamSur getaway with VisitCamSur.",
+            "description": "Choose villas, cabins, Dwell rooms, and cabanas at Villa Del Rey in CamSur, then book your preferred stay.",
             "keywords": "Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, Dwell rooms, cabana CamSur, luxury accommodation CamSur",
-            "ogDescription": "Premium Villas, Cabins, Dwell, and Cabana accommodations in CamSur. Book your CamSur getaway.",
-            "twitterDescription": "Premium accommodations in CamSur."
+            "ogDescription": "Choose villas, cabins, Dwell rooms, and cabanas at Villa Del Rey in CamSur.",
+            "twitterDescription": "Choose your Villa Del Rey stay in CamSur."
         }
     },
     "events": {

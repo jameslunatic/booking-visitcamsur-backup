@@ -47,7 +47,17 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head :title="$t('howToGetHere.airplaneTitle')" />
+        <Head :title="`${$t('howToGetHere.airplaneTitle')} | VisitCamSur`">
+            <meta name="description" :content="$t('howToGetHere.airplaneMetaDescription')" />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" :content="`${$t('howToGetHere.airplaneTitle')} | VisitCamSur`" />
+            <meta property="og:description" :content="$t('howToGetHere.airplaneMetaDescription')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/home_test/travel-air.jpg" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="`${$t('howToGetHere.airplaneTitle')} | VisitCamSur`" />
+            <meta name="twitter:description" :content="$t('howToGetHere.airplaneMetaDescription')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/home_test/travel-air.jpg" />
+        </Head>
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 

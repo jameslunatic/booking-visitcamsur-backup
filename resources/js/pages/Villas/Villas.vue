@@ -92,29 +92,20 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 <template>
     <Head v-if="isVillasPage">
         <title>{{ $t('venues.villas.title') }}</title>
-        <meta
-            name="description"
-            :content="$t('venues.villas.description')"
-        />
-        <meta
-            name="keywords"
-            :content="$t('venues.villas.keywords')"
-        />
+        <meta name="description" :content="$t('venues.villas.description')" />
+        <meta name="keywords" :content="$t('venues.villas.keywords')" />
         <link rel="canonical" href="https://qa.book.visitcamsur.com/villas" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://qa.book.visitcamsur.com/villas" />
         <meta property="og:title" :content="$t('venues.villas.ogTitle')" />
-        <meta
-            property="og:description"
-            :content="$t('venues.villas.ogDescription')"
-        />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:description" :content="$t('venues.villas.ogDescription')" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Villas/Villa%20BG.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="$t('venues.villas.twitterTitle')" />
         <meta name="twitter:description" :content="$t('venues.villas.twitterDescription')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Villas/Villa%20BG.png" />
     </Head>
 
     <section>
@@ -395,20 +386,18 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span
-                                                                class=" font-extrabold leading-none text-skyblue"
-                                                                >
-                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                <span class="leading-none font-extrabold text-skyblue">
+                                                                    ${{ Number(value.total_amount_usd || 0).toLocaleString() }}
                                                                 </span>
 
-                                                                <span
-                                                                    class="font-medium text-2xl text-gray-500"
-                                                                >
-                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                <span class="text-2xl font-medium text-gray-500">
+                                                                    ≈ ₱{{ Number(value.total_amount || 0).toLocaleString() }}
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{
+                                                                    $t('venues.villas.totalPackagePrice')
+                                                                }}</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -712,20 +701,18 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span
-                                                                class=" font-extrabold leading-none text-skyblue"
-                                                                >
-                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                <span class="leading-none font-extrabold text-skyblue">
+                                                                    ${{ Number(value.total_amount_usd || 0).toLocaleString() }}
                                                                 </span>
 
-                                                                <span
-                                                                    class="font-medium text-2xl text-gray-500"
-                                                                >
-                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                <span class="text-2xl font-medium text-gray-500">
+                                                                    ≈ ₱{{ Number(value.total_amount || 0).toLocaleString() }}
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{
+                                                                    $t('venues.villas.totalPackagePrice')
+                                                                }}</span>
                                                             </div>
                                                             <!-- <div class="flex items-end gap-3 text-lg text-gray-600">
                                                                 <div class="flex rounded-full">
@@ -1029,22 +1016,19 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span
-                                                                class=" font-extrabold leading-none text-skyblue"
-                                                                >
-                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                <span class="leading-none font-extrabold text-skyblue">
+                                                                    ${{ Number(value.total_amount_usd || 0).toLocaleString() }}
                                                                 </span>
 
-                                                                <span
-                                                                    class="font-medium text-2xl text-gray-500"
-                                                                >
-                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                <span class="text-2xl font-medium text-gray-500">
+                                                                    ≈ ₱{{ Number(value.total_amount || 0).toLocaleString() }}
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{
+                                                                    $t('venues.villas.totalPackagePrice')
+                                                                }}</span>
                                                             </div>
-
                                                         </div>
                                                     </div>
 
@@ -1321,20 +1305,18 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                                                     <div class="flex items-end gap-10">
                                                         <div class="flex flex-col justify-center gap-1">
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span
-                                                                class=" font-extrabold leading-none text-skyblue"
-                                                                >
-                                                                ${{ Number(value.total_amount_usd|| 0).toLocaleString() }}
+                                                                <span class="leading-none font-extrabold text-skyblue">
+                                                                    ${{ Number(value.total_amount_usd || 0).toLocaleString() }}
                                                                 </span>
 
-                                                                <span
-                                                                    class="font-medium text-2xl text-gray-500"
-                                                                >
-                                                                    ≈ ₱{{ Number(value.total_amount|| 0).toLocaleString() }}
+                                                                <span class="text-2xl font-medium text-gray-500">
+                                                                    ≈ ₱{{ Number(value.total_amount || 0).toLocaleString() }}
                                                                 </span>
                                                             </div>
                                                             <div class="flex items-center gap-1 text-3xl font-bold">
-                                                                <span class="text-lg font-normal text-gray-600">{{ $t('venues.villas.totalPackagePrice') }}</span>
+                                                                <span class="text-lg font-normal text-gray-600">{{
+                                                                    $t('venues.villas.totalPackagePrice')
+                                                                }}</span>
                                                             </div>
                                                         </div>
                                                     </div>
