@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
-import { Head, router, usePage } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
+import { router, usePage } from '@inertiajs/vue3';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -11,8 +13,8 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 // Villas.vue is rendered both as its own page (/villas) and embedded inside
-// Categories.vue for /villa-del-rey. Only emit the page <Head> when it is the
-// actual page — otherwise Categories.vue's <Head> would be duplicated.
+// Categories.vue for /villa-del-rey. Only emit the page head when it is the
+// actual page, so the category page does not get a second set of tags.
 const isVillasPage = usePage().component === 'Villas/Villas';
 
 const isShrunk = ref(false);
@@ -90,32 +92,14 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 </script>
 
 <template>
-    <Head v-if="isVillasPage">
-        <title>{{ $t('venues.villas.title') }}</title>
-        <meta
-            name="description"
-            :content="$t('venues.villas.description')"
-        />
-        <meta
-            name="keywords"
-            :content="$t('venues.villas.keywords')"
-        />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/villas" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/villas" />
-        <meta property="og:title" :content="$t('venues.villas.ogTitle')" />
-        <meta
-            property="og:description"
-            :content="$t('venues.villas.ogDescription')"
-        />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('venues.villas.twitterTitle')" />
-        <meta name="twitter:description" :content="$t('venues.villas.twitterDescription')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-    </Head>
+    <SeoHead
+        v-if="isVillasPage"
+        :title="$t('venues.villas.title')"
+        :description="$t('venues.villas.description')"
+        :canonical="namedUrl('villas')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="webPage($t('venues.villas.title'), $t('venues.villas.description'), namedUrl('villas'))"
+    />
 
     <section>
         <AppHeader :user="user" is-static />

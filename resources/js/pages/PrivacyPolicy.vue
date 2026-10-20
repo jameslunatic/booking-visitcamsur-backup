@@ -3,7 +3,8 @@ import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
-import { Head, useForm } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 onMounted(() => {
     fetchUser();
 });
@@ -44,7 +45,13 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head title="Privacy Policy - Visit CamSur" />
+        <SeoHead
+            :title="$t('meta.privacy.title')"
+            :description="$t('meta.privacy.description')"
+            :canonical="namedUrl('privacy')"
+            :image="absoluteAsset('/images/logo_blue.png')"
+            :json-ld="webPage($t('meta.privacy.title'), $t('meta.privacy.description'), namedUrl('privacy'))"
+        />
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
         <div class="flex min-h-screen flex-col bg-white relative z-10">

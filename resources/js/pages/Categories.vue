@@ -2,7 +2,8 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import { Head } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl } from '@/utils/seo';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
 import Pickleball from './Categories/PickleBall.vue';
@@ -27,7 +28,7 @@ const props = defineProps<{
     label: string;
 }>();
 
-const SITE_URL = 'https://qa.book.visitcamsur.com';
+const SITE_URL = '';
 
 type SeoEntry = {
     title: string;
@@ -150,8 +151,8 @@ const seo = computed<SeoEntry>(() => {
     };
 });
 
-const canonicalUrl = computed(() => `${SITE_URL}/${props.slug}`);
-const ogImageUrl = computed(() => `${SITE_URL}${seo.value.image}`);
+const canonicalUrl = computed(() => namedUrl('categories.show', { slug: props.slug }));
+const ogImageUrl = computed(() => absoluteAsset(seo.value.image) || '');
 
 type StructuredData = Record<string, any> | null;
 
@@ -244,9 +245,15 @@ const structuredDataMap: Record<string, StructuredData> = {
     },
 };
 
-const structuredDataJson = computed(() => {
+const categoryJsonLd = computed(() => {
     const data = structuredDataMap[props.slug];
-    return data ? JSON.stringify(data) : '';
+    if (!data) return null;
+    const image = typeof data.image === 'string' ? absoluteAsset(data.image) : undefined;
+    return {
+        ...data,
+        url: canonicalUrl.value,
+        ...(image ? { image } : {}),
+    };
 });
 
 const categoryData = ref<any>(null);
@@ -319,26 +326,13 @@ const fetchUser = async () => {
 </script>
 
 <template>
-    <Head>
-        <title>{{ seo.title }}</title>
-        <meta name="description" :content="seo.description" />
-        <meta name="keywords" :content="seo.keywords" />
-        <link rel="canonical" :href="canonicalUrl" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" :content="canonicalUrl" />
-        <meta property="og:title" :content="seo.title" />
-        <meta property="og:description" :content="seo.description" />
-        <meta property="og:image" :content="ogImageUrl" />
-        <meta property="og:image:alt" :content="seo.title" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="seo.title" />
-        <meta name="twitter:description" :content="seo.description" />
-        <meta name="twitter:image" :content="ogImageUrl" />
-
-        <component v-if="structuredDataJson" :is="'script'" type="application/ld+json" v-html="structuredDataJson"></component>
-    </Head>
+    <SeoHead
+        :title="seo.title"
+        :description="seo.description"
+        :canonical="canonicalUrl"
+        :image="ogImageUrl"
+        :json-ld="categoryJsonLd"
+    />
 
     <div
         class="relative flex min-h-screen flex-col"

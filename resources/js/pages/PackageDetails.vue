@@ -1,4 +1,12 @@
 <template>
+    <SeoHead
+        :title="seoTitle"
+        :description="seoDescription"
+        :canonical="canonicalUrl"
+        :image="shareImage"
+        og-type="product"
+        :json-ld="productJsonLd"
+    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -29,24 +37,6 @@
             </button>
             </div>
             <div v-else>
-                <Head>
-                    <title>{{ seoTitle }}</title>
-                    <meta name="description" :content="seoDescription" />
-                    <link rel="canonical" :href="canonicalUrl" />
-
-                    <meta property="og:type" content="product" />
-                    <meta property="og:url" :content="canonicalUrl" />
-                    <meta property="og:title" :content="seoTitle" />
-                    <meta property="og:description" :content="seoDescription" />
-                    <meta property="og:image" :content="seoImage" />
-
-                    <meta name="twitter:card" content="summary_large_image" />
-                    <meta name="twitter:title" :content="seoTitle" />
-                    <meta name="twitter:description" :content="seoDescription" />
-                    <meta name="twitter:image" :content="seoImage" />
-
-                    <component v-if="productStructuredData" :is="'script'" type="application/ld+json" v-html="productStructuredData"></component>
-                </Head>
                 <ToastContainer />
                 <AppHeader :user="user" :isLoading="isLoadingUser" />
                 <!-- <CategoryIcons /> -->
@@ -585,13 +575,15 @@
 
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, mediaFrom, namedUrl, plainText, productSchema } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch, reactive } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
@@ -604,86 +596,27 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 
-const SITE_URL = 'https://qa.book.visitcamsur.com';
+const seoTitle = computed(() => pkg.value?.title || pkg.value?.name || t('meta.packageDetails.title'));
 
-const seoTitle = computed(() => {
-    const name = pkg.value?.title || pkg.value?.name;
-    if (name) {
-        return pkg.value?.location
-            ? t('meta.packageDetails.titleWithLocation', { name, location: pkg.value.location })
-            : t('meta.packageDetails.titleNamed', { name });
-    }
-    return t('meta.packageDetails.title');
-});
+const seoDescription = computed(() => plainText(pkg.value?.summary || pkg.value?.description) || t('meta.packageDetails.description'));
 
-const seoDescription = computed(() => {
-    const summary = pkg.value?.summary || pkg.value?.description;
-    if (summary) {
-        const text = String(summary).replace(/\s+/g, ' ').trim();
-        return text.length > 160 ? text.substring(0, 157) + '...' : text;
-    }
-    return t('meta.packageDetails.description');
-});
+const seoImage = computed(() => mediaFrom(pkg.value) || '');
+const shareImage = computed(() => seoImage.value || absoluteAsset('/images/logo_blue.png') || '');
 
-const seoImage = computed(() => {
-    const first = pkg.value?.featured_image?.full_url
-        || pkg.value?.featured_image?.url
-        || pkg.value?.images?.[0]?.full_url
-        || pkg.value?.images?.[0]?.url;
-    if (first) {
-        return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
-    }
-    return `${SITE_URL}/images/logo_blue.png`;
-});
+const canonicalUrl = computed(() => namedUrl('packages.show', { id: props.id }));
 
-const canonicalUrl = computed(() => `${SITE_URL}/packages/${props.id}`);
-
-const productStructuredData = computed(() => {
-    if (!pkg.value) return '';
-
-    const data: Record<string, any> = {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: pkg.value.title || pkg.value.name,
-        description: seoDescription.value,
+const productJsonLd = computed(() =>
+    productSchema({
+        name: pkg.value?.title || pkg.value?.name,
+        description: pkg.value?.summary || pkg.value?.description,
         image: seoImage.value,
         url: canonicalUrl.value,
-        brand: {
-            '@type': 'Brand',
-            name: 'VisitCamSur',
-        },
-    };
-
-    if (pkg.value.location) {
-        data.areaServed = {
-            '@type': 'Place',
-            name: pkg.value.location,
-        };
-    }
-
-    const price = pkg.value.price_per_person ?? pkg.value.amount_per_pax;
-    if (price) {
-        data.offers = {
-            '@type': 'Offer',
-            priceCurrency: 'PHP',
-            price: String(price),
-            availability: 'https://schema.org/InStock',
-            url: canonicalUrl.value,
-        };
-    }
-
-    const rating = pkg.value.average_rating ?? pkg.value.rating;
-    const reviewCount = pkg.value.total_reviews;
-    if (rating && reviewCount) {
-        data.aggregateRating = {
-            '@type': 'AggregateRating',
-            ratingValue: String(rating),
-            reviewCount: String(reviewCount),
-        };
-    }
-
-    return JSON.stringify(data);
-});
+        price: pkg.value?.price_per_person ?? pkg.value?.amount_per_pax,
+        location: pkg.value?.location,
+        rating: pkg.value?.average_rating ?? pkg.value?.rating,
+        reviewCount: pkg.value?.total_reviews,
+    }),
+);
 const showFullDescription = ref(false);
 const isVideoModalOpen = ref(false);
 const recommendations = ref<any[]>([]);

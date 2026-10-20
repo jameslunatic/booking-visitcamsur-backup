@@ -9,24 +9,14 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <Head :key="props.id">
-                <title>{{ seoTitle }}</title>
-                <meta name="description" :content="seoDescription" />
-                <link rel="canonical" :href="canonicalUrl" />
-
-                <meta property="og:type" content="product" />
-                <meta property="og:url" :content="canonicalUrl" />
-                <meta property="og:title" :content="seoTitle" />
-                <meta property="og:description" :content="seoDescription" />
-                <meta property="og:image" :content="seoImage" />
-
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" :content="seoTitle" />
-                <meta name="twitter:description" :content="seoDescription" />
-                <meta name="twitter:image" :content="seoImage" />
-
-                <component v-if="lodgingStructuredData" :is="'script'" type="application/ld+json" v-html="lodgingStructuredData"></component>
-            </Head>
+            <SeoHead
+                :key="props.id"
+                :title="seoTitle"
+                :description="seoDescription"
+                :canonical="canonicalUrl"
+                :image="shareImage"
+                :json-ld="lodgingJsonLd"
+            />
             <ToastContainer />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
             <!-- <CategoryIcons /> -->
@@ -790,6 +780,8 @@
 
 <script setup lang="ts">
 import { locale, t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, lodgingSchema, mediaFrom, namedUrl, plainText } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -797,7 +789,7 @@ import ToastContainer from '@/components/ToastContainer.vue';
 import Card from '@/components/ui/card/Card.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
@@ -827,74 +819,27 @@ const error = ref('');
 const groupedPackages = ref<any[]>([]);
 const loadingGroupedPackages = ref(false);
 
-const SITE_URL = 'https://qa.book.visitcamsur.com';
+const seoTitle = computed(() => pkg.value?.title || pkg.value?.name || t('meta.accommodationDetails.title'));
 
-const seoTitle = computed(() => {
-    const name = pkg.value?.title || pkg.value?.name;
-    if (name) {
-        return pkg.value?.location
-            ? t('meta.accommodationDetails.titleWithLocation', { name, location: pkg.value.location })
-            : t('meta.accommodationDetails.titleNamed', { name });
-    }
-    return t('meta.accommodationDetails.title');
-});
+const seoDescription = computed(() => plainText(pkg.value?.summary || pkg.value?.description) || t('meta.accommodationDetails.description'));
 
-const seoDescription = computed(() => {
-    const summary = pkg.value?.summary || pkg.value?.description;
-    if (summary) {
-        const text = String(summary).replace(/\s+/g, ' ').trim();
-        return text.length > 160 ? text.substring(0, 157) + '...' : text;
-    }
-    return t('meta.accommodationDetails.description');
-});
+const seoImage = computed(() => mediaFrom(pkg.value) || '');
+const shareImage = computed(() => seoImage.value || absoluteAsset('/images/logo_blue.png') || '');
 
-const seoImage = computed(() => {
-    const first = pkg.value?.featured_image?.full_url
-        || pkg.value?.featured_image?.url
-        || pkg.value?.images?.[0]?.full_url
-        || pkg.value?.images?.[0]?.url;
-    if (first) {
-        return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
-    }
-    return `${SITE_URL}/images/logo_blue.png`;
-});
+const canonicalUrl = computed(() => namedUrl('accommodations.show', { id: props.id }));
 
-const canonicalUrl = computed(() => `${SITE_URL}/accommodations/${props.id}`);
-
-const lodgingStructuredData = computed(() => {
-    if (!pkg.value) return '';
-
-    const data: Record<string, any> = {
-        '@context': 'https://schema.org',
-        '@type': 'LodgingBusiness',
-        name: pkg.value.title || pkg.value.name,
-        description: seoDescription.value,
+const lodgingJsonLd = computed(() =>
+    lodgingSchema({
+        name: pkg.value?.title || pkg.value?.name,
+        description: pkg.value?.summary || pkg.value?.description,
         image: seoImage.value,
         url: canonicalUrl.value,
-        address: {
-            '@type': 'PostalAddress',
-            addressRegion: pkg.value.location || 'CamSur',
-            addressCountry: 'PH',
-        },
-    };
-
-    const price = pkg.value.price_per_person ?? pkg.value.amount_per_pax;
-    if (price) {
-        data.priceRange = `PHP ${price}`;
-    }
-
-    const rating = pkg.value.average_rating ?? pkg.value.rating;
-    const reviewCount = pkg.value.total_reviews;
-    if (rating && reviewCount) {
-        data.aggregateRating = {
-            '@type': 'AggregateRating',
-            ratingValue: String(rating),
-            reviewCount: String(reviewCount),
-        };
-    }
-
-    return JSON.stringify(data);
-});
+        location: pkg.value?.location,
+        price: pkg.value?.price_per_person ?? pkg.value?.amount_per_pax,
+        rating: pkg.value?.average_rating ?? pkg.value?.rating,
+        reviewCount: pkg.value?.total_reviews,
+    }),
+);
 // const showFullDescription = ref(false);
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;

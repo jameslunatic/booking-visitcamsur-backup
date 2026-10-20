@@ -22,7 +22,7 @@ createServer((page) => {
         render: renderToString,
         // Per-page <Head> titles are already fully branded ("... | VisitCamSur"),
         // so use them as-is. Untitled pages fall back to the site name.
-        title: (title) => title || 'VisitCamSur',
+        title: (title) => title || 'VisitCamSur | Book CamSur Tours, Hotels & Packages',
         resolve: resolvePage,
         setup: ({ App, props, plugin }) =>
             createSSRApp({ render: () => [h(App, props), h(ScrollToTop)] })

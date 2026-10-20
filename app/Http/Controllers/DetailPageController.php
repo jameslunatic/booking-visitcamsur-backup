@@ -82,6 +82,14 @@ class DetailPageController extends Controller
         ]);
     }
 
+    public function event(string $id): Response
+    {
+        return Inertia::render('EventDetails', [
+            'id' => $id,
+            'fallback' => $this->fetchItem('events', $id),
+        ]);
+    }
+
     public function article(string $id): Response
     {
         return Inertia::render('ArticleDetails', [

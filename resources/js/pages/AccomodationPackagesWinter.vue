@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CardDescription from '@/components/ui/card/CardDescription.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -132,6 +134,13 @@ const accomodationWithCart = computed(() => {
         }));
 });
 
+const winterListJsonLd = computed(() =>
+    itemList(
+        namedUrl('winter-packages'),
+        listEntries(accomodationWithCart.value, (item) => namedUrl('accommodations.show', { id: item.id })),
+    ),
+);
+
 // function addToTripCart(item: any) { ...old simple add... }
 function addToTripCart(item: any) {
     // Resolve image
@@ -170,23 +179,13 @@ function bookNow(accommodation: any) {
 }
 </script>
 <template>
-    <Head>
-        <title>{{ $t('meta.winter.title') }}</title>
-        <meta name="description" :content="$t('meta.winter.description')" />
-        <meta name="keywords" content="CamSur winter packages, CamSur seasonal offers, holiday packages CamSur, winter getaway Philippines, CamSur deals" />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/winter-packages" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/winter-packages" />
-        <meta property="og:title" :content="$t('meta.winter.ogTitle')" />
-        <meta property="og:description" :content="$t('meta.winter.description')" />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('meta.winter.ogTitle')" />
-        <meta name="twitter:description" :content="$t('meta.winter.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-    </Head>
+    <SeoHead
+        :title="$t('meta.winter.title')"
+        :description="$t('meta.winter.description')"
+        :canonical="namedUrl('winter-packages')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="winterListJsonLd"
+    />
 
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"

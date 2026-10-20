@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, faqPage, namedUrl } from '@/utils/seo';
+import { Link } from '@inertiajs/vue3';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import { onMounted, ref } from 'vue';
@@ -40,18 +42,7 @@ const faqs = [
     },
 ];
 
-const faqStructuredData = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-        },
-    })),
-});
+const helpJsonLd = faqPage(faqs);
 
 onMounted(() => {
     fetchUser();
@@ -93,20 +84,13 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head>
-            <title>Help Center & FAQ — VisitCamSur | CamSur Tourism Questions Answered</title>
-            <meta name="description" content="Frequently asked questions about VisitCamSur and CamSur tourism — CWC, Pili Grove, Gota, Villa Del Rey, Caramoan island hopping, and more. Get the answers you need before you book." />
-            <meta name="keywords" content="VisitCamSur FAQ, CamSur FAQ, CamSur help, CWC FAQ, Pili Grove FAQ, Caramoan questions, CamSur tourism information" />
-            <link rel="canonical" href="https://qa.book.visitcamsur.com/help-center" />
-
-            <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://qa.book.visitcamsur.com/help-center" />
-            <meta property="og:title" content="Help Center & FAQ — VisitCamSur" />
-            <meta property="og:description" content="Frequently asked questions about VisitCamSur and CamSur tourism." />
-            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-            <component :is="'script'" type="application/ld+json" v-html="faqStructuredData"></component>
-        </Head>
+        <SeoHead
+            :title="$t('meta.help.title')"
+            :description="$t('meta.help.description')"
+            :canonical="namedUrl('help')"
+            :image="absoluteAsset('/images/logo_blue.png')"
+            :json-ld="helpJsonLd"
+        />
 
         <AppHeader :user="user" :isLoading="isLoadingUser"/>
 
