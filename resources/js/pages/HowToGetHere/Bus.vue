@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { Head } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -47,7 +48,13 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head :title="$t('howToGetHere.busTitle')" />
+        <SeoHead
+            :title="$t('meta.bus.title')"
+            :description="$t('meta.bus.description')"
+            :canonical="namedUrl('how-to-get-here.bus')"
+            :image="absoluteAsset('/images/logo_blue.png')"
+            :json-ld="webPage($t('meta.bus.title'), $t('meta.bus.description'), namedUrl('how-to-get-here.bus'))"
+        />
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 

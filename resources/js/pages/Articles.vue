@@ -1,21 +1,11 @@
 <template>
-    <Head>
-        <title>{{ $t('meta.articles.title') }}</title>
-        <meta name="description" :content="$t('meta.articles.description')" />
-        <meta name="keywords" content="CamSur articles, CamSur travel guide, Bicol travel stories, CamSur blog, VisitCamSur articles" />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/articles" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/articles" />
-        <meta property="og:title" :content="$t('meta.articles.ogTitle')" />
-        <meta property="og:description" :content="$t('meta.articles.description')" />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('meta.articles.ogTitle')" />
-        <meta name="twitter:description" :content="$t('meta.articles.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-    </Head>
+    <SeoHead
+        :title="$t('meta.articles.title')"
+        :description="$t('meta.articles.description')"
+        :canonical="namedUrl('articles')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="articleListJsonLd"
+    />
 
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
@@ -152,7 +142,9 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
+import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 
@@ -176,6 +168,13 @@ const filteredArticles = computed(() => {
         return keywords.every((kw) => haystack.includes(kw));
     });
 });
+
+const articleListJsonLd = computed(() =>
+    itemList(
+        namedUrl('articles'),
+        listEntries(filteredArticles.value, (item) => namedUrl('articles.show', { id: item.id })),
+    ),
+);
 
 async function fetchArticles(page = 1, useCache = true) {
     loadingArticles.value = true;

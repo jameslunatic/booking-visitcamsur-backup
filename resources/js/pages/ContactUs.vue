@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -33,6 +35,13 @@ const fetchUser = async () => {
 </script>
 
 <template>
+    <SeoHead
+        :title="$t('meta.contact.title')"
+        :description="$t('meta.contact.description')"
+        :canonical="namedUrl('contact')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="webPage($t('meta.contact.title'), $t('meta.contact.description'), namedUrl('contact'))"
+    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-[var(--color-skyblue)]"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, var(--color-skyblue-light) 60%)"

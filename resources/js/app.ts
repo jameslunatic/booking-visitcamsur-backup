@@ -14,7 +14,7 @@ import { i18n } from './utils/i18n';
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 createInertiaApp({
-    title: (title) => title || 'VisitCamSur',
+    title: (title) => title || 'VisitCamSur | Book CamSur Tours, Hotels & Packages',
     resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
         const token = localStorage.getItem('token');

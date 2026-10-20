@@ -863,53 +863,53 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur — 《幸存者》之乡，探险之乡 | 南甘马粦旅游套餐、酒店与体验",
+            "title": "VisitCamSur | 预订行程、酒店与套餐",
             "ogTitle": "VisitCamSur — 《幸存者》之乡，探险之乡",
             "description": "VisitCamSur 是南甘马粦省的官方旅游与预订平台。预订 CWC、Pili Grove、匹克球、Villa Del Rey 和 Gota Village Resort 的旅游套餐、住宿和体验。"
         },
         "tourPackages": {
-            "title": "南甘马粦旅游套餐 — 精选探险之旅 | VisitCamSur",
+            "title": "旅游套餐 | VisitCamSur",
             "ogTitle": "南甘马粦旅游套餐 — 精选探险之旅",
             "description": "浏览并预订南甘马粦的精选旅游套餐 — 卡拉莫安跳岛游、伊萨罗格山徒步、瀑布徒步、尾波滑水等。"
         },
         "accommodations": {
-            "title": "南甘马粦住宿套餐 — 预订酒店、别墅和度假村 | VisitCamSur",
+            "title": "住宿套餐 | VisitCamSur",
             "ogTitle": "南甘马粦住宿套餐 — 预订酒店、别墅和度假村",
             "description": "查找并预订南甘马粦最佳住宿套餐 — 别墅、小屋、度假村和酒店。"
         },
         "winter": {
-            "title": "南甘马粦冬季套餐 — 季节性度假优惠 | VisitCamSur",
+            "title": "冬季套餐 | VisitCamSur",
             "ogTitle": "南甘马粦冬季套餐 — 季节性度假优惠",
             "description": "南甘马粦限时冬季套餐 — 凉爽季节的度假与节日出游。"
         },
         "upcomingEvents": {
-            "title": "南甘马粦近期活动套餐 — 节庆与活动之旅 | VisitCamSur",
+            "title": "活动套餐 | VisitCamSur",
             "ogTitle": "南甘马粦近期活动套餐 — 节庆与活动之旅",
             "description": "预订与南甘马粦近期节庆和活动配套的住宿套餐。"
         },
         "experiences": {
-            "title": "南甘马粦体验 — 探险、旅游与活动 | VisitCamSur",
+            "title": "体验项目 | VisitCamSur",
             "ogTitle": "南甘马粦体验 — 探险、旅游与活动",
             "description": "探索南甘马粦的难忘体验 — 山地自行车、全地形车、跳岛游、瀑布徒步、尾波滑水等。"
         },
         "articles": {
-            "title": "南甘马粦文章 — 旅行指南与故事 | VisitCamSur",
+            "title": "旅游文章 | VisitCamSur",
             "ogTitle": "南甘马粦文章 — 旅行指南与故事",
             "description": "关于南甘马粦的精选文章 — 旅行指南、当地见闻、目的地介绍与故事。"
         },
         "destinations": {
-            "title": "南甘马粦目的地 — 热门景点 | VisitCamSur",
+            "title": "目的地 | VisitCamSur",
             "ogTitle": "南甘马粦目的地 — 热门景点",
             "description": "探索南甘马粦最佳目的地 — 卡拉莫安、蒂加翁、利布马南、帕萨考、锡鲁马、拉戈诺伊。"
         },
         "packageDetails": {
-            "title": "旅游套餐 — VisitCamSur",
+            "title": "旅游套餐 | VisitCamSur",
             "titleNamed": "{name} — 在 VisitCamSur 预订",
             "titleWithLocation": "{location}的{name} — 在 VisitCamSur 预订",
             "description": "在 VisitCamSur 预订此南甘马粦旅游套餐 — 《幸存者》之乡，探险之乡。"
         },
         "accommodationDetails": {
-            "title": "住宿 — VisitCamSur",
+            "title": "住宿 | VisitCamSur",
             "titleNamed": "{name} — 在 VisitCamSur 预订住宿",
             "titleWithLocation": "{location}的{name} — 在 VisitCamSur 预订住宿",
             "description": "在 VisitCamSur 预订此南甘马粦住宿 — 您的南甘马粦假期正在等待。"
@@ -919,6 +919,54 @@
         },
         "cartBooking": {
             "title": "完成预订 - Visit CamSur"
+        },
+        "faqs": {
+            "title": "常见问题 | VisitCamSur",
+            "description": "关于卡马里内斯苏尔行程、滑水、高尔夫、住宿和跳岛的解答。"
+        },
+        "help": {
+            "title": "帮助中心 | VisitCamSur",
+            "description": "关于 VisitCamSur、CWC、Pili Grove、Gota、Villa Del Rey 和 Caramoan 的解答。"
+        },
+        "contact": {
+            "title": "联系我们 | VisitCamSur",
+            "description": "就行程、住宿和预订联系 VisitCamSur。"
+        },
+        "privacy": {
+            "title": "隐私政策 | VisitCamSur",
+            "description": "VisitCamSur 如何收集、使用和保护您的个人信息。"
+        },
+        "terms": {
+            "title": "使用条款 | VisitCamSur",
+            "description": "使用 VisitCamSur 网站和预订服务时适用的条款。"
+        },
+        "airplane": {
+            "title": "飞往卡马苏尔 | VisitCamSur",
+            "description": "如何乘飞机抵达卡马里内斯苏尔并继续前往目的地。"
+        },
+        "bus": {
+            "title": "巴士前往卡马苏尔 | VisitCamSur",
+            "description": "如何从马尼拉及附近城市乘巴士前往卡马里内斯苏尔。"
+        },
+        "drive": {
+            "title": "自驾前往卡马苏尔 | VisitCamSur",
+            "description": "沿泛菲律宾公路自驾前往卡马里内斯苏尔。"
+        },
+        "eventDetails": {
+            "title": "卡马苏尔活动 | VisitCamSur",
+            "description": "此卡马里内斯苏尔活动的日期、地点和参与方式。"
+        },
+        "experienceDetails": {
+            "title": "卡马苏尔体验 | VisitCamSur",
+            "description": "此卡马里内斯苏尔体验的内容以及如何预订。"
+        },
+        "destinationDetails": {
+            "title": "卡马苏尔目的地 | VisitCamSur",
+            "description": "此卡马里内斯苏尔目的地可以做什么。"
+        },
+        "articleDetails": {
+            "title": "卡马苏尔文章 | VisitCamSur",
+            "description": "来自 VisitCamSur 的旅行故事或指南。"
         }
     },
     "promo": {

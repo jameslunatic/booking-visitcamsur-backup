@@ -1,48 +1,11 @@
 <template>
-    <Head>
-        <title>{{ $t('meta.home.title') }}</title>
-        <meta name="description" :content="$t('meta.home.description')" />
-        <meta
-            name="keywords"
-            content="VisitCamSur, CamSur tourism, CamSur tour packages, CWC wakeboarding, Pili Grove Golf, CamSur Pickleball, Villa Del Rey, Gota Village Resort, Caramoan island hopping, Mt. Isarog, Bicol travel, Home of Survivor"
-        />
-        <link rel="canonical" href="{API_BASE}/" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="{API_BASE}/" />
-        <meta property="og:title" :content="$t('meta.home.ogTitle')" />
-        <meta property="og:description" :content="$t('meta.home.description')" />
-        <meta property="og:image" content="{API_BASE}/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('meta.home.ogTitle')" />
-        <meta name="twitter:description" :content="$t('meta.home.description')" />
-        <meta name="twitter:image" content="{API_BASE}/images/logo_blue.png" />
-
-        <component
-            :is="'script'"
-            type="application/ld+json"
-            v-html="
-                JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'WebSite',
-                    name: 'VisitCamSur',
-                    alternateName: 'Visit CamSur',
-                    url: '{API_BASE}/',
-                    description: 'Official tourism and booking platform for CamSur — Home of Survivor, Home of Adventure.',
-                    inLanguage: 'en-PH',
-                    publisher: {
-                        '@type': 'Organization',
-                        name: 'VisitCamSur',
-                        logo: {
-                            '@type': 'ImageObject',
-                            url: '{API_BASE}/images/logo_blue.png',
-                        },
-                    },
-                })
-            "
-        ></component>
-    </Head>
+    <SeoHead
+        :title="$t('meta.home.title')"
+        :description="$t('meta.home.description')"
+        :canonical="namedUrl('home')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="homeJsonLd"
+    />
 
     <div class="relative flex min-h-screen flex-col">
         <!-- Hero -->
@@ -1276,23 +1239,30 @@
                 <h2 class="text-2xl font-bold text-white md:text-3xl">{{ $t('faqs.title') }}</h2>
                 <div class="mt-6 space-y-3">
                     <article v-for="item in homeFaqs" :key="item.id" class="overflow-hidden rounded-2xl bg-white">
-                        <button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" @click="toggleHomeFaq(item.id)">
+                        <button
+                            type="button"
+                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                            :aria-expanded="openHomeFaq === item.id"
+                            @click="toggleHomeFaq(item.id)"
+                        >
                             <span class="text-base font-bold leading-6 text-slate-950 md:text-lg">
                                 <template v-for="(part, index) in emphasizeFaqText(item.question)" :key="index">
                                     <strong v-if="part.emphasis" class="font-extrabold text-[#035095]">{{ part.text }}</strong>
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <svg
-                                class="h-4 w-4 shrink-0 text-slate-500 transition-transform"
-                                :class="openHomeFaq === item.id ? 'rotate-180' : ''"
-                                viewBox="0 0 22 32"
-                                fill="none"
-                            >
-                                <path d="M6 3.5L19 16.5L7 28.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-                            </svg>
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
+                                <svg
+                                    class="h-6 w-6 transition-transform duration-200"
+                                    :class="openHomeFaq === item.id ? 'rotate-180' : ''"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                >
+                                    <path d="M6 9.5 12 15.5 18 9.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
                         </button>
-                        <div v-if="openHomeFaq === item.id" class="px-5 pb-5">
+                        <div v-show="openHomeFaq === item.id" class="px-5 pb-5">
                             <FaqAnswer :blocks="item.answer" />
                         </div>
                     </article>
@@ -1964,9 +1934,11 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { locale, t } from '@/utils/i18n';
 import FaqAnswer from '@/components/FaqAnswer.vue';
-import { emphasizeFaqText, homeFaqs } from '@/data/faqs';
+import { emphasizeFaqText, faqAnswerText, homeFaqs } from '@/data/faqs';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, homeGraph, namedUrl } from '@/utils/seo';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
-import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -1984,6 +1956,16 @@ const experiences = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
 const openHomeFaq = ref(homeFaqs[0]?.id ?? '');
+
+const homeJsonLd = computed(() =>
+    homeGraph(
+        namedUrl('home'),
+        homeFaqs.map((item) => ({
+            question: item.question,
+            answer: faqAnswerText(item.answer),
+        })),
+    ),
+);
 
 function toggleHomeFaq(id: string) {
     openHomeFaq.value = openHomeFaq.value === id ? '' : id;

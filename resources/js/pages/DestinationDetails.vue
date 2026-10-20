@@ -1,4 +1,11 @@
 <template>
+    <SeoHead
+        :title="pkg?.title || pkg?.name || $t('meta.destinationDetails.title')"
+        :description="plainText(pkg?.summary || pkg?.description) || $t('meta.destinationDetails.description')"
+        :canonical="destinationUrl"
+        :image="mediaFrom(pkg) || absoluteAsset('/images/logo_blue.png')"
+        :json-ld="destinationJsonLd"
+    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -245,6 +252,8 @@
 
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, mediaFrom, namedUrl, plainText, touristDestination } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -282,6 +291,18 @@ const fetchUser = async () => {
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
+
+const destinationUrl = computed(() => namedUrl('destinations.show', { id: props.id }));
+
+const destinationJsonLd = computed(() =>
+    touristDestination({
+        name: pkg.value?.title || pkg.value?.name,
+        description: pkg.value?.summary || pkg.value?.description,
+        image: mediaFrom(pkg.value),
+        url: destinationUrl.value,
+        location: pkg.value?.address || pkg.value?.location,
+    }),
+);
 const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);

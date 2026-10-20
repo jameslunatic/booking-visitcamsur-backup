@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { locale, t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -232,6 +234,13 @@ const groupedPackages = computed(() => {
     });
 });
 
+const stayListJsonLd = computed(() =>
+    itemList(
+        namedUrl('accommodations'),
+        listEntries(groupedPackages.value, (item) => namedUrl('accommodations.show', { id: item.id })),
+    ),
+);
+
 const allTags = computed(() => {
     const map = new Map();
 
@@ -334,29 +343,13 @@ function viewPackage(accommodation: any) {
 }
 </script>
 <template>
-    <Head>
-        <title>{{ $t('meta.accommodations.title') }}</title>
-        <meta
-            name="description"
-            :content="$t('meta.accommodations.description')"
-        />
-        <meta
-            name="keywords"
-            content="CamSur accommodations, CamSur hotels, Villa Del Rey, Gota Village Resort, CamSur villas, Caramoan resorts, CamSur stays"
-        />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/accommodations" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/accommodations" />
-        <meta property="og:title" :content="$t('meta.accommodations.ogTitle')" />
-        <meta property="og:description" :content="$t('meta.accommodations.description')" />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('meta.accommodations.ogTitle')" />
-        <meta name="twitter:description" :content="$t('meta.accommodations.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-    </Head>
+    <SeoHead
+        :title="$t('meta.accommodations.title')"
+        :description="$t('meta.accommodations.description')"
+        :canonical="namedUrl('accommodations')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="stayListJsonLd"
+    />
 
                 <div
                     class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"

@@ -5,17 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {{-- Default SEO meta — fallback so every page has a title/description even
-         when SSR is not running. When the Inertia SSR server is up, each page's
-         <Head> adds its own page-specific tags via @inertiaHead (rendered later
-         in <head>, so the per-page <title> wins). --}}
-    <title>VisitCamSur — Home of Survivor, Home of Adventure | CamSur Tour Packages, Hotels & Experiences</title>
-    <meta name="description" content="Plan your CamSur adventure with VisitCamSur. Book tour packages, accommodations, and experiences across CWC, Pili Grove, CamSur Pickleball, Villa Del Rey, and Gota Village Resort.">
+    {{-- Inertia updates this single title element. Page descriptions and social tags come from SeoHead. --}}
+    <title inertia>VisitCamSur | Book CamSur Tours, Hotels & Packages</title>
     <meta name="author" content="VisitCamSur">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-    {{-- Open Graph / Twitter defaults (per-page <Head> overrides these when SSR is on) --}}
-    <meta property="og:type" content="website">
     <meta property="og:site_name" content="VisitCamSur">
     @php
         $ogLocales = ['en' => 'en_PH', 'ko' => 'ko_KR', 'ja' => 'ja_JP', 'zh' => 'zh_CN', 'de' => 'de_DE', 'fr' => 'fr_FR'];
@@ -37,13 +31,6 @@
         @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ url('en' . ($unprefixedPath !== '' ? '/' . $unprefixedPath : '')) }}">
     @endif
-    <meta property="og:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
-    <meta property="og:description" content="The official tourism and booking platform for CamSur. Tour packages, accommodations, and adventures across CWC, Pili Grove, Pickleball, Villa Del Rey, and Gota.">
-    <meta property="og:image" content="{{ asset('images/logo_blue.png') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="VisitCamSur — Home of Survivor, Home of Adventure">
-    <meta name="twitter:description" content="Book tour packages, accommodations, and experiences across CamSur.">
-    <meta name="twitter:image" content="{{ asset('images/logo_blue.png') }}">
 
     {{-- Theme color for mobile browsers --}}
     <meta name="theme-color" content="#65cec8">

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { locale, t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
 import { eventCollectionUrls, fetchAllEvents } from '@/utils/eventsApi';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { Head, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref, computed } from 'vue';
 
@@ -202,6 +204,13 @@ const filterPackages = computed(() => {
     return list;
 });
 
+const eventListJsonLd = computed(() =>
+    itemList(
+        namedUrl('upcoming-events'),
+        listEntries(filterPackages.value, (item) => namedUrl('events.show', { id: item.id })),
+    ),
+);
+
 const allTags = computed(() => {
     const map = new Map<string, { slug: string; name: string }>();
 
@@ -237,23 +246,13 @@ onMounted(() => {
 </script>
 
 <template>
-    <Head>
-        <title>{{ $t('meta.upcomingEvents.title') }}</title>
-        <meta name="description" :content="$t('meta.upcomingEvents.description')" />
-        <meta name="keywords" content="CamSur events, Camarines Sur festivals, event packages CamSur, Bicol festivals, festival packages Philippines" />
-        <link rel="canonical" href="https://book.visitcamsur.com/upcoming-events-packages" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://book.visitcamsur.com/upcoming-events-packages" />
-        <meta property="og:title" :content="$t('meta.upcomingEvents.ogTitle')" />
-        <meta property="og:description" :content="$t('meta.upcomingEvents.description')" />
-        <meta property="og:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('meta.upcomingEvents.ogTitle')" />
-        <meta name="twitter:description" :content="$t('meta.upcomingEvents.description')" />
-        <meta name="twitter:image" content="https://book.visitcamsur.com/images/logo_blue.png" />
-    </Head>
+    <SeoHead
+        :title="$t('meta.upcomingEvents.title')"
+        :description="$t('meta.upcomingEvents.description')"
+        :canonical="namedUrl('upcoming-events')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="eventListJsonLd"
+    />
 
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
