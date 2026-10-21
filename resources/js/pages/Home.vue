@@ -10,7 +10,7 @@
     <div class="relative flex min-h-screen flex-col">
         <!-- Hero -->
 
-        <div class="relative h-[40rem] max-w-full bg-[#65cec8]">
+        <div data-hero class="relative h-[40rem] max-w-full bg-[#65cec8]">
             <div v-if="introBanner" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
                 <div class="relative w-full max-w-6xl">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0" class="relative overflow-hidden rounded-3xl bg-gray-950 shadow-2xl">

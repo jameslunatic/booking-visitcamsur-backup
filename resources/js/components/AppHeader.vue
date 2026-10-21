@@ -4,7 +4,7 @@ import LanguageSelector from '@/components/LanguageSelector.vue';
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const page = usePage();
 
@@ -19,6 +19,7 @@ const cartItems = getCartItems;
 const cartTotal = getCartTotal;
 const showCartPreview = ref(false);
 const scrolled = ref(false);
+const pastHero = ref(page.component !== 'Home');
 // Mobile / tablet (below lg) is always on the glass bar
 const isDesktop = ref(typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1024px)').matches);
 const isScrolled = computed(() => scrolled.value || page.component === 'FAQS' || !isDesktop.value);
@@ -191,6 +192,9 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 function handleScroll() {
     // Compact glass mode starts on any scroll and only resets at the very top
     scrolled.value = window.scrollY > 0;
+    // Home hero already shows the big logo; hide the header one until the hero is scrolled past
+    const hero = document.querySelector('[data-hero]');
+    pastHero.value = !hero || hero.getBoundingClientRect().bottom <= (headerBar.value?.offsetHeight ?? 0);
 }
 
 onMounted(() => {
@@ -207,6 +211,12 @@ onMounted(() => {
         headerResizeObserver.observe(headerBar.value);
     }
 });
+
+// Re-check after Inertia page changes, in case the header persists across pages
+watch(
+    () => page.component,
+    () => nextTick(handleScroll),
+);
 
 onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll);
@@ -235,7 +245,7 @@ onUnmounted(() => {
             </button>
             <!-- Logo + Search -->
             <div class="flex items-center gap-4">
-                <a href="https://visitcamsur.com" class="flex-shrink-0 hidden md:block">
+                <a href="https://visitcamsur.com" class="header-logo-link flex-shrink-0" :class="{ 'is-hidden': !pastHero }" :aria-hidden="!pastHero" :tabindex="pastHero ? 0 : -1">
                     <img
                         src="/images/logo_white.png"
                         alt="Visit CamSur Logo"
@@ -311,9 +321,9 @@ onUnmounted(() => {
 
             <!-- Navigation + Cart (pushed to right) -->
             <!-- Mobile / tablet tools: language + search appear with the menu; search expands to fill the bar -->
-            <div class="mobile-tools relative mr-3 h-10 flex-1 lg:hidden" :class="{ 'is-menu': isMobileMenuOpen, 'is-search': searchOpen }">
+            <div class="mobile-tools relative z-20 mr-3 h-10 flex-1 lg:hidden" :class="{ 'is-menu': isMobileMenuOpen, 'is-search': searchOpen }">
                 <div class="mobile-tools-icons absolute inset-y-0 right-0 flex items-center gap-2">
-                    <LanguageSelector />
+                    <LanguageSelector short />
                     <button
                         @click="openSearch"
                         :aria-label="$t('home.searchDestinations')"
@@ -343,6 +353,11 @@ onUnmounted(() => {
                         <button @click="handleSearch" :tabindex="searchOpen ? 0 : -1" :aria-label="$t('home.searchDestinations')" class="flex shrink-0 items-center justify-center px-3 py-1.5">
                             <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                            </svg>
+                        </button>
+                        <button @click="closeSearch" :tabindex="searchOpen ? 0 : -1" aria-label="Close search" class="flex shrink-0 items-center justify-center py-1.5 pr-3 pl-1">
+                            <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                             </svg>
                         </button>
                     </div>
@@ -433,7 +448,7 @@ onUnmounted(() => {
 
                 <!-- Language (desktop) -->
                 <div class="nav-fade hidden lg:block" :class="{ 'is-hidden': searchOpen }">
-                    <LanguageSelector :light="!isScrolled" />
+                    <LanguageSelector short :light="!isScrolled" />
                 </div>
 
                 <!-- Search (desktop): field expands leftward over the faded links, no layout shift -->
@@ -833,6 +848,15 @@ onUnmounted(() => {
 }
 .header-logo.is-dark {
     filter: brightness(0);
+}
+.header-logo-link {
+    transition: opacity 0.3s var(--header-ease), visibility 0s linear 0s;
+}
+.header-logo-link.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s var(--header-ease), visibility 0s linear 0.3s;
 }
 
 /* Search open/close: links fade out, field grows leftward from the magnifier */

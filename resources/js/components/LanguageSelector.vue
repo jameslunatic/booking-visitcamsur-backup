@@ -8,8 +8,10 @@ const props = withDefaults(
         light?: boolean;
         /** Full-width layout for the mobile menu. */
         block?: boolean;
+        /** Show the two-letter code (e.g. EN) instead of the full name. */
+        short?: boolean;
     }>(),
-    { light: false, block: false },
+    { light: false, block: false, short: false },
 );
 
 const { t, locale } = useI18n();
@@ -108,7 +110,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
                     <circle cx="12" cy="12" r="9" />
                     <path stroke-linecap="round" d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
                 </svg>
-                <span :lang="locale">{{ currentLabel }}</span>
+                <span :lang="locale">{{ props.short ? locale.toUpperCase() : currentLabel }}</span>
             </span>
             <svg class="h-3.5 w-3.5 transition-transform" :class="isOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
