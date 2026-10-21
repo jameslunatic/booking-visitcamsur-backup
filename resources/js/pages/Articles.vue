@@ -9,12 +9,12 @@
         <meta property="og:url" content="https://qa.book.visitcamsur.com/articles" />
         <meta property="og:title" :content="$t('meta.articles.ogTitle')" />
         <meta property="og:description" :content="$t('meta.articles.description')" />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg1.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="$t('meta.articles.ogTitle')" />
         <meta name="twitter:description" :content="$t('meta.articles.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg1.png" />
     </Head>
 
     <div

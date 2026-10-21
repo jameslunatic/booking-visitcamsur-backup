@@ -2,6 +2,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import { emphasizeFaqText, faqTopics } from '@/data/faqs';
+import { t } from '@/utils/i18n';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
@@ -11,11 +12,12 @@ const isLoadingUser = ref(true);
 const query = ref('');
 const activeTopic = ref('');
 const openId = ref('');
+const topics = computed(() => faqTopics.map((topic) => ({ ...topic, title: t(`faqs.topics.${topic.id}`) })));
 
 const visibleTopics = computed(() => {
     const term = query.value.trim().toLowerCase();
 
-    return faqTopics
+    return topics.value
         .filter((topic) => !activeTopic.value || topic.id === activeTopic.value)
         .map((topic) => ({
             ...topic,
@@ -59,8 +61,18 @@ onMounted(async () => {
 </script>
 
 <template>
-    <Head :title="`${$t('faqs.title')} — VisitCamSur`">
-        <meta name="description" :content="$t('faqs.subtitle')" />
+    <Head :title="$t('meta.faqs.title')">
+        <meta name="description" :content="$t('meta.faqs.description')" />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/faqs" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/faqs" />
+        <meta property="og:title" :content="$t('meta.faqs.title')" />
+        <meta property="og:description" :content="$t('meta.faqs.description')" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bgx.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="$t('meta.faqs.title')" />
+        <meta name="twitter:description" :content="$t('meta.faqs.description')" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bgx.jpg" />
     </Head>
 
     <div class="flex min-h-screen flex-col bg-[#e7f3fb]">
@@ -79,7 +91,13 @@ onMounted(async () => {
                         :placeholder="$t('faqs.search')"
                         class="w-full rounded-full border border-sky-100 bg-white py-3 pr-4 pl-11 text-sm text-slate-800 shadow-sm outline-none focus:border-[#035095]"
                     />
-                    <svg class="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg
+                        class="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
                         <circle cx="11" cy="11" r="7" />
                         <path stroke-linecap="round" d="M20 20l-3-3" />
                     </svg>
@@ -95,7 +113,7 @@ onMounted(async () => {
             <p class="mt-8 text-sm font-semibold text-[#035095]">{{ $t('faqs.browse') }}</p>
             <div class="mt-3 flex flex-wrap gap-2">
                 <button
-                    v-for="topic in faqTopics"
+                    v-for="topic in topics"
                     :key="topic.id"
                     type="button"
                     class="rounded-full border px-4 py-2 text-sm font-medium transition"
@@ -115,7 +133,7 @@ onMounted(async () => {
                 <div class="mt-3 space-y-3">
                     <article v-for="item in topic.items" :key="item.id" class="overflow-hidden rounded-2xl bg-white shadow-sm">
                         <button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" @click="toggle(item.id)">
-                            <span class="text-base font-bold leading-6 text-slate-950 md:text-lg">
+                            <span class="text-base leading-6 font-bold text-slate-950 md:text-lg">
                                 <template v-for="(part, index) in emphasizeFaqText(item.question)" :key="index">
                                     <strong v-if="part.emphasis" class="font-extrabold text-[#035095]">{{ part.text }}</strong>
                                     <template v-else>{{ part.text }}</template>

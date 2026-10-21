@@ -4,6 +4,7 @@ import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
 import { fetchEventById } from '@/utils/eventsApi';
 import { locale, t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
@@ -25,6 +26,23 @@ const images = computed(() => {
     if (event.value?.first_image_url) return [event.value.first_image_url];
     return [];
 });
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+const seoTitle = computed(() => limitSeoTitle(event.value?.title ? `${event.value.title} | VisitCamSur` : t('meta.eventDetails.title')));
+const seoDescription = computed(() => {
+    const summary = event.value?.short_description || event.value?.description;
+    if (!summary) return t('meta.eventDetails.description');
+    const text = String(summary)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+});
+const seoImage = computed(() => {
+    const image = images.value[0];
+    if (!image) return `${SITE_URL}/images/Home%20Assets/offers.png`;
+    return image.startsWith('http') ? image : `https://admin.visitcamsur.com${image.startsWith('/') ? '' : '/'}${image}`;
+});
+const canonicalUrl = computed(() => `${SITE_URL}/events/${props.id}`);
 
 const SECTION_LABELS = ['About the Course', 'Plan Your Visit', 'Race briefing', 'Categories', 'Organizer', 'Date', 'Venue'];
 const SECTION_KEYS: Record<string, string> = {
@@ -134,8 +152,18 @@ watch(() => props.id, fetchEvent);
         ></div>
 
         <Head>
-            <title>{{ event?.title || $t('events.fallbackTitle') }}</title>
-            <meta name="description" :content="event?.short_description || event?.description || ''" />
+            <title>{{ seoTitle }}</title>
+            <meta name="description" :content="seoDescription" />
+            <link rel="canonical" :href="canonicalUrl" />
+            <meta property="og:type" content="event" />
+            <meta property="og:url" :content="canonicalUrl" />
+            <meta property="og:title" :content="seoTitle" />
+            <meta property="og:description" :content="seoDescription" />
+            <meta property="og:image" :content="seoImage" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="seoTitle" />
+            <meta name="twitter:description" :content="seoDescription" />
+            <meta name="twitter:image" :content="seoImage" />
         </Head>
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />

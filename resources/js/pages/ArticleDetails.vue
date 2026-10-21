@@ -9,6 +9,7 @@
         <meta property="og:title" :content="seoTitle" />
         <meta property="og:description" :content="seoDescription" />
         <meta property="og:image" :content="seoImage" />
+        <meta property="og:image:alt" :content="pkg?.title || $t('articles.title')" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="seoTitle" />
@@ -126,11 +127,12 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import Comments from '@/components/Comments.vue';
+import { t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
 import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
@@ -173,27 +175,27 @@ const SITE_URL = 'https://qa.book.visitcamsur.com';
 
 const seoTitle = computed(() => {
     const title = pkg.value?.title || pkg.value?.name;
-    return title ? `${title} | VisitCamSur Articles` : 'Article — VisitCamSur';
+    return limitSeoTitle(title ? `${title} | VisitCamSur` : t('meta.articles.title'));
 });
 
 const seoDescription = computed(() => {
     const summary = pkg.value?.summary || pkg.value?.description || pkg.value?.excerpt;
     if (summary) {
-        const text = String(summary).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const text = String(summary)
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
         return text.length > 160 ? text.substring(0, 157) + '...' : text;
     }
-    return 'Read this article on VisitCamSur — Home of Survivor, Home of Adventure.';
+    return t('meta.articles.description');
 });
 
 const seoImage = computed(() => {
-    const first = pkg.value?.featured_image?.full_url
-        || pkg.value?.featured_image?.url
-        || pkg.value?.image
-        || pkg.value?.images?.[0]?.url;
+    const first = pkg.value?.featured_image?.full_url || pkg.value?.featured_image?.url || pkg.value?.image || pkg.value?.images?.[0]?.url;
     if (first) {
         return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
     }
-    return `${SITE_URL}/images/logo_blue.png`;
+    return `${SITE_URL}/images/Home%20Assets/bg1.png`;
 });
 
 const canonicalUrl = computed(() => `${SITE_URL}/articles/${props.id}`);

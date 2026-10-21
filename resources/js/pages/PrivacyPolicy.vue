@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
-import { onMounted, ref } from 'vue';
+import AppHeader from '@/components/AppHeader.vue';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
-import { Head, useForm } from '@inertiajs/vue3';
+import { onMounted, ref } from 'vue';
 onMounted(() => {
     fetchUser();
 });
@@ -22,7 +22,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -30,7 +30,6 @@ const fetchUser = async () => {
         isLoadingUser.value = false;
     }
 };
-
 </script>
 
 <template>
@@ -44,46 +43,59 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head title="Privacy Policy - Visit CamSur" />
-        <AppHeader :user="user" :isLoading="isLoadingUser"/>
+        <Head>
+            <title>{{ $t('meta.privacy.title') }}</title>
+            <meta name="description" :content="$t('meta.privacy.description')" />
+            <link rel="canonical" href="https://qa.book.visitcamsur.com/privacy-policy" />
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://qa.book.visitcamsur.com/privacy-policy" />
+            <meta property="og:title" :content="$t('meta.privacy.title')" />
+            <meta property="og:description" :content="$t('meta.privacy.description')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Blue.png" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="$t('meta.privacy.title')" />
+            <meta name="twitter:description" :content="$t('meta.privacy.description')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Blue.png" />
+        </Head>
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
 
-        <div class="flex min-h-screen flex-col bg-white relative z-10">
-            <div class="max-w-3xl mx-auto py-12 px-6">
-                <h1 class="text-3xl font-bold text-gray-900 mb-6">Privacy Policy</h1>
-                <p class="text-gray-700 mb-6">
-                    Your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your personal information when you use our website.
+        <div class="relative z-10 flex min-h-screen flex-col bg-white">
+            <div class="mx-auto max-w-3xl px-6 py-12">
+                <h1 class="mb-6 text-3xl font-bold text-gray-900">{{ $t('privacyPage.title') }}</h1>
+                <p class="mb-6 text-gray-700">
+                    {{ $t('privacyPage.intro') }}
                 </p>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Information We Collect</h2>
-                    <ul class="list-disc ml-6 text-gray-700">
-                        <li>Personal information you provide when registering or booking a visit (such as name, email, contact number).</li>
-                        <li>Usage data, including pages visited and actions taken on our site.</li>
-                        <li>Technical data such as IP address, browser type, and device information.</li>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('privacyPage.collectionTitle') }}</h2>
+                    <ul class="ml-6 list-disc text-gray-700">
+                        <li>{{ $t('privacyPage.personalInfo') }}</li>
+                        <li>{{ $t('privacyPage.usageData') }}</li>
+                        <li>{{ $t('privacyPage.technicalData') }}</li>
                     </ul>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">How We Use Your Information</h2>
-                    <ul class="list-disc ml-6 text-gray-700">
-                        <li>To process bookings and provide requested services.</li>
-                        <li>To improve our website and user experience.</li>
-                        <li>To communicate updates, offers, or important notices.</li>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('privacyPage.useTitle') }}</h2>
+                    <ul class="ml-6 list-disc text-gray-700">
+                        <li>{{ $t('privacyPage.useBookings') }}</li>
+                        <li>{{ $t('privacyPage.useImprove') }}</li>
+                        <li>{{ $t('privacyPage.useCommunicate') }}</li>
                     </ul>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Data Protection</h2>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('privacyPage.protectionTitle') }}</h2>
                     <p class="text-gray-700">
-                        We implement security measures to safeguard your information. Your data is not shared with third parties except as required by law or to fulfill your requests.
+                        {{ $t('privacyPage.protectionText') }}
                     </p>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Your Rights</h2>
-                    <ul class="list-disc ml-6 text-gray-700">
-                        <li>You may request access, correction, or deletion of your personal data.</li>
-                        <li>Contact us at <a href="mailto:info@visitcamsur.com" class="text-gray-900 underline">info@visitcamsur.com</a> for any privacy concerns.</li>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('privacyPage.rightsTitle') }}</h2>
+                    <ul class="ml-6 list-disc text-gray-700">
+                        <li>{{ $t('privacyPage.rightsAccess') }}</li>
+                        <li>{{ $t('privacyPage.rightsContact') }}</li>
                     </ul>
                 </section>
-                <p class="text-gray-500 text-sm mt-8">
-                    This policy may be updated from time to time. Please check this page for the latest information.
+                <p class="mt-8 text-sm text-gray-500">
+                    {{ $t('privacyPage.updated') }}
                 </p>
             </div>
         </div>

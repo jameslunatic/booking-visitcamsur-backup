@@ -12,6 +12,20 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
+            <Head>
+                <title>{{ seoTitle }}</title>
+                <meta name="description" :content="seoDescription" />
+                <link rel="canonical" :href="canonicalUrl" />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" :content="canonicalUrl" />
+                <meta property="og:title" :content="seoTitle" />
+                <meta property="og:description" :content="seoDescription" />
+                <meta property="og:image" :content="seoImage" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="seoTitle" />
+                <meta name="twitter:description" :content="seoDescription" />
+                <meta name="twitter:image" :content="seoImage" />
+            </Head>
             <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
@@ -244,11 +258,13 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import Comments from '@/components/Comments.vue';
+import { t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
@@ -282,6 +298,27 @@ const fetchUser = async () => {
 
 const props = defineProps<{ id: string; fallback?: any }>();
 const pkg = ref<any | null>(props.fallback || null);
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+const seoTitle = computed(() => {
+    const name = pkg.value?.title || pkg.value?.name;
+    return limitSeoTitle(name ? `${name} | VisitCamSur` : t('meta.destinationDetails.title'));
+});
+const seoDescription = computed(() => {
+    const summary = pkg.value?.summary || pkg.value?.description;
+    if (!summary) return t('meta.destinationDetails.description');
+    const text = String(summary)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+});
+const seoImage = computed(() => {
+    const image =
+        pkg.value?.featured_image?.full_url || pkg.value?.featured_image?.url || pkg.value?.images?.[0]?.full_url || pkg.value?.images?.[0]?.url;
+    if (!image) return `${SITE_URL}/images/Home%20Assets/Home%20version%20999.jpg`;
+    return image.startsWith('http') ? image : `https://admin.visitcamsur.com${image.startsWith('/') ? '' : '/'}${image}`;
+});
+const canonicalUrl = computed(() => `${SITE_URL}/destinations/${props.id}`);
 const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);
