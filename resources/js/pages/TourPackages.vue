@@ -4,10 +4,12 @@ import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
 
 defineOptions({
     name: 'TourPackages',
@@ -233,6 +235,13 @@ const sortedPackages = computed(() => {
             return list; // recommended/default order from API
     }
 });
+
+const tourListJsonLd = computed(() =>
+    itemList(
+        namedUrl('tour-package'),
+        listEntries(sortedPackages.value, (item) => namedUrl('packages.show', { id: item.id })),
+    ),
+);
 
 async function fetchPackages(page = 1, useCache = true) {
     loadingPackages.value = true;
@@ -584,23 +593,13 @@ onMounted(() => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head>
-            <title>{{ $t('meta.tourPackages.title') }}</title>
-            <meta name="description" :content="$t('meta.tourPackages.description')" />
-            <meta name="keywords" content="CamSur tour packages, CamSur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours, island hopping packages, adventure tours Philippines" />
-            <link rel="canonical" href="https://qa.book.visitcamsur.com/tour-package" />
-
-            <meta property="og:type" content="website" />
-            <meta property="og:url" content="https://qa.book.visitcamsur.com/tour-package" />
-            <meta property="og:title" :content="$t('meta.tourPackages.ogTitle')" />
-            <meta property="og:description" :content="$t('meta.tourPackages.description')" />
-            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" :content="$t('meta.tourPackages.ogTitle')" />
-            <meta name="twitter:description" :content="$t('meta.tourPackages.description')" />
-            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-        </Head>
+        <SeoHead
+            :title="$t('meta.tourPackages.title')"
+            :description="$t('meta.tourPackages.description')"
+            :canonical="namedUrl('tour-package')"
+            :image="absoluteAsset('/images/logo_blue.png')"
+            :json-ld="tourListJsonLd"
+        />
         <ToastContainer />
 
         <!-- Tour Packages -->

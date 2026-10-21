@@ -863,53 +863,53 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur — Terre de Survivor, terre d'aventure | Circuits, hôtels et expériences à CamSur",
+            "title": "VisitCamSur | Tours, hôtels et forfaits",
             "ogTitle": "VisitCamSur — Terre de Survivor, terre d'aventure",
             "description": "VisitCamSur est la plateforme officielle de tourisme et de réservation de CamSur. Réservez circuits, hébergements et expériences à CWC, Pili Grove, Pickleball, Villa Del Rey et Gota Village Resort."
         },
         "tourPackages": {
-            "title": "Circuits à CamSur — Aventures sélectionnées à CamSur | VisitCamSur",
+            "title": "Forfaits CamSur | VisitCamSur",
             "ogTitle": "Circuits à CamSur — Aventures sélectionnées à CamSur",
             "description": "Parcourez et réservez des circuits sélectionnés à CamSur — island hopping à Caramoan, randonnées au mont Isarog, trekking vers les cascades, wakeboard et plus encore."
         },
         "accommodations": {
-            "title": "Forfaits hébergement à CamSur — Hôtels, villas et resorts | VisitCamSur",
+            "title": "Hébergements CamSur | VisitCamSur",
             "ogTitle": "Forfaits hébergement à CamSur — Hôtels, villas et resorts",
             "description": "Trouvez et réservez les meilleurs forfaits hébergement à CamSur — villas, cabanes, resorts et hôtels."
         },
         "winter": {
-            "title": "Forfaits d'hiver à CamSur — Offres de saison à CamSur | VisitCamSur",
+            "title": "Forfaits d'hiver | VisitCamSur",
             "ogTitle": "Forfaits d'hiver à CamSur — Offres de saison",
             "description": "Forfaits d'hiver à durée limitée à CamSur — escapades de saison fraîche et séjours pendant les fêtes."
         },
         "upcomingEvents": {
-            "title": "Forfaits événements à venir à CamSur — Festivals et escapades | VisitCamSur",
+            "title": "Événements CamSur | VisitCamSur",
             "ogTitle": "Forfaits événements à venir à CamSur — Festivals et escapades",
             "description": "Réservez des forfaits hébergement liés aux festivals et événements à venir à CamSur."
         },
         "experiences": {
-            "title": "Expériences à CamSur — Aventures, circuits et activités à CamSur | VisitCamSur",
+            "title": "Expériences CamSur | VisitCamSur",
             "ogTitle": "Expériences à CamSur — Aventures, circuits et activités",
             "description": "Découvrez des expériences inoubliables à CamSur — VTT, quad, island hopping, trekking vers les cascades, wakeboard et plus encore."
         },
         "articles": {
-            "title": "Articles sur CamSur — Guides de voyage et récits de CamSur | VisitCamSur",
+            "title": "Articles CamSur | VisitCamSur",
             "ogTitle": "Articles sur CamSur — Guides de voyage et récits",
             "description": "Des articles sélectionnés sur CamSur — guides de voyage, regards locaux, destinations à la une et récits."
         },
         "destinations": {
-            "title": "Destinations de CamSur — Les plus beaux lieux de CamSur | VisitCamSur",
+            "title": "Destinations CamSur | VisitCamSur",
             "ogTitle": "Destinations de CamSur — Les plus beaux lieux de CamSur",
             "description": "Explorez les plus belles destinations de CamSur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
         },
         "packageDetails": {
-            "title": "Circuit — VisitCamSur",
+            "title": "Forfait | VisitCamSur",
             "titleNamed": "{name} — Réservez sur VisitCamSur",
             "titleWithLocation": "{name} à {location} — Réservez sur VisitCamSur",
             "description": "Réservez ce circuit à CamSur sur VisitCamSur — Terre de Survivor, terre d'aventure."
         },
         "accommodationDetails": {
-            "title": "Hébergement — VisitCamSur",
+            "title": "Hébergement | VisitCamSur",
             "titleNamed": "{name} — Réservez votre séjour sur VisitCamSur",
             "titleWithLocation": "{name} à {location} — Réservez votre séjour sur VisitCamSur",
             "description": "Réservez cet hébergement à CamSur sur VisitCamSur — votre escapade à CamSur vous attend."
@@ -919,6 +919,54 @@
         },
         "cartBooking": {
             "title": "Finaliser votre réservation - Visit CamSur"
+        },
+        "faqs": {
+            "title": "FAQ CamSur | VisitCamSur",
+            "description": "Réponses sur les circuits, le wakeboard, le golf, les séjours et les îles à CamSur."
+        },
+        "help": {
+            "title": "Centre d'aide | VisitCamSur",
+            "description": "Réponses sur VisitCamSur, le CWC, Pili Grove, Gota, Villa Del Rey et Caramoan."
+        },
+        "contact": {
+            "title": "Contact | VisitCamSur",
+            "description": "Contactez VisitCamSur au sujet des circuits, séjours et réservations."
+        },
+        "privacy": {
+            "title": "Confidentialité | VisitCamSur",
+            "description": "Comment VisitCamSur collecte, utilise et protège vos informations."
+        },
+        "terms": {
+            "title": "Conditions d'utilisation | VisitCamSur",
+            "description": "Les conditions d'utilisation du site et de la réservation VisitCamSur."
+        },
+        "airplane": {
+            "title": "Avion vers CamSur | VisitCamSur",
+            "description": "Comment rejoindre Camarines Sur en avion, puis continuer sur place."
+        },
+        "bus": {
+            "title": "Bus vers CamSur | VisitCamSur",
+            "description": "Comment rejoindre Camarines Sur en bus depuis Manille et les villes voisines."
+        },
+        "drive": {
+            "title": "Route vers CamSur | VisitCamSur",
+            "description": "Itinéraire vers Camarines Sur par la Pan-Philippine Highway."
+        },
+        "eventDetails": {
+            "title": "Événement CamSur | VisitCamSur",
+            "description": "Date, lieu et participation pour cet événement à CamSur."
+        },
+        "experienceDetails": {
+            "title": "Expérience CamSur | VisitCamSur",
+            "description": "Détails de cette expérience à CamSur et comment réserver."
+        },
+        "destinationDetails": {
+            "title": "Destination CamSur | VisitCamSur",
+            "description": "Détails de cette destination à CamSur."
+        },
+        "articleDetails": {
+            "title": "Article CamSur | VisitCamSur",
+            "description": "Un récit ou un guide de voyage VisitCamSur."
         }
     },
     "promo": {

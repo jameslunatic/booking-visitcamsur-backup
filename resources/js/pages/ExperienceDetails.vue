@@ -1,4 +1,11 @@
 <template>
+    <SeoHead
+        :title="pkg?.title || pkg?.name || $t('meta.experienceDetails.title')"
+        :description="plainText(pkg?.summary || pkg?.description) || $t('meta.experienceDetails.description')"
+        :canonical="experienceUrl"
+        :image="mediaFrom(pkg) || absoluteAsset('/images/logo_blue.png')"
+        :json-ld="experienceJsonLd"
+    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -99,6 +106,8 @@
 
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, mediaFrom, namedUrl, plainText, touristAttraction } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
@@ -138,6 +147,22 @@ const fetchUser = async () => {
 const props = defineProps<{ id: [String, Number]; fallback?: any; articleID: [String, Number] }>();
 
 const pkg = ref<any | null>(props.fallback || null);
+
+const experienceUrl = computed(() => {
+    const articleID = props.articleID || pkg.value?.articles?.[0]?.id;
+    if (!props.id || !articleID) return '';
+    return namedUrl('experiences.show', { id: String(props.id), articleID: String(articleID) });
+});
+
+const experienceJsonLd = computed(() =>
+    touristAttraction({
+        name: pkg.value?.title || pkg.value?.name,
+        description: pkg.value?.summary || pkg.value?.description,
+        image: mediaFrom(pkg.value),
+        url: experienceUrl.value,
+        location: pkg.value?.location,
+    }),
+);
 const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);

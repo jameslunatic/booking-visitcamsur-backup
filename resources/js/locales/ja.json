@@ -863,53 +863,53 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur — サバイバーの故郷、冒険の故郷 | カマリネス・スル州のツアー、ホテル、体験",
+            "title": "VisitCamSur | ツアー・ホテル・予約",
             "ogTitle": "VisitCamSur — サバイバーの故郷、冒険の故郷",
             "description": "VisitCamSurはカマリネス・スル州の公式観光・予約プラットフォームです。CWC、ピリグローブ、ピックルボール、ヴィラ・デル・レイ、ゴタ・ビレッジ・リゾートのツアー、宿泊、体験を予約できます。"
         },
         "tourPackages": {
-            "title": "カムスールのツアーパッケージ — カマリネス・スル州の厳選アドベンチャー | VisitCamSur",
+            "title": "ツアーパッケージ | VisitCamSur",
             "ogTitle": "カムスールのツアーパッケージ — カマリネス・スル州の厳選アドベンチャー",
             "description": "カラモアンのアイランドホッピング、イサログ山のハイキング、滝のトレッキング、ウェイクボードなど、カマリネス・スル州の厳選ツアーを探して予約しましょう。"
         },
         "accommodations": {
-            "title": "カムスールの宿泊パッケージ — ホテル、ヴィラ、リゾートを予約 | VisitCamSur",
+            "title": "宿泊パッケージ | VisitCamSur",
             "ogTitle": "カムスールの宿泊パッケージ — ホテル、ヴィラ、リゾートを予約",
             "description": "カマリネス・スル州の最高の宿泊パッケージを探して予約しましょう — ヴィラ、キャビン、リゾート、ホテル。"
         },
         "winter": {
-            "title": "カムスールのウィンターパッケージ — カマリネス・スル州の季節限定プラン | VisitCamSur",
+            "title": "ウィンターパッケージ | VisitCamSur",
             "ogTitle": "カムスールのウィンターパッケージ — 季節限定プラン",
             "description": "カマリネス・スル州の期間限定ウィンターパッケージ — 涼しい季節の休暇とホリデー旅行。"
         },
         "upcomingEvents": {
-            "title": "カムスールの今後のイベントパッケージ — フェスティバル＆イベント旅行 | VisitCamSur",
+            "title": "イベント | VisitCamSur",
             "ogTitle": "カムスールの今後のイベントパッケージ — フェスティバル＆イベント旅行",
             "description": "カマリネス・スル州の今後のフェスティバルやイベントに合わせた宿泊パッケージを予約しましょう。"
         },
         "experiences": {
-            "title": "カムスールの体験 — カマリネス・スル州のアドベンチャー、ツアー、アクティビティ | VisitCamSur",
+            "title": "体験 | VisitCamSur",
             "ogTitle": "カムスールの体験 — アドベンチャー、ツアー、アクティビティ",
             "description": "マウンテンバイク、ATV、アイランドホッピング、滝のトレッキング、ウェイクボードなど、カマリネス・スル州の忘れられない体験を見つけましょう。"
         },
         "articles": {
-            "title": "カムスールの記事 — カマリネス・スル州の旅行ガイドとストーリー | VisitCamSur",
+            "title": "記事 | VisitCamSur",
             "ogTitle": "カムスールの記事 — 旅行ガイドとストーリー",
             "description": "カマリネス・スル州に関する厳選記事 — 旅行ガイド、地元情報、観光地紹介、ストーリー。"
         },
         "destinations": {
-            "title": "カムスールの観光地 — カマリネス・スル州のおすすめスポット | VisitCamSur",
+            "title": "目的地 | VisitCamSur",
             "ogTitle": "カムスールの観光地 — カマリネス・スル州のおすすめスポット",
             "description": "カマリネス・スル州の人気観光地を探検しましょう — カラモアン、ティガオン、リブマナン、パサカオ、シルマ、ラゴノイ。"
         },
         "packageDetails": {
-            "title": "ツアーパッケージ — VisitCamSur",
+            "title": "ツアー | VisitCamSur",
             "titleNamed": "{name} — VisitCamSurで予約",
             "titleWithLocation": "{location}の{name} — VisitCamSurで予約",
             "description": "このカマリネス・スル州のツアーパッケージをVisitCamSurで予約しましょう — サバイバーの故郷、冒険の故郷。"
         },
         "accommodationDetails": {
-            "title": "宿泊施設 — VisitCamSur",
+            "title": "宿泊 | VisitCamSur",
             "titleNamed": "{name} — VisitCamSurで宿泊予約",
             "titleWithLocation": "{location}の{name} — VisitCamSurで宿泊予約",
             "description": "このカマリネス・スル州の宿泊施設をVisitCamSurで予約しましょう — カムスールの休暇が待っています。"
@@ -919,6 +919,54 @@
         },
         "cartBooking": {
             "title": "予約を完了する - Visit CamSur"
+        },
+        "faqs": {
+            "title": "よくある質問 | VisitCamSur",
+            "description": "カムスールのツアー、ウェイクボード、ゴルフ、宿泊、島旅についての回答です。"
+        },
+        "help": {
+            "title": "ヘルプ | VisitCamSur",
+            "description": "VisitCamSur、CWC、Pili Grove、Gota、Villa Del Rey、Caramoanについての回答です。"
+        },
+        "contact": {
+            "title": "お問い合わせ | VisitCamSur",
+            "description": "ツアー、宿泊、予約についてVisitCamSurへお問い合わせください。"
+        },
+        "privacy": {
+            "title": "プライバシー | VisitCamSur",
+            "description": "VisitCamSurが個人情報を収集、利用、保護する方法です。"
+        },
+        "terms": {
+            "title": "利用規約 | VisitCamSur",
+            "description": "VisitCamSurのウェブサイトと予約に適用される条件です。"
+        },
+        "airplane": {
+            "title": "飛行機でカムスール | VisitCamSur",
+            "description": "飛行機でカマリネス・スル州へ向かう方法と現地への移動です。"
+        },
+        "bus": {
+            "title": "バスでカムスール | VisitCamSur",
+            "description": "マニラや近郊の都市からバスでカマリネス・スル州へ向かう方法です。"
+        },
+        "drive": {
+            "title": "車でカムスール | VisitCamSur",
+            "description": "パンフィリピンハイウェイを使ったカマリネス・スル州への道順です。"
+        },
+        "eventDetails": {
+            "title": "イベント詳細 | VisitCamSur",
+            "description": "このカムスールのイベントの日時、会場、参加方法です。"
+        },
+        "experienceDetails": {
+            "title": "体験詳細 | VisitCamSur",
+            "description": "このカムスールの体験内容と予約方法です。"
+        },
+        "destinationDetails": {
+            "title": "目的地詳細 | VisitCamSur",
+            "description": "このカムスールの目的地でできることです。"
+        },
+        "articleDetails": {
+            "title": "記事詳細 | VisitCamSur",
+            "description": "VisitCamSurの旅行記またはガイドです。"
         }
     },
     "promo": {

@@ -3,7 +3,9 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import FaqAnswer from '@/components/FaqAnswer.vue';
 import { emphasizeFaqText, faqAnswerText, faqTopics } from '@/data/faqs';
-import { Head, Link } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, faqPage, namedUrl } from '@/utils/seo';
+import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 
@@ -61,6 +63,17 @@ const visibleTopics = computed(() => {
         }))
         .filter((topic) => topic.items.length);
 });
+
+const faqJsonLd = computed(() =>
+    faqPage(
+        visibleTopics.value.flatMap((topic) =>
+            topic.items.map((item) => ({
+                question: item.question,
+                answer: faqAnswerText(item.answer),
+            })),
+        ),
+    ),
+);
 
 const villaPackages = computed(() => {
     const term = query.value.trim().toLowerCase();
@@ -223,9 +236,13 @@ onMounted(async () => {
 </script>
 
 <template>
-    <Head :title="`${$t('faqs.title')} — VisitCamSur`">
-        <meta name="description" :content="$t('faqs.subtitle')" />
-    </Head>
+    <SeoHead
+        :title="$t('meta.faqs.title')"
+        :description="$t('meta.faqs.description')"
+        :canonical="namedUrl('faqs')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="faqJsonLd"
+    />
 
     <div class="flex min-h-screen flex-col bg-[#e7f3fb]">
         <AppHeader :user="user" :isLoading="isLoadingUser" />
@@ -278,23 +295,30 @@ onMounted(async () => {
                 <h2 class="text-xl font-bold text-[#035095]">{{ topic.title }}</h2>
                 <div class="mt-3 space-y-3">
                     <article v-for="item in topic.items" :key="item.id" class="overflow-visible rounded-2xl bg-white shadow-sm">
-                        <button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" @click="toggle(item.id)">
+                        <button
+                            type="button"
+                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                            :aria-expanded="openId === item.id"
+                            @click="toggle(item.id)"
+                        >
                             <span class="text-lg font-bold leading-7 text-slate-950 md:text-xl">
                                 <template v-for="(part, index) in emphasizeFaqText(item.question)" :key="index">
                                     <strong v-if="part.emphasis" class="font-extrabold text-[#035095]">{{ part.text }}</strong>
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <svg
-                                class="h-4 w-4 shrink-0 text-slate-500 transition-transform"
-                                :class="openId === item.id ? 'rotate-180' : ''"
-                                viewBox="0 0 22 32"
-                                fill="none"
-                            >
-                                <path d="M6 3.5L19 16.5L7 28.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-                            </svg>
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
+                                <svg
+                                    class="h-6 w-6 transition-transform duration-200"
+                                    :class="openId === item.id ? 'rotate-180' : ''"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                >
+                                    <path d="M6 9.5 12 15.5 18 9.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
                         </button>
-                        <div v-if="openId === item.id" class="px-5 pb-5">
+                        <div v-show="openId === item.id" class="px-5 pb-5">
                             <FaqAnswer :blocks="item.answer" />
                             <div v-if="item.id === 'villa-packages' || item.id === 'gota-packages'" class="mt-6 space-y-6 border-t border-sky-100 pt-6">
                                 <p v-if="staysLoading" class="text-lg text-slate-700">Loading packages…</p>

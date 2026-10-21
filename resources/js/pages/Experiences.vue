@@ -1,21 +1,11 @@
 <template>
-    <Head>
-        <title>{{ $t('meta.experiences.title') }}</title>
-        <meta name="description" :content="$t('meta.experiences.description')" />
-        <meta name="keywords" content="CamSur experiences, CamSur activities, island hopping Caramoan, mountain biking CamSur, ATV adventures, waterfall trekking, wakeboarding Philippines" />
-        <link rel="canonical" href="https://qa.book.visitcamsur.com/experiences" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://qa.book.visitcamsur.com/experiences" />
-        <meta property="og:title" :content="$t('meta.experiences.ogTitle')" />
-        <meta property="og:description" :content="$t('meta.experiences.description')" />
-        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" :content="$t('meta.experiences.ogTitle')" />
-        <meta name="twitter:description" :content="$t('meta.experiences.description')" />
-        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/logo_blue.png" />
-    </Head>
+    <SeoHead
+        :title="$t('meta.experiences.title')"
+        :description="$t('meta.experiences.description')"
+        :canonical="namedUrl('experiences')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="experienceListJsonLd"
+    />
 
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
@@ -155,11 +145,23 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
+import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const experiences = ref<any[]>([]);
+
+const experienceListJsonLd = computed(() =>
+    itemList(
+        namedUrl('experiences'),
+        listEntries(experiences.value, (item) => {
+            const articleID = item.articles?.[0]?.id;
+            return articleID ? namedUrl('experiences.show', { id: item.id, articleID }) : '';
+        }),
+    ),
+);
 const articles = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
