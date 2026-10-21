@@ -2,7 +2,7 @@
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, shallowRef } from 'vue';
 
@@ -352,7 +352,6 @@ onMounted(() => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <Head title="Tour Packages" />
         <ToastContainer />
 
         <!-- Tour Packages -->

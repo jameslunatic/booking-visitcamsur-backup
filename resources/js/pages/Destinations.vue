@@ -1,11 +1,24 @@
 <template>
-    <SeoHead
-        :title="$t('meta.destinations.title')"
-        :description="$t('meta.destinations.description')"
-        :canonical="namedUrl('destinations')"
-        :image="absoluteAsset('/images/logo_blue.png')"
-        :json-ld="destinationListJsonLd"
-    />
+    <Head>
+        <title>{{ $t('meta.destinations.title') }}</title>
+        <meta name="description" :content="$t('meta.destinations.description')" />
+        <meta
+            name="keywords"
+            content="CamSur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit, Bicol destinations"
+        />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/destinations" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/destinations" />
+        <meta property="og:title" :content="$t('meta.destinations.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.destinations.description')" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/Home%20version%20999.jpg" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="$t('meta.destinations.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.destinations.description')" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/Home%20version%20999.jpg" />
+    </Head>
 
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
@@ -107,10 +120,16 @@
                     </div>
                     <!-- Pagination Controls -->
                     <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                        <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingDestinations" @click="fetchDestinations(currentPage - 1)">
+                        <button
+                            class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
+                            :disabled="currentPage === 1 || loadingDestinations"
+                            @click="fetchDestinations(currentPage - 1)"
+                        >
                             {{ $t('pagination.previous') }}
                         </button>
-                        <span class="flex items-center text-sm text-slate-600">{{ $t('pagination.pageOf', { current: currentPage, last: lastPage }) }}</span>
+                        <span class="flex items-center text-sm text-slate-600">{{
+                            $t('pagination.pageOf', { current: currentPage, last: lastPage })
+                        }}</span>
                         <button
                             class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === lastPage || loadingDestinations"
@@ -130,22 +149,13 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 
 const destinations = ref<any[]>([]);
-
-const destinationListJsonLd = computed(() =>
-    itemList(
-        namedUrl('destinations'),
-        listEntries(destinations.value, (item) => namedUrl('destinations.show', { id: item.id })),
-    ),
-);
 const loadingDestinations = ref(true);
 const destinationsError = ref('');
 

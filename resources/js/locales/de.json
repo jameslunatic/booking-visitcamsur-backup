@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "Anreise mit dem Flugzeug",
+        "airplaneMetaDescription": "Fliegen Sie von Manila zum Bicol International Airport und fahren Sie anschließend nach Naga, Pili oder zu Ihrem Resort in CamSur.",
         "busTitle": "Anreise mit dem Überlandbus",
+        "busMetaDescription": "Vergleichen Sie Busverbindungen von Cubao, Pasay und PITX nach Naga City und planen Sie Ihre Reise nach CamSur.",
         "privateVehicleTitle": "Anreise mit dem eigenen Fahrzeug",
+        "privateVehicleMetaDescription": "Planen Sie Ihre Autofahrt von Metro Manila nach CamSur über SLEX, STAR Tollway und den Pan-Philippine Highway.",
         "averageTravelTime": "Durchschnittliche Reisezeit",
         "busTravelTime": "8 bis 10 Stunden",
         "drivingTravelTime": "8 bis 10 Stunden",
@@ -54,6 +57,97 @@
         "phone": "Telefon:",
         "email": "E-Mail:",
         "connect": "Folgen Sie uns in den sozialen Medien"
+    },
+    "helpPage": {
+        "headingLine1": "CamSur erwartet Sie,",
+        "headingLine2": "Abenteuer mit jedem Klick",
+        "intro1": "Bereit für CamSur? Visit CamSur hilft Ihnen, lokale Küche, Geschäfte, Abenteuer und Ausflugsziele zu entdecken.",
+        "intro2": "Finden Sie Ideen für Ihre Reise – von Restaurants und schönen Aussichten bis zu Aktivitäten im Freien.",
+        "intro3": "Wir ergänzen laufend neue Entdeckungstipps für CamSur. Schauen Sie wieder vorbei und planen Sie Ihren nächsten Besuch.",
+        "intro4": "Ihr Abenteuer beginnt hier. Entdecken Sie CamSur mit Visit CamSur.",
+        "faqTitle": "Häufig gestellte Fragen",
+        "privacyLink": "Datenschutzerklärung",
+        "termsLink": "Nutzungsbedingungen",
+        "contactLink": "Kontakt",
+        "landscapeAlt": "Landschaft von Camarines Sur",
+        "logoAlt": "Visit-CamSur-Logo",
+        "faqs": [
+            {
+                "question": "Was ist VisitCamSur?",
+                "answer": "VisitCamSur ist die offizielle Tourismus- und Buchungsplattform für CamSur mit Touren, Unterkünften, Veranstaltungen und Reiseführern."
+            },
+            {
+                "question": "Wofür ist CamSur bekannt?",
+                "answer": "CamSur ist bekannt für die Caramoan-Inseln, Wakeboarden bei CWC, den Mt. Isarog, Strände, Wasserfälle und Bicolano-Küche."
+            },
+            {
+                "question": "Welche Aktivitäten gibt es in CamSur?",
+                "answer": "Möglichkeiten sind Wakeboarden bei CWC, Golf bei Pili Grove, Pickleball, Inselhüpfen in Caramoan, Mountainbiken, ATV, Wasserfallwanderungen und Bergtouren."
+            },
+            {
+                "question": "Welche Reiseziele sind besonders beliebt?",
+                "answer": "Beliebte Ziele sind Caramoan, Tigaon, Libmanan, Pasacao, Siruma und Lagonoy mit Stränden, Seen, Bergen und Wasserfällen."
+            },
+            {
+                "question": "Was ist der CamSur Watersports Complex?",
+                "answer": "CWC ist ein sechs Hektar großer Kabelpark in CamSur für Wakeboarden und Wakeskaten, mit weiteren Aktivitäten und dem Zeach Bar."
+            },
+            {
+                "question": "Wo liegt der Pili Grove Golf Club?",
+                "answer": "Pili Grove ist ein Neun-Loch-Golfplatz in CamSur mit Blick auf den Mt. Isarog und Ausrüstungsverleih."
+            },
+            {
+                "question": "Wo liegt das Gota Village Resort?",
+                "answer": "Das Gota Village Resort ist ein Strandresort in Caramoan, CamSur, mit Cabanas und Zugang zu Inselhüpftouren."
+            },
+            {
+                "question": "Welche Unterkünfte bietet Villa Del Rey?",
+                "answer": "Villa Del Rey bietet Villen, Hütten, Dwell-Zimmer und Cabanas, die über VisitCamSur buchbar sind."
+            }
+        ]
+    },
+    "chatPage": {
+        "title": "Chatten Sie mit uns",
+        "description": "Kontaktieren Sie VisitCamSur bei Fragen zu Ihrer CamSur-Reise oder Buchung."
+    },
+    "privacyPage": {
+        "title": "Datenschutzerklärung",
+        "intro": "Diese Datenschutzerklärung erläutert, wie wir Ihre personenbezogenen Daten bei der Nutzung unserer Website erheben, verwenden und schützen.",
+        "collectionTitle": "Erhobene Informationen",
+        "personalInfo": "Personenbezogene Angaben bei Registrierung oder Buchung, etwa Name, E-Mail-Adresse und Telefonnummer.",
+        "usageData": "Nutzungsdaten, darunter besuchte Seiten und Aktionen auf unserer Website.",
+        "technicalData": "Technische Daten wie IP-Adresse, Browsertyp und Geräteinformationen.",
+        "useTitle": "Verwendung Ihrer Informationen",
+        "useBookings": "Zur Bearbeitung von Buchungen und Bereitstellung angeforderter Leistungen.",
+        "useImprove": "Zur Verbesserung unserer Website und des Nutzungserlebnisses.",
+        "useCommunicate": "Für Mitteilungen zu Aktualisierungen, Angeboten und wichtigen Hinweisen.",
+        "protectionTitle": "Datenschutz",
+        "protectionText": "Wir schützen Ihre Daten mit Sicherheitsmaßnahmen und geben sie nur weiter, wenn es gesetzlich vorgeschrieben ist oder zur Erfüllung Ihrer Anfrage dient.",
+        "rightsTitle": "Ihre Rechte",
+        "rightsAccess": "Sie können Auskunft, Berichtigung oder Löschung Ihrer personenbezogenen Daten verlangen.",
+        "rightsContact": "Bei Datenschutzfragen erreichen Sie uns unter info@visitcamsur.com.",
+        "updated": "Diese Erklärung kann geändert werden. Die aktuelle Fassung finden Sie auf dieser Seite."
+    },
+    "termsPage": {
+        "title": "Nutzungsbedingungen",
+        "intro": "Mit dem Zugriff auf Visit CamSur oder dessen Nutzung stimmen Sie diesen Nutzungsbedingungen zu. Bitte lesen Sie sie sorgfältig.",
+        "websiteTitle": "Nutzung der Website",
+        "websiteLaw": "Nutzen Sie diese Website im Einklang mit geltenden Gesetzen und Vorschriften.",
+        "websiteMisuse": "Missbrauchen Sie die Website nicht und beeinträchtigen Sie nicht ihre ordnungsgemäße Funktion.",
+        "websiteAccuracy": "Machen Sie vollständige und aktuelle Angaben.",
+        "bookingTitle": "Buchungen und Registrierung",
+        "bookingAvailability": "Buchungen sind vorbehaltlich Verfügbarkeit und Bestätigung möglich.",
+        "bookingAccount": "Sie sind für die Vertraulichkeit Ihrer Kontoinformationen verantwortlich.",
+        "bookingCancel": "Wir können Buchungen im gesetzlich zulässigen Rahmen ablehnen oder stornieren.",
+        "intellectualTitle": "Geistiges Eigentum",
+        "intellectualText": "Inhalte, Marken und Materialien gehören Visit CamSur oder dessen Lizenzgebern. Eine Vervielfältigung oder Verbreitung ist ohne Genehmigung untersagt.",
+        "liabilityTitle": "Haftungsbeschränkung",
+        "liabilityText": "Visit CamSur haftet nicht für Schäden aus der Website-Nutzung oder dem Vertrauen auf ihre Inhalte. Die Website wird ohne Gewähr bereitgestellt.",
+        "changesTitle": "Änderungen der Bedingungen",
+        "changesText": "Wir können diese Bedingungen aktualisieren. Wenn Sie die Website danach weiter nutzen, akzeptieren Sie die Änderungen.",
+        "contactTitle": "Kontakt",
+        "contactText": "Bei Fragen zu diesen Bedingungen schreiben Sie an info@visitcamsur.com.",
+        "updated": "Bitte prüfen Sie diese Seite regelmäßig auf Änderungen."
     },
     "authPages": {
         "loginTitle": "Anmelden",
@@ -373,6 +467,7 @@
         "loadFailed": "Bewertungen konnten nicht geladen werden.",
         "pageTitle": "CamSur-Bewertungen",
         "pageSubtitle": "Ausgewählte Bewertungen für das perfekte CamSur-Abenteuer",
+        "count": "{count} Bewertungen",
         "imageAlt": "Bewertungsbild"
     },
     "comments": {
@@ -515,7 +610,14 @@
         "search": "Reiseziele, Aktivitäten oder Pakete suchen...",
         "browse": "Nach Thema stöbern",
         "viewAll": "Alle FAQs ansehen",
-        "empty": "Keine passenden Fragen."
+        "empty": "Keine passenden Fragen.",
+        "topics": {
+            "planning": "Reiseplanung",
+            "sports": "Sport & Freizeit",
+            "stays": "Unterkünfte & Pakete",
+            "beaches": "Strände & Inseln",
+            "nature": "Natur & Wandern"
+        }
     },
     "booking": {
         "booking": "Buchung",
@@ -863,110 +965,102 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur | Touren, Hotels und Pakete",
-            "ogTitle": "VisitCamSur — Heimat von Survivor, Heimat des Abenteuers",
+            "title": "VisitCamSur | Entdecke & buche CamSur",
+            "ogTitle": "VisitCamSur | Entdecke & buche CamSur",
             "description": "VisitCamSur ist die offizielle Tourismus- und Buchungsplattform für CamSur. Buchen Sie Tourpakete, Unterkünfte und Erlebnisse bei CWC, Pili Grove, Pickleball, Villa Del Rey und Gota Village Resort."
         },
         "tourPackages": {
-            "title": "CamSur-Tourpakete | VisitCamSur",
-            "ogTitle": "CamSur-Tourpakete — Ausgewählte Abenteuer in CamSur",
+            "title": "CamSur-Touren & Pakete | VisitCamSur",
+            "ogTitle": "CamSur-Touren & Pakete | VisitCamSur",
             "description": "Entdecken und buchen Sie ausgewählte Tourpakete in CamSur — Inselhopping in Caramoan, Wanderungen am Mt. Isarog, Wasserfall-Trekking, Wakeboarden und mehr."
         },
         "accommodations": {
-            "title": "CamSur-Unterkünfte | VisitCamSur",
-            "ogTitle": "CamSur-Unterkunftspakete — Hotels, Villen & Resorts buchen",
+            "title": "Unterkunftspakete in CamSur | VisitCamSur",
+            "ogTitle": "Unterkunftspakete in CamSur | VisitCamSur",
             "description": "Finden und buchen Sie die besten Unterkunftspakete in CamSur — Villen, Hütten, Resorts und Hotels."
         },
         "winter": {
-            "title": "CamSur-Winterpakete | VisitCamSur",
-            "ogTitle": "CamSur-Winterpakete — Saisonale Angebote",
+            "title": "Winterurlaub in CamSur | VisitCamSur",
+            "ogTitle": "Winterurlaub in CamSur | VisitCamSur",
             "description": "Zeitlich begrenzte Winterpakete in CamSur — Auszeiten in der kühlen Jahreszeit und Urlaub über die Feiertage."
         },
         "upcomingEvents": {
-            "title": "CamSur-Events | VisitCamSur",
-            "ogTitle": "CamSur-Pakete für kommende Veranstaltungen — Festivals & Event-Reisen",
+            "title": "Festivals & Event-Unterkünfte in CamSur | VisitCamSur",
+            "ogTitle": "Festivals & Event-Unterkünfte in CamSur | VisitCamSur",
             "description": "Buchen Sie Unterkunftspakete passend zu kommenden Festivals und Veranstaltungen in CamSur."
         },
         "experiences": {
-            "title": "CamSur-Erlebnisse | VisitCamSur",
-            "ogTitle": "CamSur-Erlebnisse — Abenteuer, Touren & Aktivitäten",
+            "title": "Erlebnisse in CamSur | VisitCamSur",
+            "ogTitle": "Erlebnisse in CamSur | VisitCamSur",
             "description": "Entdecken Sie unvergessliche Erlebnisse in CamSur — Mountainbiken, ATV-Touren, Inselhopping, Wasserfall-Trekking, Wakeboarden und mehr."
         },
         "articles": {
-            "title": "CamSur-Artikel | VisitCamSur",
-            "ogTitle": "CamSur-Artikel — Reiseführer & Geschichten",
+            "title": "CamSur-Reiseführer & Artikel | VisitCamSur",
+            "ogTitle": "CamSur-Reiseführer & Artikel | VisitCamSur",
             "description": "Ausgewählte Artikel über CamSur — Reiseführer, lokale Einblicke, Reiseziel-Porträts und Geschichten."
         },
         "destinations": {
-            "title": "CamSur-Reiseziele | VisitCamSur",
-            "ogTitle": "CamSur-Reiseziele — Die schönsten Orte in CamSur",
+            "title": "Reiseziele in CamSur | VisitCamSur",
+            "ogTitle": "Reiseziele in CamSur | VisitCamSur",
             "description": "Entdecken Sie die besten Reiseziele in CamSur — Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy."
         },
         "packageDetails": {
-            "title": "Tourpaket | VisitCamSur",
-            "titleNamed": "{name} — Auf VisitCamSur buchen",
-            "titleWithLocation": "{name} in {location} — Auf VisitCamSur buchen",
+            "title": "CamSur-Tourpaket | VisitCamSur",
+            "titleNamed": "{name} | VisitCamSur",
+            "titleWithLocation": "{name} in {location} | VisitCamSur",
             "description": "Buchen Sie dieses Tourpaket in CamSur auf VisitCamSur — Heimat von Survivor, Heimat des Abenteuers."
         },
         "accommodationDetails": {
-            "title": "Unterkunft | VisitCamSur",
-            "titleNamed": "{name} — Aufenthalt auf VisitCamSur buchen",
-            "titleWithLocation": "{name} in {location} — Aufenthalt auf VisitCamSur buchen",
+            "title": "Unterkunft in CamSur | VisitCamSur",
+            "titleNamed": "{name} | VisitCamSur",
+            "titleWithLocation": "{name} in {location} | VisitCamSur",
             "description": "Buchen Sie diese Unterkunft in CamSur auf VisitCamSur — Ihre CamSur-Auszeit wartet."
+        },
+        "destinationDetails": {
+            "title": "Reiseziel in CamSur | VisitCamSur",
+            "description": "Entdecken Sie dieses Reiseziel in CamSur mit Sehenswürdigkeiten, Besucherinfos und Reisetipps."
+        },
+        "experienceDetails": {
+            "title": "Erlebnis in CamSur | VisitCamSur",
+            "description": "Entdecken Sie dieses Erlebnis in CamSur mit Aktivitäten, praktischen Infos und passenden Reisegeschichten."
+        },
+        "eventDetails": {
+            "title": "Veranstaltung in CamSur | VisitCamSur",
+            "description": "Informieren Sie sich über Termine, Ort, Veranstalter und Besucherinfos zu dieser Veranstaltung in CamSur."
+        },
+        "reviews": {
+            "title": "CamSur-Reisebewertungen | VisitCamSur",
+            "description": "Lesen Sie Bewertungen zu Reisezielen, Unterkünften und Erlebnissen in CamSur."
+        },
+        "helpCenter": {
+            "title": "CamSur-Hilfe | VisitCamSur",
+            "description": "Antworten zu Buchungen, Reisezielen, Unterkünften, Touren und Aktivitäten in CamSur."
+        },
+        "faqs": {
+            "title": "CamSur-Reise-FAQs | VisitCamSur",
+            "description": "Praktische Antworten zur Reiseplanung in CamSur, von Wakeboarden und Golf bis zum Inselhüpfen."
+        },
+        "contact": {
+            "title": "VisitCamSur kontaktieren | Reisehilfe",
+            "description": "Kontaktieren Sie VisitCamSur bei Fragen zu Buchungen, Reiseinformationen und Besucherservice in CamSur."
+        },
+        "chat": {
+            "title": "VisitCamSur Chat-Hilfe | CamSur",
+            "description": "Kontaktieren Sie VisitCamSur bei Fragen zu Ihrer CamSur-Reise oder Buchung."
+        },
+        "privacy": {
+            "title": "Datenschutzerklärung | VisitCamSur",
+            "description": "Erfahren Sie, wie VisitCamSur personenbezogene Daten auf seiner Tourismus- und Buchungsplattform verarbeitet und schützt."
+        },
+        "terms": {
+            "title": "Nutzungsbedingungen | VisitCamSur",
+            "description": "Lesen Sie die Bedingungen für VisitCamSur, einschließlich Buchungen, Konten und Website-Nutzung."
         },
         "booking": {
             "title": "Paketauswahl - Visit CamSur"
         },
         "cartBooking": {
             "title": "Buchung abschließen - Visit CamSur"
-        },
-        "faqs": {
-            "title": "CamSur-FAQ | VisitCamSur",
-            "description": "Antworten zu Touren, Wakeboarden, Golf, Unterkünften und Inselausflügen in CamSur."
-        },
-        "help": {
-            "title": "Hilfe-Center | VisitCamSur",
-            "description": "Antworten zu VisitCamSur, CWC, Pili Grove, Gota, Villa Del Rey und Caramoan."
-        },
-        "contact": {
-            "title": "Kontakt | VisitCamSur",
-            "description": "Kontaktieren Sie VisitCamSur zu Touren, Unterkünften und Buchungen."
-        },
-        "privacy": {
-            "title": "Datenschutz | VisitCamSur",
-            "description": "Wie VisitCamSur personenbezogene Daten erhebt, nutzt und schützt."
-        },
-        "terms": {
-            "title": "Nutzungsbedingungen | VisitCamSur",
-            "description": "Die Bedingungen für die Nutzung der VisitCamSur-Website und Buchung."
-        },
-        "airplane": {
-            "title": "Flug nach CamSur | VisitCamSur",
-            "description": "So erreichen Sie Camarines Sur mit dem Flugzeug und dem Weitertransport."
-        },
-        "bus": {
-            "title": "Bus nach CamSur | VisitCamSur",
-            "description": "So erreichen Sie Camarines Sur mit dem Bus aus Manila und Nachbarstädten."
-        },
-        "drive": {
-            "title": "Fahrt nach CamSur | VisitCamSur",
-            "description": "Anfahrt nach Camarines Sur über den Pan-Philippine Highway."
-        },
-        "eventDetails": {
-            "title": "CamSur-Event | VisitCamSur",
-            "description": "Datum, Ort und Teilnahme für diese Veranstaltung in CamSur."
-        },
-        "experienceDetails": {
-            "title": "CamSur-Erlebnis | VisitCamSur",
-            "description": "Details zu diesem Erlebnis in CamSur und wie Sie buchen."
-        },
-        "destinationDetails": {
-            "title": "CamSur-Reiseziel | VisitCamSur",
-            "description": "Details zu diesem Reiseziel in CamSur."
-        },
-        "articleDetails": {
-            "title": "CamSur-Artikel | VisitCamSur",
-            "description": "Eine Reisegeschichte oder ein Guide von VisitCamSur."
         }
     },
     "promo": {
@@ -1173,16 +1267,16 @@
             "fallbackTitle": "Unterkunft"
         },
         "villas": {
-            "title": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons in CamSur | VisitCamSur",
-            "ogTitle": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons in CamSur",
-            "twitterTitle": "Villa Del Rey — Villen, Hütten, Wohnbereiche und Pavillons",
+            "title": "Villa Del Rey Unterkünfte | VisitCamSur",
+            "ogTitle": "Villa Del Rey Unterkünfte | VisitCamSur",
+            "twitterTitle": "Villa Del Rey Unterkünfte | VisitCamSur",
             "tagline": "Ihr Haus für Erholung und Entdeckung",
             "quote": "\"Ruhe am Wasser. Den Augenblick bewusst erleben.\"",
             "totalPackagePrice": "Gesamtpreis des Pakets",
-            "description": "Übernachten Sie in der Villa Del Rey in CamSur. Zur Wahl stehen Villen, Hütten, Wohnbereiche und Pavillons. Buchen Sie Ihren Aufenthalt mit VisitCamSur.",
+            "description": "Wählen Sie Villen, Hütten, Dwell-Zimmer und Cabanas in der Villa Del Rey in CamSur und buchen Sie Ihren Aufenthalt.",
             "keywords": "Villa Del Rey, Villen CamSur, Hütten CamSur, Wohnbereiche, Pavillons, Unterkunft CamSur",
-            "ogDescription": "Villen, Hütten, Wohnbereiche und Pavillons in CamSur. Buchen Sie Ihren Aufenthalt.",
-            "twitterDescription": "Premium-Unterkünfte in CamSur."
+            "ogDescription": "Wählen Sie Villen, Hütten, Dwell-Zimmer und Cabanas in der Villa Del Rey in CamSur.",
+            "twitterDescription": "Finden Sie Ihre Unterkunft in der Villa Del Rey in CamSur."
         }
     },
     "events": {

@@ -9,14 +9,24 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <SeoHead
-                :key="props.id"
-                :title="seoTitle"
-                :description="seoDescription"
-                :canonical="canonicalUrl"
-                :image="shareImage"
-                :json-ld="lodgingJsonLd"
-            />
+            <Head :key="props.id">
+                <title>{{ seoTitle }}</title>
+                <meta name="description" :content="seoDescription" />
+                <link rel="canonical" :href="canonicalUrl" />
+
+                <meta property="og:type" content="product" />
+                <meta property="og:url" :content="canonicalUrl" />
+                <meta property="og:title" :content="seoTitle" />
+                <meta property="og:description" :content="seoDescription" />
+                <meta property="og:image" :content="seoImage" />
+
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="seoTitle" />
+                <meta name="twitter:description" :content="seoDescription" />
+                <meta name="twitter:image" :content="seoImage" />
+
+                <component v-if="lodgingStructuredData" :is="'script'" type="application/ld+json" v-html="lodgingStructuredData"></component>
+            </Head>
             <ToastContainer />
             <AppHeader :user="user" :isLoading="isLoadingUser" />
             <!-- <CategoryIcons /> -->
@@ -27,44 +37,30 @@
                 <!-- Breadcrumb -->
                 <!-- Title -->
 
-
-
-
                 <!-- ========================= -->
                 <!-- MEDIA / PHOTOS / 360 TOUR -->
                 <!-- ========================= -->
 
                 <Card class="mb-5 h-full overflow-hidden">
-
                     <!-- View Toggle - Only shown when a 360 tour exists -->
-                    <div
-                        v-if="hasVirtualTour"
-                        class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3"
-                    >
+                    <div v-if="hasVirtualTour" class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
                         <div>
                             <h2 class="text-sm font-semibold text-slate-900 md:text-base">
                                 {{ showVirtualTour ? $t('accommodationDetails.virtualTour') : $t('accommodationDetails.photos') }}
                             </h2>
 
                             <p class="text-xs text-slate-500">
-                                {{
-                                    showVirtualTour
-                                        ? 'Explore this accommodation in 360°'
-                                        : $t('accommodationDetails.viewPhotos')
-                                }}
+                                {{ showVirtualTour ? 'Explore this accommodation in 360°' : $t('accommodationDetails.viewPhotos') }}
                             </p>
                         </div>
 
                         <div class="flex rounded-lg bg-slate-100 p-1">
-
                             <button
                                 type="button"
                                 @click="showVirtualTour = false"
                                 :class="[
                                     'rounded-md px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm',
-                                    !showVirtualTour
-                                        ? 'bg-white text-slate-900 shadow-sm'
-                                        : 'text-slate-500 hover:text-slate-700'
+                                    !showVirtualTour ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
                                 ]"
                             >
                                 {{ $t('accommodationDetails.photos') }}
@@ -75,27 +71,21 @@
                                 @click="showVirtualTour = true"
                                 :class="[
                                     'rounded-md px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm',
-                                    showVirtualTour
-                                        ? 'bg-[#2eb9f2] text-white shadow-sm'
-                                        : 'text-slate-500 hover:text-slate-700'
+                                    showVirtualTour ? 'bg-[#2eb9f2] text-white shadow-sm' : 'text-slate-500 hover:text-slate-700',
                                 ]"
                             >
                                 360° Tour
                             </button>
-
                         </div>
                     </div>
 
                     <!-- 360 TOUR -->
-                    <div
-                        v-if="hasVirtualTour && showVirtualTour"
-                        class="relative w-full bg-black"
-                    >
+                    <div v-if="hasVirtualTour && showVirtualTour" class="relative w-full bg-black">
                         <iframe
                             :src="virtualTourUrl"
                             title="360° Virtual Tour"
                             class="block w-full border-0"
-                            style="height: min(70vh, 650px);"
+                            style="height: min(70vh, 650px)"
                             frameborder="0"
                             allow="fullscreen; xr-spatial-tracking"
                             allowfullscreen
@@ -122,222 +112,66 @@
                     <!-- NORMAL PHOTO GALLERY -->
                     <div
                         v-else
-                        class="relative w-full overflow-hidden rounded-xl bg-white"
-                        :class="
-                            pkg.seasonal_tags?.some(tag => tag.slug === 'featured-event')
-                                ? 'h-[500px] md:h-[650px]'
-                                : 'h-[400px] md:h-[500px]'
-                        "
+                        class="relative w-full overflow-hidden rounded-xl bg-[#f5f7f9]"
+                        :class="pkg.seasonal_tags?.some((tag) => tag.slug === 'featured-event') ? 'h-[500px] md:h-[650px]' : 'h-[400px] md:h-[500px]'"
                     >
-                        <!-- Gallery Layout -->
                         <div
-                            v-if="pkg.images?.length"
-                            class="grid h-full grid-cols-1 grid-rows-[minmax(0,1fr)_100px] gap-2 md:grid-cols-[2fr_1fr] md:grid-rows-1"
+                            class="flex h-full transition-transform duration-500 ease-in-out"
+                            :style="{
+                                transform: `translateX(-${currentIndex * 100}%)`,
+                            }"
                         >
-                            <!-- Main Image -->
                             <div
-                                class="group relative min-h-0 cursor-zoom-in overflow-hidden bg-white"
-                                :class="pkg.images.length === 1 ? 'md:col-span-2' : ''"
-                                @click="openImageModal"
+                                v-for="(image, index) in pkg.images"
+                                :key="index"
+                                class="flex h-full min-w-full items-center justify-center bg-[#f5f7f9]"
                             >
                                 <img
-                                    :src="
-                                        pkg.images[currentIndex]?.full_url ||
-                                        pkg.images[currentIndex]?.url ||
-                                        '/images/logo_blue.png'
-                                    "
-                                    :alt="`${pkg.title} - Photo ${currentIndex + 1}`"
-                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                    :src="image?.full_url || image?.url || '/images/logo_blue.png'"
+                                    :alt="`${pkg.title} - Photo ${index + 1}`"
+                                    class="h-full w-full object-contain"
                                     @error="onImageError"
                                 />
-
-                                <!-- Image Counter -->
-                                <div
-                                    v-if="pkg.images.length > 1"
-                                    class="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm md:bottom-4 md:left-4"
-                                >
-                                    {{ currentIndex + 1 }} / {{ pkg.images.length }} Photos
-                                </div>
-
-                                <!-- Previous Image -->
-                                <button
-                                    v-if="pkg.images.length > 1"
-                                    type="button"
-                                    aria-label="Previous photo"
-                                    @click="
-                                        currentIndex =
-                                            (currentIndex - 1 + pkg.images.length) %
-                                            pkg.images.length
-                                    "
-                                    class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-white md:left-4 md:h-11 md:w-11"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="h-5 w-5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M15 19l-7-7 7-7"
-                                        />
-                                    </svg>
-                                </button>
-
-                                <!-- Next Image -->
-                                <button
-                                    v-if="pkg.images.length > 1"
-                                    type="button"
-                                    aria-label="Next photo"
-                                    @click="
-                                        currentIndex = (currentIndex + 1) % pkg.images.length
-                                    "
-                                    class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-white md:right-4 md:h-11 md:w-11"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="h-5 w-5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M9 5l7 7-7 7"
-                                        />
-                                    </svg>
-                                </button>
-                            </div>
-
-                            <!-- Secondary Images -->
-                            <div
-                                v-if="pkg.images.length > 1"
-                                class="flex min-h-0 min-w-0 flex-row gap-2 overflow-hidden md:flex-col"
-                            >
-                                <!-- Second Image -->
-                                <button
-                                    type="button"
-                                    class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
-                                    :aria-label="`View photo ${(currentIndex + 1) % pkg.images.length + 1}`"
-                                    @click="currentIndex = (currentIndex + 1) % pkg.images.length"
-                                >
-                                    <img
-                                        :src="
-                                            pkg.images[(currentIndex + 1) % pkg.images.length]?.full_url ||
-                                            pkg.images[(currentIndex + 1) % pkg.images.length]?.url ||
-                                            '/images/logo_blue.png'
-                                        "
-                                        :alt="`${pkg.title} - Additional photo`"
-                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                        @error="onImageError"
-                                    />
-                                    <div
-                                        class="absolute inset-0 bg-black/0 transition group-hover:bg-black/10"
-                                    ></div>
-                                </button>
-
-                                <!-- Third Image -->
-                                <button
-                                    v-if="pkg.images.length > 2"
-                                    type="button"
-                                    class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
-                                    :aria-label="`View photo ${(currentIndex + 2) % pkg.images.length + 1}`"
-                                    @click="currentIndex = (currentIndex + 2) % pkg.images.length"
-                                >
-                                    <img
-                                        :src="
-                                            pkg.images[(currentIndex + 2) % pkg.images.length]?.full_url ||
-                                            pkg.images[(currentIndex + 2) % pkg.images.length]?.url ||
-                                            '/images/logo_blue.png'
-                                        "
-                                        :alt="`${pkg.title} - Additional photo`"
-                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                        @error="onImageError"
-                                    />
-
-                                    <!-- More Photos Overlay -->
-                                    <div
-                                        v-if="pkg.images.length > 3"
-                                        class="absolute inset-0 flex items-center justify-center bg-black/45 text-sm font-semibold text-white transition group-hover:bg-black/55"
-                                    >
-                                        +{{ pkg.images.length - 3 }} more photos
-                                    </div>
-                                </button>
                             </div>
                         </div>
-                        <div
-                            v-if="isImageModalOpen"
-                            class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
-                            @click.self="closeImageModal"
-                            @keydown.esc="closeImageModal"
+                        <!-- <div
+                            class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
                         >
-                            <button
-                                type="button"
-                                class="absolute right-4 top-4 z-10 rounded-full bg-white/10 px-4 py-2 text-2xl text-white hover:bg-white/20"
-                                aria-label="Close image viewer"
-                                @click="closeImageModal"
-                            >
-                                &times;
-                            </button>
-
-                            <button
-                                v-if="pkg.images?.length > 1"
-                                type="button"
-                                class="absolute left-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:left-6"
-                                aria-label="Previous image"
-                                @click="previousModalImage"
-                            >
-                                &#8249;
-                            </button>
-
-                            <img
-                                :src="
-                                    pkg.images?.[currentIndex]?.full_url ||
-                                    pkg.images?.[currentIndex]?.url ||
-                                    '/images/logo_blue.png'
-                                "
-                                alt="Enlarged package image"
-                                class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain"
-                                @error="onImageError"
-                            />
-
-                            <button
-                                v-if="pkg.images?.length > 1"
-                                type="button"
-                                class="absolute right-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:right-6"
-                                aria-label="Next image"
-                                @click="nextModalImage"
-                            >
-                                &#8250;
-                            </button>
-                        </div>
+                            <div class="mx-auto flex max-w-6xl justify-end">
+                                <button
+                                    type="button"
+                                    @click="bookNow"
+                                    class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
+                                >
+                                    {{ $t('actions.book') }}
+                                </button>
+                            </div>
+                        </div> -->
 
                         <!-- Fallback -->
-                        <div
-                            v-else
-                            class="flex h-full w-full items-center justify-center bg-white"
-                        >
-                            <img
-                                src="/images/logo_blue.png"
-                                :alt="pkg.title"
-                                class="max-h-full max-w-full object-contain"
-                                @error="onImageError"
-                            />
+                        <div v-if="!pkg.images?.length" class="flex h-full w-full items-center justify-center bg-white">
+                            <img src="/images/logo_blue.png" :alt="pkg.title" class="max-h-full max-w-full object-contain" @error="onImageError" />
+                        </div>
+
+                        <!-- Indicators -->
+                        <div v-if="pkg.images?.length > 1" class="absolute bottom-5 left-5 z-30 flex space-x-2">
+                            <button
+                                v-for="(image, index) in pkg.images"
+                                :key="index"
+                                type="button"
+                                :aria-label="`View photo ${index + 1}`"
+                                @click="currentIndex = index"
+                                :class="[
+                                    'h-2.5 w-2.5 rounded-full transition-all md:h-3 md:w-3',
+                                    index === currentIndex ? 'bg-white shadow-md' : 'bg-slate-400/70',
+                                ]"
+                            ></button>
                         </div>
                     </div>
-
                 </Card>
-                <div
-                    v-if="groupedPackages.length > 1"
-                    class="mt-6 md:mt-8"
-                >
+                <div v-if="groupedPackages.length > 1" class="mt-6 md:mt-8">
                     <div class="mb-5 md:mb-6">
-                        <p class="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
+                        <p class="mb-1 text-xs font-bold tracking-[0.18em] text-sky-500 uppercase">
                             {{ $t('accommodationDetails.collection') }}
                         </p>
 
@@ -350,19 +184,13 @@
                         </p>
                     </div>
 
-                    <div
-                        v-if="loadingGroupedPackages"
-                        class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-6"
-                    >
+                    <div v-if="loadingGroupedPackages" class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-6">
                         <span class="text-sm text-gray-500">
                             {{ $t('accommodationDetails.loadingPackages') }}
                         </span>
                     </div>
 
-                    <div
-                        v-else
-                        class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-                    >
+                    <div v-else class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         <button
                             v-for="packageItem in groupedPackages"
                             :key="packageItem.id"
@@ -377,11 +205,11 @@
                         >
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-sky-500">
+                                    <p class="mb-1 text-xs font-bold tracking-[0.12em] text-sky-500 uppercase">
                                         {{ packageItem.room_type }}
                                     </p>
 
-                                    <p class="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 md:text-base">
+                                    <p class="line-clamp-2 text-sm leading-5 font-semibold text-slate-900 md:text-base">
                                         {{ packageItem.title }}
                                     </p>
                                 </div>
@@ -406,12 +234,12 @@
                             </div>
 
                             <div class="mt-4 border-t border-slate-100 pt-3">
-                                <p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                                <p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
                                     {{ $t('tours.totalPackagePrice') }}
                                 </p>
 
                                 <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
-                                    <span class="text-lg font-extrabold leading-none text-skyblue">
+                                    <span class="text-lg leading-none font-extrabold text-skyblue">
                                         ${{ Number(packageItem.total_amount_usd || 0).toLocaleString() }}
                                     </span>
 
@@ -426,7 +254,7 @@
                 <!-- Seasonal Title & Description -->
                 <!-- <div v-if="pkg.id === 9 || pkg.id === 10"> -->
                 <div>
-                    <p class="pt-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-500">
+                    <p class="pt-4 text-xs font-bold tracking-[0.18em] text-sky-500 uppercase">
                         {{ $t('accommodationDetails.accommodation') }}
                     </p>
                     <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ pkg.title }}</h1>
@@ -438,7 +266,6 @@
                         </p>
                     </div>
                 </div>
-
 
                 <!-- Inclusions -->
                 <div class="my-6 md:my-8">
@@ -470,21 +297,9 @@
                                 class="flex items-center gap-3 rounded-lg border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 transition-colors hover:border-blue-200"
                             >
                                 <div class="flex-shrink-0">
-                                    <div
-                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-skyblue)]"
-                                    >
-                                        <svg
-                                            class="h-4 w-4 text-white"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M5 13l4 4L19 7"
-                                            />
+                                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-skyblue)]">
+                                        <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                         </svg>
                                     </div>
                                 </div>
@@ -494,10 +309,7 @@
                                         {{ inc.title }}
                                     </span>
 
-                                    <p
-                                        v-if="inc.description"
-                                        class="mt-0.5 text-xs text-slate-500 md:text-sm"
-                                    >
+                                    <p v-if="inc.description" class="mt-0.5 text-xs text-slate-500 md:text-sm">
                                         {{ inc.description }}
                                     </p>
                                 </div>
@@ -510,12 +322,7 @@
                         class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8"
                     >
                         <div class="mb-3">
-                            <svg
-                                class="h-12 w-12 text-slate-400"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
+                            <svg class="h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -534,9 +341,7 @@
                         </p>
                     </div>
                     <!-- Package Actions -->
-                    <div
-                        class="mt-8 border-t border-slate-100 pt-6 md:mt-10 md:pt-8"
-                    >
+                    <div class="mt-8 border-t border-slate-100 pt-6 md:mt-10 md:pt-8">
                         <div class="flex flex-col gap-3 sm:flex-row">
                             <button
                                 @click="addToTripCart"
@@ -548,22 +353,9 @@
                                         : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:shadow-sm',
                                 ]"
                             >
-                                <span
-                                    v-if="isInCart"
-                                    class="flex items-center justify-center gap-2"
-                                >
-                                    <svg
-                                        class="h-4 w-4"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M5 13l4 4L19 7"
-                                        />
+                                <span v-if="isInCart" class="flex items-center justify-center gap-2">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                     </svg>
                                     {{ $t('cart.added') }}
                                 </span>
@@ -581,12 +373,14 @@
                     </div>
                 </div>
 
-
                 <!-- Info Row: Location, Heart, Comment, Share -->
-                <div class="mb-4 flex flex-wrap items-center gap-3 mt-3 text-slate-500" v-if="pkg.seasonal_tags?.some(tag => tag.slug !== 'featured-event')">
+                <div
+                    class="mt-3 mb-4 flex flex-wrap items-center gap-3 text-slate-500"
+                    v-if="pkg.seasonal_tags?.some((tag) => tag.slug !== 'featured-event')"
+                >
                     <div class="flex items-center gap-1">
                         <LocationIcon class="h-4 w-4 shrink-0 text-blue-500 md:h-5 md:w-5" />
-                        <span class="text-xs text-slate-600 md:text-sm">CamSur Watersports Complex</span>
+                        <span class="text-xs text-slate-600 md:text-sm">{{ $t('categoryIcons.cwc') }}</span>
                     </div>
                     <div
                         class="flex cursor-pointer items-center gap-1 transition-transform hover:scale-110"
@@ -598,7 +392,7 @@
                     </div>
                 </div>
                 <!-- Image Gallery -->
-                <div v-if="pkg.seasonal_tags === 'featured-event'" >
+                <div v-if="pkg.seasonal_tags === 'featured-event'">
                     <div class="flex">
                         <div class="flex h-6 w-6 items-center justify-center rounded-md bg-black">
                             <svg
@@ -630,11 +424,12 @@
                     </div>
                 </div>
 
-
                 <!-- Comment Section -->
                 <div class="my-6 md:my-8">
                     <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">{{ $t('comments.titleCount', { count: comments.length }) }}</h3>
+                        <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">
+                            {{ $t('comments.titleCount', { count: comments.length }) }}
+                        </h3>
 
                         <!-- Add Comment Form -->
                         <div class="mb-4 flex gap-3">
@@ -678,7 +473,11 @@
                                             </div>
                                         </div>
                                         <div class="relative ml-auto">
-                                            <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" :aria-label="$t('comments.options')" class="mx-1 mb-5">
+                                            <button
+                                                @click="openCommentId = openCommentId === comment.id ? null : comment.id"
+                                                :aria-label="$t('comments.options')"
+                                                class="mx-1 mb-5"
+                                            >
                                                 <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         fill-rule="evenodd"
@@ -760,18 +559,14 @@
                                 class="h-12 w-12 flex-shrink-0 rounded-lg object-cover md:h-16 md:w-16"
                                 @error="onImageError($event)"
                             />
-                            <div class="min-w-0 flex-1" >
+                            <div class="min-w-0 flex-1">
                                 <div class="truncate text-sm font-semibold text-slate-900 md:text-base">{{ rec.title }}</div>
-                                <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm">
-
-
-                                </div>
+                                <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm"></div>
                             </div>
                         </Link>
                     </div>
                 </div>
                 <!-- Description Box -->
-
             </div>
         </div>
     </div>
@@ -779,17 +574,16 @@
 </template>
 
 <script setup lang="ts">
-import { locale, t } from '@/utils/i18n';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, lodgingSchema, mediaFrom, namedUrl, plainText } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import { locale, t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
 // import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import Card from '@/components/ui/card/Card.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
@@ -819,27 +613,75 @@ const error = ref('');
 const groupedPackages = ref<any[]>([]);
 const loadingGroupedPackages = ref(false);
 
-const seoTitle = computed(() => pkg.value?.title || pkg.value?.name || t('meta.accommodationDetails.title'));
+const SITE_URL = 'https://qa.book.visitcamsur.com';
 
-const seoDescription = computed(() => plainText(pkg.value?.summary || pkg.value?.description) || t('meta.accommodationDetails.description'));
+const seoTitle = computed(() => {
+    let title: string;
+    const name = pkg.value?.title || pkg.value?.name;
+    if (name) {
+        title = pkg.value?.location
+            ? t('meta.accommodationDetails.titleWithLocation', { name, location: pkg.value.location })
+            : t('meta.accommodationDetails.titleNamed', { name });
+    } else {
+        title = t('meta.accommodationDetails.title');
+    }
+    return limitSeoTitle(title);
+});
 
-const seoImage = computed(() => mediaFrom(pkg.value) || '');
-const shareImage = computed(() => seoImage.value || absoluteAsset('/images/logo_blue.png') || '');
+const seoDescription = computed(() => {
+    const summary = pkg.value?.summary || pkg.value?.description;
+    if (summary) {
+        const text = String(summary).replace(/\s+/g, ' ').trim();
+        return text.length > 160 ? text.substring(0, 157) + '...' : text;
+    }
+    return t('meta.accommodationDetails.description');
+});
 
-const canonicalUrl = computed(() => namedUrl('accommodations.show', { id: props.id }));
+const seoImage = computed(() => {
+    const first =
+        pkg.value?.featured_image?.full_url || pkg.value?.featured_image?.url || pkg.value?.images?.[0]?.full_url || pkg.value?.images?.[0]?.url;
+    if (first) {
+        return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
+    }
+    return `${SITE_URL}/images/Villa%20Del%20Rey%20Assets/Villa%20Del%20Rey.png`;
+});
 
-const lodgingJsonLd = computed(() =>
-    lodgingSchema({
-        name: pkg.value?.title || pkg.value?.name,
-        description: pkg.value?.summary || pkg.value?.description,
+const canonicalUrl = computed(() => `${SITE_URL}/accommodations/${props.id}`);
+
+const lodgingStructuredData = computed(() => {
+    if (!pkg.value) return '';
+
+    const data: Record<string, any> = {
+        '@context': 'https://schema.org',
+        '@type': 'LodgingBusiness',
+        name: pkg.value.title || pkg.value.name,
+        description: seoDescription.value,
         image: seoImage.value,
         url: canonicalUrl.value,
-        location: pkg.value?.location,
-        price: pkg.value?.price_per_person ?? pkg.value?.amount_per_pax,
-        rating: pkg.value?.average_rating ?? pkg.value?.rating,
-        reviewCount: pkg.value?.total_reviews,
-    }),
-);
+        address: {
+            '@type': 'PostalAddress',
+            addressRegion: pkg.value.location || 'CamSur',
+            addressCountry: 'PH',
+        },
+    };
+
+    const price = pkg.value.price_per_person ?? pkg.value.amount_per_pax;
+    if (price) {
+        data.priceRange = `PHP ${price}`;
+    }
+
+    const rating = pkg.value.average_rating ?? pkg.value.rating;
+    const reviewCount = pkg.value.total_reviews;
+    if (rating && reviewCount) {
+        data.aggregateRating = {
+            '@type': 'AggregateRating',
+            ratingValue: String(rating),
+            reviewCount: String(reviewCount),
+        };
+    }
+
+    return JSON.stringify(data);
+});
 // const showFullDescription = ref(false);
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
@@ -994,32 +836,6 @@ async function fetchRecommendations() {
     } catch {}
 }
 
-// Clicking the image will display it big in modal 
-const isImageModalOpen = ref(false);
-
-const openImageModal = () => {
-    isImageModalOpen.value = true;
-};
-
-const closeImageModal = () => {
-    isImageModalOpen.value = false;
-};
-
-const previousModalImage = () => {
-    if (pkg.images?.length > 1) {
-        currentIndex.value =
-            (currentIndex.value - 1 + pkg.images.length) %
-            pkg.images.length;
-    }
-};
-
-const nextModalImage = () => {
-    if (pkg.images?.length > 1) {
-        currentIndex.value =
-            (currentIndex.value + 1) % pkg.images.length;
-    }
-};
-
 // Preview images for 'Here's what's ahead'
 onMounted(async () => {
     loading.value = true;
@@ -1052,9 +868,8 @@ function startImageCarousel() {
         intervalId = window.setInterval(() => {
             if (!pkg.value?.images?.length) return;
 
-            currentIndex.value =
-                (currentIndex.value + 1) % pkg.value.images.length;
-        }, 10000);
+            currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
+        }, 3500);
     }
 }
 watch(
@@ -1114,7 +929,6 @@ async function fetchPackageDetails(updateCache = true) {
         await fetchRecommendations();
         await fetchUserLikedPackages();
         await fetchComments();
-
     } catch (e: any) {
         console.error('Package fetch error:', e);
 
@@ -1168,9 +982,7 @@ async function fetchGroupedPackages() {
         const packages = Array.isArray(data.data) ? data.data : [];
 
         groupedPackages.value = packages.sort(
-            (a: any, b: any) =>
-                Number(a.total_amount ?? Number.MAX_SAFE_INTEGER) -
-                Number(b.total_amount ?? Number.MAX_SAFE_INTEGER),
+            (a: any, b: any) => Number(a.total_amount ?? Number.MAX_SAFE_INTEGER) - Number(b.total_amount ?? Number.MAX_SAFE_INTEGER),
         );
 
         // console.log('Grouped packages:', groupedPackages.value);
@@ -1482,7 +1294,6 @@ async function incrementShare(packageId: number, event: Event) {
         sharingPackages.value.delete(packageId);
     }
 }
-
 
 function selectPackage(selectedPackage: any) {
     if (!selectedPackage || selectedPackage.id === pkg.value?.id) {

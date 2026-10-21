@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
@@ -8,7 +7,8 @@ import CardDescription from '@/components/ui/card/CardDescription.vue';
 import CardTitle from '@/components/ui/card/CardTitle.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Link, router } from '@inertiajs/vue3';
+import { t } from '@/utils/i18n';
+import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -155,6 +155,20 @@ function addToTripCart(item: any) {
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
+        <Head>
+            <title>{{ $t('meta.winter.title') }}</title>
+            <meta name="description" :content="$t('meta.winter.description')" />
+            <link rel="canonical" href="https://qa.book.visitcamsur.com/winter-packages" />
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://qa.book.visitcamsur.com/winter-packages" />
+            <meta property="og:title" :content="$t('meta.winter.ogTitle')" />
+            <meta property="og:description" :content="$t('meta.winter.description')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/winter%20package.png" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="$t('meta.winter.ogTitle')" />
+            <meta name="twitter:description" :content="$t('meta.winter.description')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/winter%20package.png" />
+        </Head>
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
@@ -225,8 +239,8 @@ function addToTripCart(item: any) {
 
                         <!-- Price Section -->
                         <div class="inline-flex gap-1 px-5">
-                            <p class="font-semibold text-[#2eb9f2]">$ {{ (item.amount_per_pax_usd).toLocaleString() }}</p>
-                            per person
+                            <p class="font-semibold text-[#2eb9f2]">$ {{ item.amount_per_pax_usd.toLocaleString() }}</p>
+                            {{ $t('common.perPerson') }}
                         </div>
 
                         <!-- Action Buttons (Add to Cart & Book Now) -->
