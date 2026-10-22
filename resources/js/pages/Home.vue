@@ -186,11 +186,8 @@
 
                 <div class="z-10 mx-auto flex h-[700px] flex-col items-center justify-center px-4 text-center">
                     <div class="flex flex-col justify-center gap-6">
-                        <i class="text-xl font-extrabold text-yellow-400 md:text-xl lg:text-xl">{{ $t('home.tagline') }}</i>
-                        <i class="md:text-md lg:text-md -mt-4 mb-4 text-white">{{ $t('home.taglineSub') }}</i>
-                        <div class="mx-10 w-auto items-center justify-center">
-                            <p class="mb-6 text-xl text-white">{{ $t('home.letsGetStarted') }}</p>
-                        </div>
+                        <h1 class="text-2xl font-extrabold text-yellow-400 md:text-3xl">{{ $t('meta.home.ogTitle') }}</h1>
+                        <p class="mx-auto -mt-2 mb-4 max-w-2xl text-white md:text-lg">{{ $t('meta.home.description') }}</p>
                     </div>
                 </div>
 
