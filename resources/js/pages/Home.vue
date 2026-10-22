@@ -186,7 +186,7 @@
 
                 <div class="z-10 mx-auto flex h-[700px] flex-col items-center justify-center px-4 text-center">
                     <div class="flex flex-col justify-center gap-6">
-                        <h1 class="text-2xl font-extrabold text-yellow-400 md:text-3xl">{{ $t('meta.home.ogTitle') }}</h1>
+                        <h1 class="text-2xl font-extrabold text-yellow-400 md:text-3xl">{{ $t('meta.home.tagline') }}</h1>
                         <p class="mx-auto -mt-2 mb-4 max-w-2xl text-white md:text-lg">{{ $t('meta.home.description') }}</p>
                     </div>
                 </div>
@@ -1198,20 +1198,29 @@
                             :aria-expanded="openHomeFaq === item.id"
                             @click="toggleHomeFaq(item.id)"
                         >
-                            <span class="text-base font-bold leading-6 text-slate-950 md:text-lg">
+                            <span class="text-base leading-6 font-bold text-slate-950 md:text-lg">
                                 <template v-for="(part, index) in emphasizeFaqText(item.question)" :key="index">
                                     <strong v-if="part.emphasis" class="font-extrabold text-[#035095]">{{ part.text }}</strong>
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
+                            <span
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]"
+                                aria-hidden="true"
+                            >
                                 <svg
                                     class="h-6 w-6 transition-transform duration-200"
                                     :class="openHomeFaq === item.id ? 'rotate-180' : ''"
                                     viewBox="0 0 24 24"
                                     fill="none"
                                 >
-                                    <path d="M6 9.5 12 15.5 18 9.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path
+                                        d="M6 9.5 12 15.5 18 9.5"
+                                        stroke="currentColor"
+                                        stroke-width="2.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
                                 </svg>
                             </span>
                         </button>
@@ -1221,9 +1230,19 @@
                     </article>
                 </div>
                 <div class="mt-6 flex justify-end">
-                    <Link :href="route('faqs')" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#035095]">
+                    <Link
+                        :href="route('faqs')"
+                        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#035095]"
+                    >
                         {{ $t('faqs.viewAll') }}
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            stroke="currentColor"
+                            class="h-4 w-4"
+                        >
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                         </svg>
                     </Link>
@@ -1884,11 +1903,11 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import ToastContainer from '@/components/ToastContainer.vue';
-import { locale, t } from '@/utils/i18n';
 import FaqAnswer from '@/components/FaqAnswer.vue';
-import { emphasizeFaqText, faqAnswerText, homeFaqs } from '@/data/faqs';
 import SeoHead from '@/components/SeoHead.vue';
+import ToastContainer from '@/components/ToastContainer.vue';
+import { emphasizeFaqText, faqAnswerText, homeFaqs } from '@/data/faqs';
+import { locale, t } from '@/utils/i18n';
 import { absoluteAsset, homeGraph, namedUrl } from '@/utils/seo';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
 import { Link, router } from '@inertiajs/vue3';
@@ -1943,7 +1962,6 @@ const likingPackages = ref<Set<number>>(new Set());
 const winterPackages = ref<any[]>([]);
 const loadingWinterPackages = ref<boolean>(false);
 const winterPackagesError = ref<string>('');
-
 
 const pkg = ref<any | null>();
 const { addToCart, getCartItems } = useCart();
