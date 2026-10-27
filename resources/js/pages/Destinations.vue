@@ -37,7 +37,6 @@
                             v-for="pkg in destinations"
                             :key="pkg.id"
                             :href="route('destinations.show', pkg.id)"
-                            :data="{ fallback: pkg }"
                             class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
                             <div class="relative mb-3 flex h-88 items-center justify-center overflow-hidden rounded bg-slate-200 md:h-96">
@@ -133,6 +132,8 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import SeoHead from '@/components/SeoHead.vue';
 import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
 import { Link } from '@inertiajs/vue3';
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
@@ -173,7 +174,7 @@ async function fetchDestinations(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`https://www.visitcamsur.com/api/destinations?page=${page}`, {
+        const res = await fetch(`${API_BASE}/destinations?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },

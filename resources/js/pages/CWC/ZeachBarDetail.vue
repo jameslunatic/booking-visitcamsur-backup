@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import ZeachBarBanner from '@/components/CWC/ZeachBarBanner.vue';
-import { ref, onMounted } from 'vue';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, menuItem as menuItemSchema, namedUrl, plainText } from '@/utils/seo';
+import { computed, ref, onMounted } from 'vue';
 import axios from 'axios';
-import { Head, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 
 const props = defineProps<{
     id: string | number;
@@ -115,10 +117,40 @@ const goToMenuItem = (itemId: number) => {
 const goBack = () => {
     router.visit('/cwc/zeach-bar');
 };
+
+const SAMPLE_FOOD = 'https://cwc.plgucamsur.com/img/sample-food.jpg';
+
+const menuUrl = computed(() => namedUrl('cwc.zeach-bar.show', { id: props.id }));
+
+const menuImage = computed(() => {
+    const item = menuItem.value;
+    if (!item) return '';
+    if (item.image_url && item.image_url !== SAMPLE_FOOD) return item.image_url;
+    const extra = Array.isArray(item.additional_image_urls)
+        ? item.additional_image_urls.find((url: string) => url && url !== SAMPLE_FOOD)
+        : '';
+    return extra || '';
+});
+
+const menuJsonLd = computed(() =>
+    menuItemSchema({
+        name: menuItem.value?.name,
+        description: menuItem.value?.description,
+        image: menuImage.value,
+        url: menuUrl.value,
+        price: menuItem.value?.price,
+    }),
+);
 </script>
 <template>
+    <SeoHead
+        :title="menuItem?.name || $t('meta.zeachBarItem.title')"
+        :description="plainText(menuItem?.description) || $t('meta.zeachBarItem.description')"
+        :canonical="menuUrl"
+        :image="menuImage || absoluteAsset('/images/cwc_logo.png')"
+        :json-ld="menuJsonLd"
+    />
     <div>
-        <Head :title="menuItem?.name || 'Menu Item'" />
         <div class="relative">
             <ZeachBarBanner
                 :user="user"

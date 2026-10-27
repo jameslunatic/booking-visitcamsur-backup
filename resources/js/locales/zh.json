@@ -967,6 +967,22 @@
         "articleDetails": {
             "title": "卡马苏尔文章 | VisitCamSur",
             "description": "来自 VisitCamSur 的旅行故事或指南。"
+        },
+        "reviews": {
+            "title": "卡马苏尔评价 | VisitCamSur",
+            "description": "旅客在 VisitCamSur 上对卡马苏尔行程、住宿和体验的评价。"
+        },
+        "zeachBar": {
+            "title": "Zeach Bar | VisitCamSur",
+            "description": "卡马苏尔水上运动中心 Zeach Bar 的餐食与饮品。"
+        },
+        "zeachBarItem": {
+            "title": "Zeach Bar 菜单 | VisitCamSur",
+            "description": "CWC Zeach Bar 菜单上的一道菜或一杯饮品。"
+        },
+        "chat": {
+            "title": "在线咨询 | VisitCamSur",
+            "description": "就卡马里内斯苏尔的行程、住宿和预订与 VisitCamSur 在线交流。"
         }
     },
     "promo": {

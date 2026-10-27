@@ -27,7 +27,14 @@ class DetailPageController extends Controller
      */
     private function fetchItem(string $resource, string $id): ?array
     {
-        $key = "detail_{$resource}_{$id}";
+        return $this->fetchUrl($this->apiBase() . "/{$resource}/{$id}", "detail_{$resource}_{$id}");
+    }
+
+    /**
+     * Cached JSON fetch. Null results are not cached, so a later request can retry.
+     */
+    private function fetchUrl(string $url, string $key): ?array
+    {
         $cached = Cache::get($key);
         if ($cached !== null) {
             return $cached;
@@ -41,7 +48,7 @@ class DetailPageController extends Controller
                 $client = $client->withoutVerifying();
             }
 
-            $response = $client->get($this->apiBase() . "/{$resource}/{$id}");
+            $response = $client->get($url);
 
             if (!$response->successful()) {
                 return null;
@@ -58,7 +65,8 @@ class DetailPageController extends Controller
 
             return $item;
         } catch (\Throwable $e) {
-            Log::warning("DetailPage: failed to fetch {$resource}/{$id}", [
+            Log::warning('DetailPage: failed to fetch URL', [
+                'url' => $url,
                 'message' => $e->getMessage(),
             ]);
 
@@ -95,6 +103,25 @@ class DetailPageController extends Controller
         return Inertia::render('ArticleDetails', [
             'id' => $id,
             'fallback' => $this->fetchItem('articles', $id),
+        ]);
+    }
+
+    public function experience(string $id, string $articleID): Response
+    {
+        return Inertia::render('ExperienceDetails', [
+            'id' => $id,
+            'articleID' => $articleID,
+            'fallback' => $this->fetchItem('experiences', $id),
+        ]);
+    }
+
+    public function destination(string $id): Response
+    {
+        // The page still requests www.visitcamsur.com, which currently returns
+        // the marketing site HTML. The admin API is the source that returns the record.
+        return Inertia::render('DestinationDetails', [
+            'id' => $id,
+            'fallback' => $this->fetchItem('destinations', $id),
         ]);
     }
 }

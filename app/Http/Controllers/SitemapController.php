@@ -31,13 +31,11 @@ class SitemapController extends Controller
     }
 
     /**
-     * Site URL used as the base for all URLs in the sitemap.
-     * QA testing — hardcoded to the QA domain. For production,
-     * switch this to https://book.visitcamsur.com.
+     * Public origin for every sitemap URL. QA and production each set APP_URL.
      */
     private function siteUrl(): string
     {
-        return 'https://book.visitcamsur.com';
+        return rtrim((string) config('app.url'), '/');
     }
 
     /**
@@ -90,6 +88,9 @@ class SitemapController extends Controller
         $this->addPaginatedItems($urls, $site, $this->apiBase() . '/tour-packages', '/packages/', '0.8', 'daily');
         $this->addPaginatedItems($urls, $site, $this->apiBase() . '/accommodation-packages', '/accommodations/', '0.8', 'daily');
         $this->addPaginatedItems($urls, $site, $this->apiBase() . '/articles', '/articles/', '0.6', 'weekly');
+        $this->addPaginatedItems($urls, $site, $this->apiBase() . '/events', '/events/', '0.7', 'weekly');
+        $this->addPaginatedItems($urls, $site, $this->apiBase() . '/destinations', '/destinations/', '0.8', 'weekly');
+        $this->addExperienceArticles($urls, $site);
 
         return $this->renderXml($urls);
     }
@@ -117,6 +118,7 @@ class SitemapController extends Controller
             ['/how-to-get-here/bus',             '0.7', 'monthly'],
             ['/how-to-get-here/private-vehicle', '0.7', 'monthly'],
             ['/help-center',                     '0.5', 'monthly'],
+            ['/faqs',                            '0.5', 'monthly'],
             ['/contact-us',                      '0.5', 'monthly'],
             ['/chat-with-us',                    '0.4', 'monthly'],
             ['/privacy-policy',                  '0.3', 'yearly'],
@@ -144,7 +146,6 @@ class SitemapController extends Controller
             '/cwc',
             '/cwc/zeach-bar',
             '/pili-grove',
-            '/camsur-pickleball',
             '/gota',
             '/villa-del-rey',
         ];
@@ -195,10 +196,10 @@ class SitemapController extends Controller
                 }
 
                 $payload = $response->json();
-                $items = $payload['data'] ?? (is_array($payload) ? $payload : []);
+                [$items, $lastPage] = $this->pageItems(is_array($payload) ? $payload : []);
 
                 foreach ($items as $item) {
-                    if (empty($item['id'])) {
+                    if (!is_array($item) || empty($item['id'])) {
                         continue;
                     }
 
@@ -219,13 +220,135 @@ class SitemapController extends Controller
                     ];
                 }
 
-                $lastPage = $payload['last_page'] ?? $payload['meta']['last_page'] ?? 1;
                 $page++;
             } while ($page <= $lastPage && $page <= $maxPages);
         } catch (\Throwable $e) {
             Log::warning("Sitemap: exception while fetching {$endpoint}", [
                 'message' => $e->getMessage(),
             ]);
+        }
+    }
+
+    /**
+     * Experience pages live at /experiences/{id}/articles/{articleId}.
+     * The list payload is used when it already includes articles; otherwise
+     * each experience is fetched once.
+     */
+    private function addExperienceArticles(array &$urls, string $site): void
+    {
+        try {
+            $page = 1;
+            $maxPages = 50;
+
+            do {
+                $client = Http::timeout(15)->acceptJson();
+
+                if (!app()->environment('production')) {
+                    $client = $client->withoutVerifying();
+                }
+
+                $response = $client->get($this->apiBase() . '/experiences', ['page' => $page]);
+
+                if (!$response->successful()) {
+                    Log::warning('Sitemap: failed to fetch experiences', [
+                        'page' => $page,
+                        'status' => $response->status(),
+                    ]);
+                    break;
+                }
+
+                $payload = $response->json();
+                [$items, $lastPage] = $this->pageItems(is_array($payload) ? $payload : []);
+
+                foreach ($items as $item) {
+                    if (!is_array($item) || empty($item['id'])) {
+                        continue;
+                    }
+
+                    $articles = $item['articles'] ?? null;
+                    if (!is_array($articles) || $articles === []) {
+                        $detail = $this->fetchExperience((string) $item['id']);
+                        $articles = is_array($detail['articles'] ?? null) ? $detail['articles'] : [];
+                    }
+
+                    foreach ($articles as $article) {
+                        if (empty($article['id'])) {
+                            continue;
+                        }
+
+                        $urls[] = [
+                            'loc'        => $site . '/experiences/' . $item['id'] . '/articles/' . $article['id'],
+                            'lastmod'    => $this->lastModified($article['updated_at'] ?? $item['updated_at'] ?? null),
+                            'changefreq' => 'weekly',
+                            'priority'   => '0.7',
+                        ];
+                    }
+                }
+
+                $page++;
+            } while ($page <= $lastPage && $page <= $maxPages);
+        } catch (\Throwable $e) {
+            Log::warning('Sitemap: exception while fetching experiences', [
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * Accept either a flat list or a Laravel paginator nested under data.
+     *
+     * @return array{0: array<int, mixed>, 1: int}
+     */
+    private function pageItems(array $payload): array
+    {
+        $items = $payload['data'] ?? (array_is_list($payload) ? $payload : []);
+        $lastPage = $payload['last_page'] ?? ($payload['meta']['last_page'] ?? null);
+
+        if (is_array($items) && isset($items['data']) && is_array($items['data'])) {
+            $lastPage = $items['last_page'] ?? $lastPage;
+            $items = $items['data'];
+        }
+
+        if (!is_array($items) || !array_is_list($items)) {
+            $items = [];
+        }
+
+        return [$items, (int) ($lastPage ?: 1)];
+    }
+
+    private function fetchExperience(string $id): array
+    {
+        try {
+            $client = Http::timeout(15)->acceptJson();
+
+            if (!app()->environment('production')) {
+                $client = $client->withoutVerifying();
+            }
+
+            $response = $client->get($this->apiBase() . '/experiences/' . $id);
+            if (!$response->successful()) {
+                return [];
+            }
+
+            $payload = $response->json();
+            $item = $payload['data'] ?? $payload;
+
+            return is_array($item) ? $item : [];
+        } catch (\Throwable $e) {
+            return [];
+        }
+    }
+
+    private function lastModified(mixed $value): ?string
+    {
+        if (empty($value)) {
+            return null;
+        }
+
+        try {
+            return \Carbon\Carbon::parse($value)->toAtomString();
+        } catch (\Throwable $e) {
+            return null;
         }
     }
 

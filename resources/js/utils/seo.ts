@@ -333,6 +333,42 @@ export function faqPage(items: Array<{ question?: string; answer?: string }>): J
     };
 }
 
+export function menuItem(input: { name?: string; description?: string; image?: string; url: string; price?: string | number | null }): JsonLd | null {
+    const name = String(input.name || '').trim();
+    if (!name || !input.url) return null;
+
+    const data: JsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'MenuItem',
+        name,
+        url: input.url,
+    };
+
+    const description = plainText(input.description, 5000);
+    if (description) data.description = description;
+    if (input.image) data.image = input.image;
+
+    const raw = input.price;
+    const price =
+        typeof raw === 'number'
+            ? Number.isFinite(raw)
+                ? String(raw)
+                : ''
+            : typeof raw === 'string' && raw.trim() !== '' && Number.isFinite(Number(raw))
+              ? raw.trim()
+              : '';
+    if (price) {
+        data.offers = {
+            '@type': 'Offer',
+            priceCurrency: 'PHP',
+            price,
+            url: input.url,
+        };
+    }
+
+    return data;
+}
+
 export function webPage(name: string, description: string, url: string): JsonLd | null {
     if (!name || !url) return null;
     const data: JsonLd = {

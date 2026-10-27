@@ -967,6 +967,22 @@
         "articleDetails": {
             "title": "카마수르 기사 상세 | VisitCamSur",
             "description": "VisitCamSur의 여행 이야기 또는 가이드입니다."
+        },
+        "reviews": {
+            "title": "카마수르 후기 | VisitCamSur",
+            "description": "VisitCamSur의 카마수르 투어, 숙소, 체험에 대한 이용 후기입니다."
+        },
+        "zeachBar": {
+            "title": "Zeach Bar | VisitCamSur",
+            "description": "카마수르 워터스포츠 컴플렉스 안 Zeach Bar의 음식과 음료입니다."
+        },
+        "zeachBarItem": {
+            "title": "Zeach Bar 메뉴 | VisitCamSur",
+            "description": "CWC Zeach Bar 메뉴의 음식 또는 음료입니다."
+        },
+        "chat": {
+            "title": "채팅 문의 | VisitCamSur",
+            "description": "카마리네스 수르의 투어, 숙소, 예약에 대해 VisitCamSur와 채팅으로 문의하세요."
         }
     },
     "promo": {

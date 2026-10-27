@@ -1,5 +1,12 @@
 <!-- This page displays all the public reviews on the site -->
 <template>
+    <SeoHead
+        :title="$t('meta.reviews.title')"
+        :description="$t('meta.reviews.description')"
+        :canonical="namedUrl('reviews')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="webPage($t('meta.reviews.title'), $t('meta.reviews.description'), namedUrl('reviews'))"
+    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -97,6 +104,8 @@
 
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import axios from 'axios';

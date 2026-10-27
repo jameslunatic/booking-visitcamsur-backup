@@ -172,25 +172,20 @@ Do not add SEO to these unless a route starts rendering them:
 | `components/AppHeader.vue`, `AppFooter.vue`, `Breadcrumbs.vue` | Navigation and footer links. BreadcrumbList schema is possible later from the real breadcrumb trail. The header and footer should not add meta tags. |
 | Layouts and `components/ui/*` | No page-level metadata. |
 
-## Next steps
+## Completed 27 October 2026
 
-1. **Put the page head in the first HTML response.** Enable Inertia SSR, or render the title, description, canonical, and JSON-LD in Blade from the same data `SeoHead` uses. Until that exists, a non-JavaScript fetch of any URL returns the homepage title and the Organization script only. This is the gap that blocks the “direct URL and refresh” requirement for crawlers that do not run JavaScript.
+Checked against `http://127.0.0.1:8000` with the Inertia SSR server and `bootstrap/ssr/ssr.js`.
 
-2. **Validate on a public host.** Submit the homepage, one package, one event, one article, one stay, and the FAQ page to the Rich Results Test and the Schema.org Validator. Localhost cannot be submitted. Record the tool output next to the table above.
+- The first HTML response has one title, one description, one canonical, and the page JSON-LD while SSR is running. Package 35 is `The Golden Hour Getaway | VisitCamSur` with Product and Offer. Article 235 is `Daldagon Peak | VisitCamSur`. Experience 1 / article 214 is `What to do? | VisitCamSur` with TouristAttraction. Destination 5 is `Hunongan Cove | VisitCamSur` with TouristDestination. The Blade title is used only when SSR does not return a head.
+- Experience and destination details receive a server fallback. Destination data comes from the admin API. `https://www.visitcamsur.com/api/destinations/{id}` returns marketing-site HTML, so it cannot supply the name. The destinations listing now reads `VITE_EXTERNAL_API_BASE/destinations`. The browser showed an ItemList of 4, first item Hunongan Cove, at `/en/destinations/5` with no fallback query.
+- Bus renders `Bus to CamSur | VisitCamSur`. Private vehicle renders `Drive to CamSur | VisitCamSur`.
+- Reviews, Zeach Bar, and Chat with Us have a WebPage. Zeach Bar item 1 becomes `Cereal Bowl | VisitCamSur` with MenuItem price `265.00` after the menu loads.
+- Sitemap URLs use `APP_URL`. This machine's value is `http://localhost`. The sitemap includes `/faqs`, `/events/{id}`, `/destinations/{id}`, and `/experiences/{id}/articles/{articleId}`. It does not list pickleball. `/en/camsur-pickleball` returns 302 to `https://pickleball.camsur.com/`.
+- Booking, cart, account, auth, and `/home_test` send `noindex, nofollow` in the first HTML. Login's title is `Log in - Visit CamSur`. Those pages did not get Product or WebPage schema.
+- Article cards link to `/en/articles/235` with no `fallback` query.
 
-3. **Give experience and destination details the same server fallback** that packages, stays, articles, and events already receive, so the first client title is the API name.
+## Still outside this codebase
 
-4. **Align the sitemap with the pages that now have metadata.**
-   - Build sitemap URLs from the app URL, the same way canonicals are built, and stop hardcoding `https://book.visitcamsur.com`.
-   - Add `/faqs`.
-   - Add event, destination, and experience detail URLs when those resources are fetched.
-   - Decide whether `/en/camsur-pickleball` should stay an on-site category page or redirect the way `/camsur-pickleball` already does.
-   - Add `SeoHead` to Reviews, Zeach Bar, and Zeach Bar detail before those sitemap URLs are expected to rank, or remove the thin `/chat-with-us` URL from the sitemap.
-
-5. **Finish the browser checks that this pass left open:** destinations listing (expect an ItemList of 4), one destination detail, `/how-to-get-here/bus`, and `/how-to-get-here/private-vehicle`.
-
-6. **Add `noindex` to booking, cart, payment return, account, settings, auth, and `/home_test`.** Keep their current titles. Do not add Product, Offer, or WebPage schema there.
-
-7. **Clean article card links** so shared URLs match the ItemList canonical (`/articles/{id}` without the `fallback` query).
-
-8. **Leave these rules in place:** one `SeoHead` per page, one top-level Organization, no Vue Router, no `@unhead/vue`, no JSON-LD for a missing name, price, image, or rating, and API names left untranslated.
+1. QA and production each need their own SSR process. `INERTIA_SSR_ENABLED` defaults to true, and the bundle path is `bootstrap/ssr/ssr.js`. Supervisor still has to run `php artisan inertia:start-ssr` on qa.book.visitcamsur.com and on book.visitcamsur.com, then restart it after every deploy. `APP_URL` on each server must be that server's public origin.
+2. Rich Results Test and Schema.org Validator still need a public URL. Localhost cannot be submitted.
+3. `/home_test` is noindex. Its SSR render stops because the template calls `route()` before Ziggy is available on the server, so the first HTML title stays the site fallback until JavaScript runs.

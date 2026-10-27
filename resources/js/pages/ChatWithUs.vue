@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
@@ -34,6 +36,13 @@ const fetchUser = async () => {
 </script>
 
 <template>
+  <SeoHead
+    :title="$t('meta.chat.title')"
+    :description="$t('meta.chat.description')"
+    :canonical="namedUrl('chat')"
+    :image="absoluteAsset('/images/logo_blue.png')"
+    :json-ld="webPage($t('meta.chat.title'), $t('meta.chat.description'), namedUrl('chat'))"
+  />
   <div class="bg-white">
   <AppHeader :user="user" :isLoading="isLoadingUser"/>
   <div class="flex min-h-screen flex-col bg-white">

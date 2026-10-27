@@ -967,6 +967,22 @@
         "articleDetails": {
             "title": "記事詳細 | VisitCamSur",
             "description": "VisitCamSurの旅行記またはガイドです。"
+        },
+        "reviews": {
+            "title": "カマサーの口コミ | VisitCamSur",
+            "description": "VisitCamSurに寄せられたカマサーのツアー、宿泊、体験の口コミです。"
+        },
+        "zeachBar": {
+            "title": "Zeach Bar | VisitCamSur",
+            "description": "カマサー・ウォータースポーツ・コンプレックス内 Zeach Bar の食事とドリンク。"
+        },
+        "zeachBarItem": {
+            "title": "Zeach Bar のメニュー | VisitCamSur",
+            "description": "CWC の Zeach Bar で提供する料理またはドリンクです。"
+        },
+        "chat": {
+            "title": "チャットで問い合わせ | VisitCamSur",
+            "description": "カマリネス・スルのツアー、宿泊、予約について VisitCamSur にチャットで問い合わせます。"
         }
     },
     "promo": {
