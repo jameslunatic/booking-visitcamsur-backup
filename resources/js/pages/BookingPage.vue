@@ -2037,7 +2037,7 @@ async function checkAvailability() {
 
 // Get the earliest allowed booking date based on the package's advance booking requirement (minimum 2 days).
 const minimumBookingDate = computed(() => {
-    const days = Number(packageData.value?.advance_booking_days ?? 2);
+    const days = Number(packageData.value?.advance_booking_days ?? 3);
 
     const date = new Date();
     date.setHours(0, 0, 0, 0);
