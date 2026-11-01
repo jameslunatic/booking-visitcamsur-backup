@@ -96,7 +96,7 @@
                                         <input
                                             type="date"
                                             v-model="bookingForm.bookDate"
-                                            :min="tomorrowDate"
+                                            :min="minimumBookingDate"
                                             class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
                                             @change="checkAvailability"
                                         />
@@ -2003,10 +2003,15 @@ async function checkAvailability() {
         return;
     }
 
-    if (!bookingForm.value.bookDate || !selectedTier.value) return;
+    if (!bookingForm.value.bookDate || !selectedTier.value) {
+        availability.value = null;
+        return;
+    }
 
     try {
-        const url = new URL(`${API_BASE}/tour-packages/${props.id}/availability/check`);
+        const url = new URL(
+            `${API_BASE}/tour-packages/${props.id}/availability/check`
+        );
 
         url.searchParams.set('date', bookingForm.value.bookDate);
         url.searchParams.set('number_of_people', selectedTier.value.toString());
@@ -2017,15 +2022,36 @@ async function checkAvailability() {
             },
         });
 
-        if (!res.ok) throw new Error('Failed to fetch availability');
+        if (!res.ok) {
+            throw new Error('Failed to fetch availability');
+        }
 
         const data = await res.json();
 
         availability.value = data.data || data;
-    } catch {
+    } catch (error) {
+        console.error('Availability check failed:', error);
         availability.value = null;
     }
 }
+
+// Get the earliest allowed booking date based on the package's advance booking requirement (minimum 2 days).
+const minimumBookingDate = computed(() => {
+    const days = Math.max(
+        2,
+        Number(packageData.value?.advance_booking_days ?? 2)
+    );
+
+    const date = new Date();
+    date.setHours(0, 0, 0, 0);
+    date.setDate(date.getDate() + days);
+
+    return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0'),
+    ].join('-');
+});
 
 // Watch for changes in selectedTier to update travelers array
 watch(
