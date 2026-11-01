@@ -80,6 +80,12 @@
                             <div class="space-y-3 md:space-y-4">
                                 <!-- Tour Date Selection -->
                                 <div v-if="!isAccommodation">
+                                    <Info class="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                                    <p>
+                                        Please book at least
+                                        <strong>{{ packageData?.advance_booking_days?? 2 }} days in advance.</strong>
+                                        Same-day and next-day bookings are not available.
+                                    </p>
                                     <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.selectTourDate') }}</label>
                                     <!-- <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label> -->
                                     <div class="relative">
@@ -1198,6 +1204,7 @@ import axios from 'axios';
 import * as countryCodes from 'country-codes-list';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import areaCode from '../json/areacode.json';
+import { Info } from 'lucide-vue-next';
 
 onMounted(async () => {
     // console.log('props', props);
