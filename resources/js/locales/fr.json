@@ -967,6 +967,22 @@
         "articleDetails": {
             "title": "Article CamSur | VisitCamSur",
             "description": "Un récit ou un guide de voyage VisitCamSur."
+        },
+        "reviews": {
+            "title": "Avis CamSur | VisitCamSur",
+            "description": "Avis des voyageurs sur les circuits, hébergements et expériences à CamSur."
+        },
+        "zeachBar": {
+            "title": "Zeach Bar | VisitCamSur",
+            "description": "Plats et boissons au Zeach Bar, dans le CamSur Watersports Complex."
+        },
+        "zeachBarItem": {
+            "title": "Menu du Zeach Bar | VisitCamSur",
+            "description": "Un plat ou une boisson de la carte du Zeach Bar au CWC."
+        },
+        "chat": {
+            "title": "Discuter avec nous | VisitCamSur",
+            "description": "Discutez avec VisitCamSur des circuits, hébergements et réservations à Camarines Sur."
         }
     },
     "promo": {

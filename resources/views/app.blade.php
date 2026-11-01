@@ -5,10 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {{-- Inertia updates this single title element. Page descriptions and social tags come from SeoHead. --}}
-    <title inertia>VisitCamSur | Book CamSur Tours, Hotels & Packages</title>
+    {{-- SeoHead supplies the title through @inertiaHead when SSR is running. This fallback is the only title when that service is unavailable. --}}
     <meta name="author" content="VisitCamSur">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <meta property="og:site_name" content="VisitCamSur">
     @php
@@ -18,7 +16,12 @@
         $segments = request()->segments();
         $isLocalized = in_array($segments[0] ?? null, array_keys($ogLocales), true);
         $unprefixedPath = implode('/', $isLocalized ? array_slice($segments, 1) : $segments);
+        $noindex = (bool) preg_match(
+            '#^(?:login|register|forgot-password|reset-password|confirm-password|verify-email|dashboard|settings|auth/google|unionbank/success|trip-cart|cart-booking|booking-summary|booking|my-bookings|profile|setting|home_test)(?:/|$)#',
+            $unprefixedPath
+        ) || (bool) preg_match('#^packages/[^/]+/book$#', $unprefixedPath);
     @endphp
+    <meta name="robots" content="{{ $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
     <meta property="og:locale" content="{{ $ogLocales[$currentLocale] ?? 'en_PH' }}">
     @foreach ($ogLocales as $code => $og)
         @if ($code !== $currentLocale)
@@ -141,6 +144,9 @@
     <script>window.Ziggy = Ziggy;</script>
     @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
     @inertiaHead
+    @if (empty($__inertiaSsrResponse))
+    <title inertia>VisitCamSur | Book CamSur Tours, Hotels & Packages</title>
+    @endif
 </head>
 
 <body class="font-sans antialiased">

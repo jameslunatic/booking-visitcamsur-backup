@@ -146,7 +146,17 @@ const fetchUser = async () => {
 
 const props = defineProps<{ id: [String, Number]; fallback?: any; articleID: [String, Number] }>();
 
-const pkg = ref<any | null>(props.fallback || null);
+function hasRecord(data: any) {
+    return Boolean(data && (data.id || data.title || data.name));
+}
+
+function articleIndex(data: any) {
+    const articles = Array.isArray(data?.articles) ? data.articles : [];
+    const index = articles.findIndex((item: any) => String(item?.id) === String(props.articleID));
+    return index >= 0 ? index : 0;
+}
+
+const pkg = ref<any | null>(hasRecord(props.fallback) ? props.fallback : null);
 
 const experienceUrl = computed(() => {
     const articleID = props.articleID || pkg.value?.articles?.[0]?.id;
@@ -163,13 +173,13 @@ const experienceJsonLd = computed(() =>
         location: pkg.value?.location,
     }),
 );
-const loading = ref(true);
+const loading = ref(!pkg.value);
 const error = ref('');
 const galleryIndex = ref(0);
 const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
-const currentArticle = ref(0);
+const currentArticle = ref(articleIndex(pkg.value));
 
 const cacheKey = `experienceDetails_${props.id}`;
 
@@ -201,7 +211,6 @@ const breadcrumbItems = computed(() => [
 ]);
 
 onMounted(async () => {
-    loading.value = true;
     error.value = '';
     // Try cache first
     const cache = localStorage.getItem(cacheKey);
@@ -210,11 +219,15 @@ onMounted(async () => {
         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
             // 10 min
             pkg.value = parsed.data;
+            currentArticle.value = articleIndex(pkg.value);
             loading.value = false;
             // Fetch fresh in background but don't overwrite current data
             fetchExperienceDetails(false);
             return;
         }
+    }
+    if (!pkg.value) {
+        loading.value = true;
     }
     await fetchExperienceDetails(true);
 });
@@ -230,6 +243,7 @@ async function fetchExperienceDetails(updateCache = true) {
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;
+            currentArticle.value = articleIndex(pkg.value);
         }
         // Fallback for missing fields
         if (props.fallback) {
@@ -252,11 +266,13 @@ async function fetchExperienceDetails(updateCache = true) {
             );
         }
     } catch (e: any) {
-        // If fetch fails, use fallback if available
-        if (props.fallback) {
+        if (!pkg.value && hasRecord(props.fallback)) {
             pkg.value = props.fallback;
+            currentArticle.value = articleIndex(pkg.value);
         }
-        error.value = t('errors.loadExperience');
+        if (!pkg.value) {
+            error.value = t('errors.loadExperience');
+        }
     } finally {
         loading.value = false;
     }

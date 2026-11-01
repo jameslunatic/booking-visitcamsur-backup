@@ -58,7 +58,6 @@
                             v-for="pkg in filteredArticles"
                             :key="pkg.id"
                             :href="route('articles.show', pkg.id)"
-                            :data="{ fallback: pkg }"
                             class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[14rem] md:flex-row"
                         >
                             <!-- Left: Details -->

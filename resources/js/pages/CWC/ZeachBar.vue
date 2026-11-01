@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import ZeachBarBanner from '@/components/CWC/ZeachBarBanner.vue';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import { ref, onMounted, computed, watch } from 'vue';
 import axios from 'axios';
-import { Head, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -180,8 +182,14 @@ const goToMenuItem = (itemId: number) => {
 };
 </script>
 <template>
+    <SeoHead
+        :title="$t('meta.zeachBar.title')"
+        :description="$t('meta.zeachBar.description')"
+        :canonical="namedUrl('cwc.zeach-bar')"
+        :image="absoluteAsset('/images/cwc_logo.png')"
+        :json-ld="webPage($t('meta.zeachBar.title'), $t('meta.zeachBar.description'), namedUrl('cwc.zeach-bar'))"
+    />
     <div>
-        <Head title="Zeach Bar" />
         <div class="relative">
             <ZeachBarBanner
                 :user="user"

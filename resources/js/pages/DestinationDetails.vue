@@ -290,7 +290,12 @@ const fetchUser = async () => {
 };
 
 const props = defineProps<{ id: string; fallback?: any }>();
-const pkg = ref<any | null>(props.fallback || null);
+
+function hasRecord(data: any) {
+    return Boolean(data && (data.id || data.title || data.name));
+}
+
+const pkg = ref<any | null>(hasRecord(props.fallback) ? props.fallback : null);
 
 const destinationUrl = computed(() => namedUrl('destinations.show', { id: props.id }));
 
@@ -303,7 +308,7 @@ const destinationJsonLd = computed(() =>
         location: pkg.value?.address || pkg.value?.location,
     }),
 );
-const loading = ref(true);
+const loading = ref(!pkg.value);
 const error = ref('');
 const galleryIndex = ref(0);
 const showFullDescription = ref(false);
@@ -387,7 +392,6 @@ function getInitials(name: string) {
 }
 
 onMounted(async () => {
-    loading.value = true;
     error.value = '';
     // Try cache first
     const cache = localStorage.getItem(cacheKey);
@@ -401,6 +405,9 @@ onMounted(async () => {
             fetchDestinationDetails(false);
             return;
         }
+    }
+    if (!pkg.value) {
+        loading.value = true;
     }
     await fetchDestinationDetails(true);
 });
@@ -447,11 +454,12 @@ async function fetchDestinationDetails(updateCache = true) {
             );
         }
     } catch (e: any) {
-        // If fetch fails, use fallback if available
-        if (props.fallback) {
+        if (!pkg.value && hasRecord(props.fallback)) {
             pkg.value = props.fallback;
         }
-        error.value = t('errors.loadDestination');
+        if (!pkg.value) {
+            error.value = t('errors.loadDestination');
+        }
     } finally {
         loading.value = false;
     }
