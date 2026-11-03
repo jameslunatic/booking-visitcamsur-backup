@@ -160,7 +160,7 @@
                                 </div>
 
                                 <!-- Previous Image -->
-                                <button
+                                <!-- <button
                                     v-if="pkg.images.length > 1"
                                     type="button"
                                     aria-label="Previous photo"
@@ -185,10 +185,10 @@
                                             d="M15 19l-7-7 7-7"
                                         />
                                     </svg>
-                                </button>
+                                </button> -->
 
                                 <!-- Next Image -->
-                                <button
+                                <!-- <button
                                     v-if="pkg.images.length > 1"
                                     type="button"
                                     aria-label="Next photo"
@@ -211,7 +211,7 @@
                                             d="M9 5l7 7-7 7"
                                         />
                                     </svg>
-                                </button>
+                                </button> -->
                             </div>
 
                             <!-- Secondary Images -->
