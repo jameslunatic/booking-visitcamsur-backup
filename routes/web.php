@@ -150,7 +150,7 @@ Route::prefix('{locale}')->where(['locale' => implode('|', SetLocale::SUPPORTED)
 
     Route::get('profile', function () {
         return Inertia::render('UserProfile');
-    })->name('profile.edit');
+    })->name('localized.profile');
 
     Route::get('profile/liked-packages', function () {
         return Inertia::render('UserLikedPackages');
