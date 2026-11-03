@@ -9,7 +9,7 @@ const props = withDefaults(
         /** Full-width layout for the mobile menu. */
         block?: boolean;
         /** Show the two-letter code (e.g. EN) instead of the full name. */
-        short?: boolean;
+        // short?: boolean;
     }>(),
     { light: false, block: false, short: false },
 );
@@ -112,7 +112,15 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
                 </svg>
                 <span :lang="locale">{{ props.short ? locale.toUpperCase() : currentLabel }}</span>
             </span>
-            <svg class="h-3.5 w-3.5 transition-transform" :class="isOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg
+                class="h-3.5 w-3.5 transition-transform"
+                :class="isOpen ? 'rotate-180' : ''"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
                 <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
             </svg>
         </button>
@@ -126,7 +134,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
             :aria-label="t('languageSelector.label')"
             :aria-activedescendant="`${listId}-${SUPPORTED_LOCALES[activeIndex]}`"
             class="z-50 mt-1 min-w-40 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7ad1]"
-            :class="props.block ? 'relative w-full' : 'absolute right-0 top-full'"
+            :class="props.block ? 'relative w-full' : 'absolute top-full right-0'"
             @keydown="onListKeydown"
         >
             <li
@@ -136,7 +144,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
                 role="option"
                 :lang="code"
                 :aria-selected="code === locale"
-                class="flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm first:pt-3 last:pb-3 text-slate-800"
+                class="flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm text-slate-800 first:pt-3 last:pb-3"
                 :class="[index === activeIndex ? 'bg-blue-50' : '', code === locale ? 'font-semibold text-[#3d7ad1]' : '']"
                 @click="select(code)"
                 @mouseenter="activeIndex = index"
