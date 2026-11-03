@@ -64,41 +64,29 @@ function isZeroRating(value: number | null | undefined) {
 }
 
 async function fetchUser() {
-    const token = localStorage.getItem('token');
-
-    if (!token) {
-        isLoadingUser.value = false;
-        return;
-    }
-
-    // Show the loading indicator only when the request takes longer than 300ms.
-    loadingTimer = setTimeout(() => {
-        showLoadingState.value = true;
-    }, 300);
-
-    // Update the loading message if the request takes longer than 1.5 seconds.
-    slowLoadingTimer = setTimeout(() => {
-        isTakingLong.value = true;
-    }, 1500);
+    isLoadingUser.value = true;
 
     try {
-        const res = await axios.get('https://www.visitcamsur.com/api/user', {
+        const token = localStorage.getItem('token');
+
+        if (!token) {
+            user.value = null;
+            return;
+        }
+
+        const response = await axios.get(`${API_BASE}/user`, {
             headers: {
                 Authorization: `Bearer ${token}`,
+                Accept: 'application/json',
             },
         });
 
-        user.value = res.data;
-    } catch (err) {
-        console.error('Invalid token or expired', err);
+        user.value = response.data;
+    } catch (error) {
+        console.error('Failed to fetch user:', error);
+        user.value = null;
     } finally {
         isLoadingUser.value = false;
-
-        clearTimeout(loadingTimer);
-        clearTimeout(slowLoadingTimer);
-
-        showLoadingState.value = false;
-        isTakingLong.value = false;
     }
 }
 
