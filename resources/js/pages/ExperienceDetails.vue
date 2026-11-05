@@ -1,11 +1,4 @@
 <template>
-    <SeoHead
-        :title="pkg?.title || pkg?.name || $t('meta.experienceDetails.title')"
-        :description="plainText(pkg?.summary || pkg?.description) || $t('meta.experienceDetails.description')"
-        :canonical="experienceUrl"
-        :image="mediaFrom(pkg) || absoluteAsset('/images/logo_blue.png')"
-        :json-ld="experienceJsonLd"
-    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -17,6 +10,21 @@
         ></div>
         <div class="flex min-h-screen flex-col">
             <AppHeader :user="user" :isLoading="isLoadingUser" />
+
+            <Head>
+                <title>{{ seoTitle }}</title>
+                <meta name="description" :content="seoDescription" />
+                <link rel="canonical" :href="canonicalUrl" />
+                <meta property="og:type" content="article" />
+                <meta property="og:url" :content="canonicalUrl" />
+                <meta property="og:title" :content="seoTitle" />
+                <meta property="og:description" :content="seoDescription" />
+                <meta property="og:image" :content="seoImage" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="seoTitle" />
+                <meta name="twitter:description" :content="seoDescription" />
+                <meta name="twitter:image" :content="seoImage" />
+            </Head>
 
             <!-- <CategoryIcons /> -->
             <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
@@ -105,14 +113,13 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, mediaFrom, namedUrl, plainText, touristAttraction } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import Comments from '@/components/Comments.vue';
-import { Link } from '@inertiajs/vue3';
+import { t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -146,40 +153,40 @@ const fetchUser = async () => {
 
 const props = defineProps<{ id: [String, Number]; fallback?: any; articleID: [String, Number] }>();
 
-function hasRecord(data: any) {
-    return Boolean(data && (data.id || data.title || data.name));
-}
-
-function articleIndex(data: any) {
-    const articles = Array.isArray(data?.articles) ? data.articles : [];
-    const index = articles.findIndex((item: any) => String(item?.id) === String(props.articleID));
-    return index >= 0 ? index : 0;
-}
-
-const pkg = ref<any | null>(hasRecord(props.fallback) ? props.fallback : null);
-
-const experienceUrl = computed(() => {
-    const articleID = props.articleID || pkg.value?.articles?.[0]?.id;
-    if (!props.id || !articleID) return '';
-    return namedUrl('experiences.show', { id: String(props.id), articleID: String(articleID) });
-});
-
-const experienceJsonLd = computed(() =>
-    touristAttraction({
-        name: pkg.value?.title || pkg.value?.name,
-        description: pkg.value?.summary || pkg.value?.description,
-        image: mediaFrom(pkg.value),
-        url: experienceUrl.value,
-        location: pkg.value?.location,
-    }),
-);
-const loading = ref(!pkg.value);
+const pkg = ref<any | null>(props.fallback || null);
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);
 const showFullDescription = ref(false);
 const searchQuery = ref('');
 const recommendations = ref<any[]>([]);
-const currentArticle = ref(articleIndex(pkg.value));
+const currentArticle = ref(0);
+
+const seoTitle = computed(() => {
+    const article = pkg.value?.articles?.[currentArticle.value];
+    const title = article?.title || pkg.value?.title;
+    return limitSeoTitle(title ? `${title} | VisitCamSur` : t('meta.experienceDetails.title'));
+});
+const seoDescription = computed(() => {
+    const article = pkg.value?.articles?.[currentArticle.value];
+    const summary = article?.summary || article?.excerpt || article?.description || pkg.value?.excerpt || pkg.value?.description;
+    if (!summary) return t('meta.experienceDetails.description');
+    const text = String(summary)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+});
+const seoImage = computed(() => {
+    const article = pkg.value?.articles?.[currentArticle.value];
+    const image = article?.featured_image?.full_url || article?.featured_image?.url || article?.images?.[0]?.full_url || article?.images?.[0]?.url;
+    if (!image) return `${SITE_URL}/images/Home%20Assets/bg5.jpg`;
+    return image.startsWith('http') ? image : `https://admin.visitcamsur.com${image.startsWith('/') ? '' : '/'}${image}`;
+});
+const canonicalUrl = computed(
+    () => `${SITE_URL}/experiences/${props.id}/articles/${pkg.value?.articles?.[currentArticle.value]?.id || props.articleID}`,
+);
 
 const cacheKey = `experienceDetails_${props.id}`;
 
@@ -211,6 +218,7 @@ const breadcrumbItems = computed(() => [
 ]);
 
 onMounted(async () => {
+    loading.value = true;
     error.value = '';
     // Try cache first
     const cache = localStorage.getItem(cacheKey);
@@ -219,15 +227,11 @@ onMounted(async () => {
         if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
             // 10 min
             pkg.value = parsed.data;
-            currentArticle.value = articleIndex(pkg.value);
             loading.value = false;
             // Fetch fresh in background but don't overwrite current data
             fetchExperienceDetails(false);
             return;
         }
-    }
-    if (!pkg.value) {
-        loading.value = true;
     }
     await fetchExperienceDetails(true);
 });
@@ -243,7 +247,6 @@ async function fetchExperienceDetails(updateCache = true) {
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;
-            currentArticle.value = articleIndex(pkg.value);
         }
         // Fallback for missing fields
         if (props.fallback) {
@@ -266,13 +269,11 @@ async function fetchExperienceDetails(updateCache = true) {
             );
         }
     } catch (e: any) {
-        if (!pkg.value && hasRecord(props.fallback)) {
+        // If fetch fails, use fallback if available
+        if (props.fallback) {
             pkg.value = props.fallback;
-            currentArticle.value = articleIndex(pkg.value);
         }
-        if (!pkg.value) {
-            error.value = t('errors.loadExperience');
-        }
+        error.value = t('errors.loadExperience');
     } finally {
         loading.value = false;
     }

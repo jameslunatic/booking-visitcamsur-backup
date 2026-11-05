@@ -74,16 +74,16 @@ async function fetchUser() {
             return;
         }
 
-        const response = await axios.get(`${API_BASE}/user`, {
+        const { data } = await axios.get(`${API_BASE}/user`, {
             headers: {
                 Authorization: `Bearer ${token}`,
                 Accept: 'application/json',
             },
         });
 
-        user.value = response.data;
+        user.value = data;
     } catch (error) {
-        console.error('Failed to fetch user:', error);
+        console.error('Profile authentication error:', error);
         user.value = null;
     } finally {
         isLoadingUser.value = false;

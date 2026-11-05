@@ -9,7 +9,7 @@ import { useI18n } from '@/utils/i18n';
 import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 import { ChevronLeft, Eye, EyeOff, LoaderCircle } from 'lucide-vue-next';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const { t } = useI18n();
 
@@ -30,11 +30,11 @@ const totalSteps = 3;
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
 
-const steps = [
+const steps = computed(() => [
     { number: 1, title: t('authPages.sendOtp'), description: t('authPages.enterEmailToReceiveOtp') },
     { number: 2, title: t('authPages.verifyOtp'), description: t('authPages.enterOtpSentToEmail') },
     { number: 3, title: t('authPages.resetPassword'), description: t('authPages.createNewPassword') },
-];
+]);
 
 const sendOtp = async () => {
     try {

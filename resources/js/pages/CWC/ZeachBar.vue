@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import ZeachBarBanner from '@/components/CWC/ZeachBarBanner.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
-import { ref, onMounted, computed, watch } from 'vue';
+import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { router } from '@inertiajs/vue3';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -78,7 +76,7 @@ const categories = computed(() => {
                 categoryMap.set(item.category_id, {
                     id: item.category_id,
                     name: categoryName,
-                    count: 0
+                    count: 0,
                 });
             }
             categoryMap.get(item.category_id)!.count++;
@@ -94,9 +92,7 @@ const groupedMenu = computed(() => {
     let filtered = menu.value;
 
     if (searchQuery.value) {
-        filtered = filtered.filter((item: any) =>
-            item.name?.toLowerCase().includes(searchQuery.value.toLowerCase())
-        );
+        filtered = filtered.filter((item: any) => item.name?.toLowerCase().includes(searchQuery.value.toLowerCase()));
     }
 
     filtered.forEach((item: any) => {
@@ -112,7 +108,7 @@ const groupedMenu = computed(() => {
         .map(([categoryId, items]) => ({
             id: categoryId,
             name: categoryNameMapLocal.get(categoryId) || `Category ${categoryId}`,
-            items: items
+            items: items,
         }))
         .sort((a, b) => a.name.localeCompare(b.name));
 });
@@ -144,7 +140,7 @@ const scrollToCategory = (categoryId: number) => {
         const offsetPosition = elementPosition + window.pageYOffset - offset;
         window.scrollTo({
             top: offsetPosition,
-            behavior: 'smooth'
+            behavior: 'smooth',
         });
     }
 };
@@ -162,7 +158,7 @@ const isCategoryExpanded = (categoryId: number) => {
 };
 
 const getImageUrl = (item: any) => {
-    if (item.image_url === "https://cwc.plgucamsur.com/img/sample-food.jpg"){
+    if (item.image_url === 'https://cwc.plgucamsur.com/img/sample-food.jpg') {
         if (item.additional_image_urls && item.additional_image_urls.length > 0) {
             return item.additional_image_urls[0];
         }
@@ -182,83 +178,79 @@ const goToMenuItem = (itemId: number) => {
 };
 </script>
 <template>
-    <SeoHead
-        :title="$t('meta.zeachBar.title')"
-        :description="$t('meta.zeachBar.description')"
-        :canonical="namedUrl('cwc.zeach-bar')"
-        :image="absoluteAsset('/images/cwc_logo.png')"
-        :json-ld="webPage($t('meta.zeachBar.title'), $t('meta.zeachBar.description'), namedUrl('cwc.zeach-bar'))"
-    />
     <div>
-        <div class="relative">
-            <ZeachBarBanner
-                :user="user"
-                :isLoadingUser="isLoadingUser"
-                :showSearch="true"
-                v-model:searchQuery="searchQuery"
-                @search="handleSearch"
+        <Head title="Zeach Bar Menu | VisitCamSur">
+            <meta name="description" content="Browse the Zeach Bar menu at CWC, with food and drinks served beside the CamSur Watersports Complex." />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content="Zeach Bar Menu | VisitCamSur" />
+            <meta
+                property="og:description"
+                content="Browse the Zeach Bar menu at CWC, with food and drinks served beside the CamSur Watersports Complex."
             />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/CWC%20Assets/zeach-1.png" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" content="Zeach Bar Menu | VisitCamSur" />
+            <meta
+                name="twitter:description"
+                content="Browse the Zeach Bar menu at CWC, with food and drinks served beside the CamSur Watersports Complex."
+            />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/CWC%20Assets/zeach-1.png" />
+        </Head>
+        <div class="relative">
+            <ZeachBarBanner :user="user" :isLoadingUser="isLoadingUser" :showSearch="true" v-model:searchQuery="searchQuery" @search="handleSearch" />
 
             <!-- Menu Section -->
-            <div class="container mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-6 md:py-8">
+            <div class="container mx-auto px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
                 <div v-if="isLoadingMenu || isLoadingCategories">
                     <!-- Skeleton Category Filter -->
                     <div class="mb-6">
-                        <div class="overflow-x-auto categories-scrollbar">
-                            <div class="flex gap-3 pb-2 min-w-max">
+                        <div class="categories-scrollbar overflow-x-auto">
+                            <div class="flex min-w-max gap-3 pb-2">
                                 <div
                                     v-for="i in 8"
                                     :key="i"
-                                    class="h-10 sm:h-11 md:h-12 w-24 sm:w-28 md:w-32 rounded-full bg-gray-200 skeleton-shimmer"
+                                    class="skeleton-shimmer h-10 w-24 rounded-full bg-gray-200 sm:h-11 sm:w-28 md:h-12 md:w-32"
                                 ></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Skeleton Category Groups -->
-                    <div
-                        v-for="i in 3"
-                        :key="i"
-                        class="mb-12"
-                    >
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-3 sm:gap-0">
-                            <div class="h-7 sm:h-8 md:h-9 w-32 sm:w-40 md:w-48 bg-gray-200 rounded skeleton-shimmer"></div>
-                            <div class="h-8 sm:h-9 md:h-10 w-24 sm:w-28 md:w-32 bg-gray-200 rounded-lg skeleton-shimmer"></div>
+                    <div v-for="i in 3" :key="i" class="mb-12">
+                        <div class="mb-4 flex flex-col items-start justify-between gap-3 sm:mb-6 sm:flex-row sm:items-center sm:gap-0">
+                            <div class="skeleton-shimmer h-7 w-32 rounded bg-gray-200 sm:h-8 sm:w-40 md:h-9 md:w-48"></div>
+                            <div class="skeleton-shimmer h-8 w-24 rounded-lg bg-gray-200 sm:h-9 sm:w-28 md:h-10 md:w-32"></div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-                            <div
-                                v-for="j in 8"
-                                :key="j"
-                                class="bg-white rounded-xl shadow-md overflow-hidden"
-                            >
-                                <div class="aspect-square bg-gray-200 skeleton-shimmer"></div>
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+                            <div v-for="j in 8" :key="j" class="overflow-hidden rounded-xl bg-white shadow-md">
+                                <div class="skeleton-shimmer aspect-square bg-gray-200"></div>
                                 <div class="p-3 sm:p-4">
-                                    <div class="h-5 sm:h-6 bg-gray-200 rounded mb-2 skeleton-shimmer"></div>
-                                    <div class="h-5 sm:h-6 bg-gray-200 rounded mb-3 sm:mb-4 w-3/4 skeleton-shimmer"></div>
-                                    <div class="h-7 sm:h-8 bg-gray-200 rounded w-20 sm:w-24 skeleton-shimmer"></div>
+                                    <div class="skeleton-shimmer mb-2 h-5 rounded bg-gray-200 sm:h-6"></div>
+                                    <div class="skeleton-shimmer mb-3 h-5 w-3/4 rounded bg-gray-200 sm:mb-4 sm:h-6"></div>
+                                    <div class="skeleton-shimmer h-7 w-20 rounded bg-gray-200 sm:h-8 sm:w-24"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div v-else-if="menuError" class="text-center text-2xl font-bold py-8 text-red-500">{{ menuError }}</div>
+                <div v-else-if="menuError" class="py-8 text-center text-2xl font-bold text-red-500">{{ menuError }}</div>
                 <template v-else>
                     <!-- Categories Filter -->
                     <div class="mb-6">
-                        <div class="overflow-x-auto categories-scrollbar">
-                            <div class="flex gap-3 pb-2 min-w-max">
+                        <div class="categories-scrollbar overflow-x-auto">
+                            <div class="flex min-w-max gap-3 pb-2">
                                 <button
                                     @click="selectCategory(null)"
                                     class="cursor-pointer"
                                     :class="[
-                                        'px-3 py-2 sm:px-4 sm:py-2.5 md:px-6 md:py-3 rounded-full font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200',
-                                        selectedCategory === null
-                                            ? 'bg-black text-white shadow-lg'
-                                            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                        'rounded-full px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-200 sm:px-4 sm:py-2.5 sm:text-sm md:px-6 md:py-3',
+                                        selectedCategory === null ? 'bg-black text-white shadow-lg' : 'bg-gray-200 text-gray-700 hover:bg-gray-300',
                                     ]"
                                 >
                                     All Items
-                                    <span class="ml-1 sm:ml-2 text-[10px] sm:text-xs opacity-75">({{ groupedMenu.reduce((sum, g) => sum + g.items.length, 0) }})</span>
+                                    <span class="ml-1 text-[10px] opacity-75 sm:ml-2 sm:text-xs"
+                                        >({{ groupedMenu.reduce((sum, g) => sum + g.items.length, 0) }})</span
+                                    >
                                 </button>
                                 <button
                                     v-for="category in categories"
@@ -266,20 +258,20 @@ const goToMenuItem = (itemId: number) => {
                                     @click="selectCategory(category.id)"
                                     class="cursor-pointer"
                                     :class="[
-                                        'px-3 py-2 sm:px-4 sm:py-2.5 md:px-6 md:py-3 rounded-full font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200',
+                                        'rounded-full px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-200 sm:px-4 sm:py-2.5 sm:text-sm md:px-6 md:py-3',
                                         selectedCategory === category.id
                                             ? 'bg-slate-800 text-white shadow-lg'
-                                            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                            : 'bg-gray-200 text-gray-700 hover:bg-gray-300',
                                     ]"
                                 >
                                     {{ category.name }}
-                                    <span class="ml-1 sm:ml-2 text-[10px] sm:text-xs opacity-75">({{ category.count }})</span>
+                                    <span class="ml-1 text-[10px] opacity-75 sm:ml-2 sm:text-xs">({{ category.count }})</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div v-if="groupedMenu.length === 0" class="text-center text-base sm:text-lg md:text-xl py-6 sm:py-8 text-gray-500">
+                    <div v-if="groupedMenu.length === 0" class="py-6 text-center text-base text-gray-500 sm:py-8 sm:text-lg md:text-xl">
                         No items found matching your search.
                     </div>
                     <template v-else>
@@ -288,45 +280,45 @@ const goToMenuItem = (itemId: number) => {
                             :key="group.id"
                             :id="`category-${group.id}`"
                             class="mb-12 scroll-mt-24"
-                            :class="{ 'hidden': selectedCategory !== null && selectedCategory !== group.id }"
+                            :class="{ hidden: selectedCategory !== null && selectedCategory !== group.id }"
                         >
-                            <div class="flex flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-3 sm:gap-0">
-                                <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800">{{ group.name }}</h2>
+                            <div class="mb-4 flex flex-row items-start justify-between gap-3 sm:mb-6 sm:items-center sm:gap-0">
+                                <h2 class="text-xl font-bold text-slate-800 sm:text-2xl md:text-3xl">{{ group.name }}</h2>
                                 <button
                                     @click="toggleCategory(group.id)"
                                     v-if="group.items.length > 4"
-                                    class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-black text-white font-medium hover:bg-slate-700 transition-colors text-xs sm:text-sm cursor-pointer whitespace-nowrap"
+                                    class="cursor-pointer rounded-lg bg-black px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-slate-700 sm:px-4 sm:py-2 sm:text-sm"
                                 >
                                     {{ isCategoryExpanded(group.id) ? 'Show Less' : `See All (${group.items.length})` }}
                                 </button>
                             </div>
-                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
                                 <div
-                                    v-for="item in (isCategoryExpanded(group.id) ? group.items : group.items.slice(0, 4))"
+                                    v-for="item in isCategoryExpanded(group.id) ? group.items : group.items.slice(0, 4)"
                                     :key="item.id"
                                     @click="goToMenuItem(item.id)"
-                                    class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer"
+                                    class="group cursor-pointer overflow-hidden rounded-xl bg-white shadow-md transition-all duration-300 hover:shadow-xl"
                                 >
                                     <div class="relative aspect-square overflow-hidden bg-gray-100">
                                         <img
                                             :src="getImageUrl(item)"
                                             :alt="item.name"
-                                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                                             loading="lazy"
-                                            @error="(e: any) => e.target.src = '/images/logo_blue.png'"
+                                            @error="(e: any) => (e.target.src = '/images/logo_blue.png')"
                                         />
-                                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                                        <div class="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10"></div>
                                     </div>
                                     <div class="p-3 sm:p-4">
-                                        <h3 class="text-sm sm:text-lg text-gray-900 line-clamp-2 min-h-[2rem] sm:min-h-[3.5rem] mb-2">
+                                        <h3 class="mb-2 line-clamp-2 min-h-[2rem] text-sm text-gray-900 sm:min-h-[3.5rem] sm:text-lg">
                                             {{ item.name }}
                                         </h3>
                                         <div class="flex items-center justify-between sm:mt-3">
-                                            <span class="text-base sm:text-2xl font-bold text-slate-800">
+                                            <span class="text-base font-bold text-slate-800 sm:text-2xl">
                                                 {{ formatPrice(item.price) }}
                                             </span>
                                         </div>
-                                        <p v-if="item.desc" class="text-xs sm:text-sm text-gray-600 mt-2 line-clamp-2">
+                                        <p v-if="item.desc" class="mt-2 line-clamp-2 text-xs text-gray-600 sm:text-sm">
                                             {{ item.desc }}
                                         </p>
                                     </div>
@@ -352,13 +344,7 @@ const goToMenuItem = (itemId: number) => {
 }
 
 .skeleton-shimmer {
-    background: linear-gradient(
-        90deg,
-        #f0f0f0 0%,
-        #e0e0e0 20%,
-        #f0f0f0 40%,
-        #f0f0f0 100%
-    );
+    background: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 20%, #f0f0f0 40%, #f0f0f0 100%);
     background-size: 2000px 100%;
     animation: shimmer 2s infinite;
 }
