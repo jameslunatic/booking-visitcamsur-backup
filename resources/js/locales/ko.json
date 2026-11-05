@@ -1,8 +1,11 @@
 {
     "howToGetHere": {
         "airplaneTitle": "항공편으로 오시는 길",
+        "airplaneMetaDescription": "마닐라에서 비콜 국제공항으로 이동한 뒤 차량으로 나가, 필리 또는 캠수르 리조트까지 가는 방법을 확인하세요.",
         "busTitle": "시외버스로 오시는 길",
+        "busMetaDescription": "쿠바오, 파사이, PITX에서 나가시티까지 운행하는 버스를 비교하고 캠수르 여행을 계획하세요.",
         "privateVehicleTitle": "자가용으로 오시는 길",
+        "privateVehicleMetaDescription": "SLEX, STAR Tollway, 범필리핀 고속도로를 이용해 메트로 마닐라에서 캠수르까지 운전하는 경로를 확인하세요.",
         "averageTravelTime": "평균 이동 시간",
         "busTravelTime": "8~10시간",
         "drivingTravelTime": "8~10시간",
@@ -54,6 +57,97 @@
         "phone": "전화:",
         "email": "이메일:",
         "connect": "소셜 미디어에서 만나요"
+    },
+    "helpPage": {
+        "headingLine1": "캠수르가 기다립니다,",
+        "headingLine2": "탭할 때마다 시작되는 모험",
+        "intro1": "캠수르를 경험할 준비가 되셨나요? Visit CamSur에서 현지 음식, 상점, 모험, 여행지를 찾아보세요.",
+        "intro2": "현지 맛집과 아름다운 풍경부터 야외 활동과 숨은 명소까지 여행 아이디어를 만나보세요.",
+        "intro3": "캠수르를 새롭게 즐길 방법을 계속 소개합니다. 다시 방문해 다음 여행을 계획해 보세요.",
+        "intro4": "모험은 여기서 시작됩니다. Visit CamSur와 함께 둘러보세요.",
+        "faqTitle": "자주 묻는 질문",
+        "privacyLink": "개인정보 처리방침",
+        "termsLink": "이용약관",
+        "contactLink": "문의하기",
+        "landscapeAlt": "카마리네스수르 풍경",
+        "logoAlt": "Visit CamSur 로고",
+        "faqs": [
+            {
+                "question": "VisitCamSur는 무엇인가요?",
+                "answer": "VisitCamSur는 캠수르의 공식 관광 및 예약 플랫폼으로 투어, 숙박, 이벤트, 여행 가이드를 제공합니다."
+            },
+            {
+                "question": "캠수르는 무엇으로 유명한가요?",
+                "answer": "카라모안 제도, CWC 웨이크보딩, 이사로그산, 해변, 폭포, 비콜라노 음식으로 유명합니다."
+            },
+            {
+                "question": "캠수르에서 어떤 활동을 할 수 있나요?",
+                "answer": "CWC 웨이크보딩, 필리 그로브 골프, 피클볼, 카라모안 섬 호핑, 산악자전거, ATV, 폭포 트레킹과 하이킹을 즐길 수 있습니다."
+            },
+            {
+                "question": "캠수르의 주요 여행지는 어디인가요?",
+                "answer": "카라모안, 티가온, 립마난, 파사카오, 시루마, 라고노이가 인기 여행지이며 해변, 호수, 산, 폭포가 있습니다."
+            },
+            {
+                "question": "CamSur Watersports Complex는 무엇인가요?",
+                "answer": "CWC는 캠수르에 있는 6헥타르 규모의 케이블 파크로 웨이크보딩과 웨이크스케이팅, 다양한 활동과 Zeach Bar를 제공합니다."
+            },
+            {
+                "question": "필리 그로브 골프 클럽은 어디에 있나요?",
+                "answer": "필리 그로브는 이사로그산 전망을 갖춘 캠수르의 9홀 골프 코스로 장비 대여도 가능합니다."
+            },
+            {
+                "question": "고타 빌리지 리조트는 어디에 있나요?",
+                "answer": "고타 빌리지 리조트는 캠수르 카라모안의 해변 리조트로 카바나와 섬 호핑 투어를 이용할 수 있습니다."
+            },
+            {
+                "question": "Villa Del Rey에는 어떤 숙소가 있나요?",
+                "answer": "Villa Del Rey에서는 빌라, 캐빈, 드웰 객실, 카바나를 예약할 수 있습니다."
+            }
+        ]
+    },
+    "chatPage": {
+        "title": "채팅 문의",
+        "description": "캠수르 여행 및 예약 관련 문의는 VisitCamSur에 연락해 주세요."
+    },
+    "privacyPage": {
+        "title": "개인정보 처리방침",
+        "intro": "이 방침은 웹사이트 이용 시 개인정보를 수집, 사용, 보호하는 방법을 설명합니다.",
+        "collectionTitle": "수집하는 정보",
+        "personalInfo": "가입 또는 예약 시 제공하는 이름, 이메일, 연락처 등의 개인정보.",
+        "usageData": "방문한 페이지와 사이트에서 수행한 작업을 포함한 이용 데이터.",
+        "technicalData": "IP 주소, 브라우저 종류, 기기 정보 등의 기술 데이터.",
+        "useTitle": "정보 이용 방법",
+        "useBookings": "예약을 처리하고 요청한 서비스를 제공하기 위해 사용합니다.",
+        "useImprove": "웹사이트와 사용자 경험을 개선하기 위해 사용합니다.",
+        "useCommunicate": "업데이트, 혜택, 중요 안내를 전달하기 위해 사용합니다.",
+        "protectionTitle": "정보 보호",
+        "protectionText": "보안 조치를 통해 정보를 보호합니다. 법률상 필요한 경우나 요청한 서비스를 제공하는 경우를 제외하고 정보를 공유하지 않습니다.",
+        "rightsTitle": "사용자의 권리",
+        "rightsAccess": "개인정보의 열람, 수정 또는 삭제를 요청할 수 있습니다.",
+        "rightsContact": "개인정보 관련 문의는 info@visitcamsur.com 으로 연락해 주세요.",
+        "updated": "이 방침은 변경될 수 있습니다. 최신 내용은 이 페이지에서 확인하세요."
+    },
+    "termsPage": {
+        "title": "이용약관",
+        "intro": "Visit CamSur에 접속하거나 이용하면 본 이용약관에 동의하는 것으로 간주됩니다. 내용을 주의 깊게 읽어 주세요.",
+        "websiteTitle": "웹사이트 이용",
+        "websiteLaw": "관련 법률과 규정을 준수하여 웹사이트를 이용하세요.",
+        "websiteMisuse": "웹사이트를 오용하거나 정상적인 작동을 방해하지 마세요.",
+        "websiteAccuracy": "제공하는 정보는 정확하고 최신 상태여야 합니다.",
+        "bookingTitle": "예약 및 등록",
+        "bookingAvailability": "예약은 이용 가능 여부와 확인을 조건으로 합니다.",
+        "bookingAccount": "계정 정보의 기밀을 유지할 책임은 사용자에게 있습니다.",
+        "bookingCancel": "법률이 허용하는 범위에서 예약을 거부하거나 취소할 수 있습니다.",
+        "intellectualTitle": "지식재산권",
+        "intellectualText": "웹사이트의 콘텐츠, 상표 및 자료는 Visit CamSur 또는 라이선스 제공자의 소유입니다. 허가 없이 복제하거나 배포할 수 없습니다.",
+        "liabilityTitle": "책임의 제한",
+        "liabilityText": "Visit CamSur는 웹사이트 이용 또는 콘텐츠에 대한 의존으로 발생한 손해에 책임지지 않습니다. 웹사이트는 어떠한 보증 없이 제공됩니다.",
+        "changesTitle": "약관 변경",
+        "changesText": "약관은 변경될 수 있습니다. 변경 후에도 웹사이트를 이용하면 새 약관에 동의한 것으로 간주됩니다.",
+        "contactTitle": "문의하기",
+        "contactText": "약관 관련 문의는 info@visitcamsur.com 으로 연락해 주세요.",
+        "updated": "변경 사항을 확인하려면 이 페이지를 정기적으로 확인하세요."
     },
     "authPages": {
         "loginTitle": "로그인",
@@ -373,6 +467,7 @@
         "loadFailed": "리뷰를 불러올 수 없습니다.",
         "pageTitle": "캠수르 리뷰",
         "pageSubtitle": "완벽한 캠수르 모험을 위한 엄선된 리뷰",
+        "count": "리뷰 {count}개",
         "imageAlt": "리뷰 이미지"
     },
     "comments": {
@@ -515,7 +610,14 @@
         "search": "목적지, 액티비티 또는 패키지 검색...",
         "browse": "주제별로 보기",
         "viewAll": "모든 FAQ 보기",
-        "empty": "일치하는 질문이 없습니다."
+        "empty": "일치하는 질문이 없습니다.",
+        "topics": {
+            "planning": "여행 계획",
+            "sports": "스포츠 및 레저",
+            "stays": "숙박 및 패키지",
+            "beaches": "해변 및 섬",
+            "nature": "자연 및 하이킹"
+        }
     },
     "booking": {
         "booking": "예약",
@@ -863,126 +965,88 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur | 투어·호텔·패키지 예약",
-            "ogTitle": "VisitCamSur — 서바이버의 고향, 모험의 고향",
+            "title": "VisitCamSur | CamSur를 탐색하고 예약하기",
+            "ogTitle": "VisitCamSur | CamSur를 탐색하고 예약하기",
+            "tagline": "CamSur를 탐색하고 예약하기",
             "description": "VisitCamSur는 카마리네스수르 공식 관광 및 예약 플랫폼입니다. CWC, 필리 그로브, 피클볼, 빌라 델 레이, 고타 빌리지 리조트의 투어 패키지, 숙박, 체험을 예약하세요."
         },
         "tourPackages": {
-            "title": "카마수르 투어 | VisitCamSur",
-            "ogTitle": "캠수르 투어 패키지 — 카마리네스수르 엄선 어드벤처",
+            "title": "캠수르 투어 패키지 | VisitCamSur",
+            "ogTitle": "캠수르 투어 패키지 | VisitCamSur",
             "description": "카라모안 아일랜드 호핑, 이사로그산 하이킹, 폭포 트레킹, 웨이크보드 등 카마리네스수르의 엄선된 투어 패키지를 둘러보고 예약하세요."
         },
         "accommodations": {
-            "title": "카마수르 숙소 | VisitCamSur",
-            "ogTitle": "캠수르 숙박 패키지 — 호텔, 빌라 및 리조트 예약",
+            "title": "캠수르 숙박 패키지 | VisitCamSur",
+            "ogTitle": "캠수르 숙박 패키지 | VisitCamSur",
             "description": "카마리네스수르 최고의 숙박 패키지를 찾아 예약하세요 — 빌라, 캐빈, 리조트, 호텔."
         },
         "winter": {
-            "title": "윈터 패키지 | VisitCamSur",
-            "ogTitle": "캠수르 겨울 패키지 — 시즌 특가",
+            "title": "캠수르 겨울 여행 | VisitCamSur",
+            "ogTitle": "캠수르 겨울 여행 | VisitCamSur",
             "description": "카마리네스수르 기간 한정 겨울 패키지 — 시원한 계절의 휴가와 연말 여행."
         },
         "upcomingEvents": {
-            "title": "카마수르 이벤트 | VisitCamSur",
-            "ogTitle": "캠수르 다가오는 이벤트 패키지 — 축제 및 이벤트 여행",
+            "title": "캠수르 축제 및 이벤트 숙박 | VisitCamSur",
+            "ogTitle": "캠수르 축제 및 이벤트 숙박 | VisitCamSur",
             "description": "카마리네스수르의 다가오는 축제와 이벤트에 맞춘 숙박 패키지를 예약하세요."
         },
         "experiences": {
-            "title": "카마수르 체험 | VisitCamSur",
-            "ogTitle": "캠수르 체험 — 어드벤처, 투어 및 액티비티",
+            "title": "캠수르 체험 및 액티비티 | VisitCamSur",
+            "ogTitle": "캠수르 체험 및 액티비티 | VisitCamSur",
             "description": "산악자전거, ATV, 아일랜드 호핑, 폭포 트레킹, 웨이크보드 등 카마리네스수르의 잊지 못할 체험을 만나 보세요."
         },
         "articles": {
-            "title": "카마수르 기사 | VisitCamSur",
-            "ogTitle": "캠수르 기사 — 여행 가이드 및 이야기",
+            "title": "캠수르 여행 가이드 및 기사 | VisitCamSur",
+            "ogTitle": "캠수르 여행 가이드 및 기사 | VisitCamSur",
             "description": "카마리네스수르에 관한 엄선된 기사 — 여행 가이드, 현지 정보, 여행지 소개와 이야기."
         },
         "destinations": {
-            "title": "카마수르 여행지 | VisitCamSur",
-            "ogTitle": "캠수르 여행지 — 카마리네스수르 추천 명소",
+            "title": "캠수르 여행지 | VisitCamSur",
+            "ogTitle": "캠수르 여행지 | VisitCamSur",
             "description": "카마리네스수르 최고의 여행지를 탐험하세요 — 카라모안, 티가온, 립마난, 파사카오, 시루마, 라고노이."
         },
         "packageDetails": {
-            "title": "투어 패키지 | VisitCamSur",
-            "titleNamed": "{name} — VisitCamSur에서 예약",
-            "titleWithLocation": "{location}의 {name} — VisitCamSur에서 예약",
+            "title": "캠수르 투어 패키지 | VisitCamSur",
+            "titleNamed": "{name} | VisitCamSur",
+            "titleWithLocation": "{location} {name} | VisitCamSur",
             "description": "VisitCamSur에서 이 카마리네스수르 투어 패키지를 예약하세요 — 서바이버의 고향, 모험의 고향."
         },
         "accommodationDetails": {
-            "title": "숙소 | VisitCamSur",
-            "titleNamed": "{name} — VisitCamSur에서 숙소 예약",
-            "titleWithLocation": "{location}의 {name} — VisitCamSur에서 숙소 예약",
+            "title": "캠수르 숙소 | VisitCamSur",
+            "titleNamed": "{name} | VisitCamSur",
+            "titleWithLocation": "{location} {name} | VisitCamSur",
             "description": "VisitCamSur에서 이 카마리네스수르 숙소를 예약하세요 — 캠수르 휴가가 기다립니다."
         },
+        "destinationDetails": { "title": "캠수르 여행지 | VisitCamSur", "description": "캠수르 여행지의 명소, 방문자 정보, 교통 정보를 확인하세요." },
+        "experienceDetails": {
+            "title": "캠수르 체험 | VisitCamSur",
+            "description": "캠수르의 체험과 액티비티, 여행 정보, 관련 이야기를 살펴보세요."
+        },
+        "eventDetails": { "title": "캠수르 이벤트 | VisitCamSur", "description": "캠수르 이벤트의 날짜, 장소, 주최자 및 방문자 정보를 확인하세요." },
+        "reviews": {
+            "title": "캠수르 여행 후기 | VisitCamSur",
+            "description": "캠수르 여행지, 숙소, 체험에 대한 여행객의 후기와 평점을 확인하세요."
+        },
+        "helpCenter": {
+            "title": "캠수르 도움말 센터 | VisitCamSur",
+            "description": "캠수르 예약, 여행지, 숙박, 투어, 액티비티에 관한 답변을 찾아보세요."
+        },
+        "faqs": {
+            "title": "캠수르 여행 FAQ | VisitCamSur",
+            "description": "웨이크보딩, 골프, 아일랜드 호핑 등 캠수르 여행 계획에 필요한 정보를 확인하세요."
+        },
+        "contact": { "title": "VisitCamSur 문의 | 여행 지원", "description": "캠수르 예약, 여행 정보, 방문자 지원에 관해 VisitCamSur에 문의하세요." },
+        "chat": { "title": "VisitCamSur 채팅 지원 | CamSur", "description": "캠수르 여행 및 예약 관련 문의는 VisitCamSur에 연락해 주세요." },
+        "privacy": {
+            "title": "개인정보 처리방침 | VisitCamSur",
+            "description": "VisitCamSur 관광 및 예약 플랫폼이 개인정보를 수집, 이용, 보호하는 방법을 확인하세요."
+        },
+        "terms": { "title": "이용약관 | VisitCamSur", "description": "VisitCamSur 웹사이트, 계정 및 예약 이용에 적용되는 약관을 확인하세요." },
         "booking": {
             "title": "패키지 선택 - Visit CamSur"
         },
         "cartBooking": {
             "title": "예약 완료하기 - Visit CamSur"
-        },
-        "faqs": {
-            "title": "카마수르 FAQ | VisitCamSur",
-            "description": "카마수르 투어, 웨이크보딩, 골프, 숙소, 섬 여행에 대한 답변입니다."
-        },
-        "help": {
-            "title": "고객센터 | VisitCamSur",
-            "description": "VisitCamSur, CWC, Pili Grove, Gota, Villa Del Rey, Caramoan에 대한 답변입니다."
-        },
-        "contact": {
-            "title": "문의하기 | VisitCamSur",
-            "description": "투어, 숙소, 예약에 대해 VisitCamSur에 문의하세요."
-        },
-        "privacy": {
-            "title": "개인정보 처리방침 | VisitCamSur",
-            "description": "VisitCamSur가 개인정보를 수집, 이용, 보호하는 방법입니다."
-        },
-        "terms": {
-            "title": "이용약관 | VisitCamSur",
-            "description": "VisitCamSur 웹사이트와 예약에 적용되는 약관입니다."
-        },
-        "airplane": {
-            "title": "항공으로 카마수르 | VisitCamSur",
-            "description": "항공편으로 카마리네스 수르에 도착한 뒤 이동하는 방법입니다."
-        },
-        "bus": {
-            "title": "버스로 카마수르 | VisitCamSur",
-            "description": "마닐라와 인근 도시에서 버스로 카마리네스 수르에 가는 방법입니다."
-        },
-        "drive": {
-            "title": "자가용으로 카마수르 | VisitCamSur",
-            "description": "판필리핀 하이웨이를 따라 카마리네스 수르로 운전하는 길입니다."
-        },
-        "eventDetails": {
-            "title": "카마수르 행사 | VisitCamSur",
-            "description": "이 카마수르 행사의 날짜, 장소, 참여 방법입니다."
-        },
-        "experienceDetails": {
-            "title": "카마수르 체험 상세 | VisitCamSur",
-            "description": "이 카마수르 체험의 내용과 예약 방법입니다."
-        },
-        "destinationDetails": {
-            "title": "카마수르 여행지 상세 | VisitCamSur",
-            "description": "이 카마수르 여행지에서 할 수 있는 일입니다."
-        },
-        "articleDetails": {
-            "title": "카마수르 기사 상세 | VisitCamSur",
-            "description": "VisitCamSur의 여행 이야기 또는 가이드입니다."
-        },
-        "reviews": {
-            "title": "카마수르 후기 | VisitCamSur",
-            "description": "VisitCamSur의 카마수르 투어, 숙소, 체험에 대한 이용 후기입니다."
-        },
-        "zeachBar": {
-            "title": "Zeach Bar | VisitCamSur",
-            "description": "카마수르 워터스포츠 컴플렉스 안 Zeach Bar의 음식과 음료입니다."
-        },
-        "zeachBarItem": {
-            "title": "Zeach Bar 메뉴 | VisitCamSur",
-            "description": "CWC Zeach Bar 메뉴의 음식 또는 음료입니다."
-        },
-        "chat": {
-            "title": "채팅 문의 | VisitCamSur",
-            "description": "카마리네스 수르의 투어, 숙소, 예약에 대해 VisitCamSur와 채팅으로 문의하세요."
         }
     },
     "promo": {
@@ -1189,16 +1253,16 @@
             "fallbackTitle": "숙소"
         },
         "villas": {
-            "title": "Villa Del Rey — 캄수르의 빌라, 캐빈, 드웰, 카바나 | VisitCamSur",
-            "ogTitle": "Villa Del Rey — 캄수르의 빌라, 캐빈, 드웰, 카바나",
-            "twitterTitle": "Villa Del Rey — 빌라, 캐빈, 드웰, 카바나",
+            "title": "Villa Del Rey 숙소 | VisitCamSur",
+            "ogTitle": "Villa Del Rey 숙소 | VisitCamSur",
+            "twitterTitle": "Villa Del Rey 숙소 | VisitCamSur",
             "tagline": "휴식과 모험을 위한 집",
             "quote": "\"물가에서 쉬고, 이 순간을 살아가세요.\"",
             "totalPackagePrice": "패키지 총액",
-            "description": "캄수르의 Villa Del Rey에서 머무르세요. 프리미엄 빌라, 캐빈, 드웰, 카바나 중에서 선택할 수 있습니다. VisitCamSur에서 완벽한 캄수르 여행을 예약하세요.",
+            "description": "캠수르 Villa Del Rey에서 빌라, 캐빈, 드웰 객실, 카바나 중 원하는 숙소를 선택하고 예약하세요.",
             "keywords": "Villa Del Rey, 캄수르 빌라, 캄수르 캐빈, 드웰, 카바나, 럭셔리 숙소",
-            "ogDescription": "캄수르의 프리미엄 빌라, 캐빈, 드웰, 카바나. 캄수르 여행을 예약하세요.",
-            "twitterDescription": "캄수르의 프리미엄 숙소."
+            "ogDescription": "캠수르 Villa Del Rey에서 빌라, 캐빈, 드웰 객실, 카바나를 선택하세요.",
+            "twitterDescription": "캠수르 Villa Del Rey에서 원하는 숙소를 찾아보세요."
         }
     },
     "events": {

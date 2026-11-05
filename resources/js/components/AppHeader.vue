@@ -4,7 +4,7 @@ import LanguageSelector from '@/components/LanguageSelector.vue';
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const page = usePage();
 
@@ -12,7 +12,6 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 const searchQuery = ref('');
 const isMobileMenuOpen = ref(false);
 const suggestions = ref<{ title: string; id: string }[]>([]);
-const homeButtonIdentifier = ref(false);
 // Cart functionality
 const { getCartItemCount, getCartItems, getCartTotal, removeFromCart } = useCart();
 const cartItemCount = getCartItemCount;
@@ -20,44 +19,80 @@ const cartItems = getCartItems;
 const cartTotal = getCartTotal;
 const showCartPreview = ref(false);
 const scrolled = ref(false);
-const isScrolled = computed(() => scrolled.value || page.component === 'FAQS');
+const pastHero = ref(page.component !== 'Home');
+// Mobile / tablet (below lg) is always on the glass bar
+const isDesktop = ref(typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1024px)').matches);
+const isScrolled = computed(() => scrolled.value || page.component === 'FAQS' || !isDesktop.value);
+let desktopQuery: MediaQueryList | null = null;
+function syncDesktop(e: MediaQueryList | MediaQueryListEvent) {
+    isDesktop.value = e.matches;
+}
+// Header is fixed to the viewport; this spacer keeps its space in the page flow
+const headerBar = ref<HTMLElement | null>(null);
+const headerHeight = ref(0);
+let headerResizeObserver: ResizeObserver | null = null;
 
 // Track selected suggestion index for keyboard navigation
 const selectedSuggestionIndex = ref(-1);
 
-// TODO: could redirect to a new search page
+// Navbar search (same /search endpoint the Home hero search used)
+const showSuggestions = ref(false);
+// Search collapses to an icon; opening it temporarily hides the other nav items
+const searchOpen = ref(false);
+const searchInput = ref<HTMLInputElement | null>(null);
+const mobileSearchInput = ref<HTMLInputElement | null>(null);
+
+function openSearch() {
+    searchOpen.value = true;
+    // The field is always mounted (it only animates), so focus right away without scrolling
+    (isDesktop.value ? searchInput : mobileSearchInput).value?.focus({ preventScroll: true });
+}
+
+function closeSearch() {
+    searchOpen.value = false;
+    showSuggestions.value = false;
+    searchInput.value?.blur();
+    mobileSearchInput.value?.blur();
+    // Clear after the collapse animation so the text doesn't vanish mid-transition
+    setTimeout(() => {
+        if (!searchOpen.value) searchQuery.value = '';
+    }, 450);
+}
+let searchDebounce: ReturnType<typeof setTimeout> | undefined;
+
+async function fetchSearch() {
+    const q = searchQuery.value.trim();
+    if (!q) {
+        suggestions.value = [];
+        return;
+    }
+    try {
+        const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' } });
+        const data = await res.json();
+        suggestions.value = data?.success && Array.isArray(data.results) ? data.results.map((item: any) => ({ title: item.title, id: item.id })) : [];
+    } catch (error) {
+        console.error('Error searching:', error);
+        suggestions.value = [];
+    }
+}
+
 function handleSearch() {
     if (!searchQuery.value.trim()) return;
 
     // If a suggestion is selected, go to its page
-    if (suggestions.value.length && selectedSuggestionIndex.value >= 0) {
-        const selected = suggestions.value[selectedSuggestionIndex.value];
-        if (selected) {
-            window.location.href = route('packages.show', selected.id);
-            return;
-        }
+    const selected = suggestions.value[selectedSuggestionIndex.value];
+    if (selected) {
+        window.location.href = route('packages.show', selected.id);
+        return;
     }
+    clearTimeout(searchDebounce);
+    fetchSearch();
+    showSuggestions.value = true;
+}
 
-    // Check current component/page
-    switch (page.component) {
-        case 'Home':
-            // Home page search logic
-            // e.g., emit event to parent or call API for packages
-            homeButtonIdentifier.value = true;
-            alert('Searching in Home: ' + searchQuery.value);
-            break;
-        case 'Destinations':
-            // Destinations page search logic
-            alert('Searching in Destinations: ' + searchQuery.value);
-            break;
-        case 'Articles':
-            // Articles page search logic
-            alert('Searching in Articles: ' + searchQuery.value);
-            break;
-        default:
-            alert('Searching in Other: ' + searchQuery.value);
-            break;
-    }
+function hideSuggestionsSoon() {
+    // Delay so clicking a suggestion registers before the list closes
+    setTimeout(() => (showSuggestions.value = false), 150);
 }
 
 // Keyboard navigation for suggestions
@@ -70,54 +105,29 @@ function handleSearchKeydown(e: KeyboardEvent) {
     } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         selectedSuggestionIndex.value = (selectedSuggestionIndex.value - 1 + suggestions.value.length) % suggestions.value.length;
-    } else if (e.key === 'Enter') {
-        if (selectedSuggestionIndex.value >= 0 && suggestions.value[selectedSuggestionIndex.value]) {
-            handleSearch();
-        }
-    } else if (e.key === 'Escape') {
-        selectedSuggestionIndex.value = -1;
     }
 }
 
-// Reset selected index when suggestions change or searchQuery changes
-watch([suggestions, searchQuery], () => {
-    selectedSuggestionIndex.value = suggestions.value.length ? 0 : -1;
+function handleSearchEscape() {
+    if (showSuggestions.value && suggestions.value.length) {
+        selectedSuggestionIndex.value = -1;
+        showSuggestions.value = false;
+    } else {
+        closeSearch();
+    }
+}
+
+// Reset selected index when suggestions change
+watch(suggestions, () => {
+    selectedSuggestionIndex.value = -1;
 });
 
-// Watch searchQuery and update suggestions (UI only, placeholder logic)
-watch(searchQuery, async (val) => {
-    let items = [];
-
-    // fetch from api all objects to query
-    try {
-        const res = await fetch(`${API_BASE}/tour-packages`, {
-            headers: {
-                Accept: 'application/json',
-            },
-        });
-        if (!res.ok) throw new Error('Failed to fetch tour packages');
-        const data = await res.json();
-        items = Array.isArray(data.data) ? data.data : data;
-    } catch (error) {
-        console.error('Error fetching tour packages:', error);
-    }
-
-    //filter by the search parameter
-    const keywords = val.toLowerCase().split(' ').filter(Boolean);
-
-    let packageSuggestions: { title: string; id: string }[] = [];
-    if (Array.isArray(items) && keywords.length > 0) {
-        packageSuggestions = items
-            .filter((pkg) => {
-                const haystack =
-                    (pkg.title?.toLowerCase() || '') + ' ' + (pkg.description?.toLowerCase() || '') + ' ' + (pkg.activity?.toLowerCase() || '');
-                return keywords.every((kw) => haystack.includes(kw));
-            })
-            .map((pkg) => ({ title: pkg.title, id: pkg.id }));
-    }
-
-    suggestions.value = packageSuggestions;
+watch(searchQuery, () => {
+    showSuggestions.value = true;
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(fetchSearch, 400);
 });
+
 
 const props = defineProps<{
     user: any;
@@ -146,6 +156,7 @@ const logout = async () => {
 
 function toggleMobileMenu() {
     isMobileMenuOpen.value = !isMobileMenuOpen.value;
+    if (!isMobileMenuOpen.value && searchOpen.value) closeSearch();
 }
 
 // Handle mouse leave with delay to allow moving to popup
@@ -179,39 +190,67 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
 // Handle scroll for header transparency
 function handleScroll() {
-    scrolled.value = window.scrollY > 50;
+    // Compact glass mode starts on any scroll and only resets at the very top
+    scrolled.value = window.scrollY > 0;
+    // Home hero already shows the big logo; hide the header one until the hero is scrolled past
+    const hero = document.querySelector('[data-hero]');
+    pastHero.value = !hero || hero.getBoundingClientRect().bottom <= (headerBar.value?.offsetHeight ?? 0);
 }
 
 onMounted(() => {
     window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    desktopQuery = window.matchMedia('(min-width: 1024px)');
+    syncDesktop(desktopQuery);
+    desktopQuery.addEventListener('change', syncDesktop);
+    if (headerBar.value) {
+        headerResizeObserver = new ResizeObserver(() => {
+            // Keep the spacer at the full-size height so the page doesn't jump while the bar shrinks
+            if (!scrolled.value) headerHeight.value = headerBar.value?.offsetHeight ?? 0;
+        });
+        headerResizeObserver.observe(headerBar.value);
+    }
 });
+
+// Re-check after Inertia page changes, in case the header persists across pages
+watch(
+    () => page.component,
+    () => nextTick(handleScroll),
+);
 
 onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll);
+    headerResizeObserver?.disconnect();
+    desktopQuery?.removeEventListener('change', syncDesktop);
 });
 </script>
 
 <template>
+    <div :style="{ height: `${headerHeight}px` }">
     <header
-        class="sticky top-0 z-30 transition-all duration-300"
-        :style="{ backgroundColor: isScrolled ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0)' }"
-        :class="isScrolled ? 'shadow-sm' : ''"
+        class="app-header fixed inset-x-0 top-0 z-30"
+        :class="{ 'is-glass': isScrolled, 'is-compact': scrolled }"
     >
-        <div class="container mx-auto flex max-w-6xl items-center px-2 py-4">
+        <div ref="headerBar" class="header-bar container mx-auto flex max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
-            <button @click="toggleMobileMenu" :aria-label="isMobileMenuOpen ? $t('nav.closeMenu') : $t('nav.openMenu')" :aria-expanded="isMobileMenuOpen" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 lg:hidden mr-3">
-                <svg class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+            <button @click="toggleMobileMenu" :aria-label="isMobileMenuOpen ? $t('nav.closeMenu') : $t('nav.openMenu')" :aria-expanded="isMobileMenuOpen" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-white/30 lg:hidden mr-3">
+                <Transition name="icon-swap" mode="out-in">
+                    <svg v-if="!isMobileMenuOpen" key="menu" class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg v-else key="close" class="h-6 w-6 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+                </Transition>
             </button>
             <!-- Logo + Search -->
             <div class="flex items-center gap-4">
-                <a href="https://visitcamsur.com" class="flex-shrink-0 hidden md:block">
+                <a href="https://visitcamsur.com" class="header-logo-link flex-shrink-0" :class="{ 'is-hidden': !pastHero }" :aria-hidden="!pastHero" :tabindex="pastHero ? 0 : -1">
                     <img
-                        :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
+                        src="/images/logo_white.png"
                         alt="Visit CamSur Logo"
-                        class="relative z-10 h-10 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer transition-all duration-300"
+                        :class="{ 'is-dark': isScrolled }"
+                        class="header-logo relative z-10 h-10 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer"
                     />
                 </a>
 
@@ -281,9 +320,68 @@ onUnmounted(() => {
             </div>
 
             <!-- Navigation + Cart (pushed to right) -->
-            <nav class="flex w-full items-center justify-center gap-6 text-white">
+            <!-- Mobile / tablet tools: language + search appear with the menu; search expands to fill the bar -->
+            <div class="mobile-tools relative z-20 mr-3 h-10 flex-1 lg:hidden" :class="{ 'is-menu': isMobileMenuOpen, 'is-search': searchOpen }">
+                <div class="mobile-tools-icons absolute inset-y-0 right-0 flex items-center gap-2">
+                    <LanguageSelector short />
+                    <button
+                        @click="openSearch"
+                        :aria-label="$t('home.searchDestinations')"
+                        :tabindex="isMobileMenuOpen && !searchOpen ? 0 : -1"
+                        class="flex h-10 w-10 items-center justify-center rounded-full text-black hover:bg-white/30"
+                    >
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="mobile-search absolute top-1/2 right-0" :aria-hidden="!searchOpen">
+                    <div class="flex items-center overflow-hidden rounded-full border-black/70 bg-white/20 border-2">
+                        <input
+                            ref="mobileSearchInput"
+                            v-model="searchQuery"
+                            @keyup.enter="handleSearch"
+                            @keydown="handleSearchKeydown"
+                            @keydown.esc="handleSearchEscape"
+                            @focus="showSuggestions = true"
+                            @blur="hideSuggestionsSoon"
+                            type="text"
+                            :tabindex="searchOpen ? 0 : -1"
+                            :placeholder="$t('home.wherePlaceholder')"
+                            class="min-w-0 flex-1 bg-transparent py-1.5 pl-4 text-sm text-black placeholder-gray-600 focus:outline-none"
+                        />
+                        <button @click="handleSearch" :tabindex="searchOpen ? 0 : -1" :aria-label="$t('home.searchDestinations')" class="flex shrink-0 items-center justify-center px-3 py-1.5">
+                            <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                            </svg>
+                        </button>
+                        <button @click="closeSearch" :tabindex="searchOpen ? 0 : -1" aria-label="Close search" class="flex shrink-0 items-center justify-center py-1.5 pr-3 pl-1">
+                            <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <ul
+                        v-if="searchOpen && showSuggestions && searchQuery && suggestions.length"
+                        class="absolute right-0 left-0 z-40 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-lg"
+                    >
+                        <li v-for="(suggestion, idx) in suggestions" :key="suggestion.id">
+                            <Link
+                                :href="route('packages.show', suggestion.id)"
+                                class="block px-4 py-2 text-sm text-black hover:bg-gray-100"
+                                :class="{ 'bg-blue-50': idx === selectedSuggestionIndex }"
+                                @mousedown.prevent
+                            >
+                                {{ suggestion.title }}
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <nav class="hidden w-full items-center justify-center gap-6 text-white lg:flex">
                 <!-- Menu Links -->
-                <div class="hidden items-center gap-6 lg:flex">
+                <div class="nav-fade hidden items-center gap-6 lg:flex" :class="{ 'is-hidden': searchOpen }">
                     <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('nav.home') }}</Link>
                     <Link
                         :href="route('tour-package')"
@@ -309,7 +407,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Authenticated User -->
-                <div v-if="props.user" class="hidden items-center gap-4 lg:flex">
+                <div v-if="props.user" class="nav-fade hidden items-center gap-4 lg:flex" :class="{ 'is-hidden': searchOpen }">
                     <!-- Avatar dropdown -->
                     <DropdownMenu>
                         <DropdownMenuTrigger class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-blue-100">
@@ -343,18 +441,76 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Guest User -->
-                <div v-else class="hidden items-center gap-4 lg:flex">
-                    <a href="/register" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.signUp') }}</a>
+                <div v-else class="nav-fade hidden items-center gap-4 lg:flex" :class="{ 'is-hidden': searchOpen }">
+                    <!-- <a href="/register" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.signUp') }}</a> -->
                     <a href="/login" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.login') }}</a>
                 </div>
 
                 <!-- Language (desktop) -->
-                <div class="hidden lg:block">
-                    <LanguageSelector :light="!isScrolled" />
+                <div class="nav-fade hidden lg:block" :class="{ 'is-hidden': searchOpen }">
+                    <LanguageSelector short :light="!isScrolled" />
+                </div>
+
+                <!-- Search (desktop): field expands leftward over the faded links, no layout shift -->
+                <div class="nav-search-wrap relative hidden h-10 w-10 lg:block" :class="{ 'is-open': searchOpen }">
+                    <button
+                        @click="openSearch"
+                        :aria-label="$t('home.searchDestinations')"
+                        :tabindex="searchOpen ? -1 : 0"
+                        class="search-toggle flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20"
+                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
+                    >
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                        </svg>
+                    </button>
+                    <div class="nav-search absolute top-1/2 right-0 z-10" :aria-hidden="!searchOpen">
+                        <div class="search-field flex items-center overflow-hidden rounded-full border border-gray-200 bg-gray-100/95 shadow-sm">
+                            <input
+                                ref="searchInput"
+                                v-model="searchQuery"
+                                @keyup.enter="handleSearch"
+                                @keydown="handleSearchKeydown"
+                                @keydown.esc="handleSearchEscape"
+                                @focus="showSuggestions = true"
+                                @blur="hideSuggestionsSoon"
+                                type="text"
+                                :tabindex="searchOpen ? 0 : -1"
+                                :placeholder="$t('home.wherePlaceholder')"
+                                class="min-w-0 flex-1 bg-transparent py-1.5 pl-4 text-sm text-black placeholder-gray-400 focus:outline-none"
+                            />
+                            <button @click="handleSearch" :tabindex="searchOpen ? 0 : -1" :aria-label="$t('home.searchDestinations')" class="flex shrink-0 items-center justify-center px-2 py-1.5">
+                                <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                                </svg>
+                            </button>
+                            <button @click="closeSearch" :tabindex="searchOpen ? 0 : -1" aria-label="Close search" class="search-close flex shrink-0 items-center justify-center py-1.5 pr-3 pl-1">
+                                <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <ul
+                            v-if="searchOpen && showSuggestions && searchQuery && suggestions.length"
+                            class="absolute right-0 left-0 z-40 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-lg"
+                        >
+                            <li v-for="(suggestion, idx) in suggestions" :key="suggestion.id">
+                                <Link
+                                    :href="route('packages.show', suggestion.id)"
+                                    class="block px-4 py-2 text-sm text-black hover:bg-gray-100"
+                                    :class="{ 'bg-blue-50': idx === selectedSuggestionIndex }"
+                                    @mousedown.prevent
+                                >
+                                    {{ suggestion.title }}
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
                 <!-- Cart (desktop only, stays in nav) -->
                 <div
+                    v-if="props.user"
                     class="relative hidden h-10 w-10 items-center justify-center lg:flex"
                     @mouseenter="handleMouseEnter"
                     @mouseleave="handleMouseLeave"
@@ -444,6 +600,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-2 md:gap-3 ml-auto">
                 <!-- Cart (tablet only, left of BOOK NOW) -->
                 <div
+                    v-if="props.user"
                     class="relative flex h-10 w-10 items-center justify-center md:flex lg:hidden"
                     @mouseenter="handleMouseEnter"
                     @mouseleave="handleMouseLeave"
@@ -530,7 +687,7 @@ onUnmounted(() => {
                     </div>
                 </div>
                 <Link :href="props.user === null ? route('tour-package') : route('login')">
-                <div class="bg-[#3d7ad1] font-semibold text-[#fadc3f] px-2 md:px-4 py-2 rounded-lg hover:bg-[#255bb5] whitespace-nowrap">
+                <div class="book-now bg-[#3d7ad1] font-semibold text-[#fadc3f] px-2 md:px-4 py-2 rounded-lg hover:bg-[#255bb5] whitespace-nowrap">
                     {{ $t('actions.bookNow') }}
                 </div>
                 </Link>
@@ -538,7 +695,8 @@ onUnmounted(() => {
         </div>
 
         <!-- Mobile Menu -->
-        <div v-if="isMobileMenuOpen" class="border-t border-gray-200 bg-white lg:hidden">
+        <div class="mobile-menu grid lg:hidden" :class="{ 'is-open': isMobileMenuOpen }" :inert="!isMobileMenuOpen">
+        <div class="min-h-0 overflow-hidden">
             <!-- Mobile Search -->
             <!-- <div class="border-b border-gray-100 p-4 md:hidden">
                 <div class="relative">
@@ -582,8 +740,8 @@ onUnmounted(() => {
             </div> -->
 
             <!-- Mobile Navigation -->
-            <nav class="p-4">
-                <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">{{ $t('nav.home') }}</Link>
+            <nav class="mobile-menu-nav container mx-auto max-w-6xl px-6 pt-0 pb-4 font-semibold [&_a]:!text-black [&_a]:!py-1.5">
+                <Link v-if="!route().current('home')" :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">{{ $t('nav.home') }}</Link>
                 <!-- <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">Winter Packages</Link> -->
                 <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('nav.tourPackages') }}</Link>
                 <Link :href="route('accommodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700"
@@ -604,9 +762,6 @@ onUnmounted(() => {
                     </span>
                 </a> -->
 
-                <div class="my-2 border-t border-gray-100 pt-2">
-                    <LanguageSelector block />
-                </div>
 
                 <!-- Mobile Loading State -->
                 <div v-if="props.isLoading" class="space-y-2">
@@ -657,10 +812,251 @@ onUnmounted(() => {
                 <div v-else class="space-y-0">
                     <!-- <a href="#" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">{{ $t('account.signUp') }}</a> -->
                     <!-- <a href="/login" class="block py-2 text-gray-700 transition-colors hover:text-blue-600">{{ $t('account.login') }}</a> -->
-                    <Link :href="route('register')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('account.signUp') }}</Link>
+                    <!-- <Link :href="route('register')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('account.signUp') }}</Link> -->
                     <Link :href="route('login')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('account.login') }}</Link>
                 </div>
             </nav>
         </div>
+        </div>
     </header>
+    </div>
 </template>
+
+<style scoped>
+.app-header {
+    --header-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+        background 0.45s var(--header-ease),
+        box-shadow 0.45s var(--header-ease),
+        border-color 0.45s var(--header-ease),
+        backdrop-filter 0.45s var(--header-ease);
+}
+
+/* Glassmorphism */
+.app-header.is-glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.1) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(3px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 32px rgba(15, 40, 90, 0.12);
+}
+
+/* White logo turns black on the glass bar */
+.header-logo {
+    transition: all 0.45s var(--header-ease), filter 0.45s var(--header-ease);
+}
+.header-logo.is-dark {
+    filter: brightness(0);
+}
+.header-logo-link {
+    transition: opacity 0.3s var(--header-ease), visibility 0s linear 0s;
+}
+.header-logo-link.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s var(--header-ease), visibility 0s linear 0.3s;
+}
+
+/* Search open/close: links fade out, field grows leftward from the magnifier */
+.nav-fade {
+    transition:
+        opacity 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+        transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+        visibility 0s linear 0s;
+}
+.nav-fade.is-hidden {
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+        opacity 0.25s cubic-bezier(0.65, 0, 0.35, 1),
+        transform 0.25s cubic-bezier(0.65, 0, 0.35, 1),
+        visibility 0s linear 0.25s;
+}
+
+.nav-search-wrap .search-toggle {
+    transition:
+        opacity 0.25s cubic-bezier(0.65, 0, 0.35, 1),
+        transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+        background-color 0.2s ease;
+}
+.nav-search-wrap.is-open .search-toggle {
+    opacity: 0;
+    transform: scale(0.8) rotate(-20deg);
+    pointer-events: none;
+}
+
+.nav-search {
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.nav-search-wrap.is-open .nav-search {
+    pointer-events: auto;
+}
+.nav-search .search-field {
+    width: 2.5rem;
+    opacity: 0;
+    will-change: width, opacity;
+    transition:
+        width 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.25s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+}
+.nav-search-wrap.is-open .search-field {
+    width: min(34rem, 48vw);
+    opacity: 1;
+    transition:
+        width 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.05s,
+        opacity 0.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.nav-search .search-field > * {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.nav-search-wrap.is-open .search-field > * {
+    opacity: 1;
+    transition: opacity 0.25s ease 0.25s;
+}
+.nav-search .search-close svg {
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+    transform: rotate(-90deg);
+}
+.nav-search-wrap.is-open .search-close svg {
+    transform: rotate(0deg);
+}
+
+/* Smoothly animated sizes */
+.header-bar,
+.header-bar .header-logo,
+.header-bar .book-now,
+.header-bar svg,
+.header-bar .h-10.w-10,
+.header-bar :is(a, button, span) {
+    transition: all 0.45s var(--header-ease);
+}
+
+/* Compact mode: ~70% height */
+.is-compact .header-bar {
+    padding-top: 0.6875rem;
+    padding-bottom: 0.6875rem;
+}
+.is-compact .header-logo {
+    height: 2.5rem !important;
+}
+.is-compact .header-bar :is(a, button, span):not(.book-now *) {
+    font-size: 0.875rem;
+}
+.is-compact .header-bar svg {
+    width: 20px;
+    height: 20px;
+}
+.is-compact .header-bar .nav-search svg {
+    width: 14px;
+    height: 14px;
+}
+.is-compact .header-bar .h-10.w-10 {
+    height: 2.25rem;
+    width: 2.25rem;
+}
+.is-compact .book-now {
+    padding: 0.375rem 0.875rem;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+}
+.is-compact .nav-search input {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.8125rem;
+}
+.is-compact .header-bar :deep(.language-selector),
+.is-compact .header-bar :deep(button) {
+    font-size: 0.875rem;
+}
+
+/* Mobile / tablet: hamburger <-> chevron swap */
+.icon-swap-enter-active,
+.icon-swap-leave-active {
+    transition: opacity 0.2s var(--header-ease), transform 0.2s var(--header-ease);
+}
+.icon-swap-enter-from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+}
+.icon-swap-leave-to {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.7);
+}
+
+/* Mobile / tablet: menu slides open */
+.mobile-menu {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 0.4s var(--header-ease),
+        opacity 0.3s var(--header-ease);
+}
+.mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+.mobile-menu-nav {
+    transform: translateY(-8px);
+    transition: transform 0.4s var(--header-ease);
+}
+.mobile-menu.is-open .mobile-menu-nav {
+    transform: translateY(0);
+}
+
+/* Mobile / tablet: language + search icons fade in with the menu, out when search expands */
+.mobile-tools-icons {
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+        opacity 0.3s var(--header-ease),
+        transform 0.3s var(--header-ease),
+        visibility 0s linear 0.3s;
+}
+.mobile-tools.is-menu:not(.is-search) .mobile-tools-icons {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    visibility: visible;
+    transition:
+        opacity 0.3s var(--header-ease) 0.1s,
+        transform 0.3s var(--header-ease) 0.1s,
+        visibility 0s linear 0s;
+}
+.mobile-search {
+    width: 2.5rem;
+    max-width: 100%;
+    opacity: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition:
+        width 0.45s var(--header-ease),
+        opacity 0.25s var(--header-ease);
+}
+.mobile-tools.is-search .mobile-search {
+    width: 100%;
+    opacity: 1;
+    pointer-events: auto;
+    transition:
+        width 0.45s var(--header-ease) 0.05s,
+        opacity 0.2s var(--header-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .mobile-menu *,
+    .mobile-tools *,
+    .app-header,
+    .header-bar,
+    .header-bar * {
+        transition: none !important;
+    }
+}
+</style>

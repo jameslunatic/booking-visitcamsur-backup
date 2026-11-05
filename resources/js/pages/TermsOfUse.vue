@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
-import { onMounted, ref } from 'vue';
+import AppHeader from '@/components/AppHeader.vue';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
+import { onMounted, ref } from 'vue';
 
 onMounted(() => {
     fetchUser();
@@ -24,7 +23,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -32,17 +31,9 @@ const fetchUser = async () => {
         isLoadingUser.value = false;
     }
 };
-
 </script>
 
 <template>
-    <SeoHead
-        :title="$t('meta.terms.title')"
-        :description="$t('meta.terms.description')"
-        :canonical="namedUrl('terms')"
-        :image="absoluteAsset('/images/logo_blue.png')"
-        :json-ld="webPage($t('meta.terms.title'), $t('meta.terms.description'), namedUrl('terms'))"
-    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -53,56 +44,71 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <AppHeader :user="user" :isLoading="isLoadingUser"/>
+        <Head>
+            <title>{{ $t('meta.terms.title') }}</title>
+            <meta name="description" :content="$t('meta.terms.description')" />
+            <link rel="canonical" href="https://qa.book.visitcamsur.com/terms-of-use" />
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://qa.book.visitcamsur.com/terms-of-use" />
+            <meta property="og:title" :content="$t('meta.terms.title')" />
+            <meta property="og:description" :content="$t('meta.terms.description')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Colored.png" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="$t('meta.terms.title')" />
+            <meta name="twitter:description" :content="$t('meta.terms.description')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Colored.png" />
+        </Head>
 
-        <div class="flex min-h-screen flex-col bg-white relative z-10">
-            <div class="max-w-3xl mx-auto py-12 px-6">
-                <h1 class="text-3xl font-bold text-gray-900 mb-6">Terms of Use</h1>
-                <p class="text-gray-700 mb-6">
-                    Welcome to Visit CamSur. By accessing or using our website, you agree to comply with and be bound by these Terms of Use. Please read them carefully.
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+
+        <div class="relative z-10 flex min-h-screen flex-col bg-white">
+            <div class="mx-auto max-w-3xl px-6 py-12">
+                <h1 class="mb-6 text-3xl font-bold text-gray-900">{{ $t('termsPage.title') }}</h1>
+                <p class="mb-6 text-gray-700">
+                    {{ $t('termsPage.intro') }}
                 </p>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Use of Website</h2>
-                    <ul class="list-disc ml-6 text-gray-700">
-                        <li>You must use this website in accordance with all applicable laws and regulations.</li>
-                        <li>You agree not to misuse the website or interfere with its proper functioning.</li>
-                        <li>All information provided must be accurate and up-to-date.</li>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('termsPage.websiteTitle') }}</h2>
+                    <ul class="ml-6 list-disc text-gray-700">
+                        <li>{{ $t('termsPage.websiteLaw') }}</li>
+                        <li>{{ $t('termsPage.websiteMisuse') }}</li>
+                        <li>{{ $t('termsPage.websiteAccuracy') }}</li>
                     </ul>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Bookings and Registration</h2>
-                    <ul class="list-disc ml-6 text-gray-700">
-                        <li>Bookings made through this website are subject to availability and confirmation.</li>
-                        <li>You are responsible for maintaining the confidentiality of your account information.</li>
-                        <li>We reserve the right to refuse or cancel bookings at our discretion.</li>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('termsPage.bookingTitle') }}</h2>
+                    <ul class="ml-6 list-disc text-gray-700">
+                        <li>{{ $t('termsPage.bookingAvailability') }}</li>
+                        <li>{{ $t('termsPage.bookingAccount') }}</li>
+                        <li>{{ $t('termsPage.bookingCancel') }}</li>
                     </ul>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Intellectual Property</h2>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('termsPage.intellectualTitle') }}</h2>
                     <p class="text-gray-700">
-                        All content, trademarks, and materials on this website are owned by Visit CamSur or its licensors. You may not reproduce, distribute, or use any content without permission.
+                        {{ $t('termsPage.intellectualText') }}
                     </p>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Limitation of Liability</h2>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('termsPage.liabilityTitle') }}</h2>
                     <p class="text-gray-700">
-                        Visit CamSur is not liable for any damages arising from your use of the website or reliance on its content. The website is provided "as is" without warranties of any kind.
+                        {{ $t('termsPage.liabilityText') }}
                     </p>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Changes to Terms</h2>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('termsPage.changesTitle') }}</h2>
                     <p class="text-gray-700">
-                        We may update these Terms of Use at any time. Continued use of the website after changes constitutes your acceptance of the new terms.
+                        {{ $t('termsPage.changesText') }}
                     </p>
                 </section>
                 <section class="mb-8">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-2">Contact Us</h2>
+                    <h2 class="mb-2 text-xl font-semibold text-gray-900">{{ $t('termsPage.contactTitle') }}</h2>
                     <p class="text-gray-700">
-                        For questions or concerns about these Terms, please contact us at <a href="mailto:info@visitcamsur.com" class="text-gray-900 underline">info@visitcamsur.com</a>.
+                        {{ $t('termsPage.contactText') }}
                     </p>
                 </section>
-                <p class="text-gray-500 text-sm mt-8">
-                    Please review this page regularly for any changes.
+                <p class="mt-8 text-sm text-gray-500">
+                    {{ $t('termsPage.updated') }}
                 </p>
             </div>
         </div>

@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
-import { onMounted, ref } from 'vue';
+import AppHeader from '@/components/AppHeader.vue';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
+import { onMounted, ref } from 'vue';
 
 onMounted(() => {
     fetchUser();
@@ -24,7 +23,7 @@ const fetchUser = async () => {
     try {
         const res = await axios.get('https://www.visitcamsur.com/api/user');
         user.value = res.data;
-        console.log(user.value)
+        console.log(user.value);
     } catch (err) {
         console.error('Invalid token or expired', err);
         // logout();
@@ -32,23 +31,29 @@ const fetchUser = async () => {
         isLoadingUser.value = false;
     }
 };
-
 </script>
 
 <template>
-  <SeoHead
-    :title="$t('meta.chat.title')"
-    :description="$t('meta.chat.description')"
-    :canonical="namedUrl('chat')"
-    :image="absoluteAsset('/images/logo_blue.png')"
-    :json-ld="webPage($t('meta.chat.title'), $t('meta.chat.description'), namedUrl('chat'))"
-  />
-  <div class="bg-white">
-  <AppHeader :user="user" :isLoading="isLoadingUser"/>
-  <div class="flex min-h-screen flex-col bg-white">
-    <h1 class="text-2xl font-bold">Chat with Us</h1>
-    <p class="mt-4 text-gray-600">This is a temporary static page for Chat with Us.</p>
-  </div>
-  <AppFooter />
-  </div>
+    <div class="bg-white">
+        <Head>
+            <title>{{ $t('meta.chat.title') }}</title>
+            <meta name="description" :content="$t('meta.chat.description')" />
+            <link rel="canonical" href="https://qa.book.visitcamsur.com/chat-with-us" />
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://qa.book.visitcamsur.com/chat-with-us" />
+            <meta property="og:title" :content="$t('meta.chat.title')" />
+            <meta property="og:description" :content="$t('meta.chat.description')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Blue.png" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="$t('meta.chat.title')" />
+            <meta name="twitter:description" :content="$t('meta.chat.description')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Blue.png" />
+        </Head>
+        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <div class="flex min-h-screen flex-col bg-white">
+            <h1 class="text-2xl font-bold">{{ $t('chatPage.title') }}</h1>
+            <p class="mt-4 text-gray-600">{{ $t('chatPage.description') }}</p>
+        </div>
+        <AppFooter />
+    </div>
 </template>

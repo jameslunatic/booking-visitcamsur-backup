@@ -1,12 +1,5 @@
 <!-- This page displays all the public reviews on the site -->
 <template>
-    <SeoHead
-        :title="$t('meta.reviews.title')"
-        :description="$t('meta.reviews.description')"
-        :canonical="namedUrl('reviews')"
-        :image="absoluteAsset('/images/logo_blue.png')"
-        :json-ld="webPage($t('meta.reviews.title'), $t('meta.reviews.description'), namedUrl('reviews'))"
-    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -17,6 +10,20 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
+            <Head>
+                <title>{{ $t('meta.reviews.title') }}</title>
+                <meta name="description" :content="$t('meta.reviews.description')" />
+                <link rel="canonical" href="https://qa.book.visitcamsur.com/reviews" />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://qa.book.visitcamsur.com/reviews" />
+                <meta property="og:title" :content="$t('meta.reviews.title')" />
+                <meta property="og:description" :content="$t('meta.reviews.description')" />
+                <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg4.jpg" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="$t('meta.reviews.title')" />
+                <meta name="twitter:description" :content="$t('meta.reviews.description')" />
+                <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg4.jpg" />
+            </Head>
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
@@ -103,11 +110,10 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import { t } from '@/utils/i18n';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 
@@ -157,9 +163,7 @@ function getInitials(name: string) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function getBookingImage(url:string) {
-    
-}
+function getBookingImage(url: string) {}
 
 async function fetchReviews(page = 1, useCache = true) {
     loadingReviews.value = true;

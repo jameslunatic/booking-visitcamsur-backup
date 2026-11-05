@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -48,13 +47,17 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <SeoHead
-            :title="$t('meta.bus.title')"
-            :description="$t('meta.bus.description')"
-            :canonical="namedUrl('how-to-get-here.bus')"
-            :image="absoluteAsset('/images/logo_blue.png')"
-            :json-ld="webPage($t('meta.bus.title'), $t('meta.bus.description'), namedUrl('how-to-get-here.bus'))"
-        />
+        <Head :title="`${$t('howToGetHere.busTitle')} | VisitCamSur`">
+            <meta name="description" :content="$t('howToGetHere.busMetaDescription')" />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" :content="`${$t('howToGetHere.busTitle')} | VisitCamSur`" />
+            <meta property="og:description" :content="$t('howToGetHere.busMetaDescription')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/home_test/travel-bus.jpg" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="`${$t('howToGetHere.busTitle')} | VisitCamSur`" />
+            <meta name="twitter:description" :content="$t('howToGetHere.busMetaDescription')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/home_test/travel-bus.jpg" />
+        </Head>
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 
