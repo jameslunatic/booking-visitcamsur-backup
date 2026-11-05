@@ -14,38 +14,52 @@
                 <div class="vc-payment-details rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">
                     <div class="flex flex-col gap-2 text-sm text-gray-700">
                         <div class="flex justify-between">
-                            <span class="font-medium">{{ $t('booking.summary.package') }}</span><span class="text-gray-900">{{ packageName }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.package') }}</span
+                            ><span class="text-gray-900">{{ packageName }}</span>
                         </div>
                         <div class="flex justify-between" v-if="location">
-                            <span class="font-medium">{{ $t('booking.summary.location') }}</span><span class="text-gray-900">{{ location }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.location') }}</span
+                            ><span class="text-gray-900">{{ location }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="font-medium">{{ $t('booking.date') }}</span><span class="text-gray-900">{{ date }}</span>
+                            <span class="font-medium">{{ $t('booking.date') }}</span
+                            ><span class="text-gray-900">{{ date }}</span>
                         </div>
-                        <div class="flex justify-between" v-if="time">
-                            <span class="font-medium">{{ $t('booking.summary.time') }}</span><span class="text-gray-900">{{ time }}</span>
+                        <!-- <div class="flex justify-between" v-if="time">
+                            <span class="font-medium">{{ $t('booking.summary.time') }}</span
+                            ><span class="text-gray-900">{{ time }}</span>
+                        </div> -->
+                        <div class="flex justify-between" v-if="startTime && endTime">
+                            <span class="font-medium">{{ $t('booking.summary.time') }}</span
+                            ><span class="text-gray-900">{{ startTime }} - {{ endTime }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="font-medium">{{ $t('booking.summary.pax') }}</span><span class="text-gray-900">{{ pax }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.pax') }}</span
+                            ><span class="text-gray-900">{{ pax }}</span>
                         </div>
                         <div class="flex justify-between" v-if="leadGuest">
-                            <span class="font-medium">{{ $t('booking.summary.leadGuest') }}</span><span class="text-gray-900">{{ leadGuest }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.leadGuest') }}</span
+                            ><span class="text-gray-900">{{ leadGuest }}</span>
                         </div>
                         <div class="flex justify-between" v-if="email">
-                            <span class="font-medium">{{ $t('booking.summary.email') }}</span><span class="text-gray-900">{{ email }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.email') }}</span
+                            ><span class="text-gray-900">{{ email }}</span>
                         </div>
                         <div class="flex justify-between" v-if="contact">
-                            <span class="font-medium">{{ $t('booking.summary.contact') }}</span><span class="text-gray-900">{{ contact }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.contact') }}</span
+                            ><span class="text-gray-900">{{ contact }}</span>
                         </div>
                         <div class="flex justify-between" v-if="description">
-                            <span class="font-medium">{{ $t('booking.summary.description') }}</span><span class="text-gray-900">{{ description }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.description') }}</span
+                            ><span class="text-gray-900">{{ description }}</span>
                         </div>
                         <div class="flex justify-between" v-if="referenceNo">
-                            <span class="font-medium">{{ $t('booking.summary.referenceNo') }}</span><span class="font-mono text-gray-900">{{ referenceNo }}</span>
+                            <span class="font-medium">{{ $t('booking.summary.referenceNo') }}</span
+                            ><span class="font-mono text-gray-900">{{ referenceNo }}</span>
                         </div>
                         <div class="flex justify-between" v-if="paymentMethod">
                             <span class="font-medium">{{ $t('booking.summary.paymentMethod') }}</span>
-                                <span class="font-mono text-gray-900">{{ paymentMethodLabel }}</span>
+                            <span class="font-mono text-gray-900">{{ paymentMethodLabel }}</span>
                         </div>
                         <div class="flex justify-between" v-if="packagePrice">
                             <span class="font-medium">{{ $t('booking.summary.packagePrice') }}</span
@@ -89,10 +103,9 @@
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
+import { t } from '@/utils/i18n';
 import axios from 'axios';
 import { computed, ref } from 'vue';
-import { t } from '@/utils/i18n';
-
 
 const { showSuccess, showError } = useToast();
 
@@ -104,7 +117,10 @@ const props = defineProps<{
     paymentType: string;
     location: string;
     date: string;
-    time: string;
+    //time: string;
+    startTime: string;
+    endTime: string;
+    isAccommodation: boolean;
     leadGuest: string;
     email: string;
     contact: string;
@@ -145,9 +161,7 @@ const paymentMethodLabel = computed(() => {
 
     const code = (pm && typeof pm === 'object' ? pm.code : pm) || '';
 
-    return code
-        ? code.charAt(0).toUpperCase() + code.slice(1).replace('_', ' ')
-        : 'Selected Payment';
+    return code ? code.charAt(0).toUpperCase() + code.slice(1).replace('_', ' ') : 'Selected Payment';
 });
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -193,20 +207,13 @@ function getApiErrorMessage(errorData: any, status?: number): string {
     }
 
     if (errorData.errors && typeof errorData.errors === 'object') {
-        const errors = Object.entries(errorData.errors)
-            .flatMap(([field, messages]) => {
-                const fieldName = field
-                    .replace(/_/g, ' ')
-                    .replace(/\b\w/g, char => char.toUpperCase());
+        const errors = Object.entries(errorData.errors).flatMap(([field, messages]) => {
+            const fieldName = field.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 
-                const messageList = Array.isArray(messages)
-                    ? messages
-                    : [messages];
+            const messageList = Array.isArray(messages) ? messages : [messages];
 
-                return messageList.map(message =>
-                    `${fieldName}: ${message}`
-                );
-            });
+            return messageList.map((message) => `${fieldName}: ${message}`);
+        });
 
         if (errors.length) {
             return errors.join('\n');
@@ -217,23 +224,16 @@ function getApiErrorMessage(errorData: any, status?: number): string {
         return errorData.message;
     }
 
-    return status
-        ? t('errors.requestFailed', { status })
-        : t('errors.generic');
+    return status ? t('errors.requestFailed', { status }) : t('errors.generic');
 }
 
 async function confirmPayment() {
     const requestId = crypto.randomUUID();
 
-    console.log(
-        `[PAYMENT ${requestId}] confirmPayment START`,
-        new Date().toISOString()
-    );
+    console.log(`[PAYMENT ${requestId}] confirmPayment START`, new Date().toISOString());
 
     if (isConfirmingPayment.value) {
-        console.log(
-            `[PAYMENT ${requestId}] BLOCKED - already processing`
-        );
+        console.log(`[PAYMENT ${requestId}] BLOCKED - already processing`);
         return;
     }
 
@@ -243,9 +243,7 @@ async function confirmPayment() {
 
     isConfirmingPayment.value = true;
 
-    console.log(
-        `[PAYMENT ${requestId}] isConfirmingPayment = true`
-    );
+    console.log(`[PAYMENT ${requestId}] isConfirmingPayment = true`);
 
     try {
         if (props.bookingData) {
@@ -269,13 +267,10 @@ async function confirmPayment() {
 
             // console.log('CLEANED PAYLOAD BEING SENT TO API:', JSON.stringify(payload, null, 2));
             // console.log('PAYLOAD BEING SENT TO API:', JSON.stringify(props.bookingData, null, 2));
-            console.log(
-                `[PAYMENT ${requestId}] POST /bookings`,
-                {
-                    bookingData: payload,
-                    timestamp: new Date().toISOString(),
-                }
-            );
+            console.log(`[PAYMENT ${requestId}] POST /bookings`, {
+                bookingData: payload,
+                timestamp: new Date().toISOString(),
+            });
             const bookingResponse = await fetch(`${API_BASE}/bookings`, {
                 method: 'POST',
                 headers: {
@@ -288,23 +283,18 @@ async function confirmPayment() {
                 // body: JSON.stringify(props.bookingData),
             });
 
-            console.log(
-                `[PAYMENT ${requestId}] POST /bookings RESPONSE`,
-                {
-                    status: bookingResponse.status,
-                    ok: bookingResponse.ok,
-                    timestamp: new Date().toISOString(),
-                }
-            );
+            console.log(`[PAYMENT ${requestId}] POST /bookings RESPONSE`, {
+                status: bookingResponse.status,
+                ok: bookingResponse.ok,
+                timestamp: new Date().toISOString(),
+            });
 
             if (!bookingResponse.ok) {
                 const errorData = await bookingResponse.json().catch(() => null);
 
                 console.error('API Validation Errors:', errorData);
 
-                throw new Error(
-                    getApiErrorMessage(errorData, bookingResponse.status)
-                );
+                throw new Error(getApiErrorMessage(errorData, bookingResponse.status));
             }
 
             const bookingData = await bookingResponse.json();
@@ -337,28 +327,22 @@ async function confirmPayment() {
                 email: props.email,
             });
 
-            console.log(
-                `[PAYMENT ${requestId}] POST /payment-url`,
-                {
-                    bookingReference,
-                    paymentMethod: props.paymentMethod,
-                }
-            );
+            console.log(`[PAYMENT ${requestId}] POST /payment-url`, {
+                bookingReference,
+                paymentMethod: props.paymentMethod,
+            });
 
-            console.log(
-                `[PAYMENT ${requestId}] POST /payment-url RESPONSE`,
-                {
-                    status: response.status,
-                    data: response.data,
-                    timestamp: new Date().toISOString(),
-                }
-            );
+            console.log(`[PAYMENT ${requestId}] POST /payment-url RESPONSE`, {
+                status: response.status,
+                data: response.data,
+                timestamp: new Date().toISOString(),
+            });
 
             const data = response.data;
 
             if (!data) {
                 throw new Error(t('errors.paymentUrlFailed'));
-            } 
+            }
             if (data.success && data.data?.payment_url) {
                 const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
                 localStorage.setItem('paymentReference', paymentReference);
@@ -378,31 +362,24 @@ async function confirmPayment() {
             } else {
                 console.error('Payment URL not found in response:', data);
 
-                throw new Error(
-                    data.message || t('errors.paymentUrlFailed')
-                );
+                throw new Error(data.message || t('errors.paymentUrlFailed'));
             }
         } else if (props.referenceNo) {
             //API returns HTTP 500/422, you should explicitly handled
-            const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`,
-                {
-                    method: 'POST',
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        Authorization: `Bearer ${localStorage.getItem('token')}`,
-                    },
-                    body: JSON.stringify({
-                        email: props.email,
-                    }),
-                }
-            );
+            const response = await fetch(`${API_BASE}/bookings/${props.referenceNo}/payment-url`, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem('token')}`,
+                },
+                body: JSON.stringify({
+                    email: props.email,
+                }),
+            });
             const data = await response.json();
             if (!response.ok) {
-                throw new Error(
-                    data.message ||
-                    `Payment URL creation failed with status: ${response.status}`
-                );
+                throw new Error(data.message || `Payment URL creation failed with status: ${response.status}`);
             }
             if (data.success && data.data?.payment_url) {
                 const paymentReference = data.data.payment_reference || 'VCTOURYXPMDH';
@@ -432,18 +409,12 @@ async function confirmPayment() {
             throw new Error(t('errors.bookingDataMissing'));
         }
     } catch (err) {
-        console.error(
-            `[PAYMENT ${requestId}] ERROR`,
-            err
-        );
+        console.error(`[PAYMENT ${requestId}] ERROR`, err);
 
         // Allow the user to try again
         isConfirmingPayment.value = false;
 
-        const errorMessage =
-            err instanceof Error
-                ? err.message
-                : t('errors.paymentMessage');
+        const errorMessage = err instanceof Error ? err.message : t('errors.paymentMessage');
 
         showError(errorMessage);
     }
