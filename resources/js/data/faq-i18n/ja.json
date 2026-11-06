@@ -1,0 +1,371 @@
+{
+    "topics": {
+        "planning": "旅の計画",
+        "sports": "スポーツとレジャー",
+        "stays": "宿泊とパッケージ",
+        "beaches": "ビーチと島",
+        "nature": "自然とハイキング"
+    },
+    "items": {
+        "best-months": {
+            "question": "Camarines Surを訪れるのに最適な時期はいつですか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "3月から5月が最も乾きやすく、Caramoan IslandsとSirumaの海が穏やかな時期です。Tinawaganのサンセットツアーは晴れた午後を選んでください。雨のあと、森の道や岩は滑りやすくなります。CWC、Villa Del Rey、Pili Grove、ピックルボールクラブは通年で利用できます。ゴルフは早朝か夕方にすると日中の暑さを避けられます。島への航路は潮と海況によります。船頭の安全案内に従ってください。"
+                }
+            ]
+        },
+        "pili-from-naga": {
+            "question": "Naga CityからPiliへはどう行きますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Naga CityからPiliへ移動します。CWCとVilla Del Reyは、Camarines Sur、Pili、Barangay CadlanのProvincial Capitol Complexにあり、Provincial Capitolが目印です。ナガ空港もPiliにあります。ナガ空港での送迎とNaga Cityへのシャトルは、Villa Del ReyのUltimate One-NightとThree-Dayに含まれます。ご予約の滞在に送迎が含まれるか確認してください。Pili GroveとピックルボールクラブはCWCから数分です。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "VisitCamSurの日帰りツアーは、すべてVilla Del Reyのロビーを出発し、同じ場所に戻ります。出発時刻は目的地によって異なります。これらの日帰りには、PiliではVilla Del Reyがおすすめの拠点です。"
+                }
+            ]
+        },
+        "what-to-bring": {
+            "question": "何を持っていけばよいですか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "水のアクティビティには、水着、タオル、日焼け止め、着替えを。島へはアクアシューズ、防水バッグ、リーフに優しい日焼け止め、小額の現金も。支給されるライフジャケットを着用し、ごみは残さないでください。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "トレッキングには、適したラバーシューズまたはトレッキングシューズを選び、目的地ごとの持ち物と健康上の注意に従ってください。必要な場所では出発点で登録します。Tinawaganには夕方用の上着を。料金、空き、年齢制限、未掲載の条件は、予約前にチームへ確認してください。"
+                }
+            ]
+        },
+        "cwc-activities": {
+            "question": "CWCではどんなアクティビティができますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CWCはフィリピン最大のケーブルウェイクパークで、Piliに6ヘクタール広がります。ケーブル、障害物、ジャンプ、レールがあり、ウェイクボーダーとウェイスケーターに人気です。初心者も学べます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "乗らない方も、泳ぎ、ATV、スケート、自転車、マッサージ、食事が楽しめます。施設："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "ケーブルパーク",
+                        "スイミングプール",
+                        "ATV Adventure Trail — Fun、Snake、Enduroのコース",
+                        "スケートパーク",
+                        "バイクコース",
+                        "子どもの遊び場",
+                        "屋外バスケットボールコート",
+                        "CWCクラブハウスのレストラン",
+                        "Zeach Bar"
+                    ]
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "プール1日料金、大人 — ₱150",
+                        "プール1日料金、子ども — ₱130",
+                        "湖畔マッサージ — ₱250",
+                        "ルームサービスマッサージ — ₱550"
+                    ]
+                }
+            ]
+        },
+        "wakeboarding-cost": {
+            "question": "CWCのウェイクボードはいくらですか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "1日通しのウェイクボードは₱1,250で、午前8時から午後6時までです。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "メンバーシップ（用具を除く）："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "1週間 — ₱6,000",
+                        "2週間 — ₱8,000",
+                        "1か月 — ₱15,000",
+                        "3か月 — ₱30,000",
+                        "6か月 — ₱40,000",
+                        "1年 — ₱50,000"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "メンバーシップは譲渡も返金もできません。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "ライフジャケットとヘルメットのレンタルには₱500のデポジットと身分証が必要です。水着、タオル、日焼け止め、着替えを持参してください。時間制・半日料金と用具レンタルは、まだ確認が必要です。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "関連する滞在とツアーには、Wakecation Getaway、The Luxe Wakecation、Cabin Fairways Escape、The Signature Grove Escape、CamSur Splash & Swing Getaway、冬のWeeklyとMonthly、Cascade & Glide、The Hidden Falls Adventureがあります。"
+                }
+            ]
+        },
+        "pili-grove-golf": {
+            "question": "Pili Groveのゴルフはどうですか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Pili GroveはPiliにある9ホールのエグゼクティブコースで、Mt. Isarogの眺め、ドライビングレンジ、プロのレッスン、クラブレンタル、Birdies Barがあります。初心者から経験者まで、9ホールまたは18ホール、ナイトセッションも利用できます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "営業は午前6時から午後9時。グリーンフィーは午前6時から午後5時29分が1時間₱650、午後5時30分から午後9時が1時間₱750で、9ホールでも18ホールでも同じです。"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "ドライビングレンジ — 1時間₱200",
+                        "プロのレッスン — 1時間₱650",
+                        "ティーガール — 1時間₱50",
+                        "クラブレンタル — 1時間₱300、最大2名"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Reyの宿泊パッケージにはすべてゴルフが含まれます。Splash & Swingには1日2時間のレンジが含まれます。使わなかったパッケージの時間は繰り越せません。正確なバランガイ、服装、ティータイムの予約が必要かは確認してください。"
+                }
+            ]
+        },
+        "pickleball": {
+            "question": "CamSurにピックルボールはありますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CamSur Pickleball Clubは、CWCとPili Groveから数分のPiliで、年齢やレベルを問わず歓迎します。コート予約、オープンプレイ、大会、用具レンタルができます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "コートは午前6時から午後10時。pickleball.camsur.comで予約します。Villa Del Reyの宿泊パッケージには、1日2時間のコートが含まれます。コートシューズを履き、掲示のルールに従ってください。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "時間料金、レンタル料、コート数、屋内か屋根付きか、正確なバランガイは、訪問前に確認してください。"
+                }
+            ]
+        },
+        "villa-rooms": {
+            "question": "Villa Del Reyにはどんな客室がありますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del ReyはCWCにあるリゾートで、CamSur旅行の拠点に便利です。Cabana、Dwell、Cabin、Villaから選べます。"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Cabana：19平方メートル、クイーンまたはツイン、50インチのスマートテレビ。",
+                        "Dwell：クイーンまたはツイン。",
+                        "Cabin：クイーンまたはツイン。",
+                        "Villa：54平方メートル、キングとクイーンの寝室、専用ミニプール、ネスプレッソ、ミニ冷蔵庫。"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "全室にエアコン、無料Wi-Fi、温水と冷水のシャワー、アメニティ、タオルがあります。メインプールはフロント近くで、CWCのケーブルパーク、スケートパーク、バイクコース、遊び場、バスケットボールコートも近くです。泳ぎ、ウェイクボード、ゴルフ、ピックルボール、ロビー発の日帰りツアーができます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "チェックインとチェックアウトの時刻、追加人数の料金、ペットと喫煙、キャンセル条件は、提供資料にはありません。予約前にチームへ確認してください。"
+                }
+            ]
+        },
+        "villa-packages": {
+            "question": "Villa Del Reyにはどんなパッケージがありますか？",
+            "answer": [
+                {
+                    "type": "list",
+                    "items": ["CamSur Splash & Swing Getaway"]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "ウィンターパッケージは275米ドルから。Villa Del Reyの現在の料金は、予約カタログから下に表示します。"
+                }
+            ]
+        },
+        "gota-packages": {
+            "question": "Gota Village Resortにはどんなパッケージがありますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Hunongan Coveの宿泊は、Caramoan Islands: Sun & Sea Adventureに含まれます。The Ultimate Gota Escapeも関連パッケージです。予約前に最新料金と空きを確認してください。"
+                }
+            ]
+        },
+        "package-inclusions": {
+            "question": "パッケージには何が含まれますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Reyの宿泊パッケージに含まれるもの："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "朝食付き客室",
+                        "朝食 — 2名、Villaは4名",
+                        "ウェイクボード乗り放題 — 最大2名",
+                        "Pili Groveのゴルフ — 未使用時間は繰り越し不可",
+                        "ピックルボール — 1日2時間",
+                        "送迎"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Ultimate One-NightとThree-Dayには、さらに次が含まれます。"
+                },
+                {
+                    "type": "list",
+                    "items": ["ナガ空港での無料送迎", "Naga Cityへの無料シャトル"]
+                }
+            ]
+        },
+        "caramoan": {
+            "question": "Caramoan Islandsは何で知られていますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Camarines Surの東端にあるCaramoanは、石灰岩の崖、白砂の入り江、砂州、ラグーン、そして国際版Survivorの撮影地として知られます。Gota Village Resortと隣接するHunongan Coveでビーチ滞在ができます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Gota Beach、Hunongan Cove、Matukad、Lahos、Sabitang Laya、Cotivas、Cagbalinad、Pitogoの島々、Tayak Lake、砂州を巡れます。アイランドホッピング、水泳、シュノーケル、スタンドアップパドル、クリフジャンプ、ディープウォーターソロ、洞窟、チュービング、撮影ができます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Caramoan Islands: Sun & Sea Adventure"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "日数 — 3",
+                        "泊数 — 2",
+                        "1日目と2日目 — アイランドホッピング",
+                        "3日目 — 洞窟とチュービング",
+                        "10名の料金 — 1人₱8,655",
+                        "2名の料金 — 1人₱22,675"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "水着、アクアシューズ、防水バッグ、リーフに優しい日焼け止め、小額の現金を。ライフジャケットを着用し、海況は船頭の判断に従い、ごみは残さないでください。単独の環境料や島の料金、撮影による閉鎖日、パッケージの全条件は予約前に確認してください。"
+                }
+            ]
+        },
+        "caramoan-getting-there": {
+            "question": "Caramoanへはどう行きますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Sun & Sea Adventureは午前7時にCWCを出発し、Hunongan Coveには10時30分ごろ着きます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "2026年9月の外部情報によるバスの目安：ナガ中央バスターミナルからCaramoanまで4〜5時間、₱270〜₱350。マニラからの直行バスは11〜14時間、₱1,000〜₱1,300。最新の時刻と運賃は運行会社に確認してください。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "3月から5月が最も穏やかです。航路は潮に左右され、外部情報では6月から10月は長い外洋ルートが中止されることが多いとされます。出発前に状況を確認してください。Gota Village Resortの正確なバランガイも確認が必要です。"
+                }
+            ]
+        },
+        "siruma": {
+            "question": "Sirumaの体験はどんな感じですか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Siruma、Barangay SalvacionのNami Beachは9ヘクタールで、白い砂浜が500メートル、ヤシ、干潮時に見える砂州があります。近くのサンラモンにあるDaldagon Peakからは丘と海岸線が見え、夕日がおすすめです。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The Ultimate Siruma Experienceは1日ツアーで、1人₱4,173.33〜₱6,620です。アイランドホッピング、シュノーケル、スタンドアップパドル、Daldagon PeakでのATV、ピクニック、撮影が含まれます。フリーダイビングとスキューバは任意です。事前に依頼し、用具代がかかる場合があります。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Reyを午前7時45分に出発し、Nami Beachには午前10時15分、道のり約2時間半です。穏やかな海なら3月から5月。水着、着替え、日焼け対策を。ビーチウエアにサンダル、ラバーシューズ、またはトレッキングシューズ。拠点はVilla Del Reyがおすすめです。"
+                }
+            ]
+        },
+        "consocep": {
+            "question": "Consocep Nature Parkでは何ができますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Mt. IsarogにあるConsocepの高地の森の道は、滝と展望地へ続きます。その後、CamSur Bamboo Farmの多目的トレイルでATVまたはマウンテンバイク、1996年から開くOcampo Deer Farmでシカに間近で餌をあげます。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "滝巡り、短いトレック、水泳、希望者はラペリング、ATV、マウンテンバイク、トレイルラン、シカの餌やり、ピクニック、撮影。Highland Haven Adventureは1日のATVツアー（1人₱3,860〜₱5,640）またはマウンテンバイクツアー（1人₱2,576.67〜₱4,690）です。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Reyを午前7時45分に出発し、出発点には9時ごろ、道のり約1時間15分です。ディアファームはオカンポ、Barangay Sta. Cruzにあります。資料がティガオンとオカンポの両方を挙げるため、Consocepの自治体は確認が必要です。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "3月から5月がおすすめです。雨のあと、岩と道は滑ります。スポーツウエアとラバーまたはトレッキングシューズ、水着と着替えを。ラペリングは事前に依頼を。妊娠中の方や重い持病のある方にはおすすめしません。拠点はVilla Del Reyです。"
+                }
+            ]
+        },
+        "falls-compare": {
+            "question": "HerodesとBulanogan Fallsのツアーはどう違いますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "HERODES FALLS — リブマナン、Barangay Bagamelon。45分のジャングル歩きで着く静かな滝と天然プールで、難度は中程度、5.5〜6/10。歩き、泳ぎ、撮影、ピクニック。The Hidden Falls Adventureは1日₱2,315〜₱4,045で、最後はCWCでウェイクボードと湖畔マッサージです。Villa Del Rey出発9時15分、歩き始め10時30分、トレック10時45分〜11時30分。3月から5月が最適。水着、着替え、日焼け止め、タオルを。出発点で登録を。妊娠中の方、高血圧、てんかん、心臓病、ぜんそくの方にはおすすめしません。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "BULAN-OGAN FALLS — ラゴノイ、Barangay Agosais。ハバルハバルのバイクで30分、その後1時間のトレック（5〜6/10）で森の滝と冷たいプールへ。Cascade & Glideは移動、トレック、水泳、見学、ピクニックに、午後遅めのCWCウェイクボードを組み合わせます。1日₱2,823.33〜₱5,270。バイクとウェイク用具のレンタル込み。Villa Del Rey出発7時45分、ラゴノイ着9時。3月から5月が最適。水着と着替えを。妊娠中の方や重い持病のある方にはおすすめしません。どちらのツアーもVilla Del Reyが拠点です。"
+                }
+            ]
+        },
+        "macad-peak": {
+            "question": "Macad Peak & Balanga Hillはどうですか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Macad Peakは、CamSur西海岸、パサカオ、Barangay Macadの上にあります。丘陵を3時間登ると展望と昼食の山頂に着き、その後トラバースで下ります。VisitCamSurの日帰りで最もハードで、中級ハイカー向けです。公表されている難度は7〜8/10と8〜9/10で食い違うため、正確な評価と適性はチームに確認してください。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Hill & Thrill Escape（トレッキング）：1人₱2,423.33〜₱4,870。Hill & Thrill Escape（ATV）：1人₱4,223.33〜₱6,670。どちらも1日です。ATV版は最後の区間をバランガイまでの乗車に置き換えます。トレッキング版にATVは含まれません。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey出発7時、歩き始め8時30分、本格的な登りは9時、山頂は正午ごろ。3月から5月、暑さを避けるため早めに。ハイキングウエアと靴、リュック、手袋、帽子、サングラス、一式を。出発点で登録を。妊娠中の方や重い持病のある方にはおすすめしません。拠点はVilla Del Reyです。"
+                }
+            ]
+        },
+        "family-tour": {
+            "question": "家族向けのツアーはありますか？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "バアオ、Lourdes OldのTinawagan HillsにあるThe Golden Hour Getawayは、VisitCamSurで最も穏やかなツアーで、家族向けとされている唯一のツアーです。短い易しい歩きで360度の展望地に着き、夕日、丘の上の夕食、星、撮影、ピクニックができます。家族とカップルに向いています。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "この午後のツアーは1人₱1,556.67〜₱2,870。Villa Del Rey出発15時30分、到着16時45分、夕食18時30分、帰りは19時30分。3月から5月の晴れた午後がおすすめです。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "楽な服装にサンダルまたはラバーシューズ。上着、サングラス、日焼け対策を。重い持病のある方にはおすすめしません。拠点はVilla Del Reyです。"
+                }
+            ]
+        }
+    }
+}

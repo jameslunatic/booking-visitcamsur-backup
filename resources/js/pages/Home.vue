@@ -10,7 +10,7 @@
     <div class="relative flex min-h-screen flex-col">
         <!-- Hero -->
 
-        <div data-hero class="relative h-[40rem] max-w-full bg-[#65cec8]">
+        <div class="relative h-[40rem] max-w-full bg-[#65cec8]">
             <div v-if="introBanner" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
                 <div class="relative w-full max-w-6xl">
                     <div v-if="upcomingWithCart && upcomingWithCart.length > 0" class="relative overflow-hidden rounded-3xl bg-gray-950 shadow-2xl">
@@ -186,8 +186,55 @@
 
                 <div class="z-10 mx-auto flex h-[700px] flex-col items-center justify-center px-4 text-center">
                     <div class="flex flex-col justify-center gap-6">
-                        <h1 class="text-2xl font-extrabold text-yellow-400 md:text-3xl">{{ $t('meta.home.tagline') }}</h1>
-                        <p class="mx-auto -mt-2 mb-4 max-w-2xl text-white md:text-lg">{{ $t('meta.home.description') }}</p>
+                        <i class="text-xl font-extrabold text-yellow-400 md:text-xl lg:text-xl">{{ $t('home.tagline') }}</i>
+                        <i class="md:text-md lg:text-md -mt-4 mb-4 text-white">{{ $t('home.taglineSub') }}</i>
+                        <div class="mx-10 w-auto items-center justify-center">
+                            <p class="mb-6 text-xl text-white">{{ $t('home.letsGetStarted') }}</p>
+                            <div class="flex w-auto rounded-full border border-gray-200 bg-gray-100">
+                                <input
+                                    v-model="searchQuery"
+                                    @keyup.enter="handleSearch"
+                                    @keydown="handleSearchKeydown"
+                                    type="text"
+                                    :placeholder="$t('home.wherePlaceholder')"
+                                    class="w-full rounded-full border py-2.5 text-center text-sm text-black placeholder-gray-400 placeholder:text-center focus:outline-none"
+                                />
+                                <button
+                                    @click="handleSearch"
+                                    :aria-label="$t('home.searchDestinations')"
+                                    class="h-full w-auto items-center justify-center p-3"
+                                >
+                                    <svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div v-if="searchResults.success" class="relative mt-3">
+                                <ul
+                                    class="absolute right-0 left-0 z-1000 max-h-60 w-auto overflow-visible overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-lg focus:z-50"
+                                >
+                                    <li v-for="item in searchResults.results" :key="item.id" class="cursor-pointer px-4 py-3 hover:bg-gray-100">
+                                        <Link
+                                            :href="
+                                                item.type == 'tour_package'
+                                                    ? route('packages.show', item.id)
+                                                    : item.type == 'accommodation_package'
+                                                      ? route('packages.show', item.id)
+                                                      : item.type == 'articles'
+                                                        ? route('packages.show', item.id)
+                                                        : ''
+                                            "
+                                        >
+                                            {{ item.title }}
+                                        </Link>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1194,33 +1241,24 @@
                     <article v-for="item in homeFaqs" :key="item.id" class="overflow-hidden rounded-2xl bg-white">
                         <button
                             type="button"
-                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                            class="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                             :aria-expanded="openHomeFaq === item.id"
                             @click="toggleHomeFaq(item.id)"
                         >
-                            <span class="text-base leading-6 font-bold text-slate-950 md:text-lg">
+                            <span class="text-base font-bold leading-6 text-slate-950 md:text-lg">
                                 <template v-for="(part, index) in emphasizeFaqText(item.question)" :key="index">
                                     <strong v-if="part.emphasis" class="font-extrabold text-[#035095]">{{ part.text }}</strong>
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <span
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]"
-                                aria-hidden="true"
-                            >
+                            <span class="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
                                 <svg
                                     class="h-6 w-6 transition-transform duration-200"
                                     :class="openHomeFaq === item.id ? 'rotate-180' : ''"
                                     viewBox="0 0 24 24"
                                     fill="none"
                                 >
-                                    <path
-                                        d="M6 9.5 12 15.5 18 9.5"
-                                        stroke="currentColor"
-                                        stroke-width="2.5"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    />
+                                    <path d="M6 9.5 12 15.5 18 9.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                             </span>
                         </button>
@@ -1230,19 +1268,9 @@
                     </article>
                 </div>
                 <div class="mt-6 flex justify-end">
-                    <Link
-                        :href="route('faqs')"
-                        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#035095]"
-                    >
+                    <Link :href="route('faqs')" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#035095]">
                         {{ $t('faqs.viewAll') }}
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            class="h-4 w-4"
-                        >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                         </svg>
                     </Link>
@@ -1903,14 +1931,14 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import FaqAnswer from '@/components/FaqAnswer.vue';
-import SeoHead from '@/components/SeoHead.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
-import { emphasizeFaqText, faqAnswerText, homeFaqs } from '@/data/faqs';
 import { locale, t } from '@/utils/i18n';
+import FaqAnswer from '@/components/FaqAnswer.vue';
+import { emphasizeFaqText, faqAnswerText, homeFaqsForLocale } from '@/data/faqs';
+import SeoHead from '@/components/SeoHead.vue';
 import { absoluteAsset, homeGraph, namedUrl } from '@/utils/seo';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
-import { Link, router } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 // import { get } from '@vueuse/core';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
@@ -1927,12 +1955,14 @@ const accomodation = ref<any[]>([]);
 const experiences = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
-const openHomeFaq = ref(homeFaqs[0]?.id ?? '');
+const page = usePage();
+const homeFaqs = computed(() => homeFaqsForLocale(locale.value));
+const openHomeFaq = ref(homeFaqs.value[0]?.id ?? '');
 
 const homeJsonLd = computed(() =>
     homeGraph(
         namedUrl('home'),
-        homeFaqs.map((item) => ({
+        homeFaqs.value.map((item) => ({
             question: item.question,
             answer: faqAnswerText(item.answer),
         })),
@@ -1962,6 +1992,92 @@ const likingPackages = ref<Set<number>>(new Set());
 const winterPackages = ref<any[]>([]);
 const loadingWinterPackages = ref<boolean>(false);
 const winterPackagesError = ref<string>('');
+
+// search
+const searchQuery = ref('');
+const suggestions = ref<{ title: string; id: string }[]>([]);
+const selectedSuggestionIndex = ref(-1);
+const homeButtonIdentifier = ref(false);
+const searchResults = ref([]);
+const searchError = ref(null);
+
+const fetchSearch = async () => {
+    if (!searchQuery.value.trim()) {
+        searchResults.value = [];
+        return;
+    }
+
+    loading.value = true;
+    try {
+        const response = await fetch(`${API_BASE}/search?q=${encodeURIComponent(searchQuery.value)}`);
+        const data = await response.json();
+        searchResults.value = data;
+        console.log(searchResults);
+    } catch (err) {
+        console.error(err);
+    } finally {
+        loading.value = false;
+    }
+};
+
+let timeout;
+
+watch(searchQuery, () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(fetchSearch, 400);
+});
+
+function handleSearch() {
+    if (!searchQuery.value.trim()) return;
+
+    // If a suggestion is selected, go to its page
+    if (suggestions.value.length && selectedSuggestionIndex.value >= 0) {
+        const selected = suggestions.value[selectedSuggestionIndex.value];
+        if (selected) {
+            window.location.href = route('packages.show', selected.id);
+            return;
+        }
+    }
+
+    // Check current component/page
+    switch (page.component) {
+        case 'Home':
+            // Home page search logic
+            // e.g., emit event to parent or call API for packages
+            homeButtonIdentifier.value = true;
+            fetchSearch(searchQuery.value);
+            break;
+        case 'Destinations':
+            // Destinations page search logic
+            fetchSearch(searchQuery.value);
+            break;
+        case 'Articles':
+            // Articles page search logic
+            fetchSearch(searchQuery.value);
+            break;
+        default:
+            fetchSearch(searchQuery.value);
+            break;
+    }
+}
+
+function handleSearchKeydown(e: KeyboardEvent) {
+    if (!suggestions.value.length) return;
+
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedSuggestionIndex.value = (selectedSuggestionIndex.value + 1) % suggestions.value.length;
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedSuggestionIndex.value = (selectedSuggestionIndex.value - 1 + suggestions.value.length) % suggestions.value.length;
+    } else if (e.key === 'Enter') {
+        if (selectedSuggestionIndex.value >= 0 && suggestions.value[selectedSuggestionIndex.value]) {
+            handleSearch();
+        }
+    } else if (e.key === 'Escape') {
+        selectedSuggestionIndex.value = -1;
+    }
+}
 
 const pkg = ref<any | null>();
 const { addToCart, getCartItems } = useCart();

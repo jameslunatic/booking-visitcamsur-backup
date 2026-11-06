@@ -1,11 +1,8 @@
 {
     "howToGetHere": {
         "airplaneTitle": "乘飞机前往",
-        "airplaneMetaDescription": "从马尼拉飞往比科尔国际机场，再乘车前往那牙、皮利或南甘马粦的度假村。",
         "busTitle": "乘省际巴士前往",
-        "busMetaDescription": "比较从库巴奥、帕赛和PITX前往那牙市的巴士路线，规划南甘马粦之旅。",
         "privateVehicleTitle": "自驾前往",
-        "privateVehicleMetaDescription": "规划从马尼拉大都会出发，经SLEX、STAR Tollway和泛菲律宾公路前往南甘马粦的路线。",
         "averageTravelTime": "平均行程时间",
         "busTravelTime": "8至10小时",
         "drivingTravelTime": "8至10小时",
@@ -57,85 +54,6 @@
         "phone": "电话：",
         "email": "电子邮箱：",
         "connect": "关注我们的社交媒体"
-    },
-    "helpPage": {
-        "headingLine1": "南甘马粦等你来，",
-        "headingLine2": "每次点击，开启一场冒险",
-        "intro1": "准备好体验南甘马粦了吗？Visit CamSur 助您发现当地美食、商店、探险活动和景点。",
-        "intro2": "从本地餐饮和风景到户外活动与隐秘景点，为您的旅程寻找灵感。",
-        "intro3": "我们会持续分享南甘马粦的新玩法。欢迎再次访问，规划下一次旅程。",
-        "intro4": "探险从这里开始。通过 Visit CamSur 探索南甘马粦。",
-        "faqTitle": "常见问题",
-        "privacyLink": "隐私政策",
-        "termsLink": "使用条款",
-        "contactLink": "联系我们",
-        "landscapeAlt": "南甘马粦风景",
-        "logoAlt": "Visit CamSur 标志",
-        "faqs": [
-            { "question": "VisitCamSur 是什么？", "answer": "VisitCamSur 是南甘马粦官方旅游与预订平台，提供旅游套餐、住宿、活动和旅行指南。" },
-            { "question": "南甘马粦以什么闻名？", "answer": "这里以卡拉莫安群岛、CWC 尾波滑水、伊萨罗格山、海滩、瀑布和比科尔美食闻名。" },
-            {
-                "question": "在南甘马粦可以体验哪些活动？",
-                "answer": "可体验 CWC 尾波滑水、Pili Grove 高尔夫、匹克球、卡拉莫安跳岛游、山地自行车、ATV、瀑布徒步和登山。"
-            },
-            {
-                "question": "南甘马粦有哪些主要目的地？",
-                "answer": "卡拉莫安、蒂加翁、利布马南、帕萨考、锡鲁马和拉戈诺伊都很受欢迎，拥有海滩、湖泊、山脉和瀑布。"
-            },
-            {
-                "question": "CamSur Watersports Complex 是什么？",
-                "answer": "CWC 是南甘马粦占地 6 公顷的缆绳公园，可体验尾波滑水、尾波滑板及其他活动，也设有 Zeach Bar。"
-            },
-            {
-                "question": "Pili Grove 高尔夫俱乐部在哪里？",
-                "answer": "Pili Grove 是南甘马粦的九洞高尔夫球场，可欣赏伊萨罗格山景，并提供装备租赁。"
-            },
-            { "question": "Gota Village 度假村在哪里？", "answer": "Gota Village 度假村位于南甘马粦卡拉莫安海滨，提供卡巴纳住宿和跳岛游。" },
-            { "question": "Villa Del Rey 提供哪些住宿？", "answer": "Villa Del Rey 提供别墅、小屋、Dwell 客房和卡巴纳，可通过 VisitCamSur 预订。" }
-        ]
-    },
-    "chatPage": {
-        "title": "在线咨询",
-        "description": "如有南甘马粦旅行或预订问题，请联系 VisitCamSur。"
-    },
-    "privacyPage": {
-        "title": "隐私政策",
-        "intro": "本政策说明您使用本网站时，我们如何收集、使用和保护个人信息。",
-        "collectionTitle": "我们收集的信息",
-        "personalInfo": "您注册或预订时提供的姓名、电子邮箱和联系电话等个人信息。",
-        "usageData": "包括访问页面和在网站上进行的操作等使用数据。",
-        "technicalData": "IP 地址、浏览器类型和设备信息等技术数据。",
-        "useTitle": "信息使用方式",
-        "useBookings": "用于处理预订并提供您所请求的服务。",
-        "useImprove": "用于改进网站和用户体验。",
-        "useCommunicate": "用于发送更新、优惠和重要通知。",
-        "protectionTitle": "数据保护",
-        "protectionText": "我们采取安全措施保护您的信息。除法律要求或为处理您的请求外，不会共享这些信息。",
-        "rightsTitle": "您的权利",
-        "rightsAccess": "您可以申请查阅、更正或删除个人数据。",
-        "rightsContact": "如有隐私问题，请发送邮件至 info@visitcamsur.com。",
-        "updated": "本政策可能会更新。请查看此页面以获取最新版本。"
-    },
-    "termsPage": {
-        "title": "使用条款",
-        "intro": "访问或使用 Visit CamSur 即表示您同意本使用条款。请仔细阅读。",
-        "websiteTitle": "网站使用",
-        "websiteLaw": "请依照适用法律法规使用本网站。",
-        "websiteMisuse": "请勿滥用网站或妨碍其正常运行。",
-        "websiteAccuracy": "您提供的信息应准确且保持最新。",
-        "bookingTitle": "预订与注册",
-        "bookingAvailability": "预订须视空位情况并经确认后方可成立。",
-        "bookingAccount": "您有责任对账户信息保密。",
-        "bookingCancel": "在法律允许的范围内，我们有权拒绝或取消预订。",
-        "intellectualTitle": "知识产权",
-        "intellectualText": "网站内容、商标和资料归 Visit CamSur 或其许可方所有。未经许可，不得复制或传播。",
-        "liabilityTitle": "责任限制",
-        "liabilityText": "对于因使用网站或依赖其内容而产生的损失，Visit CamSur 不承担责任。本网站按现状提供，不作任何保证。",
-        "changesTitle": "条款变更",
-        "changesText": "我们可能更新本条款。变更后继续使用网站，即表示您接受更新后的条款。",
-        "contactTitle": "联系我们",
-        "contactText": "如对本条款有疑问，请联系 info@visitcamsur.com。",
-        "updated": "请定期查看此页面，了解条款变更。"
     },
     "authPages": {
         "loginTitle": "登录",
@@ -455,7 +373,6 @@
         "loadFailed": "无法加载评价。",
         "pageTitle": "南甘马粦评价",
         "pageSubtitle": "为完美的南甘马粦之旅精选的评价",
-        "count": "{count} 条评价",
         "imageAlt": "评价图片"
     },
     "comments": {
@@ -599,13 +516,13 @@
         "browse": "按主题浏览",
         "viewAll": "查看全部常见问题",
         "empty": "没有匹配的问题。",
-        "topics": {
-            "planning": "行程规划",
-            "sports": "运动与休闲",
-            "stays": "住宿与套餐",
-            "beaches": "海滩与海岛",
-            "nature": "自然与徒步"
-        }
+        "loadingPackages": "正在加载套餐…",
+        "priceOnRequest": "价格请询",
+        "winterPackage": "冬季套餐",
+        "gotaRates": "Gota Village Resort 每晚价格：",
+        "flexibleStay": "住宿：灵活",
+        "duration": "{days} 天 · {nights} 晚",
+        "packageFallback": "套餐"
     },
     "booking": {
         "booking": "预订",
@@ -953,73 +870,126 @@
     },
     "meta": {
         "home": {
-            "title": "VisitCamSur | 探索并预订 CamSur",
-            "ogTitle": "VisitCamSur | 探索并预订 CamSur",
-            "tagline": "探索并预订 CamSur",
+            "title": "VisitCamSur | 预订行程、酒店与套餐",
+            "ogTitle": "VisitCamSur — 《幸存者》之乡，探险之乡",
             "description": "VisitCamSur 是南甘马粦省的官方旅游与预订平台。预订 CWC、Pili Grove、匹克球、Villa Del Rey 和 Gota Village Resort 的旅游套餐、住宿和体验。"
         },
         "tourPackages": {
-            "title": "南甘马粦旅游套餐 | VisitCamSur",
-            "ogTitle": "南甘马粦旅游套餐 | VisitCamSur",
+            "title": "旅游套餐 | VisitCamSur",
+            "ogTitle": "南甘马粦旅游套餐 — 精选探险之旅",
             "description": "浏览并预订南甘马粦的精选旅游套餐 — 卡拉莫安跳岛游、伊萨罗格山徒步、瀑布徒步、尾波滑水等。"
         },
         "accommodations": {
-            "title": "南甘马粦住宿套餐 | VisitCamSur",
-            "ogTitle": "南甘马粦住宿套餐 | VisitCamSur",
+            "title": "住宿套餐 | VisitCamSur",
+            "ogTitle": "南甘马粦住宿套餐 — 预订酒店、别墅和度假村",
             "description": "查找并预订南甘马粦最佳住宿套餐 — 别墅、小屋、度假村和酒店。"
         },
         "winter": {
-            "title": "南甘马粦冬日度假 | VisitCamSur",
-            "ogTitle": "南甘马粦冬日度假 | VisitCamSur",
+            "title": "冬季套餐 | VisitCamSur",
+            "ogTitle": "南甘马粦冬季套餐 — 季节性度假优惠",
             "description": "南甘马粦限时冬季套餐 — 凉爽季节的度假与节日出游。"
         },
         "upcomingEvents": {
-            "title": "南甘马粦节庆与活动住宿 | VisitCamSur",
-            "ogTitle": "南甘马粦节庆与活动住宿 | VisitCamSur",
+            "title": "活动套餐 | VisitCamSur",
+            "ogTitle": "南甘马粦近期活动套餐 — 节庆与活动之旅",
             "description": "预订与南甘马粦近期节庆和活动配套的住宿套餐。"
         },
         "experiences": {
-            "title": "南甘马粦体验与活动 | VisitCamSur",
-            "ogTitle": "南甘马粦体验与活动 | VisitCamSur",
+            "title": "体验项目 | VisitCamSur",
+            "ogTitle": "南甘马粦体验 — 探险、旅游与活动",
             "description": "探索南甘马粦的难忘体验 — 山地自行车、全地形车、跳岛游、瀑布徒步、尾波滑水等。"
         },
         "articles": {
-            "title": "南甘马粦旅行指南与文章 | VisitCamSur",
-            "ogTitle": "南甘马粦旅行指南与文章 | VisitCamSur",
+            "title": "旅游文章 | VisitCamSur",
+            "ogTitle": "南甘马粦文章 — 旅行指南与故事",
             "description": "关于南甘马粦的精选文章 — 旅行指南、当地见闻、目的地介绍与故事。"
         },
         "destinations": {
-            "title": "南甘马粦目的地 | VisitCamSur",
-            "ogTitle": "南甘马粦目的地 | VisitCamSur",
+            "title": "目的地 | VisitCamSur",
+            "ogTitle": "南甘马粦目的地 — 热门景点",
             "description": "探索南甘马粦最佳目的地 — 卡拉莫安、蒂加翁、利布马南、帕萨考、锡鲁马、拉戈诺伊。"
         },
         "packageDetails": {
-            "title": "南甘马粦旅游套餐 | VisitCamSur",
-            "titleNamed": "{name} | VisitCamSur",
-            "titleWithLocation": "{location}{name} | VisitCamSur",
+            "title": "旅游套餐 | VisitCamSur",
+            "titleNamed": "{name} — 在 VisitCamSur 预订",
+            "titleWithLocation": "{location}的{name} — 在 VisitCamSur 预订",
             "description": "在 VisitCamSur 预订此南甘马粦旅游套餐 — 《幸存者》之乡，探险之乡。"
         },
         "accommodationDetails": {
-            "title": "南甘马粦住宿 | VisitCamSur",
-            "titleNamed": "{name} | VisitCamSur",
-            "titleWithLocation": "{location}{name} | VisitCamSur",
+            "title": "住宿 | VisitCamSur",
+            "titleNamed": "{name} — 在 VisitCamSur 预订住宿",
+            "titleWithLocation": "{location}的{name} — 在 VisitCamSur 预订住宿",
             "description": "在 VisitCamSur 预订此南甘马粦住宿 — 您的南甘马粦假期正在等待。"
         },
-        "destinationDetails": { "title": "南甘马粦目的地 | VisitCamSur", "description": "了解南甘马粦目的地的景点、游客信息和出行详情。" },
-        "experienceDetails": { "title": "南甘马粦体验 | VisitCamSur", "description": "探索南甘马粦体验、活动、实用旅行信息和相关故事。" },
-        "eventDetails": { "title": "南甘马粦活动 | VisitCamSur", "description": "查看南甘马粦活动的日期、地点、主办方和游客信息。" },
-        "reviews": { "title": "南甘马粦旅行评价 | VisitCamSur", "description": "阅读南甘马粦目的地、住宿和体验的游客评价与评分。" },
-        "helpCenter": { "title": "南甘马粦帮助中心 | VisitCamSur", "description": "查找有关南甘马粦预订、目的地、住宿、旅游和活动的解答。" },
-        "faqs": { "title": "南甘马粦旅行常见问题 | VisitCamSur", "description": "获取南甘马粦旅行规划实用信息，涵盖滑水、高尔夫和跳岛游等。" },
-        "contact": { "title": "联系 VisitCamSur | 旅行支持", "description": "联系 VisitCamSur，咨询南甘马粦预订、旅行信息和游客支持。" },
-        "chat": { "title": "VisitCamSur 在线支持 | CamSur", "description": "如有南甘马粦旅行或预订问题，请联系 VisitCamSur。" },
-        "privacy": { "title": "隐私政策 | VisitCamSur", "description": "了解 VisitCamSur 如何在旅游与预订平台收集、使用和保护个人信息。" },
-        "terms": { "title": "使用条款 | VisitCamSur", "description": "查看 VisitCamSur 关于网站、账户及预订的使用条款。" },
         "booking": {
             "title": "选择套餐 - Visit CamSur"
         },
         "cartBooking": {
             "title": "完成预订 - Visit CamSur"
+        },
+        "faqs": {
+            "title": "常见问题 | VisitCamSur",
+            "description": "关于卡马里内斯苏尔行程、滑水、高尔夫、住宿和跳岛的解答。"
+        },
+        "help": {
+            "title": "帮助中心 | VisitCamSur",
+            "description": "关于 VisitCamSur、CWC、Pili Grove、Gota、Villa Del Rey 和 Caramoan 的解答。"
+        },
+        "contact": {
+            "title": "联系我们 | VisitCamSur",
+            "description": "就行程、住宿和预订联系 VisitCamSur。"
+        },
+        "privacy": {
+            "title": "隐私政策 | VisitCamSur",
+            "description": "VisitCamSur 如何收集、使用和保护您的个人信息。"
+        },
+        "terms": {
+            "title": "使用条款 | VisitCamSur",
+            "description": "使用 VisitCamSur 网站和预订服务时适用的条款。"
+        },
+        "airplane": {
+            "title": "飞往卡马苏尔 | VisitCamSur",
+            "description": "如何乘飞机抵达卡马里内斯苏尔并继续前往目的地。"
+        },
+        "bus": {
+            "title": "巴士前往卡马苏尔 | VisitCamSur",
+            "description": "如何从马尼拉及附近城市乘巴士前往卡马里内斯苏尔。"
+        },
+        "drive": {
+            "title": "自驾前往卡马苏尔 | VisitCamSur",
+            "description": "沿泛菲律宾公路自驾前往卡马里内斯苏尔。"
+        },
+        "eventDetails": {
+            "title": "卡马苏尔活动 | VisitCamSur",
+            "description": "此卡马里内斯苏尔活动的日期、地点和参与方式。"
+        },
+        "experienceDetails": {
+            "title": "卡马苏尔体验 | VisitCamSur",
+            "description": "此卡马里内斯苏尔体验的内容以及如何预订。"
+        },
+        "destinationDetails": {
+            "title": "卡马苏尔目的地 | VisitCamSur",
+            "description": "此卡马里内斯苏尔目的地可以做什么。"
+        },
+        "articleDetails": {
+            "title": "卡马苏尔文章 | VisitCamSur",
+            "description": "来自 VisitCamSur 的旅行故事或指南。"
+        },
+        "reviews": {
+            "title": "卡马苏尔评价 | VisitCamSur",
+            "description": "旅客在 VisitCamSur 上对卡马苏尔行程、住宿和体验的评价。"
+        },
+        "zeachBar": {
+            "title": "Zeach Bar | VisitCamSur",
+            "description": "卡马苏尔水上运动中心 Zeach Bar 的餐食与饮品。"
+        },
+        "zeachBarItem": {
+            "title": "Zeach Bar 菜单 | VisitCamSur",
+            "description": "CWC Zeach Bar 菜单上的一道菜或一杯饮品。"
+        },
+        "chat": {
+            "title": "在线咨询 | VisitCamSur",
+            "description": "就卡马里内斯苏尔的行程、住宿和预订与 VisitCamSur 在线交流。"
         }
     },
     "promo": {
@@ -1226,16 +1196,16 @@
             "fallbackTitle": "住宿"
         },
         "villas": {
-            "title": "Villa Del Rey 住宿 | VisitCamSur",
-            "ogTitle": "Villa Del Rey 住宿 | VisitCamSur",
-            "twitterTitle": "Villa Del Rey 住宿 | VisitCamSur",
+            "title": "Villa Del Rey — 卡马里内斯苏尔的别墅、木屋、Dwell与卡巴纳 | VisitCamSur",
+            "ogTitle": "Villa Del Rey — 卡马里内斯苏尔的别墅、木屋、Dwell与卡巴纳",
+            "twitterTitle": "Villa Del Rey — 别墅、木屋、Dwell与卡巴纳",
             "tagline": "休憩与冒险的家",
             "quote": "“在水边放松，活在当下。”",
             "totalPackagePrice": "套餐总价",
-            "description": "入住南甘马粦 Villa Del Rey，可选择别墅、木屋、Dwell 客房或卡巴纳。",
+            "description": "入住卡马里内斯苏尔的 Villa Del Rey。可选高级别墅、木屋、Dwell 与卡巴纳。通过 VisitCamSur 预订理想行程。",
             "keywords": "Villa Del Rey, 卡马里内斯苏尔别墅, 木屋, Dwell, 卡巴纳, 豪华住宿",
-            "ogDescription": "在南甘马粦 Villa Del Rey 选择别墅、木屋、Dwell 客房或卡巴纳。",
-            "twitterDescription": "寻找南甘马粦 Villa Del Rey 的理想住宿。"
+            "ogDescription": "卡马里内斯苏尔的高级别墅、木屋、Dwell 与卡巴纳。预订您的行程。",
+            "twitterDescription": "卡马里内斯苏尔的高级住宿。"
         }
     },
     "events": {

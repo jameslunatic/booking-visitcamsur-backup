@@ -1,0 +1,371 @@
+{
+    "topics": {
+        "planning": "Reiseplanung",
+        "sports": "Sport und Freizeit",
+        "stays": "Unterkünfte und Pakete",
+        "beaches": "Strände und Inseln",
+        "nature": "Natur und Wandern"
+    },
+    "items": {
+        "best-months": {
+            "question": "Welche Monate eignen sich am besten für einen Besuch in Camarines Sur?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "März bis Mai ist meist die trockenste Zeit und am besten für ruhige See um Caramoan Islands und Siruma. Wählen Sie klare Nachmittage für die Sunset-Tour in Tinawagan; Waldwege und Felsen können nach Regen rutschig sein. CWC, Villa Del Rey, Pili Grove und der Pickleball Club empfangen Gäste das ganze Jahr. Golf am frühen Morgen oder Abend meidet die Mittagshitze. Inselrouten hängen von Gezeiten und Seegang ab; folgen Sie dem Sicherheitshinweis des Bootsführers."
+                }
+            ]
+        },
+        "pili-from-naga": {
+            "question": "Wie komme ich von Naga City nach Pili?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Die Fahrt führt von Naga City nach Pili. CWC und Villa Del Rey liegen im Provincial Capitol Complex, Barangay Cadlan, Pili, Camarines Sur; das Provincial Capitol ist die Orientierung. Der Naga Airport liegt ebenfalls in Pili. Abholung am Naga Airport und ein Shuttle nach Naga City sind in den Paketen Ultimate One-Night und Three-Day von Villa Del Rey enthalten; prüfen Sie die Transfers für Ihren Aufenthalt. Pili Grove und der Pickleball Club sind nur wenige Minuten von CWC entfernt."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Jede Tagesreise von VisitCamSur startet und endet in der Lobby von Villa Del Rey. Die Abfahrtszeiten hängen vom Ziel ab. Villa Del Rey ist die empfohlene Basis in Pili für diese Tagesausflüge."
+                }
+            ]
+        },
+        "what-to-bring": {
+            "question": "Was sollte ich mitnehmen?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Für Wasseraktivitäten: Badekleidung, ein Handtuch, Sonnenschutz und Wechselkleidung. Für Inselausflüge zusätzlich Aquaschuhe, eine Drybag, riffverträglichen Sonnenschutz und Bargeld in kleinen Scheinen. Tragen Sie die ausgegebene Schwimmweste und lassen Sie keinen Müll zurück."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Für Wanderungen wählen Sie passende Gummi- oder Trekkingschuhe und folgen Sie der Pack- und Gesundheitshinweise des Ziels. Melden Sie sich an den Einstiegen an, wo das verlangt wird. Für Tinawagan nehmen Sie eine Jacke für den Abend mit. Bestätigen Sie Preise, Verfügbarkeit, Altersgrenzen und unveröffentlichte Regeln vor der Buchung beim Team."
+                }
+            ]
+        },
+        "cwc-activities": {
+            "question": "Welche Aktivitäten gibt es bei CWC?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CWC ist der größte Cable-Wakepark der Philippinen und erstreckt sich über 6 Hektar in Pili. Seilbahn, Obstacles, Sprünge und Rails ziehen Wakeboarder und Wakeskater an; auch Anfänger können es lernen."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Wer nicht fährt, kann schwimmen, ATV fahren, skaten, Rad fahren, eine Massage nehmen oder essen. Einrichtungen:"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Cablepark",
+                        "Swimmingpool",
+                        "ATV Adventure Trail — Fun-, Snake- und Enduro-Strecken",
+                        "Skatepark",
+                        "Radstrecke",
+                        "Spielplatz",
+                        "Basketballplatz im Freien",
+                        "Restaurant im CWC Clubhouse",
+                        "Zeach Bar"
+                    ]
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Pool-Tagestarif, Erwachsene — ₱150",
+                        "Pool-Tagestarif, Kinder — ₱130",
+                        "Massage am See — ₱250",
+                        "Massage auf dem Zimmer — ₱550"
+                    ]
+                }
+            ]
+        },
+        "wakeboarding-cost": {
+            "question": "Was kostet Wakeboarden bei CWC?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Wakeboarden für den ganzen Tag kostet ₱1.250, von 8:00 bis 18:00 Uhr."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Mitgliedschaften, ohne Ausrüstung:"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "1 Woche — ₱6.000",
+                        "2 Wochen — ₱8.000",
+                        "1 Monat — ₱15.000",
+                        "3 Monate — ₱30.000",
+                        "6 Monate — ₱40.000",
+                        "1 Jahr — ₱50.000"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Mitgliedschaften sind nicht übertragbar und nicht erstattbar."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Die Miete von Schwimmweste und Helm verlangt ₱500 Kaution und einen Ausweis. Nehmen Sie Badekleidung, ein Handtuch, Sonnenschutz und Wechselkleidung mit. Stunden- und Halbtagestarife sowie Mietpreise für Ausrüstung müssen noch bestätigt werden."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Passende Aufenthalte und Touren sind Wakecation Getaway, The Luxe Wakecation, Cabin Fairways Escape, The Signature Grove Escape, CamSur Splash & Swing Getaway, die Winterpakete Weekly und Monthly, Cascade & Glide und The Hidden Falls Adventure."
+                }
+            ]
+        },
+        "pili-grove-golf": {
+            "question": "Wie ist Golf bei Pili Grove?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Pili Grove ist ein 9-Loch-Executive-Platz in Pili mit Blick auf Mt. Isarog, Driving Range, Profi-Unterricht, Schlägerverleih und Birdies Bar. Anfänger und erfahrene Spieler sind willkommen, für 9 oder 18 Löcher und für Abendsessions."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Geöffnet 6:00–21:00 Uhr. Das Greenfee beträgt ₱650 pro Stunde von 6:00–17:29 Uhr und ₱750 pro Stunde von 17:30–21:00 Uhr, für 9 oder 18 Löcher."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Driving Range — ₱200/Stunde",
+                        "Profi-Unterricht — ₱650/Stunde",
+                        "Tee-Girl — ₱50/Stunde",
+                        "Schlägerverleih — ₱300/Stunde für höchstens 2 Spieler"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Alle Aufenthaltspakete von Villa Del Rey enthalten Golf; Splash & Swing enthält 2 Stunden Driving Range pro Tag. Nicht genutzte Paketstunden können nicht übertragen werden. Bestätigen Sie das genaue Barangay, die Kleiderordnung und ob Tee-Times reserviert werden müssen."
+                }
+            ]
+        },
+        "pickleball": {
+            "question": "Gibt es Pickleball in CamSur?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Der CamSur Pickleball Club heißt alle Alters- und Spielstärken in Pili willkommen, nur wenige Minuten von CWC und Pili Grove. Sie können Plätze buchen, am Open Play teilnehmen, Turniere spielen und Ausrüstung mieten."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Die Plätze sind von 6:00 bis 22:00 Uhr geöffnet. Platzzeiten buchen Sie auf pickleball.camsur.com. Alle Aufenthaltspakete von Villa Del Rey enthalten 2 Stunden Platzzeit pro Tag. Tragen Sie Hallenschuhe und beachten Sie die Platzregeln."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Bestätigen Sie vor dem Besuch Stundentarife, Mietgebühren, die Zahl der Plätze, ob sie überdacht oder in der Halle sind, und das genaue Barangay."
+                }
+            ]
+        },
+        "villa-rooms": {
+            "question": "Welche Zimmerarten gibt es in Villa Del Rey?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey ist das Resort bei CWC und ein praktischer Ausgangspunkt für Reisen in CamSur. Wählen Sie Cabana, Dwell, Cabin oder Villa:"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Cabana: 19 qm, Queen- oder Twin-Betten und ein 50-Zoll-Smart-TV.",
+                        "Dwell: Queen- oder Twin-Betten.",
+                        "Cabin: Queen- oder Twin-Betten.",
+                        "Villa: 54 qm, Schlafzimmer mit King- und Queen-Bett, privater Minipool, Nespresso und Minikühlschrank."
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Alle Zimmer haben Klimaanlage, kostenloses WLAN, Dusche mit warmem und kaltem Wasser, Pflegeprodukte und Handtücher. Der Hauptpool liegt nahe der Rezeption, daneben Cablepark, Skatepark, Radstrecke, Spielplatz und Basketballplatz von CWC. Gäste können schwimmen, wakeboarden, Golf spielen, Pickleball spielen oder Tagestouren ab der Lobby buchen."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Check-in- und Check-out-Zeiten, Zuschläge für weitere Personen, Regeln zu Haustieren und Rauchen sowie Stornobedingungen stehen in den vorliegenden Angaben nicht. Bitte vor der Buchung beim Team bestätigen."
+                }
+            ]
+        },
+        "villa-packages": {
+            "question": "Welche Pakete bietet Villa Del Rey?",
+            "answer": [
+                {
+                    "type": "list",
+                    "items": ["CamSur Splash & Swing Getaway"]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Winterpakete beginnen bei 275 US-Dollar. Die aktuellen Preise von Villa Del Rey stehen unten aus dem Buchungskatalog."
+                }
+            ]
+        },
+        "gota-packages": {
+            "question": "Welche Pakete bietet Gota Village Resort?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Die Unterkunft in Hunongan Cove ist im Paket Caramoan Islands: Sun & Sea Adventure enthalten. The Ultimate Gota Escape ist ein weiteres passendes Paket. Bitte aktuelle Preise und Verfügbarkeit vor der Buchung bestätigen."
+                }
+            ]
+        },
+        "package-inclusions": {
+            "question": "Was ist in den Paketen enthalten?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Aufenthaltspakete von Villa Del Rey enthalten:"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Zimmer mit Frühstück",
+                        "Frühstück — 2 Gäste, oder 4 in einer Villa",
+                        "Unbegrenztes Wakeboarden — bis zu 2 Gäste",
+                        "Golf bei Pili Grove — nicht genutzte Stunden können nicht übertragen werden",
+                        "Pickleball — 2 Platzstunden pro Tag",
+                        "Transfers"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Die Pakete Ultimate One-Night und Three-Day enthalten außerdem:"
+                },
+                {
+                    "type": "list",
+                    "items": ["Kostenlose Abholung am Naga Airport", "Kostenloser Shuttle nach Naga City"]
+                }
+            ]
+        },
+        "caramoan": {
+            "question": "Wofür sind die Caramoan Islands bekannt?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Caramoan, an der Ostspitze von Camarines Sur, ist bekannt für Kalksteinklippen, Buchten mit weißem Sand, Sandbänke und Lagunen und als Drehort der internationalen Survivor-Serie. Gota Village Resort und das benachbarte Hunongan Cove bieten Strandaufenthalte."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Erkunden Sie Gota Beach, Hunongan Cove, die Inseln Matukad, Lahos, Sabitang Laya, Cotivas, Cagbalinad und Pitogo, den Tayak Lake und die Sandbank. Dazu gehören Inselhüpfen, Schwimmen, Schnorcheln, Stand-up-Paddling, Cliff Jumping, Deep-Water-Solo, Höhlen, Flussschlauchfahren und Fotografie."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Caramoan Islands: Sun & Sea Adventure"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Tage — 3",
+                        "Nächte — 2",
+                        "Tag 1 und 2 — Inselhüpfen",
+                        "Tag 3 — Höhle und Flussschlauch",
+                        "Preis für 10 Gäste — ₱8.655 pro Person",
+                        "Preis für 2 Gäste — ₱22.675 pro Person"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Nehmen Sie Badekleidung, Aquaschuhe, eine Drybag, riffverträglichen Sonnenschutz und Bargeld in kleinen Scheinen mit. Tragen Sie die Schwimmweste, folgen Sie der Einschätzung des Bootsführers zum Seegang und lassen Sie keinen Müll zurück. Bestätigen Sie vor der Buchung unabhängige Umwelt- oder Inselgebühren, Drehschlusstage und die vollständigen Paketbedingungen."
+                }
+            ]
+        },
+        "caramoan-getting-there": {
+            "question": "Wie komme ich nach Caramoan?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Das Paket Sun & Sea Adventure startet um 7:00 Uhr bei CWC und erreicht Hunongan Cove gegen 10:30 Uhr."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Unabhängige Busschätzungen aus einer externen Quelle vom September 2026: vom Naga Central Bus Terminal nach Caramoan 4–5 Stunden für ₱270–₱350; direkte Busse aus Manila 11–14 Stunden für ₱1.000–₱1.300. Bitte aktuelle Fahrpläne und Preise beim Betreiber bestätigen."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "März bis Mai bietet die ruhigste See. Die Routen hängen von den Gezeiten ab; eine externe Quelle berichtet, dass lange Fahrten über offenes Wasser von Juni bis Oktober oft ausfallen. Bestätigen Sie die Bedingungen vor der Reise. Das genaue Barangay von Gota Village Resort muss ebenfalls bestätigt werden."
+                }
+            ]
+        },
+        "siruma": {
+            "question": "Wie ist das Erlebnis in Siruma?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Nami Beach in Barangay Salvacion, Siruma, umfasst 9 Hektar, mit 500 Metern weißem Sand, Kokospalmen und einer Sandbank bei Ebbe. Der nahe Daldagon Peak in San Ramon bietet Blick über Hügel und Küste; Sonnenuntergänge sind ein Höhepunkt."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The Ultimate Siruma Experience ist eine Tagestour für ₱4.173,33–₱6.620 pro Person. Dazu gehören Inselhüpfen, Schnorcheln, Stand-up-Paddling, ATV am Daldagon Peak, Picknick und Fotografie. Freitauchen und Scuba sind optional; bitte vorher anfragen, Ausrüstungsgebühren können anfallen."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Abfahrt von Villa Del Rey um 7:45 Uhr, Ankunft am Nami Beach um 10:15 Uhr, etwa 2,5 Stunden auf der Straße. Besuchen Sie die Region von März bis Mai für ruhige See. Nehmen Sie Badekleidung, Wechselkleidung und Sonnenschutz mit; Strandkleidung mit Schlappen, Gummi- oder Trekkingschuhen. Villa Del Rey ist die empfohlene Basis."
+                }
+            ]
+        },
+        "consocep": {
+            "question": "Was kann ich im Consocep Nature Park unternehmen?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Die Hochland-Waldwege von Consocep am Mt. Isarog führen zu Wasserfällen und Aussichten. Danach geht es zum Mehrzweckweg der CamSur Bamboo Farm für ATV oder Mountainbike und zur Ocampo Deer Farm, geöffnet seit 1996, zum Füttern der Hirsche aus der Nähe."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Wasserfallhopping, kurze Wanderungen, Schwimmen, optionales Abseilen, ATV, Mountainbike, Trailrunning, Hirschfütterung, Picknick und Fotografie. Highland Haven Adventure gibt es als eintägige ATV-Tour (₱3.860–₱5.640 pro Person) oder Mountainbike-Tour (₱2.576,67–₱4.690 pro Person)."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Abfahrt von Villa Del Rey um 7:45 Uhr, Einstieg gegen 9:00 Uhr, etwa 1 Stunde 15 Minuten auf der Straße. Die Deer Farm liegt in Barangay Sta. Cruz, Ocampo. Die Gemeinde von Consocep muss bestätigt werden, weil die Quelle sowohl Tigaon als auch Ocampo nennt."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "März bis Mai wird empfohlen; Felsen und Wege sind nach Regen rutschig. Tragen Sie Sportkleidung und Gummi- oder Trekkingschuhe; nehmen Sie Badekleidung und Wechselkleidung mit. Abseilen bitte vorher anfragen. Nicht empfohlen für Schwangere oder Gäste mit schweren Erkrankungen. Villa Del Rey ist die empfohlene Basis."
+                }
+            ]
+        },
+        "falls-compare": {
+            "question": "Wie unterscheiden sich die Touren zu Herodes und Bulanogan Falls?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "HERODES FALLS — Barangay Bagamelon, Libmanan. Ein abgeschiedener Wasserfall und ein natürliches Becken nach 45 Minuten Dschungelwanderung, Schwierigkeit mittel, 5,5–6/10. Wandern, schwimmen, fotografieren und Picknick. The Hidden Falls Adventure ist eine Tagestour für ₱2.315–₱4.045 pro Person und endet mit Wakeboarden und einer Massage am See bei CWC. Abfahrt Villa Del Rey 9:15 Uhr; Einstieg 10:30 Uhr; Wanderung 10:45–11:30 Uhr. Am besten März bis Mai. Badekleidung, Wechselkleidung, Sonnenschutz und Handtuch mitnehmen; am Einstieg anmelden. Nicht empfohlen für Schwangere oder Gäste mit Bluthochdruck, Epilepsie, Herzerkrankung oder Asthma."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "BULAN-OGAN FALLS — Barangay Agosais, Lagonoy. Waldkaskaden und ein kühles Becken nach 30 Minuten Habal-Habal-Motorradfahrt und danach einer Stunde Wanderung, bewertet mit 5–6/10. Cascade & Glide verbindet Fahrt, Wanderung, Schwimmen, Sightseeing und Picknick mit Wakeboarden am späten Nachmittag bei CWC. Die Tagestour kostet ₱2.823,33–₱5.270 pro Person; Motorradfahrt und Wake-Ausrüstung sind enthalten. Abfahrt Villa Del Rey 7:45 Uhr; Ankunft Lagonoy 9:00 Uhr. Am besten März bis Mai. Badekleidung und Wechselkleidung mitnehmen. Nicht empfohlen für Schwangere oder Gäste mit schweren Erkrankungen. Villa Del Rey ist die empfohlene Basis für beide Touren."
+                }
+            ]
+        },
+        "macad-peak": {
+            "question": "Wie ist Macad Peak & Balanga Hill?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Macad Peak erhebt sich über Barangay Macad, Pasacao, an der Westküste von CamSur. Ein dreistündiger Aufstieg durch Hügel führt zum Gipfel mit weitem Blick und Mittagessen, danach ein Abstieg im Traverse. Das ist die anspruchsvollste Tagesreise von VisitCamSur und für fortgeschrittene Wanderer gedacht. Veröffentlichte Schwierigkeitsangaben widersprechen sich (7–8/10 gegenüber 8–9/10); bitte die genaue Bewertung und Eignung beim Team bestätigen."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Hill & Thrill Escape (Trekking): ₱2.423,33–₱4.870 pro Person. Hill & Thrill Escape (ATV Ride): ₱4.223,33–₱6.670 pro Person. Beide sind Tagestouren. Bei der ATV-Version ersetzt die Fahrt das letzte Stück zurück ins Barangay; die Trekking-Version enthält keine ATV-Fahrt."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Abfahrt Villa Del Rey 7:00 Uhr; Einstieg 8:30 Uhr; Wanderung ab 9:00 Uhr; Gipfel gegen Mittag. Am besten März bis Mai; früh starten, um die Hitze zu meiden. Wanderkleidung und Wanderschuhe; Rucksack, Handschuhe, Hut, Brille und vollständige Wanderausrüstung. Am Einstieg anmelden. Nicht empfohlen für Schwangere oder Gäste mit schweren Erkrankungen. Villa Del Rey ist die empfohlene Basis."
+                }
+            ]
+        },
+        "family-tour": {
+            "question": "Gibt es eine familienfreundliche Tour?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "The Golden Hour Getaway in Tinawagan Hills, Lourdes Old, Baao, ist die sanfteste Tour von VisitCamSur und die einzige, die als familienfreundlich gilt. Eine kurze, leichte Wanderung führt zu einem 360-Grad-Aussichtspunkt für Sonnenuntergang, Abendessen auf dem Hügel, Sterne, Fotos und ein Picknick — passend für Familien und Paare."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Diese Nachmittagstour kostet ₱1.556,67–₱2.870 pro Person. Abfahrt Villa Del Rey 15:30 Uhr; Ankunft 16:45 Uhr; Abendessen 18:30 Uhr; Rückfahrt 19:30 Uhr. Am besten an einem klaren Nachmittag von März bis Mai."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Bequeme Kleidung mit Schlappen oder Gummischuhen. Jacke, Brille und Sonnenschutz mitnehmen. Nicht empfohlen für Gäste mit schweren Erkrankungen. Villa Del Rey ist die empfohlene Basis."
+                }
+            ]
+        }
+    }
+}
