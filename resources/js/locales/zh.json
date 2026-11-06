@@ -515,7 +515,14 @@
         "search": "搜索目的地、活动或套餐...",
         "browse": "按主题浏览",
         "viewAll": "查看全部常见问题",
-        "empty": "没有匹配的问题。"
+        "empty": "没有匹配的问题。",
+        "loadingPackages": "正在加载套餐…",
+        "priceOnRequest": "价格请询",
+        "winterPackage": "冬季套餐",
+        "gotaRates": "Gota Village Resort 每晚价格：",
+        "flexibleStay": "住宿：灵活",
+        "duration": "{days} 天 · {nights} 晚",
+        "packageFallback": "套餐"
     },
     "booking": {
         "booking": "预订",

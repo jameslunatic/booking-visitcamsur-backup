@@ -1241,7 +1241,7 @@
                     <article v-for="item in homeFaqs" :key="item.id" class="overflow-hidden rounded-2xl bg-white">
                         <button
                             type="button"
-                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                            class="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                             :aria-expanded="openHomeFaq === item.id"
                             @click="toggleHomeFaq(item.id)"
                         >
@@ -1251,7 +1251,7 @@
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
+                            <span class="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
                                 <svg
                                     class="h-6 w-6 transition-transform duration-200"
                                     :class="openHomeFaq === item.id ? 'rotate-180' : ''"
@@ -1934,7 +1934,7 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { locale, t } from '@/utils/i18n';
 import FaqAnswer from '@/components/FaqAnswer.vue';
-import { emphasizeFaqText, faqAnswerText, homeFaqs } from '@/data/faqs';
+import { emphasizeFaqText, faqAnswerText, homeFaqsForLocale } from '@/data/faqs';
 import SeoHead from '@/components/SeoHead.vue';
 import { absoluteAsset, homeGraph, namedUrl } from '@/utils/seo';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
@@ -1955,12 +1955,14 @@ const accomodation = ref<any[]>([]);
 const experiences = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
-const openHomeFaq = ref(homeFaqs[0]?.id ?? '');
+const page = usePage();
+const homeFaqs = computed(() => homeFaqsForLocale(locale.value));
+const openHomeFaq = ref(homeFaqs.value[0]?.id ?? '');
 
 const homeJsonLd = computed(() =>
     homeGraph(
         namedUrl('home'),
-        homeFaqs.map((item) => ({
+        homeFaqs.value.map((item) => ({
             question: item.question,
             answer: faqAnswerText(item.answer),
         })),
@@ -1996,7 +1998,6 @@ const searchQuery = ref('');
 const suggestions = ref<{ title: string; id: string }[]>([]);
 const selectedSuggestionIndex = ref(-1);
 const homeButtonIdentifier = ref(false);
-const page = usePage();
 const searchResults = ref([]);
 const searchError = ref(null);
 

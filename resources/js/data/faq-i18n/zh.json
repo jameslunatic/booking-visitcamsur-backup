@@ -1,0 +1,371 @@
+{
+    "topics": {
+        "planning": "行程规划",
+        "sports": "运动与休闲",
+        "stays": "住宿与套餐",
+        "beaches": "海滩与岛屿",
+        "nature": "自然与徒步"
+    },
+    "items": {
+        "best-months": {
+            "question": "什么时候去 Camarines Sur 最合适？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "3月到5月通常最干燥，也最适合在 Caramoan Islands 和 Siruma 遇到平静海面。Tinawagan 的日落行程请选晴朗的下午；雨后林道和岩石会湿滑。CWC、Villa Del Rey、Pili Grove 和匹克球俱乐部全年接待。高尔夫宜选清晨或傍晚，避开正午炎热。上岛航线取决于潮汐和海况，请听从船夫的安全建议。"
+                }
+            ]
+        },
+        "pili-from-naga": {
+            "question": "从 Naga City 怎样到 Pili？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "行程从 Naga City 前往 Pili。CWC 和 Villa Del Rey 位于 Camarines Sur、Pili、Barangay Cadlan 的 Provincial Capitol Complex，Provincial Capitol 是地标。那牙机场也在 Pili。那牙机场接送和前往 Naga City 的班车包含在 Villa Del Rey 的 Ultimate One-Night 与 Three-Day 套餐中；请确认您所选住宿是否包含接送。Pili Grove 和匹克球俱乐部距离 CWC 只有几分钟。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "VisitCamSur 的一日游都从 Villa Del Rey 大堂出发，并回到同一地点。出发时间因目的地而异。这些一日游建议以 Villa Del Rey 作为 Pili 的落脚点。"
+                }
+            ]
+        },
+        "what-to-bring": {
+            "question": "我应该带什么？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "水上活动请带泳衣、毛巾、防晒霜和换洗衣物。上岛再加涉水鞋、防水袋、对珊瑚友好的防晒霜和小额现金。请穿上提供的救生衣，不要留下垃圾。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "徒步请选择合适的胶鞋或登山鞋，并遵守各目的地的装备与健康建议。需要登记的出发点请先登记。去 Tinawagan 请带一件晚上穿的外套。预订前请向团队确认价格、空位、年龄限制和未公布的规定。"
+                }
+            ]
+        },
+        "cwc-activities": {
+            "question": "CWC 有哪些活动？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CWC 是菲律宾最大的缆绳尾波公园，位于 Pili，占地 6 公顷。缆绳、障碍、跳台和滑杆吸引尾波滑水和尾波滑板爱好者，初学者也可以学。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "不滑行的客人可以游泳、骑 ATV、玩滑板、骑自行车、做按摩或用餐。设施："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "缆绳公园",
+                        "游泳池",
+                        "ATV Adventure Trail — Fun、Snake 和 Enduro 线路",
+                        "滑板公园",
+                        "自行车道",
+                        "儿童游乐区",
+                        "室外篮球场",
+                        "CWC 会所餐厅",
+                        "Zeach Bar"
+                    ]
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "泳池日票，成人 — ₱150",
+                        "泳池日票，儿童 — ₱130",
+                        "湖边按摩 — ₱250",
+                        "客房按摩 — ₱550"
+                    ]
+                }
+            ]
+        },
+        "wakeboarding-cost": {
+            "question": "在 CWC 玩尾波滑水要多少钱？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "全天尾波滑水为 ₱1,250，时间是上午 8 点到下午 6 点。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "会员（不含装备）："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "1 周 — ₱6,000",
+                        "2 周 — ₱8,000",
+                        "1 个月 — ₱15,000",
+                        "3 个月 — ₱30,000",
+                        "6 个月 — ₱40,000",
+                        "1 年 — ₱50,000"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "会员不可转让，也不可退款。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "租救生衣和头盔需要 ₱500 押金和身份证件。请带泳衣、毛巾、防晒霜和换洗衣物。按小时、半天的价格以及装备租金仍需确认。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "相关住宿和行程包括 Wakecation Getaway、The Luxe Wakecation、Cabin Fairways Escape、The Signature Grove Escape、CamSur Splash & Swing Getaway、冬季 Weekly 与 Monthly、Cascade & Glide 以及 The Hidden Falls Adventure。"
+                }
+            ]
+        },
+        "pili-grove-golf": {
+            "question": "Pili Grove 的高尔夫怎么样？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Pili Grove 是 Pili 的 9 洞行政球场，可望见 Mt. Isarog，并有练习场、职业教练、球杆租赁和 Birdies Bar。适合新手和有经验的球手，可选 9 洞或 18 洞，也有夜间时段。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "营业时间为上午 6 点至晚上 9 点。果岭费在上午 6 点至下午 5 点 29 分为每小时 ₱650，下午 5 点 30 分至晚上 9 点为每小时 ₱750，9 洞和 18 洞相同。"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "练习场 — 每小时 ₱200",
+                        "职业教练 — 每小时 ₱650",
+                        "球童助理 — 每小时 ₱50",
+                        "球杆租赁 — 每小时 ₱300，最多 2 人"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 的住宿套餐都包含高尔夫；Splash & Swing 每天含 2 小时练习场。套餐中未用完的时间不能结转。请确认具体村、着装要求，以及开球时间是否需要预约。"
+                }
+            ]
+        },
+        "pickleball": {
+            "question": "CamSur 有匹克球吗？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CamSur Pickleball Club 位于 Pili，距离 CWC 和 Pili Grove 只有几分钟，欢迎各个年龄和水平。可以订场、参加公开活动、报名比赛和租装备。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "场地开放时间为上午 6 点至晚上 10 点。请在 pickleball.camsur.com 预订。Villa Del Rey 的住宿套餐每天含 2 小时场地。请穿场地鞋并遵守张贴的规则。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "出发前请确认小时价格、装备租金、场地数量、是否有顶棚或在室内，以及具体村名。"
+                }
+            ]
+        },
+        "villa-rooms": {
+            "question": "Villa Del Rey 有哪些房型？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 是 CWC 的度假村，也是 CamSur 行程方便的落脚点。可选 Cabana、Dwell、Cabin 和 Villa："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Cabana：19 平方米，皇后床或双床，以及 50 英寸智能电视。",
+                        "Dwell：皇后床或双床。",
+                        "Cabin：皇后床或双床。",
+                        "Villa：54 平方米，国王床和皇后床卧室、私人迷你泳池、Nespresso 和迷你冰箱。"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "所有房间都有空调、免费无线网络、冷热水淋浴、洗漱用品和毛巾。主泳池靠近前台，旁边是 CWC 的缆绳公园、滑板公园、自行车道、游乐区和篮球场。客人可以游泳、玩尾波、打高尔夫、打匹克球，或从大堂参加一日游。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "入住和退房时间、加人费用、宠物和吸烟规定以及取消政策并未写在现有资料中。预订前请向团队确认。"
+                }
+            ]
+        },
+        "villa-packages": {
+            "question": "Villa Del Rey 有哪些套餐？",
+            "answer": [
+                {
+                    "type": "list",
+                    "items": ["CamSur Splash & Swing Getaway"]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "冬季套餐起价 275 美元。Villa Del Rey 的现价来自预订目录，列在下方。"
+                }
+            ]
+        },
+        "gota-packages": {
+            "question": "Gota Village Resort 有哪些套餐？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Hunongan Cove 的住宿包含在 Caramoan Islands: Sun & Sea Adventure 套餐中。The Ultimate Gota Escape 是另一个相关套餐。预订前请确认当前价格和空位。"
+                }
+            ]
+        },
+        "package-inclusions": {
+            "question": "套餐包含什么？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 住宿套餐包含："
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "含早餐的客房",
+                        "早餐 — 2 位客人，Villa 为 4 位",
+                        "不限次尾波滑水 — 最多 2 位客人",
+                        "Pili Grove 高尔夫 — 未用完的时间不能结转",
+                        "匹克球 — 每天 2 小时场地",
+                        "接送"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Ultimate One-Night 和 Three-Day 还包含："
+                },
+                {
+                    "type": "list",
+                    "items": ["那牙机场免费接机", "前往 Naga City 的免费班车"]
+                }
+            ]
+        },
+        "caramoan": {
+            "question": "Caramoan Islands 以什么闻名？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "位于 Camarines Sur 东端的 Caramoan 以石灰岩峭壁、白沙湾、沙洲、潟湖，以及国际版《幸存者》的取景地闻名。Gota Village Resort 和相邻的 Hunongan Cove 提供海滩住宿。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "可以游览 Gota Beach、Hunongan Cove、Matukad、Lahos、Sabitang Laya、Cotivas、Cagbalinad 和 Pitogo 诸岛、Tayak Lake 和沙洲。活动包括跳岛、游泳、浮潜、立式桨板、悬崖跳水、深水徒手攀岩、探洞、漂流和拍照。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Caramoan Islands: Sun & Sea Adventure"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "天数 — 3",
+                        "晚数 — 2",
+                        "第 1 天和第 2 天 — 跳岛",
+                        "第 3 天 — 探洞和漂流",
+                        "10 位客人的价格 — 每人 ₱8,655",
+                        "2 位客人的价格 — 每人 ₱22,675"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "请带泳衣、涉水鞋、防水袋、对珊瑚友好的防晒霜和小额现金。穿上提供的救生衣，海况听从船夫，不要留下垃圾。预订前请确认另行收取的环境或上岛费用、拍摄封闭日期以及套餐的完整条款。"
+                }
+            ]
+        },
+        "caramoan-getting-there": {
+            "question": "怎样去 Caramoan？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Sun & Sea Adventure 上午 7 点从 CWC 出发，约上午 10 点 30 分到达 Hunongan Cove。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "根据 2026 年 9 月的外部资料，巴士参考时间为：那牙中央巴士总站到 Caramoan 约 4 到 5 小时，₱270–₱350；马尼拉直达巴士约 11 到 14 小时，₱1,000–₱1,300。请向承运方确认最新班次和票价。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "3 月到 5 月海面最平静。航线受潮汐影响；外部资料称 6 月到 10 月较长的开阔水域航线经常取消。出发前请确认情况。Gota Village Resort 的具体村名也需要确认。"
+                }
+            ]
+        },
+        "siruma": {
+            "question": "Siruma 的体验是怎样的？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Siruma、Barangay Salvacion 的 Nami Beach 占地 9 公顷，有 500 米白沙岸、椰子树，以及退潮时可见的沙洲。附近 San Ramon 的 Daldagon Peak 可以看见丘陵和海岸，日落是亮点。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The Ultimate Siruma Experience 是一日游，每人 ₱4,173.33–₱6,620。内容包括跳岛、浮潜、立式桨板、在 Daldagon Peak 骑 ATV、野餐和拍照。自由潜水和水肺潜水可选，请提前提出，装备可能另收费。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "上午 7 点 45 分从 Villa Del Rey 出发，上午 10 点 15 分到达 Nami Beach，车程约 2.5 小时。3 月到 5 月海面较平静。请带泳衣、换洗衣物和防晒；海滩装搭配拖鞋、胶鞋或登山鞋。建议以 Villa Del Rey 为落脚点。"
+                }
+            ]
+        },
+        "consocep": {
+            "question": "在 Consocep Nature Park 可以做什么？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Mt. Isarog 上 Consocep 的高地林道通往瀑布和观景点。随后前往 CamSur Bamboo Farm 的多用途步道骑 ATV 或山地自行车，再到自 1996 年开放的 Ocampo Deer Farm，近距离喂鹿。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "可以逐级看瀑布、短途徒步、游泳、可选绳降、骑 ATV、山地自行车、越野跑、喂鹿、野餐和拍照。Highland Haven Adventure 有一日 ATV 行程（每人 ₱3,860–₱5,640）或山地自行车行程（每人 ₱2,576.67–₱4,690）。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "上午 7 点 45 分从 Villa Del Rey 出发，约 9 点到达出发点，车程约 1 小时 15 分钟。鹿场在 Ocampo 的 Barangay Sta. Cruz。资料同时写了 Tigaon 和 Ocampo，因此 Consocep 所属市镇需要确认。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "建议选 3 月到 5 月；雨后岩石和步道湿滑。请穿运动装和胶鞋或登山鞋，并带泳衣和换洗衣物。绳降请提前预约。不建议孕妇或有严重疾病的客人参加。建议以 Villa Del Rey 为落脚点。"
+                }
+            ]
+        },
+        "falls-compare": {
+            "question": "Herodes 和 Bulanogan Falls 的行程有什么不同？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "HERODES FALLS — Libmanan，Barangay Bagamelon。经过 45 分钟丛林徒步到达僻静瀑布和天然水潭，难度中等，5.5–6/10。可以徒步、游泳、拍照和野餐。The Hidden Falls Adventure 为一日游，每人 ₱2,315–₱4,045，结尾在 CWC 玩尾波并做湖边按摩。Villa Del Rey 上午 9 点 15 分出发，10 点 30 分到出发点，10 点 45 分至 11 点 30 分徒步。3 月到 5 月最合适。请带泳衣、换洗衣物、防晒霜和毛巾，并在出发点登记。不建议孕妇，或有高血压、癫痫、心脏病、哮喘的客人参加。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "BULAN-OGAN FALLS — Lagonoy，Barangay Agosais。先骑 habal-habal 摩托车 30 分钟，再徒步 1 小时（5–6/10），到达林中瀑布和清凉水潭。Cascade & Glide 把骑行、徒步、游泳、观光和野餐，与傍晚在 CWC 的尾波结合起来。一日游每人 ₱2,823.33–₱5,270，含摩托车和尾波装备租赁。Villa Del Rey 上午 7 点 45 分出发，9 点到达 Lagonoy。3 月到 5 月最合适。请带泳衣和换洗衣物。不建议孕妇或有严重疾病的客人参加。两条行程都建议以 Villa Del Rey 为落脚点。"
+                }
+            ]
+        },
+        "macad-peak": {
+            "question": "Macad Peak 和 Balanga Hill 怎么样？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Macad Peak 位于 CamSur 西海岸 Pasacao 的 Barangay Macad 上方。沿丘陵攀登 3 小时到达山顶，可以眺望并吃午饭，然后横穿下山。这是 VisitCamSur 最辛苦的一日游，适合中级徒步者。已公布的难度互相不一致（7–8/10 与 8–9/10），请向团队确认准确等级和是否适合。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Hill & Thrill Escape（徒步）：每人 ₱2,423.33–₱4,870。Hill & Thrill Escape（ATV）：每人 ₱4,223.33–₱6,670。两者都是一日游。ATV 版本用骑行代替最后一段返回村中心；徒步版本不含 ATV。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 上午 7 点出发，8 点 30 分到出发点，9 点开始徒步，中午前后登顶。3 月到 5 月最合适，请早点出发以避开炎热。请穿徒步服装和鞋，带背包、手套、帽子、墨镜和完整装备，并在出发点登记。不建议孕妇或有严重疾病的客人参加。建议以 Villa Del Rey 为落脚点。"
+                }
+            ]
+        },
+        "family-tour": {
+            "question": "有适合家庭的行程吗？",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "位于 Baao、Lourdes Old、Tinawagan Hills 的 The Golden Hour Getaway 是 VisitCamSur 最轻松的行程，也是唯一标为适合家庭的行程。一段短而容易的徒步通往 360 度观景点，可以看日落、在山上吃晚餐、看星星、拍照和野餐，适合家庭和情侣。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "这个下午行程每人 ₱1,556.67–₱2,870。Villa Del Rey 下午 3 点 30 分出发，4 点 45 分到达，6 点 30 分晚餐，7 点 30 分返程。建议选 3 月到 5 月的晴朗下午。"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "请穿舒适衣服，搭配拖鞋或胶鞋。带一件外套、墨镜和防晒用品。不建议有严重疾病的客人参加。建议以 Villa Del Rey 为落脚点。"
+                }
+            ]
+        }
+    }
+}

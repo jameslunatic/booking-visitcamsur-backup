@@ -211,7 +211,7 @@ onUnmounted(() => {
                     <img
                         :src="isScrolled ? '/images/logo_blue.png' : '/images/logo_white.png'"
                         alt="Visit CamSur Logo"
-                        class="relative z-10 h-10 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer transition-all duration-300"
+                        class="relative z-10 h-10 w-auto cursor-pointer transition-all duration-300 sm:h-10 md:h-18 lg:h-14"
                     />
                 </a>
 
