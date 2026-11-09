@@ -19,24 +19,6 @@
 
 
         <div class="flex min-h-screen flex-col">
-            <div v-if="isVideoModalOpen" class="bg-black w-full h-full flex items-center justify-center scroll-y-hidden fixed top-0 left-0 z-50">
-            <video 
-                :src="pkg.video_url" 
-                controls 
-                autoplay
-                class="max-w-full max-h-full object-contain"
-            ></video>
-            <button
-                @click="isVideoModalOpen = false"
-                :aria-label="$t('common.close')"
-                class="absolute top-4 right-4 text-white bg-opacity-75 rounded-full p-2 hover:bg-opacity-100 transition"
-            >
-                <svg width="20" height="20" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M24.91 17.485L35.1029 27.3947C35.3865 27.6699 35.6115 27.9968 35.765 28.3566C35.9185 28.7165 35.9975 29.1022 35.9975 29.4918C35.9975 29.8813 35.9185 30.267 35.765 30.6269C35.6115 30.9867 35.3865 31.3136 35.1029 31.5888L32.4914 34.1278C32.2083 34.4035 31.8721 34.6222 31.502 34.7715C31.1319 34.9207 30.7351 34.9976 30.3344 34.9976C29.9337 34.9976 29.537 34.9207 29.1669 34.7715C28.7967 34.6222 28.4605 34.4035 28.1774 34.1278L17.9846 24.218L7.85271 34.0684C7.56937 34.3442 7.23289 34.563 6.86253 34.7123C6.49216 34.8616 6.09518 34.9384 5.69425 34.9384C5.29332 34.9384 4.89627 34.8616 4.5259 34.7123C4.15554 34.563 3.81913 34.3442 3.53579 34.0684L0.948605 31.5532C0.664948 31.2777 0.439978 30.9506 0.286446 30.5905C0.132915 30.2304 0.053834 29.8445 0.053834 29.4547C0.053834 29.0649 0.132915 28.6789 0.286446 28.3188C0.439978 27.9588 0.664948 27.6316 0.948605 27.3562L11.0805 17.5057L0.887603 7.59599C0.604004 7.32079 0.379032 6.99394 0.225519 6.63411C0.0720055 6.27427 -0.00701904 5.88851 -0.00701904 5.49895C-0.00701904 5.10939 0.0720055 4.72367 0.225519 4.36384C0.379032 4.004 0.604004 3.67712 0.887603 3.40192L3.49915 0.862936C3.78221 0.587214 4.1184 0.368473 4.48851 0.219224C4.85863 0.0699753 5.25543 -0.00683594 5.65612 -0.00683594C6.05681 -0.00683594 6.45353 0.0699753 6.82365 0.219224C7.19376 0.368473 7.52995 0.587214 7.81301 0.862936L18.0059 10.7727L28.1286 0.931168C28.412 0.655391 28.7484 0.436615 29.1188 0.287348C29.4892 0.138081 29.8862 0.0612519 30.2871 0.0612519C30.688 0.0612519 31.0851 0.138081 31.4554 0.287348C31.8258 0.436615 32.1622 0.655391 32.4455 0.931168L35.0327 3.44642C35.3164 3.72189 35.5414 4.04902 35.6949 4.4091C35.8484 4.76918 35.9275 5.15515 35.9275 5.54494C35.9275 5.93473 35.8484 6.3207 35.6949 6.68078C35.5414 7.04086 35.3164 7.36799 35.0327 7.64346L24.91 17.485Z" fill="#C1C8D0"/>
-                </svg>
-            </button>
-            </div>
-            <div v-else>
                 <ToastContainer />
                 <AppHeader :user="user" :isLoading="isLoadingUser" />
                 <!-- <CategoryIcons /> -->
@@ -80,49 +62,132 @@
                             </div> -->
                         </div>
                         <!-- Image Gallery -->
-                        <Card class="mb-5 h-full">
-                            <div v-if="pkg?.images?.length" class="relative h-100 w-full overflow-hidden rounded-xl">
-                                <!-- Images -->
+                        <Card class="mb-5 h-full overflow-hidden">
+                            <div class="relative h-[400px] w-full overflow-hidden rounded-xl bg-white md:h-[500px]">
                                 <div
-                                    class="flex transition-transform duration-500 ease-in-out"
-                                    :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
+                                    v-if="pkg?.images?.length"
+                                    class="grid h-full grid-cols-1 grid-rows-[minmax(0,1fr)_100px] gap-2 md:grid-cols-[2fr_1fr] md:grid-rows-1"
                                 >
-                                    <div v-for="(image, index) in pkg.images" :key="index" class="h-100 min-w-full">
+                                    <div
+                                        class="group relative min-h-0 cursor-zoom-in overflow-hidden bg-white"
+                                        :class="pkg.images.length === 1 ? 'md:col-span-2' : ''"
+                                        @click="openImageModal"
+                                    >
                                         <img
-                                            :src="image.url"
-                                            :alt="pkg.title"
-                                            class="h-full w-full rounded-xl object-cover transition-transform duration-[4500ms] ease-in-out"
-                                            :class="index === currentIndex ? 'scale-110' : 'scale-100'"
+                                            :src="getImageUrl(pkg.images[currentIndex])"
+                                            :alt="`${pkg.title} - Photo ${currentIndex + 1}`"
+                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                                             @error="onImageError"
                                         />
+                                        <div
+                                            v-if="pkg.images.length > 1"
+                                            class="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm md:bottom-4 md:left-4"
+                                        >
+                                            {{ currentIndex + 1 }} / {{ pkg.images.length }} Photos
+                                        </div>
+                                        <button
+                                            v-if="pkg.images.length > 1"
+                                            type="button"
+                                            aria-label="Previous photo"
+                                            class="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:ring-2 focus:ring-white focus:outline-none md:left-4 md:h-11 md:w-11"
+                                            @click.stop="previousImage"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                            </svg>
+                                        </button>
+                                        <button
+                                            v-if="pkg.images.length > 1"
+                                            type="button"
+                                            aria-label="Next photo"
+                                            class="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:ring-2 focus:ring-white focus:outline-none md:right-4 md:h-11 md:w-11"
+                                            @click.stop="nextImage"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div v-if="pkg.images.length > 1" class="flex min-h-0 min-w-0 flex-row gap-2 overflow-hidden md:flex-col">
+                                        <button
+                                            type="button"
+                                            class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
+                                            :aria-label="`View photo ${(currentIndex + 1) % pkg.images.length + 1}`"
+                                            @click="currentIndex = (currentIndex + 1) % pkg.images.length"
+                                        >
+                                            <img
+                                                :src="getImageUrl(pkg.images[(currentIndex + 1) % pkg.images.length])"
+                                                :alt="`${pkg.title} - Additional photo`"
+                                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                @error="onImageError"
+                                            />
+                                            <div class="absolute inset-0 bg-black/0 transition group-hover:bg-black/10"></div>
+                                        </button>
+                                        <button
+                                            v-if="pkg.images.length > 2"
+                                            type="button"
+                                            class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
+                                            :aria-label="`View photo ${(currentIndex + 2) % pkg.images.length + 1}`"
+                                            @click="currentIndex = (currentIndex + 2) % pkg.images.length"
+                                        >
+                                            <img
+                                                :src="getImageUrl(pkg.images[(currentIndex + 2) % pkg.images.length])"
+                                                :alt="`${pkg.title} - Additional photo`"
+                                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                @error="onImageError"
+                                            />
+                                            <div
+                                                v-if="pkg.images.length > 3"
+                                                class="absolute inset-0 flex items-center justify-center bg-black/45 text-sm font-semibold text-white transition group-hover:bg-black/55"
+                                            >
+                                                +{{ pkg.images.length - 3 }} more photos
+                                            </div>
+                                        </button>
                                     </div>
                                 </div>
-
-                                <!-- Prev Button -->
-                                <!-- <button
-                                @click="currentIndex < pkg.images.length && currentIndex > 0 ? currentIndex-- : currentIndex = pkg.images.length-1"
-                                class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
+                                <div v-else class="flex h-full w-full items-center justify-center bg-white">
+                                    <img src="/images/logo_blue.png" :alt="pkg.title" class="max-h-full max-w-full object-contain" @error="onImageError" />
+                                </div>
+                                <div
+                                    v-if="isImageModalOpen"
+                                    ref="imageModal"
+                                    tabindex="0"
+                                    class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 outline-none"
+                                    @click.self="closeImageModal"
+                                    @keydown.esc="closeImageModal"
                                 >
-                                ‹
-                                </button> -->
-
-                                <!-- Next Button -->
-                                <!-- <button
-                                @click="pkg.images.length > 0 && currentIndex < pkg.images.length-1 ? currentIndex++ : currentIndex = 0"
-                                class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-700/50 text-white rounded-full p-2 z-10"
-                                >
-                                ›
-                                </button> -->
-
-                                <!-- Indicators -->
-                                <div class="absolute bottom-2 flex w-full justify-center space-x-2">
-                                    <span
-                                        v-for="(image, index) in pkg.images"
-                                        :key="index"
-                                        class="h-3 w-3 cursor-pointer rounded-full"
-                                        :class="index === currentIndex ? 'bg-white' : 'bg-gray-400'"
-                                        @click="currentIndex = index"
-                                    ></span>
+                                    <button
+                                        type="button"
+                                        class="absolute top-4 right-4 z-10 rounded-full bg-white/10 px-4 py-2 text-2xl text-white hover:bg-white/20"
+                                        aria-label="Close image viewer"
+                                        @click="closeImageModal"
+                                    >
+                                        &times;
+                                    </button>
+                                    <button
+                                        v-if="pkg?.images?.length > 1"
+                                        type="button"
+                                        class="absolute left-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:left-6"
+                                        aria-label="Previous image"
+                                        @click="previousImage"
+                                    >
+                                        &#8249;
+                                    </button>
+                                    <img
+                                        :src="getImageUrl(pkg?.images?.[currentIndex])"
+                                        alt="Enlarged package image"
+                                        class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain"
+                                        @error="onImageError"
+                                    />
+                                    <button
+                                        v-if="pkg?.images?.length > 1"
+                                        type="button"
+                                        class="absolute right-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:right-6"
+                                        aria-label="Next image"
+                                        @click="nextImage"
+                                    >
+                                        &#8250;
+                                    </button>
                                 </div>
                             </div>
                         </Card>
@@ -568,7 +633,6 @@
                     </div>
                 </main>
                 <AppFooter />
-            </div>
         </div>
     </div>
 </template>
@@ -588,6 +652,7 @@ import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch, reactive } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
+import Card from '@/components/ui/card/Card.vue';
 
 const props = defineProps<{ id: string; fallback?: any }>();
 // Seed from the server-fetched item (Inertia `fallback` prop) so SEO tags
@@ -618,7 +683,8 @@ const productJsonLd = computed(() =>
     }),
 );
 const showFullDescription = ref(false);
-const isVideoModalOpen = ref(false);
+const isImageModalOpen = ref(false);
+const imageModal = ref<HTMLElement | null>(null);
 const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 let intervalId: number | null | undefined = null;
@@ -838,9 +904,7 @@ function navigateToBooking() {
 
 onMounted(async () => {
     fetchUser();
-    isVideoModalOpen.value = true;
-    // console.log("is modal open?:" + isVideoModalOpen.value);
-    
+
     loading.value = true;
     error.value = '';
     // Try cache first
@@ -851,6 +915,7 @@ onMounted(async () => {
             // 10 min
             pkg.value = parsed.data;
             loading.value = false;
+            startImageCarousel();
             // Fetch fresh in background but don't overwrite current data
             fetchPackageDetails(false);
             return;
@@ -859,13 +924,38 @@ onMounted(async () => {
     await fetchPackageDetails(true);
 });
 
-onMounted(() => {
-    if (pkg.value?.images?.length > 1) {
-        intervalId = setInterval(() => {
-            currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
-        }, 3500);
+function startImageCarousel() {
+    if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
     }
-});
+
+    if (pkg.value?.images?.length > 1) {
+        intervalId = window.setInterval(() => {
+            if (!pkg.value?.images?.length || isImageModalOpen.value) return;
+            currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
+        }, 10000);
+    }
+}
+
+function openImageModal() {
+    isImageModalOpen.value = true;
+    nextTick(() => imageModal.value?.focus());
+}
+
+function closeImageModal() {
+    isImageModalOpen.value = false;
+}
+
+function previousImage() {
+    if (!pkg.value?.images?.length) return;
+    currentIndex.value = (currentIndex.value - 1 + pkg.value.images.length) % pkg.value.images.length;
+}
+
+function nextImage() {
+    if (!pkg.value?.images?.length) return;
+    currentIndex.value = (currentIndex.value + 1) % pkg.value.images.length;
+}
 
 onBeforeUnmount(() => {
     if (intervalId) {
@@ -883,7 +973,8 @@ async function fetchPackageDetails(updateCache = true) {
         // Only update pkg.value if we're not in background refresh mode
         if (updateCache) {
             pkg.value = data.data || data;
-
+            currentIndex.value = 0;
+            startImageCarousel();
         }
         console.log('package details', pkg.value);
         // Pricing tiers will be handled by the watcher
@@ -1123,23 +1214,3 @@ async function incrementShare(packageId: number, event: Event) {
     }
 }
 </script>
-<style scoped>
-.vc-modal {
-  display: none;
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  background: rgba(30, 64, 175, 0.08);
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-}
-
-.vc-modal.is-active {
-  display: flex;
-}
-
-.vc-modal-background {
-  position: absolute;
-  inset: 0;
-  background: rgba(30, 64, 175, 0.12);
-}
-</style>
