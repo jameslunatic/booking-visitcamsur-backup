@@ -86,37 +86,33 @@
                         </div>
                     </div>
 
-                    <!-- 360 TOUR -->
+                    <!-- SELF-HOSTED 360 TOUR panellum -->
                     <div
                         v-if="hasVirtualTour && showVirtualTour"
-                        class="relative w-full bg-black"
+                        class="relative w-full overflow-hidden bg-black"
                     >
-                        <iframe
-                            :src="virtualTourUrl"
-                            title="360° Virtual Tour"
-                            class="block w-full border-0"
-                            style="height: min(70vh, 650px);"
-                            frameborder="0"
-                            allow="fullscreen; xr-spatial-tracking"
-                            allowfullscreen
-                        ></iframe>
+                        <!-- Pannellum Viewer -->
+                        <div
+                            ref="panoramaViewerElement"
+                            class="w-full"
+                            style="height: min(70vh, 650px); min-height: 350px;"
+                        ></div>
 
-                        <!-- Book Now overlay -->
-                        <!-- <div
-                            class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
+                        <!-- Panorama Scene Selector -->
+                        <div
+                            v-if="panoramicImages.length > 1"
+                            class="flex flex-wrap items-center gap-2 bg-slate-950 px-4 py-3"
                         >
-                            <div class="mx-auto flex max-w-6xl justify-end">
-
-                                <button
-                                    type="button"
-                                    @click="bookNow"
-                                    class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
-                                >
-                                    {{ $t('actions.book') }}
-                                </button>
-
-                            </div>
-                        </div> -->
+                            <button
+                                v-for="(image, index) in panoramicImages"
+                                :key="image.id || index"
+                                type="button"
+                                @click="selectPanoramaScene(index)"
+                                class="rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white transition hover:border-sky-400 hover:bg-sky-500/20"
+                            >
+                                {{ image.caption || image.original_name || `View ${index + 1}` }}
+                            </button>
+                        </div>
                     </div>
 
                     <!-- NORMAL PHOTO GALLERY -->
@@ -737,7 +733,8 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import 'pannellum/build/pannellum.css';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
@@ -791,16 +788,96 @@ const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const currentIndex = ref(0);
 
-// Virtual Tour
+// Virtual Tour - Self-hosted Pannellum
 const showVirtualTour = ref(false);
 
-const virtualTourUrl = computed(() => {
-    return pkg.value?.virtual_tour_url || '';
+const panoramaViewerElement = ref<HTMLElement | null>(null);
+let panoramaViewer: any = null;
+
+const panoramicImages = computed(() => {
+    return Array.isArray(pkg.value?.panoramic_images)
+        ? pkg.value.panoramic_images.filter((image: any) => image?.url)
+        : [];
+});
+console.table(pkg.value.panoramic_images);
+console.log(
+    pkg.value.panoramic_images.map(image => ({
+        id: image.id,
+        image_type: image.image_type,
+        url: image.url,
+    }))
+);
+const hasVirtualTour = computed(() => {
+    return panoramicImages.value.length > 0;
 });
 
-const hasVirtualTour = computed(() => {
-    return !!virtualTourUrl.value;
+function destroyPanoramaViewer() {
+    if (panoramaViewer) {
+        panoramaViewer.destroy();
+        panoramaViewer = null;
+    }
+}
+
+async function initializePanoramaViewer() {
+    await nextTick();
+
+    if (!panoramaViewerElement.value || !panoramicImages.value.length) {
+        return;
+    }
+
+    destroyPanoramaViewer();
+
+    try {
+        // Load Pannellum locally through Vite.
+        await import('pannellum');
+
+        const scenes: Record<string, any> = {};
+
+        panoramicImages.value.forEach((image: any, index: number) => {
+            scenes[`scene-${index}`] = {
+                type: 'equirectangular',
+                panorama: image.url,
+                title:
+                    image.caption ||
+                    image.alt_text ||
+                    image.original_name ||
+                    `Panorama ${index + 1}`,
+            };
+        });
+
+        panoramaViewer = (window as any).pannellum.viewer(
+            panoramaViewerElement.value,
+            {
+                default: {
+                    firstScene: 'scene-0',
+                    sceneFadeDuration: 800,
+                    autoLoad: true,
+                },
+                scenes,
+            },
+        );
+    } catch (error) {
+        console.error('Pannellum initialization error:', error);
+    }
+}
+
+function selectPanoramaScene(index: number) {
+    panoramaViewer?.loadScene(`scene-${index}`);
+}
+
+// Initialize when the 360 Tour tab is opened.
+watch(showVirtualTour, async (visible) => {
+    if (visible) {
+        await initializePanoramaViewer();
+    } else {
+        destroyPanoramaViewer();
+    }
 });
+
+onBeforeUnmount(() => {
+    destroyPanoramaViewer();
+});
+
 let intervalId: number | null | undefined = null;
 
 function onImageError(event: Event) {
