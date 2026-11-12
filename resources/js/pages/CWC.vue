@@ -262,7 +262,7 @@ const zeachBarImages = [
                     <div class="grid grid-cols-2 gap-3 md:gap-4 mt-4 md:mt-5">
                         <div>
                             <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">{{ $t('venues.cwc.lakeside') }}</p>
-                            <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 250.<sup class="text-xs text-[#213142]">00</sup></p>
+                            <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 450.<sup class="text-xs text-[#213142]">00</sup></p>
                         </div>
                         <div>
                             <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">{{ $t('venues.cwc.roomService') }}</p>
