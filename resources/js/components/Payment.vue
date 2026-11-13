@@ -32,7 +32,7 @@
 
                     <!-- Section 2: Booking Schedule -->
                     <div class="vc-section-block">
-                        <div class="vc-step-title">02 — Booking Schedule</div>
+                        <div class="vc-step-title">Booking Schedule</div>
 
                         <!-- TOUR PACKAGE: Single Date + Start/End Times -->
                         <template v-if="!isAccommodation">
@@ -78,7 +78,7 @@
 
                     <!-- Section 3: Guest Details -->
                     <div class="vc-section-block">
-                        <div class="vc-step-title">03 — Guest Details</div>
+                        <div class="vc-step-title">Guest Details</div>
                         <div class="vc-row" v-if="leadGuest">
                             <span class="vc-label">{{ $t('booking.summary.leadGuest') }}</span>
                             <span class="vc-value font-medium">{{ leadGuest }}</span>
@@ -101,7 +101,7 @@
 
                     <!-- Section 4: Payment Summary -->
                     <div class="vc-section-block">
-                        <div class="vc-step-title">04 — Payment Summary</div>
+                        <div class="vc-step-title">Payment Summary</div>
                         <div class="vc-row" v-if="referenceNo">
                             <span class="vc-label">{{ $t('booking.summary.referenceNo') }}</span>
                             <span class="vc-value font-mono">{{ referenceNo }}</span>
