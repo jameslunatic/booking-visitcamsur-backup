@@ -519,7 +519,14 @@
         "search": "목적지, 액티비티 또는 패키지 검색...",
         "browse": "주제별로 보기",
         "viewAll": "모든 FAQ 보기",
-        "empty": "일치하는 질문이 없습니다."
+        "empty": "일치하는 질문이 없습니다.",
+        "loadingPackages": "패키지를 불러오는 중…",
+        "priceOnRequest": "가격 문의",
+        "winterPackage": "윈터 패키지",
+        "gotaRates": "Gota Village Resort 1박 요금:",
+        "flexibleStay": "숙박: 유동",
+        "duration": "{days}일 · {nights}박",
+        "packageFallback": "패키지"
     },
     "booking": {
         "booking": "예약",
@@ -1102,7 +1109,7 @@
             "visitorInfo": "방문자 정보",
             "officialSite": "Visit CamSur 공식 사이트",
             "bookings": "예약",
-            "concept": "© 2026 VisitCamSur. 모든 권리를 보유합니다.",
+            "concept": "카마리네스수르 관광 콘셉트 사이트.",
             "responsible": "책임 있는 여행 · 지역 사회와 자연을 존중해 주세요."
         },
         "packages": {

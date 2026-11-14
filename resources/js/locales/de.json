@@ -519,7 +519,14 @@
         "search": "Reiseziele, Aktivitäten oder Pakete suchen...",
         "browse": "Nach Thema stöbern",
         "viewAll": "Alle FAQs ansehen",
-        "empty": "Keine passenden Fragen."
+        "empty": "Keine passenden Fragen.",
+        "loadingPackages": "Pakete werden geladen…",
+        "priceOnRequest": "Preis auf Anfrage",
+        "winterPackage": "Winterpaket",
+        "gotaRates": "Nachtpreise im Gota Village Resort:",
+        "flexibleStay": "Aufenthalt: Flexibel",
+        "duration": "{days} Tage · {nights} Nächte",
+        "packageFallback": "Paket"
     },
     "booking": {
         "booking": "Buchung",

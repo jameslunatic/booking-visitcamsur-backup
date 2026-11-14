@@ -1,0 +1,371 @@
+{
+    "topics": {
+        "planning": "여행 계획",
+        "sports": "스포츠와 레저",
+        "stays": "숙소와 패키지",
+        "beaches": "해변과 섬",
+        "nature": "자연과 하이킹"
+    },
+    "items": {
+        "best-months": {
+            "question": "Camarines Sur를 방문하기 가장 좋은 달은 언제인가요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "3월부터 5월이 대체로 가장 건조하고, Caramoan Islands와 Siruma의 바다가 잔잔한 시기입니다. Tinawagan 선셋 투어는 맑은 오후를 고르세요. 비가 온 뒤 숲길과 바위는 미끄러울 수 있습니다. CWC, Villa Del Rey, Pili Grove, 피클볼 클럽은 연중 이용할 수 있습니다. 골프는 이른 아침이나 저녁에 하면 한낮의 더위를 피합니다. 섬 항로는 조수와 바다 상태에 따라 달라지니, 선장의 안전 안내를 따르세요."
+                }
+            ]
+        },
+        "pili-from-naga": {
+            "question": "Naga City에서 Pili까지 어떻게 가나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Naga City에서 Pili로 이동합니다. CWC와 Villa Del Rey는 Camarines Sur, Pili, Barangay Cadlan의 Provincial Capitol Complex에 있으며 Provincial Capitol이 이정표입니다. 나가 공항도 Pili에 있습니다. 나가 공항 픽업과 Naga City 셔틀은 Villa Del Rey의 Ultimate One-Night과 Three-Day에 포함됩니다. 선택한 숙박의 이동 포함 여부를 확인하세요. Pili Grove와 피클볼 클럽은 CWC에서 몇 분 거리입니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "VisitCamSur 당일 투어는 모두 Villa Del Rey 로비에서 출발해 같은 곳으로 돌아옵니다. 출발 시각은 목적지에 따라 다릅니다. 이 당일 여행의 Pili 거점으로는 Villa Del Rey를 권합니다."
+                }
+            ]
+        },
+        "what-to-bring": {
+            "question": "무엇을 준비해야 하나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "물놀이에는 수영복, 수건, 선크림, 여벌 옷을 챙기세요. 섬 여행에는 아쿠아 슈즈, 방수 가방, 산호에 안전한 선크림, 잔돈을 더하세요. 제공되는 구명조끼를 입고 쓰레기는 남기지 마세요."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "트레킹에는 맞는 고무신이나 등산화를 신고, 목적지별 준비물과 건강 안내를 따르세요. 필요한 곳에서는 출발 지점에서 등록합니다. Tinawagan에는 저녁용 겉옷을 챙기세요. 요금, 예약 가능 여부, 나이 제한, 공개되지 않은 규정은 예약 전에 팀에 확인하세요."
+                }
+            ]
+        },
+        "cwc-activities": {
+            "question": "CWC에서는 어떤 활동을 할 수 있나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CWC는 필리핀에서 가장 큰 케이블 웨이크 파크로, Pili에 6헥타르 규모입니다. 케이블, 장애물, 점프, 레일이 있어 웨이크보더와 웨이크스케이터에게 인기이며 초보자도 배울 수 있습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "타지 않는 분은 수영, ATV, 스케이트, 자전거, 마사지, 식사를 즐길 수 있습니다. 시설:"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "케이블 파크",
+                        "수영장",
+                        "ATV Adventure Trail — Fun, Snake, Enduro 코스",
+                        "스케이트 파크",
+                        "자전거 트랙",
+                        "어린이 놀이터",
+                        "야외 농구장",
+                        "CWC 클럽하우스 레스토랑",
+                        "Zeach Bar"
+                    ]
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "수영장 1일 요금, 성인 — ₱150",
+                        "수영장 1일 요금, 어린이 — ₱130",
+                        "호숫가 마사지 — ₱250",
+                        "객실 마사지 — ₱550"
+                    ]
+                }
+            ]
+        },
+        "wakeboarding-cost": {
+            "question": "CWC 웨이크보드는 얼마인가요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "종일 웨이크보드는 ₱1,250이며, 오전 8시부터 오후 6시까지입니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "멤버십(장비 제외):"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "1주 — ₱6,000",
+                        "2주 — ₱8,000",
+                        "1개월 — ₱15,000",
+                        "3개월 — ₱30,000",
+                        "6개월 — ₱40,000",
+                        "1년 — ₱50,000"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "멤버십은 양도와 환불이 되지 않습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "구명조끼와 헬멧 대여에는 ₱500 보증금과 신분증이 필요합니다. 수영복, 수건, 선크림, 여벌 옷을 가져오세요. 시간 단위와 반일 요금, 장비 대여료는 아직 확인이 필요합니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "관련 숙박과 투어에는 Wakecation Getaway, The Luxe Wakecation, Cabin Fairways Escape, The Signature Grove Escape, CamSur Splash & Swing Getaway, 겨울 Weekly와 Monthly, Cascade & Glide, The Hidden Falls Adventure가 있습니다."
+                }
+            ]
+        },
+        "pili-grove-golf": {
+            "question": "Pili Grove 골프는 어떤가요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Pili Grove는 Pili의 9홀 이그제큐티브 코스로, Mt. Isarog 전망, 드라이빙 레인지, 프로 레슨, 클럽 대여, Birdies Bar가 있습니다. 초보자와 경험자 모두 9홀 또는 18홀, 야간 세션을 이용할 수 있습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "오전 6시부터 오후 9시까지 엽니다. 그린피는 오전 6시부터 오후 5시 29분까지 시간당 ₱650, 오후 5시 30분부터 오후 9시까지 시간당 ₱750이며 9홀과 18홀 모두 같습니다."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "드라이빙 레인지 — 시간당 ₱200",
+                        "프로 레슨 — 시간당 ₱650",
+                        "티 걸 — 시간당 ₱50",
+                        "클럽 대여 — 시간당 ₱300, 최대 2명"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 숙박 패키지에는 모두 골프가 포함됩니다. Splash & Swing에는 하루 2시간의 레인지가 포함됩니다. 쓰지 않은 패키지 시간은 이월되지 않습니다. 정확한 바랑가이, 복장, 티타임 예약 필요 여부는 확인하세요."
+                }
+            ]
+        },
+        "pickleball": {
+            "question": "CamSur에 피클볼이 있나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "CamSur Pickleball Club은 CWC와 Pili Grove에서 몇 분 거리인 Pili에서 나이와 수준에 관계없이 환영합니다. 코트 예약, 오픈 플레이, 대회, 장비 대여가 가능합니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "코트는 오전 6시부터 오후 10시까지 엽니다. pickleball.camsur.com에서 예약하세요. Villa Del Rey 숙박 패키지에는 하루 2시간의 코트가 포함됩니다. 코트화를 신고 게시된 규칙을 따르세요."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "시간 요금, 장비 대여료, 코트 수, 실내 또는 지붕 여부, 정확한 바랑가이는 방문 전에 확인하세요."
+                }
+            ]
+        },
+        "villa-rooms": {
+            "question": "Villa Del Rey에는 어떤 객실이 있나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey는 CWC의 리조트이며 CamSur 여행의 편리한 거점입니다. Cabana, Dwell, Cabin, Villa 중에서 고르세요."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Cabana: 19제곱미터, 퀸 또는 트윈, 50인치 스마트 TV.",
+                        "Dwell: 퀸 또는 트윈.",
+                        "Cabin: 퀸 또는 트윈.",
+                        "Villa: 54제곱미터, 킹과 퀸 침실, 전용 미니 풀, 네스프레소, 미니 냉장고."
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "모든 객실에 에어컨, 무료 Wi-Fi, 온수와 냉수 샤워, 어메니티, 수건이 있습니다. 메인 풀은 프런트 근처이고, CWC의 케이블 파크, 스케이트 파크, 자전거 트랙, 놀이터, 농구장도 가깝습니다. 수영, 웨이크보드, 골프, 피클볼, 로비 출발 당일 투어를 할 수 있습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "체크인·체크아웃 시간, 추가 인원 요금, 반려동물과 흡연 규정, 취소 정책은 제공된 자료에 없습니다. 예약 전에 팀에 확인하세요."
+                }
+            ]
+        },
+        "villa-packages": {
+            "question": "Villa Del Rey는 어떤 패키지를 제공하나요?",
+            "answer": [
+                {
+                    "type": "list",
+                    "items": ["CamSur Splash & Swing Getaway"]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "윈터 패키지는 275미국달러부터입니다. Villa Del Rey의 현재 가격은 예약 목록에서 아래에 표시됩니다."
+                }
+            ]
+        },
+        "gota-packages": {
+            "question": "Gota Village Resort는 어떤 패키지를 제공하나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Hunongan Cove 숙박은 Caramoan Islands: Sun & Sea Adventure에 포함됩니다. The Ultimate Gota Escape도 관련 패키지입니다. 예약 전에 현재 요금과 가능 여부를 확인하세요."
+                }
+            ]
+        },
+        "package-inclusions": {
+            "question": "패키지에는 무엇이 포함되나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 숙박 패키지에 포함되는 것:"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "조식 포함 객실",
+                        "조식 — 2명, Villa는 4명",
+                        "무제한 웨이크보드 — 최대 2명",
+                        "Pili Grove 골프 — 사용하지 않은 시간은 이월되지 않음",
+                        "피클볼 — 하루 2시간",
+                        "이동"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Ultimate One-Night과 Three-Day에는 다음도 포함됩니다."
+                },
+                {
+                    "type": "list",
+                    "items": ["나가 공항 무료 픽업", "Naga City 무료 셔틀"]
+                }
+            ]
+        },
+        "caramoan": {
+            "question": "Caramoan Islands는 무엇으로 알려져 있나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Camarines Sur 동쪽 끝의 Caramoan은 석회암 절벽, 하얀 모래 만, 모래톱, 석호, 그리고 국제판 Survivor 촬영지로 알려져 있습니다. Gota Village Resort와 이웃한 Hunongan Cove에서 해변 숙박을 할 수 있습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Gota Beach, Hunongan Cove, Matukad, Lahos, Sabitang Laya, Cotivas, Cagbalinad, Pitogo 섬, Tayak Lake, 모래톱을 둘러보세요. 아일랜드 호핑, 수영, 스노클링, 스탠드업 패들, 절벽 점프, 딥워터 솔로, 동굴, 튜빙, 촬영이 있습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Caramoan Islands: Sun & Sea Adventure"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "일수 — 3",
+                        "박수 — 2",
+                        "1일과 2일 — 아일랜드 호핑",
+                        "3일 — 동굴과 튜빙",
+                        "10명 요금 — 1인 ₱8,655",
+                        "2명 요금 — 1인 ₱22,675"
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "수영복, 아쿠아 슈즈, 방수 가방, 산호에 안전한 선크림, 잔돈을 챙기세요. 구명조끼를 입고, 바다 상태는 선장의 판단에 따르며, 쓰레기는 남기지 마세요. 별도의 환경·섬 요금, 촬영으로 인한 폐쇄일, 패키지의 전체 조건은 예약 전에 확인하세요."
+                }
+            ]
+        },
+        "caramoan-getting-there": {
+            "question": "Caramoan에는 어떻게 가나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Sun & Sea Adventure는 오전 7시에 CWC를 출발해 Hunongan Cove에 10시 30분쯤 도착합니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "2026년 9월 외부 자료의 버스 예상: 나가 중앙 버스터미널에서 Caramoan까지 4~5시간, ₱270~₱350. 마닐라 직행 버스는 11~14시간, ₱1,000~₱1,300. 최신 시간과 요금은 운행사에 확인하세요."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "3월부터 5월이 바다가 가장 잔잔합니다. 항로는 조수에 좌우되며, 외부 자료는 6월부터 10월에는 긴 외해 구간이 자주 취소된다고 합니다. 출발 전에 상황을 확인하세요. Gota Village Resort의 정확한 바랑가이도 확인이 필요합니다."
+                }
+            ]
+        },
+        "siruma": {
+            "question": "Siruma 체험은 어떤가요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Siruma, Barangay Salvacion의 Nami Beach는 9헥타르로, 하얀 모래사장 500미터, 야자수, 간조 때 보이는 모래톱이 있습니다. 가까운 산라몬의 Daldagon Peak에서는 언덕과 해안이 보이고, 일몰이 볼거리입니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The Ultimate Siruma Experience는 1일 투어로 1인 ₱4,173.33~₱6,620입니다. 아일랜드 호핑, 스노클링, 스탠드업 패들, Daldagon Peak ATV, 피크닉, 촬영이 포함됩니다. 프리다이빙과 스쿠버는 선택이며 미리 요청하세요. 장비 요금이 있을 수 있습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey를 오전 7시 45분에 출발해 Nami Beach에 오전 10시 15분, 차로 약 2시간 30분입니다. 잔잔한 바다는 3월부터 5월. 수영복, 여벌 옷, 자외선 차단을 챙기고, 비치웨어에 슬리퍼, 고무신 또는 등산화를 신으세요. 거점은 Villa Del Rey를 권합니다."
+                }
+            ]
+        },
+        "consocep": {
+            "question": "Consocep Nature Park에서는 무엇을 할 수 있나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Mt. Isarog의 Consocep 고지대 숲길은 폭포와 전망대로 이어집니다. 이어서 CamSur Bamboo Farm의 다목적 트레일에서 ATV나 산악자전거를 타고, 1996년부터 연 오캄포 사슴 농장에서 사슴에게 가까이 먹이를 줍니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "폭포 호핑, 짧은 트레킹, 수영, 희망 시 래펠, ATV, 산악자전거, 트레일 러닝, 사슴 먹이 주기, 피크닉, 촬영이 있습니다. Highland Haven Adventure는 1일 ATV 투어(1인 ₱3,860~₱5,640) 또는 산악자전거 투어(1인 ₱2,576.67~₱4,690)입니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey를 오전 7시 45분에 출발해 출발 지점에는 9시쯤, 차로 약 1시간 15분입니다. 사슴 농장은 오캄포, Barangay Sta. Cruz에 있습니다. 자료가 티가온과 오캄포를 함께 적어 Consocep의 지자체는 확인이 필요합니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "3월부터 5월을 권합니다. 비 온 뒤 바위와 길은 미끄럽습니다. 운동복과 고무신 또는 등산화, 수영복과 여벌 옷을 챙기세요. 래펠은 미리 요청하세요. 임산부나 중한 질환이 있는 분에게는 권하지 않습니다. 거점은 Villa Del Rey입니다."
+                }
+            ]
+        },
+        "falls-compare": {
+            "question": "Herodes와 Bulanogan Falls 투어는 어떻게 다른가요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "HERODES FALLS — 리브마난, Barangay Bagamelon. 45분 정글 트레킹 끝에 한적한 폭포와 자연 웅덩이가 있으며 난이도는 중급, 5.5~6/10입니다. 걷기, 수영, 사진, 피크닉. The Hidden Falls Adventure는 1일 1인 ₱2,315~₱4,045이며 마지막에 CWC에서 웨이크보드와 호숫가 마사지가 있습니다. Villa Del Rey 출발 오전 9시 15분, 시작 지점 10시 30분, 트레킹 10시 45분~11시 30분. 3월부터 5월이 가장 좋습니다. 수영복, 여벌 옷, 선크림, 수건을 챙기고 시작 지점에서 등록하세요. 임산부, 고혈압, 뇌전증, 심장 질환, 천식이 있는 분에게는 권하지 않습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "BULAN-OGAN FALLS — 라고노이, Barangay Agosais. 하발하발 오토바이 30분 뒤 1시간 트레킹(5~6/10)으로 숲속 폭포와 시원한 웅덩이에 도착합니다. Cascade & Glide는 이동, 트레킹, 수영, 구경, 피크닉과 늦은 오후 CWC 웨이크보드를 묶습니다. 1일 1인 ₱2,823.33~₱5,270이며 오토바이와 웨이크 장비 대여가 포함됩니다. Villa Del Rey 출발 오전 7시 45분, 라고노이 도착 9시. 3월부터 5월이 가장 좋습니다. 수영복과 여벌 옷을 챙기세요. 임산부나 중한 질환이 있는 분에게는 권하지 않습니다. 두 투어 모두 Villa Del Rey를 거점으로 권합니다."
+                }
+            ]
+        },
+        "macad-peak": {
+            "question": "Macad Peak & Balanga Hill은 어떤가요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "Macad Peak는 CamSur 서해안 파사카오, Barangay Macad 위에 있습니다. 언덕을 3시간 오르면 넓은 전망과 점심이 있는 정상에 닿고, 이후 횡단 하산을 합니다. VisitCamSur 당일 투어 중 가장 힘들며 중급 하이커에게 권합니다. 공개된 난이도가 7~8/10과 8~9/10으로 다르므로, 정확한 등급과 적합 여부는 팀에 확인하세요."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Hill & Thrill Escape(트레킹): 1인 ₱2,423.33~₱4,870. Hill & Thrill Escape(ATV): 1인 ₱4,223.33~₱6,670. 둘 다 1일입니다. ATV 버전은 마지막 구간을 바랑가이까지의 라이드로 바꿉니다. 트레킹 버전에는 ATV가 없습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Villa Del Rey 출발 오전 7시, 시작 지점 8시 30분, 본격 하이킹 9시, 정상은 정오쯤. 3월부터 5월, 더위를 피하려면 일찍 출발하세요. 하이킹 복장과 신발, 배낭, 장갑, 모자, 선글라스, 전체 장비를 챙기고 시작 지점에서 등록하세요. 임산부나 중한 질환이 있는 분에게는 권하지 않습니다. 거점은 Villa Del Rey입니다."
+                }
+            ]
+        },
+        "family-tour": {
+            "question": "가족에게 맞는 투어가 있나요?",
+            "answer": [
+                {
+                    "type": "paragraph",
+                    "text": "바아오, Lourdes Old의 Tinawagan Hills에 있는 The Golden Hour Getaway는 VisitCamSur에서 가장 순한 투어이며 가족 친화로 표시된 유일한 투어입니다. 짧고 쉬운 걷기로 360도 전망대에 도착해 일몰, 언덕 위 저녁, 별, 사진, 피크닉을 즐깁니다. 가족과 커플에게 맞습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "이 오후 투어는 1인 ₱1,556.67~₱2,870입니다. Villa Del Rey 출발 오후 3시 30분, 도착 4시 45분, 저녁 6시 30분, 귀환 7시 30분. 3월부터 5월의 맑은 오후가 좋습니다."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "편한 옷에 슬리퍼나 고무신을 신으세요. 겉옷, 선글라스, 자외선 차단을 챙기세요. 중한 질환이 있는 분에게는 권하지 않습니다. 거점은 Villa Del Rey입니다."
+                }
+            ]
+        }
+    }
+}

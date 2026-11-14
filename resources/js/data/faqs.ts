@@ -1,3 +1,9 @@
+import { isLocale, type Locale } from '@/utils/i18n';
+import deFaq from './faq-i18n/de.json';
+import frFaq from './faq-i18n/fr.json';
+import jaFaq from './faq-i18n/ja.json';
+import koFaq from './faq-i18n/ko.json';
+import zhFaq from './faq-i18n/zh.json';
 import faqData from './faqs.json';
 
 export type FaqBlock =
@@ -84,6 +90,48 @@ export const faqTopics = faqData.topics as FaqTopic[];
 
 export const homeFaqIds = ['best-months', 'cwc-activities', 'package-inclusions', 'caramoan', 'family-tour'];
 
-export const homeFaqs: FaqItem[] = homeFaqIds
-    .map((id) => faqTopics.flatMap((topic) => topic.items).find((item) => item.id === id))
-    .filter((item): item is FaqItem => Boolean(item));
+type FaqCopy = {
+    topics: Record<string, string>;
+    items: Record<string, { question: string; answer: FaqBlock[] }>;
+};
+
+const faqCopies: Record<Exclude<Locale, 'en'>, FaqCopy> = {
+    de: deFaq as FaqCopy,
+    fr: frFaq as FaqCopy,
+    ja: jaFaq as FaqCopy,
+    ko: koFaq as FaqCopy,
+    zh: zhFaq as FaqCopy,
+};
+
+function localizeTopics(current: Locale): FaqTopic[] {
+    if (current === 'en') return faqTopics;
+
+    const copy = faqCopies[current];
+
+    return faqTopics.map((topic) => ({
+        id: topic.id,
+        title: copy.topics[topic.id] || topic.title,
+        items: topic.items.map((item) => {
+            const translated = copy.items[item.id];
+            if (!translated?.question || !translated.answer?.length) return item;
+
+            return {
+                id: item.id,
+                question: translated.question,
+                answer: translated.answer,
+            };
+        }),
+    }));
+}
+
+export function topicsForLocale(current: unknown): FaqTopic[] {
+    return localizeTopics(isLocale(current) ? current : 'en');
+}
+
+export function homeFaqsForLocale(current: unknown): FaqItem[] {
+    const items = topicsForLocale(current).flatMap((topic) => topic.items);
+
+    return homeFaqIds
+        .map((id) => items.find((item) => item.id === id))
+        .filter((item): item is FaqItem => Boolean(item));
+}

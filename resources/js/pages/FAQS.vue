@@ -2,8 +2,9 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import FaqAnswer from '@/components/FaqAnswer.vue';
-import { emphasizeFaqText, faqAnswerText, faqTopics } from '@/data/faqs';
+import { emphasizeFaqText, faqAnswerText, topicsForLocale } from '@/data/faqs';
 import SeoHead from '@/components/SeoHead.vue';
+import { locale, t } from '@/utils/i18n';
 import { absoluteAsset, faqPage, namedUrl } from '@/utils/seo';
 import { Link } from '@inertiajs/vue3';
 import axios from 'axios';
@@ -28,6 +29,8 @@ type StayPackage = {
 const villaRooms = ['Cabana', 'Cabin', 'Dwell', 'Villa'] as const;
 const gotaRooms = ['small cabana', 'medium cabana', 'small cabin', 'medium cabin'];
 
+const pageTopics = computed(() => topicsForLocale(locale.value));
+
 const user = ref(null);
 const isLoadingUser = ref(true);
 const query = ref('');
@@ -47,7 +50,7 @@ const staysLoading = ref(true);
 const visibleTopics = computed(() => {
     const term = query.value.trim().toLowerCase();
 
-    return faqTopics
+    return pageTopics.value
         .filter((topic) => !activeTopic.value || topic.id === activeTopic.value)
         .map((topic) => ({
             ...topic,
@@ -117,7 +120,7 @@ const winterPackages = computed(() => {
 });
 
 function choiceLabel(title?: string | null) {
-    return (title ?? 'Package').replace(/\s*\((?:single rider|minimum of two)\)\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+    return (title ?? t('faqs.packageFallback')).replace(/\s*\((?:single rider|minimum of two)\)\s*/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function toChoices(packages: StayPackage[], currency: 'php' | 'usd'): PackageChoice[] {
@@ -137,24 +140,24 @@ const packageGroups = computed(() => {
         .filter((group) => group.choices.length);
     const winter = toChoices(winterPackages.value, 'usd');
 
-    return winter.length ? [{ label: 'Winter Package', choices: winter }, ...rooms] : rooms;
+    return winter.length ? [{ label: t('faqs.winterPackage'), choices: winter }, ...rooms] : rooms;
 });
 
 const gotaGroups = computed(() => {
     const choices = toChoices(gotaPackages.value, 'php');
     if (!choices.length) return [];
-    return [{ label: 'Gota Village Resort nightly rates:', choices }];
+    return [{ label: t('faqs.gotaRates'), choices }];
 });
 
 function peso(amount: string | number | null | undefined) {
     const value = Number(amount ?? 0);
-    if (!Number.isFinite(value) || value <= 0) return 'Price on request';
+    if (!Number.isFinite(value) || value <= 0) return t('faqs.priceOnRequest');
     return `₱${value.toLocaleString('en-PH', { maximumFractionDigits: 0 })}`;
 }
 
 function usd(amount: string | number | null | undefined) {
     const value = Number(amount ?? 0);
-    if (!Number.isFinite(value) || value <= 0) return 'Price on request';
+    if (!Number.isFinite(value) || value <= 0) return t('faqs.priceOnRequest');
     return `$${value.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
@@ -164,7 +167,7 @@ function packagePrice(pkg: StayPackage, currency: 'php' | 'usd') {
 
 function guestLabel(count?: number | null) {
     if (!count) return '';
-    return `${count} ${count === 1 ? 'guest' : 'guests'}`;
+    return `${count} ${count === 1 ? t('common.guest') : t('common.guests')}`;
 }
 
 function closePackageTip() {
@@ -276,7 +279,7 @@ onMounted(async () => {
             <p class="mt-8 text-lg font-semibold text-[#035095]">{{ $t('faqs.browse') }}</p>
             <div class="mt-3 flex flex-wrap gap-2">
                 <button
-                    v-for="topic in faqTopics"
+                    v-for="topic in pageTopics"
                     :key="topic.id"
                     type="button"
                     class="rounded-full border px-4 py-2 text-lg font-medium transition"
@@ -297,8 +300,9 @@ onMounted(async () => {
                     <article v-for="item in topic.items" :key="item.id" class="overflow-visible rounded-2xl bg-white shadow-sm">
                         <button
                             type="button"
-                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                            class="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                             :aria-expanded="openId === item.id"
+                            :aria-controls="`faq-answer-${item.id}`"
                             @click="toggle(item.id)"
                         >
                             <span class="text-lg font-bold leading-7 text-slate-950 md:text-xl">
@@ -307,7 +311,7 @@ onMounted(async () => {
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
+                            <span class="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
                                 <svg
                                     class="h-6 w-6 transition-transform duration-200"
                                     :class="openId === item.id ? 'rotate-180' : ''"
@@ -318,10 +322,10 @@ onMounted(async () => {
                                 </svg>
                             </span>
                         </button>
-                        <div v-show="openId === item.id" class="px-5 pb-5">
+                        <div v-show="openId === item.id" :id="`faq-answer-${item.id}`" class="px-5 pb-5">
                             <FaqAnswer :blocks="item.answer" />
                             <div v-if="item.id === 'villa-packages' || item.id === 'gota-packages'" class="mt-6 space-y-6 border-t border-sky-100 pt-6">
-                                <p v-if="staysLoading" class="text-lg text-slate-700">Loading packages…</p>
+                                <p v-if="staysLoading" class="text-lg text-slate-700">{{ $t('faqs.loadingPackages') }}</p>
                                 <div v-else class="space-y-4">
                                     <div v-for="group in item.id === 'gota-packages' ? gotaGroups : packageGroups" :key="group.label">
                                         <h3 class="text-lg font-bold text-[#035095]">{{ group.label }}</h3>
@@ -346,8 +350,8 @@ onMounted(async () => {
                                                             class="block rounded-xl px-2 py-2 hover:bg-sky-50"
                                                         >
                                                             <p class="font-bold text-slate-950">{{ pkg.title }}</p>
-                                                            <p v-if="pkg.is_dynamic_duration">Stay: Flexible</p>
-                                                            <p v-else>{{ pkg.number_of_days || '—' }} days · {{ pkg.number_of_nights || '—' }} nights</p>
+                                                            <p v-if="pkg.is_dynamic_duration">{{ $t('faqs.flexibleStay') }}</p>
+                                                            <p v-else>{{ $t('faqs.duration', { days: pkg.number_of_days || '—', nights: pkg.number_of_nights || '—' }) }}</p>
                                                             <p>{{ guestLabel(pkg.number_of_pax) || '—' }} · {{ packagePrice(pkg, choice.currency) }}</p>
                                                         </Link>
                                                     </div>

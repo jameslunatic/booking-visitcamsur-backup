@@ -519,7 +519,14 @@
         "search": "目的地、アクティビティ、パッケージを検索...",
         "browse": "トピックから探す",
         "viewAll": "すべてのFAQを見る",
-        "empty": "一致する質問がありません。"
+        "empty": "一致する質問がありません。",
+        "loadingPackages": "パッケージを読み込み中…",
+        "priceOnRequest": "料金はお問い合わせください",
+        "winterPackage": "ウィンターパッケージ",
+        "gotaRates": "Gota Village Resort の1泊料金:",
+        "flexibleStay": "滞在: フレキシブル",
+        "duration": "{days}日 · {nights}泊",
+        "packageFallback": "パッケージ"
     },
     "booking": {
         "booking": "予約",
@@ -1102,7 +1109,7 @@
             "visitorInfo": "観光案内",
             "officialSite": "Visit CamSur 公式サイト",
             "bookings": "予約",
-            "concept": "© 2026 VisitCamSur. すべての権利を保有します。",
+            "concept": "カマリネス・スル州の観光コンセプトサイト。",
             "responsible": "責任ある旅を · 地域社会と自然を大切に。"
         },
         "packages": {

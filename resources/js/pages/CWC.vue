@@ -182,20 +182,20 @@ const zeachBarImages = [
                     </div>
                     <div class="grid grid-cols-3 gap-x-2 md:gap-x-3 lg:gap-x-4 gap-y-4 md:gap-y-6 lg:gap-y-8">
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.threeMonths') }}</div>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">1 HOUR</div>
                             <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 250.<sup class="text-xs text-slate-900">00</sup></p>
                         </div>
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.sixMonths') }}</div>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">2 HOURS</div>
                             <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 400.<sup class="text-xs text-slate-900">00</sup></p>
                         </div>
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.oneYear') }}</div>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">4 HOURS / HALF DAY</div>
                             <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 700.<sup class="text-xs text-slate-900">00</sup></p>
                         </div>
                         <div></div>
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.wholeDay') }}</div>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.wholeDay') }} RATE</div>
                             <div class="flex flex-col items-center justify-center mt-1">
                                 <p class="text-slate-900 text-sm md:text-lg lg:text-xl text-center whitespace-nowrap">{{ $t('venues.cwc.dayHours') }}</p>
                                 <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 1,250.<sup class="text-xs text-slate-900">00</sup></p>
@@ -225,25 +225,19 @@ const zeachBarImages = [
                     </div>
                     <div class="grid grid-cols-3 gap-x-2 md:gap-x-3 lg:gap-x-4 gap-y-4 md:gap-y-6 lg:gap-y-8">
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.threeMonths') }}</div>
-                            <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 250.<sup class="text-xs text-slate-900">00</sup></p>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">HOURLY RATE</div>
+                            <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 50.<sup class="text-xs text-slate-900">00</sup></p>
                         </div>
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.sixMonths') }}</div>
-                            <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 400.<sup class="text-xs text-slate-900">00</sup></p>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">HALF DAY RATE</div>
+                            <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 100.<sup class="text-xs text-slate-900">00</sup></p>
                         </div>
                         <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.oneYear') }}</div>
-                            <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 700.<sup class="text-xs text-slate-900">00</sup></p>
+                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">WHOLE DAY RATE</div>
+                            <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 150.<sup class="text-xs text-slate-900">00</sup></p>
                         </div>
                         <div></div>
-                        <div>
-                            <div class="text-white text-sm md:text-lg lg:text-xl px-1 py-1.5 md:py-2 font-semibold uppercase rounded-full text-center" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.wholeDay') }}</div>
-                            <div class="flex flex-col items-center justify-center mt-1">
-                                <p class="text-slate-900 text-sm md:text-lg lg:text-xl text-center whitespace-nowrap">{{ $t('venues.cwc.dayHours') }}</p>
-                                <p class="text-slate-900 text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 1,250.<sup class="text-xs text-slate-900">00</sup></p>
-                            </div>
-                        </div>
+                        
                         <div></div>
                     </div>
                 </div>
@@ -253,44 +247,346 @@ const zeachBarImages = [
                 </div>
             </div>
 
-            <div class="container max-w-9xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-10 px-4 py-6 md:py-8 lg:py-12">
-                <!-- Left Column -->
-                <div class="bg-[#fef0c5] p-6 md:p-8 lg:p-10 rounded-2xl">
-                    <p class="text-[#12538a] text-xl md:text-2xl font-bold text-center lg:whitespace-nowrap py-3 md:py-4 lg:py-5">{{ $t('venues.cwc.massage') }}</p>
-                    <img src="/images/CWC Assets/5.png" alt="massage" class="w-full h-auto object-contain mx-auto" loading="lazy" />
+            <!-- ========================================== -->
+            <!-- SWIMMING POOL SECTION -->
+            <!-- ========================================== -->
+            <div class="container max-w-9xl mx-auto px-4 py-6 md:py-8 lg:py-12">
 
-                    <div class="grid grid-cols-2 gap-3 md:gap-4 mt-4 md:mt-5">
-                        <div>
-                            <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">{{ $t('venues.cwc.lakeside') }}</p>
-                            <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 250.<sup class="text-xs text-[#213142]">00</sup></p>
-                        </div>
-                        <div>
-                            <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">{{ $t('venues.cwc.roomService') }}</p>
-                            <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap mt-1">₱ 550.<sup class="text-xs text-[#213142]">00</sup></p>
-                        </div>
+                <div class="bg-[#fef0c5] rounded-2xl p-6 md:p-8 lg:p-10">
+
+                    <!-- Section Heading -->
+                    <div class="text-center mb-6 md:mb-8">
+                        <p class="text-[#12538a] text-xl md:text-2xl lg:text-3xl font-bold uppercase">
+                            {{ $t('venues.cwc.swimmingPool') }}
+                        </p>
+
+                        <p class="text-[#213142] text-base md:text-lg lg:text-xl font-normal mt-1">
+                            {{ $t('venues.cwc.dayRate') }}
+                        </p>
                     </div>
-                </div>
-                <!-- Right Column -->
-                <div class="bg-[#fef0c5] pt-6 md:pt-8 lg:pt-9 px-6 md:px-8 lg:px-10 pb-6 md:pb-8 lg:pb-10 rounded-2xl">
-                    <div class="flex flex-col items-center justify-center mb-4">
-                        <p class="text-[#12538a] text-xl md:text-2xl font-bold text-center lg:whitespace-nowrap uppercase">{{ $t('venues.cwc.swimmingPool') }}</p>
-                        <p class="text-[#213142] text-base md:text-lg lg:text-xl font-normal text-center lg:whitespace-nowrap">{{ $t('venues.cwc.dayRate') }}</p>
-                    </div>
-                    <img src="/images/CWC Assets/6.png" alt="massage" class="w-full h-auto object-contain mx-auto" loading="lazy" />
-                    <div class="grid grid-cols-2 gap-3 md:gap-4 mt-4 md:mt-5">
-                        <div>
-                            <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">{{ $t('venues.cwc.adult') }}</p>
-                            <p class="text-[#213142] text-sm md:text-base lg:text-lg font-normal text-center py-1">{{ $t('venues.cwc.adultAge') }}</p>
-                            <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 150.<sup class="text-xs text-[#213142]">00</sup></p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
+
+                        <!-- Swimming Pool Image -->
+                        <div class="flex items-center justify-center">
+                            <img
+                                src="/images/CWC Assets/6.png"
+                                alt="CWC Swimming Pool"
+                                class="w-full max-w-lg h-auto object-contain"
+                                loading="lazy"
+                            />
                         </div>
-                        <div>
-                            <p class="text-slate-100 text-base md:text-lg lg:text-xl font-semibold text-center p-1.5 md:p-2 rounded-full uppercase" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);">{{ $t('venues.cwc.children') }}</p>
-                            <p class="text-[#213142] text-sm md:text-base lg:text-lg font-normal text-center py-1">{{ $t('venues.cwc.childAge') }}</p>
-                            <p class="text-[#213142] text-lg md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">₱ 130.<sup class="text-xs text-[#213142]">00</sup></p>
+
+                        <!-- Swimming Pool Rates -->
+                        <div class="grid grid-cols-2 gap-3 md:gap-5">
+
+                            <!-- Adult -->
+                            <div class="text-center">
+                                <p
+                                    class="text-slate-100 text-sm md:text-lg lg:text-xl font-semibold text-center p-2 md:p-3 rounded-full uppercase"
+                                    style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"
+                                >
+                                    {{ $t('venues.cwc.adult') }}
+                                </p>
+
+                                <p class="text-[#213142] text-xs md:text-base lg:text-lg font-normal text-center py-3">
+                                    {{ $t('venues.cwc.adultAge') }}
+                                </p>
+
+                                <p class="text-[#213142] text-xl md:text-2xl lg:text-3xl font-bold text-center">
+                                    ₱ 150.<sup class="text-xs text-[#213142]">00</sup>
+                                </p>
+                            </div>
+
+                            <!-- Children -->
+                            <div class="text-center">
+                                <p
+                                    class="text-slate-100 text-sm md:text-lg lg:text-xl font-semibold text-center p-2 md:p-3 rounded-full uppercase"
+                                    style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"
+                                >
+                                    {{ $t('venues.cwc.children') }}
+                                </p>
+
+                                <p class="text-[#213142] text-xs md:text-base lg:text-lg font-normal text-center py-3">
+                                    {{ $t('venues.cwc.childAge') }}
+                                </p>
+
+                                <p class="text-[#213142] text-xl md:text-2xl lg:text-3xl font-bold text-center">
+                                    ₱ 130.<sup class="text-xs text-[#213142]">00</sup>
+                                </p>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </div>
+
+
+            <!-- ========================================== -->
+            <!-- LAKESIDE MASSAGE SECTION -->
+            <!-- ========================================== -->
+
+            <!-- LAKESIDE MASSAGE SECTION -->
+            <div class="container max-w-9xl mx-auto px-4 py-6 md:py-8 lg:py-12">
+
+                <div class="bg-[#fef0c5] rounded-2xl p-6 md:p-8 lg:p-10">
+
+                    <!-- Section Heading -->
+                    <div class="text-center mb-8">
+                        <p class="text-[#12538a] text-xl md:text-2xl lg:text-3xl font-bold uppercase">
+                            Lakeside Massage
+                        </p>
+                        <p class="text-[#213142] text-sm md:text-base lg:text-lg mt-2">
+                            Relax, unwind, and rejuvenate at CamSur Watersports Complex.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+
+                        <!-- LEFT: Image & Information -->
+                        <div class="flex flex-col justify-between">
+
+                            <div class="flex-1 flex items-center justify-center">
+                                <img
+                                    src="/images/CWC Assets/5.png"
+                                    alt="CWC Lakeside Massage"
+                                    class="w-full max-w-xl h-auto max-h-[450px] object-contain"
+                                    loading="lazy"
+                                />
+                            </div>
+
+                            <!-- Opening Hours & Reservations -->
+                            <div class="border-t border-[#12538a]/20 pt-6 mt-6">
+
+                                <div class="mb-5">
+                                    <p class="text-[#12538a] text-sm md:text-base font-bold uppercase mb-1">
+                                        Operating Hours
+                                    </p>
+                                    <p class="text-[#213142] text-base md:text-lg font-semibold">
+                                        9:30 AM – 10:00 PM
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p class="text-[#12538a] text-sm md:text-base font-bold uppercase mb-2">
+                                        For Reservations
+                                    </p>
+
+                                    <div class="flex flex-wrap gap-x-5 gap-y-2">
+                                        <a
+                                            href="tel:09998893697"
+                                            class="text-[#213142] text-base md:text-lg font-semibold hover:text-[#12538a] transition-colors"
+                                        >
+                                            0999 889 3697
+                                        </a>
+
+                                        <a
+                                            href="tel:09178954156"
+                                            class="text-[#213142] text-base md:text-lg font-semibold hover:text-[#12538a] transition-colors"
+                                        >
+                                            0917 895 4156
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Massage Menu -->
+                        <div>
+
+                            <!-- Massage Treatments -->
+                            <div class="mb-6">
+                                <h3 class="text-[#12538a] text-base md:text-lg font-bold uppercase border-b-2 border-[#12538a]/30 pb-2 mb-2">
+                                    Massage Treatments
+                                </h3>
+
+                                <!-- Full Body Massage -->
+                                <div class="py-3 border-b border-[#213142]/15">
+                                    <div class="flex justify-between items-start gap-4">
+                                        <div>
+                                            <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                                Full Body Massage
+                                            </p>
+                                            <p class="text-[#213142]/70 text-xs md:text-sm mt-1">
+                                                1 Hour
+                                            </p>
+                                            <p class="text-[#213142]/70 text-xs md:text-sm mt-1">
+                                                Swedish · Shiatsu · Combination · Aromatherapy
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-x-6 gap-y-2 mt-3">
+                                        <p class="text-[#213142] text-sm md:text-base">
+                                            Lakeside
+                                            <span class="font-bold ml-1">₱450</span>
+                                        </p>
+
+                                        <p class="text-[#213142] text-sm md:text-base">
+                                            Room Service
+                                            <span class="font-bold ml-1">₱550</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Express Back Massage -->
+                                <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Express Back Massage
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            20 Minutes · Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱275
+                                    </p>
+                                </div>
+
+                                <!-- Foot Reflexology -->
+                                <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Foot Reflexology
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            20 Minutes · Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱300
+                                    </p>
+                                </div>
+
+                                <!-- Thai Massage -->
+                                <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Thai Massage
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            1 Hour 30 Minutes · Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱1,200
+                                    </p>
+                                </div>
+
+                                <!-- CamSur Signature -->
+                                <div class="flex justify-between items-center gap-4 py-3">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            CamSur Signature Massage
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            1 Hour · Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱900
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Body Care & Beauty -->
+                            <div class="mb-6">
+                                <h3 class="text-[#12538a] text-base md:text-lg font-bold uppercase border-b-2 border-[#12538a]/30 pb-2 mb-2">
+                                    Body Care & Beauty
+                                </h3>
+
+                                <!-- Coffee Scrub -->
+                                <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Coffee Energizing Scrub
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱600
+                                    </p>
+                                </div>
+
+                                <!-- Foot Scrub -->
+                                <div class="py-3 border-b border-[#213142]/15">
+                                    <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                        Foot Scrub
+                                    </p>
+
+                                    <div class="flex flex-wrap gap-x-6 gap-y-2 mt-2">
+                                        <p class="text-[#213142] text-sm md:text-base">
+                                            Lakeside
+                                            <span class="font-bold ml-1">₱300</span>
+                                        </p>
+                                        <p class="text-[#213142] text-sm md:text-base">
+                                            Room Service
+                                            <span class="font-bold ml-1">₱400</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Manicure -->
+                                <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Manicure
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱150
+                                    </p>
+                                </div>
+
+                                <!-- Pedicure -->
+                                <div class="flex justify-between items-center gap-4 py-3">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Pedicure
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱150
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Add-On Services -->
+                            <div>
+                                <h3 class="text-[#12538a] text-base md:text-lg font-bold uppercase border-b-2 border-[#12538a]/30 pb-2 mb-2">
+                                    Add-On Services
+                                </h3>
+
+                                <div class="flex justify-between items-center gap-4 py-3">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Ventosa
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱250
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <section class="bg-[#0a5693] relative z-30" style="background: linear-gradient(to right, #0a5693 0%, #1a6ba3 30%, #2a7eb3 50%, #1a6ba3 70%, #0a5693 100%);">
@@ -321,7 +617,7 @@ const zeachBarImages = [
                             <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 130.<sup class="text-xs text-[#213142]">00</sup></p>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
@@ -333,7 +629,7 @@ const zeachBarImages = [
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 450.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
@@ -360,29 +656,30 @@ const zeachBarImages = [
                             <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 699.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
-                            <div class="flex flex-col">
+                            <!-- <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 199.<sup class="text-xs text-[#213142]">00</sup></p>
-                            </div>
+                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">Not Allowed<sup class="text-xs text-[#213142]"></sup></p>
+                            </div> -->
                         </div>
 
                         <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 900.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 350.<sup class="text-xs text-[#213142]">00</sup></p>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 700.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- <div class="flex flex-col xl:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
+                <div class="flex flex-col xl:flex-row items-center justify-evenly gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">{{ $t('venues.cwc.enduroTrail') }}</span></p>
                         <img src="/images/CWC Assets/12.png" alt="enduro-trail" class="w-auto h-auto object-cover" loading="lazy" />
@@ -397,17 +694,17 @@ const zeachBarImages = [
                     <div class="flex flex-col gap-2 md:gap-6">
                         <div class="flex flex-row items-center justify-center gap-3 md:gap-10 border-b-2 border-[#eee2d6] md:pb-4">
                             <img src="/images/CWC Assets/9.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
-                            <div class="flex flex-col">
+                            <div class="flex flex-col"> 
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 399.<sup class="text-xs text-[#213142]">00</sup></p>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 1,199.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
-                            <div class="flex flex-col">
+                            <!-- <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
-                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 199.<sup class="text-xs text-[#213142]">00</sup></p>
-                            </div>
+                                <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">Not Allowed<sup class="text-xs text-[#213142]"></sup></p>
+                            </div> -->
                         </div>
 
-                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
+                        <!-- <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
@@ -417,9 +714,9 @@ const zeachBarImages = [
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 350.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
-                </div> -->
+                </div>
             </div>
         </section>
 

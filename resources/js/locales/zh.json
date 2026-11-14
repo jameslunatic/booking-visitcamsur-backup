@@ -519,7 +519,14 @@
         "search": "搜索目的地、活动或套餐...",
         "browse": "按主题浏览",
         "viewAll": "查看全部常见问题",
-        "empty": "没有匹配的问题。"
+        "empty": "没有匹配的问题。",
+        "loadingPackages": "正在加载套餐…",
+        "priceOnRequest": "价格请询",
+        "winterPackage": "冬季套餐",
+        "gotaRates": "Gota Village Resort 每晚价格：",
+        "flexibleStay": "住宿：灵活",
+        "duration": "{days} 天 · {nights} 晚",
+        "packageFallback": "套餐"
     },
     "booking": {
         "booking": "预订",
@@ -1102,7 +1109,7 @@
             "visitorInfo": "游客信息",
             "officialSite": "Visit CamSur 官方网站",
             "bookings": "预订",
-            "concept": "© 2026 VisitCamSur. 保留所有权利。",
+            "concept": "南甘马粦旅游概念网站。",
             "responsible": "负责任地旅行 · 尊重当地社区与自然。"
         },
         "packages": {

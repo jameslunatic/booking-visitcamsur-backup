@@ -247,52 +247,85 @@
             <CategoryIcons />
         </section>
 
-        <!-- Banner Admin -->
-        <section v-if="banners.length > 0" class="mx-auto w-full max-w-full bg-[#d3dce4] px-4">
-            <div class="mb-10 md:m-10">
+        
+        
+        <!-- Banner Admin - Premium Editorial Showcase -->
+        <section
+            v-if="banners.length > 0"
+            class="relative w-full overflow-hidden bg-[#EAF1EE]"
+        >
+            <!-- Subtle Background Treatment -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-[#EAF1EE] via-white to-[#E4EEEA]"
+            ></div>
+
+            <!-- Banner Content -->
+            <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16">
+
+                <!-- Section Heading -->
+                <div class="mb-8 text-center md:mb-10">
+                    <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-teal-700 uppercase md:text-sm">
+                        {{ $t('home.discoverCamSurEyebrow') }}
+                    </p>
+
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-800 md:text-4xl">
+                        Discover Our Latest Promotions
+                    </h2>
+
+                    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 md:text-base">
+                        Explore exciting promotions, special offers, and experiences across Camarines Sur.
+                    </p>
+                </div>
+
+                <!-- Banner Carousel -->
                 <Swiper
                     :modules="[Autoplay, Navigation, Pagination]"
                     :slides-per-view="1"
-                    :space-between="16"
+                    :space-between="0"
                     :loop="banners.length > 1"
-                    :autoplay="{
-                        delay: 5000,
-                        disableOnInteraction: false,
-                    }"
-                    :pagination="{ clickable: true }"
+                    :autoplay="
+                        banners.length > 1
+                            ? {
+                                delay: 6000,
+                                disableOnInteraction: false,
+                            }
+                            : false
+                    "
+                    :pagination="banners.length > 1 ? { clickable: true } : false"
                     :navigation="banners.length > 1"
-                    :breakpoints="{
-                        768: {
-                            slidesPerView: 2,
-                            spaceBetween: 20,
-                        },
-                    }"
-                    class="w-full"
+                    class="banner-showcase-swiper w-full"
                 >
-                    <SwiperSlide v-for="(banner, index) in banners" :key="banner.id || `banner-${index}`">
-                        <div class="relative w-full overflow-hidden rounded-xl">
+                    <SwiperSlide
+                        v-for="(banner, index) in banners"
+                        :key="banner.id || `banner-${index}`"
+                    >
+                        <div class="overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-black/5 md:rounded-2xl">
+
+                            <!-- Original Banner Artwork -->
                             <img
                                 :src="banner.image_url"
-                                :alt="banner.name || banner.title || 'Visit CamSur'"
-                                class="h-full min-h-[300px] w-full object-cover transition-transform duration-[4500ms] ease-in-out"
-                                :class="isZoomed ? 'scale-105' : 'scale-100'"
+                                :alt="banner.name || banner.title || 'Visit CamSur Promotional Banner'"
+                                class="block h-auto w-full object-contain"
                                 loading="lazy"
                                 decoding="async"
                                 @error="(event) => (event.target.src = '/images/logo_blue.png')"
                             />
 
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-                            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-white md:p-6">
-                                <h3 class="text-xl font-bold md:text-2xl">
-                                    <!-- {{ banner.name || banner.title }} -->
-                                </h3>
-                            </div>
                         </div>
                     </SwiperSlide>
                 </Swiper>
+
+                <!-- Carousel Footer -->
+                <div
+                    v-if="banners.length > 1"
+                    class="mt-5 flex items-center justify-center gap-2 text-xs font-medium tracking-wider text-gray-500"
+                >
+                    <span>EXPLORE MORE PROMOTIONS</span>
+                </div>
             </div>
         </section>
+
+
 
         <!-- Upcoming Events -->
         <section v-if="upcomingWithCart && upcomingWithCart.length > 0" class="relative mx-auto w-full max-w-full overflow-hidden px-4">
@@ -1241,7 +1274,7 @@
                     <article v-for="item in homeFaqs" :key="item.id" class="overflow-hidden rounded-2xl bg-white">
                         <button
                             type="button"
-                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                            class="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                             :aria-expanded="openHomeFaq === item.id"
                             @click="toggleHomeFaq(item.id)"
                         >
@@ -1251,7 +1284,7 @@
                                     <template v-else>{{ part.text }}</template>
                                 </template>
                             </span>
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
+                            <span class="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f3fb] text-[#035095]" aria-hidden="true">
                                 <svg
                                     class="h-6 w-6 transition-transform duration-200"
                                     :class="openHomeFaq === item.id ? 'rotate-180' : ''"
@@ -1934,7 +1967,7 @@ import CategoryIcons from '@/components/CategoryIcons.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { locale, t } from '@/utils/i18n';
 import FaqAnswer from '@/components/FaqAnswer.vue';
-import { emphasizeFaqText, faqAnswerText, homeFaqs } from '@/data/faqs';
+import { emphasizeFaqText, faqAnswerText, homeFaqsForLocale } from '@/data/faqs';
 import SeoHead from '@/components/SeoHead.vue';
 import { absoluteAsset, homeGraph, namedUrl } from '@/utils/seo';
 // import WhatsAppChat from '@/components/WhatsAppChat.vue';
@@ -1955,12 +1988,14 @@ const accomodation = ref<any[]>([]);
 const experiences = ref<any[]>([]);
 const loadingExperiences = ref(true);
 const experiencesError = ref('');
-const openHomeFaq = ref(homeFaqs[0]?.id ?? '');
+const page = usePage();
+const homeFaqs = computed(() => homeFaqsForLocale(locale.value));
+const openHomeFaq = ref(homeFaqs.value[0]?.id ?? '');
 
 const homeJsonLd = computed(() =>
     homeGraph(
         namedUrl('home'),
-        homeFaqs.map((item) => ({
+        homeFaqs.value.map((item) => ({
             question: item.question,
             answer: faqAnswerText(item.answer),
         })),
@@ -1996,7 +2031,6 @@ const searchQuery = ref('');
 const suggestions = ref<{ title: string; id: string }[]>([]);
 const selectedSuggestionIndex = ref(-1);
 const homeButtonIdentifier = ref(false);
-const page = usePage();
 const searchResults = ref([]);
 const searchError = ref(null);
 
