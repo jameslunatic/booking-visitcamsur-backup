@@ -1,6 +1,15 @@
-ddddddd<script setup lang="ts">
+<script setup lang="ts">
 import { t } from '@/utils/i18n';
-import { computed, ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
+// Reviews belong to bookings, so the API filters by the booked item's model class.
+const BOOKABLE_TYPES: Record<string, string> = {
+    tour_package: 'App\\Models\\TourPackage',
+    accommodation_package: 'App\\Models\\AccommodationPackage',
+    destination: 'App\\Models\\Destination',
+};
 
 const reviews = ref<any[]>([]);
 const loadingReviews = ref(true);
@@ -10,10 +19,9 @@ onMounted(() => {
     fetchReviews();
 });
 
-// TODO: receive props for the review component
-defineProps({
-  type: String,
-  id: String
+const props = defineProps({
+  type: { type: String, default: '' },
+  id: { type: [String, Number], default: '' },
 })
 
 
@@ -31,14 +39,21 @@ async function fetchReviews() {
     loadingReviews.value = true;
     reviewsError.value = '';
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/reviews`, {
+        const params = new URLSearchParams();
+        const bookableType = BOOKABLE_TYPES[props.type];
+        if (bookableType && props.id) {
+            params.set('bookable_type', bookableType);
+            params.set('bookable_id', String(props.id));
+        }
+        const query = params.toString();
+        const res = await fetch(`${API_BASE}/reviews${query ? `?${query}` : ''}`, {
             headers: {
                 Accept: 'application/json',
             },
         });
         if (!res.ok) throw new Error('Failed to fetch reviews');
         const data = await res.json();
-        reviews.value = data.data;
+        reviews.value = Array.isArray(data.data) ? data.data : [];
     } catch (e: any) {
         reviewsError.value = t('reviews.loadFailed');
     } finally {
@@ -106,7 +121,7 @@ function onImageError(event: Event) {
     <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">{{ $t('reviews.title') }}</div>
         <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
             <div class="flex items-center gap-2">
-                <span class="text-2xl md:text-3xl font-bold text-yellow-500">{{ (reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length).toFixed(2) }}</span>
+                <span class="text-2xl md:text-3xl font-bold text-yellow-500">{{ reviews.length ? (reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length).toFixed(2) : '0.00' }}</span>
                 <!-- TODO: set star count -->
                 <svg v-for="i in 5" :key="i" class="h-5 w-5 md:h-6 md:w-6" :class="[(reviews.reduce((accumulator, currentValue) => accumulator + currentValue.rating, 0) / reviews.length) >= i ? 'text-yellow-400' : 'text-slate-200']" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z" />
@@ -125,7 +140,7 @@ function onImageError(event: Event) {
                         :style="{
                             width:
                                 (
-                                    (reviews.filter(r => r.rating === 6 - i).length / reviews.length) * 100
+                                    (reviews.filter(r => r.rating === 6 - i).length / (reviews.length || 1)) * 100
                                 ).toFixed(1) + '%'
                         }"
                     ></div>
@@ -155,6 +170,10 @@ function onImageError(event: Event) {
                         </svg>
                     </div>
                     <div class="text-slate-700 text-xs md:text-sm">{{ review.description }}</div>
+                    <div v-if="review.admin_reply" class="mt-2 rounded border-l-4 border-sky-300 bg-sky-50 p-2">
+                        <div class="text-xs font-semibold text-sky-800">{{ $t('reviews.adminReply') }}</div>
+                        <div class="text-xs md:text-sm text-slate-700 whitespace-pre-line">{{ review.admin_reply }}</div>
+                    </div>
                 </div>
             </div>
         </div>

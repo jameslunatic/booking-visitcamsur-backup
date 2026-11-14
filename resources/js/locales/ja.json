@@ -373,7 +373,11 @@
         "loadFailed": "レビューを読み込めませんでした。",
         "pageTitle": "カムスールのレビュー",
         "pageSubtitle": "最高のカムスール冒険のために厳選したレビュー",
-        "imageAlt": "レビュー画像"
+        "imageAlt": "レビュー画像",
+        "adminReply": "Visit CamSurからの返信",
+        "featured": "注目",
+        "previous": "前へ",
+        "next": "次へ"
     },
     "comments": {
         "titleCount": "コメント ({count})",
@@ -747,6 +751,9 @@
         "reviewTitlePlaceholder": "レビューのタイトルを入力",
         "reviewPlaceholder": "レビューを書く...",
         "resetForm": "フォームをリセット",
+        "reviewSubmitted": "ありがとうございます！レビューが投稿されました。",
+        "reviewFailed": "レビューを送信できませんでした。もう一度お試しください。",
+        "reviewIncomplete": "星評価を選び、タイトルを入力してください。",
         "submit": "送信",
         "cancelConfirmTitle": "この予約をキャンセルしますか?",
         "cannotUndo": "この操作は元に戻せません。",

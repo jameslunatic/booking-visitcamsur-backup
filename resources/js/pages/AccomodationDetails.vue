@@ -1342,8 +1342,8 @@ async function fetchComments() {
     }
 }
 
-async function deleteComment() {
-    if (!pkg.value?.id) return;
+async function deleteComment(commentId: number) {
+    if (!pkg.value?.id || !commentId) return;
 
     const token = localStorage.getItem('token');
     if (!token) {
@@ -1356,7 +1356,7 @@ async function deleteComment() {
 
     try {
         await axios.delete(
-            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming deleting the first comment for demo; adjust as needed
+            `${API_BASE}/comments/${commentId}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -1377,7 +1377,7 @@ async function editComment() {
     if (!pkg.value?.id) return;
 
     const comment = commentEditInput.value?.trim();
-    if (!comment) return;
+    if (!comment || !editCommentId.value) return;
 
     const token = localStorage.getItem('token');
     if (!token) {
@@ -1387,7 +1387,7 @@ async function editComment() {
 
     try {
         await axios.put(
-            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming editing the first comment for demo; adjust as needed
+            `${API_BASE}/comments/${editCommentId.value}`,
             {
                 content: comment,
             },
@@ -1402,6 +1402,7 @@ async function editComment() {
         alert(t('comments.edited'));
         commentEditInput.value = '';
         isEditingComment.value = false;
+        editCommentId.value = null;
         await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error editing comment:', error);
@@ -1413,13 +1414,12 @@ function commentActions(value: commentValue, commentId: number) {
     if (!pkg.value?.id) return;
 
     if (value === 'edit') {
-        editComment();
         isEditingComment.value = true;
         editCommentId.value = commentId;
         const target = comments.value.find((c) => c.id === commentId);
         commentEditInput.value = target?.content || '';
     } else if (value === 'delete') {
-        deleteComment();
+        deleteComment(commentId);
     }
     openCommentId.value = null;
     isCommentOpen.value = false;

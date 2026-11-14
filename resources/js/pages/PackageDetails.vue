@@ -1006,8 +1006,9 @@ async function fetchUserLikedPackages() {
 
 async function fetchComments() {
     try {
-        const res = await axios.get(`${API_BASE}/tour-packages/${props.id}/comments`, {
-            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        const token = localStorage.getItem('token');
+        const res = await axios.get(`${API_BASE}/comments/tour_package/${props.id}`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
         });
         comments.value = res.data?.data || [];
     } catch (error) {
@@ -1026,8 +1027,8 @@ async function addComment() {
 
     isCommenting.value = true;
     try {
-        const res = await axios.post(`${API_BASE}/tour-packages/${props.id}/comments`,
-            { content: commentInput.value },
+        const res = await axios.post(`${API_BASE}/comments`,
+            { type: 'tour_package', id: props.id, content: commentInput.value },
             { headers: { Authorization: `Bearer ${token}` } }
         );
         comments.value.unshift(res.data?.data);

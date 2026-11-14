@@ -382,7 +382,7 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <div class="flex flex-col xl:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
+                <!-- <div class="flex flex-col xl:flex-row items-center justify-center gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">{{ $t('venues.cwc.enduroTrail') }}</span></p>
                         <img src="/images/CWC Assets/12.png" alt="enduro-trail" class="w-auto h-auto object-cover" loading="lazy" />
@@ -419,7 +419,7 @@ const zeachBarImages = [
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </section>
 

@@ -373,7 +373,11 @@
         "loadFailed": "Could not load reviews.",
         "pageTitle": "CamSur Reviews",
         "pageSubtitle": "Curated reviews for the perfect CamSur adventure",
-        "imageAlt": "Review image"
+        "imageAlt": "Review image",
+        "adminReply": "Response from Visit CamSur",
+        "featured": "Featured",
+        "previous": "Previous",
+        "next": "Next"
     },
     "comments": {
         "titleCount": "Comments ({count})",
@@ -747,6 +751,9 @@
         "reviewTitlePlaceholder": "Enter review title",
         "reviewPlaceholder": "Write your review...",
         "resetForm": "Reset Form",
+        "reviewSubmitted": "Thank you! Your review has been posted.",
+        "reviewFailed": "Could not submit your review. Please try again.",
+        "reviewIncomplete": "Please choose a star rating and enter a title.",
         "submit": "Submit",
         "cancelConfirmTitle": "Cancel this booking?",
         "cannotUndo": "This action cannot be undone.",
