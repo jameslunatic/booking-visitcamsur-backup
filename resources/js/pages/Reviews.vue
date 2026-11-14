@@ -1,5 +1,12 @@
 <!-- This page displays all the public reviews on the site -->
 <template>
+    <SeoHead
+        :title="$t('meta.reviews.title')"
+        :description="$t('meta.reviews.description')"
+        :canonical="namedUrl('reviews')"
+        :image="absoluteAsset('/images/logo_blue.png')"
+        :json-ld="webPage($t('meta.reviews.title'), $t('meta.reviews.description'), namedUrl('reviews'))"
+    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -10,20 +17,6 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <Head>
-                <title>{{ $t('meta.reviews.title') }}</title>
-                <meta name="description" :content="$t('meta.reviews.description')" />
-                <link rel="canonical" href="https://qa.book.visitcamsur.com/reviews" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://qa.book.visitcamsur.com/reviews" />
-                <meta property="og:title" :content="$t('meta.reviews.title')" />
-                <meta property="og:description" :content="$t('meta.reviews.description')" />
-                <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg4.jpg" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" :content="$t('meta.reviews.title')" />
-                <meta name="twitter:description" :content="$t('meta.reviews.description')" />
-                <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg4.jpg" />
-            </Head>
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
@@ -40,6 +33,8 @@
                     </div>
                 </template>
                 <template v-else>
+                    <p v-if="reviewsError" class="py-6 text-sm text-red-600">{{ reviewsError }}</p>
+                    <p v-else-if="!filteredReviews.length" class="py-6 text-sm text-slate-500">{{ $t('reviews.empty') }}</p>
                     <div
                         v-for="pkg in filteredReviews"
                         :key="pkg.id"
@@ -54,15 +49,15 @@
                                 >
                                     <!-- No avatar for current user, fallback to initials -->
                                     <!-- TODO: add yourself -->
-                                    <span>{{ getInitials(pkg.user.first_name + ' ' + pkg.user.last_name) }}</span>
+                                    <span>{{ getInitials(reviewerName(pkg)) }}</span>
                                 </div>
                                 <div class="flex-1">
                                     <div class="text-sm font-semibold text-gray-900">
-                                        {{ pkg.user.first_name + ' ' + pkg.user.last_name || $t('comments.anonymous') }}
+                                        {{ reviewerName(pkg) }}
                                     </div>
                                     <div class="flex gap-2 text-xs text-gray-500">
                                         <span>{{ formatDate(pkg.created_at) }}</span>
-                                        <span v-if="pkg.booking.bookable_snapshot.title">| {{ pkg.booking.bookable_snapshot.title }}</span>
+                                        <span v-if="pkg.booking?.bookable_snapshot?.title">| {{ pkg.booking.bookable_snapshot.title }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -81,8 +76,12 @@
                                     />
                                 </svg>
                                 <span class="ml-2 text-xs text-gray-500">{{ pkg.rating }}/5</span>
+                                <span v-if="pkg.is_featured" class="ml-3 rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-semibold text-yellow-800">
+                                    {{ $t('reviews.featured') }}
+                                </span>
                             </div>
                             <!-- Review Content -->
+                            <div v-if="pkg.title" class="text-base font-semibold text-gray-900">{{ pkg.title }}</div>
                             <div class="mb-2 text-base text-gray-800">
                                 {{ pkg.description }}
                             </div>
@@ -100,7 +99,34 @@
                                     class="h-20 w-20 rounded-lg border object-cover"
                                 />
                             </div>
+                            <!-- Admin reply -->
+                            <div v-if="pkg.admin_reply" class="mt-3 rounded-lg border-l-4 border-sky-300 bg-sky-50 p-3">
+                                <div class="text-xs font-semibold text-sky-800">
+                                    {{ $t('reviews.adminReply') }}
+                                    <span v-if="pkg.admin_replied_at" class="font-normal text-sky-600">· {{ formatDate(pkg.admin_replied_at) }}</span>
+                                </div>
+                                <div class="mt-1 text-sm whitespace-pre-line text-gray-800">{{ pkg.admin_reply }}</div>
+                            </div>
                         </div>
+                    </div>
+                    <div v-if="lastPage > 1" class="my-6 flex items-center justify-center gap-4 text-sm">
+                        <button
+                            type="button"
+                            class="rounded-md border bg-white px-4 py-2 font-semibold disabled:opacity-40"
+                            :disabled="currentPage <= 1"
+                            @click="goToPage(currentPage - 1)"
+                        >
+                            {{ $t('reviews.previous') }}
+                        </button>
+                        <span class="text-slate-600">{{ currentPage }} / {{ lastPage }}</span>
+                        <button
+                            type="button"
+                            class="rounded-md border bg-white px-4 py-2 font-semibold disabled:opacity-40"
+                            :disabled="currentPage >= lastPage"
+                            @click="goToPage(currentPage + 1)"
+                        >
+                            {{ $t('reviews.next') }}
+                        </button>
                     </div>
                 </template>
             </section>
@@ -110,12 +136,15 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/utils/i18n';
+import SeoHead from '@/components/SeoHead.vue';
+import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import { t } from '@/utils/i18n';
-import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const reviews = ref<any[]>([]);
 const loadingReviews = ref(true);
@@ -163,62 +192,40 @@ function getInitials(name: string) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function getBookingImage(url: string) {}
+function reviewerName(review: any): string {
+    const name = [review.user?.first_name, review.user?.last_name].filter(Boolean).join(' ');
+    return name || t('comments.anonymous');
+}
 
-async function fetchReviews(page = 1, useCache = true) {
+// No local cache: a review hidden by an admin must disappear on the next load.
+async function fetchReviews(page = 1) {
     loadingReviews.value = true;
     reviewsError.value = '';
-    // Try cache first
-    if (useCache) {
-        const cache = localStorage.getItem('reviewList');
-        if (cache) {
-            const parsed = JSON.parse(cache);
-            if (parsed.timestamp && Date.now() - parsed.timestamp < 10 * 60 * 1000) {
-                // 10 min
-                reviews.value = parsed.data;
-                currentPage.value = parsed.currentPage;
-                lastPage.value = parsed.lastPage;
-                loadingReviews.value = false;
-                // Fetch fresh in background
-                fetchReviews(page, false);
-                return;
-            }
-        }
-    }
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/reviews`, {
+        localStorage.removeItem('reviewList'); // drop the cache older builds wrote
+    } catch {}
+    try {
+        const res = await fetch(`${API_BASE}/reviews?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },
         });
         if (!res.ok) throw new Error('Failed to fetch reviews');
         const data = await res.json();
-        reviews.value = Array.isArray(data.data) ? data.data : data;
+        reviews.value = Array.isArray(data.data) ? data.data : [];
         currentPage.value = data.current_page || 1;
         lastPage.value = data.last_page || 1;
-        // Save to cache
-        localStorage.setItem(
-            'reviewList',
-            JSON.stringify({
-                data: reviews.value,
-                currentPage: currentPage.value,
-                lastPage: lastPage.value,
-                timestamp: Date.now(),
-            }),
-        );
     } catch (e: any) {
         reviewsError.value = t('reviews.loadFailed');
-        // Try cache as fallback
-        const cache = localStorage.getItem('reviewList');
-        if (cache) {
-            const parsed = JSON.parse(cache);
-            reviews.value = parsed.data;
-            currentPage.value = parsed.currentPage;
-            lastPage.value = parsed.lastPage;
-        }
     } finally {
         loadingReviews.value = false;
     }
+}
+
+function goToPage(page: number) {
+    if (page < 1 || page > lastPage.value || page === currentPage.value) return;
+    fetchReviews(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 onMounted(() => {

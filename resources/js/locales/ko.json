@@ -373,7 +373,11 @@
         "loadFailed": "리뷰를 불러올 수 없습니다.",
         "pageTitle": "캠수르 리뷰",
         "pageSubtitle": "완벽한 캠수르 모험을 위한 엄선된 리뷰",
-        "imageAlt": "리뷰 이미지"
+        "imageAlt": "리뷰 이미지",
+        "adminReply": "Visit CamSur의 답변",
+        "featured": "추천",
+        "previous": "이전",
+        "next": "다음"
     },
     "comments": {
         "titleCount": "댓글 ({count})",
@@ -754,6 +758,9 @@
         "reviewTitlePlaceholder": "리뷰 제목을 입력하세요",
         "reviewPlaceholder": "리뷰를 작성하세요...",
         "resetForm": "양식 초기화",
+        "reviewSubmitted": "감사합니다! 리뷰가 등록되었습니다.",
+        "reviewFailed": "리뷰를 등록하지 못했습니다. 다시 시도해 주세요.",
+        "reviewIncomplete": "별점을 선택하고 제목을 입력해 주세요.",
         "submit": "제출",
         "cancelConfirmTitle": "이 예약을 취소하시겠습니까?",
         "cannotUndo": "이 작업은 되돌릴 수 없습니다.",

@@ -373,7 +373,11 @@
         "loadFailed": "无法加载评价。",
         "pageTitle": "南甘马粦评价",
         "pageSubtitle": "为完美的南甘马粦之旅精选的评价",
-        "imageAlt": "评价图片"
+        "imageAlt": "评价图片",
+        "adminReply": "Visit CamSur 的回复",
+        "featured": "精选",
+        "previous": "上一页",
+        "next": "下一页"
     },
     "comments": {
         "titleCount": "评论（{count}）",
@@ -754,6 +758,9 @@
         "reviewTitlePlaceholder": "输入评价标题",
         "reviewPlaceholder": "写下您的评价...",
         "resetForm": "重置表单",
+        "reviewSubmitted": "谢谢！您的评价已发布。",
+        "reviewFailed": "无法提交您的评价，请重试。",
+        "reviewIncomplete": "请选择星级并输入标题。",
         "submit": "提交",
         "cancelConfirmTitle": "取消此预订？",
         "cannotUndo": "此操作无法撤销。",

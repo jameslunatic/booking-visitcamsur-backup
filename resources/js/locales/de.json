@@ -373,7 +373,11 @@
         "loadFailed": "Bewertungen konnten nicht geladen werden.",
         "pageTitle": "CamSur-Bewertungen",
         "pageSubtitle": "Ausgewählte Bewertungen für das perfekte CamSur-Abenteuer",
-        "imageAlt": "Bewertungsbild"
+        "imageAlt": "Bewertungsbild",
+        "adminReply": "Antwort von Visit CamSur",
+        "featured": "Empfohlen",
+        "previous": "Zurück",
+        "next": "Weiter"
     },
     "comments": {
         "titleCount": "Kommentare ({count})",
@@ -754,6 +758,9 @@
         "reviewTitlePlaceholder": "Titel der Bewertung eingeben",
         "reviewPlaceholder": "Ihre Bewertung schreiben...",
         "resetForm": "Formular zurücksetzen",
+        "reviewSubmitted": "Vielen Dank! Ihre Bewertung wurde veröffentlicht.",
+        "reviewFailed": "Ihre Bewertung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+        "reviewIncomplete": "Bitte wählen Sie eine Sternebewertung und geben Sie einen Titel ein.",
         "submit": "Absenden",
         "cancelConfirmTitle": "Diese Buchung stornieren?",
         "cannotUndo": "Dieser Vorgang kann nicht rückgängig gemacht werden.",

@@ -373,7 +373,11 @@
         "loadFailed": "Impossible de charger les avis.",
         "pageTitle": "Avis sur CamSur",
         "pageSubtitle": "Des avis sélectionnés pour une aventure parfaite à CamSur",
-        "imageAlt": "Image de l'avis"
+        "imageAlt": "Image de l'avis",
+        "adminReply": "Réponse de Visit CamSur",
+        "featured": "À la une",
+        "previous": "Précédent",
+        "next": "Suivant"
     },
     "comments": {
         "titleCount": "Commentaires ({count})",
@@ -754,6 +758,9 @@
         "reviewTitlePlaceholder": "Titre de votre avis",
         "reviewPlaceholder": "Rédigez votre avis...",
         "resetForm": "Réinitialiser le formulaire",
+        "reviewSubmitted": "Merci ! Votre avis a été publié.",
+        "reviewFailed": "Impossible d'envoyer votre avis. Veuillez réessayer.",
+        "reviewIncomplete": "Veuillez choisir une note et saisir un titre.",
         "submit": "Envoyer",
         "cancelConfirmTitle": "Annuler cette réservation ?",
         "cannotUndo": "Cette action est irréversible.",

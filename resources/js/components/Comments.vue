@@ -1,6 +1,17 @@
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
-import { computed, ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
+
+const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+
+// Only send Authorization when logged in (never "Bearer null").
+function apiHeaders(json = false): Record<string, string> {
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (json) headers['Content-Type'] = 'application/json';
+    const token = localStorage.getItem('token');
+    if (token) headers.Authorization = `Bearer ${token}`;
+    return headers;
+}
 
 const comments = ref<any[]>([]);
 const loadingComments = ref(true);
@@ -42,26 +53,22 @@ async function submitComment() {
     submitError.value = '';
 
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/comments`, {
+        const res = await fetch(`${API_BASE}/comments`, {
             body: JSON.stringify({
                 "content": newComment.value,
                 "type": props.type,
                 "id": props.id,
             }),
             method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
+            headers: apiHeaders(true),
         });
         if (!res.ok) throw new Error('Failed post comment');
         const data = await res.json();
-        comments.value.push(data.data);
+        comments.value.unshift(data.data); // list is newest first
+        newComment.value = '';
     } catch (e: any) {
         submitError.value = t('comments.addFailed');
     } finally {
-        newComment.value = '';
         submitting.value = false;
     }
 }
@@ -69,12 +76,9 @@ async function submitComment() {
 async function deleteComment(idx: number, comment: any){
     if (!confirm("Are you sure you want to delete this comment?")) return;
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${comment.id}`, {
+        const res = await fetch(`${API_BASE}/comments/${comment.id}`, {
             method: 'DELETE',
-            headers: {
-                Accept: 'application/json',
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
+            headers: apiHeaders(),
         });
         if (!res.ok) throw new Error('Failed to delete comment');
         comments.value.splice(idx, 1);
@@ -97,11 +101,8 @@ async function fetchComments() {
     loadingComments.value = true;
     commentsError.value = '';
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${props.type}/${props.id}`, {
-            headers: {
-                Accept: 'application/json',
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
+        const res = await fetch(`${API_BASE}/comments/${props.type}/${props.id}`, {
+            headers: apiHeaders(),
         });
         if (!res.ok) throw new Error('Failed to fetch comments');
         const data = await res.json();
@@ -144,13 +145,9 @@ async function updateComment(idx: number, comment: any) {
     updating.value = true;
     editingError.value = '';
     try {
-        const res = await fetch(`https://admin.visitcamsur.com/api/comments/${comment.id}`, {
+        const res = await fetch(`${API_BASE}/comments/${comment.id}`, {
             method: 'PUT',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
+            headers: apiHeaders(true),
             body: JSON.stringify({
                 content: editingContent.value,
             }),
@@ -262,6 +259,16 @@ async function updateComment(idx: number, comment: any) {
                         <div v-if="editingError" class="text-red-500 text-xs mt-1">{{ editingError }}</div>
                     </div>
                         <div v-else class="text-slate-700 text-xs md:text-sm">{{ comment.content }}</div>
+                    <!-- Replies (the API already returns only visible ones) -->
+                    <div v-if="comment.replies && comment.replies.length" class="mt-2 space-y-2 border-l-2 border-gray-200 pl-3">
+                        <div v-for="reply in comment.replies" :key="reply.id">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-slate-900 text-xs md:text-sm">{{ reply.user?.name }}</span>
+                                <span class="text-xs text-slate-400">{{ formatDate(reply.updated_at) }}</span>
+                            </div>
+                            <div class="text-slate-700 text-xs md:text-sm">{{ reply.content }}</div>
+                        </div>
+                    </div>
                 </div>
                 <!-- Delete/Edit buttons if current user is the commenter -->
                 <div v-if="props.user && comment.user && props.user.id === comment.user.id" class="flex flex-col gap-1 items-stretch">

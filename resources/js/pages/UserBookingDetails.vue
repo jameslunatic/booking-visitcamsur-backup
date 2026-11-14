@@ -101,54 +101,64 @@ function formatDate(value?: string) {
 
 const emit = defineEmits(['update:rating'])
 
-const reviewform = ref({
+const reviewForm = ref({
   title: '',
   description: '',
   rating: 0
 })
+const reviewSubmitting = ref(false)
+const reviewError = ref('')
+const reviewSubmitted = ref(false)
 
 const setRating = (rating: any) => {
   // If clicking the same rating, reset to 0
   selectedRating.value = selectedRating.value === rating ? 0 : rating
-  reviewform.value.rating = selectedRating.value
+  reviewForm.value.rating = selectedRating.value
   emit('update:rating', selectedRating.value)
 }
 
-const reviewForm = ref({
-  title: '',
-  description: '',
-  rating: 0,
-  booking_id: null,
-  reviewable_id: null,
-  type: 'tour' // 'tour' or 'accommodation'
-})
+const resetReviewForm = () => {
+  reviewForm.value = { title: '', description: '', rating: 0 }
+  selectedRating.value = 0
+  reviewError.value = ''
+}
 
+// A review belongs to the stay: the API needs booking_id and checks eligibility itself.
 const submitReview = async () => {
   const token = localStorage.getItem('token')
+  if (!token || !booking.value?.id || reviewSubmitting.value) return
 
+  if (!reviewForm.value.rating || !reviewForm.value.title.trim()) {
+    reviewError.value = t('bookingDetails.reviewIncomplete')
+    return
+  }
+
+  reviewSubmitting.value = true
+  reviewError.value = ''
   try {
-    const response = await axios.post(
-      `${API_BASE}/reviews`, // your Laravel route
+    await axios.post(
+      `${API_BASE}/reviews`,
       {
-        title: reviewForm.value.title,
+        booking_id: booking.value.id,
+        title: reviewForm.value.title.trim(),
         description: reviewForm.value.description,
-        rating: reviewForm.value.rating,
-        booking_id: reviewForm.value.booking_id,
-        reviewable_id: reviewForm.value.reviewable_id, // ID of tour/accommodation
-        type: reviewForm.value.type // determines which model to attach to
+        rating: reviewForm.value.rating
       },
       {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
-          Authorization: token ? `Bearer ${token}` : ''
+          Authorization: `Bearer ${token}`
         }
       }
     )
-
-    console.log('✅ Review submitted:', response.data)
-  } catch (error) {
-    console.error('❌ Error submitting review:', error || error)
+    resetReviewForm()
+    reviewSubmitted.value = true
+    booking.value.can_be_reviewed = false
+  } catch {
+    reviewError.value = t('bookingDetails.reviewFailed')
+  } finally {
+    reviewSubmitting.value = false
   }
 }
 
@@ -362,7 +372,10 @@ async function cancelBooking() {
             <button @click="showCancelConfirm = true" class="flex-1 rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">{{ $t('bookingDetails.cancelBooking') }}</button>
           </div>
         </div>
-        <div v-if="booking.status === 'confirmed'" class="rounded-xl border border-sky-200 bg-sky-50 p-4 md:p-5">
+        <div v-if="reviewSubmitted" class="rounded-xl border border-green-200 bg-green-50 p-4 md:p-5 text-sm font-semibold text-green-700">
+          {{ $t('bookingDetails.reviewSubmitted') }}
+        </div>
+        <div v-else-if="user && booking.can_be_reviewed" class="rounded-xl border border-sky-200 bg-sky-50 p-4 md:p-5">
           <div class="text-sm font-semibold text-sky-700 mb-2">{{ $t('bookingDetails.leaveRating') }}</div>
           <p class="text-xs text-sky-700 mb-3">{{ $t('bookingDetails.ratingPrompt') }}</p>
           <div class="flex justify-center items-center mx-auto gap-6">
@@ -421,14 +434,15 @@ async function cancelBooking() {
             :placeholder="$t('bookingDetails.reviewPlaceholder')"
             class="w-full h-44 border rounded-lg mt-3 text-xs p-2 focus:outline-none focus:ring focus:ring-yellow-400 resize-none overflow-y-auto align-top"
           ></textarea>
+          <p v-if="reviewError" class="text-xs text-red-600 mt-2">{{ reviewError }}</p>
           <div class="flex items-center mx-auto w-full mt-3 gap-3">
             <div class="border rounded-xl w-full p-3 border-red-100">
-              <button class="w-full text-sm font-semibold">
+              <button type="button" @click="resetReviewForm" :disabled="reviewSubmitting" class="w-full text-sm font-semibold">
                   {{ $t('bookingDetails.resetForm') }}
               </button>
             </div>
             <div class="border rounded-xl w-full p-3">
-              <button @click="submitReview" class="w-full text-sm font-semibold">
+              <button type="button" @click="submitReview" :disabled="reviewSubmitting" class="w-full text-sm font-semibold disabled:opacity-50">
                   {{ $t('bookingDetails.submit') }}
               </button>
             </div>
