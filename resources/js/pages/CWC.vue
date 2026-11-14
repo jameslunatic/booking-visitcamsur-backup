@@ -430,6 +430,21 @@ const zeachBarImages = [
                                     </div>
                                 </div>
 
+                                <!-- Chair Massage -->
+                                <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
+                                    <div>
+                                        <p class="text-[#213142] text-sm md:text-base font-semibold">
+                                            Chair Massage
+                                        </p>
+                                        <p class="text-[#213142]/70 text-xs md:text-sm">
+                                            15 Minutes · Lakeside
+                                        </p>
+                                    </div>
+                                    <p class="text-[#213142] text-base md:text-lg font-bold whitespace-nowrap">
+                                        ₱130
+                                    </p>
+                                </div>
+
                                 <!-- Express Back Massage -->
                                 <div class="flex justify-between items-center gap-4 py-3 border-b border-[#213142]/15">
                                     <div>
@@ -679,7 +694,8 @@ const zeachBarImages = [
                     </div>
                 </div>
 
-                <div class="flex flex-col xl:flex-row items-center justify-evenly gap-6 md:gap-10 w-full mb-10">
+                <!--ENDURO TRAIL -->
+                <!-- <div class="flex flex-col xl:flex-row items-center justify-evenly gap-6 md:gap-10 w-full mb-10">
                     <div class="flex flex-col">
                         <p class="text-slate-100 text-3xl text-center p-2 rounded-full uppercase italic mb-4" style="background: linear-gradient(to right, #0a407d 0%, #0b508d 30%, #0c609d 50%, #0b508d 70%, #0a407d 100%);"><span class="font-a4speed" style="font-weight: bold;">{{ $t('venues.cwc.enduroTrail') }}</span></p>
                         <img src="/images/CWC Assets/12.png" alt="enduro-trail" class="w-auto h-auto object-cover" loading="lazy" />
@@ -698,13 +714,13 @@ const zeachBarImages = [
                                 <div class="text-white text-xl px-8 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 1,199.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
-                            <!-- <div class="flex flex-col">
+                            <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">Not Allowed<sup class="text-xs text-[#213142]"></sup></p>
-                            </div> -->
+                            </div>
                         </div>
 
-                        <!-- <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
+                        <div class="flex flex-row items-center justify-center gap-3 md:gap-10">
                             <img src="/images/CWC Assets/10.png" alt="atv" class="md:w-24 md:h-24 w-18 h-18 object-contain" loading="lazy" />
                             <div class="flex flex-col">
                                 <div class="text-white text-base md:text-xl px-10 md:px-16 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.atv') }}</div>
@@ -714,9 +730,9 @@ const zeachBarImages = [
                                 <div class="text-white text-base md:text-xl px-5 py-2 font-semibold uppercase rounded-full text-center w-full" style="background: linear-gradient(to right, #c56101 0%, #d57101 30%, #e58111 50%, #d57101 70%, #c56101 100%);">{{ $t('venues.cwc.backride') }}</div>
                                 <p class="text-[#213142] text-2xl font-bold text-center lg:whitespace-nowrap w-full">₱ 350.<sup class="text-xs text-[#213142]">00</sup></p>
                             </div>
-                        </div> -->
+                        </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </section>
 
