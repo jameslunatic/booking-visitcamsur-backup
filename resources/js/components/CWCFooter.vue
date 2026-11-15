@@ -101,8 +101,8 @@ import { Link } from '@inertiajs/vue3';
         <div
             class="mx-auto mt-6 flex max-w-5xl flex-row items-center justify-center gap-24 border-t border-slate-100/20 px-4 py-4 md:mt-8 md:py-6 lg:mt-10"
         >
-            <p class="text-center text-xs text-slate-100 md:text-sm">{{ $t('footer.copyright', { year: 2025 }) }}</p>
-            <p class="text-center text-xs text-slate-100 md:text-sm">{{ $t('footer.copyright', { year: 2025 }) }}</p>
+            <p class="text-center text-xs text-slate-100 md:text-sm">{{ $t('footer.copyright', { year: new Date().getFullYear() }) }}</p>
+            <p class="text-center text-xs text-slate-100 md:text-sm">{{ $t('footer.copyright', { year: new Date().getFullYear() }) }}</p>
         </div>
     </footer>
 </template>

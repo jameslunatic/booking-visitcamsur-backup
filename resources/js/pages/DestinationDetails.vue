@@ -173,14 +173,14 @@
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
                             <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('reviews.title') }}</div>
-                            <div class="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">
+                            <div v-if="pkg.value?.total_reviews > 0" class="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-2xl font-bold text-yellow-500 md:text-3xl">{{ pkg.value?.average_rating || '4.9' }}</span>
+                                    <span class="text-2xl font-bold text-yellow-500 md:text-3xl">{{ pkg.value?.average_rating }}</span>
                                     <svg
                                         v-for="i in 5"
                                         :key="i"
                                         class="h-5 w-5 md:h-6 md:w-6"
-                                        :class="[(pkg.value?.average_rating || 4.9) >= i ? 'text-yellow-400' : 'text-gray-200']"
+                                        :class="[(pkg.value?.average_rating || 0) >= i ? 'text-yellow-400' : 'text-gray-200']"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
                                     >

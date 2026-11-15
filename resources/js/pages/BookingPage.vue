@@ -18,11 +18,13 @@
                 <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
                     <!-- Breadcrumb -->
                     <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" :aria-label="$t('common.breadcrumb')">
-                        <span>{{ $t('nav.tourPackages') }}</span>
+                        <span>{{ isAccommodation ? $t('nav.stayAndPackages') : $t('nav.tourPackages') }}</span>
+                        <template v-if="packageData?.category">
+                            <span class="mx-1">&gt;</span>
+                            <span>{{ packageData.category }}</span>
+                        </template>
                         <span class="mx-1">&gt;</span>
-                        <span>{{ packageData?.category || 'Falls' }}</span>
-                        <span class="mx-1">&gt;</span>
-                        <span>{{ packageData?.title || 'Nalalata Falls Day Tour Package' }}</span>
+                        <span>{{ packageData?.title }}</span>
                     </nav>
 
                     <!-- Page Title -->
@@ -893,7 +895,7 @@
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.bookDate') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ formatDate(bookingForm.bookDate) }}
+                                        {{ formatDate(bookingForm.bookDate) || $t('booking.summary.pendingDate') }}
                                     </span>
                                 </div>
                                 <div v-if="!isAccommodation" class="flex justify-between">
@@ -921,13 +923,13 @@
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.leadGuest') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ contactPersonFullName || 'Surname, First Name' }}
+                                            {{ contactPersonFullName || $t('booking.summary.pendingLeadGuest') }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.email') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ bookingForm.contactPerson.email || 'mail@mail.com' }}
+                                            {{ bookingForm.contactPerson.email || $t('booking.summary.pendingEmail') }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
@@ -1045,7 +1047,7 @@
                                         :referenceNo="bookingReference"
                                         :bookingReference="bookingReference"
                                         :paymentReference="paymentReference"
-                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                        :package-name="packageData?.title || ''"
                                         :package-price="basePrice"
                                         :payment-method="selectedMode"
                                         :payment-type="'full'"
@@ -1146,9 +1148,9 @@
 
                             <div class="mb-4 text-xs text-gray-600 md:mb-6">
                                 {{ $t('booking.agreePrefix') }}
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.termsAndConditions') }}</a>
+                                <Link :href="route('terms')" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.termsAndConditions') }}</Link>
                                 {{ $t('common.and') }}
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.reservationPolicy') }}</a>.
+                                <Link :href="route('terms')" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.reservationPolicy') }}</Link>.
                             </div>
 
                             <div class="group relative">
@@ -1198,7 +1200,7 @@ import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuConte
 import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
 import DropdownMenuTrigger from '@/components/ui/dropdown-menu/DropdownMenuTrigger.vue';
 import interactionTracker from '@/services/interactionTracker';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { t } from '@/utils/i18n';
 import axios from 'axios';
 import * as countryCodes from 'country-codes-list';
@@ -1237,7 +1239,8 @@ onMounted(async () => {
         // bookingForm.value.bookDate = bookingDate.value || packageData.value?.recommended_start_date || '';
 
         if (isWakefestPackage.value) {
-            bookingForm.value.bookDate = bookingDate.value || packageData.value?.recommended_start_date || '';
+            // Pre-fill only from an explicit query param; never from recommended_start_date (can be stale)
+            bookingForm.value.bookDate = bookingDate.value || '';
             guestCounts.value.adult = packageData.value.number_of_pax || 1;
             // console.log('Wakefest package detected, setting adult guest count to 1');
             // console.log(guestCounts.value.adult);
@@ -2103,7 +2106,7 @@ function onImageError(event: Event) {
     if (target) target.src = '/images/logo_blue.png';
 }
 function formatDate(dateString: string) {
-    if (!dateString) return 'Tuesday - 19 Sept 2025';
+    if (!dateString) return '';
     const date = new Date(dateString);
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
