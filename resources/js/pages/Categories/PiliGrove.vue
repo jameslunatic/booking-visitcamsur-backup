@@ -60,8 +60,8 @@ const zeachImages = [
 <template>
     <meta name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <div class="relative flex min-h-screen flex-col overflow-x-hidden" style="overflow:hidden;">
-        <AppHeader :user="user" :isLoading="isLoadingUser" class="sticky" />
+    <div class="relative flex min-h-screen flex-col">
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay />
         <div class="relative max-w-full overflow-hidden h-screen z-10 md:-mt-22 lg:-mt-26">
             <img
                 src="/images/Pili Grove Assets/PILI BG.png"

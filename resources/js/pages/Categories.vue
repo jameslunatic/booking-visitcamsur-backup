@@ -28,6 +28,9 @@ const props = defineProps<{
     label: string;
 }>();
 
+const headerlessSlugs = ['what-to-do', 'hotels', 'foods', 'lake', 'islands', 'waterfalls', 'hotspring'];
+const showSharedHeader = computed(() => headerlessSlugs.includes(props.slug));
+
 const SITE_URL = '';
 
 type SeoEntry = {
@@ -343,7 +346,7 @@ const fetchUser = async () => {
                 : ''
         "
     >
-        <!-- <AppHeader :user="user" :isLoading="isLoadingUser" /> -->
+        <AppHeader v-if="showSharedHeader" :user="user" :isLoading="isLoadingUser" />
 
         <!-- Background Image Overlay for Tour Packages (to show under transparent header) -->
         <div

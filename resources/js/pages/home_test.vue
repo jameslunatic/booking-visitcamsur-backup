@@ -11,16 +11,13 @@
     <div class="vc-home">
         <a class="skip-link" href="#main">{{ $t('homeTest.hero.skip') }}</a>
 
+        <AppHeader :user="user" :is-loading="isLoadingUser" overlay />
+
         <div class="hero" id="top">
             <!-- <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" /> -->
             <video :key="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
                 <source :src="heroVideo" type="video/mp4" />
             </video>
-
-            <!-- Same site header as the home page (links, login/sign-up or account menu, cart, Book Now, mobile menu). -->
-            <div class="site-header">
-                <AppHeader :user="user" :is-loading="isLoadingUser" />
-            </div>
 
             <div class="shell hero-content">
                 <div class="hero-copy">
@@ -1501,6 +1498,7 @@ p {
 /* Hero */
 .hero {
     min-height: 100svh;
+    margin-top: -88px;
     position: relative;
     display: grid;
     overflow: hidden;

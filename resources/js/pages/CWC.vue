@@ -56,14 +56,14 @@ const zeachBarImages = [
 </script>
 <template>
     <div class="relative">
-        <div class="relative min-h-screen">
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay />
+        <div class="relative -mt-[88px] min-h-screen">
             <img
                 src="/images/CWC Assets/bgx.jpg"
                 alt="CWC"
                 class="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
             />
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
             <div class="absolute -bottom-16 md:-bottom-28 lg:-bottom-36 left-0 right-0 flex justify-center z-10">
                 <img
                     src="/images/CWC Assets/CWC copy.png"

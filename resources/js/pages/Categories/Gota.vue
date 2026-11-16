@@ -63,16 +63,14 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 </script>
 
 <template>
-    <section>
-        <AppHeader :user="user" is-static />
-    </section>
     <div class="relative min-h-[10vh] bg-slate-900">
+        <AppHeader :user="user" overlay />
         <div class="fixed inset-0 z-0">
             <img src="/images/Gota Assets/bg-4.jpg" class="h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
             <div class="absolute inset-0 bg-black/40"></div>
         </div>
 
-        <div class="relative z-10">
+        <div class="relative z-10 -mt-[88px]">
             <div class="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
                 <img
                     src="/images/Gota Assets/GOTA-White.png"

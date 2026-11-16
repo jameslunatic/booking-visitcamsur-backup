@@ -101,16 +101,14 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
         :json-ld="webPage($t('venues.villas.title'), $t('venues.villas.description'), namedUrl('villas'))"
     />
 
-    <section>
-        <AppHeader :user="user" is-static />
-    </section>
     <div class="relative min-h-[300vh] bg-slate-900">
+        <AppHeader :user="user" overlay />
         <div class="fixed inset-0 z-0">
             <img src="/images/Villas/Villa BG.png" class="h-full w-full object-cover" />
             <div class="absolute inset-0 bg-black/10"></div>
         </div>
 
-        <div class="relative z-10">
+        <div class="relative z-10 -mt-[88px]">
             <div class="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
                 <img
                     src="/images/Villas/logo.png"
