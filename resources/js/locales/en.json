@@ -214,6 +214,9 @@
         "tourPackages": "Tour Packages",
         "accommodations": "Accommodations",
         "experiences": "Experiences",
+        "stayAndPackages": "Stay & Packages",
+        "toursAndActivities": "Tours & Activities",
+        "discoverCamSur": "Discover CamSur",
         "events": "Events",
         "articles": "Articles",
         "shuttle": "Shuttle",
@@ -627,7 +630,7 @@
             "location": "Location:",
             "bookDate": "Book Date:",
             "time": "Time:",
-            "pax": "Pax:",
+            "pax": "Number of Guests:",
             "adults": "Adults:",
             "children": "Children:",
             "seniors": "Seniors:",
@@ -641,7 +644,10 @@
             "shuttleService": "Shuttle Service:",
             "shuttle": "Shuttle Service ({count} pax):",
             "amount": "Amount:",
-            "totalAmount": "Total Amount:"
+            "totalAmount": "Total Amount:",
+            "pendingDate": "Select a date",
+            "pendingLeadGuest": "Enter lead guest name",
+            "pendingEmail": "Enter email address"
         }
     },
     "cartBooking": {
@@ -1181,7 +1187,7 @@
             "galleryAlt": "Pili Grove Image",
             "executiveGolf": "EXECUTIVE GOLF",
             "hole9": "9 HOLE",
-            "hole18": "18 HOLE",
+            "hole18": "18 holes (two rounds of the 9-hole Pili Grove course)",
             "green": "GREEN",
             "regularRate": "REGULAR RATE",
             "nightRate": "NIGHT RATE",

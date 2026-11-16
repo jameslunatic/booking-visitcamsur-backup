@@ -874,16 +874,6 @@
                             </div>
                             <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
-                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    {{ pkg.rating }}
-                                </span>
-                                <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked }} {{ $t('home.bookedSuffix') }}</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
                                 {{ $t('common.from') }} ₱ {{ pkg.total_amount.toLocaleString() }}
@@ -957,7 +947,7 @@
 
                                 <!-- RIGHT -->
                                 <div class="flex shrink-0 flex-col items-end gap-0">
-                                    <span class="flex items-center gap-0.5 whitespace-nowrap">
+                                    <span v-if="pkg.total_reviews > 0" class="flex items-center gap-0.5 whitespace-nowrap">
                                         <svg class="-mt-0.5 h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
@@ -969,8 +959,8 @@
                                         <span class="text-[10px] text-slate-300"> ({{ pkg.total_reviews ?? 0 }}) </span>
                                     </span>
 
-                                    <span class="text-[9px] text-slate-500">
-                                        {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} {{ $t('home.bookedSuffix') }}
+                                    <span v-if="pkg.booked > 0" class="text-[9px] text-slate-500">
+                                        {{ pkg.booked.toLocaleString() }} {{ $t('home.bookedSuffix') }}
                                     </span>
                                 </div>
                             </div>
