@@ -630,7 +630,7 @@
             "location": "Location:",
             "bookDate": "Book Date:",
             "time": "Time:",
-            "pax": "Pax:",
+            "pax": "Number of Guests:",
             "adults": "Adults:",
             "children": "Children:",
             "seniors": "Seniors:",
