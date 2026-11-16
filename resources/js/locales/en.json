@@ -79,7 +79,7 @@
         "signingIn": "Signing In...",
         "noAccount": "Don't have an account?",
         "createFreeAccount": "Create your free account →",
-        "copyright": "© 2025 Visit CamSur. Discover the beauty of Camarines Sur.",
+        "copyright": "© {year} Visit CamSur. Discover the beauty of Camarines Sur.",
         "invalidCredentials": "Invalid credentials",
         "createAccount": "Create Your Account",
         "registerIntro": "Join the adventure in just a few steps",
@@ -211,16 +211,15 @@
     },
     "nav": {
         "home": "Home",
-        "tourPackages": "Tour Packages",
+        "tourPackages": "Tours & Activities",
         "accommodations": "Accommodations",
-        "experiences": "Experiences",
+        "experiences": "Discover CamSur",
         "stayAndPackages": "Stay & Packages",
         "toursAndActivities": "Tours & Activities",
         "discoverCamSur": "Discover CamSur",
         "events": "Events",
         "articles": "Articles",
         "shuttle": "Shuttle",
-        "discoverCamSur": "Discover CamSur",
         "openMenu": "Open menu",
         "closeMenu": "Close menu"
     },
@@ -431,6 +430,7 @@
         "discoverCamSur": "Discover CamSur",
         "upcomingEventsIntro": "Discover festivals, sports, celebrations, and experiences happening across CamSur.",
         "viewAllEvents": "View All Events",
+        "eventsEmptyState": "No upcoming events right now. Check back soon.",
         "freeEvent": "Free Event",
         "viewEvent": "View Event →",
         "viewAll": "View All",
@@ -528,7 +528,7 @@
         "winterPackage": "Winter Package",
         "gotaRates": "Gota Village Resort nightly rates:",
         "flexibleStay": "Stay: Flexible",
-        "duration": "{days} days · {nights} nights",
+        "duration": "{days} {days|day|days} · {nights} {nights|night|nights}",
         "packageFallback": "Package"
     },
     "booking": {
@@ -537,6 +537,8 @@
         "date": "Date:",
         "totalAmount": "Total Amount",
         "packageSelection": "Package Selection",
+        "loadError": "We couldn't load this package",
+        "loadErrorHint": "Please check your connection and try again. Nothing was booked.",
         "registrationProcess": "Booking & Registration Process",
         "registrationInstructions": "Users must first scan the QR code or access the provided link to proceed with the booking process. After selecting and booking a package, a booking confirmation will be generated. Before completing the registration form, this confirmation must be attached as proof of booking. Submission will only be accepted once the booking confirmation is provided and verified.",
         "details": "Booking Details",
@@ -602,7 +604,7 @@
         "shuttleWillBeAdded": "{amount} will be added ({count} pax x {fare})",
         "accommodationPackage": "Accommodation Package",
         "tourPackage": "Tour Package",
-        "daysNights": "{days} Days, {nights} Nights",
+        "daysNights": "{days} {days|Day|Days}, {nights} {nights|Night|Nights}",
         "modeOfPayments": "Mode of Payments",
         "selectPaymentMethod": "Select Payment Method",
         "selectPaymentMethodHint": "Please select a mode of payment to continue.",
@@ -629,6 +631,8 @@
             "maxPax": "Max Pax:",
             "location": "Location:",
             "bookDate": "Book Date:",
+            "selectDate": "Select a date",
+            "addGuestDetails": "Add guest details",
             "time": "Time:",
             "pax": "Number of Guests:",
             "adults": "Adults:",
@@ -898,13 +902,13 @@
             "description": "Book CamSur tours, hotels, and packages at CWC, Pili Grove, Villa Del Rey, and Gota."
         },
         "tourPackages": {
-            "title": "CamSur Tour Packages | VisitCamSur",
-            "ogTitle": "CamSur Tour Packages — Curated Adventures Across CamSur",
+            "title": "Tours & Activities | VisitCamSur",
+            "ogTitle": "Tours & Activities —Curated Adventures Across CamSur",
             "description": "Browse and book curated tour packages across CamSur — Caramoan island hopping, Mt. Isarog hikes, waterfall trekking, wakeboarding, and more."
         },
         "accommodations": {
-            "title": "CamSur Hotels & Stays | VisitCamSur",
-            "ogTitle": "CamSur Accommodation Packages — Book Hotels, Villas & Resorts",
+            "title": "Stay & Packages | VisitCamSur",
+            "ogTitle": "Stay & Packages —Book Hotels, Villas & Resorts",
             "description": "Find and book the best accommodation packages in CamSur — villas, cabins, resorts, and hotels."
         },
         "winter": {
@@ -918,8 +922,8 @@
             "description": "Book accommodation packages tied to upcoming festivals and events in CamSur."
         },
         "experiences": {
-            "title": "CamSur Experiences | VisitCamSur",
-            "ogTitle": "CamSur Experiences — Adventures, Tours & Activities",
+            "title": "Discover CamSur | VisitCamSur",
+            "ogTitle": "Discover CamSur — Adventures, Tours & Activities",
             "description": "Discover unforgettable experiences in CamSur — mountain biking, ATV, island hopping, waterfall trekking, wakeboarding, and more."
         },
         "articles": {

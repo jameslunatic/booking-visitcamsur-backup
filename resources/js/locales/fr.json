@@ -79,7 +79,7 @@
         "signingIn": "Connexion en cours...",
         "noAccount": "Vous n'avez pas de compte ?",
         "createFreeAccount": "Créer votre compte gratuit →",
-        "copyright": "© 2025 Visit CamSur. Découvrez la beauté de Camarines Sur.",
+        "copyright": "© {year} Visit CamSur. Découvrez la beauté de Camarines Sur.",
         "invalidCredentials": "Identifiants invalides",
         "createAccount": "Créer votre compte",
         "registerIntro": "L'aventure commence en quelques étapes",
@@ -211,9 +211,11 @@
     },
     "nav": {
         "home": "Accueil",
-        "tourPackages": "Circuits",
+        "tourPackages": "Circuits & activités",
         "accommodations": "Hébergements",
-        "experiences": "Expériences",
+        "experiences": "Découvrir CamSur",
+        "stayAndPackages": "Séjours & forfaits",
+        "toursAndActivities": "Circuits & activités",
         "events": "Événements",
         "articles": "Articles",
         "shuttle": "Navette",
@@ -428,6 +430,7 @@
         "discoverCamSur": "Découvrir CamSur",
         "upcomingEventsIntro": "Découvrez les festivals, le sport, les célébrations et les expériences à CamSur.",
         "viewAllEvents": "Voir tous les événements",
+        "eventsEmptyState": "Aucun événement à venir pour le moment. Revenez bientôt.",
         "freeEvent": "Événement gratuit",
         "viewEvent": "Voir l'événement →",
         "viewAll": "Tout voir",
@@ -525,7 +528,7 @@
         "winterPackage": "Forfait hiver",
         "gotaRates": "Tarifs à la nuitée au Gota Village Resort :",
         "flexibleStay": "Séjour : flexible",
-        "duration": "{days} jours · {nights} nuits",
+        "duration": "{days} {days|jour|jours} · {nights} {nights|nuit|nuits}",
         "packageFallback": "Forfait"
     },
     "booking": {
@@ -534,6 +537,8 @@
         "date": "Date :",
         "totalAmount": "Montant total",
         "packageSelection": "Sélection du forfait",
+        "loadError": "Impossible de charger ce forfait",
+        "loadErrorHint": "Vérifiez votre connexion et réessayez. Aucune réservation n'a été effectuée.",
         "registrationProcess": "Processus de réservation et d'inscription",
         "registrationInstructions": "Scannez d'abord le code QR ou ouvrez le lien fourni pour poursuivre la réservation. Après avoir sélectionné et réservé un forfait, une confirmation de réservation sera générée. Avant de remplir le formulaire d'inscription, cette confirmation doit être jointe comme preuve de réservation. L'inscription ne sera acceptée qu'une fois la confirmation fournie et vérifiée.",
         "details": "Détails de la réservation",
@@ -599,7 +604,7 @@
         "shuttleWillBeAdded": "{amount} sera ajouté ({count} pers. x {fare})",
         "accommodationPackage": "Forfait hébergement",
         "tourPackage": "Circuit",
-        "daysNights": "{days} jours, {nights} nuits",
+        "daysNights": "{days} {days|jour|jours}, {nights} {nights|nuit|nuits}",
         "modeOfPayments": "Modes de paiement",
         "selectPaymentMethod": "Choisir un mode de paiement",
         "selectPaymentMethodHint": "Veuillez choisir un mode de paiement pour continuer.",
@@ -626,6 +631,8 @@
             "maxPax": "Pers. max. :",
             "location": "Lieu :",
             "bookDate": "Date de réservation :",
+            "selectDate": "Sélectionnez une date",
+            "addGuestDetails": "Ajoutez les informations du client",
             "time": "Heure :",
             "pax": "Personnes :",
             "adults": "Adultes :",
@@ -892,13 +899,13 @@
             "description": "VisitCamSur est la plateforme officielle de tourisme et de réservation de CamSur. Réservez circuits, hébergements et expériences à CWC, Pili Grove, Pickleball, Villa Del Rey et Gota Village Resort."
         },
         "tourPackages": {
-            "title": "Forfaits CamSur | VisitCamSur",
-            "ogTitle": "Circuits à CamSur — Aventures sélectionnées à CamSur",
+            "title": "Circuits & activités | VisitCamSur",
+            "ogTitle": "Circuits & activités —Aventures sélectionnées à CamSur",
             "description": "Parcourez et réservez des circuits sélectionnés à CamSur — island hopping à Caramoan, randonnées au mont Isarog, trekking vers les cascades, wakeboard et plus encore."
         },
         "accommodations": {
-            "title": "Hébergements CamSur | VisitCamSur",
-            "ogTitle": "Forfaits hébergement à CamSur — Hôtels, villas et resorts",
+            "title": "Séjours & forfaits | VisitCamSur",
+            "ogTitle": "Séjours & forfaits —Hôtels, villas et resorts",
             "description": "Trouvez et réservez les meilleurs forfaits hébergement à CamSur — villas, cabanes, resorts et hôtels."
         },
         "winter": {
@@ -912,8 +919,8 @@
             "description": "Réservez des forfaits hébergement liés aux festivals et événements à venir à CamSur."
         },
         "experiences": {
-            "title": "Expériences CamSur | VisitCamSur",
-            "ogTitle": "Expériences à CamSur — Aventures, circuits et activités",
+            "title": "Découvrir CamSur | VisitCamSur",
+            "ogTitle": "Découvrir CamSur —Aventures, circuits et activités",
             "description": "Découvrez des expériences inoubliables à CamSur — VTT, quad, island hopping, trekking vers les cascades, wakeboard et plus encore."
         },
         "articles": {

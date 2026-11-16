@@ -107,13 +107,13 @@ onUnmounted(() => {
             <nav class="ml-auto flex items-center gap-6 font-medium text-black">
                 <div class="hidden items-center gap-6 lg:flex">
                     <Link :href="route('tour-package')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
-                        {{ $t('nav.tourPackages') }}
+                        {{ $t('nav.toursAndActivities') }}
                     </Link>
                     <Link :href="route('accomodations')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
-                        {{ $t('home.accommodationPackages') }}
+                        {{ $t('nav.stayAndPackages') }}
                     </Link>
                     <Link :href="route('experiences')" class="text-sm lg:text-md xl:text-base hover:text-slate-700">
-                        {{ $t('nav.experiences') }}
+                        {{ $t('nav.discoverCamSur') }}
                     </Link>
                 </div>
 
@@ -245,8 +245,8 @@ onUnmounted(() => {
                 <LanguageSelector block />
                 <Link :href="route('home')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">{{ $t('nav.home') }}</Link>
                 <Link :href="route('winter-packages')" class="block py-2 text-slate-700 transition-colors hover:text-blue-600">{{ $t('winter.title') }}</Link>
-                <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('nav.tourPackages') }}</Link>
-                <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('home.accommodationPackages') }}</Link>
+                <Link :href="route('tour-package')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('nav.toursAndActivities') }}</Link>
+                <Link :href="route('accomodations')" class="block py-2 text-slate-700 transition-colors hover:text-slate-700">{{ $t('nav.stayAndPackages') }}</Link>
 
                 <div v-if="props.user" class="space-y-2">
                     <div class="flex items-center gap-3 border-b border-gray-100 py-2">

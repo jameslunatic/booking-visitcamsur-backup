@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import { t } from '@/utils/i18n';
 import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
@@ -67,13 +68,13 @@ const seoMap: Record<string, SeoEntry> = {
         image: '/images/Villas/Villa BG.png',
     },
     experiences: {
-        title: 'CamSur Experiences | VisitCamSur',
+        title: 'Discover CamSur | VisitCamSur',
         description: 'Explore CamSur through wakeboarding, ATV rides, island hopping, mountain biking, waterfall treks, and local tours.',
         keywords: 'CamSur experiences, CamSur activities, island hopping Caramoan, mountain biking CamSur, ATV adventures, waterfall trekking',
         image: '/images/Home Assets/bg2.jpg',
     },
     'tour-package': {
-        title: 'CamSur Tour Packages | VisitCamSur',
+        title: 'Tours & Activities | VisitCamSur',
         description: 'Browse CamSur tours for Caramoan island hopping, Mt. Isarog hikes, waterfall trips, and more.',
         keywords: 'CamSur tour packages, CamSur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours',
         image: '/images/Website Home copy.jpg',
@@ -261,8 +262,8 @@ const loadCategory = async () => {
 };
 
 const slugMap: Record<string, string> = {
-    experiences: 'Experiences',
-    'tour-package': 'Tour Packages',
+    experiences: t('nav.experiences'),
+    'tour-package': t('nav.tourPackages'),
     'what-to-do': 'What to do',
     destination: 'Destinations',
     hotels: 'Hotels',
@@ -281,12 +282,12 @@ const slugMap: Record<string, string> = {
 };
 
 const wtdBreadcrumbs = [
-    { title: 'Experiences', href: '/experiences' },
+    { title: t('nav.experiences'), href: '/experiences' },
     { title: 'What to do', href: '/what-to-do' },
 ];
 
 const breadcrumbItems = computed(() => [
-    { title: 'Experiences', href: '/experiences' },
+    { title: t('nav.experiences'), href: '/experiences' },
     { title: slugMap[props.slug] || 'Details', href: '#' },
 ]);
 

@@ -17,7 +17,7 @@
         $isLocalized = in_array($segments[0] ?? null, array_keys($ogLocales), true);
         $unprefixedPath = implode('/', $isLocalized ? array_slice($segments, 1) : $segments);
         $noindex = (bool) preg_match(
-            '#^(?:login|register|forgot-password|reset-password|confirm-password|verify-email|dashboard|settings|auth/google|unionbank/success|trip-cart|cart-booking|booking-summary|booking|my-bookings|profile|setting|home_test)(?:/|$)#',
+            '#^(?:login|register|forgot-password|reset-password|confirm-password|verify-email|dashboard|settings|auth/google|unionbank/success|trip-cart|cart-booking|booking-summary|booking|my-bookings|review|profile|setting|home_test)(?:/|$)#',
             $unprefixedPath
         ) || (bool) preg_match('#^packages/[^/]+/book$#', $unprefixedPath);
     @endphp
