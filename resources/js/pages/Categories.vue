@@ -21,7 +21,7 @@ import WhatToDo from './Categories/What-to-do.vue';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
 import CWC from './CWC.vue';
-import VillaDelRey from './Villas/Villas.vue'
+import VillaDelRey from './Villas/VillaDelRey.vue'
 
 const props = defineProps<{
     slug: string;
