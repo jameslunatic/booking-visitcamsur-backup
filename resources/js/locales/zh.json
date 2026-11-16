@@ -724,6 +724,16 @@
         "emptyUpcoming": "未找到即将到来的预订",
         "emptyUpcomingHint": "暂无即将到来的预订。开始规划并预订您的下一次冒险吧！"
     },
+    "reviewLink": {
+        "pageTitle": "评价您的住宿 | Visit CamSur",
+        "heading": "您的住宿体验如何？",
+        "loading": "加载中...",
+        "invalid": "此评价链接无效。",
+        "notReady": "住宿结束后即可评价。",
+        "submitted": "此次住宿已提交过评价。",
+        "loadError": "无法加载此页面，请稍后再试。",
+        "namePlaceholder": "您的姓名（选填）"
+    },
     "bookingDetails": {
         "title": "预订详情",
         "subtitle": "预订编号与预订概览",

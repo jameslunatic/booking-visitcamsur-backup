@@ -724,6 +724,16 @@
         "emptyUpcoming": "今後の予約はありません",
         "emptyUpcomingHint": "今後の予約はまだありません。次の冒険を計画して予約しましょう!"
     },
+    "reviewLink": {
+        "pageTitle": "ご滞在のレビュー | Visit CamSur",
+        "heading": "ご滞在はいかがでしたか？",
+        "loading": "読み込み中...",
+        "invalid": "このレビューリンクは無効です。",
+        "notReady": "レビューはご滞在の後に投稿できます。",
+        "submitted": "この滞在のレビューはすでに投稿されています。",
+        "loadError": "ページを読み込めませんでした。しばらくしてからもう一度お試しください。",
+        "namePlaceholder": "お名前（任意）"
+    },
     "bookingDetails": {
         "title": "予約詳細",
         "subtitle": "予約番号と予約概要",

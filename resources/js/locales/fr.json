@@ -724,6 +724,16 @@
         "emptyUpcoming": "Aucune réservation à venir",
         "emptyUpcomingHint": "Aucune réservation à venir pour l'instant. Planifiez et réservez votre prochaine aventure !"
     },
+    "reviewLink": {
+        "pageTitle": "Évaluez votre séjour | Visit CamSur",
+        "heading": "Comment s'est passé votre séjour ?",
+        "loading": "Chargement...",
+        "invalid": "Ce lien d'avis n'est pas valide.",
+        "notReady": "Les avis sont ouverts après votre séjour.",
+        "submitted": "Un avis a déjà été envoyé pour ce séjour.",
+        "loadError": "Impossible de charger cette page. Veuillez réessayer plus tard.",
+        "namePlaceholder": "Votre nom (facultatif)"
+    },
     "bookingDetails": {
         "title": "Détails de la réservation",
         "subtitle": "Référence et aperçu de la réservation",

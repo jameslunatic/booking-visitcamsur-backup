@@ -724,6 +724,16 @@
         "emptyUpcoming": "예정된 예약이 없습니다",
         "emptyUpcomingHint": "아직 예정된 예약이 없습니다. 다음 모험을 계획하고 예약해 보세요!"
     },
+    "reviewLink": {
+        "pageTitle": "숙박 후기 작성 | Visit CamSur",
+        "heading": "숙박은 어떠셨나요?",
+        "loading": "불러오는 중...",
+        "invalid": "이 후기 링크는 유효하지 않습니다.",
+        "notReady": "후기는 숙박 후에 작성할 수 있습니다.",
+        "submitted": "이 숙박에 대한 후기가 이미 등록되었습니다.",
+        "loadError": "페이지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        "namePlaceholder": "이름 (선택)"
+    },
     "bookingDetails": {
         "title": "예약 상세",
         "subtitle": "예약 번호 및 예약 개요",

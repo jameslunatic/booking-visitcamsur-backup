@@ -730,6 +730,16 @@
         "emptyUpcoming": "No Upcoming Bookings Found",
         "emptyUpcomingHint": "No upcoming bookings yet. Start planning and book your next adventure!"
     },
+    "reviewLink": {
+        "pageTitle": "Review your stay | Visit CamSur",
+        "heading": "How was your stay?",
+        "loading": "Loading...",
+        "invalid": "This review link is not valid.",
+        "notReady": "Reviews open after your stay.",
+        "submitted": "A review has already been submitted for this stay.",
+        "loadError": "We could not load this page. Please try again later.",
+        "namePlaceholder": "Your name (optional)"
+    },
     "bookingDetails": {
         "title": "Booking Details",
         "subtitle": "Reference and reservation overview",

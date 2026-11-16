@@ -724,6 +724,16 @@
         "emptyUpcoming": "Keine kommenden Buchungen gefunden",
         "emptyUpcomingHint": "Noch keine kommenden Buchungen. Planen und buchen Sie Ihr nächstes Abenteuer!"
     },
+    "reviewLink": {
+        "pageTitle": "Bewerten Sie Ihren Aufenthalt | Visit CamSur",
+        "heading": "Wie war Ihr Aufenthalt?",
+        "loading": "Wird geladen...",
+        "invalid": "Dieser Bewertungslink ist ungültig.",
+        "notReady": "Bewertungen sind nach Ihrem Aufenthalt möglich.",
+        "submitted": "Für diesen Aufenthalt wurde bereits eine Bewertung abgegeben.",
+        "loadError": "Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
+        "namePlaceholder": "Ihr Name (optional)"
+    },
     "bookingDetails": {
         "title": "Buchungsdetails",
         "subtitle": "Referenz und Reservierungsübersicht",
