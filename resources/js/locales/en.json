@@ -1209,8 +1209,9 @@
         },
         "villaDelRey": {
             "heroTitle": "Experience a stay worth remembering.",
-            "heroSupport": "Unwind by the water, with room to slow down and enjoy the stay.",
+            "heroSupport": "Unwind by the water, embrace the moment, and discover a getaway filled with comfort, leisure, and unforgettable experiences.",
             "reservation": "Reservation",
+            "chooseDate": "Choose date",
             "checkIn": "Check-in",
             "checkOut": "Check-out",
             "adult": "Adult",
@@ -1225,7 +1226,7 @@
             "guestLimit": "Choose between 1 and 10 guests.",
             "choosePackage": "Select a package first, then check availability on its booking page.",
             "accommodation": "Accommodation",
-            "accommodationIntro": "Stay beside the water, with room for the wake, the fairway, and a quiet evening.",
+            "accommodationIntro": "Make every getaway extraordinary. Explore Villa del Rey's exclusive accommodation packages, combining relaxing stays, exciting activities, and unforgettable experiences.",
             "startsFrom": "Starts from",
             "status": "Status",
             "guests": "Guests",
@@ -1258,8 +1259,9 @@
             "shuttle": "Shuttle",
             "directionsPending": "Directions for Villa del Rey are not confirmed yet.",
             "ourSocial": "OUR SOCIAL",
-            "socialName": "Villa del Rey",
-            "reviewsCount": "{count} reviews"
+            "socialName": "@VillaDelRay",
+            "reviewsCount": "{count} reviews",
+            "reviewsNote": "reviews ({count})"
         }
     },
     "events": {

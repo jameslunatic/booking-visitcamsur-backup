@@ -57,7 +57,7 @@ const zeachBarImages = [
 <template>
     <div class="relative">
         <AppHeader :user="user" :isLoading="isLoadingUser" overlay />
-        <div class="relative -mt-[88px] min-h-screen">
+        <div class="relative min-h-[calc(100dvh-88px)]">
             <img
                 src="/images/CWC Assets/bgx.jpg"
                 alt="CWC"

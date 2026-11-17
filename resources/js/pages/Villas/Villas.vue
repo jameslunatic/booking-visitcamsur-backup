@@ -8,6 +8,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/vue';
+import { bindPageScroll, pageScrollTop } from '@/utils/pageScroll';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 // import { Swiper } from 'swiper/types';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
@@ -23,7 +24,7 @@ const selected = ref('3');
 const selectedDays = computed(() => parseInt(selected.value));
 
 const handleScroll = () => {
-    const y = window.scrollY;
+    const y = pageScrollTop();
     isShrunk.value = y > 50;
 
     // Logic to switch cards based on scroll depth
@@ -87,8 +88,11 @@ function getAllPackages() {
 onMounted(() => {
     fetchAccomodationPackages();
 });
-onMounted(() => window.addEventListener('scroll', handleScroll));
-onUnmounted(() => window.removeEventListener('scroll', handleScroll));
+let unbindPageScroll = () => {};
+onMounted(() => {
+    unbindPageScroll = bindPageScroll(handleScroll);
+});
+onUnmounted(() => unbindPageScroll());
 </script>
 
 <template>
@@ -108,8 +112,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
             <div class="absolute inset-0 bg-black/10"></div>
         </div>
 
-        <div class="relative z-10 -mt-[88px]">
-            <div class="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
+        <div class="relative z-10">
+            <div class="sticky top-0 flex h-[calc(100dvh-88px)] flex-col items-center justify-center overflow-hidden">
                 <img
                     src="/images/Villas/logo.png"
                     class="z-50 -mt-140 transition-all duration-1000 ease-in-out"

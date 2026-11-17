@@ -5,6 +5,7 @@ import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
 import { ref, onMounted, computed, watch } from 'vue';
 import axios from 'axios';
 import { router } from '@inertiajs/vue3';
+import { pageOffsetTop, scrollPageTo } from '@/utils/pageScroll';
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -132,20 +133,15 @@ const selectCategory = (categoryId: number | null) => {
             scrollToCategory(categoryId);
         }, 100);
     } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollPageTo(0, 'smooth');
     }
 };
 
 const scrollToCategory = (categoryId: number) => {
     const element = document.getElementById(`category-${categoryId}`);
     if (element) {
-        const offset = 100;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - offset;
-        window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-        });
+        const offsetPosition = pageOffsetTop(element) - 100;
+        scrollPageTo(offsetPosition, 'smooth');
     }
 };
 

@@ -1209,8 +1209,9 @@
         },
         "villaDelRey": {
             "heroTitle": "一段值得记住的停留。",
-            "heroSupport": "在水边放慢下来，留出休息的空间。",
+            "heroSupport": "在水边享受这一刻，发现一段舒适而难忘的停留。",
             "reservation": "预订",
+            "chooseDate": "选择日期",
             "checkIn": "入住",
             "checkOut": "退房",
             "adult": "成人",
@@ -1225,7 +1226,7 @@
             "guestLimit": "请选择 1 至 10 位客人。",
             "choosePackage": "请先选择套餐，再在预订页查询空房。",
             "accommodation": "住宿",
-            "accommodationIntro": "住在水边，把时间留给尾波、球道和安静的夜晚。",
+            "accommodationIntro": "Make every getaway extraordinary. Explore Villa del Rey's exclusive accommodation packages, combining relaxing stays, exciting activities, and unforgettable experiences.",
             "startsFrom": "起价",
             "status": "状态",
             "guests": "客人",
@@ -1258,8 +1259,9 @@
             "shuttle": "班车",
             "directionsPending": "Villa del Rey 的路线尚未确认。",
             "ourSocial": "OUR SOCIAL",
-            "socialName": "Villa del Rey",
-            "reviewsCount": "{count} 条评价"
+            "socialName": "@VillaDelRay",
+            "reviewsCount": "{count} 条评价",
+            "reviewsNote": "评价 ({count})"
         }
     },
     "events": {

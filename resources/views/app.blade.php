@@ -151,6 +151,7 @@
 
 <body class="font-sans antialiased">
     <div class="global-bg" aria-hidden="true"></div>
+    <div id="app-header-slot"></div>
     @inertia
 </body>
 

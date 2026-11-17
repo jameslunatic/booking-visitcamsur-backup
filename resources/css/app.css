@@ -120,6 +120,29 @@
     font-style: normal;
 }
 
+/* The navigation bar sits above #app. Only the page region scrolls. */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+#app-header-slot {
+    flex: 0 0 auto;
+}
+
+#app {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
 /* Ensure page content stacks above the fixed background */
 body {
     position: relative;

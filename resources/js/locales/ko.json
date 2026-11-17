@@ -1209,8 +1209,9 @@
         },
         "villaDelRey": {
             "heroTitle": "오래 기억될 머물기.",
-            "heroSupport": "물가에서 속도를 늦추고 머물 수 있는 자리입니다.",
+            "heroSupport": "물가에서 이 순간을 누리고, 편안하고 기억에 남는 머물기를 만나 보세요.",
             "reservation": "예약",
+            "chooseDate": "날짜 선택",
             "checkIn": "체크인",
             "checkOut": "체크아웃",
             "adult": "성인",
@@ -1225,7 +1226,7 @@
             "guestLimit": "인원은 1명에서 10명까지입니다.",
             "choosePackage": "먼저 패키지를 고른 뒤 예약 페이지에서 가능 여부를 확인하세요.",
             "accommodation": "숙소",
-            "accommodationIntro": "물가에 머물며 웨이크, 페어웨이, 조용한 저녁을 위한 시간을 둡니다.",
+            "accommodationIntro": "Make every getaway extraordinary. Explore Villa del Rey's exclusive accommodation packages, combining relaxing stays, exciting activities, and unforgettable experiences.",
             "startsFrom": "시작 요금",
             "status": "상태",
             "guests": "인원",
@@ -1258,8 +1259,9 @@
             "shuttle": "셔틀",
             "directionsPending": "Villa del Rey 길안내는 아직 확정되지 않았습니다.",
             "ourSocial": "OUR SOCIAL",
-            "socialName": "Villa del Rey",
-            "reviewsCount": "후기 {count}개"
+            "socialName": "@VillaDelRay",
+            "reviewsCount": "후기 {count}개",
+            "reviewsNote": "리뷰 ({count})"
         }
     },
     "events": {

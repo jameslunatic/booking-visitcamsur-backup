@@ -4,7 +4,7 @@ import LanguageSelector from '@/components/LanguageSelector.vue';
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const page = usePage();
 
@@ -19,7 +19,6 @@ const cartItemCount = getCartItemCount;
 const cartItems = getCartItems;
 const cartTotal = getCartTotal;
 const showCartPreview = ref(false);
-const scrolled = ref(false);
 
 // Track selected suggestion index for keyboard navigation
 const selectedSuggestionIndex = ref(-1);
@@ -125,7 +124,9 @@ const props = defineProps<{
     overlay?: boolean;
 }>();
 
-const isScrolled = computed(() => !props.overlay || scrolled.value);
+// The bar is parked above the page scroller, so it stays solid on every page.
+void props.overlay;
+const isScrolled = computed(() => true);
 
 // console.log(props.user);
 
@@ -179,24 +180,12 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
     removeFromCart(itemId, date, cartItemId);
 }
 
-// Handle scroll for header transparency
-function handleScroll() {
-    scrolled.value = window.scrollY > 50;
-}
-
-onMounted(() => {
-    window.addEventListener('scroll', handleScroll);
-});
-
-onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll);
-});
 </script>
 
 <template>
+    <Teleport to="#app-header-slot">
     <header
-        class="sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ease-out"
-        :class="isScrolled ? 'bg-white shadow-sm' : 'bg-transparent shadow-none'"
+        class="relative z-40 w-full bg-white shadow-sm"
     >
         <div class="container mx-auto flex min-h-[88px] max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
@@ -656,4 +645,5 @@ onUnmounted(() => {
             </nav>
         </div>
     </header>
+    </Teleport>
 </template>

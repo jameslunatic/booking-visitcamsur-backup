@@ -429,6 +429,7 @@
 import AppHeader from '@/components/AppHeader.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { t } from '@/utils/i18n';
+import { pageOffsetTop, pageScrollTop, pageScroller, scrollPageTo } from '@/utils/pageScroll';
 import axios from 'axios';
 import { Bus, Car, Check, Copy, PlaneTakeoff } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
@@ -594,20 +595,19 @@ const scrollToPanel = (href: string) => {
     // Align the section's eyebrow with the top of the viewport, leaving breathing room.
     const eyebrow = panel.querySelector<HTMLElement>('.eyebrow');
     const heading = eyebrow?.closest<HTMLElement>('.reveal');
-    const start = window.scrollY;
+    const start = pageScrollTop();
+    const scroller = pageScroller();
+    const max = scroller ? scroller.scrollHeight - scroller.clientHeight : document.documentElement.scrollHeight - window.innerHeight;
     // Remove the reveal offset from the measurement, including the mobile travel layout.
     const revealOffset = heading && !heading.classList.contains('visible') ? 22 : 0;
-    const destination = Math.max(0, Math.min(
-        start + (eyebrow ?? panel).getBoundingClientRect().top - revealOffset - 32,
-        document.documentElement.scrollHeight - window.innerHeight,
-    ));
+    const destination = Math.max(0, Math.min(pageOffsetTop(eyebrow ?? panel) - revealOffset - 32, max));
     history.replaceState(history.state, '', href);
     const finish = () => {
         panel.setAttribute('tabindex', '-1');
         panel.focus({ preventScroll: true });
     };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.scrollTo({ top: destination, behavior: 'instant' });
+        scrollPageTo(destination, 'instant');
         finish();
         return;
     }
@@ -618,7 +618,7 @@ const scrollToPanel = (href: string) => {
         const progress = Math.min((now - startedAt) / duration, 1);
         // Cubic ease-in-out: accelerate gently, then slow down at the panel.
         const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
-        window.scrollTo({ top: start + (destination - start) * eased, behavior: 'instant' });
+        scrollPageTo(start + (destination - start) * eased, 'instant');
         if (progress < 1) panelScrollFrame = requestAnimationFrame(animate);
         else {
             panelScrollFrame = undefined;
@@ -1497,8 +1497,8 @@ p {
 
 /* Hero */
 .hero {
-    min-height: 100svh;
-    margin-top: -88px;
+    min-height: calc(100svh - 88px);
+    margin-top: 0;
     position: relative;
     display: grid;
     overflow: hidden;

@@ -1209,8 +1209,9 @@
         },
         "villaDelRey": {
             "heroTitle": "記憶に残る滞在を。",
-            "heroSupport": "水辺でゆっくり過ごすための余白がある滞在です。",
+            "heroSupport": "水辺でひとときを過ごし、快適で忘れられない滞在を見つけてください。",
             "reservation": "予約",
+            "chooseDate": "日付を選ぶ",
             "checkIn": "チェックイン",
             "checkOut": "チェックアウト",
             "adult": "大人",
@@ -1225,7 +1226,7 @@
             "guestLimit": "ゲストは1名から10名までです。",
             "choosePackage": "先にパッケージを選び、予約ページで空室を確認してください。",
             "accommodation": "宿泊",
-            "accommodationIntro": "水辺に泊まり、ウェイク、フェアウェイ、静かな夜のための時間を。",
+            "accommodationIntro": "Make every getaway extraordinary. Explore Villa del Rey's exclusive accommodation packages, combining relaxing stays, exciting activities, and unforgettable experiences.",
             "startsFrom": "料金",
             "status": "状態",
             "guests": "ゲスト",
@@ -1258,8 +1259,9 @@
             "shuttle": "シャトル",
             "directionsPending": "Villa del Reyへの道順はまだ確定していません。",
             "ourSocial": "OUR SOCIAL",
-            "socialName": "Villa del Rey",
-            "reviewsCount": "レビュー{count}件"
+            "socialName": "@VillaDelRay",
+            "reviewsCount": "レビュー{count}件",
+            "reviewsNote": "レビュー ({count})"
         }
     },
     "events": {

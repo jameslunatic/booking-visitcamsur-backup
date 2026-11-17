@@ -1,8 +1,8 @@
 <template>
-  <div>
-    <component :is="page.component" v-bind="page.props" />
-    <ToastContainer />
-  </div>
+    <div>
+        <component :is="page.component" v-bind="page.props" />
+        <ToastContainer />
+    </div>
 </template>
 
 <script setup lang="ts">

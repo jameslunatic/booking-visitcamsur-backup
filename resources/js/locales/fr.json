@@ -1208,8 +1208,9 @@
         },
         "villaDelRey": {
             "heroTitle": "Un séjour dont on se souvient.",
-            "heroSupport": "Se poser au bord de l'eau, avec le temps de ralentir.",
+            "heroSupport": "Au bord de l'eau, savourez l'instant et découvrez un séjour fait de confort et de loisirs.",
             "reservation": "Réservation",
+            "chooseDate": "Choisir la date",
             "checkIn": "Arrivée",
             "checkOut": "Départ",
             "adult": "Adulte",
@@ -1224,7 +1225,7 @@
             "guestLimit": "Choisissez entre 1 et 10 personnes.",
             "choosePackage": "Choisissez d'abord un forfait, puis vérifiez la disponibilité sur sa page de réservation.",
             "accommodation": "Hébergement",
-            "accommodationIntro": "Séjourner au bord de l'eau, entre le câble, le parcours et une soirée calme.",
+            "accommodationIntro": "Make every getaway extraordinary. Explore Villa del Rey's exclusive accommodation packages, combining relaxing stays, exciting activities, and unforgettable experiences.",
             "startsFrom": "À partir de",
             "status": "Statut",
             "guests": "Personnes",
@@ -1257,8 +1258,9 @@
             "shuttle": "Navette",
             "directionsPending": "L'itinéraire vers Villa del Rey n'est pas encore confirmé.",
             "ourSocial": "OUR SOCIAL",
-            "socialName": "Villa del Rey",
-            "reviewsCount": "{count} avis"
+            "socialName": "@VillaDelRay",
+            "reviewsCount": "{count} avis",
+            "reviewsNote": "avis ({count})"
         }
     },
     "events": {

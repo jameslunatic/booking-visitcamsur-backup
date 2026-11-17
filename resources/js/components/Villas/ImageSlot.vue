@@ -11,6 +11,7 @@ const props = withDefaults(
         fill?: boolean;
         position?: string;
         fit?: 'cover' | 'contain';
+        tone?: 'default' | 'brown';
     }>(),
     {
         src: '',
@@ -20,6 +21,7 @@ const props = withDefaults(
         fill: false,
         position: 'center',
         fit: 'cover',
+        tone: 'default',
     },
 );
 
@@ -53,7 +55,7 @@ const showImage = computed(() => Boolean(props.src) && !failed.value);
         <div
             v-else
             class="absolute inset-0 flex items-start p-3"
-            :class="dark ? 'bg-[#1a3148] text-white/85' : 'bg-[#d9d3c8] text-[#3d3832]'"
+            :class="tone === 'brown' ? 'bg-[#7a5a3c] text-[#f3e6d8]' : dark ? 'bg-[#1a3148] text-white/85' : 'bg-[#d9d3c8] text-[#3d3832]'"
         >
             <span class="text-xs font-medium tracking-wide">{{ name }}</span>
         </div>

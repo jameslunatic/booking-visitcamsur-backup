@@ -15,7 +15,7 @@ defineOptions({
 <template>
     <div class="relative flex min-h-screen flex-col">
         <AppHeader />
-        <div class="relative max-w-full overflow-hidden h-screen md:-mt-22 rounded-b-5xl">
+        <div class="relative h-[calc(100dvh-88px)] max-w-full overflow-hidden rounded-b-5xl">
             <img
                 src="images/Villa Del Rey Assets/bg1.png"
                 :alt="categoryData?.name || 'More'"

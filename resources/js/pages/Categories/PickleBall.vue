@@ -74,7 +74,7 @@ onMounted(() => {
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <div class="flex min-h-screen flex-col">
         <AppHeader :user="user" :isLoading="isLoadingUser" overlay />
-        <div class="relative max-w-full overflow-hidden h-100 md:h-screen z-10 md:-mt-22">
+        <div class="relative z-10 h-100 max-w-full overflow-hidden md:h-[calc(100dvh-88px)]">
             <div class="absolute z-10 inset-0 w-screen h-full object-cover">
                 <img
                     src="images/Pickleball Assets/pickleball/bg.png"

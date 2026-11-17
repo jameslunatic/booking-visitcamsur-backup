@@ -24,8 +24,26 @@ createInertiaApp({
 
         interactionTracker.initialize();
         interactionTracker.handlePageNavigation(props.initialPage.url, props.initialPage.component);
+        let keepScroll = false;
+        router.on('start', (event) => {
+            keepScroll = event.detail.visit.preserveScroll === true;
+        });
         router.on('navigate', (event) => {
             interactionTracker.handlePageNavigation(event.detail.page.url, event.detail.page.component);
+            if (keepScroll) return;
+            requestAnimationFrame(() => {
+                const scroller = document.getElementById('app');
+                if (!scroller) return;
+                const hash = window.location.hash;
+                if (hash.length > 1) {
+                    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+                    if (target) {
+                        scroller.scrollTop = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+                        return;
+                    }
+                }
+                scroller.scrollTop = 0;
+            });
         });
 
         createApp({ render: () => [h(App, props), h(ScrollToTop)] })

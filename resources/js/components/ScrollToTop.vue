@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
+import { bindPageScroll, pageScroller, pageScrollTop, scrollPageTo } from '@/utils/pageScroll';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 // Mounted once for the whole app (see app.ts), so it is available on every page.
@@ -9,9 +10,10 @@ const MAX_DURATION = 1100;
 
 const visible = ref(false);
 let frame = 0;
+let unbindScroll = () => {};
 
 const onScroll = () => {
-    visible.value = window.scrollY > SHOW_AFTER;
+    visible.value = pageScrollTop() > SHOW_AFTER;
 };
 
 // Cubic ease-in-out: slow start, fast middle, slow finish.
@@ -20,28 +22,30 @@ const easeInOutCubic = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2
 const cancel = () => {
     cancelAnimationFrame(frame);
     frame = 0;
-    window.removeEventListener('wheel', cancel);
-    window.removeEventListener('touchstart', cancel);
+    const scroller: HTMLElement | Window = pageScroller() ?? window;
+    scroller.removeEventListener('wheel', cancel);
+    scroller.removeEventListener('touchstart', cancel);
 };
 
 function scrollToTop() {
     cancel();
-    const start = window.scrollY;
+    const start = pageScrollTop();
     if (start <= 0) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.scrollTo(0, 0);
+        scrollPageTo(0);
         return;
     }
     // Longer pages scroll a little longer, within limits.
     const duration = Math.min(MAX_DURATION, Math.max(MIN_DURATION, start * 0.35));
     const startTime = performance.now();
     // Let the visitor take over if they scroll during the animation.
-    window.addEventListener('wheel', cancel, { passive: true });
-    window.addEventListener('touchstart', cancel, { passive: true });
+    const scroller: HTMLElement | Window = pageScroller() ?? window;
+    scroller.addEventListener('wheel', cancel, { passive: true });
+    scroller.addEventListener('touchstart', cancel, { passive: true });
 
     const step = (now: number) => {
         const progress = Math.min(1, (now - startTime) / duration);
-        window.scrollTo(0, start * (1 - easeInOutCubic(progress)));
+        scrollPageTo(start * (1 - easeInOutCubic(progress)));
         if (progress < 1) frame = requestAnimationFrame(step);
         else cancel();
     };
@@ -50,12 +54,12 @@ function scrollToTop() {
 
 onMounted(() => {
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    unbindScroll = bindPageScroll(onScroll);
 });
 
 onBeforeUnmount(() => {
     cancel();
-    window.removeEventListener('scroll', onScroll);
+    unbindScroll();
 });
 </script>
 
