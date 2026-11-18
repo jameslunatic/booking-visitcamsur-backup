@@ -134,9 +134,13 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
+        // Never send secret query params (e.g. the review link ?token=) to Google Analytics.
+        var gaUrl = new URL(window.location.href);
+        ['token'].forEach(function (k) { gaUrl.searchParams.delete(k); });
         gtag('config', 'G-8QP7EQZG1S', {
             anonymize_ip: true,
-            send_page_view: true
+            send_page_view: true,
+            page_location: gaUrl.toString()
         });
     </script>
 

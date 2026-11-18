@@ -284,6 +284,7 @@ function addToCart(pkg: TourPackage) {
         child: 0,
         senior: 0,
         type: 'tour_package' as const,
+        seasonal_tags: [],
     };
 
     addToCartComposable(cartItem);
@@ -461,7 +462,7 @@ onMounted(() => {
                                     <span class="text-gray-500">({{ pkg.total_reviews }})</span>
                                 </span>
                                 <span v-if="(pkg.total_reviews ?? 0) > 0 && (pkg.total_bookings ?? 0) > 0" class="text-gray-400">•</span>
-                                <span v-if="(pkg.total_bookings ?? 0) > 0" class="text-gray-600">{{ $t('common.bookedCount', { count: pkg.total_bookings }) }}</span>
+                                <span v-if="(pkg.total_bookings ?? 0) > 0" class="text-gray-600">{{ $t('common.bookedCount', { count: pkg.total_bookings ?? 0 }) }}</span>
                             </div>
                             <!-- Price and promo tag badge -->
                             <div class="mt-auto flex items-center justify-between">

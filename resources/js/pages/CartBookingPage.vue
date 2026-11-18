@@ -233,8 +233,8 @@
                     <div class="mb-6 space-y-4">
                         <div class="text-sm text-gray-600">
                             {{ $t('cartBooking.acknowledgePrefix') }}
-                            <a href="#" class="text-blue-600 hover:underline">{{ $t('footer.termsOfUse') }}</a> &
-                            <a href="#" class="text-blue-600 hover:underline">{{ $t('footer.privacyPolicy') }}</a>
+                            <a :href="route('terms')" target="_blank" rel="noopener" class="text-blue-600 hover:underline">{{ $t('footer.termsOfUse') }}</a> &
+                            <a :href="route('privacy')" target="_blank" rel="noopener" class="text-blue-600 hover:underline">{{ $t('footer.privacyPolicy') }}</a>
                         </div>
 
                         <div class="rounded-lg bg-blue-50 p-4">
@@ -375,24 +375,25 @@
                                             type="checkbox"
                                             class="h-4 w-4 rounded border-gray-300 text-[var(--color-skyblue)] focus:ring-blue-500"
                                             @change="
-                                                (e) => {
-                                                    if (e.target.checked) {
+                                                (e: Event) => {
+                                                    if ((e.target as HTMLInputElement | null)?.checked) {
+                                                        const u: Record<string, any> = user ?? {};
                                                         // build fullname from available name parts
                                                         const parts = [
-                                                            user.first_name ?? user.firstName ?? user.first ?? '',
-                                                            user.middle_name ?? user.middleName ?? user.middle ?? '',
-                                                            user.last_name ?? user.lastName ?? user.last ?? '',
+                                                            u.first_name ?? u.firstName ?? u.first ?? '',
+                                                            u.middle_name ?? u.middleName ?? u.middle ?? '',
+                                                            u.last_name ?? u.lastName ?? u.last ?? '',
                                                         ]
                                                             .map((s) => String(s || '').trim())
                                                             .filter(Boolean);
-                                                        const fullname = parts.join(' ') || user.full_name || user.fullName || user.name || '';
+                                                        const fullname = parts.join(' ') || u.full_name || u.fullName || u.name || '';
                                                         modalGroupContact.fullname = fullname;
 
-                                                        modalGroupContact.email = user.email ?? user.email_address ?? user.emailAddress ?? '';
+                                                        modalGroupContact.email = u.email ?? u.email_address ?? u.emailAddress ?? '';
 
                                                         // normalize phone to expected '9XXXXXXXXX' format (strip non-digits, country/leading zero)
                                                         modalGroupContact.phone = String(
-                                                            user.phone ?? user.mobile_no ?? user.contact_number ?? user.contactNumber ?? '',
+                                                            u.phone ?? u.mobile_no ?? u.contact_number ?? u.contactNumber ?? '',
                                                         )
                                                             .replace(/\\D/g, '')
                                                             .replace(/^63/, '')
@@ -551,7 +552,7 @@ const cartTotal = computed(() => {
 });
 
 // User state
-const user = ref(null);
+const user = ref<Record<string, any> | null>(null);
 const isLoadingUser = ref(true);
 
 // Toast notifications
@@ -723,8 +724,8 @@ function saveGuestInfo() {
 
     // Basic validation for emails and PH mobile numbers
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const isValidEmail = (e) => emailRegex.test(String(e || '').trim());
-    const isValidPhone = (p) => /^(9\d{9})$/.test(String(p || '').trim()); // expects '9XXXXXXXXX'
+    const isValidEmail = (e: unknown) => emailRegex.test(String(e || '').trim());
+    const isValidPhone = (p: unknown) => /^(9\d{9})$/.test(String(p || '').trim()); // expects '9XXXXXXXXX'
 
     if (!isValidEmail(modalContactPerson.value.email) || !isValidEmail(modalGroupContact.value.email)) {
         alert(t('validation.contactEmailsInvalid'));

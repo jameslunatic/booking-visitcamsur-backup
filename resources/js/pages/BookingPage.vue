@@ -1400,7 +1400,8 @@ const shuttleSchedules = ref<any[]>([]);
 
 const validShuttleRoutes = computed(() => {
     const routes = Array.isArray(shuttleRoutes.value) ? shuttleRoutes.value : [];
-    return routes.filter((route) => route && route.id != null);
+    // Only offer routes with a real fare; never charge an invented default.
+    return routes.filter((route) => route && route.id != null && Number(route.base_fare) > 0);
 });
 
 // Selected values for the form
@@ -1633,7 +1634,7 @@ const basePrice = computed(() => {
 // const shuttlePrice = computed(() => (shuttleService.value ? 800 * totalGuests.value : 0));
 const shuttlePrice = computed(() => {
     if (shuttleService.value && selectedRouteDetails.value) {
-        return Number(selectedRouteDetails.value.base_fare || 800) * totalGuests.value;
+        return Number(selectedRouteDetails.value.base_fare) * totalGuests.value || 0;
     }
     return 0;
 });

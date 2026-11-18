@@ -40,8 +40,8 @@
                                             loading="eager"
                                             decoding="async"
                                             @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
+                                                (e: Event) => {
+                                                    (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                                 }
                                             "
                                         />
@@ -308,7 +308,7 @@
                                 class="block h-auto w-full object-contain"
                                 loading="lazy"
                                 decoding="async"
-                                @error="(event) => (event.target.src = '/images/logo_blue.png')"
+                                @error="(event: Event) => ((event.target as HTMLImageElement).src = '/images/logo_blue.png')"
                             />
 
                         </div>
@@ -378,8 +378,8 @@
                                 loading="lazy"
                                 decoding="async"
                                 @error="
-                                    (e) => {
-                                        e.target.src = '/images/logo_blue.png';
+                                    (e: Event) => {
+                                        (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                     }
                                 "
                             />
@@ -466,8 +466,8 @@
                                         loading="lazy"
                                         decoding="async"
                                         @error="
-                                            (e) => {
-                                                e.target.src = '/images/logo_blue.png';
+                                            (e: Event) => {
+                                                (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                             }
                                         "
                                     />
@@ -621,8 +621,8 @@
                                             loading="lazy"
                                             decoding="async"
                                             @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
+                                                (e: Event) => {
+                                                    (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                                 }
                                             "
                                         />
@@ -665,8 +665,8 @@
                                         loading="lazy"
                                         decoding="async"
                                         @error="
-                                            (e) => {
-                                                e.target.src = '/images/logo_blue.png';
+                                            (e: Event) => {
+                                                (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                             }
                                         "
                                     />
@@ -2024,12 +2024,12 @@ const searchQuery = ref('');
 const suggestions = ref<{ title: string; id: string }[]>([]);
 const selectedSuggestionIndex = ref(-1);
 const homeButtonIdentifier = ref(false);
-const searchResults = ref([]);
+const searchResults = ref<{ success?: boolean; results?: any[] }>({});
 const searchError = ref(null);
 
 const fetchSearch = async () => {
     if (!searchQuery.value.trim()) {
-        searchResults.value = [];
+        searchResults.value = {};
         return;
     }
 
@@ -2046,7 +2046,7 @@ const fetchSearch = async () => {
     }
 };
 
-let timeout;
+let timeout: ReturnType<typeof setTimeout> | undefined;
 
 watch(searchQuery, () => {
     clearTimeout(timeout);
@@ -2071,18 +2071,18 @@ function handleSearch() {
             // Home page search logic
             // e.g., emit event to parent or call API for packages
             homeButtonIdentifier.value = true;
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         case 'Destinations':
             // Destinations page search logic
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         case 'Articles':
             // Articles page search logic
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         default:
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
     }
 }
@@ -2130,7 +2130,7 @@ const tourWithCart = computed(() => {
 // });
 
 const accomodationWithCart = computed(() => {
-    const accommodations = accomodation.value.filter((item) => !item.seasonal_tags?.some((tag) => tag.slug === 'featured-event'));
+    const accommodations = accomodation.value.filter((item) => !item.seasonal_tags?.some((tag: { slug: string }) => tag.slug === 'featured-event'));
 
     const groups = new Map<string, any>();
 
@@ -2232,7 +2232,8 @@ function addToTripCart(item: any) {
         adult: pax,
         child: 0,
         senior: 0,
-        type: isTourPackage ? 'tour_package' : 'accommodation',
+        type: (isTourPackage ? 'tour_package' : 'accommodation') as 'tour_package' | 'accommodation',
+        seasonal_tags: item?.seasonal_tags ?? [],
     };
 
     addToCart(cartItem);
@@ -2847,7 +2848,7 @@ watch(introBanner, (newVal) => {
 // }
 //
 //
-function isPackageInCart(pkg): boolean {
+function isPackageInCart(pkg: { id: string | number }): boolean {
     const cartItems = getCartItems.value;
     return cartItems.some((item) => item.id === pkg.id.toString());
 }

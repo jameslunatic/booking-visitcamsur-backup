@@ -3,6 +3,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
+import { flyToCart } from '@/composables/useFlyToCart';
 import { useToast } from '@/composables/useToast';
 import { t } from '@/utils/i18n';
 import { Head, Link } from '@inertiajs/vue3';
@@ -68,7 +69,7 @@ const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
 // Cart functionality
-const { addToCart: addToCartComposable, getCartItems } = useCart();
+const { addToCart: addToCartComposable, removeAllById, getCartItems } = useCart();
 const { showSuccess } = useToast();
 
 // Demo packages removed: never show invented ratings, booking counts or prices when the API fails.
@@ -293,8 +294,18 @@ async function fetchUserLikedPackages() {
     }
 }
 
+// The cart icon is a toggle: a second click takes the package out of the cart again.
+function toggleCart(pkg: TourPackage, event?: Event) {
+    if (isPackageInCart(pkg)) {
+        removeAllById(pkg.id.toString());
+        return;
+    }
+
+    addToCart(pkg);
+    flyToCart((event?.currentTarget as HTMLElement | null) ?? null);
+}
+
 function addToCart(pkg: TourPackage) {
-    console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
 
     // Get the lowest price tier (not just price)
     let lowestTier = null;
@@ -343,10 +354,11 @@ function addToCart(pkg: TourPackage) {
         child: 0,
         senior: 0,
         type: 'tour_package' as const,
+        seasonal_tags: [],
     };
 
     addToCartComposable(cartItem);
-    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name }), t('cart.addedTitle'));
+    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name || '' }), t('cart.addedTitle'));
 }
 
 function bookNow(pkg: TourPackage) {
@@ -801,12 +813,14 @@ onMounted(() => {
                                     <div class="mt-2 flex w-full items-center gap-1.5">
                                         <!-- Add to Trip -->
                                         <button
-                                            @click.stop.prevent="addToCart(pkg)"
-                                            :disabled="pkg._isInCart"
+                                            @click.stop.prevent="toggleCart(pkg, $event)"
+                                            :aria-pressed="pkg._isInCart"
+                                            :aria-label="pkg._isInCart ? $t('actions.removeFromCart') : $t('actions.addToTripCart')"
+                                            :title="pkg._isInCart ? $t('actions.removeFromCart') : $t('actions.addToTripCart')"
                                             :class="[
                                                 'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold transition-colors',
                                                 pkg._isInCart
-                                                    ? 'cursor-not-allowed border border-green-300 bg-green-100 text-green-700'
+                                                    ? 'border border-green-300 bg-green-100 text-green-700 hover:bg-green-200'
                                                     : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                                             ]"
                                         >
