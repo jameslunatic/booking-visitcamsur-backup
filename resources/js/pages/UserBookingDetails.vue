@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { t } from '@/utils/i18n';
-import { ref, onMounted, defineEmits } from 'vue';
+import { ref, onMounted } from 'vue';
 import Payment from '@/components/Payment.vue';
+import ReviewForm, { type ReviewPayload } from '@/components/ReviewForm.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import axios from 'axios';
@@ -22,8 +23,6 @@ const selectedPaymentMethodCode = ref('');
 const paymentMethods = ref<Array<{ code: string; name: string; description?: string; type?: string; available?: boolean }>>([]);
 const loadingPaymentMethods = ref(false);
 const showCancelConfirm = ref(false);
-const selectedRating = ref(0);
-const hoverRating = ref(0);
 
 async function fetchUser() {
   const token = localStorage.getItem('token');
@@ -99,39 +98,15 @@ function formatDate(value?: string) {
   });
 }
 
-const emit = defineEmits(['update:rating'])
-
-const reviewForm = ref({
-  title: '',
-  description: '',
-  rating: 0
-})
 const reviewSubmitting = ref(false)
 const reviewError = ref('')
 const reviewSubmitted = ref(false)
 
-const setRating = (rating: any) => {
-  // If clicking the same rating, reset to 0
-  selectedRating.value = selectedRating.value === rating ? 0 : rating
-  reviewForm.value.rating = selectedRating.value
-  emit('update:rating', selectedRating.value)
-}
-
-const resetReviewForm = () => {
-  reviewForm.value = { title: '', description: '', rating: 0 }
-  selectedRating.value = 0
-  reviewError.value = ''
-}
-
 // A review belongs to the stay: the API needs booking_id and checks eligibility itself.
-const submitReview = async () => {
+// ReviewForm validates the stars and title before it emits.
+const submitReview = async (payload: ReviewPayload) => {
   const token = localStorage.getItem('token')
   if (!token || !booking.value?.id || reviewSubmitting.value) return
-
-  if (!reviewForm.value.rating || !reviewForm.value.title.trim()) {
-    reviewError.value = t('bookingDetails.reviewIncomplete')
-    return
-  }
 
   reviewSubmitting.value = true
   reviewError.value = ''
@@ -140,9 +115,9 @@ const submitReview = async () => {
       `${API_BASE}/reviews`,
       {
         booking_id: booking.value.id,
-        title: reviewForm.value.title.trim(),
-        description: reviewForm.value.description,
-        rating: reviewForm.value.rating
+        title: payload.title,
+        description: payload.description,
+        rating: payload.rating
       },
       {
         headers: {
@@ -152,7 +127,6 @@ const submitReview = async () => {
         }
       }
     )
-    resetReviewForm()
     reviewSubmitted.value = true
     booking.value.can_be_reviewed = false
   } catch {
@@ -375,79 +349,7 @@ async function cancelBooking() {
         <div v-if="reviewSubmitted" class="rounded-xl border border-green-200 bg-green-50 p-4 md:p-5 text-sm font-semibold text-green-700">
           {{ $t('bookingDetails.reviewSubmitted') }}
         </div>
-        <div v-else-if="user && booking.can_be_reviewed" class="rounded-xl border border-sky-200 bg-sky-50 p-4 md:p-5">
-          <div class="text-sm font-semibold text-sky-700 mb-2">{{ $t('bookingDetails.leaveRating') }}</div>
-          <p class="text-xs text-sky-700 mb-3">{{ $t('bookingDetails.ratingPrompt') }}</p>
-          <div class="flex justify-center items-center mx-auto gap-6">
-            <div
-              v-for="rating in 5"
-              :key="rating"
-              class="cursor-pointer transition-opacity duration-200"
-              @mouseenter="hoverRating = rating"
-              @mouseleave="hoverRating = 0"
-              @click="setRating(rating)"
-              :class="{
-                'opacity-100': rating <= (hoverRating || selectedRating),
-                'opacity-20 hover:opacity-100': rating > (hoverRating || selectedRating)
-              }"
-            >
-              <svg
-                width="46"
-                height="44"
-                viewBox="0 0 46 44"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
-                  d="M20.2476 1.72417C20.4932 1.20172 20.8824 0.759966 21.3698 0.450538C21.8572 0.141111 22.4226 -0.0231934 23 -0.0231934C23.5773 -0.0231934 24.1427 0.141111 24.6301 0.450538C25.1175 0.759966 25.5067 1.20172 25.7523 1.72417L31.026 12.9488L43.3327 14.4953C43.9056 14.5672 44.4463 14.8008 44.8913 15.1687C45.3363 15.5366 45.6674 16.0235 45.8459 16.5726C46.0244 17.1217 46.0428 17.7103 45.8991 18.2695C45.7554 18.8287 45.4554 19.3354 45.0343 19.7305L35.9879 28.2151L38.3191 40.3962C38.4276 40.9633 38.3726 41.5496 38.1602 42.0865C37.9478 42.6235 37.5868 43.0889 37.1196 43.4282C36.6524 43.7676 36.0983 43.967 35.5219 44.0031C34.9456 44.0392 34.371 43.9104 33.8651 43.6319L23 37.6501L12.1348 43.6319C11.629 43.9104 11.0543 44.0392 10.478 44.0031C9.90165 43.967 9.34747 43.7676 8.88029 43.4282C8.41311 43.0889 8.05216 42.6235 7.83976 42.0865C7.62735 41.5496 7.57229 40.9633 7.68086 40.3962L10.012 28.2151L0.965594 19.7305C0.544479 19.3354 0.244562 18.8287 0.100848 18.2695C-0.0428652 17.7103 -0.0244455 17.1217 0.154031 16.5726C0.332507 16.0235 0.663577 15.5366 1.10862 15.1687C1.55366 14.8008 2.09433 14.5672 2.66724 14.4953L14.9739 12.9488L20.2476 1.72417Z"
-                  fill="url(#paint0_linear)"
-                />
-                <defs>
-                  <linearGradient
-                    id="paint0_linear"
-                    x1="45"
-                    y1="44"
-                    x2="1"
-                    y2="0"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stop-color="#FB9928" />
-                    <stop offset="0.628" stop-color="#FFD800" />
-                    <stop offset="1" stop-color="#FFD800" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-          </div>
-          <p class="text-xs text-sky-700 mt-6 mb-3">{{ $t('bookingDetails.tellUs') }}</p>
-          <!-- Title input -->
-          <input
-            v-model="reviewForm.title"
-            type="text"
-            :placeholder="$t('bookingDetails.reviewTitlePlaceholder')"
-            class="w-full border rounded-lg p-2  focus:outline-none focus:ring focus:ring-yellow-400"
-          />
-          <textarea
-            v-model="reviewForm.description"
-            :placeholder="$t('bookingDetails.reviewPlaceholder')"
-            class="w-full h-44 border rounded-lg mt-3 text-xs p-2 focus:outline-none focus:ring focus:ring-yellow-400 resize-none overflow-y-auto align-top"
-          ></textarea>
-          <p v-if="reviewError" class="text-xs text-red-600 mt-2">{{ reviewError }}</p>
-          <div class="flex items-center mx-auto w-full mt-3 gap-3">
-            <div class="border rounded-xl w-full p-3 border-red-100">
-              <button type="button" @click="resetReviewForm" :disabled="reviewSubmitting" class="w-full text-sm font-semibold">
-                  {{ $t('bookingDetails.resetForm') }}
-              </button>
-            </div>
-            <div class="border rounded-xl w-full p-3">
-              <button type="button" @click="submitReview" :disabled="reviewSubmitting" class="w-full text-sm font-semibold disabled:opacity-50">
-                  {{ $t('bookingDetails.submit') }}
-              </button>
-            </div>
-          </div>
-        </div>
+        <ReviewForm v-else-if="user && booking.can_be_reviewed" :submitting="reviewSubmitting" :error="reviewError" @submit="submitReview" />
       </div>
     </div>
   </main>

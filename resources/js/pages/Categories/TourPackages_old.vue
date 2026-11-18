@@ -64,48 +64,8 @@ const sortBy = ref<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc' | 
 const { addToCart: addToCartComposable, getCartItems } = useCart();
 const { showSuccess } = useToast();
 
-const demoPackages = [
-    {
-        id: 1,
-        title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, CamSur',
-        description: 'Cool off, unwind, and enjoy nature at its best.',
-        rating: 4.9,
-        booked: 100,
-        price: 3500,
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 2,
-        title: 'Caramoan Island Hopping',
-        location: 'Caramoan, CamSur',
-        description: 'Explore the stunning islands and beaches of Caramoan.',
-        rating: 4.8,
-        booked: 85,
-        price: 4200,
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 3,
-        title: 'Mt. Isarog Adventure',
-        location: 'Naga City, CamSur',
-        description: 'Hike and discover the beauty of Mt. Isarog National Park.',
-        rating: 4.7,
-        booked: 60,
-        price: 3800,
-        image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 4,
-        title: 'CWC Wakeboarding Experience',
-        location: 'Pili, CamSur',
-        description: 'Try wakeboarding at the world-class CWC park.',
-        rating: 4.9,
-        booked: 150,
-        price: 5000,
-        image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
-    },
-];
+// Demo packages removed: never show invented ratings, booking counts or prices when the API fails.
+const demoPackages: any[] = [];
 
 function getPackageImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
@@ -324,6 +284,7 @@ function addToCart(pkg: TourPackage) {
         child: 0,
         senior: 0,
         type: 'tour_package' as const,
+        seasonal_tags: [],
     };
 
     addToCartComposable(cartItem);
@@ -420,7 +381,7 @@ onMounted(() => {
                             </div>
                             <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-0.5 text-yellow-500">
+                                <span v-if="pkg.rating > 0" class="flex items-center gap-0.5 text-yellow-500">
                                     <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path
                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
@@ -428,8 +389,8 @@ onMounted(() => {
                                     </svg>
                                     {{ pkg.rating }}
                                 </span>
-                                <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked }} Booked</span>
+                                <span v-if="pkg.rating > 0 && pkg.booked > 0" class="text-gray-400">|</span>
+                                <span v-if="pkg.booked > 0" class="text-gray-500">{{ $t('common.bookedCount', { count: pkg.booked }) }}</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-[var(--color-skyblue)] md:text-lg">
                                 from ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-gray-500 md:text-sm">per person</span>
@@ -495,13 +456,13 @@ onMounted(() => {
                             <div class="mb-2 line-clamp-3 text-xs text-gray-600">{{ pkg.description || pkg.summary || '' }}</div>
                             <!-- Rating and booked -->
                             <div class="mb-3 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-1 text-yellow-500">
+                                <span v-if="(pkg.total_reviews ?? 0) > 0" class="flex items-center gap-1 text-yellow-500">
                                     <img src="/images/star.svg" alt="Vector" class="h-3 w-3" />
                                     <span class="font-bold text-amber-500">{{ formatRating(pkg.average_rating) }}</span>
-                                    <span class="text-gray-500">({{ pkg.total_reviews ?? 0 }})</span>
+                                    <span class="text-gray-500">({{ pkg.total_reviews }})</span>
                                 </span>
-                                <span class="text-gray-400">•</span>
-                                <span class="text-gray-600">{{ pkg.total_bookings ?? 0 }} Booked</span>
+                                <span v-if="(pkg.total_reviews ?? 0) > 0 && (pkg.total_bookings ?? 0) > 0" class="text-gray-400">•</span>
+                                <span v-if="(pkg.total_bookings ?? 0) > 0" class="text-gray-600">{{ $t('common.bookedCount', { count: pkg.total_bookings ?? 0 }) }}</span>
                             </div>
                             <!-- Price and promo tag badge -->
                             <div class="mt-auto flex items-center justify-between">

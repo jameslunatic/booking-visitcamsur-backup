@@ -83,7 +83,12 @@ export function useCart() {
         }
     };
 
-    const updateQuantity = (itemId: string, quantity: number, date?: string) => {
+    // Remove every cart entry of one package (the same package can be in the cart on several dates).
+    const removeAllById = (itemId: string) => {
+        cartItems.value = cartItems.value.filter((item) => item.id !== itemId);
+    };
+
+    const updateQuantity =(itemId: string, quantity: number, date?: string) => {
         const item = cartItems.value.find((item) => item.id === itemId && item.date === date);
         if (item) {
             if (quantity <= 0) {
@@ -127,6 +132,7 @@ export function useCart() {
         isCartOpen,
         addToCart,
         removeFromCart,
+        removeAllById,
         updateQuantity,
         clearCart,
         getCartItemCount,

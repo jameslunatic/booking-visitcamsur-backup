@@ -40,8 +40,8 @@
                                             loading="eager"
                                             decoding="async"
                                             @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
+                                                (e: Event) => {
+                                                    (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                                 }
                                             "
                                         />
@@ -308,7 +308,7 @@
                                 class="block h-auto w-full object-contain"
                                 loading="lazy"
                                 decoding="async"
-                                @error="(event) => (event.target.src = '/images/logo_blue.png')"
+                                @error="(event: Event) => ((event.target as HTMLImageElement).src = '/images/logo_blue.png')"
                             />
 
                         </div>
@@ -378,8 +378,8 @@
                                 loading="lazy"
                                 decoding="async"
                                 @error="
-                                    (e) => {
-                                        e.target.src = '/images/logo_blue.png';
+                                    (e: Event) => {
+                                        (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                     }
                                 "
                             />
@@ -466,8 +466,8 @@
                                         loading="lazy"
                                         decoding="async"
                                         @error="
-                                            (e) => {
-                                                e.target.src = '/images/logo_blue.png';
+                                            (e: Event) => {
+                                                (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                             }
                                         "
                                     />
@@ -535,6 +535,9 @@
                     </Link>
                 </div>
             </div>
+        </section>
+        <section v-else class="mx-auto w-full max-w-full px-4 py-10 text-center">
+            <p class="text-base text-gray-600 md:text-lg">{{ $t('home.eventsEmptyState') }}</p>
         </section>
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-12 md:py-14">
@@ -618,8 +621,8 @@
                                             loading="lazy"
                                             decoding="async"
                                             @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
+                                                (e: Event) => {
+                                                    (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                                 }
                                             "
                                         />
@@ -662,8 +665,8 @@
                                         loading="lazy"
                                         decoding="async"
                                         @error="
-                                            (e) => {
-                                                e.target.src = '/images/logo_blue.png';
+                                            (e: Event) => {
+                                                (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                             }
                                         "
                                     />
@@ -2021,12 +2024,12 @@ const searchQuery = ref('');
 const suggestions = ref<{ title: string; id: string }[]>([]);
 const selectedSuggestionIndex = ref(-1);
 const homeButtonIdentifier = ref(false);
-const searchResults = ref([]);
+const searchResults = ref<{ success?: boolean; results?: any[] }>({});
 const searchError = ref(null);
 
 const fetchSearch = async () => {
     if (!searchQuery.value.trim()) {
-        searchResults.value = [];
+        searchResults.value = {};
         return;
     }
 
@@ -2043,7 +2046,7 @@ const fetchSearch = async () => {
     }
 };
 
-let timeout;
+let timeout: ReturnType<typeof setTimeout> | undefined;
 
 watch(searchQuery, () => {
     clearTimeout(timeout);
@@ -2068,18 +2071,18 @@ function handleSearch() {
             // Home page search logic
             // e.g., emit event to parent or call API for packages
             homeButtonIdentifier.value = true;
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         case 'Destinations':
             // Destinations page search logic
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         case 'Articles':
             // Articles page search logic
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         default:
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
     }
 }
@@ -2127,7 +2130,7 @@ const tourWithCart = computed(() => {
 // });
 
 const accomodationWithCart = computed(() => {
-    const accommodations = accomodation.value.filter((item) => !item.seasonal_tags?.some((tag) => tag.slug === 'featured-event'));
+    const accommodations = accomodation.value.filter((item) => !item.seasonal_tags?.some((tag: { slug: string }) => tag.slug === 'featured-event'));
 
     const groups = new Map<string, any>();
 
@@ -2229,7 +2232,8 @@ function addToTripCart(item: any) {
         adult: pax,
         child: 0,
         senior: 0,
-        type: isTourPackage ? 'tour_package' : 'accommodation',
+        type: (isTourPackage ? 'tour_package' : 'accommodation') as 'tour_package' | 'accommodation',
+        seasonal_tags: item?.seasonal_tags ?? [],
     };
 
     addToCart(cartItem);
@@ -2250,88 +2254,8 @@ function bookNow(item: any) {
     }
 }
 
-const demoPackages = computed(() => [
-    {
-        id: 1,
-        title: t('home.demoPackages.nalatala.title'),
-        location: t('home.demoPackages.nalatala.location'),
-        description: t('home.demoPackages.nalatala.description'),
-        rating: 4.9,
-        booked: 100,
-        price: 3500,
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 2,
-        title: t('home.demoPackages.caramoan.title'),
-        location: t('home.demoPackages.caramoan.location'),
-        description: t('home.demoPackages.caramoan.description'),
-        rating: 4.8,
-        booked: 85,
-        price: 4200,
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 3,
-        title: t('home.demoPackages.isarog.title'),
-        location: t('home.demoPackages.isarog.location'),
-        description: t('home.demoPackages.isarog.description'),
-        rating: 4.7,
-        booked: 60,
-        price: 3800,
-        image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 4,
-        title: t('home.demoPackages.cwc.title'),
-        location: t('home.demoPackages.cwc.location'),
-        description: t('home.demoPackages.cwc.description'),
-        rating: 4.9,
-        booked: 150,
-        price: 5000,
-        image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 5,
-        title: t('home.demoPackages.malabsay.title'),
-        location: t('home.demoPackages.malabsay.location'),
-        description: t('home.demoPackages.malabsay.description'),
-        rating: 4.6,
-        booked: 70,
-        price: 3200,
-        image: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 6,
-        title: t('home.demoPackages.buhi.title'),
-        location: t('home.demoPackages.buhi.location'),
-        description: t('home.demoPackages.buhi.description'),
-        rating: 4.5,
-        booked: 55,
-        price: 3100,
-        image: 'https://images.unsplash.com/photo-1465101178521-c1a9136a3fd8?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 7,
-        title: t('home.demoPackages.iriga.title'),
-        location: t('home.demoPackages.iriga.location'),
-        description: t('home.demoPackages.iriga.description'),
-        rating: 4.7,
-        booked: 40,
-        price: 3600,
-        image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 8,
-        title: t('home.demoPackages.sabang.title'),
-        location: t('home.demoPackages.sabang.location'),
-        description: t('home.demoPackages.sabang.description'),
-        rating: 4.8,
-        booked: 90,
-        price: 4000,
-        image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80',
-    },
-]);
+// Demo packages removed: never show invented ratings, booking counts or prices when the API fails.
+const demoPackages = computed(() => [] as any[]);
 
 const currentPage = ref(1);
 const lastPage = ref(1);
@@ -2924,7 +2848,7 @@ watch(introBanner, (newVal) => {
 // }
 //
 //
-function isPackageInCart(pkg): boolean {
+function isPackageInCart(pkg: { id: string | number }): boolean {
     const cartItems = getCartItems.value;
     return cartItems.some((item) => item.id === pkg.id.toString());
 }

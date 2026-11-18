@@ -42,8 +42,15 @@ const lookup = (locale: Locale, key: string): string | undefined => {
     return typeof node === 'string' && node !== '' ? node : undefined;
 };
 
+// `{name}` inserts a param; `{name|one|other}` picks the singular when the param equals 1 (e.g. `{days} {days|day|days}`).
 const interpolate = (text: string, params?: Record<string, string | number>) =>
-    params ? text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match)) : text;
+    params
+        ? text
+              .replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (match, name, one, other) =>
+                  name in params ? (Number(params[name]) === 1 ? one : other) : match,
+              )
+              .replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match))
+        : text;
 
 /**
  * Translate a key such as `navigation.tourPackages`, with `{name}` placeholders.

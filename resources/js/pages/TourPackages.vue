@@ -3,6 +3,7 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
+import { flyToCart } from '@/composables/useFlyToCart';
 import { useToast } from '@/composables/useToast';
 import { t } from '@/utils/i18n';
 import { Head, Link } from '@inertiajs/vue3';
@@ -68,51 +69,11 @@ const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
 // Cart functionality
-const { addToCart: addToCartComposable, getCartItems } = useCart();
+const { addToCart: addToCartComposable, removeAllById, getCartItems } = useCart();
 const { showSuccess } = useToast();
 
-const demoPackages = [
-    {
-        id: 1,
-        title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, CamSur',
-        description: 'Cool off, unwind, and enjoy nature at its best.',
-        rating: 4.9,
-        booked: 100,
-        price: 3500,
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 2,
-        title: 'Caramoan Island Hopping',
-        location: 'Caramoan, CamSur',
-        description: 'Explore the stunning islands and beaches of Caramoan.',
-        rating: 4.8,
-        booked: 85,
-        price: 4200,
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 3,
-        title: 'Mt. Isarog Adventure',
-        location: 'Naga City, CamSur',
-        description: 'Hike and discover the beauty of Mt. Isarog National Park.',
-        rating: 4.7,
-        booked: 60,
-        price: 3800,
-        image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 4,
-        title: 'CWC Wakeboarding Experience',
-        location: 'Pili, CamSur',
-        description: 'Try wakeboarding at the world-class CWC park.',
-        rating: 4.9,
-        booked: 150,
-        price: 5000,
-        image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
-    },
-];
+// Demo packages removed: never show invented ratings, booking counts or prices when the API fails.
+const demoPackages: any[] = [];
 
 function getPackageImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
@@ -333,8 +294,18 @@ async function fetchUserLikedPackages() {
     }
 }
 
+// The cart icon is a toggle: a second click takes the package out of the cart again.
+function toggleCart(pkg: TourPackage, event?: Event) {
+    if (isPackageInCart(pkg)) {
+        removeAllById(pkg.id.toString());
+        return;
+    }
+
+    addToCart(pkg);
+    flyToCart((event?.currentTarget as HTMLElement | null) ?? null);
+}
+
 function addToCart(pkg: TourPackage) {
-    console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
 
     // Get the lowest price tier (not just price)
     let lowestTier = null;
@@ -383,10 +354,11 @@ function addToCart(pkg: TourPackage) {
         child: 0,
         senior: 0,
         type: 'tour_package' as const,
+        seasonal_tags: [],
     };
 
     addToCartComposable(cartItem);
-    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name }), t('cart.addedTitle'));
+    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name || '' }), t('cart.addedTitle'));
 }
 
 function bookNow(pkg: TourPackage) {
@@ -758,7 +730,7 @@ onMounted(() => {
 
                                     <!-- RIGHT -->
                                     <div class="flex shrink-0 flex-col items-end gap-0.5">
-                                        <span class="flex items-center gap-1 whitespace-nowrap">
+                                        <span v-if="pkg.total_reviews > 0" class="flex items-center gap-1 whitespace-nowrap">
                                             <svg class="-mt-0.5 h-3 w-3 text-yellow-500 md:h-3.5 md:w-3.5" fill="currentColor" viewBox="0 0 20 20">
                                                 <path
                                                     d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
@@ -841,12 +813,14 @@ onMounted(() => {
                                     <div class="mt-2 flex w-full items-center gap-1.5">
                                         <!-- Add to Trip -->
                                         <button
-                                            @click.stop.prevent="addToCart(pkg)"
-                                            :disabled="pkg._isInCart"
+                                            @click.stop.prevent="toggleCart(pkg, $event)"
+                                            :aria-pressed="pkg._isInCart"
+                                            :aria-label="pkg._isInCart ? $t('actions.removeFromCart') : $t('actions.addToTripCart')"
+                                            :title="pkg._isInCart ? $t('actions.removeFromCart') : $t('actions.addToTripCart')"
                                             :class="[
                                                 'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold transition-colors',
                                                 pkg._isInCart
-                                                    ? 'cursor-not-allowed border border-green-300 bg-green-100 text-green-700'
+                                                    ? 'border border-green-300 bg-green-100 text-green-700 hover:bg-green-200'
                                                     : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                                             ]"
                                         >

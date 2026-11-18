@@ -14,15 +14,19 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
-            <main class="flex-1">
+            <main v-if="!loadError" class="flex-1">
                 <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
                     <!-- Breadcrumb -->
                     <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" :aria-label="$t('common.breadcrumb')">
-                        <span>{{ $t('nav.tourPackages') }}</span>
-                        <span class="mx-1">&gt;</span>
-                        <span>{{ packageData?.category || 'Falls' }}</span>
-                        <span class="mx-1">&gt;</span>
-                        <span>{{ packageData?.title || 'Nalalata Falls Day Tour Package' }}</span>
+                        <span>{{ isAccommodation ? $t('nav.stayAndPackages') : $t('nav.tourPackages') }}</span>
+                        <template v-if="packageData?.category">
+                            <span class="mx-1">&gt;</span>
+                            <span>{{ packageData.category }}</span>
+                        </template>
+                        <template v-if="packageData?.title">
+                            <span class="mx-1">&gt;</span>
+                            <span>{{ packageData.title }}</span>
+                        </template>
                     </nav>
 
                     <!-- Page Title -->
@@ -46,12 +50,12 @@
                             />
                             <div class="items-center p-4 md:p-6">
                                 <h3 class="text-lg font-semibold text-gray-900 md:text-2xl">
-                                    <span>{{ packageData?.title || 'Nalalata falls day tour package' }}</span>
+                                    <span>{{ packageData?.title ?? '' }}</span>
                                 </h3>
                             </div>
                             <div class="p-4 md:px-6">
                                 <h3 class="text-sm font-normal text-gray-900 md:text-base">
-                                    <span>{{ packageData?.description || 'Nalalata falls day tour package' }}</span>
+                                    <span>{{ packageData?.description ?? '' }}</span>
                                 </h3>
                             </div>
                         </div>
@@ -856,7 +860,7 @@
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.package') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.title || 'Nalalata Falls Package' }}
+                                        {{ packageData?.title ?? '' }}
                                     </span>
                                 </div>
                                 <template v-if="isAccommodation">
@@ -882,13 +886,13 @@
                                 <div class="flex justify-between" v-if="!isAccommodation">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.location') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.location || 'Bula, CamSur' }}
+                                        {{ packageData?.location ?? '' }}
                                     </span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.bookDate') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ formatDate(bookingForm.bookDate) }}
+                                        {{ formatDate(bookingForm.bookDate) || $t('booking.summary.selectDate') }}
                                     </span>
                                 </div>
                                 <div v-if="!isAccommodation" class="flex justify-between">
@@ -916,13 +920,13 @@
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.leadGuest') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ contactPersonFullName || 'Surname, First Name' }}
+                                            {{ contactPersonFullName || $t('booking.summary.addGuestDetails') }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.email') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ bookingForm.contactPerson.email || 'mail@mail.com' }}
+                                            {{ bookingForm.contactPerson.email || '—' }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
@@ -931,7 +935,7 @@
                                             v-if="bookingForm.contactPerson.mobile_no === ''"
                                             class="text-sm font-medium text-gray-400 md:text-base"
                                         >
-                                            {{ '+' + selectCountryCode.dial + ' 123 456 7890' }}
+                                            —
                                         </span>
                                         <span v-else class="text-sm font-medium text-gray-400 md:text-base">
                                             {{ '+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no }}
@@ -1044,7 +1048,7 @@
                                         :referenceNo="bookingReference"
                                         :bookingReference="bookingReference"
                                         :paymentReference="paymentReference"
-                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                        :package-name="packageData?.title ?? ''"
                                         :package-price="basePrice"
                                         :payment-method="selectedMode"
                                         :payment-type="'full'"
@@ -1147,9 +1151,9 @@
 
                             <div class="mb-4 text-xs text-gray-600 md:mb-6">
                                 {{ $t('booking.agreePrefix') }}
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.termsAndConditions') }}</a>
+                                <span class="text-gray-700">{{ $t('booking.termsAndConditions') }}</span>
                                 {{ $t('common.and') }}
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.reservationPolicy') }}</a
+                                <span class="text-gray-700">{{ $t('booking.reservationPolicy') }}</span
                                 >.
                             </div>
 
@@ -1182,6 +1186,15 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </main>
+            <main v-else class="flex flex-1 items-center justify-center px-4 py-16">
+                <div role="alert" class="max-w-md text-center">
+                    <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ $t('booking.loadError') }}</h1>
+                    <p class="mb-6 text-sm text-gray-600">{{ $t('booking.loadErrorHint') }}</p>
+                    <button type="button" class="rounded-md bg-blue-600 px-5 py-2 text-sm font-semibold text-white" @click="reloadPage">
+                        {{ $t('actions.tryAgain') }}
+                    </button>
                 </div>
             </main>
 
@@ -1250,15 +1263,10 @@ onMounted(async () => {
         }
     } catch (error) {
         console.error('Error fetching package:', error);
-        packageData.value = {
-            title: 'Nalalata Falls Day Tour Package',
-            category: 'Falls',
-            location: 'Bula, CamSur',
-            images: [{ url: '/images/banners/CWC 1.png' }],
-            pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
-        };
-        pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
-        selectedTier.value = pricingTiers.value[0]?.pax || 1;
+        // Never show invented package details or prices when the API fails.
+        packageData.value = null;
+        pricingTiers.value = [];
+        loadError.value = true;
     }
     loading.value = false;
 });
@@ -1380,6 +1388,8 @@ const isLoadingUser = ref(true);
 
 const packageData = ref<any>(null);
 const loading = ref(true);
+const loadError = ref(false);
+const reloadPage = () => window.location.reload();
 const isAccommodation = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('type') === 'accommodation';
 const bedType = ref<string>('');
 const shuttleService = ref(false);
@@ -1390,7 +1400,8 @@ const shuttleSchedules = ref<any[]>([]);
 
 const validShuttleRoutes = computed(() => {
     const routes = Array.isArray(shuttleRoutes.value) ? shuttleRoutes.value : [];
-    return routes.filter((route) => route && route.id != null);
+    // Only offer routes with a real fare; never charge an invented default.
+    return routes.filter((route) => route && route.id != null && Number(route.base_fare) > 0);
 });
 
 // Selected values for the form
@@ -1623,7 +1634,7 @@ const basePrice = computed(() => {
 // const shuttlePrice = computed(() => (shuttleService.value ? 800 * totalGuests.value : 0));
 const shuttlePrice = computed(() => {
     if (shuttleService.value && selectedRouteDetails.value) {
-        return Number(selectedRouteDetails.value.base_fare || 800) * totalGuests.value;
+        return Number(selectedRouteDetails.value.base_fare) * totalGuests.value || 0;
     }
     return 0;
 });
@@ -2121,7 +2132,7 @@ function onImageError(event: Event) {
     if (target) target.src = '/images/logo_blue.png';
 }
 function formatDate(dateString: string) {
-    if (!dateString) return 'Tuesday - 19 Sept 2025';
+    if (!dateString) return '';
     const date = new Date(dateString);
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
@@ -2418,22 +2429,7 @@ async function proceedToPayment() {
     // Validate guest names and ages
     travelerErrors.value = [];
 
-    // Ensure traveler count matches the selected tour tier
-    if (!isAccommodation && selectedTier.value?.pax) {
-        const requiredTravelerCount = Number(selectedTier.value.pax);
-        const firstTraveler = travelers.value[0];
-
-        while (travelers.value.length < requiredTravelerCount) {
-            travelers.value.push({
-                name: firstTraveler?.name || '',
-                age: firstTraveler?.age ?? null,
-            });
-        }
-
-        if (travelers.value.length > requiredTravelerCount) {
-            travelers.value.splice(requiredTravelerCount);
-        }
-    }
+    // Traveler count is kept in sync with the tier by the selectedTier watcher, not here.
 
     for (let i = 0; i < totalGuests.value; i++) {
         const traveler = travelers.value[i];

@@ -515,7 +515,7 @@ onUnmounted(() => {
                     @mouseenter="handleMouseEnter"
                     @mouseleave="handleMouseLeave"
                 >
-                    <a :href="route('trip-cart')" class="relative">
+                    <a :href="route('trip-cart')" class="relative" data-cart-target>
                         <svg v-if="!isScrolled" width="24" height="24" viewBox="0 0 145 131" fill="white" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 fill-rule="evenodd"
@@ -605,7 +605,7 @@ onUnmounted(() => {
                     @mouseenter="handleMouseEnter"
                     @mouseleave="handleMouseLeave"
                 >
-                    <a :href="route('trip-cart')" class="relative">
+                    <a :href="route('trip-cart')" class="relative" data-cart-target>
                         <svg v-if="!isScrolled" width="24" height="24" viewBox="0 0 145 131" fill="white" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 fill-rule="evenodd"

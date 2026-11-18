@@ -226,7 +226,7 @@ onMounted(() => {
                         :alt="hotel.title || 'Hotel Image'"
                         class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
-                    <div class="absolute bottom-2 right-2 rounded-full bg-black bg-opacity-60 px-2 py-1 text-xs font-semibold text-white">
+                    <div v-if="(hotel.average_rating || hotel.rating || 0) > 0" class="absolute bottom-2 right-2 rounded-full bg-black bg-opacity-60 px-2 py-1 text-xs font-semibold text-white">
                         ★ {{ formatRating(hotel.average_rating || hotel.rating) }}
                     </div>
                 </div>
@@ -245,7 +245,7 @@ onMounted(() => {
                         <span class="line-clamp-1">{{ hotel.location || 'CamSur' }}</span>
                     </div>
 
-                    <div class="mb-3 flex items-center">
+                    <div v-if="(hotel.total_reviews || 0) > 0" class="mb-3 flex items-center">
                         <div class="flex items-center text-amber-400">
                             <svg v-for="i in 5" :key="i"
                                 class="h-4 w-4"

@@ -109,7 +109,7 @@ const fetchUser = async () => {
                                 aria-label="Instagram"
                                 class="flex w-full space-x-4 rounded-lg p-3 text-lg transition-colors hover:bg-white/5 hover:text-blue-600 sm:text-xl md:w-auto md:justify-start"
                             >
-                                <img src="/images/InstaNew.svg" alt="Instagram" class="h-8 w-8 sm:h-10 sm:w-10" />
+                                <img src="/images/instaNew.svg" alt="Instagram" class="h-8 w-8 sm:h-10 sm:w-10" />
                                 <span class="sm:inline">Instagram</span>
                             </a>
                             <a

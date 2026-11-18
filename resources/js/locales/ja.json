@@ -79,7 +79,7 @@
         "signingIn": "ログイン中...",
         "noAccount": "アカウントをお持ちでない方",
         "createFreeAccount": "無料アカウントを作成 →",
-        "copyright": "© 2025 Visit CamSur。カマリネス・スルの魅力を発見しましょう。",
+        "copyright": "© {year} Visit CamSur。カマリネス・スルの魅力を発見しましょう。",
         "invalidCredentials": "ログイン情報が正しくありません",
         "createAccount": "アカウントを作成",
         "registerIntro": "簡単なステップで冒険を始めましょう",
@@ -211,9 +211,11 @@
     },
     "nav": {
         "home": "ホーム",
-        "tourPackages": "ツアーパッケージ",
+        "tourPackages": "ツアー＆アクティビティ",
         "accommodations": "宿泊",
-        "experiences": "体験",
+        "experiences": "カムスールを発見",
+        "stayAndPackages": "宿泊＆パッケージ",
+        "toursAndActivities": "ツアー＆アクティビティ",
         "events": "イベント",
         "articles": "記事",
         "shuttle": "シャトル",
@@ -428,6 +430,7 @@
         "discoverCamSur": "カムスールを発見",
         "upcomingEventsIntro": "カムスールで開催される祭り、スポーツ、お祝い、体験をご覧ください。",
         "viewAllEvents": "すべてのイベントを見る",
+        "eventsEmptyState": "現在、開催予定のイベントはありません。また近日中にご確認ください。",
         "freeEvent": "無料イベント",
         "viewEvent": "イベントを見る →",
         "viewAll": "すべて見る",
@@ -534,6 +537,8 @@
         "date": "日付:",
         "totalAmount": "合計金額",
         "packageSelection": "パッケージ選択",
+        "loadError": "このパッケージを読み込めませんでした",
+        "loadErrorHint": "接続を確認して、もう一度お試しください。予約はされていません。",
         "registrationProcess": "予約・登録の流れ",
         "registrationInstructions": "まずQRコードをスキャンするか、提供されたリンクにアクセスして予約手続きを進めてください。パッケージを選択して予約すると、予約確認書が発行されます。登録フォームに記入する前に、この確認書を予約の証明として添付する必要があります。予約確認書が提出され確認された後にのみ受付が完了します。",
         "details": "予約内容",
@@ -626,6 +631,8 @@
             "maxPax": "最大人数:",
             "location": "所在地:",
             "bookDate": "予約日:",
+            "selectDate": "日付を選択してください",
+            "addGuestDetails": "宿泊者情報を入力してください",
             "time": "時間:",
             "pax": "人数:",
             "adults": "大人:",
@@ -723,6 +730,16 @@
         "emptyPastHint": "旅行が終わると、過去の予約がここに表示されます。",
         "emptyUpcoming": "今後の予約はありません",
         "emptyUpcomingHint": "今後の予約はまだありません。次の冒険を計画して予約しましょう!"
+    },
+    "reviewLink": {
+        "pageTitle": "ご滞在のレビュー | Visit CamSur",
+        "heading": "ご滞在はいかがでしたか？",
+        "loading": "読み込み中...",
+        "invalid": "このレビューリンクは無効です。",
+        "notReady": "レビューはご滞在の後に投稿できます。",
+        "submitted": "この滞在のレビューはすでに投稿されています。",
+        "loadError": "ページを読み込めませんでした。しばらくしてからもう一度お試しください。",
+        "namePlaceholder": "お名前（任意）"
     },
     "bookingDetails": {
         "title": "予約詳細",
@@ -882,13 +899,13 @@
             "description": "VisitCamSurはカマリネス・スル州の公式観光・予約プラットフォームです。CWC、ピリグローブ、ピックルボール、ヴィラ・デル・レイ、ゴタ・ビレッジ・リゾートのツアー、宿泊、体験を予約できます。"
         },
         "tourPackages": {
-            "title": "ツアーパッケージ | VisitCamSur",
-            "ogTitle": "カムスールのツアーパッケージ — カマリネス・スル州の厳選アドベンチャー",
+            "title": "ツアー＆アクティビティ | VisitCamSur",
+            "ogTitle": "ツアー＆アクティビティ —カマリネス・スル州の厳選アドベンチャー",
             "description": "カラモアンのアイランドホッピング、イサログ山のハイキング、滝のトレッキング、ウェイクボードなど、カマリネス・スル州の厳選ツアーを探して予約しましょう。"
         },
         "accommodations": {
-            "title": "宿泊パッケージ | VisitCamSur",
-            "ogTitle": "カムスールの宿泊パッケージ — ホテル、ヴィラ、リゾートを予約",
+            "title": "宿泊＆パッケージ | VisitCamSur",
+            "ogTitle": "宿泊＆パッケージ —ホテル、ヴィラ、リゾートを予約",
             "description": "カマリネス・スル州の最高の宿泊パッケージを探して予約しましょう — ヴィラ、キャビン、リゾート、ホテル。"
         },
         "winter": {
@@ -902,8 +919,8 @@
             "description": "カマリネス・スル州の今後のフェスティバルやイベントに合わせた宿泊パッケージを予約しましょう。"
         },
         "experiences": {
-            "title": "体験 | VisitCamSur",
-            "ogTitle": "カムスールの体験 — アドベンチャー、ツアー、アクティビティ",
+            "title": "カムスールを発見 | VisitCamSur",
+            "ogTitle": "カムスールを発見 —アドベンチャー、ツアー、アクティビティ",
             "description": "マウンテンバイク、ATV、アイランドホッピング、滝のトレッキング、ウェイクボードなど、カマリネス・スル州の忘れられない体験を見つけましょう。"
         },
         "articles": {
