@@ -12,6 +12,7 @@ const props = withDefaults(
         position?: string;
         fit?: 'cover' | 'contain';
         tone?: 'default' | 'brown';
+        detail?: string;
     }>(),
     {
         src: '',
@@ -22,6 +23,7 @@ const props = withDefaults(
         position: 'center',
         fit: 'cover',
         tone: 'default',
+        detail: '',
     },
 );
 
@@ -57,7 +59,10 @@ const showImage = computed(() => Boolean(props.src) && !failed.value);
             class="absolute inset-0 flex items-start p-3"
             :class="tone === 'brown' ? 'bg-[#7a5a3c] text-[#f3e6d8]' : dark ? 'bg-[#1a3148] text-white/85' : 'bg-[#d9d3c8] text-[#3d3832]'"
         >
-            <span class="text-xs font-medium tracking-wide">{{ name }}</span>
+            <span class="text-xs font-medium tracking-wide">
+                {{ name }}
+                <span v-if="detail" class="mt-1 block font-normal">{{ detail }}</span>
+            </span>
         </div>
     </div>
 </template>

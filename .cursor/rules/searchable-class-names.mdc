@@ -1,0 +1,13 @@
+---
+description: Add a class that matches the English label so Ctrl+F finds the markup
+alwaysApply: true
+---
+
+# Searchable class names
+
+When you change a template, put a kebab-case class on the changed region. Take it from the English words on the screen, so Ctrl+F in the file lands on that block.
+
+- `Getting Here` becomes `getting-here`. `Room 02 — green` becomes `room-02-green`.
+- Add the class next to the layout classes. Do not replace them.
+- Use the English label even when the page shows a translation.
+- Put the class on the element in the page, such as the section, button, or wrapper.

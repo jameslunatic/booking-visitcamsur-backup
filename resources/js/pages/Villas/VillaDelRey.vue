@@ -12,6 +12,12 @@ defineOptions({
 });
 
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+const ACCOMMODATION_PACKAGES = 'https://admin.visitcamsur.com/api/accommodation-packages';
+const THREE_DAY_GROUP = 'The Ultimate Three-Day Escape';
+const TROPICABLE_GROUP = 'The Tropicable Winter Escape';
+const villaMapUrl =
+    'https://www.google.com/maps/place/Villa+del+Rey+Hotel+and+Resort/@13.5920369,123.2503785,17z/data=!3m1!4b1!4m9!3m8!1s0x33a192fede57800b:0x1fbe0364432f6c43!5m2!4m1!1i2!8m2!3d13.5920369!4d123.2503785!16s%2Fg%2F1tcvfm7h?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D';
+const villaMapEmbed = 'https://maps.google.com/maps?q=13.5920369,123.2503785&z=17&output=embed';
 
 const user = ref(null);
 const isLoadingUser = ref(true);
@@ -59,6 +65,8 @@ type Stay = {
     reviews_count?: number;
     review_count?: number;
     seasonal_tags?: { slug?: string }[];
+    package_group?: string | null;
+    images?: { url?: string; full_url?: string }[];
 };
 
 const stays = ref<Stay[]>([]);
@@ -68,43 +76,23 @@ const loadingWinter = ref(true);
 const staysError = ref(false);
 const winterError = ref(false);
 
-const isListedStay = (item: Stay) => {
-    const hasValidSlug = Boolean(item.slug) && item.slug !== 'n/a';
-    const hasNoSeasonalTags = !item.seasonal_tags || item.seasonal_tags.length === 0;
-    const isValidRoomType = ['Cabana', 'Dwell', 'Cabin', 'Villa'].includes(item.room_type || '');
-    return hasValidSlug && hasNoSeasonalTags && isValidRoomType;
-};
+const inGroup = (item: Stay, group: string) => item.package_group?.trim() === group;
 
-const isWinterStay = (item: Stay) => item.seasonal_tags?.some((tag) => tag.slug === 'winter-package') ?? false;
-
-async function loadStays() {
+async function loadPackages() {
     try {
-        const res = await fetch(`${API_BASE}/accommodation-packages`, {
+        const res = await fetch(ACCOMMODATION_PACKAGES, {
             headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('Failed to fetch accommodation packages');
         const data = await res.json();
-        const rows = Array.isArray(data.data) ? data.data : data;
-        stays.value = Array.isArray(rows) ? rows.filter(isListedStay) : [];
+        const rows: Stay[] = Array.isArray(data.data) ? data.data : Array.isArray(data) ? data : [];
+        stays.value = rows.filter((item) => inGroup(item, THREE_DAY_GROUP));
+        winterStays.value = rows.filter((item) => inGroup(item, TROPICABLE_GROUP));
     } catch {
         staysError.value = true;
-    } finally {
-        loadingStays.value = false;
-    }
-}
-
-async function loadWinter() {
-    try {
-        const res = await fetch(`${API_BASE}/accommodation-packages?seasonal_tags=winter-package`, {
-            headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) throw new Error('Failed to fetch winter packages');
-        const data = await res.json();
-        const rows = Array.isArray(data.data) ? data.data : data;
-        winterStays.value = Array.isArray(rows) ? rows.filter(isWinterStay) : [];
-    } catch {
         winterError.value = true;
     } finally {
+        loadingStays.value = false;
         loadingWinter.value = false;
     }
 }
@@ -112,9 +100,9 @@ async function loadWinter() {
 const featured = computed(() => stays.value.find((item) => item.room_type === 'Villa') ?? null);
 
 const roomTiles = [
-    { type: 'Cabana', slot: 'Room 01 — pitched-roof exterior' },
-    { type: 'Dwell', slot: 'Room 02 — green exterior' },
-    { type: 'Cabin', slot: 'Room 03 — modern white exterior' },
+    { type: 'Cabana', slot: 'Room 01 — pitched-roof exterior', find: 'room-01' },
+    { type: 'Dwell', slot: 'Room 02 — green exterior', find: 'room-02-green' },
+    { type: 'Cabin', slot: 'Room 03 — modern white exterior', find: 'room-03' },
 ] as const;
 
 const tileStays = computed(() =>
@@ -124,30 +112,57 @@ const tileStays = computed(() =>
     })),
 );
 
-const winterFeature = computed(() => winterStays.value[0] ?? null);
+const tropicableOrder = [
+    'Winter Weekly Package (Single Rider)',
+    'Winter Weekly Package (Minimum Of Two)',
+    'Winter Monthly Package (Single Rider)',
+    'Winter Monthly Package (Minimum Of Two)',
+];
 
-const winterStrip = [
-    {
-        type: 'Cabana',
-        supportA: 'Cabana — supporting photo 01',
-        supportB: 'Cabana — supporting photo 02',
-        main: 'Cabana — tall main photo',
-    },
-    {
-        type: 'Dwell',
-        supportA: 'Dwell — supporting photo 01',
-        supportB: 'Dwell — supporting photo 02',
-        main: 'Dwell — tall main photo',
-    },
-    {
-        type: 'Cabin',
-        supportA: 'Cabin — supporting photo 01',
-        supportB: 'Cabin — supporting photo 02',
-        main: 'Cabin — tall main photo',
-    },
-] as const;
+const slugLabel = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const winterByType = (type: string) => winterStays.value.find((item) => item.room_type === type) ?? null;
+const orderedTropicable = computed(() =>
+    [...winterStays.value].sort((a, b) => {
+        const left = tropicableOrder.indexOf(a.title || '');
+        const right = tropicableOrder.indexOf(b.title || '');
+        return (left < 0 ? tropicableOrder.length : left) - (right < 0 ? tropicableOrder.length : right);
+    }),
+);
+
+const selectedWinterId = ref<number | null>(null);
+
+const winterFeature = computed(() => {
+    const rows = orderedTropicable.value;
+    return rows.find((item) => item.id === selectedWinterId.value) ?? rows.find((item) => item.title === 'Winter Monthly Package (Single Rider)') ?? rows[0] ?? null;
+});
+
+const chooseWinter = (id: number) => {
+    selectedWinterId.value = id;
+};
+
+const winterStrip = computed(() =>
+    orderedTropicable.value.map((stay) => {
+        const type = stay.room_type || 'Stay';
+        return {
+            stay,
+            type,
+            find: slugLabel(stay.title || type),
+            supportA: `${type} — supporting photo 01`,
+            supportB: `${type} — supporting photo 02`,
+            main: `${type} — tall main photo`,
+        };
+    }),
+);
+
+const photoAt = (stay: Stay | null, index: number) => {
+    const image = stay?.images?.[index];
+    return image?.full_url || image?.url || '';
+};
+
+const missingDetail = (stay: Stay | null, type?: string) => {
+    if (!stay) return type ? `No ${type} package` : 'No server image';
+    return `${stay.title || type || 'Package'} · #${stay.id}`;
+};
 
 const guestsLabel = (count: number | null) => {
     if (!count) return '';
@@ -166,11 +181,6 @@ const bedsOf = (stay: Stay | null) => {
     if (stay.bed_type) return String(stay.bed_type);
     if (stay.beds) return String(stay.beds);
     return '';
-};
-
-const areaOf = (stay: Stay | null) => {
-    const area = stay?.floor_area ?? stay?.area;
-    return area ? String(area) : '';
 };
 
 const summaryOf = (stay: Stay | null) => stay?.summary || stay?.description || '';
@@ -271,10 +281,12 @@ const checkAvailability = () => {
     visitBook(chosenId.value, true);
 };
 
+const storyPhoto = '/images/Villa%20Del%20Rey%20Assets/c2.png';
+
 const slides = [
-    { name: 'Testimonial 01 — wakeboarding rider' },
-    { name: 'Testimonial 02 — pool deck' },
-    { name: 'Testimonial 03 — fairway morning' },
+    { name: 'Testimonial 01 — wakeboarding rider', src: storyPhoto },
+    { name: 'Testimonial 02 — pool deck', src: storyPhoto },
+    { name: 'Testimonial 03 — fairway morning', src: storyPhoto },
 ];
 const slideIndex = ref(0);
 const activeSlide = computed(() => slides[slideIndex.value]);
@@ -318,9 +330,21 @@ let unbindWinterScroll = () => {};
 const featuredPhotos = computed(() =>
     tileStays.value.map((tile) => ({
         slot: tile.slot,
+        find: tile.find,
         label: tile.stay?.room_type || tile.type,
+        stay: tile.stay,
+        src: photoAt(tile.stay, 0),
+        detail: missingDetail(tile.stay, tile.type),
     })),
 );
+
+const activePhoto = computed(() => featuredPhotos.value[photoIndex.value] ?? null);
+
+const winterFrames = computed(() => [
+    { name: 'Winter feature — night wake park', index: 0, dark: false },
+    { name: 'Winter feature — rider with board', index: 1, dark: true },
+    { name: 'Winter feature — wakeboard close-up', index: 2, dark: false },
+]);
 
 const showPhoto = (index: number) => {
     const total = featuredPhotos.value.length || 1;
@@ -332,18 +356,24 @@ const experiences = [
         titleKey: 'venues.villaDelRey.wakeTitle',
         bodyKey: 'venues.villaDelRey.wakeBody',
         slot: 'Wakeboarding — rider and water spray',
+        find: 'wakeboarding',
+        src: '/images/CWC%20Assets/2.jpg',
         photoFirst: false,
     },
     {
         titleKey: 'venues.villaDelRey.golfTitle',
         bodyKey: 'venues.villaDelRey.golfBody',
         slot: 'Golf — driving range bays',
+        find: 'golf',
+        src: '/images/Pili%20Grove%20Assets/bgs.jpg',
         photoFirst: true,
     },
     {
         titleKey: 'venues.villaDelRey.pickleTitle',
         bodyKey: 'venues.villaDelRey.pickleBody',
         slot: 'Pickleball — indoor blue and orange court',
+        find: 'pickleball',
+        src: '/images/Pickleball%20Assets/2.jpg',
         photoFirst: false,
     },
 ];
@@ -371,8 +401,7 @@ const revealWinterStrip = () => {
 
 onMounted(() => {
     fetchUser();
-    loadStays();
-    loadWinter();
+    loadPackages();
     reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion.value) {
         photoTimer = setInterval(() => {
@@ -399,7 +428,7 @@ onUnmounted(() => {
     <div class="bg-white font-sans text-[#5c564e]">
         <AppHeader :user="user" :is-loading="isLoadingUser" />
 
-        <section class="relative min-h-[calc(100svh-88px)]">
+        <section class="resort-pool-hero relative min-h-[calc(100svh-88px)]">
             <div class="absolute inset-0">
                 <ImageSlot
                     name="Resort pool hero"
@@ -410,7 +439,7 @@ onUnmounted(() => {
                 />
             </div>
             <div class="relative z-10 flex min-h-[calc(100svh-88px)] flex-col items-center px-4 pt-8 pb-6 text-center">
-                <div class="mb-4 w-52">
+                <div class="villa-del-rey-logo mb-4 w-52">
                     <ImageSlot
                         name="Villa del Rey logo"
                         src="/images/Villas/logo.png"
@@ -428,7 +457,7 @@ onUnmounted(() => {
                 <div class="flex-1" />
 
                 <form
-                    class="villa-glass relative mt-8 w-fit max-w-[96%] overflow-hidden rounded-lg border border-white/80 bg-white/45 p-3 text-[#16324f] shadow-[0_12px_40px_rgba(8,30,55,0.22)] backdrop-blur-xl transition duration-300 hover:bg-white/55 md:p-4"
+                    class="reservation villa-glass relative mt-8 w-fit max-w-[96%] overflow-hidden rounded-lg border border-white/80 bg-white/45 p-3 text-[#16324f] shadow-[0_12px_40px_rgba(8,30,55,0.22)] backdrop-blur-xl transition duration-300 hover:bg-white/55 md:p-4"
                     @submit.prevent="checkAvailability"
                 >
                     <span class="villa-glass-sheen pointer-events-none absolute inset-y-0 w-1/3" aria-hidden="true" />
@@ -488,14 +517,14 @@ onUnmounted(() => {
         </section>
 
         <section
-            class="relative min-h-[22rem] w-full overflow-hidden md:min-h-[34rem]"
+            class="sample-story relative min-h-[22rem] w-full overflow-hidden md:min-h-[34rem]"
             tabindex="0"
             role="region"
             :aria-label="t('venues.villaDelRey.storiesLabel')"
             @keydown="onStoriesKey"
         >
             <div class="absolute inset-0">
-                <ImageSlot :name="activeSlide.name" fill dark :alt="activeSlide.name" />
+                <ImageSlot :name="activeSlide.name" :src="activeSlide.src" detail="No server image" fill dark :alt="activeSlide.name" />
             </div>
             <div class="absolute inset-0 bg-black/50" />
             <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-16 text-center text-white">
@@ -535,7 +564,7 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <section class="px-4 pt-16 pb-16 md:px-8 md:pt-20">
+        <section class="accommodation px-4 pt-16 pb-16 md:px-8 md:pt-20">
             <h2 class="px-4 text-center font-serif text-5xl text-[#035095] md:text-6xl">{{ t('venues.villaDelRey.accommodation') }}</h2>
             <p class="mx-auto mt-4 max-w-3xl px-4 text-center">{{ t('venues.villaDelRey.accommodationIntro') }}</p>
 
@@ -552,32 +581,39 @@ onUnmounted(() => {
                             class="absolute inset-0 transition-opacity duration-700"
                             :class="index === photoIndex ? 'opacity-100' : 'pointer-events-none opacity-0'"
                         >
-                            <ImageSlot :name="photo.slot" :alt="photo.slot" fill />
+                            <ImageSlot :name="photo.slot" :src="photo.src" :detail="photo.detail" :alt="photo.slot" fill />
                         </div>
-                    </div>
-                    <div
-                        v-if="featured.room_type || guestsOf(featured) || areaOf(featured)"
-                        class="pointer-events-none absolute right-3 bottom-16 z-10 max-w-[55%] rounded bg-black/45 px-3 py-2 text-right text-white"
-                    >
-                        <p v-if="featured.room_type" class="text-sm font-semibold tracking-wide">{{ featured.room_type }}</p>
-                        <p v-if="guestsOf(featured) || areaOf(featured)" class="text-sm">
-                            <span v-if="guestsOf(featured)">{{ guestsLabel(guestsOf(featured)) }}</span>
-                            <span v-if="areaOf(featured)"> {{ areaOf(featured) }}</span>
-                        </p>
-                    </div>
-                    <div class="absolute bottom-3 left-3 z-20 flex gap-2">
-                        <button
-                            v-for="(photo, index) in featuredPhotos"
-                            :key="`thumb-${photo.slot}`"
-                            type="button"
-                            class="h-14 w-20 overflow-hidden rounded-sm ring-2 focus-visible:ring-[#035095]"
-                            :class="index === photoIndex ? 'ring-white' : 'ring-white/50'"
-                            :aria-label="photo.label"
-                            :aria-current="index === photoIndex ? 'true' : undefined"
-                            @click="showPhoto(index)"
-                        >
-                            <ImageSlot :name="photo.slot" ratio="4/3" :alt="photo.slot" />
-                        </button>
+                        <div class="absolute inset-x-3 bottom-3 z-20 flex items-end justify-between gap-3">
+                            <div class="flex gap-2">
+                                <button
+                                    v-for="(photo, index) in featuredPhotos"
+                                    :key="`thumb-${photo.slot}`"
+                                    type="button"
+                                    class="relative h-24 w-36 shrink-0 overflow-hidden rounded-sm ring-2 focus-visible:ring-[#035095]"
+                                    :class="[photo.find, index === photoIndex ? 'ring-white' : 'ring-white/50']"
+                                    :aria-label="guestsOf(photo.stay) ? `${photo.label}, ${guestsLabel(guestsOf(photo.stay))} 35 sqm` : photo.label"
+                                    :aria-current="index === photoIndex ? 'true' : undefined"
+                                    @click="showPhoto(index)"
+                                >
+                                    <ImageSlot :name="photo.slot" :src="photo.src" :detail="photo.detail" ratio="4/3" :alt="photo.slot" />
+                                    <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pt-5 pb-1 text-center text-white">
+                                        <span class="block font-serif text-sm leading-none">{{ photo.label }}</span>
+                                        <span v-if="guestsOf(photo.stay)" class="mt-0.5 block text-[11px] leading-tight">
+                                            {{ guestsLabel(guestsOf(photo.stay)) }} <span class="square-meters">35 sqm</span>
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                            <div
+                                v-if="activePhoto && (activePhoto.label || guestsOf(activePhoto.stay))"
+                                class="villa-1-guest pointer-events-none min-w-0 shrink pb-1 text-right text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]"
+                            >
+                                <p v-if="activePhoto.label" class="text-2xl font-semibold leading-none tracking-wide">{{ activePhoto.label }}</p>
+                                <p v-if="guestsOf(activePhoto.stay)" class="mt-1 text-sm leading-tight">
+                                    {{ guestsLabel(guestsOf(activePhoto.stay)) }} <span class="square-meters">35 sqm</span>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="px-2 md:px-10">
@@ -628,7 +664,7 @@ onUnmounted(() => {
         </section>
 
         <section class="flex flex-col gap-16">
-            <article v-for="row in experiences" :key="row.slot" class="grid items-stretch md:grid-cols-2">
+            <article v-for="row in experiences" :key="row.slot" class="grid items-stretch md:grid-cols-2" :class="row.find">
                 <div
                     class="flex h-full flex-col items-center justify-center px-6 py-10 text-center md:px-16"
                     :class="row.photoFirst ? 'order-1 md:order-2' : 'order-1'"
@@ -637,12 +673,12 @@ onUnmounted(() => {
                     <p class="mt-4 max-w-md">{{ t(row.bodyKey) }}</p>
                 </div>
                 <div :class="row.photoFirst ? 'order-2 md:order-1' : 'order-2'">
-                    <ImageSlot :name="row.slot" ratio="3/2" :alt="row.slot" />
+                    <ImageSlot :name="row.slot" :src="row.src" detail="No server image" ratio="3/2" :alt="row.slot" />
                 </div>
             </article>
         </section>
 
-        <section class="py-10 md:py-20">
+        <section class="tropicable-winter-escape pt-10 pb-4 md:pt-20 md:pb-6">
             <h2 class="px-4 text-center font-serif text-4xl text-[#035095] md:text-5xl">{{ t('venues.villaDelRey.winterTitle') }}</h2>
             <p class="mx-auto mt-3 max-w-3xl px-4 text-center">{{ t('venues.villaDelRey.winterIntro') }}</p>
 
@@ -650,14 +686,36 @@ onUnmounted(() => {
             <p v-else-if="winterError" class="mt-8 px-4 text-center" role="alert">{{ t('venues.villaDelRey.loadError') }}</p>
 
             <div class="mt-6 grid items-start gap-4 px-4 lg:grid-cols-2">
-                <div class="grid grid-cols-2 grid-rows-2 gap-1.5 max-lg:auto-rows-[minmax(7rem,22vh)] lg:h-[min(42vh,420px)]">
-                    <ImageSlot name="Winter feature — night wake park" alt="Winter feature night wake park" fill class="h-full min-h-0" />
-                    <div class="relative row-span-2 min-h-0">
-                        <ImageSlot name="Winter feature — rider with board" alt="Winter feature rider with board" dark fill class="absolute inset-0" />
-                    </div>
-                    <ImageSlot name="Winter feature — wakeboard close-up" alt="Winter feature wakeboard close-up" fill class="h-full min-h-0" />
+                <div class="winter-feature-photos overflow-hidden rounded-2xl max-lg:min-h-[22rem] lg:h-[min(42vh,420px)]">
+                    <Transition name="winter-fade" mode="out-in">
+                        <div v-if="winterFeature" :key="winterFeature.id" class="grid h-full grid-cols-2 grid-rows-2 gap-1.5 max-lg:auto-rows-[minmax(7rem,22vh)]">
+                            <template v-for="frame in winterFrames" :key="frame.name">
+                                <div v-if="frame.dark" class="relative row-span-2 min-h-0">
+                                    <ImageSlot
+                                        :name="frame.name"
+                                        :src="photoAt(winterFeature, frame.index)"
+                                        :detail="missingDetail(winterFeature)"
+                                        :alt="frame.name"
+                                        dark
+                                        fill
+                                        class="absolute inset-0"
+                                    />
+                                </div>
+                                <ImageSlot
+                                    v-else
+                                    :name="frame.name"
+                                    :src="photoAt(winterFeature, frame.index)"
+                                    :detail="missingDetail(winterFeature)"
+                                    :alt="frame.name"
+                                    fill
+                                    class="h-full min-h-0"
+                                />
+                            </template>
+                        </div>
+                    </Transition>
                 </div>
-                <div v-if="winterFeature" class="px-2 md:px-6">
+                <Transition name="winter-fade" mode="out-in">
+                <div v-if="winterFeature" :key="`copy-${winterFeature.id}`" class="px-2 md:px-6">
                     <div class="mb-3 flex items-center gap-2">
                         <span class="tracking-widest text-[#d4a017]" :aria-label="ratingOf(winterFeature) ? String(ratingOf(winterFeature)) : '5'">
                             <template v-if="ratingOf(winterFeature)">
@@ -701,7 +759,8 @@ onUnmounted(() => {
                         </Link>
                     </div>
                 </div>
-                <p v-else-if="!loadingWinter && !winterError" class="px-4 text-center lg:text-left">{{ t('venues.villaDelRey.empty') }}</p>
+                </Transition>
+                <p v-if="!loadingWinter && !winterError && !winterFeature" class="px-4 text-center lg:text-left">{{ t('venues.villaDelRey.empty') }}</p>
             </div>
 
             <div ref="winterStripLine" class="h-px" />
@@ -711,41 +770,62 @@ onUnmounted(() => {
                 @mouseenter="winterPaused = true"
                 @mouseleave="winterPaused = false"
             >
-                <div ref="winterTrack" class="flex snap-x gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
-                    <article v-for="group in winterStrip" :key="group.type" class="grid h-60 w-[85%] shrink-0 snap-start grid-cols-2 grid-rows-2 gap-1 lg:w-auto">
-                        <ImageSlot :name="group.supportA" :alt="group.supportA" tone="brown" fill class="min-h-0" />
-                        <div class="relative row-span-2 min-h-0">
-                            <ImageSlot :name="group.main" :alt="group.main" tone="brown" fill class="absolute inset-0" />
-                            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-2 pt-8 pb-3 text-center text-white">
-                                <p class="font-serif text-2xl">{{ group.type }}</p>
-                                <p v-if="guestsOf(winterByType(group.type)) || areaOf(winterByType(group.type))" class="text-sm">
-                                    <span v-if="guestsOf(winterByType(group.type))">{{ guestsLabel(guestsOf(winterByType(group.type))) }}</span>
-                                    <span v-if="areaOf(winterByType(group.type))"> {{ areaOf(winterByType(group.type)) }}</span>
-                                </p>
+                <div ref="winterTrack" class="flex snap-x gap-3 overflow-x-auto pb-3 lg:grid lg:grid-cols-4 lg:overflow-visible">
+                    <button
+                        v-for="group in winterStrip"
+                        :key="group.stay.id"
+                        type="button"
+                        class="winter-package group grid h-60 w-[85%] shrink-0 snap-start grid-cols-2 grid-rows-2 gap-1.5 rounded-2xl p-0 text-left ring-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:ring-[#035095] active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none lg:w-auto"
+                        :class="[group.find, winterFeature?.id === group.stay.id ? 'ring-[#035095] shadow-lg' : 'ring-transparent']"
+                        :aria-pressed="winterFeature?.id === group.stay.id"
+                        :aria-label="group.stay.title ? `${group.type}, ${group.stay.title}` : group.type"
+                        @click="chooseWinter(group.stay.id)"
+                    >
+                        <ImageSlot :name="group.supportA" :src="photoAt(group.stay, 0)" :detail="missingDetail(group.stay, group.type)" :alt="group.supportA" tone="brown" fill class="min-h-0 overflow-hidden rounded-xl" />
+                        <div class="relative row-span-2 min-h-0 overflow-hidden rounded-xl">
+                            <ImageSlot :name="group.main" :src="photoAt(group.stay, 1)" :detail="missingDetail(group.stay, group.type)" :alt="group.main" tone="brown" fill class="absolute inset-0" />
+                            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-2 pt-8 pb-2 text-center text-white">
+                                <p class="font-serif text-2xl leading-none">{{ group.type }}</p>
+                                <p v-if="guestsOf(group.stay)" class="text-sm">{{ guestsLabel(guestsOf(group.stay)) }}</p>
+                                <p v-if="group.stay.title" class="mt-0.5 line-clamp-2 text-[11px] leading-tight">{{ group.stay.title }}</p>
                             </div>
                         </div>
-                        <ImageSlot :name="group.supportB" :alt="group.supportB" tone="brown" fill class="min-h-0" />
-                    </article>
+                        <ImageSlot :name="group.supportB" :src="photoAt(group.stay, 2)" :detail="missingDetail(group.stay, group.type)" :alt="group.supportB" tone="brown" fill class="min-h-0 overflow-hidden rounded-xl" />
+                    </button>
                 </div>
             </div>
         </section>
 
-        <section class="px-4 py-14 text-center">
+        <section class="getting-here px-4 pt-6 pb-14 text-center">
             <h2 class="font-serif text-5xl text-[#6aa0d0] md:text-6xl">{{ t('venues.villaDelRey.gettingHere') }}</h2>
             <p class="mx-auto mt-4 max-w-2xl">{{ t('venues.villaDelRey.gettingIntro') }}</p>
             <div class="mx-auto mt-8 grid max-w-4xl gap-8 text-left md:grid-cols-2">
-                <div>
+                <div class="private-vehicle">
                     <h3 class="font-serif text-2xl text-[#035095]">{{ t('venues.villaDelRey.privateVehicle') }}</h3>
-                    <p class="mt-2">{{ t('venues.villaDelRey.directionsPending') }}</p>
+                    <a class="open-in-google-maps mt-2 inline-block underline underline-offset-4" :href="villaMapUrl" target="_blank" rel="noopener noreferrer">
+                        {{ t('venues.villaDelRey.openMap') }}
+                    </a>
                 </div>
-                <div>
+                <div class="shuttle">
                     <h3 class="font-serif text-2xl text-[#035095]">{{ t('venues.villaDelRey.shuttle') }}</h3>
-                    <p class="mt-2">{{ t('venues.villaDelRey.directionsPending') }}</p>
+                    <a class="open-in-google-maps mt-2 inline-block underline underline-offset-4" :href="villaMapUrl" target="_blank" rel="noopener noreferrer">
+                        {{ t('venues.villaDelRey.openMap') }}
+                    </a>
                 </div>
             </div>
-            <div class="mx-auto mt-8 w-[77%]">
-                <ImageSlot name="Villa del Rey location map" ratio="16/9" alt="Villa del Rey location map" />
+            <div class="villa-del-rey-location-map mx-auto mt-8 w-[77%] overflow-hidden rounded-2xl">
+                <iframe
+                    class="aspect-video w-full border-0"
+                    :src="villaMapEmbed"
+                    title="Villa del Rey Hotel and Resort"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                />
             </div>
+            <a class="open-in-google-maps mt-4 inline-block font-semibold text-[#035095] underline underline-offset-4" :href="villaMapUrl" target="_blank" rel="noopener noreferrer">
+                {{ t('venues.villaDelRey.openMap') }}
+            </a>
         </section>
 
         <section class="px-4 pb-16">
@@ -753,7 +833,7 @@ onUnmounted(() => {
             <p class="mt-1 text-center font-serif text-4xl text-[#035095] md:text-5xl">{{ t('venues.villaDelRey.socialName') }}</p>
             <div class="mt-6 flex max-w-full gap-3 overflow-x-auto pb-2">
                 <div v-for="photo in 10" :key="photo" class="w-36 shrink-0">
-                    <ImageSlot :name="`Social photo ${String(photo).padStart(2, '0')}`" ratio="1/1" :alt="`Social photo ${String(photo).padStart(2, '0')}`" />
+                    <ImageSlot :name="`Social photo ${String(photo).padStart(2, '0')}`" detail="No server image" ratio="1/1" :alt="`Social photo ${String(photo).padStart(2, '0')}`" />
                 </div>
             </div>
         </section>
@@ -777,10 +857,38 @@ onUnmounted(() => {
     }
 }
 
+.winter-package :deep(img) {
+    transition: transform 0.5s ease;
+}
+
+.winter-package:hover :deep(img) {
+    transform: scale(1.06);
+}
+
+.winter-fade-enter-active,
+.winter-fade-leave-active {
+    transition: opacity 0.45s ease;
+}
+
+.winter-fade-enter-from,
+.winter-fade-leave-to {
+    opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .villa-glass-sheen {
         animation: none;
         opacity: 0;
+    }
+
+    .winter-fade-enter-active,
+    .winter-fade-leave-active,
+    .winter-package :deep(img) {
+        transition: none;
+    }
+
+    .winter-package:hover :deep(img) {
+        transform: none;
     }
 }
 </style>
