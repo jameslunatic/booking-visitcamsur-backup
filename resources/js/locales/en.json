@@ -379,7 +379,16 @@
         "adminReply": "Response from Visit CamSur",
         "featured": "Featured",
         "previous": "Previous",
-        "next": "Next"
+        "next": "Next",
+      "guest": "Guest",
+      "showAll": "Show all {count} reviews",
+      "showFewer": "Show fewer reviews",
+      "loadMore": "Load more reviews",
+      "countOne": "1 review",
+      "countOther": "{count} reviews",
+      "starsLabel": "{rating} out of 5 stars",
+          "verified": "Verified stay",
+          "helpful": "Helpful"
     },
     "comments": {
         "titleCount": "Comments ({count})",
@@ -734,6 +743,17 @@
         "emptyUpcoming": "No Upcoming Bookings Found",
         "emptyUpcomingHint": "No upcoming bookings yet. Start planning and book your next adventure!"
     },
+    "guestPhoto": {
+        "title": "Your photo (optional)",
+        "hint": "Add a photo so the team can recognise you. It stays private unless you allow it on your review.",
+        "choose": "Choose a photo",
+        "consent": "Show my photo next to my review",
+        "save": "Save photo",
+        "remove": "Remove photo",
+        "saved": "Photo saved.",
+        "removed": "Photo removed.",
+        "error": "We could not save your photo. Check the size and format and try again."
+    },
     "reviewLink": {
         "pageTitle": "Review your stay | Visit CamSur",
         "heading": "How was your stay?",
@@ -750,7 +770,14 @@
         "headingExperience": "How was your experience?",
         "namePlaceholder": "Your name (optional)",
       "thanksIntro": "Thank you for choosing CamSur! We hope you had a wonderful time. Your feedback helps other travelers and helps us improve.",
-      "comeBack": "Thank you for traveling with us. We hope to welcome you back to CamSur very soon!"
+      "comeBack": "Thank you for traveling with us. We hope to welcome you back to CamSur very soon!",
+          "photosTitle": "Add photos (optional)",
+          "photosHint": "Up to 3 photos, 5 MB each (JPG, PNG or WebP).",
+          "photosChoose": "Choose photos",
+          "photosUpload": "Upload photos",
+          "photosSaved": "Thank you! Your photos were added.",
+          "photosError": "We could not upload your photos. Check the size and format and try again.",
+          "photosTooMany": "Please choose up to 3 photos."
     },
     "bookingDetails": {
         "title": "Booking Details",

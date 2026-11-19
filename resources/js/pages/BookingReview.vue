@@ -2,6 +2,7 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import ReviewForm, { type ReviewPayload } from '@/components/ReviewForm.vue';
+import ReviewPhotoUpload from '@/components/ReviewPhotoUpload.vue';
 import { locale, t } from '@/utils/i18n';
 import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
@@ -185,6 +186,8 @@ onMounted(() => {
         </p>
 
         <ReviewForm v-else show-name :initial-name="guestName" :submitting="submitting" :error="formError" @submit="submitReview" />
+
+        <ReviewPhotoUpload v-if="state === 'done'" :reference="bookingReference" :token="token" />
 
         <p v-if="state === 'submitted' || state === 'done'" class="mt-4 text-center text-sm text-gray-600">{{ $t('reviewLink.comeBack') }}</p>
     </main>

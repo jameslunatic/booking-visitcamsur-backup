@@ -139,16 +139,7 @@
                         </Card>
                         <!-- Info Row: Rating, Duration, Max -->
                         <div class="mt-3 mb-4 flex flex-wrap items-center gap-3 text-slate-700 md:gap-6">
-                            <!-- Rating hidden as requested -->
-                            <div v-if="Number(pkg.average_rating) > 0" class="flex items-center gap-1">
-                                <svg class="h-4 w-4 text-yellow-400 md:h-5 md:w-5" fill="currentColor" viewBox="0 0 20 20">
-                                    <path
-                                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                    />
-                                </svg>
-                                <span class="text-sm font-semibold md:text-base">{{ pkg.average_rating }}</span>
-                                <span class="text-xs text-slate-400 md:text-sm">/ 5</span>
-                            </div>
+                            <RatingSummary :average="pkg.average_rating" :total="pkg.total_reviews" />
                             <div class="flex items-center gap-1">
                                 <svg
                                     class="h-4 w-4 text-slate-400 md:h-5 md:w-5"
@@ -562,8 +553,8 @@
                                 <div v-else class="text-sm text-slate-400 md:text-base">{{ $t('packageDetails.noPreviewImages') }}</div>
                             </div>
                         </div>
-                        <!-- Reviews (hidden as requested) -->
-                        <!-- <div class="my-6 md:my-8"> ... </div> -->
+                        <!-- Reviews: top 3 first, expands in place; hidden when the package has none -->
+                        <PackageReviews v-if="pkg?.id" type="tour_package" :id="pkg.id" />
                         <!-- Recommendations -->
                         <div v-if="recommendations.length" class="mt-8 rounded-2xl border bg-white p-4 md:mt-10">
                             <div class="m-3 flex items-center gap-3">
@@ -622,6 +613,8 @@
 </template>
 
 <script setup lang="ts">
+import PackageReviews from '@/components/PackageReviews.vue';
+import RatingSummary from '@/components/RatingSummary.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';

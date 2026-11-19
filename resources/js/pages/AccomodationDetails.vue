@@ -393,6 +393,9 @@
                         {{ $t('accommodationDetails.accommodation') }}
                     </p>
                     <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{{ pkg.title }}</h1>
+                    <div class="mt-2 flex flex-wrap items-center gap-3">
+                        <RatingSummary :average="pkg.average_rating" :total="pkg.total_reviews" />
+                    </div>
                 </div>
                 <div class="mb-7 rounded-xl border border-sky-100 bg-sky-50/70 p-4 md:mb-8 md:p-5">
                     <div class="border-l-2 border-sky-400 pl-4">
@@ -707,6 +710,9 @@
                     </div>
                 </div>
 
+                <!-- Reviews: hidden when the accommodation has none -->
+                <PackageReviews v-if="pkg?.id" type="accommodation_package" :id="pkg.id" />
+
                 <!-- Info Row: Rating, Duration, Max -->
                 <div v-if="recommendations.length" class="mt-8 md:my-10">
                     <h2 class="mb-3 text-base font-bold text-slate-900 md:mb-4 md:text-lg">{{ $t('packageDetails.dontMiss') }}</h2>
@@ -743,6 +749,8 @@
 
 <script setup lang="ts">
 import { locale, t } from '@/utils/i18n';
+import PackageReviews from '@/components/PackageReviews.vue';
+import RatingSummary from '@/components/RatingSummary.vue';
 import SeoHead from '@/components/SeoHead.vue';
 import { absoluteAsset, lodgingSchema, mediaFrom, namedUrl, plainText } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';

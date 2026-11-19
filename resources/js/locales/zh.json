@@ -379,7 +379,16 @@
         "adminReply": "Visit CamSur 的回复",
         "featured": "精选",
         "previous": "上一页",
-        "next": "下一页"
+        "next": "下一页",
+      "guest": "访客",
+      "showAll": "查看全部 {count} 条评价",
+      "showFewer": "收起评价",
+      "loadMore": "加载更多评价",
+      "countOne": "1 条评价",
+      "countOther": "{count} 条评价",
+      "starsLabel": "满分 5 星，{rating} 星",
+          "verified": "已验证入住",
+          "helpful": "有帮助"
     },
     "comments": {
         "titleCount": "评论（{count}）",
@@ -731,6 +740,17 @@
         "emptyUpcoming": "未找到即将到来的预订",
         "emptyUpcomingHint": "暂无即将到来的预订。开始规划并预订您的下一次冒险吧！"
     },
+    "guestPhoto": {
+        "title": "您的照片（可选）",
+        "hint": "添加照片，方便工作人员认出您。除非您允许显示在评价中，否则照片保持私密。",
+        "choose": "选择照片",
+        "consent": "在我的评价旁显示我的照片",
+        "save": "保存照片",
+        "remove": "删除照片",
+        "saved": "照片已保存。",
+        "removed": "照片已删除。",
+        "error": "无法保存您的照片。请检查大小和格式后重试。"
+    },
     "reviewLink": {
         "pageTitle": "评价您的住宿 | Visit CamSur",
         "heading": "您的住宿体验如何？",
@@ -747,7 +767,14 @@
         "headingExperience": "您的体验如何？",
         "namePlaceholder": "您的姓名（选填）",
       "thanksIntro": "感谢您选择CamSur！希望您度过了美好的时光。您的反馈能帮助其他旅行者，也能帮助我们不断改进。",
-      "comeBack": "感谢您与我们同行，期待很快再次欢迎您来到CamSur！"
+      "comeBack": "感谢您与我们同行，期待很快再次欢迎您来到CamSur！",
+          "photosTitle": "添加照片（可选）",
+          "photosHint": "最多 3 张照片，每张不超过 5 MB（JPG、PNG 或 WebP）。",
+          "photosChoose": "选择照片",
+          "photosUpload": "上传照片",
+          "photosSaved": "谢谢！您的照片已添加。",
+          "photosError": "无法上传您的照片。请检查大小和格式后重试。",
+          "photosTooMany": "最多只能选择 3 张照片。"
     },
     "bookingDetails": {
         "title": "预订详情",
