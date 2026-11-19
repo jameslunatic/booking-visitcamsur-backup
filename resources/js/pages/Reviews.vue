@@ -57,7 +57,7 @@
                                     </div>
                                     <div class="flex gap-2 text-xs text-gray-500">
                                         <span>{{ formatDate(pkg.created_at) }}</span>
-                                        <span v-if="pkg.booking?.bookable_snapshot?.title">| {{ pkg.booking.bookable_snapshot.title }}</span>
+                                        <span v-if="pkg.package_title">| {{ pkg.package_title }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -193,8 +193,8 @@ function getInitials(name: string) {
 }
 
 function reviewerName(review: any): string {
-    const name = [review.user?.first_name, review.user?.last_name].filter(Boolean).join(' ');
-    return name || t('comments.anonymous');
+    // The API sends the first name only (privacy); anonymous when it has none.
+    return review.reviewer_name || t('comments.anonymous');
 }
 
 // No local cache: a review hidden by an admin must disappear on the next load.
