@@ -739,7 +739,15 @@
         "notReady": "Bewertungen sind nach Ihrem Aufenthalt möglich.",
         "submitted": "Für diesen Aufenthalt wurde bereits eine Bewertung abgegeben.",
         "loadError": "Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
-        "namePlaceholder": "Ihr Name (optional)"
+        "greeting": "Hallo, {name}!",
+        "booking": "Buchung",
+        "checkIn": "Check-in",
+        "checkOut": "Check-out",
+        "travelDate": "Reisedatum",
+        "headingExperience": "Wie war Ihr Erlebnis?",
+        "namePlaceholder": "Ihr Name (optional)",
+      "thanksIntro": "Vielen Dank, dass Sie sich für CamSur entschieden haben! Wir hoffen, Sie hatten eine wunderbare Zeit. Ihr Feedback hilft anderen Reisenden und uns, besser zu werden.",
+      "comeBack": "Danke, dass Sie mit uns gereist sind. Wir freuen uns, Sie bald wieder in CamSur begrüßen zu dürfen!"
     },
     "bookingDetails": {
         "title": "Buchungsdetails",

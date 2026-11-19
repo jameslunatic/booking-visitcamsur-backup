@@ -739,7 +739,15 @@
         "notReady": "レビューはご滞在の後に投稿できます。",
         "submitted": "この滞在のレビューはすでに投稿されています。",
         "loadError": "ページを読み込めませんでした。しばらくしてからもう一度お試しください。",
-        "namePlaceholder": "お名前（任意）"
+        "greeting": "{name}様、こんにちは！",
+        "booking": "ご予約",
+        "checkIn": "チェックイン",
+        "checkOut": "チェックアウト",
+        "travelDate": "旅行日",
+        "headingExperience": "ご体験はいかがでしたか？",
+        "namePlaceholder": "お名前（任意）",
+      "thanksIntro": "CamSurをお選びいただきありがとうございます！素敵な時間をお過ごしいただけたでしょうか。いただいたご意見は、他の旅行者の参考になり、私たちのサービス向上にも役立ちます。",
+      "comeBack": "ご旅行をありがとうございました。またのお越しを心よりお待ちしております！"
     },
     "bookingDetails": {
         "title": "予約詳細",

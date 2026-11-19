@@ -739,7 +739,15 @@
         "notReady": "住宿结束后即可评价。",
         "submitted": "此次住宿已提交过评价。",
         "loadError": "无法加载此页面，请稍后再试。",
-        "namePlaceholder": "您的姓名（选填）"
+        "greeting": "{name}，您好！",
+        "booking": "预订",
+        "checkIn": "入住",
+        "checkOut": "退房",
+        "travelDate": "出行日期",
+        "headingExperience": "您的体验如何？",
+        "namePlaceholder": "您的姓名（选填）",
+      "thanksIntro": "感谢您选择CamSur！希望您度过了美好的时光。您的反馈能帮助其他旅行者，也能帮助我们不断改进。",
+      "comeBack": "感谢您与我们同行，期待很快再次欢迎您来到CamSur！"
     },
     "bookingDetails": {
         "title": "预订详情",

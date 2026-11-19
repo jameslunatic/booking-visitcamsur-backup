@@ -742,7 +742,15 @@
         "notReady": "Reviews open after your stay.",
         "submitted": "A review has already been submitted for this stay.",
         "loadError": "We could not load this page. Please try again later.",
-        "namePlaceholder": "Your name (optional)"
+        "greeting": "Hi, {name}!",
+        "booking": "Booking",
+        "checkIn": "Check-in",
+        "checkOut": "Check-out",
+        "travelDate": "Travel date",
+        "headingExperience": "How was your experience?",
+        "namePlaceholder": "Your name (optional)",
+      "thanksIntro": "Thank you for choosing CamSur! We hope you had a wonderful time. Your feedback helps other travelers and helps us improve.",
+      "comeBack": "Thank you for traveling with us. We hope to welcome you back to CamSur very soon!"
     },
     "bookingDetails": {
         "title": "Booking Details",
