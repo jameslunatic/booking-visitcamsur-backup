@@ -379,7 +379,16 @@
         "adminReply": "Visit CamSur의 답변",
         "featured": "추천",
         "previous": "이전",
-        "next": "다음"
+        "next": "다음",
+      "guest": "게스트",
+      "showAll": "후기 {count}개 모두 보기",
+      "showFewer": "후기 간략히 보기",
+      "loadMore": "후기 더 불러오기",
+      "countOne": "후기 1개",
+      "countOther": "후기 {count}개",
+      "starsLabel": "5점 만점에 {rating}점",
+          "verified": "확인된 숙박",
+          "helpful": "도움이 돼요"
     },
     "comments": {
         "titleCount": "댓글 ({count})",
@@ -731,6 +740,17 @@
         "emptyUpcoming": "예정된 예약이 없습니다",
         "emptyUpcomingHint": "아직 예정된 예약이 없습니다. 다음 모험을 계획하고 예약해 보세요!"
     },
+    "guestPhoto": {
+        "title": "내 사진 (선택)",
+        "hint": "직원이 알아볼 수 있도록 사진을 추가하세요. 후기에 표시를 허용하지 않으면 비공개로 유지됩니다.",
+        "choose": "사진 선택",
+        "consent": "내 후기 옆에 사진 표시",
+        "save": "사진 저장",
+        "remove": "사진 삭제",
+        "saved": "사진이 저장되었습니다.",
+        "removed": "사진이 삭제되었습니다.",
+        "error": "사진을 저장하지 못했습니다. 크기와 형식을 확인한 뒤 다시 시도해 주세요."
+    },
     "reviewLink": {
         "pageTitle": "숙박 후기 작성 | Visit CamSur",
         "heading": "숙박은 어떠셨나요?",
@@ -747,7 +767,14 @@
         "headingExperience": "경험은 어떠셨나요?",
         "namePlaceholder": "이름 (선택)",
       "thanksIntro": "CamSur를 선택해 주셔서 감사합니다! 즐거운 시간을 보내셨기를 바랍니다. 소중한 후기는 다른 여행자에게 도움이 되고 저희가 더 나아지는 데 큰 힘이 됩니다.",
-      "comeBack": "함께 여행해 주셔서 감사합니다. 곧 다시 CamSur에서 뵙기를 기대합니다!"
+      "comeBack": "함께 여행해 주셔서 감사합니다. 곧 다시 CamSur에서 뵙기를 기대합니다!",
+          "photosTitle": "사진 추가 (선택)",
+          "photosHint": "사진은 최대 3장, 각 5MB까지 (JPG, PNG, WebP).",
+          "photosChoose": "사진 선택",
+          "photosUpload": "사진 업로드",
+          "photosSaved": "감사합니다! 사진이 추가되었습니다.",
+          "photosError": "사진을 업로드하지 못했습니다. 크기와 형식을 확인한 뒤 다시 시도해 주세요.",
+          "photosTooMany": "사진은 최대 3장까지 선택할 수 있습니다."
     },
     "bookingDetails": {
         "title": "예약 상세",

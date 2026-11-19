@@ -2,6 +2,7 @@
 import { t } from '@/utils/i18n';
 import { ref, onMounted } from 'vue';
 import Payment from '@/components/Payment.vue';
+import GuestPhotoUpload from '@/components/GuestPhotoUpload.vue';
 import ReviewForm, { type ReviewPayload } from '@/components/ReviewForm.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
@@ -346,6 +347,7 @@ async function cancelBooking() {
             <button @click="showCancelConfirm = true" class="flex-1 rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">{{ $t('bookingDetails.cancelBooking') }}</button>
           </div>
         </div>
+        <GuestPhotoUpload v-if="user && booking.booking_reference" :reference="booking.booking_reference" :initial-url="booking.guest_photo_url" :initial-consent="!!booking.guest_photo_consent" />
         <div v-if="reviewSubmitted" class="rounded-xl border border-green-200 bg-green-50 p-4 md:p-5 text-sm font-semibold text-green-700">
           {{ $t('bookingDetails.reviewSubmitted') }}
         </div>

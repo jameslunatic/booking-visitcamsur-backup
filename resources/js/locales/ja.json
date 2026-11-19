@@ -379,7 +379,16 @@
         "adminReply": "Visit CamSurからの返信",
         "featured": "注目",
         "previous": "前へ",
-        "next": "次へ"
+        "next": "次へ",
+      "guest": "ゲスト",
+      "showAll": "{count}件のレビューをすべて表示",
+      "showFewer": "表示するレビューを減らす",
+      "loadMore": "さらにレビューを読み込む",
+      "countOne": "1件のレビュー",
+      "countOther": "{count}件のレビュー",
+      "starsLabel": "5つ星中{rating}",
+          "verified": "確認済みの宿泊",
+          "helpful": "参考になった"
     },
     "comments": {
         "titleCount": "コメント ({count})",
@@ -731,6 +740,17 @@
         "emptyUpcoming": "今後の予約はありません",
         "emptyUpcomingHint": "今後の予約はまだありません。次の冒険を計画して予約しましょう!"
     },
+    "guestPhoto": {
+        "title": "お客様の写真（任意）",
+        "hint": "スタッフがお客様を確認できるよう写真を追加できます。レビューへの表示を許可しない限り、非公開のままです。",
+        "choose": "写真を選択",
+        "consent": "レビューの横に写真を表示する",
+        "save": "写真を保存",
+        "remove": "写真を削除",
+        "saved": "写真を保存しました。",
+        "removed": "写真を削除しました。",
+        "error": "写真を保存できませんでした。サイズと形式を確認してもう一度お試しください。"
+    },
     "reviewLink": {
         "pageTitle": "ご滞在のレビュー | Visit CamSur",
         "heading": "ご滞在はいかがでしたか？",
@@ -747,7 +767,14 @@
         "headingExperience": "ご体験はいかがでしたか？",
         "namePlaceholder": "お名前（任意）",
       "thanksIntro": "CamSurをお選びいただきありがとうございます！素敵な時間をお過ごしいただけたでしょうか。いただいたご意見は、他の旅行者の参考になり、私たちのサービス向上にも役立ちます。",
-      "comeBack": "ご旅行をありがとうございました。またのお越しを心よりお待ちしております！"
+      "comeBack": "ご旅行をありがとうございました。またのお越しを心よりお待ちしております！",
+          "photosTitle": "写真を追加（任意）",
+          "photosHint": "写真は最大3枚、各5MBまで（JPG、PNG、WebP）。",
+          "photosChoose": "写真を選択",
+          "photosUpload": "写真をアップロード",
+          "photosSaved": "ありがとうございます！写真を追加しました。",
+          "photosError": "写真をアップロードできませんでした。サイズと形式を確認してもう一度お試しください。",
+          "photosTooMany": "写真は3枚まで選択できます。"
     },
     "bookingDetails": {
         "title": "予約詳細",

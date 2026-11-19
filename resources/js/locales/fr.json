@@ -379,7 +379,16 @@
         "adminReply": "Réponse de Visit CamSur",
         "featured": "À la une",
         "previous": "Précédent",
-        "next": "Suivant"
+        "next": "Suivant",
+      "guest": "Invité",
+      "showAll": "Voir les {count} avis",
+      "showFewer": "Voir moins d'avis",
+      "loadMore": "Charger plus d'avis",
+      "countOne": "1 avis",
+      "countOther": "{count} avis",
+      "starsLabel": "{rating} sur 5 étoiles",
+          "verified": "Séjour vérifié",
+          "helpful": "Utile"
     },
     "comments": {
         "titleCount": "Commentaires ({count})",
@@ -731,6 +740,17 @@
         "emptyUpcoming": "Aucune réservation à venir",
         "emptyUpcomingHint": "Aucune réservation à venir pour l'instant. Planifiez et réservez votre prochaine aventure !"
     },
+    "guestPhoto": {
+        "title": "Votre photo (facultatif)",
+        "hint": "Ajoutez une photo pour que l'équipe vous reconnaisse. Elle reste privée sauf si vous l'autorisez sur votre avis.",
+        "choose": "Choisir une photo",
+        "consent": "Afficher ma photo à côté de mon avis",
+        "save": "Enregistrer la photo",
+        "remove": "Supprimer la photo",
+        "saved": "Photo enregistrée.",
+        "removed": "Photo supprimée.",
+        "error": "Nous n'avons pas pu enregistrer votre photo. Vérifiez la taille et le format, puis réessayez."
+    },
     "reviewLink": {
         "pageTitle": "Évaluez votre séjour | Visit CamSur",
         "heading": "Comment s'est passé votre séjour ?",
@@ -747,7 +767,14 @@
         "headingExperience": "Comment était votre expérience ?",
         "namePlaceholder": "Votre nom (facultatif)",
       "thanksIntro": "Merci d'avoir choisi CamSur ! Nous espérons que vous avez passé un moment merveilleux. Votre avis aide les autres voyageurs et nous aide à nous améliorer.",
-      "comeBack": "Merci d'avoir voyagé avec nous. Nous espérons vous accueillir de nouveau très bientôt à CamSur !"
+      "comeBack": "Merci d'avoir voyagé avec nous. Nous espérons vous accueillir de nouveau très bientôt à CamSur !",
+          "photosTitle": "Ajouter des photos (facultatif)",
+          "photosHint": "Jusqu'à 3 photos, 5 Mo chacune (JPG, PNG ou WebP).",
+          "photosChoose": "Choisir des photos",
+          "photosUpload": "Envoyer les photos",
+          "photosSaved": "Merci ! Vos photos ont été ajoutées.",
+          "photosError": "Nous n'avons pas pu envoyer vos photos. Vérifiez la taille et le format, puis réessayez.",
+          "photosTooMany": "Veuillez choisir 3 photos au maximum."
     },
     "bookingDetails": {
         "title": "Détails de la réservation",

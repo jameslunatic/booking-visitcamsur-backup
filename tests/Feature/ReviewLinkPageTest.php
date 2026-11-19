@@ -70,5 +70,7 @@ it('has every review key in all six locales', function (string $locale, string $
     foreach (['en', 'de', 'fr', 'ja', 'ko', 'zh'] as $locale) {
         yield "{$locale} reviewLink" => [$locale, 'reviewLink'];
         yield "{$locale} bookingDetails" => [$locale, 'bookingDetails'];
+        yield "{$locale} reviews" => [$locale, 'reviews'];
+        yield "{$locale} guestPhoto" => [$locale, 'guestPhoto'];
     }
 });
