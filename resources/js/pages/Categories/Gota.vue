@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import AppHeader from '@/components/AppHeader.vue';
 import { router } from '@inertiajs/vue3';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue';
+// import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{ user?: unknown }>();
+// const { t } = useI18n();
+
+const gotaMapUrl = 'https://maps.app.goo.gl/WgKHXRh6MVZAr9Gd6';
+const gotaMapEmbed = 'https://maps.google.com/maps?q=13.8023919,123.8829009&z=17&output=embed';
 const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const isShrunk = ref(false);
@@ -136,7 +139,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                 <div class="relative z-10 flex flex-col items-center justify-center px-4 text-center">
                     <img
                         src="/images/Gota Assets/GOTA-White.png"
-                        class="z-10 mt-25 h-70 object-contain"
+                        class="z-10 h-70 object-contain"
                         loading="eager"
                         fetchpriority="high"
                         decoding="async"
@@ -184,7 +187,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                 :modules="[Autoplay, Pagination]"
                 :slides-per-view="1"
                 :loop="true"
-                :autoplay="{ delay: 6000, disableOnInteraction: false }"
+                :autoplay="{ delay: 5500, disableOnInteraction: false }"
                 :pagination="{ clickable: true }"
                 class="testimonial-swiper"
             >
@@ -203,14 +206,22 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
             <div class="section-heading">
                 <h2>Accommodation</h2>
                 <p>
-                    Make every getaway extraordinary. Explore Villa del Rey's exclusive accommodation packages, combining relaxing stays, exciting
-                    activities, and unforgettable experiences.
+                    Make every getaway extraordinary. Explore Gota Village Resort's exclusive accommodation packages, combining relaxing stays,
+                    exciting activities, and unforgettable experiences.
                 </p>
             </div>
 
             <div class="stay-list">
                 <article class="stay-row">
-                    <div class="stay-image image-placeholder"><span>MEDIUM CABANA IMAGE</span><b>Medium Cabana</b></div>
+                    <div class="stay-image">
+                        <img v-if="mediumCabana?.featured_image?.url" :src="mediumCabana.featured_image.url" alt="Medium Cabana" loading="lazy" />
+
+                        <div v-else class="image-placeholder">
+                            <span>MEDIUM CABANA IMAGE</span>
+                        </div>
+
+                        <b>Medium Cabana</b>
+                    </div>
                     <div class="stay-details">
                         <div class="mini-rating">★★★★★ <small>Reviews</small></div>
                         <h3>Medium Cabana</h3>
@@ -242,7 +253,15 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                 </article>
 
                 <article class="stay-row stay-row-reverse">
-                    <div class="stay-image image-placeholder"><span>SMALL CABANA IMAGE</span><b>Small Cabana</b></div>
+                    <div class="stay-image">
+                        <img v-if="smallCabana?.featured_image?.url" :src="smallCabana.featured_image.url" alt="Small Cabana" loading="lazy" />
+
+                        <div v-else class="image-placeholder">
+                            <span>SMALL CABANA IMAGE</span>
+                        </div>
+
+                        <b>Small Cabana</b>
+                    </div>
                     <div class="stay-details">
                         <div class="mini-rating">★★★★★ <small>Reviews</small></div>
                         <h3>Small Cabana</h3>
@@ -280,7 +299,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
             <div class="section-heading">
                 <h2>Caramoan Tours</h2>
                 <p>
-                    Trade the winter chill for tropical thrills. Discover extended stays at Villa del Rey paired with unforgettable wakeboarding
+                    Trade the winter chill for tropical thrills. Discover extended stays at Gota Village Resort paired with unforgettable wakeboarding
                     adventures at CWC.
                 </p>
             </div>
@@ -319,7 +338,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                 <h2>THE CARAMOAN ARCHIPELAGO</h2>
                 <p>Explore secluded shores, limestone formations, and extraordinary island escapes.</p>
             </div>
-            <div class="archipelago-image image-placeholder"><span>ARCHIPELAGO AERIAL IMAGE PLACEHOLDER</span></div>
+            <div class="archipelago-image"></div>
         </section>
 
         <!-- Getting here -->
@@ -343,13 +362,30 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                     details can be arranged with the resort.
                 </p>
             </div>
-            <div class="map-placeholder image-placeholder"><span>MAP EMBED PLACEHOLDER</span></div>
+            <div class="villa-del-rey-location-map mx-auto mt-8 w-[77%] overflow-hidden rounded-2xl">
+                <iframe
+                    class="aspect-video w-full border-0"
+                    :src="gotaMapEmbed"
+                    title="Gota Village Resort"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                />
+            </div>
+            <!-- <a
+                class="open-in-google-maps mt-4 inline-block font-semibold text-[#035095] underline underline-offset-4"
+                :href="gotaMapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Open Map
+            </a> -->
         </section>
 
         <!-- Social gallery -->
         <section id="contact" class="social-section">
             <p>OUR SOCIAL</p>
-            <h2>@VillaDelRay</h2>
+            <h2>@GotaVillageResort</h2>
             <div class="social-gallery">
                 <div v-for="n in 8" :key="n" class="image-placeholder">
                     <span>PHOTO {{ n }}</span>
@@ -375,7 +411,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 }
 .hero-section {
     min-height: 100vh;
-    height: min(760px, 88vh);
+    height: h-screen;
     position: relative;
     display: flex;
     align-items: center;
@@ -412,6 +448,14 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     background-repeat: no-repeat;
     position: absolute;
     inset: 0;
+}
+.archipelago-image {
+    background-image: url('/images/Gota Assets/archipelago.png');
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: clamp(320px, 48vw, 560px);
+    border-radius: 4px;
 }
 .hero-landscape {
     background: linear-gradient(140deg, #8bb9d2 0%, #c5d6d0 28%, #547e48 29%, #1e533b 55%, #a7a26e 56%, #365d40 100%);
@@ -597,6 +641,212 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 }
 .testimonial-content blockquote {
     margin: 0 auto;
+    max-width: w-screen;
+    font-size: clamp(14px, 2vw, 19px);
+    font-weight: 600;
+    line-height: 1.45;
+}
+.testimonial-content p {
+    margin: 9px 0 0;
+    font-size: 11px;
+    opacity: 0.85;
+}
+:deep(.swiper-pagination-bullet) {
+    background: white;
+    opacity: 0.55;
+}
+:deep(.swiper-pagination-bullet-active) {
+    opacity: 1;
+    background: #f5c72e;
+}
+.hero-image {
+    position: absolute;
+    inset: 0;
+}
+.hero-landscape {
+    background: linear-gradient(140deg, #8bb9d2 0%, #c5d6d0 28%, #547e48 29%, #1e533b 55%, #a7a26e 56%, #365d40 100%);
+}
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.38));
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 90px 24px 130px;
+    text-align: center;
+}
+.gota-wordmark {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 0.9;
+    font-weight: 300;
+    letter-spacing: -0.06em;
+    color: white;
+    text-shadow: 0 2px 12px #49616b55;
+}
+.gota-wordmark span {
+    display: block;
+    margin-top: 8px;
+    font:
+        9px Arial,
+        sans-serif;
+    letter-spacing: 0.3em;
+}
+.hero-eyebrow {
+    margin: 42px 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    font-weight: 600;
+}
+.hero-content h1 {
+    font:
+        500 clamp(27px, 4vw, 43px) / 1.15 Georgia,
+        serif;
+    margin: 0 auto 12px;
+}
+.hero-description {
+    max-width: 580px;
+    margin: auto;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.reservation-wrap {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    width: min(1160px, calc(100% - 40px));
+    margin: auto;
+}
+.reservation-glass {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+    padding: 14px 22px;
+    color: white;
+    background: rgba(20, 35, 45, 0.54);
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 3px;
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.18),
+        inset 0 1px rgba(255, 255, 255, 0.22);
+}
+.reservation-heading {
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.reservation-date,
+.guest-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.control-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.date-value {
+    width: 125px;
+    color: white;
+    background: transparent;
+    text-align: center;
+    border: 0;
+    outline: none;
+    font-size: 12px;
+}
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+.counter button {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: white;
+    background: #063965;
+    font-size: 17px;
+    line-height: 1;
+    transition: background 0.2s;
+}
+.counter button:hover {
+    background: #17639a;
+}
+.counter button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.availability-button,
+.book-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #063965;
+    color: white;
+    border: 0;
+    padding: 12px 22px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition:
+        background 0.2s,
+        transform 0.2s;
+    cursor: pointer;
+}
+.availability-button:hover,
+.book-button:hover {
+    background: #0d5689;
+    transform: translateY(-1px);
+}
+.testimonial-section {
+    min-height: 190px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.testimonial-photo,
+.testimonial-overlay {
+    position: absolute;
+    inset: 0;
+}
+.testimonial-photo {
+    background: linear-gradient(100deg, #7b806e, #394b4d 48%, #243c4b);
+}
+.testimonial-overlay {
+    background: rgba(8, 20, 29, 0.48);
+}
+.testimonial-swiper {
+    position: relative;
+    z-index: 2;
+    width: min(760px, 90%);
+    padding: 28px 20px 38px;
+    text-align: center;
+}
+.testimonial-content .stars {
+    color: #f5c72e;
+    font-size: 19px;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+}
+.testimonial-content blockquote {
+    margin: 0 auto;
     max-width: 690px;
     font-size: clamp(14px, 2vw, 19px);
     font-weight: 600;
@@ -766,12 +1016,6 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 .archipelago-section .section-heading {
     padding: 0 20px;
 }
-.archipelago-image {
-    width: 100%;
-    height: clamp(250px, 45vw, 440px);
-    border-radius: 3px;
-    background: linear-gradient(140deg, #1b777a, #5bc2bb 45%, #d7d6a7 46%, #14777b 75%, #263f36);
-}
 .getting-here-section {
     padding: 48px 24px 25px;
 }
@@ -903,6 +1147,365 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     }
     .stay-meta {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Larger, edge-to-edge content below the hero/testimonial area */
+.accommodation-section {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 58px 0 28px;
+}
+.accommodation-section > .section-heading,
+.tours-section > .section-heading {
+    width: min(100%, 1320px);
+    max-width: none;
+    margin: 0 auto 42px;
+    padding: 0 34px;
+}
+.accommodation-section .section-heading h2,
+.tours-section .section-heading h2,
+.archipelago-section .section-heading h2,
+.getting-here-section .section-heading h2 {
+    font-size: clamp(42px, 5.2vw, 60px);
+    line-height: 1.08;
+    margin-bottom: 12px;
+}
+.accommodation-section .section-heading p,
+.tours-section .section-heading p,
+.archipelago-section .section-heading p,
+.getting-here-section .section-heading p {
+    font-size: clamp(14px, 1.55vw, 17px);
+    line-height: 1.45;
+}
+.accommodation-section .stay-list {
+    gap: clamp(58px, 7.5vw, 92px);
+}
+.accommodation-section .stay-row {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(320px, 33.2vw, 460px);
+    align-items: stretch;
+}
+.accommodation-section .stay-row-reverse .stay-image {
+    order: 2;
+}
+.accommodation-section .stay-row-reverse .stay-details {
+    order: 1;
+}
+.accommodation-section .stay-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.accommodation-section .stay-image > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.accommodation-section .stay-image > span {
+    font-size: 12px;
+}
+.accommodation-section .stay-image b {
+    right: 22px;
+    bottom: 24px;
+    font:
+        600 clamp(18px, 1.8vw, 23px) Georgia,
+        serif;
+}
+.accommodation-section .stay-details {
+    padding: 24px clamp(30px, 4vw, 64px);
+    justify-content: center;
+}
+.accommodation-section .mini-rating,
+.tours-section .mini-rating {
+    font-size: 16px;
+}
+.accommodation-section .mini-rating small,
+.tours-section .mini-rating small {
+    font-size: 9px;
+}
+.accommodation-section .stay-details h3,
+.tours-section .tour-details h3 {
+    margin: 5px 0 10px;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.12;
+}
+.accommodation-section .stay-description,
+.tours-section .tour-details > p {
+    margin-bottom: 14px;
+    font-size: clamp(12px, 1.28vw, 14px);
+    line-height: 1.48;
+}
+.accommodation-section .stay-meta,
+.tours-section .stay-meta {
+    gap: 8px 18px;
+    font-size: 11px;
+}
+.accommodation-section .stay-meta strong,
+.tours-section .stay-meta strong {
+    font-size: 16px;
+}
+.accommodation-section .stay-meta small,
+.tours-section .stay-meta small {
+    font-size: 9px;
+}
+.accommodation-section .stay-actions,
+.tours-section .stay-actions {
+    gap: 20px;
+    margin-top: 16px;
+}
+.accommodation-section .stay-actions .book-button,
+.tours-section .stay-actions .book-button {
+    min-width: 112px;
+    padding: 10px 20px;
+    font-size: 12px;
+}
+.accommodation-section .stay-actions > a:not(.book-button),
+.tours-section .stay-actions > a:not(.book-button) {
+    font-size: 12px;
+}
+.tours-section {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 62px 0 34px;
+}
+.tours-section .section-heading {
+    margin-bottom: 54px;
+}
+.tours-section .tour-row {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+}
+.tours-section .tour-gallery {
+    min-height: clamp(320px, 33.2vw, 460px);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+.tours-section .tour-gallery > div {
+    min-height: 0;
+}
+.tours-section .tour-gallery > div:first-child {
+    grid-row: span 2;
+}
+.tours-section .tour-gallery > div > span {
+    font-size: 11px;
+}
+.tours-section .tour-details {
+    align-self: center;
+    padding: 28px clamp(30px, 4vw, 64px);
+}
+.archipelago-section {
+    padding: 58px 0 0;
+}
+.archipelago-section .section-heading {
+    width: min(100%, 1320px);
+    max-width: none;
+    margin: 0 auto 54px;
+    padding: 0 34px;
+}
+.getting-here-section {
+    padding: 66px 34px 34px;
+}
+.getting-here-section .section-heading {
+    max-width: 1120px;
+    margin-bottom: 30px;
+}
+.directions-copy {
+    max-width: 1120px;
+    margin-bottom: 30px;
+    font-size: 12px;
+    line-height: 1.65;
+}
+.directions-copy h4 {
+    margin: 16px 0 5px;
+    font-size: 13px;
+}
+.map-placeholder {
+    width: min(900px, 95%);
+    height: clamp(300px, 38vw, 430px);
+}
+.villa-del-rey-location-map {
+    width: min(77%, 900px);
+    margin: 2rem auto 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 8px 26px rgba(15, 40, 60, 0.12);
+}
+.villa-del-rey-location-map iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+.open-in-google-maps {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #035095;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.social-section {
+    padding: 34px 24px 0;
+}
+.social-section > p {
+    font-size: 11px;
+}
+.social-section h2 {
+    margin-bottom: 18px;
+    font-size: 30px;
+}
+.social-gallery {
+    gap: 6px;
+}
+.site-footer {
+    gap: 30px;
+    padding-top: 34px;
+    padding-bottom: 24px;
+    font-size: 11px;
+}
+.footer-brand {
+    font-size: 30px;
+}
+
+@media (max-width: 760px) {
+    .accommodation-section,
+    .tours-section {
+        padding-top: 42px;
+    }
+    .accommodation-section > .section-heading,
+    .tours-section > .section-heading,
+    .archipelago-section .section-heading {
+        margin-bottom: 28px;
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+    .accommodation-section .section-heading h2,
+    .tours-section .section-heading h2,
+    .archipelago-section .section-heading h2,
+    .getting-here-section .section-heading h2 {
+        font-size: clamp(36px, 8vw, 46px);
+    }
+    .accommodation-section .section-heading p,
+    .tours-section .section-heading p,
+    .archipelago-section .section-heading p,
+    .getting-here-section .section-heading p {
+        font-size: 13px;
+    }
+    .accommodation-section .stay-list {
+        gap: 44px;
+    }
+    .accommodation-section .stay-row,
+    .tours-section .tour-row {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+    .accommodation-section .stay-row-reverse .stay-image,
+    .accommodation-section .stay-row-reverse .stay-details {
+        order: initial;
+    }
+    .accommodation-section .stay-image {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 1.5 / 1;
+    }
+    .accommodation-section .stay-details {
+        padding: 22px 22px 0;
+    }
+    .accommodation-section .stay-details h3,
+    .tours-section .tour-details h3 {
+        font-size: 29px;
+    }
+    .accommodation-section .stay-description,
+    .tours-section .tour-details > p {
+        font-size: 13px;
+    }
+    .accommodation-section .stay-meta,
+    .tours-section .stay-meta {
+        font-size: 11px;
+    }
+    .tours-section .tour-gallery {
+        min-height: 0;
+        height: auto;
+        grid-template-rows: repeat(2, minmax(110px, 28vw));
+    }
+    .tours-section .tour-details {
+        padding: 22px;
+    }
+    .archipelago-section {
+        padding-top: 46px;
+    }
+    .archipelago-section .section-heading {
+        margin-bottom: 30px;
+    }
+    .archipelago-image {
+        height: 300px;
+    }
+    .getting-here-section {
+        padding: 46px 20px 28px;
+    }
+    .directions-copy {
+        font-size: 11px;
+    }
+    .map-placeholder {
+        height: 260px;
+    }
+    .villa-del-rey-location-map {
+        width: 95%;
+        margin-top: 1.5rem;
+    }
+    .open-in-google-maps {
+        font-size: 12px;
+    }
+
+    .social-section h2 {
+        font-size: 27px;
+    }
+    .site-footer {
+        font-size: 10px;
+    }
+}
+@media (max-width: 420px) {
+    .accommodation-section .stay-details {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+    .accommodation-section .stay-meta,
+    .tours-section .stay-meta {
+        grid-template-columns: 1fr 1fr;
+    }
+    .tours-section .tour-gallery {
+        grid-template-rows: repeat(2, 120px);
+    }
+
+    .stay-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stay-row-reverse .stay-image,
+    .stay-row-reverse .stay-details {
+        order: initial;
+    }
+
+    .stay-image {
+        height: 260px;
+    }
+
+    .stay-details {
+        padding: 20px 4px;
     }
 }
 </style>
