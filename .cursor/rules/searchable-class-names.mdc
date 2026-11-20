@@ -5,9 +5,11 @@ alwaysApply: true
 
 # Searchable class names
 
-When you change a template, put a kebab-case class on the changed region. Take it from the English words on the screen, so Ctrl+F in the file lands on that block.
+When you change a template, put the exact English words from the screen into the class attribute, with the same spaces and capitals. Ctrl+F for `Getting Here` must find `class="Getting Here"` in the file.
 
-- `Getting Here` becomes `getting-here`. `Room 02 — green` becomes `room-02-green`.
-- Add the class next to the layout classes. Do not replace them.
-- Use the English label even when the page shows a translation.
-- Put the class on the element in the page, such as the section, button, or wrapper.
+- Write the full line. `By Private Vehicle` stays `By Private Vehicle`. The paragraph stays the full sentence you see on the page.
+- A kebab-case name such as `getting-here` does not match a search for `Getting Here`. Keep the kebab-case name beside the literal words.
+- Add the words next to the layout classes. Do not replace the layout classes.
+- Use the English words even when the page shows a translation.
+- Put them on the element in the page, such as the section, heading, paragraph, button, or wrapper.
+- Write them as a literal string in the Vue file. A translation key or a computed slug is not enough to search.

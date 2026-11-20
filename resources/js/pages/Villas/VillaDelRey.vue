@@ -60,6 +60,9 @@ type Stay = {
     total_amount?: number;
     amount_per_pax?: number;
     total_amount_usd?: number;
+    number_of_days?: number;
+    number_of_nights?: number;
+    duration_text?: string;
     rating?: number;
     average_rating?: number;
     reviews_count?: number;
@@ -97,12 +100,17 @@ async function loadPackages() {
     }
 }
 
-const featured = computed(() => stays.value.find((item) => item.room_type === 'Villa') ?? null);
+const selectedStayId = ref<number | null>(null);
+const photoChosen = ref(false);
+
+const featured = computed(
+    () => stays.value.find((item) => item.id === selectedStayId.value) ?? stays.value.find((item) => item.room_type === 'Villa') ?? null,
+);
 
 const roomTiles = [
-    { type: 'Cabana', slot: 'Room 01 — pitched-roof exterior', find: 'room-01' },
-    { type: 'Dwell', slot: 'Room 02 — green exterior', find: 'room-02-green' },
-    { type: 'Cabin', slot: 'Room 03 — modern white exterior', find: 'room-03' },
+    { type: 'Cabana', slot: 'Room 01 — pitched-roof exterior', find: 'room-01 room-01-pitched-roof-exterior cabana' },
+    { type: 'Dwell', slot: 'Room 02 — green exterior', find: 'room-02-green room-02-green-exterior dwell' },
+    { type: 'Cabin', slot: 'Room 03 — modern white exterior', find: 'room-03 room-03-modern-white-exterior cabin' },
 ] as const;
 
 const tileStays = computed(() =>
@@ -214,6 +222,16 @@ const starCount = (rating: number) => Math.round(Math.min(5, Math.max(0, rating)
 
 const money = (amount: number) => `₱${amount.toLocaleString()}`;
 
+const usdLabel = (amount: number) => `$${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const durationOf = (stay: Stay | null) => {
+    if (!stay) return '';
+    if (stay.number_of_days && stay.number_of_nights) {
+        return t('venues.villaDelRey.durationStay', { days: stay.number_of_days, nights: stay.number_of_nights });
+    }
+    return stay.duration_text || '';
+};
+
 const detailsHref = (id: number) => route('accommodations.show', { locale: locale.value, id });
 
 const checkIn = ref('');
@@ -284,20 +302,56 @@ const checkAvailability = () => {
 const storyPhoto = '/images/Villa%20Del%20Rey%20Assets/c2.png';
 
 const slides = [
-    { name: 'Testimonial 01 — wakeboarding rider', src: storyPhoto },
-    { name: 'Testimonial 02 — pool deck', src: storyPhoto },
-    { name: 'Testimonial 03 — fairway morning', src: storyPhoto },
+    { name: 'Testimonial 01 — wakeboarding rider', find: 'testimonial-01-wakeboarding-rider', src: storyPhoto },
+    { name: 'Testimonial 02 — pool deck', find: 'testimonial-02-pool-deck', src: storyPhoto },
+    { name: 'Testimonial 03 — fairway morning', find: 'testimonial-03-fairway-morning', src: storyPhoto },
 ];
 const slideIndex = ref(0);
-const activeSlide = computed(() => slides[slideIndex.value]);
+const storyDrag = ref(0);
+const storyDragging = ref(false);
+let storyStartX = 0;
+let storyPointerId: number | null = null;
 
 const showSlide = (index: number) => {
     slideIndex.value = (index + slides.length) % slides.length;
 };
 
-const onStoriesKey = (event: KeyboardEvent) => {
-    if (event.key === 'ArrowLeft') showSlide(slideIndex.value - 1);
-    if (event.key === 'ArrowRight') showSlide(slideIndex.value + 1);
+const onStoryPointerDown = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    storyDragging.value = true;
+    storyStartX = event.clientX;
+    storyDrag.value = 0;
+    storyPointerId = event.pointerId;
+    event.preventDefault();
+    const section = event.currentTarget as HTMLElement;
+    if (section.setPointerCapture) {
+        try {
+            section.setPointerCapture(event.pointerId);
+        } catch {
+            storyPointerId = event.pointerId;
+        }
+    }
+    window.addEventListener('pointermove', onStoryPointerMove);
+    window.addEventListener('pointerup', onStoryPointerUp);
+    window.addEventListener('pointercancel', onStoryPointerUp);
+};
+
+const onStoryPointerMove = (event: PointerEvent) => {
+    if (!storyDragging.value || event.pointerId !== storyPointerId) return;
+    storyDrag.value = event.clientX - storyStartX;
+};
+
+const onStoryPointerUp = (event: PointerEvent) => {
+    if (!storyDragging.value || event.pointerId !== storyPointerId) return;
+    window.removeEventListener('pointermove', onStoryPointerMove);
+    window.removeEventListener('pointerup', onStoryPointerUp);
+    window.removeEventListener('pointercancel', onStoryPointerUp);
+    const delta = event.clientX - storyStartX;
+    storyDragging.value = false;
+    storyDrag.value = 0;
+    storyPointerId = null;
+    if (delta <= -48) showSlide(slideIndex.value + 1);
+    else if (delta >= 48) showSlide(slideIndex.value - 1);
 };
 
 const dateRangeLabel = computed(() => {
@@ -341,9 +395,9 @@ const featuredPhotos = computed(() =>
 const activePhoto = computed(() => featuredPhotos.value[photoIndex.value] ?? null);
 
 const winterFrames = computed(() => [
-    { name: 'Winter feature — night wake park', index: 0, dark: false },
-    { name: 'Winter feature — rider with board', index: 1, dark: true },
-    { name: 'Winter feature — wakeboard close-up', index: 2, dark: false },
+    { name: 'Winter feature — night wake park', find: 'winter-feature-night-wake-park', index: 0, dark: false },
+    { name: 'Winter feature — rider with board', find: 'winter-feature-rider-with-board', index: 1, dark: true },
+    { name: 'Winter feature — wakeboard close-up', find: 'winter-feature-wakeboard-close-up', index: 2, dark: false },
 ]);
 
 const showPhoto = (index: number) => {
@@ -351,28 +405,41 @@ const showPhoto = (index: number) => {
     photoIndex.value = (index + total) % total;
 };
 
+const choosePhoto = (index: number) => {
+    showPhoto(index);
+    const stay = featuredPhotos.value[index]?.stay;
+    if (stay) selectedStayId.value = stay.id;
+    photoChosen.value = true;
+};
+
 const experiences = [
     {
         titleKey: 'venues.villaDelRey.wakeTitle',
         bodyKey: 'venues.villaDelRey.wakeBody',
+        title: 'Unlimited Wakeboarding & Wakeskating',
+        copy: 'Unwind in our stylish Cabana, the perfect home base for your CamSur adventure. This 3D/2N stay for 2 guests includes breakfast at the CWC Clubhouse, unlimited wakeboarding, 18-hole golf or a one-hour coaching session at Pili Grove, 2 hours of pickleball daily, airport pick-up, and shuttle service. You also get free access to the bike track, skate park, playground, and basketball court. (Unused golf hours cannot be carried over or accumulated.',
         slot: 'Wakeboarding — rider and water spray',
-        find: 'wakeboarding',
+        find: 'wakeboarding unlimited-wakeboarding-and-wakeskating wakeboarding-rider-and-water-spray',
         src: '/images/CWC%20Assets/2.jpg',
         photoFirst: false,
     },
     {
         titleKey: 'venues.villaDelRey.golfTitle',
         bodyKey: 'venues.villaDelRey.golfBody',
+        title: 'Scenic Golf Experience',
+        copy: 'Unwind in our stylish Cabana, the perfect home base for your CamSur adventure. This 3D/2N stay for 2 guests includes breakfast at the CWC Clubhouse, unlimited wakeboarding, 18-hole golf or a one-hour coaching session at Pili Grove, 2 hours of pickleball daily, airport pick-up, and shuttle service. You also get free access to the bike track, skate park, playground, and basketball court. (Unused golf hours cannot be carried over or accumulated.',
         slot: 'Golf — driving range bays',
-        find: 'golf',
+        find: 'golf scenic-golf-experience golf-driving-range-bays',
         src: '/images/Pili%20Grove%20Assets/bgs.jpg',
         photoFirst: true,
     },
     {
         titleKey: 'venues.villaDelRey.pickleTitle',
         bodyKey: 'venues.villaDelRey.pickleBody',
+        title: 'Pickleball Club Experience',
+        copy: "Discover the fun of pickleball in a welcoming and energetic community. Whether you're a first-time player or a seasoned enthusiast, enjoy an engaging court experience where friendly competition meets social connection. Learn new skills, challenge your companions, and make lasting memories through a sport that brings people together, regardless of age or experience.",
         slot: 'Pickleball — indoor blue and orange court',
-        find: 'pickleball',
+        find: 'pickleball pickleball-club-experience pickleball-indoor-blue-and-orange-court',
         src: '/images/Pickleball%20Assets/2.jpg',
         photoFirst: false,
     },
@@ -405,7 +472,7 @@ onMounted(() => {
     reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion.value) {
         photoTimer = setInterval(() => {
-            if (photosPaused.value) return;
+            if (photosPaused.value || photoChosen.value) return;
             showPhoto(photoIndex.value + 1);
         }, 4500);
     }
@@ -425,7 +492,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="bg-white font-sans text-[#5c564e]">
+    <div class="villa-del-rey bg-white font-sans text-[#5c564e]">
         <AppHeader :user="user" :is-loading="isLoadingUser" />
 
         <section class="resort-pool-hero relative min-h-[calc(100svh-88px)]">
@@ -448,52 +515,51 @@ onUnmounted(() => {
                         fit="contain"
                     />
                 </div>
-                <h1 class="max-w-3xl font-serif text-3xl text-[#035095] md:text-4xl">
+                <h1 class="experience-a-stay-worth-remembering max-w-3xl font-serif text-3xl text-[#035095] md:text-4xl">
                     {{ t('venues.villaDelRey.heroTitle') }}
                 </h1>
-                <p class="mt-2 max-w-xl text-sm text-[#16324f] md:text-base">
+                <p class="unwind-by-the-water mt-2 max-w-xl text-sm text-[#16324f] md:text-base">
                     {{ t('venues.villaDelRey.heroSupport') }}
                 </p>
                 <div class="flex-1" />
 
                 <form
-                    class="reservation villa-glass relative mt-8 w-fit max-w-[96%] overflow-hidden rounded-lg border border-white/80 bg-white/45 p-3 text-[#16324f] shadow-[0_12px_40px_rgba(8,30,55,0.22)] backdrop-blur-xl transition duration-300 hover:bg-white/55 md:p-4"
+                    class="Reservation reservation villa-glass relative mt-8 w-fit max-w-[96%] rounded-lg border border-white/55 bg-white/25 p-3 text-white shadow-[0_8px_28px_rgba(8,30,55,0.16)] backdrop-blur-md md:p-4"
                     @submit.prevent="checkAvailability"
                 >
-                    <span class="villa-glass-sheen pointer-events-none absolute inset-y-0 w-1/3" aria-hidden="true" />
                     <div class="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
-                        <p class="font-serif text-3xl text-[#16324f]">{{ t('venues.villaDelRey.reservation') }}</p>
+                        <p class="Reservation font-serif text-3xl text-white">{{ t('venues.villaDelRey.reservation') }}</p>
                         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-4">
                         <div class="flex min-w-48 flex-col text-left">
-                            <span class="text-[11px] tracking-wide text-[#5c6b7a]">{{ t('venues.villaDelRey.chooseDate') }}</span>
-                            <span v-if="dateRangeLabel" class="mt-0.5 text-sm font-medium text-[#16324f]">{{ dateRangeLabel }}</span>
-                            <div class="mt-1 flex flex-wrap items-center gap-2 text-sm">
-                                <input v-model="checkIn" type="date" :min="todayIso()" :aria-label="t('venues.villaDelRey.checkIn')" class="bg-transparent text-sm text-[#16324f] outline-none" />
+                            <span class="Choose date choose-date text-[11px] tracking-wide text-white/80">{{ t('venues.villaDelRey.chooseDate') }}</span>
+                            <span v-if="dateRangeLabel" class="mt-0.5 text-sm font-medium text-white">{{ dateRangeLabel }}</span>
+                            <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-white">
+                                <input v-model="checkIn" type="date" :min="todayIso()" :aria-label="t('venues.villaDelRey.checkIn')" class="check-in bg-transparent text-sm text-white outline-none" />
                                 <span aria-hidden="true">–</span>
-                                <input v-model="checkOut" type="date" :min="checkIn || todayIso()" :aria-label="t('venues.villaDelRey.checkOut')" class="bg-transparent text-sm text-[#16324f] outline-none" />
+                                <input v-model="checkOut" type="date" :min="checkIn || todayIso()" :aria-label="t('venues.villaDelRey.checkOut')" class="check-out bg-transparent text-sm text-white outline-none" />
                             </div>
                         </div>
                         <div class="flex flex-col gap-4 lg:ml-10 lg:flex-row lg:items-center lg:gap-4">
                         <div v-for="counter in [
-                            { field: 'adults', label: t('venues.villaDelRey.adult'), value: adults },
-                            { field: 'children', label: t('venues.villaDelRey.child'), value: children },
-                            { field: 'senior', label: t('venues.villaDelRey.senior'), value: seniors },
-                        ]" :key="counter.field" class="flex flex-col items-center gap-1 text-xs text-[#5c6b7a]">
+                            { field: 'adults', find: 'Adult adult', label: t('venues.villaDelRey.adult'), value: adults },
+                            { field: 'children', find: 'Child child', label: t('venues.villaDelRey.child'), value: children },
+                            { field: 'senior', find: 'Senior senior', label: t('venues.villaDelRey.senior'), value: seniors },
+                        ]" :key="counter.field" class="flex flex-col items-center gap-1 text-xs text-white/85" :class="counter.find">
                             {{ counter.label }}
-                            <div class="flex items-center gap-2 text-[#16324f]">
+                            <div class="flex items-center gap-2 text-white">
                                 <button
                                     type="button"
-                                    class="flex size-8 items-center justify-center rounded-full border border-[#1a3a52]/70 bg-white/50 text-lg leading-none transition hover:bg-[#16324f] hover:text-white focus-visible:ring-2 focus-visible:ring-[#035095] active:scale-90 disabled:opacity-40"
+                                    class="flex size-8 items-center justify-center rounded-full border border-[#0b3a5c] bg-[#0b3a5c] text-lg leading-none text-white transition hover:bg-[#082c48] focus-visible:ring-2 focus-visible:ring-white active:scale-90 disabled:opacity-45"
                                     :aria-label="t('venues.villaDelRey.decrease', { label: counter.label })"
                                     :disabled="counter.value === 0"
                                     @click="bump(counter.field === 'senior' ? 'seniors' : counter.field === 'children' ? 'children' : 'adults', -1)"
                                 >
                                     −
                                 </button>
-                                <span class="min-w-4 text-center text-sm font-medium">{{ counter.value }}</span>
+                                <span class="min-w-4 text-center text-sm font-medium text-white">{{ counter.value }}</span>
                                 <button
                                     type="button"
-                                    class="flex size-8 items-center justify-center rounded-full border border-[#1a3a52]/70 bg-white/50 text-lg leading-none transition hover:bg-[#16324f] hover:text-white focus-visible:ring-2 focus-visible:ring-[#035095] active:scale-90 disabled:opacity-40"
+                                    class="flex size-8 items-center justify-center rounded-full border border-[#0b3a5c] bg-[#0b3a5c] text-lg leading-none text-white transition hover:bg-[#082c48] focus-visible:ring-2 focus-visible:ring-white active:scale-90 disabled:opacity-45"
                                     :aria-label="t('venues.villaDelRey.increase', { label: counter.label })"
                                     :disabled="guestTotal >= 10"
                                     @click="bump(counter.field === 'senior' ? 'seniors' : counter.field === 'children' ? 'children' : 'adults', 1)"
@@ -506,7 +572,7 @@ onUnmounted(() => {
                         </div>
                         <button
                             type="submit"
-                            class="w-full rounded-md bg-[#0b3a5c] px-7 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition hover:-translate-y-0.5 hover:bg-[#082c48] hover:shadow-lg focus-visible:ring-2 focus-visible:ring-[#035095] active:translate-y-0 lg:w-auto"
+                            class="Check Availability check-availability w-full rounded-md bg-[#0b3a5c] px-7 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition hover:bg-[#082c48] focus-visible:ring-2 focus-visible:ring-white active:translate-y-0 lg:w-auto"
                         >
                             {{ t('venues.villaDelRey.checkAvailability') }}
                         </button>
@@ -517,56 +583,47 @@ onUnmounted(() => {
         </section>
 
         <section
-            class="sample-story relative min-h-[22rem] w-full overflow-hidden md:min-h-[34rem]"
-            tabindex="0"
+            class="sample-story relative min-h-[22rem] w-full cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing md:min-h-[34rem]"
             role="region"
             :aria-label="t('venues.villaDelRey.storiesLabel')"
-            @keydown="onStoriesKey"
+            @pointerdown="onStoryPointerDown"
+            @pointermove="onStoryPointerMove"
+            @pointerup="onStoryPointerUp"
+            @pointercancel="onStoryPointerUp"
+            @dragstart.prevent
         >
-            <div class="absolute inset-0">
-                <ImageSlot :name="activeSlide.name" :src="activeSlide.src" detail="No server image" fill dark :alt="activeSlide.name" />
+            <div
+                class="absolute inset-0 flex"
+                :class="storyDragging ? '' : 'transition-transform duration-500 ease-out motion-reduce:transition-none'"
+                :style="{ transform: `translateX(calc(${-slideIndex * 100}% + ${storyDrag}px))` }"
+            >
+                <div v-for="slide in slides" :key="slide.name" class="relative h-full w-full shrink-0">
+                    <ImageSlot :name="slide.name" :src="slide.src" :class="slide.find" detail="No server image" fill dark :alt="slide.name" class="absolute inset-0" />
+                </div>
             </div>
-            <div class="absolute inset-0 bg-black/50" />
-            <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-16 text-center text-white">
-                <button
-                    type="button"
-                    class="absolute top-1/2 left-4 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 focus-visible:ring-2 focus-visible:ring-white"
-                    :aria-label="t('venues.villaDelRey.previousSlide')"
-                    @click="showSlide(slideIndex - 1)"
+            <div class="pointer-events-none absolute inset-0 bg-black/45" />
+            <div class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center text-white">
+                <p class="reviews mb-3 text-lg tracking-widest text-[#d4a017]" aria-hidden="true">★★★★★</p>
+                <blockquote
+                    class="experience-unparalleled-luxury a-sample-story max-w-4xl text-2xl leading-snug font-medium md:text-4xl"
+                    data-copy="Experience unparalleled luxury and personalized service at Villa del Rey, where every stay is a journey into sophistication, comfort, and unforgettable memories."
                 >
-                    ‹
-                </button>
-                <p class="mb-3 text-lg tracking-widest text-[#d4a017]" aria-hidden="true">★★★★★</p>
-                <blockquote class="max-w-3xl font-serif text-xl md:text-3xl">
                     {{ t('venues.villaDelRey.testimonialQuote') }}
                 </blockquote>
-                <p class="mt-4 text-sm tracking-wide">{{ t('venues.villaDelRey.testimonialName') }}</p>
-                <div class="mt-4 flex gap-2">
-                    <button
+                <p class="guest-review-pending mt-4 text-base text-white/80" data-copy="Guest review pending">{{ t('venues.villaDelRey.testimonialName') }}</p>
+                <div class="story-dots mt-4 flex gap-2" aria-hidden="true">
+                    <span
                         v-for="(slide, index) in slides"
                         :key="slide.name"
-                        type="button"
-                        class="size-2.5 rounded-full focus-visible:ring-2 focus-visible:ring-white"
+                        class="size-2.5 rounded-full"
                         :class="index === slideIndex ? 'bg-white' : 'bg-white/40'"
-                        :aria-label="t('venues.villaDelRey.slideDot', { n: index + 1 })"
-                        :aria-current="index === slideIndex ? 'true' : undefined"
-                        @click="showSlide(index)"
                     />
                 </div>
-                <button
-                    type="button"
-                    class="absolute top-1/2 right-4 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 focus-visible:ring-2 focus-visible:ring-white"
-                    :aria-label="t('venues.villaDelRey.nextSlide')"
-                    @click="showSlide(slideIndex + 1)"
-                >
-                    ›
-                </button>
             </div>
         </section>
 
         <section class="accommodation px-4 pt-16 pb-16 md:px-8 md:pt-20">
             <h2 class="px-4 text-center font-serif text-5xl text-[#035095] md:text-6xl">{{ t('venues.villaDelRey.accommodation') }}</h2>
-            <p class="mx-auto mt-4 max-w-3xl px-4 text-center">{{ t('venues.villaDelRey.accommodationIntro') }}</p>
 
             <p v-if="loadingStays" class="mt-10 px-4 text-center">{{ t('venues.villaDelRey.loading') }}</p>
             <p v-else-if="staysError" class="mt-10 px-4 text-center" role="alert">{{ t('venues.villaDelRey.loadError') }}</p>
@@ -593,7 +650,7 @@ onUnmounted(() => {
                                     :class="[photo.find, index === photoIndex ? 'ring-white' : 'ring-white/50']"
                                     :aria-label="guestsOf(photo.stay) ? `${photo.label}, ${guestsLabel(guestsOf(photo.stay))} 35 sqm` : photo.label"
                                     :aria-current="index === photoIndex ? 'true' : undefined"
-                                    @click="showPhoto(index)"
+                                    @click="choosePhoto(index)"
                                 >
                                     <ImageSlot :name="photo.slot" :src="photo.src" :detail="photo.detail" ratio="4/3" :alt="photo.slot" />
                                     <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pt-5 pb-1 text-center text-white">
@@ -616,33 +673,35 @@ onUnmounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="px-2 md:px-10">
-                    <div class="mb-3 flex items-center gap-2">
+                <div class="stay-details px-2 md:px-10">
+                    <div class="reviews mb-3 flex items-center gap-2">
                         <span class="tracking-widest text-[#d4a017]" :aria-label="ratingOf(featured) ? String(ratingOf(featured)) : '5'">
                             <template v-if="ratingOf(featured)">
                                 <span v-for="star in 5" :key="star">{{ star <= starCount(ratingOf(featured) || 0) ? '★' : '☆' }}</span>
                             </template>
                             <template v-else>★★★★★</template>
                         </span>
-                        <span class="text-sm">
+                        <span class="reviews-note text-sm">
                             {{ t('venues.villaDelRey.reviewsNote', { count: reviewsOf(featured) || 2 }) }}
                         </span>
                     </div>
-                    <h3 class="font-serif text-4xl text-[#035095] md:text-5xl">{{ featured.title }}</h3>
-                    <p v-if="summaryOf(featured)" class="mt-4 line-clamp-5">{{ summaryOf(featured) }}</p>
+                    <h3 class="stay-title font-serif text-4xl text-[#035095] md:text-5xl">{{ featured.title }}</h3>
+                    <p v-if="summaryOf(featured)" class="stay-summary mt-4">{{ summaryOf(featured) }}</p>
                     <dl class="mt-5 space-y-1 text-sm">
-                        <div v-if="priceOf(featured)" class="flex gap-2">
-                            <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.startsFrom') }}</dt>
-                            <dd>
-                                {{ money(priceOf(featured) || 0) }}
-                                <span v-if="usdOf(featured)"> · ${{ usdOf(featured)?.toLocaleString() }}</span>
-                            </dd>
+                        <div v-if="priceOf(featured) || usdOf(featured)" class="total-package-price">
+                            <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.totalPackagePrice') }}</dt>
+                            <dd v-if="usdOf(featured)">{{ usdLabel(usdOf(featured) || 0) }}</dd>
+                            <dd v-if="priceOf(featured)">≈ {{ money(priceOf(featured) || 0) }} PHP</dd>
+                        </div>
+                        <div v-if="durationOf(featured)" class="duration flex gap-2">
+                            <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.duration') }}</dt>
+                            <dd>{{ durationOf(featured) }}</dd>
                         </div>
                         <div v-if="statusOf(featured)" class="flex gap-2">
                             <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.status') }}</dt>
                             <dd>{{ statusOf(featured) }}</dd>
                         </div>
-                        <div v-if="guestsOf(featured)" class="flex gap-2">
+                        <div v-if="guestsOf(featured)" class="guests flex gap-2">
                             <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.guests') }}</dt>
                             <dd>{{ guestsOf(featured) }}</dd>
                         </div>
@@ -652,10 +711,10 @@ onUnmounted(() => {
                         </div>
                     </dl>
                     <div class="mt-6 flex flex-wrap gap-3">
-                        <button type="button" class="rounded-lg bg-[#035095] px-5 py-2.5 text-sm font-semibold text-white" @click="visitBook(featured.id, false)">
+                        <button type="button" class="book-now rounded-lg bg-[#035095] px-5 py-2.5 text-sm font-semibold text-white" @click="visitBook(featured.id, false)">
                             {{ t('venues.villaDelRey.bookNow') }}
                         </button>
-                        <Link :href="detailsHref(featured.id)" class="px-1 py-2.5 text-sm font-semibold text-[#16324f] underline underline-offset-4">
+                        <Link :href="detailsHref(featured.id)" class="more-details px-1 py-2.5 text-sm font-semibold text-[#16324f] underline underline-offset-4">
                             {{ t('venues.villaDelRey.moreDetails') }}
                         </Link>
                     </div>
@@ -669,11 +728,11 @@ onUnmounted(() => {
                     class="flex h-full flex-col items-center justify-center px-6 py-10 text-center md:px-16"
                     :class="row.photoFirst ? 'order-1 md:order-2' : 'order-1'"
                 >
-                    <h2 class="font-serif text-4xl text-[#035095] md:text-5xl">{{ t(row.titleKey) }}</h2>
-                    <p class="mt-4 max-w-md">{{ t(row.bodyKey) }}</p>
+                    <h2 class="font-serif text-4xl text-[#035095] md:text-5xl" :class="row.title">{{ t(row.titleKey) }}</h2>
+                    <p class="mt-4 text-2xl max-w-6xl" :class="row.copy">{{ t(row.bodyKey) }}</p>
                 </div>
                 <div :class="row.photoFirst ? 'order-2 md:order-1' : 'order-2'">
-                    <ImageSlot :name="row.slot" :src="row.src" detail="No server image" ratio="3/2" :alt="row.slot" />
+                    <ImageSlot :name="row.slot" :src="row.src" :class="row.slot" detail="No server image" ratio="3/2" :alt="row.slot" />
                 </div>
             </article>
         </section>
@@ -696,6 +755,7 @@ onUnmounted(() => {
                                         :src="photoAt(winterFeature, frame.index)"
                                         :detail="missingDetail(winterFeature)"
                                         :alt="frame.name"
+                                        :class="frame.find"
                                         dark
                                         fill
                                         class="absolute inset-0"
@@ -707,6 +767,7 @@ onUnmounted(() => {
                                     :src="photoAt(winterFeature, frame.index)"
                                     :detail="missingDetail(winterFeature)"
                                     :alt="frame.name"
+                                    :class="frame.find"
                                     fill
                                     class="h-full min-h-0"
                                 />
@@ -715,22 +776,22 @@ onUnmounted(() => {
                     </Transition>
                 </div>
                 <Transition name="winter-fade" mode="out-in">
-                <div v-if="winterFeature" :key="`copy-${winterFeature.id}`" class="px-2 md:px-6">
-                    <div class="mb-3 flex items-center gap-2">
+                <div v-if="winterFeature" :key="`copy-${winterFeature.id}`" class="winter-stay-details px-2 md:px-6">
+                    <div class="reviews mb-3 flex items-center gap-2">
                         <span class="tracking-widest text-[#d4a017]" :aria-label="ratingOf(winterFeature) ? String(ratingOf(winterFeature)) : '5'">
                             <template v-if="ratingOf(winterFeature)">
                                 <span v-for="star in 5" :key="star">{{ star <= starCount(ratingOf(winterFeature) || 0) ? '★' : '☆' }}</span>
                             </template>
                             <template v-else>★★★★★</template>
                         </span>
-                        <span class="text-sm">
+                        <span class="reviews-note text-sm">
                             {{ t('venues.villaDelRey.reviewsNote', { count: reviewsOf(winterFeature) || 2 }) }}
                         </span>
                     </div>
-                    <h3 class="font-serif text-3xl text-[#035095] md:text-4xl">{{ winterFeature.title }}</h3>
-                    <p v-if="summaryOf(winterFeature)" class="mt-3 line-clamp-4">{{ summaryOf(winterFeature) }}</p>
+                    <h3 class="stay-title font-serif text-3xl text-[#035095] md:text-4xl">{{ winterFeature.title }}</h3>
+                    <p v-if="summaryOf(winterFeature)" class="stay-summary mt-3 line-clamp-4">{{ summaryOf(winterFeature) }}</p>
                     <dl class="mt-5 space-y-1 text-sm">
-                        <div v-if="priceOf(winterFeature)" class="flex gap-2">
+                        <div v-if="priceOf(winterFeature)" class="starts-from flex gap-2">
                             <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.startsFrom') }}</dt>
                             <dd>
                                 {{ money(priceOf(winterFeature) || 0) }}
@@ -741,7 +802,7 @@ onUnmounted(() => {
                             <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.status') }}</dt>
                             <dd>{{ statusOf(winterFeature) }}</dd>
                         </div>
-                        <div v-if="guestsOf(winterFeature)" class="flex gap-2">
+                        <div v-if="guestsOf(winterFeature)" class="guests flex gap-2">
                             <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.guests') }}</dt>
                             <dd>{{ guestsOf(winterFeature) }}</dd>
                         </div>
@@ -751,10 +812,10 @@ onUnmounted(() => {
                         </div>
                     </dl>
                     <div class="mt-6 flex flex-wrap gap-3">
-                        <button type="button" class="rounded-lg bg-[#035095] px-5 py-2.5 text-sm font-semibold text-white" @click="visitBook(winterFeature.id, false)">
+                        <button type="button" class="book-now rounded-lg bg-[#035095] px-5 py-2.5 text-sm font-semibold text-white" @click="visitBook(winterFeature.id, false)">
                             {{ t('venues.villaDelRey.bookNow') }}
                         </button>
-                        <Link :href="detailsHref(winterFeature.id)" class="px-1 py-2.5 text-sm font-semibold text-[#16324f] underline underline-offset-4">
+                        <Link :href="detailsHref(winterFeature.id)" class="more-details px-1 py-2.5 text-sm font-semibold text-[#16324f] underline underline-offset-4">
                             {{ t('venues.villaDelRey.moreDetails') }}
                         </Link>
                     </div>
@@ -781,8 +842,8 @@ onUnmounted(() => {
                         :aria-label="group.stay.title ? `${group.type}, ${group.stay.title}` : group.type"
                         @click="chooseWinter(group.stay.id)"
                     >
-                        <ImageSlot :name="group.supportA" :src="photoAt(group.stay, 0)" :detail="missingDetail(group.stay, group.type)" :alt="group.supportA" tone="brown" fill class="min-h-0 overflow-hidden rounded-xl" />
-                        <div class="relative row-span-2 min-h-0 overflow-hidden rounded-xl">
+                        <ImageSlot :name="group.supportA" :src="photoAt(group.stay, 0)" :detail="missingDetail(group.stay, group.type)" :alt="group.supportA" tone="brown" fill class="supporting-photo-01 min-h-0 overflow-hidden rounded-xl" />
+                        <div class="tall-main-photo relative row-span-2 min-h-0 overflow-hidden rounded-xl">
                             <ImageSlot :name="group.main" :src="photoAt(group.stay, 1)" :detail="missingDetail(group.stay, group.type)" :alt="group.main" tone="brown" fill class="absolute inset-0" />
                             <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-2 pt-8 pb-2 text-center text-white">
                                 <p class="font-serif text-2xl leading-none">{{ group.type }}</p>
@@ -790,27 +851,24 @@ onUnmounted(() => {
                                 <p v-if="group.stay.title" class="mt-0.5 line-clamp-2 text-[11px] leading-tight">{{ group.stay.title }}</p>
                             </div>
                         </div>
-                        <ImageSlot :name="group.supportB" :src="photoAt(group.stay, 2)" :detail="missingDetail(group.stay, group.type)" :alt="group.supportB" tone="brown" fill class="min-h-0 overflow-hidden rounded-xl" />
+                        <ImageSlot :name="group.supportB" :src="photoAt(group.stay, 2)" :detail="missingDetail(group.stay, group.type)" :alt="group.supportB" tone="brown" fill class="supporting-photo-02 min-h-0 overflow-hidden rounded-xl" />
                     </button>
                 </div>
             </div>
         </section>
 
-        <section class="getting-here px-4 pt-6 pb-14 text-center">
-            <h2 class="font-serif text-5xl text-[#6aa0d0] md:text-6xl">{{ t('venues.villaDelRey.gettingHere') }}</h2>
-            <p class="mx-auto mt-4 max-w-2xl">{{ t('venues.villaDelRey.gettingIntro') }}</p>
-            <div class="mx-auto mt-8 grid max-w-4xl gap-8 text-left md:grid-cols-2">
-                <div class="private-vehicle">
-                    <h3 class="font-serif text-2xl text-[#035095]">{{ t('venues.villaDelRey.privateVehicle') }}</h3>
-                    <a class="open-in-google-maps mt-2 inline-block underline underline-offset-4" :href="villaMapUrl" target="_blank" rel="noopener noreferrer">
-                        {{ t('venues.villaDelRey.openMap') }}
-                    </a>
+        <section class="Getting Here getting-here bg-white px-4 py-16 text-center text-[#2c2c2c]">
+            <h2 class="Getting Here font-serif text-6xl text-[#6a93c9] md:text-8xl">{{ t('venues.villaDelRey.gettingHere') }}</h2>
+            <div class="mx-auto mt-6 max-w-10xl space-y-5 text-lg leading-relaxed md:text-xl">
+                <p class="getting-intro">{{ t('venues.villaDelRey.gettingIntro') }}</p>
+                <div class="private-vehicle by-private-vehicle">
+                    <h3 class="text-xl font-bold md:text-2xl">{{ t('venues.villaDelRey.privateVehicle') }}</h3>
+                    <p class="mt-1">{{ t('venues.villaDelRey.privateVehicleBody') }}</p>
                 </div>
-                <div class="shuttle">
-                    <h3 class="font-serif text-2xl text-[#035095]">{{ t('venues.villaDelRey.shuttle') }}</h3>
-                    <a class="open-in-google-maps mt-2 inline-block underline underline-offset-4" :href="villaMapUrl" target="_blank" rel="noopener noreferrer">
-                        {{ t('venues.villaDelRey.openMap') }}
-                    </a>
+                <div class="shuttle by-gota-village-shuttle">
+                    <h3 class="text-xl font-bold md:text-2xl">{{ t('venues.villaDelRey.shuttle') }}</h3>
+                    <p class="mt-1">{{ t('venues.villaDelRey.shuttleBody') }}</p>
+                    <p class="getting-close mt-5">{{ t('venues.villaDelRey.gettingClose') }}</p>
                 </div>
             </div>
             <div class="villa-del-rey-location-map mx-auto mt-8 w-[77%] overflow-hidden rounded-2xl">
@@ -828,11 +886,11 @@ onUnmounted(() => {
             </a>
         </section>
 
-        <section class="px-4 pb-16">
+        <section class="our-social px-4 pb-16">
             <h2 class="text-center font-serif text-4xl text-[#16324f] md:text-5xl">{{ t('venues.villaDelRey.ourSocial') }}</h2>
-            <p class="mt-1 text-center font-serif text-4xl text-[#035095] md:text-5xl">{{ t('venues.villaDelRey.socialName') }}</p>
+            <p class="villa-del-ray mt-1 text-center font-serif text-4xl text-[#035095] md:text-5xl">{{ t('venues.villaDelRey.socialName') }}</p>
             <div class="mt-6 flex max-w-full gap-3 overflow-x-auto pb-2">
-                <div v-for="photo in 10" :key="photo" class="w-36 shrink-0">
+                <div v-for="photo in 10" :key="photo" class="social-photo w-36 shrink-0">
                     <ImageSlot :name="`Social photo ${String(photo).padStart(2, '0')}`" detail="No server image" ratio="1/1" :alt="`Social photo ${String(photo).padStart(2, '0')}`" />
                 </div>
             </div>
@@ -841,20 +899,30 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.villa-glass-sheen {
-    background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-    animation: villa-sheen 7s ease-in-out infinite;
+.villa-del-rey {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
-@keyframes villa-sheen {
-    0%,
-    50% {
-        transform: translateX(-160%);
-    }
-    80%,
-    100% {
-        transform: translateX(420%);
-    }
+.reservation input[type='date'] {
+    color: #fff;
+}
+
+.reservation input[type='date']::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+}
+
+.sample-story :deep(img) {
+    -webkit-user-drag: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+.villa-del-rey :where(.font-serif) {
+    font-family: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    font-weight: 700;
 }
 
 .winter-package :deep(img) {
@@ -876,11 +944,6 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .villa-glass-sheen {
-        animation: none;
-        opacity: 0;
-    }
-
     .winter-fade-enter-active,
     .winter-fade-leave-active,
     .winter-package :deep(img) {

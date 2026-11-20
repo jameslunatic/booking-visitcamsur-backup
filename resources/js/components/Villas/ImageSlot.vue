@@ -49,9 +49,11 @@ const showImage = computed(() => Boolean(props.src) && !failed.value);
             v-if="showImage"
             :src="src || undefined"
             :alt="alt"
+            draggable="false"
             class="h-full w-full"
             :class="fit === 'contain' ? 'object-contain' : 'object-cover'"
             :style="{ objectPosition: position }"
+            @dragstart.prevent
             @error="failed = true"
         />
         <div
