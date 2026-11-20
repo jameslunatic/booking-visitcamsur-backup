@@ -97,7 +97,7 @@ import { Link } from '@inertiajs/vue3';
                 </div>
             </div>
             <div class="mt-6 border-t border-gray-200/40 py-4 text-center justify-center mx-auto max-w-full text-xs text-white md:mt-8 md:text-center">
-                {{ $t('footer.copyright', { year: 2025 }) }}
+                {{ $t('footer.copyright', { year: new Date().getFullYear() }) }}
             </div>
         </div>
     </footer>

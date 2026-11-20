@@ -79,7 +79,7 @@
         "signingIn": "正在登录...",
         "noAccount": "还没有账户？",
         "createFreeAccount": "免费创建账户 →",
-        "copyright": "© 2025 Visit CamSur。探索南甘马粦的美丽风光。",
+        "copyright": "© {year} Visit CamSur。探索南甘马粦的美丽风光。",
         "invalidCredentials": "登录信息无效",
         "createAccount": "创建账户",
         "registerIntro": "只需几个步骤即可开启冒险",
@@ -211,9 +211,11 @@
     },
     "nav": {
         "home": "首页",
-        "tourPackages": "旅游套餐",
+        "tourPackages": "旅游与活动",
         "accommodations": "住宿",
-        "experiences": "体验",
+        "experiences": "探索南甘马粦",
+        "stayAndPackages": "住宿与套餐",
+        "toursAndActivities": "旅游与活动",
         "events": "活动",
         "articles": "文章",
         "shuttle": "接驳车",
@@ -373,7 +375,11 @@
         "loadFailed": "无法加载评价。",
         "pageTitle": "南甘马粦评价",
         "pageSubtitle": "为完美的南甘马粦之旅精选的评价",
-        "imageAlt": "评价图片"
+        "imageAlt": "评价图片",
+        "adminReply": "Visit CamSur 的回复",
+        "featured": "精选",
+        "previous": "上一页",
+        "next": "下一页"
     },
     "comments": {
         "titleCount": "评论（{count}）",
@@ -424,6 +430,7 @@
         "discoverCamSur": "探索卡马里内斯苏尔",
         "upcomingEventsIntro": "探索卡马里内斯苏尔各地的节庆、体育、庆典与体验。",
         "viewAllEvents": "查看所有活动",
+        "eventsEmptyState": "目前暂无即将举行的活动，敬请稍后再来。",
         "freeEvent": "免费活动",
         "viewEvent": "查看活动 →",
         "viewAll": "查看全部",
@@ -530,6 +537,8 @@
         "date": "日期：",
         "totalAmount": "总金额",
         "packageSelection": "选择套餐",
+        "loadError": "无法加载此套餐",
+        "loadErrorHint": "请检查网络连接后重试。尚未产生任何预订。",
         "registrationProcess": "预订与登记流程",
         "registrationInstructions": "用户须先扫描二维码或访问提供的链接以进行预订。选择并预订套餐后，将生成预订确认函。填写登记表前，须附上此确认函作为预订凭证。只有在提交并核实预订确认函后，登记才会被受理。",
         "details": "预订详情",
@@ -622,6 +631,8 @@
             "maxPax": "最多人数：",
             "location": "地点：",
             "bookDate": "预订日期：",
+            "selectDate": "请选择日期",
+            "addGuestDetails": "请填写住客信息",
             "time": "时间：",
             "pax": "人数：",
             "adults": "成人：",
@@ -720,6 +731,24 @@
         "emptyUpcoming": "未找到即将到来的预订",
         "emptyUpcomingHint": "暂无即将到来的预订。开始规划并预订您的下一次冒险吧！"
     },
+    "reviewLink": {
+        "pageTitle": "评价您的住宿 | Visit CamSur",
+        "heading": "您的住宿体验如何？",
+        "loading": "加载中...",
+        "invalid": "此评价链接无效。",
+        "notReady": "住宿结束后即可评价。",
+        "submitted": "此次住宿已提交过评价。",
+        "loadError": "无法加载此页面，请稍后再试。",
+        "greeting": "{name}，您好！",
+        "booking": "预订",
+        "checkIn": "入住",
+        "checkOut": "退房",
+        "travelDate": "出行日期",
+        "headingExperience": "您的体验如何？",
+        "namePlaceholder": "您的姓名（选填）",
+      "thanksIntro": "感谢您选择CamSur！希望您度过了美好的时光。您的反馈能帮助其他旅行者，也能帮助我们不断改进。",
+      "comeBack": "感谢您与我们同行，期待很快再次欢迎您来到CamSur！"
+    },
     "bookingDetails": {
         "title": "预订详情",
         "subtitle": "预订编号与预订概览",
@@ -754,6 +783,9 @@
         "reviewTitlePlaceholder": "输入评价标题",
         "reviewPlaceholder": "写下您的评价...",
         "resetForm": "重置表单",
+        "reviewSubmitted": "谢谢！您的评价已发布。",
+        "reviewFailed": "无法提交您的评价，请重试。",
+        "reviewIncomplete": "请选择星级并输入标题。",
         "submit": "提交",
         "cancelConfirmTitle": "取消此预订？",
         "cannotUndo": "此操作无法撤销。",
@@ -875,13 +907,13 @@
             "description": "VisitCamSur 是南甘马粦省的官方旅游与预订平台。预订 CWC、Pili Grove、匹克球、Villa Del Rey 和 Gota Village Resort 的旅游套餐、住宿和体验。"
         },
         "tourPackages": {
-            "title": "旅游套餐 | VisitCamSur",
-            "ogTitle": "南甘马粦旅游套餐 — 精选探险之旅",
+            "title": "旅游与活动 | VisitCamSur",
+            "ogTitle": "旅游与活动 —精选探险之旅",
             "description": "浏览并预订南甘马粦的精选旅游套餐 — 卡拉莫安跳岛游、伊萨罗格山徒步、瀑布徒步、尾波滑水等。"
         },
         "accommodations": {
-            "title": "住宿套餐 | VisitCamSur",
-            "ogTitle": "南甘马粦住宿套餐 — 预订酒店、别墅和度假村",
+            "title": "住宿与套餐 | VisitCamSur",
+            "ogTitle": "住宿与套餐 —预订酒店、别墅和度假村",
             "description": "查找并预订南甘马粦最佳住宿套餐 — 别墅、小屋、度假村和酒店。"
         },
         "winter": {
@@ -895,8 +927,8 @@
             "description": "预订与南甘马粦近期节庆和活动配套的住宿套餐。"
         },
         "experiences": {
-            "title": "体验项目 | VisitCamSur",
-            "ogTitle": "南甘马粦体验 — 探险、旅游与活动",
+            "title": "探索南甘马粦 | VisitCamSur",
+            "ogTitle": "探索南甘马粦 —探险、旅游与活动",
             "description": "探索南甘马粦的难忘体验 — 山地自行车、全地形车、跳岛游、瀑布徒步、尾波滑水等。"
         },
         "articles": {
@@ -1102,7 +1134,7 @@
             "visitorInfo": "游客信息",
             "officialSite": "Visit CamSur 官方网站",
             "bookings": "预订",
-            "concept": "© 2026 VisitCamSur. 保留所有权利。",
+            "concept": "南甘马粦旅游概念网站。",
             "responsible": "负责任地旅行 · 尊重当地社区与自然。"
         },
         "packages": {

@@ -3,13 +3,12 @@ import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
+import { flyToCart } from '@/composables/useFlyToCart';
 import { useToast } from '@/composables/useToast';
-import { Link } from '@inertiajs/vue3';
+import { t } from '@/utils/i18n';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
-import { t } from '@/utils/i18n';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
 
 defineOptions({
     name: 'TourPackages',
@@ -70,51 +69,11 @@ const likedPackages = ref<Set<number>>(new Set());
 const likingPackages = ref<Set<number>>(new Set());
 
 // Cart functionality
-const { addToCart: addToCartComposable, getCartItems } = useCart();
+const { addToCart: addToCartComposable, removeAllById, getCartItems } = useCart();
 const { showSuccess } = useToast();
 
-const demoPackages = [
-    {
-        id: 1,
-        title: 'Nalatala Falls Day Tour Package',
-        location: 'Bula, CamSur',
-        description: 'Cool off, unwind, and enjoy nature at its best.',
-        rating: 4.9,
-        booked: 100,
-        price: 3500,
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 2,
-        title: 'Caramoan Island Hopping',
-        location: 'Caramoan, CamSur',
-        description: 'Explore the stunning islands and beaches of Caramoan.',
-        rating: 4.8,
-        booked: 85,
-        price: 4200,
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 3,
-        title: 'Mt. Isarog Adventure',
-        location: 'Naga City, CamSur',
-        description: 'Hike and discover the beauty of Mt. Isarog National Park.',
-        rating: 4.7,
-        booked: 60,
-        price: 3800,
-        image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 4,
-        title: 'CWC Wakeboarding Experience',
-        location: 'Pili, CamSur',
-        description: 'Try wakeboarding at the world-class CWC park.',
-        rating: 4.9,
-        booked: 150,
-        price: 5000,
-        image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
-    },
-];
+// Demo packages removed: never show invented ratings, booking counts or prices when the API fails.
+const demoPackages: any[] = [];
 
 function getPackageImage(pkg: any) {
     if (pkg.featured_image && pkg.featured_image.full_url) return pkg.featured_image.full_url;
@@ -179,23 +138,15 @@ function getSmallestPaxTier(pricingTiers: string | null | undefined): string {
     if (!pricingTiers) return '0';
 
     try {
-        const tiers = typeof pricingTiers === 'string'
-            ? JSON.parse(pricingTiers)
-            : pricingTiers;
+        const tiers = typeof pricingTiers === 'string' ? JSON.parse(pricingTiers) : pricingTiers;
 
         if (!Array.isArray(tiers) || !tiers.length) {
             return '0';
         }
 
-        const smallest = tiers.reduce((smallest, current) =>
-            Number(current.pax) < Number(smallest.pax)
-                ? current
-                : smallest
-        );
+        const smallest = tiers.reduce((smallest, current) => (Number(current.pax) < Number(smallest.pax) ? current : smallest));
 
-        const total = Math.round(
-            Number(smallest.price) * Number(smallest.pax)
-        );
+        const total = Math.round(Number(smallest.price) * Number(smallest.pax));
 
         return total.toLocaleString('en-PH', {
             maximumFractionDigits: 0,
@@ -235,13 +186,6 @@ const sortedPackages = computed(() => {
             return list; // recommended/default order from API
     }
 });
-
-const tourListJsonLd = computed(() =>
-    itemList(
-        namedUrl('tour-package'),
-        listEntries(sortedPackages.value, (item) => namedUrl('packages.show', { id: item.id })),
-    ),
-);
 
 async function fetchPackages(page = 1, useCache = true) {
     loadingPackages.value = true;
@@ -350,8 +294,18 @@ async function fetchUserLikedPackages() {
     }
 }
 
+// The cart icon is a toggle: a second click takes the package out of the cart again.
+function toggleCart(pkg: TourPackage, event?: Event) {
+    if (isPackageInCart(pkg)) {
+        removeAllById(pkg.id.toString());
+        return;
+    }
+
+    addToCart(pkg);
+    flyToCart((event?.currentTarget as HTMLElement | null) ?? null);
+}
+
 function addToCart(pkg: TourPackage) {
-    console.log('[Cart] Adding to cart:', pkg.title || pkg.name);
 
     // Get the lowest price tier (not just price)
     let lowestTier = null;
@@ -400,10 +354,11 @@ function addToCart(pkg: TourPackage) {
         child: 0,
         senior: 0,
         type: 'tour_package' as const,
+        seasonal_tags: [],
     };
 
     addToCartComposable(cartItem);
-    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name }), t('cart.addedTitle'));
+    showSuccess(t('cart.addedMessage', { title: pkg.title || pkg.name || '' }), t('cart.addedTitle'));
 }
 
 function bookNow(pkg: TourPackage) {
@@ -593,30 +548,43 @@ onMounted(() => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <SeoHead
-            :title="$t('meta.tourPackages.title')"
-            :description="$t('meta.tourPackages.description')"
-            :canonical="namedUrl('tour-package')"
-            :image="absoluteAsset('/images/logo_blue.png')"
-            :json-ld="tourListJsonLd"
-        />
+        <Head>
+            <title>{{ $t('meta.tourPackages.title') }}</title>
+            <meta name="description" :content="$t('meta.tourPackages.description')" />
+            <meta
+                name="keywords"
+                content="CamSur tour packages, CamSur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours, island hopping packages, adventure tours Philippines"
+            />
+            <link rel="canonical" href="https://qa.book.visitcamsur.com/tour-package" />
+
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://qa.book.visitcamsur.com/tour-package" />
+            <meta property="og:title" :content="$t('meta.tourPackages.ogTitle')" />
+            <meta property="og:description" :content="$t('meta.tourPackages.description')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Website%20Home%20copy.jpg" />
+
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="$t('meta.tourPackages.ogTitle')" />
+            <meta name="twitter:description" :content="$t('meta.tourPackages.description')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Website%20Home%20copy.jpg" />
+        </Head>
         <ToastContainer />
 
         <!-- Tour Packages -->
         <AppHeader :user="user" />
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <div class="flex justify-between">
-                    <div>
-                        <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('nav.tourPackages') }}</h2>
-                        <p class="text-xs text-slate-700 md:text-sm">{{ $t('tours.subtitle') }}</p>
-                    </div>
+                <div>
+                    <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('nav.tourPackages') }}</h2>
+                    <p class="text-xs text-slate-700 md:text-sm">{{ $t('tours.subtitle') }}</p>
+                </div>
 
-                    <div class="p-3">
-                        <div class="relative inline-block w-48">
-                            <select
-                                v-model="sortBy"
-                                class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                            >
+                <div class="p-3">
+                    <div class="relative inline-block w-48">
+                        <select
+                            v-model="sortBy"
+                            class="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2 pr-10 text-sm shadow-sm transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        >
                             <option value="recommended">{{ $t('sort.recommended') }}</option>
                             <option value="price-asc">{{ $t('sort.priceAsc') }}</option>
                             <option value="price-desc">{{ $t('sort.priceDesc') }}</option>
@@ -624,16 +592,16 @@ onMounted(() => {
                             <option value="rating-asc">{{ $t('sort.ratingAsc') }}</option>
                         </select>
 
-                            <!-- Dropdown Icon -->
-                            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-500">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
+                        <!-- Dropdown Icon -->
+                        <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-500">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
                         </div>
                     </div>
+                </div>
             </div>
-            <div class=" grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 <template v-if="loadingPackages">
                     <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-xl bg-slate-100 md:h-56"></div>
                 </template>
@@ -677,19 +645,10 @@ onMounted(() => {
                             </div>
                             <div class="mb-2 line-clamp-2 text-xs text-slate-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span class="flex items-center gap-0.5 text-yellow-500">
-                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    {{ pkg.rating }}
-                                </span>
-                                <span class="text-slate-400">|</span>
-                                <span class="text-slate-500">{{ $t('common.bookedCount', { count: pkg.booked }) }}</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-[var(--color-skyblue)] md:text-lg">
-                                {{ $t('common.from') }} ₱ {{ pkg.price.toLocaleString() }} <span class="text-xs font-normal text-slate-500 md:text-sm">{{ $t('common.perPerson') }}</span>
+                                {{ $t('common.from') }} ₱ {{ pkg.price.toLocaleString() }}
+                                <span class="text-xs font-normal text-slate-500 md:text-sm">{{ $t('common.perPerson') }}</span>
                             </div>
                         </div>
                     </template>
@@ -698,19 +657,12 @@ onMounted(() => {
                     </template>
                 </template>
                 <template v-else>
-                    <Link
-                        v-for="pkg in sortedPackages"
-                        :key="pkg.id"
-                        :href="route('packages.show', pkg.id)"
-                        class="w-full flex-shrink-0"
-                    >
+                    <Link v-for="pkg in sortedPackages" :key="pkg.id" :href="route('packages.show', pkg.id)" class="w-full flex-shrink-0">
                         <div
                             class="relative flex w-full flex-col gap-0 overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg"
                         >
                             <!-- Image -->
-                            <div
-                                class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-40"
-                            >
+                            <div class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden rounded-t bg-gray-200 md:h-40">
                                 <img
                                     :src="pkg._computedImage"
                                     :alt="pkg.title || pkg.name"
@@ -743,35 +695,22 @@ onMounted(() => {
                                     </span>
 
                                     <span class="flex items-center gap-1">
-                                        <img
-                                            src="/images/comment.svg"
-                                            alt="Vector"
-                                            class="h-3 w-3"
-                                        />
+                                        <img src="/images/comment.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.comments_count ?? 0 }}
                                     </span>
 
                                     <span class="flex items-center gap-1">
-                                        <img
-                                            src="/images/share.svg"
-                                            alt="Vector"
-                                            class="h-3 w-3"
-                                        />
+                                        <img src="/images/share.svg" alt="Vector" class="h-3 w-3" />
                                         {{ pkg.share_count ?? 0 }}
                                     </span>
                                 </div>
 
                                 <!-- Status -->
                                 <template
-                                    v-if="
-                                        pkg.status &&
-                                        ['special offer', 'discounted', 'discount', 'offer'].includes(
-                                            pkg.status.toLowerCase()
-                                        )
-                                    "
+                                    v-if="pkg.status && ['special offer', 'discounted', 'discount', 'offer'].includes(pkg.status.toLowerCase())"
                                 >
                                     <div
-                                        class="absolute top-2 left-2 rounded-md bg-[var(--color-skyblue)] px-2 py-1 text-[11px] font-semibold capitalize text-white shadow-sm"
+                                        class="absolute top-2 left-2 rounded-md bg-[var(--color-skyblue)] px-2 py-1 text-[11px] font-semibold text-white capitalize shadow-sm"
                                     >
                                         {{ pkg.status }}
                                     </div>
@@ -781,48 +720,38 @@ onMounted(() => {
                             <!-- Card Content -->
                             <div class="flex flex-1 flex-col p-2.5">
                                 <!-- Title + Rating -->
-                                <div
-                                    class="mb-1 flex min-h-[2.5rem] items-start justify-between gap-2"
-                                >
+                                <div class="mb-1 flex min-h-[2.5rem] items-start justify-between gap-2">
                                     <!-- LEFT -->
                                     <div
-                                        class="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-5 text-slate-800 md:text-sm md:leading-5"
+                                        class="line-clamp-2 min-w-0 flex-1 text-[13px] leading-5 font-semibold text-slate-800 md:text-sm md:leading-5"
                                     >
                                         {{ pkg.title || pkg.name }}
                                     </div>
 
                                     <!-- RIGHT -->
                                     <div class="flex shrink-0 flex-col items-end gap-0.5">
-                                        <span class="flex items-center gap-1 whitespace-nowrap">
-                                            <svg
-                                                class="-mt-0.5 h-3 w-3 text-yellow-500 md:h-3.5 md:w-3.5"
-                                                fill="currentColor"
-                                                viewBox="0 0 20 20"
-                                            >
+                                        <span v-if="pkg.total_reviews > 0" class="flex items-center gap-1 whitespace-nowrap">
+                                            <svg class="-mt-0.5 h-3 w-3 text-yellow-500 md:h-3.5 md:w-3.5" fill="currentColor" viewBox="0 0 20 20">
                                                 <path
                                                     d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                                 />
                                             </svg>
 
-                                            <span class="text-xs text-yellow-500">
-                                                {{ pkg.average_rating ? formatRating(pkg.average_rating) : '0.0' }}
+                                            <span v-if="pkg.total_reviews > 0" class="text-xs text-yellow-500">
+                                                {{ formatRating(pkg.average_rating) }}
                                             </span>
 
-                                            <span class="text-xs text-slate-300">
-                                                ({{ pkg.total_reviews ?? 0 }})
-                                            </span>
+                                            <span v-if="pkg.total_reviews > 0" class="text-xs text-slate-300"> ({{ pkg.total_reviews }}) </span>
                                         </span>
 
-                                        <span class="text-[10px] text-slate-500">
-                                            {{ $t('common.bookedCount', { count: pkg.booked ? pkg.booked.toLocaleString() : '0' }) }}
+                                        <span v-if="pkg.booked > 0" class="text-[10px] text-slate-500">
+                                            {{ $t('common.bookedCount', { count: pkg.booked.toLocaleString() }) }}
                                         </span>
                                     </div>
                                 </div>
 
                                 <!-- Description -->
-                                <div
-                                    class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600"
-                                >
+                                <div class="mb-1.5 h-[2.25rem] overflow-hidden text-[11px] leading-4 text-gray-600">
                                     <span class="line-clamp-2">
                                         {{ pkg.description || pkg.summary || '' }}
                                     </span>
@@ -832,11 +761,7 @@ onMounted(() => {
                                 <div
                                     class="mb-1.5 flex max-w-full items-center gap-1 self-start rounded-md bg-gray-100 px-1.5 py-1 text-[10px] font-medium text-gray-500"
                                 >
-                                    <img
-                                        src="/images/location.svg"
-                                        alt="Vector"
-                                        class="ml-0.5 h-3.5 w-3.5 shrink-0"
-                                    />
+                                    <img src="/images/location.svg" alt="Vector" class="ml-0.5 h-3.5 w-3.5 shrink-0" />
 
                                     <span class="min-w-0 truncate">
                                         {{ pkg.location || pkg.address || pkg.destination_name || '' }}
@@ -846,43 +771,26 @@ onMounted(() => {
                                 <!-- Price + Actions -->
                                 <div class="mt-auto w-full">
                                     <!-- Price -->
-                                    <div
-                                        class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5"
-                                    >
-                                        <div
-                                            class="flex flex-1 items-center justify-between gap-2"
-                                        >
+                                    <div class="w-full rounded-lg border border-sky-100 bg-sky-50/60 px-2.5 py-1.5">
+                                        <div class="flex flex-1 items-center justify-between gap-2">
                                             <!-- Price -->
                                             <div class="min-w-0">
-                                                <div
-                                                    class="text-[9px] font-bold uppercase tracking-wide text-gray-400"
-                                                >
+                                                <div class="text-[9px] font-bold tracking-wide text-gray-400 uppercase">
                                                     {{ $t('tours.totalPackagePrice') }}
                                                 </div>
 
-                                                <div
-                                                    class="mt-0.5 flex flex-wrap items-baseline gap-x-1"
-                                                >
-                                                    <span
-                                                        class="text-lg font-extrabold leading-none text-skyblue"
-                                                    >
+                                                <div class="mt-0.5 flex flex-wrap items-baseline gap-x-1">
+                                                    <span class="text-lg leading-none font-extrabold text-skyblue">
                                                         ₱ {{ getSmallestPaxTier(pkg.pricing_tiers) }}
                                                     </span>
 
-                                                    <span
-                                                        class="text-[10px] font-medium text-gray-500"
-                                                    >
-                                                    </span>
+                                                    <span class="text-[10px] font-medium text-gray-500"> </span>
                                                 </div>
                                             </div>
 
                                             <!-- Guests -->
-                                            <div
-                                                class="shrink-0 rounded-md bg-white px-2 py-1 text-center shadow-sm"
-                                            >
-                                                <div
-                                                    class="text-[8px] uppercase tracking-wide text-gray-400"
-                                                >
+                                            <div class="shrink-0 rounded-md bg-white px-2 py-1 text-center shadow-sm">
+                                                <div class="text-[8px] tracking-wide text-gray-400 uppercase">
                                                     {{ pkg.min_people === 1 ? $t('common.guest') : $t('common.guests') }}
                                                 </div>
 
@@ -892,10 +800,12 @@ onMounted(() => {
                                             </div>
                                         </div>
 
-                                        <div
-                                            class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400"
-                                        >
-                                            {{ $t(pkg.min_people === 1 ? 'tours.startingPriceForOne' : 'tours.startingPriceFor', { count: pkg.min_people }) }}
+                                        <div class="mt-1 border-t border-sky-100 pt-1 text-[9px] text-gray-400">
+                                            {{
+                                                $t(pkg.min_people === 1 ? 'tours.startingPriceForOne' : 'tours.startingPriceFor', {
+                                                    count: pkg.min_people,
+                                                })
+                                            }}
                                         </div>
                                     </div>
 
@@ -903,12 +813,14 @@ onMounted(() => {
                                     <div class="mt-2 flex w-full items-center gap-1.5">
                                         <!-- Add to Trip -->
                                         <button
-                                            @click.stop.prevent="addToCart(pkg)"
-                                            :disabled="pkg._isInCart"
+                                            @click.stop.prevent="toggleCart(pkg, $event)"
+                                            :aria-pressed="pkg._isInCart"
+                                            :aria-label="pkg._isInCart ? $t('actions.removeFromCart') : $t('actions.addToTripCart')"
+                                            :title="pkg._isInCart ? $t('actions.removeFromCart') : $t('actions.addToTripCart')"
                                             :class="[
                                                 'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-xs font-semibold transition-colors',
                                                 pkg._isInCart
-                                                    ? 'cursor-not-allowed border border-green-300 bg-green-100 text-green-700'
+                                                    ? 'border border-green-300 bg-green-100 text-green-700 hover:bg-green-200'
                                                     : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                                             ]"
                                         >
@@ -951,34 +863,29 @@ onMounted(() => {
                                                 getFirstPromoTag(pkg)?.name === 'Discounted Price'
                                                     ? 'bg-green-100 text-[#4CAF50]'
                                                     : getFirstPromoTag(pkg)?.name === 'Promo Price'
-                                                    ? 'bg-sky-100 text-[#00BCD4]'
-                                                    : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
+                                                      ? 'bg-sky-100 text-[#00BCD4]'
+                                                      : getFirstPromoTag(pkg)?.name === 'Exclusive Offer'
                                                         ? 'bg-amber-100 text-[#795548]'
                                                         : getFirstPromoTag(pkg)?.name === 'Save Now'
-                                                        ? 'bg-blue-100 text-[#607D8B]'
-                                                        : getFirstPromoTag(pkg)?.name === 'Special Offer'
+                                                          ? 'bg-blue-100 text-[#607D8B]'
+                                                          : getFirstPromoTag(pkg)?.name === 'Special Offer'
                                                             ? 'bg-blue-100 text-[#2196F3]'
                                                             : getFirstPromoTag(pkg)?.name === 'Hot Deal'
-                                                            ? 'bg-orange-100 text-[#FF5722]'
-                                                            : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
+                                                              ? 'bg-orange-100 text-[#FF5722]'
+                                                              : getFirstPromoTag(pkg)?.name === 'Bundle Deal'
                                                                 ? 'bg-lime-100 text-[#CDDC39]'
                                                                 : getFirstPromoTag(pkg)?.name === 'Price Drop'
-                                                                ? 'bg-indigo-100 text-[#3F51B5]'
-                                                                : getFirstPromoTag(pkg)?.name === 'Flash Sale'
+                                                                  ? 'bg-indigo-100 text-[#3F51B5]'
+                                                                  : getFirstPromoTag(pkg)?.name === 'Flash Sale'
                                                                     ? 'bg-pink-100 text-[#E91E63]'
                                                                     : getFirstPromoTag(pkg)?.name === 'Member Price'
-                                                                    ? 'bg-yellow-100 text-[#FFC107]'
-                                                                    : getFirstPromoTag(pkg)?.name === 'Best Price'
+                                                                      ? 'bg-yellow-100 text-[#FFC107]'
+                                                                      : getFirstPromoTag(pkg)?.name === 'Best Price'
                                                                         ? 'bg-cyan-100 text-[#009688]'
                                                                         : 'bg-gray-100 text-gray-700',
                                             ]"
                                         >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="currentColor"
-                                                class="h-3.5 w-3.5"
-                                            >
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5">
                                                 <path
                                                     fill-rule="evenodd"
                                                     d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z"
@@ -996,7 +903,13 @@ onMounted(() => {
                 </template>
             </div>
             <div class="col-span-full my-10 flex justify-center gap-3 md:gap-4">
-                <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingPackages" @click="fetchPackages(currentPage - 1)">{{ $t('pagination.previous') }}</button>
+                <button
+                    class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
+                    :disabled="currentPage === 1 || loadingPackages"
+                    @click="fetchPackages(currentPage - 1)"
+                >
+                    {{ $t('pagination.previous') }}
+                </button>
                 <span class="flex items-center text-sm text-slate-600">{{ $t('pagination.pageOf', { current: currentPage, last: lastPage }) }}</span>
                 <button
                     class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"

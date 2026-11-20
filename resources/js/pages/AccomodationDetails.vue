@@ -86,37 +86,33 @@
                         </div>
                     </div>
 
-                    <!-- 360 TOUR -->
+                    <!-- SELF-HOSTED 360 TOUR panellum -->
                     <div
                         v-if="hasVirtualTour && showVirtualTour"
-                        class="relative w-full bg-black"
+                        class="relative w-full overflow-hidden bg-black"
                     >
-                        <iframe
-                            :src="virtualTourUrl"
-                            title="360° Virtual Tour"
-                            class="block w-full border-0"
-                            style="height: min(70vh, 650px);"
-                            frameborder="0"
-                            allow="fullscreen; xr-spatial-tracking"
-                            allowfullscreen
-                        ></iframe>
+                        <!-- Pannellum Viewer -->
+                        <div
+                            ref="panoramaViewerElement"
+                            class="w-full"
+                            style="height: min(70vh, 650px); min-height: 350px;"
+                        ></div>
 
-                        <!-- Book Now overlay -->
-                        <!-- <div
-                            class="pointer-events-none absolute inset-x-0 bottom-0 z-40 p-4 md:p-5"
+                        <!-- Panorama Scene Selector -->
+                        <div
+                            v-if="panoramicImages.length > 1"
+                            class="flex flex-wrap items-center gap-2 bg-slate-950 px-4 py-3"
                         >
-                            <div class="mx-auto flex max-w-6xl justify-end">
-
-                                <button
-                                    type="button"
-                                    @click="bookNow"
-                                    class="pointer-events-auto flex items-center gap-2 rounded-full bg-[#2eb9f2] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-sky-500 hover:shadow-xl active:scale-95 md:px-7 md:py-3.5 md:text-base"
-                                >
-                                    {{ $t('actions.book') }}
-                                </button>
-
-                            </div>
-                        </div> -->
+                            <button
+                                v-for="(image, index) in panoramicImages"
+                                :key="image.id || index"
+                                type="button"
+                                @click="selectPanoramaScene(index)"
+                                class="rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white transition hover:border-sky-400 hover:bg-sky-500/20"
+                            >
+                                {{ image.caption || image.original_name || `View ${index + 1}` }}
+                            </button>
+                        </div>
                     </div>
 
                     <!-- NORMAL PHOTO GALLERY -->
@@ -131,19 +127,19 @@
                     >
                         <!-- Gallery Layout -->
                         <div
-                            v-if="pkg.images?.length"
+                            v-if="normalImages.length"
                             class="grid h-full grid-cols-1 grid-rows-[minmax(0,1fr)_100px] gap-2 md:grid-cols-[2fr_1fr] md:grid-rows-1"
                         >
                             <!-- Main Image -->
                             <div
                                 class="group relative min-h-0 cursor-zoom-in overflow-hidden bg-white"
-                                :class="pkg.images.length === 1 ? 'md:col-span-2' : ''"
+                                :class="normalImages.length === 1 ? 'md:col-span-2' : ''"
                                 @click="openImageModal"
                             >
                                 <img
                                     :src="
-                                        pkg.images[currentIndex]?.full_url ||
-                                        pkg.images[currentIndex]?.url ||
+                                        normalImages[currentIndex]?.full_url ||
+                                        normalImages[currentIndex]?.url ||
                                         '/images/logo_blue.png'
                                     "
                                     :alt="`${pkg.title} - Photo ${currentIndex + 1}`"
@@ -153,89 +149,36 @@
 
                                 <!-- Image Counter -->
                                 <div
-                                    v-if="pkg.images.length > 1"
+                                    v-if="normalImages.length > 1"
                                     class="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm md:bottom-4 md:left-4"
                                 >
-                                    {{ currentIndex + 1 }} / {{ pkg.images.length }} Photos
+                                    {{ currentIndex + 1 }} / {{ normalImages.length }} Photos
                                 </div>
-
-                                <!-- Previous Image -->
-                                <button
-                                    v-if="pkg.images.length > 1"
-                                    type="button"
-                                    aria-label="Previous photo"
-                                    @click="
-                                        currentIndex =
-                                            (currentIndex - 1 + pkg.images.length) %
-                                            pkg.images.length
-                                    "
-                                    class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-white md:left-4 md:h-11 md:w-11"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="h-5 w-5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M15 19l-7-7 7-7"
-                                        />
-                                    </svg>
-                                </button>
-
-                                <!-- Next Image -->
-                                <button
-                                    v-if="pkg.images.length > 1"
-                                    type="button"
-                                    aria-label="Next photo"
-                                    @click="
-                                        currentIndex = (currentIndex + 1) % pkg.images.length
-                                    "
-                                    class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-white md:right-4 md:h-11 md:w-11"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="h-5 w-5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M9 5l7 7-7 7"
-                                        />
-                                    </svg>
-                                </button>
                             </div>
 
                             <!-- Secondary Images -->
                             <div
-                                v-if="pkg.images.length > 1"
+                                v-if="normalImages.length > 1"
                                 class="flex min-h-0 min-w-0 flex-row gap-2 overflow-hidden md:flex-col"
                             >
                                 <!-- Second Image -->
                                 <button
                                     type="button"
                                     class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
-                                    :aria-label="`View photo ${(currentIndex + 1) % pkg.images.length + 1}`"
-                                    @click="currentIndex = (currentIndex + 1) % pkg.images.length"
+                                    :aria-label="`View photo ${(currentIndex + 1) % normalImages.length + 1}`"
+                                    @click="currentIndex = (currentIndex + 1) % normalImages.length"
                                 >
                                     <img
                                         :src="
-                                            pkg.images[(currentIndex + 1) % pkg.images.length]?.full_url ||
-                                            pkg.images[(currentIndex + 1) % pkg.images.length]?.url ||
+                                            normalImages[(currentIndex + 1) % normalImages.length]?.full_url ||
+                                            normalImages[(currentIndex + 1) % normalImages.length]?.url ||
                                             '/images/logo_blue.png'
                                         "
                                         :alt="`${pkg.title} - Additional photo`"
                                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                         @error="onImageError"
                                     />
+
                                     <div
                                         class="absolute inset-0 bg-black/0 transition group-hover:bg-black/10"
                                     ></div>
@@ -243,16 +186,16 @@
 
                                 <!-- Third Image -->
                                 <button
-                                    v-if="pkg.images.length > 2"
+                                    v-if="normalImages.length > 2"
                                     type="button"
                                     class="group relative min-h-0 min-w-0 flex-1 overflow-hidden bg-white"
-                                    :aria-label="`View photo ${(currentIndex + 2) % pkg.images.length + 1}`"
-                                    @click="currentIndex = (currentIndex + 2) % pkg.images.length"
+                                    :aria-label="`View photo ${(currentIndex + 2) % normalImages.length + 1}`"
+                                    @click="currentIndex = (currentIndex + 2) % normalImages.length"
                                 >
                                     <img
                                         :src="
-                                            pkg.images[(currentIndex + 2) % pkg.images.length]?.full_url ||
-                                            pkg.images[(currentIndex + 2) % pkg.images.length]?.url ||
+                                            normalImages[(currentIndex + 2) % normalImages.length]?.full_url ||
+                                            normalImages[(currentIndex + 2) % normalImages.length]?.url ||
                                             '/images/logo_blue.png'
                                         "
                                         :alt="`${pkg.title} - Additional photo`"
@@ -262,59 +205,13 @@
 
                                     <!-- More Photos Overlay -->
                                     <div
-                                        v-if="pkg.images.length > 3"
+                                        v-if="normalImages.length > 3"
                                         class="absolute inset-0 flex items-center justify-center bg-black/45 text-sm font-semibold text-white transition group-hover:bg-black/55"
                                     >
-                                        +{{ pkg.images.length - 3 }} more photos
+                                        +{{ normalImages.length - 3 }} more photos
                                     </div>
                                 </button>
                             </div>
-                        </div>
-                        <div
-                            v-if="isImageModalOpen"
-                            class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
-                            @click.self="closeImageModal"
-                            @keydown.esc="closeImageModal"
-                        >
-                            <button
-                                type="button"
-                                class="absolute right-4 top-4 z-10 rounded-full bg-white/10 px-4 py-2 text-2xl text-white hover:bg-white/20"
-                                aria-label="Close image viewer"
-                                @click="closeImageModal"
-                            >
-                                &times;
-                            </button>
-
-                            <button
-                                v-if="pkg.images?.length > 1"
-                                type="button"
-                                class="absolute left-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:left-6"
-                                aria-label="Previous image"
-                                @click="previousModalImage"
-                            >
-                                &#8249;
-                            </button>
-
-                            <img
-                                :src="
-                                    pkg.images?.[currentIndex]?.full_url ||
-                                    pkg.images?.[currentIndex]?.url ||
-                                    '/images/logo_blue.png'
-                                "
-                                alt="Enlarged package image"
-                                class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain"
-                                @error="onImageError"
-                            />
-
-                            <button
-                                v-if="pkg.images?.length > 1"
-                                type="button"
-                                class="absolute right-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:right-6"
-                                aria-label="Next image"
-                                @click="nextModalImage"
-                            >
-                                &#8250;
-                            </button>
                         </div>
 
                         <!-- Fallback -->
@@ -330,6 +227,71 @@
                             />
                         </div>
                     </div>
+
+                    <!-- IMAGE MODAL -->
+                    <div
+                        v-if="isImageModalOpen && normalImages.length"
+                        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Package photo gallery"
+                        tabindex="-1"
+                        @click.self="closeImageModal"
+                        @keydown.esc="closeImageModal"
+                    >
+                        <!-- Close Button -->
+                        <button
+                            type="button"
+                            class="absolute right-4 top-4 z-10 rounded-full bg-white/10 px-4 py-2 text-2xl text-white hover:bg-white/20"
+                            aria-label="Close image viewer"
+                            @click="closeImageModal"
+                        >
+                            &times;
+                        </button>
+
+                        <!-- Previous Image -->
+                        <button
+                            v-if="normalImages.length > 1"
+                            type="button"
+                            class="absolute left-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:left-6"
+                            aria-label="Previous image"
+                            @click="previousModalImage"
+                        >
+                            &#8249;
+                        </button>
+
+                        <!-- Enlarged Image -->
+                        <img
+                            :src="
+                                normalImages[currentIndex]?.full_url ||
+                                normalImages[currentIndex]?.url ||
+                                '/images/logo_blue.png'
+                            "
+                            :alt="`${pkg.title} - Photo ${currentIndex + 1}`"
+                            class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain"
+                            @error="onImageError"
+                        />
+
+                        <!-- Next Image -->
+                        <button
+                            v-if="normalImages.length > 1"
+                            type="button"
+                            class="absolute right-3 z-10 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 md:right-6"
+                            aria-label="Next image"
+                            @click="nextModalImage"
+                        >
+                            &#8250;
+                        </button>
+
+                        <!-- Modal Image Counter -->
+                        <div
+                            v-if="normalImages.length > 1"
+                            class="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm"
+                        >
+                            {{ currentIndex + 1 }} / {{ normalImages.length }}
+                        </div>
+                    </div>
+
 
                 </Card>
                 <div
@@ -367,8 +329,9 @@
                             v-for="packageItem in groupedPackages"
                             :key="packageItem.id"
                             type="button"
+                            :disabled="loadingSelectedPackage"
                             @click="selectPackage(packageItem)"
-                            class="group min-w-[190px] snap-start rounded-xl border bg-white p-4 text-left transition-all duration-200 md:min-w-0"
+                            class="group min-w-[190px] snap-start rounded-xl border bg-white p-4 text-left transition-all duration-200 disabled:cursor-wait disabled:opacity-60 md:min-w-0"
                             :class="
                                 packageItem.id === pkg?.id
                                     ? 'border-2 border-[#2eb9f2] bg-sky-50/70 shadow-sm'
@@ -791,7 +754,8 @@ import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import 'pannellum/build/pannellum.css';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
@@ -845,16 +809,134 @@ const recommendations = ref<any[]>([]);
 const cacheKey = `packageDetails_${props.id}`;
 const currentIndex = ref(0);
 
-// Virtual Tour
+// Virtual Tour - Self-hosted Pannellum
 const showVirtualTour = ref(false);
 
-const virtualTourUrl = computed(() => {
-    return pkg.value?.virtual_tour_url || '';
+const panoramaViewerElement = ref<HTMLElement | null>(null);
+let panoramaViewer: any = null;
+
+const normalImages = computed(() => {
+    return Array.isArray(pkg.value?.images)
+        ? pkg.value.images.filter(
+              (image: any) =>
+                  image?.url &&
+                  image.image_type !== 'panoramic'
+          )
+        : [];
+});
+
+const panoramicImages = computed(() => {
+    return Array.isArray(pkg.value?.panoramic_images)
+        ? pkg.value.panoramic_images.filter(
+              (image: any) => image?.url
+          )
+        : [];
 });
 
 const hasVirtualTour = computed(() => {
-    return !!virtualTourUrl.value;
+    return panoramicImages.value.length > 0;
 });
+
+
+
+let panoramaViewerRequestId = 0;
+
+function destroyPanoramaViewer() {
+    // Invalidate any pending initialization.
+    panoramaViewerRequestId++;
+
+    if (panoramaViewer) {
+        panoramaViewer.destroy();
+        panoramaViewer = null;
+    }
+}
+
+async function initializePanoramaViewer() {
+    const requestId = ++panoramaViewerRequestId;
+
+    await nextTick();
+
+    if (
+        !showVirtualTour.value ||
+        !panoramaViewerElement.value ||
+        !panoramicImages.value.length
+    ) {
+        return;
+    }
+
+    try {
+        await import('pannellum');
+
+        // Ignore initialization from an outdated package.
+        if (
+            requestId !== panoramaViewerRequestId ||
+            !showVirtualTour.value ||
+            !panoramaViewerElement.value
+        ) {
+            return;
+        }
+
+        if (panoramaViewer) {
+            panoramaViewer.destroy();
+            panoramaViewer = null;
+        }
+
+        const scenes: Record<string, any> = {};
+
+        panoramicImages.value.forEach((image: any, index: number) => {
+            scenes[`scene-${index}`] = {
+                type: 'equirectangular',
+                panorama: image.url,
+                title:
+                    image.caption ||
+                    image.alt_text ||
+                    image.original_name ||
+                    `Panorama ${index + 1}`,
+            };
+        });
+
+        panoramaViewer = (window as any).pannellum.viewer(
+            panoramaViewerElement.value,
+            {
+                default: {
+                    firstScene: 'scene-0',
+                    sceneFadeDuration: 800,
+                    autoLoad: true,
+                },
+                scenes,
+            },
+        );
+
+    } catch (error) {
+        console.error('Pannellum initialization error:', error);
+    }
+}
+
+function selectPanoramaScene(index: number) {
+    panoramaViewer?.loadScene(`scene-${index}`);
+}
+
+// Initialize when the 360 Tour tab is opened.
+watch(showVirtualTour, async (visible) => {
+    if (visible) {
+        await initializePanoramaViewer();
+    } else {
+        destroyPanoramaViewer();
+    }
+});
+
+watch(showVirtualTour, async (visible) => {
+    if (visible) {
+        await initializePanoramaViewer();
+    } else {
+        destroyPanoramaViewer();
+    }
+});
+
+onBeforeUnmount(() => {
+    destroyPanoramaViewer();
+});
+
 let intervalId: number | null | undefined = null;
 
 function onImageError(event: Event) {
@@ -1006,17 +1088,17 @@ const closeImageModal = () => {
 };
 
 const previousModalImage = () => {
-    if (pkg.images?.length > 1) {
+    if (normalImages.value.length > 1) {
         currentIndex.value =
-            (currentIndex.value - 1 + pkg.images.length) %
-            pkg.images.length;
+            (currentIndex.value - 1 + normalImages.value.length) %
+            normalImages.value.length;
     }
 };
 
 const nextModalImage = () => {
-    if (pkg.images?.length > 1) {
+    if (normalImages.value.length > 1) {
         currentIndex.value =
-            (currentIndex.value + 1) % pkg.images.length;
+            (currentIndex.value + 1) % normalImages.value.length;
     }
 };
 
@@ -1048,12 +1130,12 @@ function startImageCarousel() {
         intervalId = null;
     }
 
-    if (pkg.value?.images?.length > 1) {
+    if (normalImages.value.length > 1) {
         intervalId = window.setInterval(() => {
-            if (!pkg.value?.images?.length) return;
+            if (!normalImages.value.length) return;
 
             currentIndex.value =
-                (currentIndex.value + 1) % pkg.value.images.length;
+                (currentIndex.value + 1) % normalImages.value.length;
         }, 10000);
     }
 }
@@ -1342,8 +1424,8 @@ async function fetchComments() {
     }
 }
 
-async function deleteComment() {
-    if (!pkg.value?.id) return;
+async function deleteComment(commentId: number) {
+    if (!pkg.value?.id || !commentId) return;
 
     const token = localStorage.getItem('token');
     if (!token) {
@@ -1356,7 +1438,7 @@ async function deleteComment() {
 
     try {
         await axios.delete(
-            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming deleting the first comment for demo; adjust as needed
+            `${API_BASE}/comments/${commentId}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -1377,7 +1459,7 @@ async function editComment() {
     if (!pkg.value?.id) return;
 
     const comment = commentEditInput.value?.trim();
-    if (!comment) return;
+    if (!comment || !editCommentId.value) return;
 
     const token = localStorage.getItem('token');
     if (!token) {
@@ -1387,7 +1469,7 @@ async function editComment() {
 
     try {
         await axios.put(
-            `${API_BASE}/comments/${comments.value[0]?.id}`, // Assuming editing the first comment for demo; adjust as needed
+            `${API_BASE}/comments/${editCommentId.value}`,
             {
                 content: comment,
             },
@@ -1402,6 +1484,7 @@ async function editComment() {
         alert(t('comments.edited'));
         commentEditInput.value = '';
         isEditingComment.value = false;
+        editCommentId.value = null;
         await fetchComments(); // refresh list
     } catch (error) {
         console.error('Error editing comment:', error);
@@ -1413,13 +1496,12 @@ function commentActions(value: commentValue, commentId: number) {
     if (!pkg.value?.id) return;
 
     if (value === 'edit') {
-        editComment();
         isEditingComment.value = true;
         editCommentId.value = commentId;
         const target = comments.value.find((c) => c.id === commentId);
         commentEditInput.value = target?.content || '';
     } else if (value === 'delete') {
-        deleteComment();
+        deleteComment(commentId);
     }
     openCommentId.value = null;
     isCommentOpen.value = false;
@@ -1484,12 +1566,61 @@ async function incrementShare(packageId: number, event: Event) {
 }
 
 
-function selectPackage(selectedPackage: any) {
-    if (!selectedPackage || selectedPackage.id === pkg.value?.id) {
+const loadingSelectedPackage = ref(false);
+
+let packageSelectionRequestId = 0;
+
+async function selectPackage(selectedPackage: any) {
+    if (
+        !selectedPackage ||
+        selectedPackage.id === pkg.value?.id ||
+        loadingSelectedPackage.value
+    ) {
         return;
     }
 
-    pkg.value = selectedPackage;
+    const requestId = ++packageSelectionRequestId;
+
+    loadingSelectedPackage.value = true;
+
+    try {
+        const res = await fetch(
+            `${API_BASE}/accommodation-packages/${selectedPackage.id}`,
+            {
+                headers: {
+                    Accept: 'application/json',
+                },
+            },
+        );
+
+        if (!res.ok) {
+            throw new Error('Failed to fetch selected package details');
+        }
+
+        const data = await res.json();
+        const fullPackage = data.data || data;
+
+        if (requestId !== packageSelectionRequestId) {
+            return;
+        }
+
+        // Reset the current gallery and Pannellum instance.
+        destroyPanoramaViewer();
+
+        showVirtualTour.value = false;
+        isImageModalOpen.value = false;
+        currentIndex.value = 0;
+
+        // Update the selected package with its complete API data.
+        pkg.value = fullPackage;
+
+    } catch (error) {
+        console.error('Failed to select package:', error);
+    } finally {
+        if (requestId === packageSelectionRequestId) {
+            loadingSelectedPackage.value = false;
+        }
+    }
 }
 </script>
 

@@ -41,8 +41,8 @@
                                             loading="eager"
                                             decoding="async"
                                             @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
+                                                (e: Event) => {
+                                                    (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                                 }
                                             "
                                         />
@@ -246,52 +246,85 @@
             <CategoryIcons />
         </section>
 
-        <!-- Banner Admin -->
-        <section v-if="banners.length > 0" class="mx-auto w-full max-w-full bg-[#d3dce4] px-4">
-            <div class="mb-10 md:m-10">
+        
+        
+        <!-- Banner Admin - Premium Editorial Showcase -->
+        <section
+            v-if="banners.length > 0"
+            class="relative w-full overflow-hidden bg-[#EAF1EE]"
+        >
+            <!-- Subtle Background Treatment -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-[#EAF1EE] via-white to-[#E4EEEA]"
+            ></div>
+
+            <!-- Banner Content -->
+            <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16">
+
+                <!-- Section Heading -->
+                <div class="mb-8 text-center md:mb-10">
+                    <p class="mb-2 text-xs font-semibold tracking-[0.25em] text-teal-700 uppercase md:text-sm">
+                        {{ $t('home.discoverCamSurEyebrow') }}
+                    </p>
+
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-800 md:text-4xl">
+                        Discover Our Latest Promotions
+                    </h2>
+
+                    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 md:text-base">
+                        Explore exciting promotions, special offers, and experiences across Camarines Sur.
+                    </p>
+                </div>
+
+                <!-- Banner Carousel -->
                 <Swiper
                     :modules="[Autoplay, Navigation, Pagination]"
                     :slides-per-view="1"
-                    :space-between="16"
+                    :space-between="0"
                     :loop="banners.length > 1"
-                    :autoplay="{
-                        delay: 5000,
-                        disableOnInteraction: false,
-                    }"
-                    :pagination="{ clickable: true }"
+                    :autoplay="
+                        banners.length > 1
+                            ? {
+                                delay: 6000,
+                                disableOnInteraction: false,
+                            }
+                            : false
+                    "
+                    :pagination="banners.length > 1 ? { clickable: true } : false"
                     :navigation="banners.length > 1"
-                    :breakpoints="{
-                        768: {
-                            slidesPerView: 2,
-                            spaceBetween: 20,
-                        },
-                    }"
-                    class="w-full"
+                    class="banner-showcase-swiper w-full"
                 >
-                    <SwiperSlide v-for="(banner, index) in banners" :key="banner.id || `banner-${index}`">
-                        <div class="relative w-full overflow-hidden rounded-xl">
+                    <SwiperSlide
+                        v-for="(banner, index) in banners"
+                        :key="banner.id || `banner-${index}`"
+                    >
+                        <div class="overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-black/5 md:rounded-2xl">
+
+                            <!-- Original Banner Artwork -->
                             <img
                                 :src="banner.image_url"
-                                :alt="banner.name || banner.title || 'Visit CamSur'"
-                                class="h-full min-h-[300px] w-full object-cover transition-transform duration-[4500ms] ease-in-out"
-                                :class="isZoomed ? 'scale-105' : 'scale-100'"
+                                :alt="banner.name || banner.title || 'Visit CamSur Promotional Banner'"
+                                class="block h-auto w-full object-contain"
                                 loading="lazy"
                                 decoding="async"
-                                @error="(event) => (event.target.src = '/images/logo_blue.png')"
+                                @error="(event: Event) => ((event.target as HTMLImageElement).src = '/images/logo_blue.png')"
                             />
 
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-                            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-white md:p-6">
-                                <h3 class="text-xl font-bold md:text-2xl">
-                                    <!-- {{ banner.name || banner.title }} -->
-                                </h3>
-                            </div>
                         </div>
                     </SwiperSlide>
                 </Swiper>
+
+                <!-- Carousel Footer -->
+                <div
+                    v-if="banners.length > 1"
+                    class="mt-5 flex items-center justify-center gap-2 text-xs font-medium tracking-wider text-gray-500"
+                >
+                    <span>EXPLORE MORE PROMOTIONS</span>
+                </div>
             </div>
         </section>
+
+
 
         <!-- Upcoming Events -->
         <section v-if="upcomingWithCart && upcomingWithCart.length > 0" class="relative mx-auto w-full max-w-full overflow-hidden px-4">
@@ -344,8 +377,8 @@
                                 loading="lazy"
                                 decoding="async"
                                 @error="
-                                    (e) => {
-                                        e.target.src = '/images/logo_blue.png';
+                                    (e: Event) => {
+                                        (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                     }
                                 "
                             />
@@ -432,8 +465,8 @@
                                         loading="lazy"
                                         decoding="async"
                                         @error="
-                                            (e) => {
-                                                e.target.src = '/images/logo_blue.png';
+                                            (e: Event) => {
+                                                (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                             }
                                         "
                                     />
@@ -501,6 +534,9 @@
                     </Link>
                 </div>
             </div>
+        </section>
+        <section v-else class="mx-auto w-full max-w-full px-4 py-10 text-center">
+            <p class="text-base text-gray-600 md:text-lg">{{ $t('home.eventsEmptyState') }}</p>
         </section>
 
         <section class="container mx-auto max-w-full flex-1 bg-[#E5EDF4] px-4 py-12 md:py-14">
@@ -584,8 +620,8 @@
                                             loading="lazy"
                                             decoding="async"
                                             @error="
-                                                (e) => {
-                                                    e.target.src = '/images/logo_blue.png';
+                                                (e: Event) => {
+                                                    (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                                 }
                                             "
                                         />
@@ -628,8 +664,8 @@
                                         loading="lazy"
                                         decoding="async"
                                         @error="
-                                            (e) => {
-                                                e.target.src = '/images/logo_blue.png';
+                                            (e: Event) => {
+                                                (e.target as HTMLImageElement).src = '/images/logo_blue.png';
                                             }
                                         "
                                     />
@@ -840,16 +876,6 @@
                             </div>
                             <div class="mb-2 line-clamp-2 text-xs text-gray-600">{{ pkg.description }}</div>
                             <div class="mb-2 flex items-center gap-2 text-xs">
-                                <span :class="['flex items-center gap-0.5', isZeroRating(pkg.rating) ? 'text-black' : 'text-yellow-500']">
-                                    <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
-                                        />
-                                    </svg>
-                                    {{ pkg.rating }}
-                                </span>
-                                <span class="text-gray-400">|</span>
-                                <span class="text-gray-500">{{ pkg.booked }} {{ $t('home.bookedSuffix') }}</span>
                             </div>
                             <div class="mt-auto text-base font-bold text-blue-700 md:text-lg">
                                 {{ $t('common.from') }} ₱ {{ pkg.total_amount.toLocaleString() }}
@@ -923,7 +949,7 @@
 
                                 <!-- RIGHT -->
                                 <div class="flex shrink-0 flex-col items-end gap-0">
-                                    <span class="flex items-center gap-0.5 whitespace-nowrap">
+                                    <span v-if="pkg.total_reviews > 0" class="flex items-center gap-0.5 whitespace-nowrap">
                                         <svg class="-mt-0.5 h-3 w-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
@@ -935,8 +961,8 @@
                                         <span class="text-[10px] text-slate-300"> ({{ pkg.total_reviews ?? 0 }}) </span>
                                     </span>
 
-                                    <span class="text-[9px] text-slate-500">
-                                        {{ pkg.booked ? pkg.booked.toLocaleString() : '0' }} {{ $t('home.bookedSuffix') }}
+                                    <span v-if="pkg.booked > 0" class="text-[9px] text-slate-500">
+                                        {{ pkg.booked.toLocaleString() }} {{ $t('home.bookedSuffix') }}
                                     </span>
                                 </div>
                             </div>
@@ -1997,12 +2023,12 @@ const searchQuery = ref('');
 const suggestions = ref<{ title: string; id: string }[]>([]);
 const selectedSuggestionIndex = ref(-1);
 const homeButtonIdentifier = ref(false);
-const searchResults = ref([]);
+const searchResults = ref<{ success?: boolean; results?: any[] }>({});
 const searchError = ref(null);
 
 const fetchSearch = async () => {
     if (!searchQuery.value.trim()) {
-        searchResults.value = [];
+        searchResults.value = {};
         return;
     }
 
@@ -2019,7 +2045,7 @@ const fetchSearch = async () => {
     }
 };
 
-let timeout;
+let timeout: ReturnType<typeof setTimeout> | undefined;
 
 watch(searchQuery, () => {
     clearTimeout(timeout);
@@ -2044,18 +2070,18 @@ function handleSearch() {
             // Home page search logic
             // e.g., emit event to parent or call API for packages
             homeButtonIdentifier.value = true;
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         case 'Destinations':
             // Destinations page search logic
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         case 'Articles':
             // Articles page search logic
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
         default:
-            fetchSearch(searchQuery.value);
+            fetchSearch();
             break;
     }
 }
@@ -2103,7 +2129,7 @@ const tourWithCart = computed(() => {
 // });
 
 const accomodationWithCart = computed(() => {
-    const accommodations = accomodation.value.filter((item) => !item.seasonal_tags?.some((tag) => tag.slug === 'featured-event'));
+    const accommodations = accomodation.value.filter((item) => !item.seasonal_tags?.some((tag: { slug: string }) => tag.slug === 'featured-event'));
 
     const groups = new Map<string, any>();
 
@@ -2205,7 +2231,8 @@ function addToTripCart(item: any) {
         adult: pax,
         child: 0,
         senior: 0,
-        type: isTourPackage ? 'tour_package' : 'accommodation',
+        type: (isTourPackage ? 'tour_package' : 'accommodation') as 'tour_package' | 'accommodation',
+        seasonal_tags: item?.seasonal_tags ?? [],
     };
 
     addToCart(cartItem);
@@ -2226,88 +2253,8 @@ function bookNow(item: any) {
     }
 }
 
-const demoPackages = computed(() => [
-    {
-        id: 1,
-        title: t('home.demoPackages.nalatala.title'),
-        location: t('home.demoPackages.nalatala.location'),
-        description: t('home.demoPackages.nalatala.description'),
-        rating: 4.9,
-        booked: 100,
-        price: 3500,
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 2,
-        title: t('home.demoPackages.caramoan.title'),
-        location: t('home.demoPackages.caramoan.location'),
-        description: t('home.demoPackages.caramoan.description'),
-        rating: 4.8,
-        booked: 85,
-        price: 4200,
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 3,
-        title: t('home.demoPackages.isarog.title'),
-        location: t('home.demoPackages.isarog.location'),
-        description: t('home.demoPackages.isarog.description'),
-        rating: 4.7,
-        booked: 60,
-        price: 3800,
-        image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 4,
-        title: t('home.demoPackages.cwc.title'),
-        location: t('home.demoPackages.cwc.location'),
-        description: t('home.demoPackages.cwc.description'),
-        rating: 4.9,
-        booked: 150,
-        price: 5000,
-        image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 5,
-        title: t('home.demoPackages.malabsay.title'),
-        location: t('home.demoPackages.malabsay.location'),
-        description: t('home.demoPackages.malabsay.description'),
-        rating: 4.6,
-        booked: 70,
-        price: 3200,
-        image: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 6,
-        title: t('home.demoPackages.buhi.title'),
-        location: t('home.demoPackages.buhi.location'),
-        description: t('home.demoPackages.buhi.description'),
-        rating: 4.5,
-        booked: 55,
-        price: 3100,
-        image: 'https://images.unsplash.com/photo-1465101178521-c1a9136a3fd8?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 7,
-        title: t('home.demoPackages.iriga.title'),
-        location: t('home.demoPackages.iriga.location'),
-        description: t('home.demoPackages.iriga.description'),
-        rating: 4.7,
-        booked: 40,
-        price: 3600,
-        image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-        id: 8,
-        title: t('home.demoPackages.sabang.title'),
-        location: t('home.demoPackages.sabang.location'),
-        description: t('home.demoPackages.sabang.description'),
-        rating: 4.8,
-        booked: 90,
-        price: 4000,
-        image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80',
-    },
-]);
+// Demo packages removed: never show invented ratings, booking counts or prices when the API fails.
+const demoPackages = computed(() => [] as any[]);
 
 const currentPage = ref(1);
 const lastPage = ref(1);
@@ -2900,7 +2847,7 @@ watch(introBanner, (newVal) => {
 // }
 //
 //
-function isPackageInCart(pkg): boolean {
+function isPackageInCart(pkg: { id: string | number }): boolean {
     const cartItems = getCartItems.value;
     return cartItems.some((item) => item.id === pkg.id.toString());
 }

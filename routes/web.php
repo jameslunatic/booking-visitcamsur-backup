@@ -204,6 +204,12 @@ Route::prefix('{locale}')->where(['locale' => implode('|', SetLocale::SUPPORTED)
         return Inertia::render('UserBookingDetails', ['reference' => $reference]);
     })->name('my-bookings.show');
 
+    // Review QR link: a guest, walk-in or owner reviews one stay. The signed token
+    // in ?token= is read client-side and checked by the admin API.
+    Route::get('/review/{bookingReference}', function (string $bookingReference) {
+        return Inertia::render('BookingReview', ['bookingReference' => $bookingReference]);
+    })->name('review');
+
     Route::get('/villas', function () {
         return Inertia::render('Villas/Villas');
     })->name('villas');

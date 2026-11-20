@@ -1,27 +1,26 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
-import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl } from '@/utils/seo';
+import { t } from '@/utils/i18n';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
-import Pickleball from './Categories/PickleBall.vue';
-import Gota from './Categories/Gota.vue';
 import Foods from './Categories/Foods.vue';
+import Gota from './Categories/Gota.vue';
 import Hotels from './Categories/Hotels.vue';
 import Hotspring from './Categories/Hotspring.vue';
 import Islands from './Categories/Islands.vue';
 import Lake from './Categories/Lake.vue';
-import PiliGrove from './Categories/PiliGrove.vue';
 import Mountains from './Categories/Mountains.vue';
+import Pickleball from './Categories/PickleBall.vue';
+import PiliGrove from './Categories/PiliGrove.vue';
 import TourPackages from './Categories/TourPackages_old.vue';
 import Waterfalls from './Categories/Waterfalls.vue';
 import WhatToDo from './Categories/What-to-do.vue';
+import CWC from './CWC.vue';
 import Destinations from './Destinations.vue';
 import Experiences from './Experiences.vue';
-import CWC from './CWC.vue';
-import VillaDelRey from './Villas/VillaDelRey.vue'
+import VillaDelRey from './Villas/VillaDelRey.vue';
 
 const props = defineProps<{
     slug: string;
@@ -31,7 +30,7 @@ const props = defineProps<{
 const headerlessSlugs = ['what-to-do', 'hotels', 'foods', 'lake', 'islands', 'waterfalls', 'hotspring'];
 const showSharedHeader = computed(() => headerlessSlugs.includes(props.slug));
 
-const SITE_URL = '';
+const SITE_URL = 'https://qa.book.visitcamsur.com';
 
 type SeoEntry = {
     title: string;
@@ -42,120 +41,122 @@ type SeoEntry = {
 
 const seoMap: Record<string, SeoEntry> = {
     cwc: {
-        title: 'CamSur Watersports Complex (CWC) — World-Class Wakeboarding Cable Park | VisitCamSur',
-        description: 'CamSur Watersports Complex (CWC) is the largest cable park in the country at 6 hectares. World-class wakeboarding, wakeskating, and the Zeach Bar in CamSur.',
+        title: 'CamSur Watersports Complex | VisitCamSur',
+        description: 'Ride the cable park at CamSur Watersports Complex, with wakeboarding, wakeskating, and Zeach Bar beside the lake.',
         keywords: 'CWC, CamSur Watersports Complex, wakeboarding Philippines, wakeskating, cable park, Zeach Bar, CamSur watersports',
         image: '/images/CWC Assets/bgx.jpg',
     },
     'pili-grove': {
-        title: 'Pili Grove Golf Club — Newest 9-Hole Course South of Luzon | VisitCamSur',
-        description: 'Pili Grove Golf Club is the newest 9-hole executive golf course south of Luzon, overlooking Mt. Isarog. Premium facilities, easy rentals, perfect for beginners and seasoned players.',
+        title: 'Pili Grove Golf Club | VisitCamSur',
+        description: 'Play nine scenic holes at Pili Grove Golf Club, with Mt. Isarog views, equipment rentals, and options for every skill level.',
         keywords: 'Pili Grove, Pili Grove Golf Club, golf CamSur, 9-hole course, Mt. Isarog golf, executive golf, Bicol golf course',
         image: '/images/Pili Grove Assets/PILI BG.png',
     },
     'camsur-pickleball': {
-        title: 'CamSur Pickleball Club — Premier Pickleball Facility in CamSur | VisitCamSur',
-        description: 'Play at the CamSur Pickleball Club, the premier pickleball destination in CamSur. World-class courts, lessons, and tournaments for all skill levels.',
+        title: 'CamSur Pickleball Club | VisitCamSur',
+        description: 'Find courts, coaching, and pickleball activities for all skill levels at the CamSur Pickleball Club.',
         keywords: 'CamSur Pickleball, pickleball Philippines, pickleball CamSur, pickleball courts, pickleball lessons',
         image: '/images/Pickleball Assets/pickleball/bg.png',
     },
     gota: {
-        title: 'Gota Village Resort — Home of Survivor, Home of Adventure | VisitCamSur',
-        description: 'Gota Village Resort in Caramoan, CamSur — Home of Survivor, Home of Adventure. Beachfront cabanas, island hopping, and pristine white-sand experiences.',
+        title: 'Gota Village Resort | VisitCamSur',
+        description: 'Stay by the beach at Gota Village Resort in Caramoan, and explore island-hopping trips and the coastline of CamSur.',
         keywords: 'Gota Village, Gota Village Resort, Caramoan resort, Survivor location Philippines, CamSur beach resort, island hopping Caramoan',
         image: '/images/Gota Assets/bg-1.jpg',
     },
     'villa-del-rey': {
-        title: 'Villa Del Rey — Villas, Cabins, Dwell & Cabanas in CamSur | VisitCamSur',
-        description: 'Villa Del Rey offers premium accommodations in CamSur — Villas, Cabins, Dwell, and Cabanas. Book your perfect CamSur getaway in luxurious comfort.',
+        title: 'Villa Del Rey Stays | VisitCamSur',
+        description: 'Choose villas, cabins, Dwell rooms, and cabanas at Villa Del Rey in CamSur, then book your preferred stay.',
         keywords: 'Villa Del Rey, Villa Del Rey CamSur, CamSur villas, CamSur cabins, CamSur accommodations, luxury resort CamSur',
-        image: '/images/logo_blue.png',
+        image: '/images/Villas/Villa BG.png',
     },
     experiences: {
-        title: 'CamSur Experiences — Adventures, Tours & Activities in CamSur | VisitCamSur',
-        description: 'Discover unforgettable experiences in CamSur: mountain biking, ATV adventures, island hopping, waterfall trekking, wakeboarding, and more.',
+        title: 'Discover CamSur | VisitCamSur',
+        description: 'Explore CamSur through wakeboarding, ATV rides, island hopping, mountain biking, waterfall treks, and local tours.',
         keywords: 'CamSur experiences, CamSur activities, island hopping Caramoan, mountain biking CamSur, ATV adventures, waterfall trekking',
-        image: '/images/logo_blue.png',
+        image: '/images/Home Assets/bg2.jpg',
     },
     'tour-package': {
-        title: 'CamSur Tour Packages — Curated Adventures Across CamSur | VisitCamSur',
-        description: 'Browse and book curated tour packages across CamSur — Caramoan island hopping, Mt. Isarog hikes, waterfall tours, and more. Best prices guaranteed.',
+        title: 'Tours & Activities | VisitCamSur',
+        description: 'Browse CamSur tours for Caramoan island hopping, Mt. Isarog hikes, waterfall trips, and more.',
         keywords: 'CamSur tour packages, CamSur tours, Caramoan tour packages, Bicol travel packages, CamSur day tours',
-        image: '/images/logo_blue.png',
+        image: '/images/Website Home copy.jpg',
     },
     destination: {
-        title: 'CamSur Destinations — Top Places to Visit in CamSur | VisitCamSur',
-        description: 'Explore the best destinations in CamSur: Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy. Beaches, waterfalls, mountains, and hot springs.',
+        title: 'CamSur Destinations | VisitCamSur',
+        description: 'Plan a visit to CamSur destinations including Caramoan, Tigaon, Libmanan, Pasacao, Siruma, and Lagonoy.',
         keywords: 'CamSur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit',
-        image: '/images/logo_blue.png',
+        image: '/images/Home Assets/bg3.jpg',
     },
     'what-to-do': {
-        title: 'What To Do in CamSur — Top Activities & Experiences | VisitCamSur',
-        description: 'Discover what to do in CamSur — adventure activities, watersports, cultural tours, dining, and family-friendly experiences in CamSur.',
+        title: 'Things to Do in CamSur | VisitCamSur',
+        description: 'Find things to do in CamSur, from watersports and outdoor adventures to cultural tours and local dining.',
         keywords: 'what to do CamSur, CamSur activities, things to do Bicol, CamSur adventures',
-        image: '/images/logo_blue.png',
+        image: '/images/Home Assets/bg4.jpg',
     },
     hotels: {
-        title: 'CamSur Hotels & Accommodations — Book Your Stay in CamSur | VisitCamSur',
-        description: 'Find and book the best hotels and accommodations in CamSur. From luxury resorts to budget-friendly stays across CamSur.',
+        title: 'CamSur Hotels & Stays | VisitCamSur',
+        description: 'Compare hotels, resorts, and other places to stay across CamSur, from Naga City to Caramoan.',
         keywords: 'CamSur hotels, CamSur hotels, Naga City hotels, Caramoan accommodations, CamSur resorts',
-        image: '/images/logo_blue.png',
+        image: '/images/Home Assets/Villas.png',
     },
     foods: {
-        title: 'Iconic Foods of CamSur — Bicolano Cuisine & Local Delicacies | VisitCamSur',
-        description: 'Taste the iconic foods of CamSur — pili nuts, Bicol Express, laing, and authentic Bicolano cuisine. Discover where to eat in CamSur.',
+        title: 'CamSur Food & Bicolano Cuisine | VisitCamSur',
+        description: 'Discover Bicolano cuisine in CamSur, including local favorites, pili products, Bicol Express, and laing.',
         keywords: 'Bicolano food, pili nuts, Bicol Express, laing, CamSur food, CamSur cuisine',
-        image: '/images/logo_blue.png',
+        image: '/images/Food.svg',
     },
     islands: {
-        title: 'CamSur Islands — Caramoan Island Hopping & Beach Adventures | VisitCamSur',
-        description: 'Explore the pristine islands of CamSur, including the famous Caramoan group of islands. Island hopping tours, white-sand beaches, and crystal-clear waters.',
+        title: 'CamSur Islands & Island Hopping | VisitCamSur',
+        description: 'Explore the Caramoan islands with white-sand beaches, coastal scenery, and island-hopping opportunities.',
         keywords: 'Caramoan islands, CamSur islands, island hopping Philippines, Caramoan island hopping, Matukad Island, Lahos Island',
-        image: '/images/logo_blue.png',
+        image: '/images/Islands.svg',
     },
     beaches: {
-        title: 'Beaches of CamSur — White Sand & Hidden Coves | VisitCamSur',
-        description: 'Discover the best beaches in CamSur — from Caramoan\'s white-sand shores to hidden coves and beachfront resorts. Plan your CamSur beach getaway.',
+        title: 'CamSur Beaches & Coastal Getaways | VisitCamSur',
+        description: 'Find CamSur beaches, quiet coves, and beachfront stays, including the shores around Caramoan.',
         keywords: 'CamSur beaches, CamSur beaches, Caramoan beaches, white sand beaches Bicol, beach resorts CamSur',
-        image: '/images/logo_blue.png',
+        image: '/images/Beches.svg',
     },
     waterfalls: {
-        title: 'Waterfalls of CamSur — Nalatala, Malabsay & Hidden Falls | VisitCamSur',
-        description: 'Trek to the most stunning waterfalls in CamSur — Nalatala Falls, Malabsay Falls, and other hidden gems. Best waterfall tours in CamSur.',
+        title: 'CamSur Waterfalls & Nature Trips | VisitCamSur',
+        description: 'Plan nature trips to CamSur waterfalls, including Nalatala Falls, Malabsay Falls, and nearby trails.',
         keywords: 'CamSur waterfalls, Nalatala Falls, Malabsay Falls, CamSur waterfalls, waterfall trekking Bicol',
-        image: '/images/logo_blue.png',
+        image: '/images/Falls.svg',
     },
     mountains: {
-        title: 'Mountains of CamSur — Mt. Isarog Hiking & Adventures | VisitCamSur',
-        description: 'Hike Mt. Isarog and other beautiful mountains in CamSur. Trekking guides, day hikes, and mountain adventures.',
+        title: 'CamSur Mountains & Mt. Isarog Hikes | VisitCamSur',
+        description: 'Discover Mt. Isarog and other CamSur mountain trails, with options for hikes and outdoor adventures.',
         keywords: 'Mt. Isarog, CamSur mountains, hiking CamSur, Mt. Isarog hike, Bicol mountains',
-        image: '/images/logo_blue.png',
+        image: '/images/Mountains.svg',
     },
     lake: {
-        title: 'Lakes of CamSur — Lake Buhi, Bato Lake & More | VisitCamSur',
-        description: 'Visit the scenic lakes of CamSur — Lake Buhi (home of the sinarapan, world\'s smallest commercial fish), Bato Lake, and other natural wonders.',
+        title: 'CamSur Lakes: Buhi, Bato & More | VisitCamSur',
+        description: 'Visit Lake Buhi, Bato Lake, and other scenic lakes in CamSur for quiet waterside escapes and nature trips.',
         keywords: 'Lake Buhi, CamSur lakes, Bato Lake, sinarapan, CamSur lakes',
-        image: '/images/logo_blue.png',
+        image: '/images/Lake.svg',
     },
     hotspring: {
-        title: 'Hot Springs of CamSur — Natural Geothermal Baths | VisitCamSur',
-        description: 'Relax in the natural hot springs of CamSur. Discover therapeutic geothermal baths and wellness retreats in CamSur.',
+        title: 'CamSur Hot Springs & Wellness | VisitCamSur',
+        description: 'Find natural hot springs in CamSur and plan a relaxing geothermal bath or wellness getaway.',
         keywords: 'CamSur hot springs, CamSur hot springs, geothermal Bicol, hot spring resorts',
-        image: '/images/logo_blue.png',
+        image: '/images/Hotsprings.svg',
     },
 };
 
 const seo = computed<SeoEntry>(() => {
-    return seoMap[props.slug] ?? {
-        title: `${props.label} — Discover CamSur | VisitCamSur`,
-        description: `Discover ${props.label} in CamSur. Book tours, accommodations, and experiences with VisitCamSur — Home of Survivor, Home of Adventure.`,
-        keywords: `${props.label}, CamSur, VisitCamSur, CamSur tourism`,
-        image: '/images/logo_blue.png',
-    };
+    return (
+        seoMap[props.slug] ?? {
+            title: `${props.label} — Discover CamSur | VisitCamSur`,
+            description: `Discover ${props.label} in CamSur. Book tours, accommodations, and experiences with VisitCamSur — Home of Survivor, Home of Adventure.`,
+            keywords: `${props.label}, CamSur, VisitCamSur, CamSur tourism`,
+            image: '/images/logo_blue.png',
+        }
+    );
 });
 
-const canonicalUrl = computed(() => namedUrl('categories.show', { slug: props.slug }));
-const ogImageUrl = computed(() => absoluteAsset(seo.value.image) || '');
+const canonicalUrl = computed(() => `${SITE_URL}/${props.slug}`);
+const ogImageUrl = computed(() => `${SITE_URL}${encodeURI(seo.value.image)}`);
 
 type StructuredData = Record<string, any> | null;
 
@@ -180,7 +181,8 @@ const structuredDataMap: Record<string, StructuredData> = {
         '@context': 'https://schema.org',
         '@type': 'TouristAttraction',
         name: 'Pili Grove Golf Club',
-        description: 'Newest 9-hole executive golf course south of Luzon, overlooking Mt. Isarog. Premium facilities and easy rentals for beginners and seasoned players.',
+        description:
+            'Newest 9-hole executive golf course south of Luzon, overlooking Mt. Isarog. Premium facilities and easy rentals for beginners and seasoned players.',
         url: `${SITE_URL}/pili-grove`,
         image: `${SITE_URL}/images/Pili Grove Assets/PILI BG.png`,
         address: {
@@ -212,7 +214,8 @@ const structuredDataMap: Record<string, StructuredData> = {
         '@context': 'https://schema.org',
         '@type': 'Resort',
         name: 'Gota Village Resort',
-        description: 'Gota Village Resort in Caramoan, CamSur — Home of Survivor, Home of Adventure. Beachfront cabanas, island hopping, and pristine white-sand experiences.',
+        description:
+            'Gota Village Resort in Caramoan, CamSur — Home of Survivor, Home of Adventure. Beachfront cabanas, island hopping, and pristine white-sand experiences.',
         url: `${SITE_URL}/gota`,
         image: `${SITE_URL}/images/Gota Assets/bg-1.jpg`,
         address: {
@@ -233,7 +236,7 @@ const structuredDataMap: Record<string, StructuredData> = {
         name: 'Villa Del Rey',
         description: 'Premium accommodations in CamSur — Villas, Cabins, Dwell, and Cabanas. Luxurious comfort for your perfect CamSur getaway.',
         url: `${SITE_URL}/villa-del-rey`,
-        image: `${SITE_URL}/images/logo_blue.png`,
+        image: `${SITE_URL}/images/Villas/Villa%20BG.png`,
         address: {
             '@type': 'PostalAddress',
             addressRegion: 'CamSur',
@@ -248,15 +251,9 @@ const structuredDataMap: Record<string, StructuredData> = {
     },
 };
 
-const categoryJsonLd = computed(() => {
+const structuredDataJson = computed(() => {
     const data = structuredDataMap[props.slug];
-    if (!data) return null;
-    const image = typeof data.image === 'string' ? absoluteAsset(data.image) : undefined;
-    return {
-        ...data,
-        url: canonicalUrl.value,
-        ...(image ? { image } : {}),
-    };
+    return data ? JSON.stringify(data) : '';
 });
 
 const categoryData = ref<any>(null);
@@ -268,8 +265,8 @@ const loadCategory = async () => {
 };
 
 const slugMap: Record<string, string> = {
-    experiences: 'Experiences',
-    'tour-package': 'Tour Packages',
+    experiences: t('nav.experiences'),
+    'tour-package': t('nav.tourPackages'),
     'what-to-do': 'What to do',
     destination: 'Destinations',
     hotels: 'Hotels',
@@ -283,17 +280,17 @@ const slugMap: Record<string, string> = {
     'pili-grove': 'Pili Grove',
     cwc: 'CWC',
     'villa-del-rey': 'Villa Del Rey',
-    pickleball : 'Pickleball',
-    gota: 'Gota'
+    pickleball: 'Pickleball',
+    gota: 'Gota',
 };
 
 const wtdBreadcrumbs = [
-    { title: 'Experiences', href: '/experiences' },
+    { title: t('nav.experiences'), href: '/experiences' },
     { title: 'What to do', href: '/what-to-do' },
 ];
 
 const breadcrumbItems = computed(() => [
-    { title: 'Experiences', href: '/experiences' },
+    { title: t('nav.experiences'), href: '/experiences' },
     { title: slugMap[props.slug] || 'Details', href: '#' },
 ]);
 
@@ -329,13 +326,26 @@ const fetchUser = async () => {
 </script>
 
 <template>
-    <SeoHead
-        :title="seo.title"
-        :description="seo.description"
-        :canonical="canonicalUrl"
-        :image="ogImageUrl"
-        :json-ld="categoryJsonLd"
-    />
+    <Head>
+        <title>{{ seo.title }}</title>
+        <meta name="description" :content="seo.description" />
+        <meta name="keywords" :content="seo.keywords" />
+        <link rel="canonical" :href="canonicalUrl" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" :content="canonicalUrl" />
+        <meta property="og:title" :content="seo.title" />
+        <meta property="og:description" :content="seo.description" />
+        <meta property="og:image" :content="ogImageUrl" />
+        <meta property="og:image:alt" :content="seo.title" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="seo.title" />
+        <meta name="twitter:description" :content="seo.description" />
+        <meta name="twitter:image" :content="ogImageUrl" />
+
+        <component v-if="structuredDataJson" :is="'script'" type="application/ld+json" v-html="structuredDataJson"></component>
+    </Head>
 
     <div
         class="relative flex min-h-screen flex-col"
@@ -391,23 +401,23 @@ const fetchUser = async () => {
                                 ? Lake
                                 : props.slug === 'islands'
                                   ? Islands
-                                    : props.slug === 'waterfalls'
-                                      ? Waterfalls
-                                      : props.slug === 'mountains'
-                                        ? Mountains
-                                        : props.slug === 'hotspring'
-                                          ? Hotspring
-                                          : props.slug === 'pili-grove'
-                                            ? PiliGrove
-                                            : props.slug === 'cwc'
+                                  : props.slug === 'waterfalls'
+                                    ? Waterfalls
+                                    : props.slug === 'mountains'
+                                      ? Mountains
+                                      : props.slug === 'hotspring'
+                                        ? Hotspring
+                                        : props.slug === 'pili-grove'
+                                          ? PiliGrove
+                                          : props.slug === 'cwc'
                                             ? CWC
                                             : props.slug === 'villa-del-rey'
-                                            ? VillaDelRey
-                                            : props.slug === 'camsur-pickleball'
-                                            ? Pickleball
-                                            : props.slug === 'gota'
-                                            ? Gota
-                                            : null
+                                              ? VillaDelRey
+                                              : props.slug === 'camsur-pickleball'
+                                                ? Pickleball
+                                                : props.slug === 'gota'
+                                                  ? Gota
+                                                  : null
             "
             :category-data="categoryData"
         />

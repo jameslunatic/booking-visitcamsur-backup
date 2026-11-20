@@ -14,15 +14,19 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
-            <main class="flex-1">
+            <main v-if="!loadError" class="flex-1">
                 <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">
                     <!-- Breadcrumb -->
                     <nav class="mb-3 text-xs text-gray-500 md:mb-4 md:text-sm" :aria-label="$t('common.breadcrumb')">
-                        <span>{{ $t('nav.tourPackages') }}</span>
-                        <span class="mx-1">&gt;</span>
-                        <span>{{ packageData?.category || 'Falls' }}</span>
-                        <span class="mx-1">&gt;</span>
-                        <span>{{ packageData?.title || 'Nalalata Falls Day Tour Package' }}</span>
+                        <span>{{ isAccommodation ? $t('nav.stayAndPackages') : $t('nav.tourPackages') }}</span>
+                        <template v-if="packageData?.category">
+                            <span class="mx-1">&gt;</span>
+                            <span>{{ packageData.category }}</span>
+                        </template>
+                        <template v-if="packageData?.title">
+                            <span class="mx-1">&gt;</span>
+                            <span>{{ packageData.title }}</span>
+                        </template>
                     </nav>
 
                     <!-- Page Title -->
@@ -46,12 +50,12 @@
                             />
                             <div class="items-center p-4 md:p-6">
                                 <h3 class="text-lg font-semibold text-gray-900 md:text-2xl">
-                                    <span>{{ packageData?.title || 'Nalalata falls day tour package' }}</span>
+                                    <span>{{ packageData?.title ?? '' }}</span>
                                 </h3>
                             </div>
                             <div class="p-4 md:px-6">
                                 <h3 class="text-sm font-normal text-gray-900 md:text-base">
-                                    <span>{{ packageData?.description || 'Nalalata falls day tour package' }}</span>
+                                    <span>{{ packageData?.description ?? '' }}</span>
                                 </h3>
                             </div>
                         </div>
@@ -80,6 +84,12 @@
                             <div class="space-y-3 md:space-y-4">
                                 <!-- Tour Date Selection -->
                                 <div v-if="!isAccommodation">
+                                    <Info class="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                                    <p>
+                                        Please book at least
+                                        <strong>{{ packageData?.advance_booking_days ?? 2 }} days in advance.</strong>
+                                        Same-day and next-day bookings are not available.
+                                    </p>
                                     <label class="mb-2 block text-sm font-medium text-gray-700">{{ $t('booking.selectTourDate') }}</label>
                                     <!-- <label class="mb-2 block text-sm font-medium text-gray-700" v-else>Select Check-in Date</label> -->
                                     <div class="relative">
@@ -96,7 +106,7 @@
                                         <input
                                             type="date"
                                             v-model="bookingForm.bookDate"
-                                            :min="tomorrowDate"
+                                            :min="minimumBookingDate"
                                             class="w-full rounded-lg border border-gray-300 py-2 pr-10 pl-10 text-sm text-gray-700 focus:border-[var(--color-skyblue)] focus:ring-2 focus:ring-[var(--color-skyblue)] md:py-3 md:text-base"
                                             @change="checkAvailability"
                                         />
@@ -310,7 +320,9 @@
                                                     {{ packageData?.number_of_nights ?? 0 }}
                                                     {{ (packageData?.number_of_nights ?? 0) > 1 ? $t('common.nights') : $t('common.night') }}
                                                 </span>
-                                                <span v-if="packageData?.number_of_pax"> | {{ $t('booking.maxGuests') }} {{ packageData?.number_of_pax }}</span>
+                                                <span v-if="packageData?.number_of_pax">
+                                                    | {{ $t('booking.maxGuests') }} {{ packageData?.number_of_pax }}</span
+                                                >
                                             </div>
                                         </div>
                                         <div v-else class="mb-3 text-sm text-gray-600">
@@ -320,9 +332,7 @@
                                             id="guest-count-section"
                                             :class="[
                                                 'flex flex-col gap-4 rounded-xl border bg-white p-4 shadow-lg',
-                                                guestCountError
-                                                    ? 'border-red-400'
-                                                    : 'border-blue-100',
+                                                guestCountError ? 'border-red-400' : 'border-blue-100',
                                             ]"
                                         >
                                             <div class="flex items-center justify-between">
@@ -598,76 +608,66 @@
 
                             <!-- Guest Names & Ages -->
                             <div v-if="!isWakefestPackage" class="container mx-auto mb-4 max-w-6xl px-4">
-                                <div v-if="isAccommodation && packageData?.has_shuttle_service !== 0" class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6">
+                                <div
+                                    v-if="isAccommodation && packageData?.has_shuttle_service !== 0"
+                                    class="rounded-lg border border-gray-200 bg-white p-4 md:rounded-xl md:p-6"
+                                >
                                     <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.guestDetails') }}</h2>
                                     <div class="space-y-6">
                                         <div class="">
-                                                <div
-                                                    v-for="n in Math.max(totalGuests, 0)"
-                                                    :key="'traveler-' + n"
-                                                    class="flex items-start gap-2"
-                                                >
-                                                    <div class="flex-1">
-                                                        <input
-                                                            type="text"
-                                                            :class="[
-                                                                'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
-                                                                travelerErrors[n - 1]?.name
-                                                                    ? 'border-red-500 focus:border-red-500'
-                                                                    : 'border-gray-300 focus:border-primary',
-                                                            ]"
-                                                            :placeholder="n === 1 ? $t('booking.groupContactPerson') : $t('booking.travelerName', { n })"
-                                                            :value="ensureTraveler(n - 1).name"
-                                                            :readonly="n === 1"
-                                                            @input="
-                                                                n > 1 &&
-                                                                (ensureTraveler(n - 1).name =
-                                                                    ($event.target as HTMLInputElement).value)
-                                                            "
-                                                        />
+                                            <div v-for="n in Math.max(totalGuests, 0)" :key="'traveler-' + n" class="flex items-start gap-2">
+                                                <div class="flex-1">
+                                                    <input
+                                                        type="text"
+                                                        :class="[
+                                                            'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
+                                                            travelerErrors[n - 1]?.name
+                                                                ? 'border-red-500 focus:border-red-500'
+                                                                : 'border-gray-300 focus:border-primary',
+                                                        ]"
+                                                        :placeholder="n === 1 ? $t('booking.groupContactPerson') : $t('booking.travelerName', { n })"
+                                                        :value="ensureTraveler(n - 1).name"
+                                                        :readonly="n === 1"
+                                                        @input="n > 1 && (ensureTraveler(n - 1).name = ($event.target as HTMLInputElement).value)"
+                                                    />
 
-                                                        <p
-                                                            v-if="travelerErrors[n - 1]?.name"
-                                                            class="mt-1 text-xs text-red-600"
-                                                        >
-                                                            {{ travelerErrors[n - 1].name }}
-                                                        </p>
-                                                    </div>
+                                                    <p v-if="travelerErrors[n - 1]?.name" class="mt-1 text-xs text-red-600">
+                                                        {{ travelerErrors[n - 1].name }}
+                                                    </p>
+                                                </div>
 
-                                                    <div class="w-24">
-                                                        <input
-                                                            type="number"
-                                                            min="1"
-                                                            :class="[
-                                                                'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
-                                                                travelerErrors[n - 1]?.age
-                                                                    ? 'border-red-500 focus:border-red-500'
-                                                                    : 'border-gray-300 focus:border-primary',
-                                                            ]"
-                                                            :placeholder="$t('booking.age')"
-                                                            :value="ensureTraveler(n - 1).age ?? ''"
-                                                            @input="
-                                                                ensureTraveler(n - 1).age =
-                                                                    parseInt(($event.target as HTMLInputElement).value) || null
-                                                            "
-                                                        />
+                                                <div class="w-24">
+                                                    <input
+                                                        type="number"
+                                                        min="1"
+                                                        :class="[
+                                                            'w-full rounded-lg border px-3 py-2 text-sm focus:ring-primary',
+                                                            travelerErrors[n - 1]?.age
+                                                                ? 'border-red-500 focus:border-red-500'
+                                                                : 'border-gray-300 focus:border-primary',
+                                                        ]"
+                                                        :placeholder="$t('booking.age')"
+                                                        :value="ensureTraveler(n - 1).age ?? ''"
+                                                        @input="
+                                                            ensureTraveler(n - 1).age = parseInt(($event.target as HTMLInputElement).value) || null
+                                                        "
+                                                    />
 
-                                                        <p
-                                                            v-if="travelerErrors[n - 1]?.age"
-                                                            class="mt-1 text-xs text-red-600"
-                                                        >
-                                                            {{ travelerErrors[n - 1].age }}
-                                                        </p>
-                                                    </div>
+                                                    <p v-if="travelerErrors[n - 1]?.age" class="mt-1 text-xs text-red-600">
+                                                        {{ travelerErrors[n - 1].age }}
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
                                     <!-- Shuttle Service Section -->
                                     <div
                                         v-if="packageData?.has_shuttle_service !== false"
                                         class="rounded-lg border border-gray-200 bg-white p-4 md:w-1/2 md:rounded-xl md:p-6"
                                     >
-                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('booking.shuttleOption') }}</h2>
+                                        <h2 class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">
+                                            {{ $t('booking.shuttleOption') }}
+                                        </h2>
                                         <div class="space-y-6">
                                             <div class="">
                                                 <div class="grid grid-cols-1 gap-4">
@@ -676,7 +676,12 @@
                                                             <div>{{ $t('booking.addShuttle', { price: '₱ 800.00' }) }}</div>
                                                         </div>
                                                         <label class="inline-flex cursor-pointer items-center">
-                                                            <input type="checkbox" v-model="shuttleService" class="peer sr-only" :aria-label="$t('booking.toggleOption')" />
+                                                            <input
+                                                                type="checkbox"
+                                                                v-model="shuttleService"
+                                                                class="peer sr-only"
+                                                                :aria-label="$t('booking.toggleOption')"
+                                                            />
                                                             <div
                                                                 class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-[var(--color-skyblue)] peer-focus:ring-2 peer-focus:ring-[var(--color-skyblue)] after:absolute after:top-1 after:left-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-200 after:content-[''] peer-checked:after:translate-x-4.5"
                                                             ></div>
@@ -695,11 +700,7 @@
                                     <div class="space-y-6">
                                         <div class="">
                                             <div class="grid grid-cols-1 gap-4">
-                                                <div
-                                                    v-for="n in Math.max(totalGuests, 0)"
-                                                    :key="'traveler-' + n"
-                                                    class="flex items-start gap-2"
-                                                >
+                                                <div v-for="n in Math.max(totalGuests, 0)" :key="'traveler-' + n" class="flex items-start gap-2">
                                                     <div class="flex-1">
                                                         <input
                                                             type="text"
@@ -709,20 +710,15 @@
                                                                     ? 'border-red-500 focus:border-red-500'
                                                                     : 'border-gray-300 focus:border-primary',
                                                             ]"
-                                                            :placeholder="n === 1 ? $t('booking.groupContactPerson') : $t('booking.travelerName', { n })"
+                                                            :placeholder="
+                                                                n === 1 ? $t('booking.groupContactPerson') : $t('booking.travelerName', { n })
+                                                            "
                                                             :value="ensureTraveler(n - 1).name"
                                                             :readonly="n === 1"
-                                                            @input="
-                                                                n > 1 &&
-                                                                (ensureTraveler(n - 1).name =
-                                                                    ($event.target as HTMLInputElement).value)
-                                                            "
+                                                            @input="n > 1 && (ensureTraveler(n - 1).name = ($event.target as HTMLInputElement).value)"
                                                         />
 
-                                                        <p
-                                                            v-if="travelerErrors[n - 1]?.name"
-                                                            class="mt-1 text-xs text-red-600"
-                                                        >
+                                                        <p v-if="travelerErrors[n - 1]?.name" class="mt-1 text-xs text-red-600">
                                                             {{ travelerErrors[n - 1].name }}
                                                         </p>
                                                     </div>
@@ -745,10 +741,7 @@
                                                             "
                                                         />
 
-                                                        <p
-                                                            v-if="travelerErrors[n - 1]?.age"
-                                                            class="mt-1 text-xs text-red-600"
-                                                        >
+                                                        <p v-if="travelerErrors[n - 1]?.age" class="mt-1 text-xs text-red-600">
                                                             {{ travelerErrors[n - 1].age }}
                                                         </p>
                                                     </div>
@@ -761,8 +754,6 @@
                         </div>
                     </div>
                 </div>
-
-
 
                 <!-- Shuttle Selectors Row -->
                 <div v-if="shuttleService" class="container mx-auto mb-4 max-w-6xl px-4">
@@ -788,8 +779,13 @@
 
                                 <!-- Additional fields displayed if a route is selected -->
                                 <div v-if="selectedRouteId" class="space-y-1 text-xs text-gray-500">
-                                    <div><strong>{{ $t('booking.destination') }}</strong> {{ selectedRouteDetails?.destination }}</div>
-                                    <div><strong>{{ $t('booking.baseFare') }}</strong> ₱ {{ selectedRouteDetails?.base_fare }} / {{ $t('booking.pax') }}</div>
+                                    <div>
+                                        <strong>{{ $t('booking.destination') }}</strong> {{ selectedRouteDetails?.destination }}
+                                    </div>
+                                    <div>
+                                        <strong>{{ $t('booking.baseFare') }}</strong> ₱ {{ selectedRouteDetails?.base_fare }} /
+                                        {{ $t('booking.pax') }}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -839,7 +835,13 @@
 
                                 <!-- Calculation Breakdown Message Summary -->
                                 <div v-if="selectedScheduleId && totalGuests > 0" class="pt-2 text-center text-sm text-blue-700 italic">
-                                    {{ $t('booking.shuttleWillBeAdded', { amount: '₱ ' + shuttlePrice.toLocaleString(), count: totalGuests, fare: '₱ ' + selectedRouteDetails?.base_fare }) }}
+                                    {{
+                                        $t('booking.shuttleWillBeAdded', {
+                                            amount: '₱ ' + shuttlePrice.toLocaleString(),
+                                            count: totalGuests,
+                                            fare: '₱ ' + selectedRouteDetails?.base_fare,
+                                        })
+                                    }}
                                 </div>
                             </div>
                         </div>
@@ -858,7 +860,7 @@
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.package') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.title || 'Nalalata Falls Package' }}
+                                        {{ packageData?.title ?? '' }}
                                     </span>
                                 </div>
                                 <template v-if="isAccommodation">
@@ -867,7 +869,10 @@
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
                                             {{
                                                 packageData?.duration_text ||
-                                                $t('booking.daysNights', { days: packageData?.number_of_days || 0, nights: packageData?.number_of_nights || 0 })
+                                                $t('booking.daysNights', {
+                                                    days: packageData?.number_of_days || 0,
+                                                    nights: packageData?.number_of_nights || 0,
+                                                })
                                             }}
                                         </span>
                                     </div>
@@ -881,18 +886,18 @@
                                 <div class="flex justify-between" v-if="!isAccommodation">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.location') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ packageData?.location || 'Bula, CamSur' }}
+                                        {{ packageData?.location ?? '' }}
                                     </span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.bookDate') }}</span>
                                     <span class="text-sm font-medium text-gray-400 md:text-base">
-                                        {{ formatDate(bookingForm.bookDate) }}
+                                        {{ formatDate(bookingForm.bookDate) || $t('booking.summary.selectDate') }}
                                     </span>
                                 </div>
                                 <div v-if="!isAccommodation" class="flex justify-between">
                                     <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.time') }}</span>
-                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ packageTime }}</span>
+                                    <span class="text-sm font-medium text-gray-400 md:text-base">{{ tourTimeRange }}</span>
                                 </div>
 
                                 <!-- Number of Guests Section -->
@@ -915,13 +920,13 @@
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.leadGuest') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ contactPersonFullName || 'Surname, First Name' }}
+                                            {{ contactPersonFullName || $t('booking.summary.addGuestDetails') }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.email') }}</span>
                                         <span class="text-sm font-medium text-gray-400 md:text-base">
-                                            {{ bookingForm.contactPerson.email || 'mail@mail.com' }}
+                                            {{ bookingForm.contactPerson.email || '—' }}
                                         </span>
                                     </div>
                                     <div class="flex justify-between">
@@ -930,7 +935,7 @@
                                             v-if="bookingForm.contactPerson.mobile_no === ''"
                                             class="text-sm font-medium text-gray-400 md:text-base"
                                         >
-                                            {{ '+' + selectCountryCode.dial + ' 123 456 7890' }}
+                                            —
                                         </span>
                                         <span v-else class="text-sm font-medium text-gray-400 md:text-base">
                                             {{ '+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no }}
@@ -954,7 +959,9 @@
                                             </div>
                                         </div>
                                         <div v-if="shuttleService !== false" class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.shuttle', { count: totalGuests }) }}</span>
+                                            <span class="text-sm text-gray-600 md:text-base">{{
+                                                $t('booking.summary.shuttle', { count: totalGuests })
+                                            }}</span>
                                             <div v-if="!isWinterPackage">
                                                 <span class="text-sm font-medium text-gray-400 md:text-base">
                                                     ₱
@@ -992,7 +999,9 @@
                                             </span>
                                         </div>
                                         <div v-if="shuttleService" class="flex justify-between">
-                                            <span class="text-sm text-gray-600 md:text-base">{{ $t('booking.summary.shuttle', { count: totalGuests }) }}</span>
+                                            <span class="text-sm text-gray-600 md:text-base">{{
+                                                $t('booking.summary.shuttle', { count: totalGuests })
+                                            }}</span>
                                             <span class="text-sm font-medium text-gray-400 md:text-base">
                                                 ₱ {{ shuttlePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                                             </span>
@@ -1039,13 +1048,15 @@
                                         :referenceNo="bookingReference"
                                         :bookingReference="bookingReference"
                                         :paymentReference="paymentReference"
-                                        :package-name="packageData?.title || 'Nalalata falls day tour package'"
+                                        :package-name="packageData?.title ?? ''"
                                         :package-price="basePrice"
                                         :payment-method="selectedMode"
                                         :payment-type="'full'"
                                         :location="packageData?.location"
                                         :date="formatDate(bookingForm.bookDate)"
-                                        :time="packageTime"
+                                        :is-accommodation="isAccommodation"
+                                        :start-time="displayStartTime"
+                                        :end-time="displayEndTime"
                                         :lead-guest="contactPersonFullName"
                                         :email="bookingForm.contactPerson.email"
                                         :contact="'+' + selectCountryCode.dial + bookingForm.contactPerson.mobile_no"
@@ -1140,9 +1151,10 @@
 
                             <div class="mb-4 text-xs text-gray-600 md:mb-6">
                                 {{ $t('booking.agreePrefix') }}
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.termsAndConditions') }}</a>
+                                <span class="text-gray-700">{{ $t('booking.termsAndConditions') }}</span>
                                 {{ $t('common.and') }}
-                                <a href="#" class="text-[var(--color-skyblue)] hover:underline">{{ $t('booking.reservationPolicy') }}</a>.
+                                <span class="text-gray-700">{{ $t('booking.reservationPolicy') }}</span
+                                >.
                             </div>
 
                             <div class="group relative">
@@ -1176,6 +1188,15 @@
                     </div>
                 </div>
             </main>
+            <main v-else class="flex flex-1 items-center justify-center px-4 py-16">
+                <div role="alert" class="max-w-md text-center">
+                    <h1 class="mb-2 text-xl font-bold text-gray-900 md:text-2xl">{{ $t('booking.loadError') }}</h1>
+                    <p class="mb-6 text-sm text-gray-600">{{ $t('booking.loadErrorHint') }}</p>
+                    <button type="button" class="rounded-md bg-blue-600 px-5 py-2 text-sm font-semibold text-white" @click="reloadPage">
+                        {{ $t('actions.tryAgain') }}
+                    </button>
+                </div>
+            </main>
 
             <AppFooter />
         </div>
@@ -1192,10 +1213,11 @@ import DropdownMenuContent from '@/components/ui/dropdown-menu/DropdownMenuConte
 import DropdownMenuItem from '@/components/ui/dropdown-menu/DropdownMenuItem.vue';
 import DropdownMenuTrigger from '@/components/ui/dropdown-menu/DropdownMenuTrigger.vue';
 import interactionTracker from '@/services/interactionTracker';
-import { Head } from '@inertiajs/vue3';
 import { t } from '@/utils/i18n';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import * as countryCodes from 'country-codes-list';
+import { Info } from 'lucide-vue-next';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import areaCode from '../json/areacode.json';
 
@@ -1241,15 +1263,10 @@ onMounted(async () => {
         }
     } catch (error) {
         console.error('Error fetching package:', error);
-        packageData.value = {
-            title: 'Nalalata Falls Day Tour Package',
-            category: 'Falls',
-            location: 'Bula, CamSur',
-            images: [{ url: '/images/banners/CWC 1.png' }],
-            pricing_tiers: '[{"pax":1,"price":14000},{"pax":2,"price":7800},{"pax":4,"price":4700},{"pax":6,"price":3700}]',
-        };
-        pricingTiers.value = parsePricing(packageData.value.pricing_tiers);
-        selectedTier.value = pricingTiers.value[0]?.pax || 1;
+        // Never show invented package details or prices when the API fails.
+        packageData.value = null;
+        pricingTiers.value = [];
+        loadError.value = true;
     }
     loading.value = false;
 });
@@ -1332,7 +1349,6 @@ const guestMaxInputLength = computed(() => {
     return areaCodeMap[code] || 15;
 });
 
-
 const guestCountError = computed(() => {
     if (isAccommodation) {
         return '';
@@ -1372,6 +1388,8 @@ const isLoadingUser = ref(true);
 
 const packageData = ref<any>(null);
 const loading = ref(true);
+const loadError = ref(false);
+const reloadPage = () => window.location.reload();
 const isAccommodation = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('type') === 'accommodation';
 const bedType = ref<string>('');
 const shuttleService = ref(false);
@@ -1382,7 +1400,8 @@ const shuttleSchedules = ref<any[]>([]);
 
 const validShuttleRoutes = computed(() => {
     const routes = Array.isArray(shuttleRoutes.value) ? shuttleRoutes.value : [];
-    return routes.filter((route) => route && route.id != null);
+    // Only offer routes with a real fare; never charge an invented default.
+    return routes.filter((route) => route && route.id != null && Number(route.base_fare) > 0);
 });
 
 // Selected values for the form
@@ -1470,9 +1489,7 @@ const contactErrors = ref({
 });
 
 // --- guest validation state ---
-const travelerErrors = ref<
-    { name: string; age: string }[]
->([]);
+const travelerErrors = ref<{ name: string; age: string }[]>([]);
 
 // --- Refs for Inputs ---
 const firstNameInput = ref<HTMLInputElement | null>(null);
@@ -1484,9 +1501,38 @@ const mobileNoInput = ref<HTMLInputElement | null>(null);
 const bookingDate = computed(() => getQueryParam('date'));
 const bookingPax = computed(() => Number(getQueryParam('pax')) || 1);
 
-const packageTime = computed(() => {
+// const packageTime = computed(() => {
+//     if (!packageData.value || !Array.isArray(packageData.value.itinerary_items) || packageData.value.itinerary_items.length === 0) {
+//         return '6:00 AM - 6:00 PM';
+//     }
+//     const times = packageData.value.itinerary_items
+//         .map((item: any) => item.time)
+//         .filter(Boolean)
+//         .sort((a: string, b: string) => {
+//             const [aH, aM] = a.split(':').map(Number);
+//             const [bH, bM] = b.split(':').map(Number);
+//             return aH !== bH ? aH - bH : aM - bM;
+//         });
+//     if (times.length === 0) return '6:00 AM - 6:00 PM';
+//     const format = (t: string) => {
+//         const [h, m] = t.split(':').map(Number);
+//         const ampm = h >= 12 ? 'PM' : 'AM';
+//         const hour = h % 12 === 0 ? 12 : h % 12;
+//         return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
+//     };
+//     return `${format(times[0])} - ${format(times[times.length - 1])}`;
+// });
+
+// Dynamic Check-in or Start Time
+const displayStartTime = computed(() => {
+    if (isAccommodation) {
+        // Standard check-in time for accommodations (adjust if your API has a specific field)
+        return packageData.value?.check_in_time || '2:00 PM';
+    }
+
+    // Fallback/Logic for Tour Package itinerary start time
     if (!packageData.value || !Array.isArray(packageData.value.itinerary_items) || packageData.value.itinerary_items.length === 0) {
-        return '6:00 AM - 6:00 PM';
+        return '6:00 AM';
     }
     const times = packageData.value.itinerary_items
         .map((item: any) => item.time)
@@ -1496,15 +1542,43 @@ const packageTime = computed(() => {
             const [bH, bM] = b.split(':').map(Number);
             return aH !== bH ? aH - bH : aM - bM;
         });
-    if (times.length === 0) return '6:00 AM - 6:00 PM';
-    const format = (t: string) => {
-        const [h, m] = t.split(':').map(Number);
-        const ampm = h >= 12 ? 'PM' : 'AM';
-        const hour = h % 12 === 0 ? 12 : h % 12;
-        return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
-    };
-    return `${format(times[0])} - ${format(times[times.length - 1])}`;
+    return times.length > 0 ? formatTime(times[0]) : '6:00 AM';
 });
+
+// Dynamic Check-out or End Time
+const displayEndTime = computed(() => {
+    if (isAccommodation) {
+        // Standard check-out time for accommodations
+        return packageData.value?.check_out_time || '12:00 PM';
+    }
+
+    // Fallback/Logic for Tour Package itinerary end time
+    if (!packageData.value || !Array.isArray(packageData.value.itinerary_items) || packageData.value.itinerary_items.length === 0) {
+        return '6:00 PM';
+    }
+    const times = packageData.value.itinerary_items
+        .map((item: any) => item.time)
+        .filter(Boolean)
+        .sort((a: string, b: string) => {
+            const [aH, aM] = a.split(':').map(Number);
+            const [bH, bM] = b.split(':').map(Number);
+            return aH !== bH ? aH - bH : aM - bM;
+        });
+    return times.length > 0 ? formatTime(times[times.length - 1]) : '6:00 PM';
+});
+
+// Displays full start and end time for Tour Packages
+const tourTimeRange = computed(() => {
+    return `${displayStartTime.value} - ${displayEndTime.value}`;
+});
+
+// Helper formatter
+const formatTime = (t: string) => {
+    const [h, m] = t.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const hour = h % 12 === 0 ? 12 : h % 12;
+    return `${hour}:${(m || 0).toString().padStart(2, '0')} ${ampm}`;
+};
 
 const isDynamicDuration = computed(() => {
     if (!isAccommodation) return false;
@@ -1542,9 +1616,8 @@ const basePrice = computed(() => {
         const perPax = isWinterPackage.value ? Number(packageData.value?.amount_per_pax_usd || 0) : Number(packageData.value?.amount_per_pax || 0);
         const pkgTotal = isWinterPackage.value ? Number(packageData.value?.total_amount_usd || 0) : Number(packageData.value?.total_amount || 0);
 
-
         if (perPax > 0) return pkgTotal;
-        return pkgTotal > 0 ? pkgTotal  : 0;
+        return pkgTotal > 0 ? pkgTotal : 0;
 
         // if (isDynamicDuration.value) {
         //     if (perPax > 0) return perPax * guests * nights;
@@ -1555,13 +1628,13 @@ const basePrice = computed(() => {
         // }
     }
     const tier = pricingTiers.value.find((t: any) => t.pax === selectedTier.value);
-    return tier ? tier.price  * tier.pax : 0;
+    return tier ? tier.price * tier.pax : 0;
 });
 
 // const shuttlePrice = computed(() => (shuttleService.value ? 800 * totalGuests.value : 0));
 const shuttlePrice = computed(() => {
     if (shuttleService.value && selectedRouteDetails.value) {
-        return Number(selectedRouteDetails.value.base_fare || 800) * totalGuests.value;
+        return Number(selectedRouteDetails.value.base_fare) * totalGuests.value || 0;
     }
     return 0;
 });
@@ -1625,11 +1698,7 @@ const getAccommodationAvailabilityRange = () => {
     const today = new Date();
 
     const formatDate = (date: Date) => {
-        return [
-            date.getFullYear(),
-            String(date.getMonth() + 1).padStart(2, '0'),
-            String(date.getDate()).padStart(2, '0'),
-        ].join('-');
+        return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
     };
 
     const from = formatDate(today);
@@ -1651,9 +1720,7 @@ const fetchBlockedAccommodationDates = async () => {
     const { from, to } = getAccommodationAvailabilityRange();
 
     try {
-        const url =
-            `${API_BASE}/accommodation-packages/${packageData.value.id}` +
-            `/availability/unavailable-dates?from=${from}&to=${to}`;
+        const url = `${API_BASE}/accommodation-packages/${packageData.value.id}` + `/availability/unavailable-dates?from=${from}&to=${to}`;
 
         const response = await fetch(url, {
             headers: {
@@ -1662,29 +1729,18 @@ const fetchBlockedAccommodationDates = async () => {
         });
 
         if (!response.ok) {
-            throw new Error(
-                `Failed to fetch accommodation availability: HTTP ${response.status}`
-            );
+            throw new Error(`Failed to fetch accommodation availability: HTTP ${response.status}`);
         }
 
         const json = await response.json();
 
-        blockedAccommodationDates.value =
-            Array.isArray(json?.data?.unavailable_dates)
-                ? json.data.unavailable_dates
-                    .map((item: { date?: string }) => item?.date)
-                    .filter((date: unknown): date is string => Boolean(date))
-                : [];
+        blockedAccommodationDates.value = Array.isArray(json?.data?.unavailable_dates)
+            ? json.data.unavailable_dates.map((item: { date?: string }) => item?.date).filter((date: unknown): date is string => Boolean(date))
+            : [];
 
-        console.log(
-            '(Temporary) Blocked accommodation dates:',
-            blockedAccommodationDates.value
-        );
+        console.log('(Temporary) Blocked accommodation dates:', blockedAccommodationDates.value);
     } catch (error) {
-        console.error(
-            '(Temporary) Failed to fetch blocked accommodation dates:',
-            error
-        );
+        console.error('(Temporary) Failed to fetch blocked accommodation dates:', error);
 
         blockedAccommodationDates.value = [];
     }
@@ -1695,7 +1751,7 @@ watch(
     () => {
         fetchBlockedAccommodationDates();
     },
-    { immediate: true }
+    { immediate: true },
 );
 
 const isAccommodationDateBlocked = computed(() => {
@@ -1715,26 +1771,17 @@ const isAccommodationDateBlocked = computed(() => {
         return false;
     }
 
-    let numberOfNights = Number(
-        packageData.value?.number_of_nights ?? 0
-    );
+    let numberOfNights = Number(packageData.value?.number_of_nights ?? 0);
 
     // (Temporary) Dynamic-duration accommodation uses the selected
     // check-in and check-out dates to determine the occupied nights.
-    if (
-        isDynamicDuration.value && bookingForm.value.checkOutDate
-    ) {
-        const checkOut = new Date(
-            `${bookingForm.value.checkOutDate}T00:00:00`
-        );
+    if (isDynamicDuration.value && bookingForm.value.checkOutDate) {
+        const checkOut = new Date(`${bookingForm.value.checkOutDate}T00:00:00`);
 
         if (!Number.isNaN(checkOut.getTime())) {
-            const difference =
-                checkOut.getTime() - startDate.getTime();
+            const difference = checkOut.getTime() - startDate.getTime();
 
-            numberOfNights = Math.ceil(
-                difference / (1000 * 60 * 60 * 24)
-            );
+            numberOfNights = Math.ceil(difference / (1000 * 60 * 60 * 24));
         }
     }
 
@@ -1780,11 +1827,9 @@ const availabilityStatus = computed(() => {
         return 'Checking...';
     }
 
-    return availability.value.available
-        ? 'Available'
-        : 'Unavailable';
+    return availability.value.available ? 'Available' : 'Unavailable';
 });
-//END OF Temporary accommodation fix 
+//END OF Temporary accommodation fix
 
 const availabilityStatusDisplay = computed(() => {
     // Age selection error takes priority
@@ -1866,9 +1911,7 @@ function syncTravelersWithGuests() {
 const travelerCount = computed(() => (isAccommodation ? Math.max(1, totalGuests.value) : selectedTier.value));
 
 const guestError = computed(() => {
-    const maxGuests = isAccommodation
-        ? packageData.value?.number_of_pax || selectedTier.value
-        : selectedTier.value;
+    const maxGuests = isAccommodation ? packageData.value?.number_of_pax || selectedTier.value : selectedTier.value;
 
     if (totalGuests.value > maxGuests) {
         return t('booking.tooManyGuests', { max: maxGuests });
@@ -1979,10 +2022,9 @@ function decrement(type: 'adult' | 'child' | 'senior') {
     }
 }
 
-
-
 const ageSelectionDisplay = computed(() => {
-    const groupText = selectedTier.value === 1 ? t('booking.solo') : selectedTier.value ? t('booking.groupOf', { count: selectedTier.value }) : t('booking.none');
+    const groupText =
+        selectedTier.value === 1 ? t('booking.solo') : selectedTier.value ? t('booking.groupOf', { count: selectedTier.value }) : t('booking.none');
     const maxGuests = isAccommodation ? totalGuests : selectedTier.value;
 
     //  Show error if no guests selected
@@ -2003,7 +2045,10 @@ async function checkAvailability() {
         return;
     }
 
-    if (!bookingForm.value.bookDate || !selectedTier.value) return;
+    if (!bookingForm.value.bookDate || !selectedTier.value) {
+        availability.value = null;
+        return;
+    }
 
     try {
         const url = new URL(`${API_BASE}/tour-packages/${props.id}/availability/check`);
@@ -2017,15 +2062,29 @@ async function checkAvailability() {
             },
         });
 
-        if (!res.ok) throw new Error('Failed to fetch availability');
+        if (!res.ok) {
+            throw new Error('Failed to fetch availability');
+        }
 
         const data = await res.json();
 
         availability.value = data.data || data;
-    } catch {
+    } catch (error) {
+        console.error('Availability check failed:', error);
         availability.value = null;
     }
 }
+
+// Get the earliest allowed booking date based on the package's advance booking requirement (minimum 2 days).
+const minimumBookingDate = computed(() => {
+    const days = Number(packageData.value?.advance_booking_days ?? 3);
+
+    const date = new Date();
+    date.setHours(0, 0, 0, 0);
+    date.setDate(date.getDate() + days);
+
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+});
 
 // Watch for changes in selectedTier to update travelers array
 watch(
@@ -2073,7 +2132,7 @@ function onImageError(event: Event) {
     if (target) target.src = '/images/logo_blue.png';
 }
 function formatDate(dateString: string) {
-    if (!dateString) return 'Tuesday - 19 Sept 2025';
+    if (!dateString) return '';
     const date = new Date(dateString);
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
@@ -2336,7 +2395,7 @@ async function proceedToPayment() {
         email: '',
         mobile_no: '',
     };
-contactErrors
+    contactErrors;
     const contact = bookingForm.value.contactPerson;
     let hasError = false;
     let firstErrorField = '';
@@ -2370,22 +2429,7 @@ contactErrors
     // Validate guest names and ages
     travelerErrors.value = [];
 
-    // Ensure traveler count matches the selected tour tier
-    if (!isAccommodation && selectedTier.value?.pax) {
-        const requiredTravelerCount = Number(selectedTier.value.pax);
-        const firstTraveler = travelers.value[0];
-
-        while (travelers.value.length < requiredTravelerCount) {
-            travelers.value.push({
-                name: firstTraveler?.name || '',
-                age: firstTraveler?.age ?? null,
-            });
-        }
-
-        if (travelers.value.length > requiredTravelerCount) {
-            travelers.value.splice(requiredTravelerCount);
-        }
-    }
+    // Traveler count is kept in sync with the tier by the selectedTier watcher, not here.
 
     for (let i = 0; i < totalGuests.value; i++) {
         const traveler = travelers.value[i];
@@ -2396,16 +2440,10 @@ contactErrors
         };
 
         if (!traveler?.name?.trim()) {
-            errors.name = i === 0
-                ? t('validation.groupContactRequired')
-                : t('validation.travelerNameRequired');
+            errors.name = i === 0 ? t('validation.groupContactRequired') : t('validation.travelerNameRequired');
         }
 
-        if (
-            traveler?.age === null ||
-            traveler?.age === undefined ||
-            traveler.age < 1
-        ) {
+        if (traveler?.age === null || traveler?.age === undefined || traveler.age < 1) {
             errors.age = t('validation.ageInvalid');
         }
 
@@ -2420,7 +2458,7 @@ contactErrors
         }
     }
 
-   if (hasError) {
+    if (hasError) {
         await nextTick();
 
         // Your existing contact-field scrolling can remain here.

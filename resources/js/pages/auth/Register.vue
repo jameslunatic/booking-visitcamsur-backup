@@ -603,7 +603,7 @@ const getBarangays = async () => {
 
                     <!-- Footer -->
                     <div class="mt-6 text-center">
-                        <p class="text-xs text-white/60">{{ $t('authPages.copyright') }}</p>
+                        <p class="text-xs text-white/60">{{ $t('authPages.copyright', { year: new Date().getFullYear() }) }}</p>
                     </div>
                 </div>
             </div>

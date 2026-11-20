@@ -1,11 +1,24 @@
 <template>
-    <SeoHead
-        :title="$t('meta.destinations.title')"
-        :description="$t('meta.destinations.description')"
-        :canonical="namedUrl('destinations')"
-        :image="absoluteAsset('/images/logo_blue.png')"
-        :json-ld="destinationListJsonLd"
-    />
+    <Head>
+        <title>{{ $t('meta.destinations.title') }}</title>
+        <meta name="description" :content="$t('meta.destinations.description')" />
+        <meta
+            name="keywords"
+            content="CamSur destinations, Caramoan, Tigaon, Libmanan, Pasacao, Siruma, Lagonoy, CamSur places to visit, Bicol destinations"
+        />
+        <link rel="canonical" href="https://qa.book.visitcamsur.com/destinations" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qa.book.visitcamsur.com/destinations" />
+        <meta property="og:title" :content="$t('meta.destinations.ogTitle')" />
+        <meta property="og:description" :content="$t('meta.destinations.description')" />
+        <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/Home%20version%20999.jpg" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="$t('meta.destinations.ogTitle')" />
+        <meta name="twitter:description" :content="$t('meta.destinations.description')" />
+        <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/Home%20version%20999.jpg" />
+    </Head>
 
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
@@ -37,6 +50,7 @@
                             v-for="pkg in destinations"
                             :key="pkg.id"
                             :href="route('destinations.show', pkg.id)"
+                            :data="{ fallback: pkg }"
                             class="relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg md:min-h-[20rem]"
                         >
                             <div class="relative mb-3 flex h-88 items-center justify-center overflow-hidden rounded bg-slate-200 md:h-96">
@@ -86,13 +100,13 @@
                                 <div class="mb-2 line-clamp-3 text-xs text-slate-600">{{ pkg.description || pkg.summary || '' }}</div>
                                 <!-- socials stats -->
                                 <div class="mb-2 flex items-center gap-2 text-xs">
-                                    <span class="flex items-center gap-0.5 text-yellow-500">
+                                    <span v-if="pkg.rating || pkg.average_rating" class="flex items-center gap-0.5 text-yellow-500">
                                         <svg class="h-3 w-3 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                             />
                                         </svg>
-                                        {{ pkg.rating || pkg.average_rating || '4.9' }}
+                                        {{ pkg.rating || pkg.average_rating }}
                                     </span>
                                     <span class="text-slate-400">|</span>
                                     <HeartIcon class="h-4 w-4 text-slate-400 md:h-5 md:w-5" />
@@ -106,10 +120,16 @@
                     </div>
                     <!-- Pagination Controls -->
                     <div class="col-span-full mt-6 flex justify-center gap-3 md:gap-4">
-                        <button class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4" :disabled="currentPage === 1 || loadingDestinations" @click="fetchDestinations(currentPage - 1)">
+                        <button
+                            class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
+                            :disabled="currentPage === 1 || loadingDestinations"
+                            @click="fetchDestinations(currentPage - 1)"
+                        >
                             {{ $t('pagination.previous') }}
                         </button>
-                        <span class="flex items-center text-sm text-slate-600">{{ $t('pagination.pageOf', { current: currentPage, last: lastPage }) }}</span>
+                        <span class="flex items-center text-sm text-slate-600">{{
+                            $t('pagination.pageOf', { current: currentPage, last: lastPage })
+                        }}</span>
                         <button
                             class="rounded bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50 md:px-4"
                             :disabled="currentPage === lastPage || loadingDestinations"
@@ -129,24 +149,13 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import CategoryIcons from '@/components/CategoryIcons.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, itemList, listEntries, namedUrl } from '@/utils/seo';
-import { Link } from '@inertiajs/vue3';
-
-const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import CommentIcon from '../components/icons/CommentIcon.vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 
 const destinations = ref<any[]>([]);
-
-const destinationListJsonLd = computed(() =>
-    itemList(
-        namedUrl('destinations'),
-        listEntries(destinations.value, (item) => namedUrl('destinations.show', { id: item.id })),
-    ),
-);
 const loadingDestinations = ref(true);
 const destinationsError = ref('');
 
@@ -174,7 +183,7 @@ async function fetchDestinations(page = 1, useCache = true) {
         }
     }
     try {
-        const res = await fetch(`${API_BASE}/destinations?page=${page}`, {
+        const res = await fetch(`https://www.visitcamsur.com/api/destinations?page=${page}`, {
             headers: {
                 Accept: 'application/json',
             },

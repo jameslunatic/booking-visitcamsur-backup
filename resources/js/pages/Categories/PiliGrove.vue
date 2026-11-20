@@ -168,7 +168,7 @@ const zeachImages = [
                                         {{ $t('venues.pili.regularRate') }} <br> {{ $t('venues.pili.regularHours') }}
                                     </div>
                                     <div class="text-[#517b23] text-lg">
-                                        <strong>₱ 650.00</strong>
+                                        <strong>₱ 950.00</strong>
                                         <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                     </div>
                                 </div>
@@ -177,7 +177,7 @@ const zeachImages = [
                                         {{ $t('venues.pili.nightRate') }} <br> {{ $t('venues.pili.nightHours') }}
                                     </div>
                                     <div class="text-[#517b23] text-lg">
-                                        <strong>₱ 750.00</strong>
+                                        <strong>₱ 1,050.00</strong>
                                         <p class="-mt-2">{{ $t('venues.pili.perHour') }}</p>
                                     </div>
                                 </div>

@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import ZeachBarBanner from '@/components/CWC/ZeachBarBanner.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, menuItem as menuItemSchema, namedUrl, plainText } from '@/utils/seo';
-import { computed, ref, onMounted } from 'vue';
+import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { router } from '@inertiajs/vue3';
+import { computed, onMounted, ref } from 'vue';
 
 const props = defineProps<{
     id: string | number;
@@ -28,6 +26,18 @@ const categoryList = ref<any[]>([]);
 const isLoading = ref(true);
 const error = ref('');
 const selectedImageIndex = ref(0);
+const seoTitle = computed(() => {
+    const suffix = ' | VisitCamSur';
+    const name = menuItem.value?.name || 'Zeach Bar Menu Item';
+    return `${name.slice(0, 60 - suffix.length).trim()}${suffix}`;
+});
+const seoDescription = computed(() => {
+    const description = menuItem.value?.description;
+    return typeof description === 'string' && description.trim()
+        ? description.trim().slice(0, 160)
+        : 'View dish details, photos, and current pricing from the Zeach Bar menu at CWC.';
+});
+const seoImage = computed(() => getImageUrl(menuItem.value));
 
 const fetchCategories = async () => {
     try {
@@ -42,10 +52,7 @@ const fetchMenuItem = async () => {
     isLoading.value = true;
     error.value = '';
     try {
-        const [menuRes] = await Promise.all([
-            axios.get('https://cwc.plgucamsur.com/api/public-menu'),
-            fetchCategories()
-        ]);
+        const [menuRes] = await Promise.all([axios.get('https://cwc.plgucamsur.com/api/public-menu'), fetchCategories()]);
         const allItems = menuRes.data.data || menuRes.data;
         const item = allItems.find((i: any) => i.id === parseInt(props.id as string));
 
@@ -56,9 +63,7 @@ const fetchMenuItem = async () => {
 
         menuItem.value = item;
 
-        const categoryItems = allItems.filter((i: any) =>
-            i.category_id === item.category_id && i.id !== item.id
-        );
+        const categoryItems = allItems.filter((i: any) => i.category_id === item.category_id && i.id !== item.id);
         relatedItems.value = categoryItems.slice(0, 8);
     } catch (err) {
         console.error('Failed to fetch menu item', err);
@@ -117,196 +122,169 @@ const goToMenuItem = (itemId: number) => {
 const goBack = () => {
     router.visit('/cwc/zeach-bar');
 };
-
-const SAMPLE_FOOD = 'https://cwc.plgucamsur.com/img/sample-food.jpg';
-
-const menuUrl = computed(() => namedUrl('cwc.zeach-bar.show', { id: props.id }));
-
-const menuImage = computed(() => {
-    const item = menuItem.value;
-    if (!item) return '';
-    if (item.image_url && item.image_url !== SAMPLE_FOOD) return item.image_url;
-    const extra = Array.isArray(item.additional_image_urls)
-        ? item.additional_image_urls.find((url: string) => url && url !== SAMPLE_FOOD)
-        : '';
-    return extra || '';
-});
-
-const menuJsonLd = computed(() =>
-    menuItemSchema({
-        name: menuItem.value?.name,
-        description: menuItem.value?.description,
-        image: menuImage.value,
-        url: menuUrl.value,
-        price: menuItem.value?.price,
-    }),
-);
 </script>
 <template>
-    <SeoHead
-        :title="menuItem?.name || $t('meta.zeachBarItem.title')"
-        :description="plainText(menuItem?.description) || $t('meta.zeachBarItem.description')"
-        :canonical="menuUrl"
-        :image="menuImage || absoluteAsset('/images/cwc_logo.png')"
-        :json-ld="menuJsonLd"
-    />
     <div>
+        <Head :title="seoTitle">
+            <meta name="description" :content="seoDescription" />
+            <meta property="og:type" content="product" />
+            <meta property="og:title" :content="seoTitle" />
+            <meta property="og:description" :content="seoDescription" />
+            <meta property="og:image" :content="seoImage" />
+            <meta property="og:image:alt" :content="menuItem?.name || 'Zeach Bar menu item'" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="seoTitle" />
+            <meta name="twitter:description" :content="seoDescription" />
+            <meta name="twitter:image" :content="seoImage" />
+        </Head>
         <div class="relative">
-            <ZeachBarBanner
-                :user="user"
-                :isLoadingUser="isLoadingUser"
-                :showSearch="false"
-            />
+            <ZeachBarBanner :user="user" :isLoadingUser="isLoadingUser" :showSearch="false" />
 
-            <div class="container mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-6 md:py-8">
+            <div class="container mx-auto px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
                 <button
                     @click="goBack"
-                    class="mb-4 sm:mb-6 flex items-center gap-2 text-sm sm:text-base text-gray-700 hover:text-black transition-colors cursor-pointer"
+                    class="mb-4 flex cursor-pointer items-center gap-2 text-sm text-gray-700 transition-colors hover:text-black sm:mb-6 sm:text-base"
                 >
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                     Back to Menu
                 </button>
 
                 <div v-if="isLoading">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12">
+                    <div class="mb-8 grid grid-cols-1 gap-4 sm:mb-10 sm:gap-6 md:mb-12 md:gap-8 lg:grid-cols-2">
                         <div>
                             <div class="mb-3 sm:mb-4">
-                                <div class="w-full h-64 sm:h-80 md:h-96 bg-gray-200 rounded-lg sm:rounded-xl skeleton-shimmer"></div>
+                                <div class="skeleton-shimmer h-64 w-full rounded-lg bg-gray-200 sm:h-80 sm:rounded-xl md:h-96"></div>
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                                 <div
                                     v-for="i in 4"
                                     :key="i"
-                                    class="w-full h-16 sm:h-20 md:h-24 bg-gray-200 rounded-md sm:rounded-lg skeleton-shimmer"
+                                    class="skeleton-shimmer h-16 w-full rounded-md bg-gray-200 sm:h-20 sm:rounded-lg md:h-24"
                                 ></div>
                             </div>
                         </div>
 
                         <div>
-                            <div class="h-8 sm:h-10 md:h-12 bg-gray-200 rounded mb-3 sm:mb-4 w-3/4 skeleton-shimmer"></div>
-                            <div class="h-10 sm:h-12 md:h-14 bg-gray-200 rounded mb-4 sm:mb-6 w-32 skeleton-shimmer"></div>
+                            <div class="skeleton-shimmer mb-3 h-8 w-3/4 rounded bg-gray-200 sm:mb-4 sm:h-10 md:h-12"></div>
+                            <div class="skeleton-shimmer mb-4 h-10 w-32 rounded bg-gray-200 sm:mb-6 sm:h-12 md:h-14"></div>
                             <div class="mb-4 sm:mb-6">
-                                <div class="h-6 sm:h-7 bg-gray-200 rounded mb-2 w-32 skeleton-shimmer"></div>
-                                <div class="h-4 sm:h-5 bg-gray-200 rounded mb-2 w-full skeleton-shimmer"></div>
-                                <div class="h-4 sm:h-5 bg-gray-200 rounded mb-2 w-5/6 skeleton-shimmer"></div>
-                                <div class="h-4 sm:h-5 bg-gray-200 rounded w-4/6 skeleton-shimmer"></div>
+                                <div class="skeleton-shimmer mb-2 h-6 w-32 rounded bg-gray-200 sm:h-7"></div>
+                                <div class="skeleton-shimmer mb-2 h-4 w-full rounded bg-gray-200 sm:h-5"></div>
+                                <div class="skeleton-shimmer mb-2 h-4 w-5/6 rounded bg-gray-200 sm:h-5"></div>
+                                <div class="skeleton-shimmer h-4 w-4/6 rounded bg-gray-200 sm:h-5"></div>
                             </div>
-                            <div class="h-8 bg-gray-200 rounded-full w-24 skeleton-shimmer"></div>
+                            <div class="skeleton-shimmer h-8 w-24 rounded-full bg-gray-200"></div>
                         </div>
                     </div>
 
                     <div class="mt-8 sm:mt-10 md:mt-12">
-                        <div class="h-8 sm:h-9 md:h-10 bg-gray-200 rounded mb-4 sm:mb-5 md:mb-6 w-48 skeleton-shimmer"></div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-                            <div
-                                v-for="i in 8"
-                                :key="i"
-                                class="bg-white rounded-xl shadow-md overflow-hidden"
-                            >
-                                <div class="aspect-square bg-gray-200 skeleton-shimmer"></div>
+                        <div class="skeleton-shimmer mb-4 h-8 w-48 rounded bg-gray-200 sm:mb-5 sm:h-9 md:mb-6 md:h-10"></div>
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+                            <div v-for="i in 8" :key="i" class="overflow-hidden rounded-xl bg-white shadow-md">
+                                <div class="skeleton-shimmer aspect-square bg-gray-200"></div>
                                 <div class="p-3 sm:p-4">
-                                    <div class="h-5 sm:h-6 bg-gray-200 rounded mb-2 skeleton-shimmer"></div>
-                                    <div class="h-5 sm:h-6 bg-gray-200 rounded mb-3 sm:mb-4 w-3/4 skeleton-shimmer"></div>
-                                    <div class="h-7 sm:h-8 bg-gray-200 rounded w-20 sm:w-24 skeleton-shimmer"></div>
+                                    <div class="skeleton-shimmer mb-2 h-5 rounded bg-gray-200 sm:h-6"></div>
+                                    <div class="skeleton-shimmer mb-3 h-5 w-3/4 rounded bg-gray-200 sm:mb-4 sm:h-6"></div>
+                                    <div class="skeleton-shimmer h-7 w-20 rounded bg-gray-200 sm:h-8 sm:w-24"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div v-else-if="error" class="text-center py-8 sm:py-12">
-                    <p class="text-red-500 text-base sm:text-lg md:text-xl">{{ error }}</p>
+                <div v-else-if="error" class="py-8 text-center sm:py-12">
+                    <p class="text-base text-red-500 sm:text-lg md:text-xl">{{ error }}</p>
                 </div>
 
                 <template v-else-if="menuItem">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12">
+                    <div class="mb-8 grid grid-cols-1 gap-4 sm:mb-10 sm:gap-6 md:mb-12 md:gap-8 lg:grid-cols-2">
                         <div>
                             <div class="mb-3 sm:mb-4">
                                 <img
                                     :src="getCurrentImage(menuItem)"
                                     :alt="menuItem.name"
-                                    class="w-full h-auto rounded-lg sm:rounded-xl object-cover"
+                                    class="h-auto w-full rounded-lg object-cover sm:rounded-xl"
                                     loading="lazy"
-                                    @error="(e: any) => e.target.src = '/images/logo_blue.png'"
+                                    @error="(e: any) => (e.target.src = '/images/logo_blue.png')"
                                 />
                             </div>
-                            <div v-if="getAllImages(menuItem).length > 1" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div v-if="getAllImages(menuItem).length > 1" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                                 <div
                                     v-for="(image, index) in getAllImages(menuItem)"
                                     :key="index"
                                     :class="[
-                                        'relative w-full h-16 sm:h-20 md:h-24 rounded-md sm:rounded-lg cursor-pointer transition-all overflow-hidden',
-                                        selectedImageIndex === index
-                                            ? 'ring-2 ring-black'
-                                            : 'hover:opacity-75'
+                                        'relative h-16 w-full cursor-pointer overflow-hidden rounded-md transition-all sm:h-20 sm:rounded-lg md:h-24',
+                                        selectedImageIndex === index ? 'ring-2 ring-black' : 'hover:opacity-75',
                                     ]"
                                     @click="selectImage(index)"
                                 >
                                     <img
                                         :src="image"
                                         :alt="`${menuItem.name} ${index + 1}`"
-                                        class="w-full h-full object-cover"
+                                        class="h-full w-full object-cover"
                                         loading="lazy"
-                                        @error="(e: any) => e.target.src = '/images/logo_blue.png'"
+                                        @error="(e: any) => (e.target.src = '/images/logo_blue.png')"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mb-3 sm:mb-4">{{ menuItem.name }}</h1>
+                            <h1 class="mb-3 text-2xl font-bold text-slate-800 sm:mb-4 sm:text-3xl md:text-4xl">{{ menuItem.name }}</h1>
 
                             <div class="mb-4 sm:mb-6">
-                                <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800">
+                                <span class="text-2xl font-bold text-slate-800 sm:text-3xl md:text-4xl">
                                     {{ formatPrice(menuItem.price) }}
                                 </span>
                             </div>
 
-                            <div v-if="menuItem.category_id" class="flex flex-wrap gap-2 mb-4 sm:mb-6">
-                                <span
-                                    class="px-2 py-1 sm:px-3 sm:py-1 bg-blue-100 text-blue-800 rounded-full text-xs sm:text-sm font-medium"
-                                >
+                            <div v-if="menuItem.category_id" class="mb-4 flex flex-wrap gap-2 sm:mb-6">
+                                <span class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800 sm:px-3 sm:py-1 sm:text-sm">
                                     {{ getCategoryName(menuItem.category_id) }}
                                 </span>
                             </div>
 
                             <div v-if="menuItem.desc" class="mb-4 sm:mb-6">
-                                <p class="text-sm sm:text-base text-gray-700 leading-relaxed whitespace-pre-line bg-gray-100 uppercase p-10 rounded-xl">{{ menuItem.desc }}</p>
+                                <p
+                                    class="rounded-xl bg-gray-100 p-10 text-sm leading-relaxed whitespace-pre-line text-gray-700 uppercase sm:text-base"
+                                >
+                                    {{ menuItem.desc }}
+                                </p>
                             </div>
                         </div>
                     </div>
 
                     <div v-if="relatedItems.length > 0" class="mt-8 sm:mt-10 md:mt-12">
-                        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 mb-4 sm:mb-5 md:mb-6">Related Items</h2>
-                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+                        <h2 class="mb-4 text-xl font-bold text-slate-800 sm:mb-5 sm:text-2xl md:mb-6 md:text-3xl">Related Items</h2>
+                        <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
                             <div
                                 v-for="item in relatedItems"
                                 :key="item.id"
                                 @click="goToMenuItem(item.id)"
-                                class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer"
+                                class="group cursor-pointer overflow-hidden rounded-xl bg-white shadow-md transition-all duration-300 hover:shadow-xl"
                             >
                                 <div class="relative aspect-square overflow-hidden bg-gray-100">
                                     <img
                                         :src="getImageUrl(item)"
                                         :alt="item.name"
-                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                                         loading="lazy"
-                                        @error="(e: any) => e.target.src = '/images/logo_blue.png'"
+                                        @error="(e: any) => (e.target.src = '/images/logo_blue.png')"
                                     />
-                                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                                    <div class="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10"></div>
                                 </div>
                                 <div class="p-3 sm:p-4">
-                                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-2 line-clamp-2 min-h-[3rem] sm:min-h-[3.5rem]">
+                                    <h3 class="mb-2 line-clamp-2 min-h-[3rem] text-base font-semibold text-gray-900 sm:min-h-[3.5rem] sm:text-lg">
                                         {{ item.name }}
                                     </h3>
-                                    <div class="flex items-center justify-between mt-2 sm:mt-3">
-                                        <span class="text-xl sm:text-2xl font-bold text-slate-800">
+                                    <div class="mt-2 flex items-center justify-between sm:mt-3">
+                                        <span class="text-xl font-bold text-slate-800 sm:text-2xl">
                                             {{ formatPrice(item.price) }}
                                         </span>
                                     </div>
-                                    <p v-if="item.desc" class="text-xs sm:text-sm text-gray-600 mt-2 line-clamp-2">
+                                    <p v-if="item.desc" class="mt-2 line-clamp-2 text-xs text-gray-600 sm:text-sm">
                                         {{ item.desc }}
                                     </p>
                                 </div>
@@ -321,13 +299,7 @@ const menuJsonLd = computed(() =>
 
 <style scoped>
 .skeleton-shimmer {
-    background: linear-gradient(
-        90deg,
-        #f0f0f0 0%,
-        #e0e0e0 20%,
-        #f0f0f0 40%,
-        #f0f0f0 100%
-    );
+    background: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 20%, #f0f0f0 40%, #f0f0f0 100%);
     background-size: 2000px 100%;
     animation: shimmer 2s infinite;
 }
@@ -341,4 +313,3 @@ const menuJsonLd = computed(() =>
     }
 }
 </style>
-

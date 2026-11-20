@@ -2,22 +2,21 @@
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Card from '@/components/ui/card/Card.vue';
-import SeoHead from '@/components/SeoHead.vue';
 import { fetchEventById } from '@/utils/eventsApi';
 import { locale, t } from '@/utils/i18n';
-import { absoluteAsset, eventSchema, mediaFrom, namedUrl, plainText } from '@/utils/seo';
-import { Link } from '@inertiajs/vue3';
+import { limitSeoTitle } from '@/utils/seo';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref, watch } from 'vue';
 
-const props = defineProps<{ id: string; fallback?: any }>();
+const props = defineProps<{ id: string }>();
 
 const EVENTS_API = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const user = ref(null);
 const isLoadingUser = ref(true);
-const event = ref<any>(props.fallback?.id ? props.fallback : null);
-const loading = ref(!event.value);
+const event = ref<any>(null);
+const loading = ref(true);
 const error = ref('');
 const currentIndex = ref(0);
 
@@ -27,6 +26,23 @@ const images = computed(() => {
     if (event.value?.first_image_url) return [event.value.first_image_url];
     return [];
 });
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+const seoTitle = computed(() => limitSeoTitle(event.value?.title ? `${event.value.title} | VisitCamSur` : t('meta.eventDetails.title')));
+const seoDescription = computed(() => {
+    const summary = event.value?.short_description || event.value?.description;
+    if (!summary) return t('meta.eventDetails.description');
+    const text = String(summary)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+});
+const seoImage = computed(() => {
+    const image = images.value[0];
+    if (!image) return `${SITE_URL}/images/Home%20Assets/offers.png`;
+    return image.startsWith('http') ? image : `https://admin.visitcamsur.com${image.startsWith('/') ? '' : '/'}${image}`;
+});
+const canonicalUrl = computed(() => `${SITE_URL}/events/${props.id}`);
 
 const SECTION_LABELS = ['About the Course', 'Plan Your Visit', 'Race briefing', 'Categories', 'Organizer', 'Date', 'Venue'];
 const SECTION_KEYS: Record<string, string> = {
@@ -96,14 +112,16 @@ async function fetchUser() {
 }
 
 async function fetchEvent() {
-    if (!event.value) loading.value = true;
+    loading.value = true;
     error.value = '';
+    event.value = null;
+    currentIndex.value = 0;
 
     try {
         event.value = await fetchEventById(props.id);
     } catch (e) {
         console.error(e);
-        if (!event.value) error.value = 'events.detailError';
+        error.value = 'events.detailError';
     } finally {
         loading.value = false;
     }
@@ -133,13 +151,20 @@ watch(() => props.id, fetchEvent);
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <SeoHead
-            :title="event?.title || $t('meta.eventDetails.title')"
-            :description="plainText(event?.short_description || event?.description) || $t('meta.eventDetails.description')"
-            :canonical="namedUrl('events.show', { id: props.id })"
-            :image="mediaFrom(event) || absoluteAsset('/images/logo_blue.png')"
-            :json-ld="eventSchema(event, namedUrl('events.show', { id: props.id }))"
-        />
+        <Head>
+            <title>{{ seoTitle }}</title>
+            <meta name="description" :content="seoDescription" />
+            <link rel="canonical" :href="canonicalUrl" />
+            <meta property="og:type" content="event" />
+            <meta property="og:url" :content="canonicalUrl" />
+            <meta property="og:title" :content="seoTitle" />
+            <meta property="og:description" :content="seoDescription" />
+            <meta property="og:image" :content="seoImage" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="seoTitle" />
+            <meta name="twitter:description" :content="seoDescription" />
+            <meta name="twitter:image" :content="seoImage" />
+        </Head>
 
         <AppHeader :user="user" :isLoading="isLoadingUser" />
 

@@ -17,7 +17,7 @@
         $isLocalized = in_array($segments[0] ?? null, array_keys($ogLocales), true);
         $unprefixedPath = implode('/', $isLocalized ? array_slice($segments, 1) : $segments);
         $noindex = (bool) preg_match(
-            '#^(?:login|register|forgot-password|reset-password|confirm-password|verify-email|dashboard|settings|auth/google|unionbank/success|trip-cart|cart-booking|booking-summary|booking|my-bookings|profile|setting|home_test)(?:/|$)#',
+            '#^(?:login|register|forgot-password|reset-password|confirm-password|verify-email|dashboard|settings|auth/google|unionbank/success|trip-cart|cart-booking|booking-summary|booking|my-bookings|review|profile|setting|home_test)(?:/|$)#',
             $unprefixedPath
         ) || (bool) preg_match('#^packages/[^/]+/book$#', $unprefixedPath);
     @endphp
@@ -134,9 +134,13 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
+        // Never send secret query params (e.g. the review link ?token=) to Google Analytics.
+        var gaUrl = new URL(window.location.href);
+        ['token'].forEach(function (k) { gaUrl.searchParams.delete(k); });
         gtag('config', 'G-8QP7EQZG1S', {
             anonymize_ip: true,
-            send_page_view: true
+            send_page_view: true,
+            page_location: gaUrl.toString()
         });
     </script>
 

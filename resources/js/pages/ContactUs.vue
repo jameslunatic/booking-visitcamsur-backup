@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, namedUrl, webPage } from '@/utils/seo';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -35,17 +34,24 @@ const fetchUser = async () => {
 </script>
 
 <template>
-    <SeoHead
-        :title="$t('meta.contact.title')"
-        :description="$t('meta.contact.description')"
-        :canonical="namedUrl('contact')"
-        :image="absoluteAsset('/images/logo_blue.png')"
-        :json-ld="webPage($t('meta.contact.title'), $t('meta.contact.description'), namedUrl('contact'))"
-    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-[var(--color-skyblue)]"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, var(--color-skyblue-light) 60%)"
     >
+        <Head>
+            <title>{{ $t('meta.contact.title') }}</title>
+            <meta name="description" :content="$t('meta.contact.description')" />
+            <link rel="canonical" href="https://qa.book.visitcamsur.com/contact-us" />
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://qa.book.visitcamsur.com/contact-us" />
+            <meta property="og:title" :content="$t('meta.contact.title')" />
+            <meta property="og:description" :content="$t('meta.contact.description')" />
+            <meta property="og:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg3.jpg" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" :content="$t('meta.contact.title')" />
+            <meta name="twitter:description" :content="$t('meta.contact.description')" />
+            <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/bg3.jpg" />
+        </Head>
         <!-- Background Image Overlay -->
         <div
             class="pointer-events-none absolute top-0 left-0 h-60 w-full bg-cover bg-center bg-no-repeat opacity-30 md:h-96"
@@ -103,7 +109,7 @@ const fetchUser = async () => {
                                 aria-label="Instagram"
                                 class="flex w-full space-x-4 rounded-lg p-3 text-lg transition-colors hover:bg-white/5 hover:text-blue-600 sm:text-xl md:w-auto md:justify-start"
                             >
-                                <img src="/images/InstaNew.svg" alt="Instagram" class="h-8 w-8 sm:h-10 sm:w-10" />
+                                <img src="/images/instaNew.svg" alt="Instagram" class="h-8 w-8 sm:h-10 sm:w-10" />
                                 <span class="sm:inline">Instagram</span>
                             </a>
                             <a

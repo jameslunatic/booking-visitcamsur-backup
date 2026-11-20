@@ -1,11 +1,4 @@
 <template>
-    <SeoHead
-        :title="pkg?.title || pkg?.name || $t('meta.destinationDetails.title')"
-        :description="plainText(pkg?.summary || pkg?.description) || $t('meta.destinationDetails.description')"
-        :canonical="destinationUrl"
-        :image="mediaFrom(pkg) || absoluteAsset('/images/logo_blue.png')"
-        :json-ld="destinationJsonLd"
-    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -19,6 +12,20 @@
             <AppHeader :user="user" :isLoading="isLoadingUser" />
 
             <!-- <CategoryIcons /> -->
+            <Head>
+                <title>{{ seoTitle }}</title>
+                <meta name="description" :content="seoDescription" />
+                <link rel="canonical" :href="canonicalUrl" />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" :content="canonicalUrl" />
+                <meta property="og:title" :content="seoTitle" />
+                <meta property="og:description" :content="seoDescription" />
+                <meta property="og:image" :content="seoImage" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="seoTitle" />
+                <meta name="twitter:description" :content="seoDescription" />
+                <meta name="twitter:image" :content="seoImage" />
+            </Head>
             <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>
             <div v-else class="mx-auto max-w-4xl px-4 py-4 md:p-4">
@@ -166,14 +173,14 @@
                     <div class="my-6 md:my-8">
                         <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
                             <div class="mb-3 text-base font-semibold text-gray-900 md:mb-4 md:text-lg">{{ $t('reviews.title') }}</div>
-                            <div class="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">
+                            <div v-if="pkg.value?.total_reviews > 0" class="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-2xl font-bold text-yellow-500 md:text-3xl">{{ pkg.value?.average_rating || '4.9' }}</span>
+                                    <span class="text-2xl font-bold text-yellow-500 md:text-3xl">{{ pkg.value?.average_rating }}</span>
                                     <svg
                                         v-for="i in 5"
                                         :key="i"
                                         class="h-5 w-5 md:h-6 md:w-6"
-                                        :class="[(pkg.value?.average_rating || 4.9) >= i ? 'text-yellow-400' : 'text-gray-200']"
+                                        :class="[(pkg.value?.average_rating || 0) >= i ? 'text-yellow-400' : 'text-gray-200']"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
                                     >
@@ -251,13 +258,13 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, mediaFrom, namedUrl, plainText, touristDestination } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import Comments from '@/components/Comments.vue';
+import { t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
+import { Head } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, onMounted, ref } from 'vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
@@ -290,25 +297,29 @@ const fetchUser = async () => {
 };
 
 const props = defineProps<{ id: string; fallback?: any }>();
-
-function hasRecord(data: any) {
-    return Boolean(data && (data.id || data.title || data.name));
-}
-
-const pkg = ref<any | null>(hasRecord(props.fallback) ? props.fallback : null);
-
-const destinationUrl = computed(() => namedUrl('destinations.show', { id: props.id }));
-
-const destinationJsonLd = computed(() =>
-    touristDestination({
-        name: pkg.value?.title || pkg.value?.name,
-        description: pkg.value?.summary || pkg.value?.description,
-        image: mediaFrom(pkg.value),
-        url: destinationUrl.value,
-        location: pkg.value?.address || pkg.value?.location,
-    }),
-);
-const loading = ref(!pkg.value);
+const pkg = ref<any | null>(props.fallback || null);
+const SITE_URL = 'https://qa.book.visitcamsur.com';
+const seoTitle = computed(() => {
+    const name = pkg.value?.title || pkg.value?.name;
+    return limitSeoTitle(name ? `${name} | VisitCamSur` : t('meta.destinationDetails.title'));
+});
+const seoDescription = computed(() => {
+    const summary = pkg.value?.summary || pkg.value?.description;
+    if (!summary) return t('meta.destinationDetails.description');
+    const text = String(summary)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+});
+const seoImage = computed(() => {
+    const image =
+        pkg.value?.featured_image?.full_url || pkg.value?.featured_image?.url || pkg.value?.images?.[0]?.full_url || pkg.value?.images?.[0]?.url;
+    if (!image) return `${SITE_URL}/images/Home%20Assets/Home%20version%20999.jpg`;
+    return image.startsWith('http') ? image : `https://admin.visitcamsur.com${image.startsWith('/') ? '' : '/'}${image}`;
+});
+const canonicalUrl = computed(() => `${SITE_URL}/destinations/${props.id}`);
+const loading = ref(true);
 const error = ref('');
 const galleryIndex = ref(0);
 const showFullDescription = ref(false);
@@ -392,6 +403,7 @@ function getInitials(name: string) {
 }
 
 onMounted(async () => {
+    loading.value = true;
     error.value = '';
     // Try cache first
     const cache = localStorage.getItem(cacheKey);
@@ -405,9 +417,6 @@ onMounted(async () => {
             fetchDestinationDetails(false);
             return;
         }
-    }
-    if (!pkg.value) {
-        loading.value = true;
     }
     await fetchDestinationDetails(true);
 });
@@ -454,12 +463,11 @@ async function fetchDestinationDetails(updateCache = true) {
             );
         }
     } catch (e: any) {
-        if (!pkg.value && hasRecord(props.fallback)) {
+        // If fetch fails, use fallback if available
+        if (props.fallback) {
             pkg.value = props.fallback;
         }
-        if (!pkg.value) {
-            error.value = t('errors.loadDestination');
-        }
+        error.value = t('errors.loadDestination');
     } finally {
         loading.value = false;
     }

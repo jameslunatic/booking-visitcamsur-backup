@@ -1,12 +1,4 @@
 <template>
-    <SeoHead
-        :title="seoTitle"
-        :description="seoDescription"
-        :canonical="canonicalUrl"
-        :image="shareImage"
-        og-type="product"
-        :json-ld="productJsonLd"
-    />
     <div
         class="relative flex min-h-screen flex-col bg-gradient-to-b from-[var(--color-skyblue)] via-[var(--color-skyblue-light)] to-transparent"
         style="background: linear-gradient(to bottom, var(--color-skyblue) 0%, var(--color-skyblue-light) 30%, transparent 60%)"
@@ -17,8 +9,25 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-
         <div class="flex min-h-screen flex-col">
+            <Head>
+                <title>{{ seoTitle }}</title>
+                <meta name="description" :content="seoDescription" />
+                <link rel="canonical" :href="canonicalUrl" />
+
+                <meta property="og:type" content="product" />
+                <meta property="og:url" :content="canonicalUrl" />
+                <meta property="og:title" :content="seoTitle" />
+                <meta property="og:description" :content="seoDescription" />
+                <meta property="og:image" :content="seoImage" />
+
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" :content="seoTitle" />
+                <meta name="twitter:description" :content="seoDescription" />
+                <meta name="twitter:image" :content="seoImage" />
+
+                <component v-if="productStructuredData" :is="'script'" type="application/ld+json" v-html="productStructuredData"></component>
+            </Head>
                 <ToastContainer />
                 <AppHeader :user="user" :isLoading="isLoadingUser" />
                 <!-- <CategoryIcons /> -->
@@ -33,7 +42,9 @@
                         <!-- Title -->
                         <h1 class="mb-2 text-xl font-bold text-slate-900 md:text-2xl">{{ pkg.title }}</h1>
 
-                        <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{ pkg.activity ?? $t('packageDetails.adventure') }}</span>
+                        <span class="rounded-full border border-purple-300 bg-purple-400/30 px-4 py-1 text-xs">{{
+                            pkg.activity ?? $t('packageDetails.adventure')
+                        }}</span>
                         <!-- Info Row: Location, Heart, Comment, Share -->
                         <div class="mt-7 mb-4 flex flex-wrap items-center gap-3 text-slate-500 md:gap-6">
                             <div class="flex items-center gap-1">
@@ -194,17 +205,23 @@
                         <!-- Info Row: Rating, Duration, Max -->
                         <div class="mt-3 mb-4 flex flex-wrap items-center gap-3 text-slate-700 md:gap-6">
                             <!-- Rating hidden as requested -->
-                            <div class="flex items-center gap-1">
+                            <div v-if="Number(pkg.average_rating) > 0" class="flex items-center gap-1">
                                 <svg class="h-4 w-4 text-yellow-400 md:h-5 md:w-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                     />
                                 </svg>
-                                <span class="text-sm font-semibold md:text-base">{{ pkg.average_rating || '4.9' }}</span>
-                                    <span class="text-xs text-slate-400 md:text-sm">/ 5</span>
+                                <span class="text-sm font-semibold md:text-base">{{ pkg.average_rating }}</span>
+                                <span class="text-xs text-slate-400 md:text-sm">/ 5</span>
                             </div>
                             <div class="flex items-center gap-1">
-                                <svg class="h-4 w-4 text-slate-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg
+                                    class="h-4 w-4 text-slate-400 md:h-5 md:w-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                >
                                     <path
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
@@ -214,7 +231,13 @@
                                 <span class="text-sm md:text-base">{{ $t('packageDetails.oneDay') }}</span>
                             </div>
                             <div class="flex items-center gap-1">
-                                <svg class="h-4 w-4 text-slate-400 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg
+                                    class="h-4 w-4 text-slate-400 md:h-5 md:w-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                >
                                     <path
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
@@ -278,7 +301,6 @@
                         <!-- Inclusions -->
                         <div class="my-6 md:my-8">
                             <div v-if="pkg && pkg.inclusions">
-                                
                                 <div class="mb-3 flex items-center gap-2 md:mb-4">
                                     <!-- Plus Icon with Box Background -->
                                     <div class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-[var(--color-skyblue)]">
@@ -293,7 +315,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                         </svg>
                                     </div>
-                                        <span class="text-base font-semibold text-slate-900 md:text-lg">{{ $t('packageDetails.inclusions') }}</span>
+                                    <span class="text-base font-semibold text-slate-900 md:text-lg">{{ $t('packageDetails.inclusions') }}</span>
                                 </div>
                                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
                                     <div
@@ -339,39 +361,45 @@
                                     <!-- Plus Icon with Box Background -->
                                     <div class="flex h-6 w-6 cursor-pointer items-center justify-center">
                                         <svg width="65" height="73" viewBox="0 0 65 73" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M64.0086 30.0001H63.9976L64.0086 30.0201C64.0086 30.0201 64.2896 40.0001 55.0086 40.0001H11.0086C11.0086 40.0001 6.00864 40.2501 6.00864 44.0001V56.0001C6.00864 56.0101 6.00864 56.0101 6.00864 56.0201C6.00864 59.7601 11.0086 60.0101 11.0086 60.0101H18.0086V60.0001H43.3206C43.9205 57.5507 45.3818 55.399 47.4375 53.9383C49.4932 52.4777 52.006 51.8055 54.5164 52.045C57.0268 52.2845 59.3671 53.4196 61.1096 55.2425C62.8521 57.0655 63.8802 59.4546 64.0062 61.9732C64.1321 64.4919 63.3474 66.9719 61.7954 68.9596C60.2435 70.9473 58.028 72.31 55.554 72.7987C53.08 73.2874 50.5128 72.8693 48.3217 71.6209C46.1305 70.3726 44.4618 68.3775 43.6206 66.0001H9.00864C-0.272358 66.0001 0.00864182 56.0201 0.00864182 56.0201L0.0196434 56.0001H0.00864182V44.0001C0.00864182 44.0001 -0.272358 34.0001 9.00864 34.0001H53.0086V34.0101C53.0086 34.0101 58.0086 33.7601 58.0086 30.0201C58.0086 30.0101 58.0086 30.0101 58.0086 30.0001V18.0001C58.0086 14.2501 53.0086 14.0001 53.0086 14.0001H20.3986C19.5575 16.3775 17.8888 18.3726 15.6976 19.6209C13.5065 20.8693 10.9392 21.2874 8.46525 20.7987C5.99126 20.31 3.77579 18.9473 2.22385 16.9596C0.671908 14.9719 -0.112823 12.4919 0.0131088 9.97324C0.139041 7.4546 1.16722 5.0655 2.9097 3.24253C4.65217 1.41956 6.99253 0.284492 9.50292 0.0450216C12.0133 -0.194449 14.526 0.477678 16.5817 1.93833C18.6374 3.39899 20.0988 5.55069 20.6986 8.0001H55.0086C64.2896 8.0001 64.0086 18.0001 64.0086 18.0001V30.0001Z" fill="#2eb9f2"/>
+                                            <path
+                                                fill-rule="evenodd"
+                                                clip-rule="evenodd"
+                                                d="M64.0086 30.0001H63.9976L64.0086 30.0201C64.0086 30.0201 64.2896 40.0001 55.0086 40.0001H11.0086C11.0086 40.0001 6.00864 40.2501 6.00864 44.0001V56.0001C6.00864 56.0101 6.00864 56.0101 6.00864 56.0201C6.00864 59.7601 11.0086 60.0101 11.0086 60.0101H18.0086V60.0001H43.3206C43.9205 57.5507 45.3818 55.399 47.4375 53.9383C49.4932 52.4777 52.006 51.8055 54.5164 52.045C57.0268 52.2845 59.3671 53.4196 61.1096 55.2425C62.8521 57.0655 63.8802 59.4546 64.0062 61.9732C64.1321 64.4919 63.3474 66.9719 61.7954 68.9596C60.2435 70.9473 58.028 72.31 55.554 72.7987C53.08 73.2874 50.5128 72.8693 48.3217 71.6209C46.1305 70.3726 44.4618 68.3775 43.6206 66.0001H9.00864C-0.272358 66.0001 0.00864182 56.0201 0.00864182 56.0201L0.0196434 56.0001H0.00864182V44.0001C0.00864182 44.0001 -0.272358 34.0001 9.00864 34.0001H53.0086V34.0101C53.0086 34.0101 58.0086 33.7601 58.0086 30.0201C58.0086 30.0101 58.0086 30.0101 58.0086 30.0001V18.0001C58.0086 14.2501 53.0086 14.0001 53.0086 14.0001H20.3986C19.5575 16.3775 17.8888 18.3726 15.6976 19.6209C13.5065 20.8693 10.9392 21.2874 8.46525 20.7987C5.99126 20.31 3.77579 18.9473 2.22385 16.9596C0.671908 14.9719 -0.112823 12.4919 0.0131088 9.97324C0.139041 7.4546 1.16722 5.0655 2.9097 3.24253C4.65217 1.41956 6.99253 0.284492 9.50292 0.0450216C12.0133 -0.194449 14.526 0.477678 16.5817 1.93833C18.6374 3.39899 20.0988 5.55069 20.6986 8.0001H55.0086C64.2896 8.0001 64.0086 18.0001 64.0086 18.0001V30.0001Z"
+                                                fill="#2eb9f2"
+                                            />
                                         </svg>
-
                                     </div>
-                                        <span class="text-base font-semibold text-slate-900 md:text-lg">{{ $t('packageDetails.itinerary') }}</span>
+                                    <span class="text-base font-semibold text-slate-900 md:text-lg">{{ $t('packageDetails.itinerary') }}</span>
                                 </div>
                                 <div v-if="pkg.duration_days > 1" class="flex flex-col gap-10 lg:grid lg:grid-cols-3">
-                                    <div
-                                        v-for="day in pkg.duration_days"
-                                        :key="day"
-                                        class="flex flex-col gap-6"
-                                        >
+                                    <div v-for="day in pkg.duration_days" :key="day" class="flex flex-col gap-6">
                                         <!-- Day header -->
-                                        <div class="mt-6 bg-[var(--color-skyblue)] text-white w-fit px-6 rounded-xl py-1">
+                                        <div class="mt-6 w-fit rounded-xl bg-[var(--color-skyblue)] px-6 py-1 text-white">
                                             {{ $t('packageDetails.dayN', { n: day }) }}
                                         </div>
 
                                         <!-- Activities -->
                                         <div
-                                            v-for="(item, index) in pkg.itinerary_items.filter(i => i.day === day)"
+                                            v-for="(item, index) in pkg.itinerary_items.filter((i) => i.day === day)"
                                             :key="item.id || index"
                                             class="flex gap-6"
-                                            >
+                                        >
                                             <!-- icon + line -->
-                                            <div class="relative flex flex-col items-center w-6 shrink-0">
+                                            <div class="relative flex w-6 shrink-0 flex-col items-center">
                                                 <!-- icon -->
-                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" 
-                                                    style="filter: invert(61%) sepia(54%) saturate(2310%) hue-rotate(167deg) brightness(101%) contrast(100%);" />
+                                                <img
+                                                    :src="iconUrl(item.icon)"
+                                                    class="z-10 w-6"
+                                                    style="
+                                                        filter: invert(61%) sepia(54%) saturate(2310%) hue-rotate(167deg) brightness(101%)
+                                                            contrast(100%);
+                                                    "
+                                                />
 
                                                 <!-- line (AUTO height) -->
                                                 <div
-                                                v-if="index < pkg.itinerary_items.filter(i => i.day === day).length - 1"
-                                                class="flex-1 w-px bg-slate-400 py-4 mt-2"
+                                                    v-if="index < pkg.itinerary_items.filter((i) => i.day === day).length - 1"
+                                                    class="mt-2 w-px flex-1 bg-slate-400 py-4"
                                                 ></div>
                                             </div>
 
@@ -384,41 +412,44 @@
                                     </div>
                                 </div>
                                 <div v-else class="flex flex-col gap-4 pl-6">
-                                    <div
-                                            v-for="(item, index) in pkg.itinerary_items"
-                                            :key="item.id || index"
-                                            class="flex gap-6"
-                                            >
-                                            <!-- icon + line -->
-                                            <div class="relative flex flex-col items-center w-6 shrink-0">
-                                                <!-- icon -->
-                                                <img :src="iconUrl(item.icon)" class="w-6 z-10" 
-                                                     style="filter: invert(61%) sepia(54%) saturate(2310%) hue-rotate(167deg) brightness(101%) contrast(100%);"/>
+                                    <div v-for="(item, index) in pkg.itinerary_items" :key="item.id || index" class="flex gap-6">
+                                        <!-- icon + line -->
+                                        <div class="relative flex w-6 shrink-0 flex-col items-center">
+                                            <!-- icon -->
+                                            <img
+                                                :src="iconUrl(item.icon)"
+                                                class="z-10 w-6"
+                                                style="
+                                                    filter: invert(61%) sepia(54%) saturate(2310%) hue-rotate(167deg) brightness(101%) contrast(100%);
+                                                "
+                                            />
 
-                                                <!-- line (AUTO height) -->
-                                                <div
-                                                v-if="index < pkg.itinerary_items.filter(i => i.day === day).length - 1"
-                                                class="flex-1 w-px bg-slate-400 py-4"
-                                                ></div>
-                                            </div>
-
-                                            <!-- content -->
-                                            <div class="flex flex-col">
-                                                <p class="font-medium">{{ item.time }}</p>
-                                                <p class="text-sm text-slate-700">{{ item.activity }}</p>
-                                            </div>
+                                            <!-- line (AUTO height) -->
+                                            <div
+                                                v-if="index < pkg.itinerary_items.filter((i) => i.day === day).length - 1"
+                                                class="w-px flex-1 bg-slate-400 py-4"
+                                            ></div>
                                         </div>
-                                </div>
 
+                                        <!-- content -->
+                                        <div class="flex flex-col">
+                                            <p class="font-medium">{{ item.time }}</p>
+                                            <p class="text-sm text-slate-700">{{ item.activity }}</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            
                         </div>
                         <!-- Accordion -->
                         <div class="my-6 md:my-8">
                             <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
                                 <!-- <div class="font-semibold text-slate-900 text-base md:text-lg mb-3 md:mb-4">Important Information</div> -->
                                 <div>
-                                    <div v-for="(item, idx) in accordionItems" :key="item.title" class="mb-2 border-b border-gray-300 last:border-b-0">
+                                    <div
+                                        v-for="(item, idx) in accordionItems"
+                                        :key="item.title"
+                                        class="mb-2 border-b border-gray-300 last:border-b-0"
+                                    >
                                         <button
                                             @click="openAccordion = openAccordion === idx ? null : idx"
                                             class="flex w-full items-center justify-between py-2 text-left focus:outline-none md:py-3"
@@ -453,7 +484,9 @@
                         <!-- Comment Section -->
                         <div class="my-6 md:my-8">
                             <div class="rounded-lg bg-white p-4 shadow md:rounded-xl">
-                                <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">{{ $t('comments.titleCount', { count: comments.length }) }}</h3>
+                                <h3 class="mb-3 text-base font-semibold text-slate-900 md:text-lg">
+                                    {{ $t('comments.titleCount', { count: comments.length }) }}
+                                </h3>
 
                                 <!-- Add Comment Form -->
                                 <div class="mb-4 flex gap-3">
@@ -499,7 +532,11 @@
                                                     </div>
                                                 </div>
                                                 <div class="relative ml-auto">
-                                                    <button @click="openCommentId = openCommentId === comment.id ? null : comment.id" :aria-label="$t('comments.options')" class="mx-1 mb-5">
+                                                    <button
+                                                        @click="openCommentId = openCommentId === comment.id ? null : comment.id"
+                                                        :aria-label="$t('comments.options')"
+                                                        class="mx-1 mb-5"
+                                                    >
                                                         <svg width="3" height="13" viewBox="0 0 12 49" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 fill-rule="evenodd"
@@ -553,17 +590,22 @@
                         <!-- Here's what's ahead -->
                         <div class="my-6 md:my-8">
                             <div class="rounded-lg bg-white p-3 shadow md:rounded-xl md:p-4">
-                                <div class="flex items-center mb-3 text-base font-semibold text-slate-900 md:mb-4 md:text-lg">
+                                <div class="mb-3 flex items-center text-base font-semibold text-slate-900 md:mb-4 md:text-lg">
                                     <span class="mr-3">
                                         <svg width="25" height="25" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <g clip-path="url(#clip0_663_432)">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M44 64H20C14.6957 64 9.60859 61.8928 5.85786 58.1421C2.10714 54.3914 0 49.3043 0 44V20C0 14.6957 2.10714 9.60864 5.85786 5.85791C9.60859 2.10718 14.6957 0 20 0H44C49.3043 0 54.3914 2.10718 58.1421 5.85791C61.8929 9.60864 64 14.6957 64 20V44C64 49.3043 61.8929 54.3914 58.1421 58.1421C54.3914 61.8928 49.3043 64 44 64ZM42 5H22C17.4913 5 13.1673 6.79089 9.97918 9.979C6.79106 13.1671 5 17.4913 5 22V42C4.99979 44.9424 5.7663 47.8342 7.224 50.3901C11.086 47.4201 17.586 43 22 43C28.63 43 28.83 47 33 47C37.17 47 40.328 42.67 44 39C47.672 35.33 51 32 54 32C55.642 32 57.579 33.5001 59 34.8501V22C59 17.4913 57.2089 13.1671 54.0208 9.979C50.8327 6.79089 46.5087 5 42 5ZM22.5 27C21.0166 27 19.5666 26.5599 18.3332 25.7358C17.0999 24.9117 16.1386 23.7406 15.5709 22.3701C15.0032 20.9997 14.8547 19.4915 15.1441 18.0366C15.4335 16.5818 16.1478 15.2457 17.1967 14.1968C18.2456 13.1479 19.582 12.4334 21.0368 12.144C22.4917 11.8547 23.9997 12.0031 25.3701 12.5708C26.7406 13.1385 27.9119 14.0996 28.736 15.333C29.5601 16.5664 30 18.0166 30 19.5C30 21.4891 29.2098 23.3967 27.8033 24.8032C26.3968 26.2097 24.4891 27 22.5 27Z" fill="#2eb9f2"/>
-                                        </g>
-                                        <defs>
-                                        <clipPath id="clip0_663_432">
-                                        <rect width="64" height="64" fill="white"/>
-                                        </clipPath>
-                                        </defs>
+                                            <g clip-path="url(#clip0_663_432)">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    clip-rule="evenodd"
+                                                    d="M44 64H20C14.6957 64 9.60859 61.8928 5.85786 58.1421C2.10714 54.3914 0 49.3043 0 44V20C0 14.6957 2.10714 9.60864 5.85786 5.85791C9.60859 2.10718 14.6957 0 20 0H44C49.3043 0 54.3914 2.10718 58.1421 5.85791C61.8929 9.60864 64 14.6957 64 20V44C64 49.3043 61.8929 54.3914 58.1421 58.1421C54.3914 61.8928 49.3043 64 44 64ZM42 5H22C17.4913 5 13.1673 6.79089 9.97918 9.979C6.79106 13.1671 5 17.4913 5 22V42C4.99979 44.9424 5.7663 47.8342 7.224 50.3901C11.086 47.4201 17.586 43 22 43C28.63 43 28.83 47 33 47C37.17 47 40.328 42.67 44 39C47.672 35.33 51 32 54 32C55.642 32 57.579 33.5001 59 34.8501V22C59 17.4913 57.2089 13.1671 54.0208 9.979C50.8327 6.79089 46.5087 5 42 5ZM22.5 27C21.0166 27 19.5666 26.5599 18.3332 25.7358C17.0999 24.9117 16.1386 23.7406 15.5709 22.3701C15.0032 20.9997 14.8547 19.4915 15.1441 18.0366C15.4335 16.5818 16.1478 15.2457 17.1967 14.1968C18.2456 13.1479 19.582 12.4334 21.0368 12.144C22.4917 11.8547 23.9997 12.0031 25.3701 12.5708C26.7406 13.1385 27.9119 14.0996 28.736 15.333C29.5601 16.5664 30 18.0166 30 19.5C30 21.4891 29.2098 23.3967 27.8033 24.8032C26.3968 26.2097 24.4891 27 22.5 27Z"
+                                                    fill="#2eb9f2"
+                                                />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_663_432">
+                                                    <rect width="64" height="64" fill="white" />
+                                                </clipPath>
+                                            </defs>
                                         </svg>
                                     </span>
                                     <span>{{ $t('packageDetails.whatsAhead') }}</span>
@@ -588,17 +630,21 @@
                         <!-- Reviews (hidden as requested) -->
                         <!-- <div class="my-6 md:my-8"> ... </div> -->
                         <!-- Recommendations -->
-                        <div v-if="recommendations.length" class="mt-8 md:mt-10 border rounded-2xl p-4 bg-white">
-                            <div class="flex items-center gap-3 m-3">
+                        <div v-if="recommendations.length" class="mt-8 rounded-2xl border bg-white p-4 md:mt-10">
+                            <div class="m-3 flex items-center gap-3">
                                 <h2>
                                     <svg width="25" height="25" viewBox="0 0 65 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M61.4622 30.0819H55.7402C54.9623 30.0905 54.2128 29.7898 53.6565 29.246C53.1002 28.7022 52.7825 27.9594 52.7732 27.1815V26.0819C52.7783 25.2935 53.0915 24.538 53.6459 23.9774C54.2003 23.4169 54.9519 23.0958 55.7402 23.0819H61.4622C62.2505 23.0958 63.0021 23.4169 63.5565 23.9774C64.1109 24.538 64.4241 25.2935 64.4292 26.0819V27.1815C64.42 27.9594 64.1023 28.7022 63.546 29.246C62.9896 29.7898 62.2401 30.0905 61.4622 30.0819ZM59.4292 16.2821L54.6752 19.4823C54.0183 19.9051 53.2235 20.0572 52.4566 19.9081C51.6897 19.7591 51.01 19.3196 50.5592 18.6815L49.9692 17.7821C49.7512 17.4603 49.5991 17.0987 49.5219 16.7177C49.4447 16.3367 49.4438 15.9437 49.5193 15.5624C49.5949 15.1811 49.7453 14.8188 49.9619 14.496C50.1785 14.1732 50.457 13.896 50.7812 13.6815L55.5352 10.4823C55.8569 10.2613 56.2194 10.1057 56.6015 10.0263C56.9837 9.94683 57.3778 9.94497 57.7609 10.0194C58.144 10.0939 58.5085 10.244 58.833 10.4608C59.1576 10.6776 59.4357 10.9567 59.6512 11.2821L60.2412 12.1815C60.4572 12.5041 60.6075 12.8664 60.6835 13.247C60.7596 13.6276 60.7599 14.0196 60.6845 14.4003C60.6091 14.781 60.4595 15.1428 60.2441 15.4657C60.0287 15.7886 59.7518 16.0663 59.4292 16.2821ZM48.2352 9.98233C47.7831 10.6199 47.1028 11.058 46.3355 11.2069C45.5682 11.3559 44.7731 11.2042 44.1152 10.7821L43.2382 10.1815C42.9167 9.96459 42.6411 9.6868 42.4273 9.36318C42.2135 9.03957 42.0656 8.67665 41.9921 8.2958C41.9186 7.91495 41.921 7.52339 41.9991 7.14346C42.0772 6.76353 42.2295 6.40293 42.4472 6.08194L45.6582 1.28213C46.1103 0.644291 46.7909 0.204561 47.5584 0.0555681C48.3259 -0.0934247 49.1213 0.0599784 49.7792 0.482326L50.6562 1.08194C50.9777 1.29889 51.2533 1.57668 51.4671 1.90029C51.681 2.22391 51.8289 2.58683 51.9023 2.96768C51.9758 3.34853 51.9734 3.74009 51.8953 4.12002C51.8172 4.49995 51.665 4.86055 51.4472 5.18154L48.2352 9.98233ZM47.7812 39.1815C45.9692 39.5815 41.2972 40.4819 35.8422 41.5819C35.4492 45.6819 33.3612 56.4823 22.2632 56.4823C14.9172 56.4823 10.9952 51.4817 8.93622 46.8817C7.00622 47.1817 3.38322 47.0821 1.30222 43.7821C-1.62778 38.9821 1.30222 35.5819 1.30222 35.5819L26.8192 7.28213C26.8192 7.28213 30.9842 3.08213 34.1102 7.28213L49.6032 32.7821C49.6032 32.7821 53.4292 37.9815 47.7792 39.1815H47.7812ZM15.0172 45.6815C15.2832 46.6815 16.9932 52.0823 22.2642 51.9823C28.8792 51.6823 30.7312 46.8819 31.0432 42.5819C25.1602 43.7819 19.0802 44.9815 15.0152 45.6815H15.0172Z" fill="#2eb9f2"/>
+                                        <path
+                                            fill-rule="evenodd"
+                                            clip-rule="evenodd"
+                                            d="M61.4622 30.0819H55.7402C54.9623 30.0905 54.2128 29.7898 53.6565 29.246C53.1002 28.7022 52.7825 27.9594 52.7732 27.1815V26.0819C52.7783 25.2935 53.0915 24.538 53.6459 23.9774C54.2003 23.4169 54.9519 23.0958 55.7402 23.0819H61.4622C62.2505 23.0958 63.0021 23.4169 63.5565 23.9774C64.1109 24.538 64.4241 25.2935 64.4292 26.0819V27.1815C64.42 27.9594 64.1023 28.7022 63.546 29.246C62.9896 29.7898 62.2401 30.0905 61.4622 30.0819ZM59.4292 16.2821L54.6752 19.4823C54.0183 19.9051 53.2235 20.0572 52.4566 19.9081C51.6897 19.7591 51.01 19.3196 50.5592 18.6815L49.9692 17.7821C49.7512 17.4603 49.5991 17.0987 49.5219 16.7177C49.4447 16.3367 49.4438 15.9437 49.5193 15.5624C49.5949 15.1811 49.7453 14.8188 49.9619 14.496C50.1785 14.1732 50.457 13.896 50.7812 13.6815L55.5352 10.4823C55.8569 10.2613 56.2194 10.1057 56.6015 10.0263C56.9837 9.94683 57.3778 9.94497 57.7609 10.0194C58.144 10.0939 58.5085 10.244 58.833 10.4608C59.1576 10.6776 59.4357 10.9567 59.6512 11.2821L60.2412 12.1815C60.4572 12.5041 60.6075 12.8664 60.6835 13.247C60.7596 13.6276 60.7599 14.0196 60.6845 14.4003C60.6091 14.781 60.4595 15.1428 60.2441 15.4657C60.0287 15.7886 59.7518 16.0663 59.4292 16.2821ZM48.2352 9.98233C47.7831 10.6199 47.1028 11.058 46.3355 11.2069C45.5682 11.3559 44.7731 11.2042 44.1152 10.7821L43.2382 10.1815C42.9167 9.96459 42.6411 9.6868 42.4273 9.36318C42.2135 9.03957 42.0656 8.67665 41.9921 8.2958C41.9186 7.91495 41.921 7.52339 41.9991 7.14346C42.0772 6.76353 42.2295 6.40293 42.4472 6.08194L45.6582 1.28213C46.1103 0.644291 46.7909 0.204561 47.5584 0.0555681C48.3259 -0.0934247 49.1213 0.0599784 49.7792 0.482326L50.6562 1.08194C50.9777 1.29889 51.2533 1.57668 51.4671 1.90029C51.681 2.22391 51.8289 2.58683 51.9023 2.96768C51.9758 3.34853 51.9734 3.74009 51.8953 4.12002C51.8172 4.49995 51.665 4.86055 51.4472 5.18154L48.2352 9.98233ZM47.7812 39.1815C45.9692 39.5815 41.2972 40.4819 35.8422 41.5819C35.4492 45.6819 33.3612 56.4823 22.2632 56.4823C14.9172 56.4823 10.9952 51.4817 8.93622 46.8817C7.00622 47.1817 3.38322 47.0821 1.30222 43.7821C-1.62778 38.9821 1.30222 35.5819 1.30222 35.5819L26.8192 7.28213C26.8192 7.28213 30.9842 3.08213 34.1102 7.28213L49.6032 32.7821C49.6032 32.7821 53.4292 37.9815 47.7792 39.1815H47.7812ZM15.0172 45.6815C15.2832 46.6815 16.9932 52.0823 22.2642 51.9823C28.8792 51.6823 30.7312 46.8819 31.0432 42.5819C25.1602 43.7819 19.0802 44.9815 15.0152 45.6815H15.0172Z"
+                                            fill="#2eb9f2"
+                                        />
                                     </svg>
-
                                 </h2>
                                 <h2 class="text-base font-bold text-slate-900 md:text-lg">{{ $t('packageDetails.dontMiss') }}</h2>
                             </div>
-                            
+
                             <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
                                 <Link
                                     v-for="rec in recommendations"
@@ -615,13 +661,15 @@
                                     <div class="min-w-0 flex-1">
                                         <div class="truncate text-sm font-semibold text-slate-900 md:text-base">{{ rec.title }}</div>
                                         <div class="mt-1 flex items-center gap-2 text-xs text-slate-500 md:text-sm">
-                                            <svg class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <svg v-if="Number(rec.average_rating) > 0" class="h-3 w-3 text-yellow-400 md:h-4 md:w-4" fill="currentColor" viewBox="0 0 20 20">
                                                 <path
                                                     d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.178c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.385-2.46a1 1 0 00-1.175 0l-3.385 2.46c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.178a1 1 0 00.95-.69l1.286-3.967z"
                                                 />
                                             </svg>
-                                            <span>{{ rec.average_rating || '4.9' }}</span>
-                                            <span class="text-slate-400">|</span>
+                                            <template v-if="Number(rec.average_rating) > 0">
+                                                <span>{{ rec.average_rating }}</span>
+                                                <span class="text-slate-400">|</span>
+                                            </template>
                                             <!-- Set rec as price_per_person -->
                                             <span>{{ rec.formatted_price }}</span>
                                             <span class="text-xs text-slate-400">{{ $t('common.perPerson') }}</span>
@@ -638,18 +686,17 @@
 </template>
 
 <script setup lang="ts">
-import { t } from '@/utils/i18n';
-import SeoHead from '@/components/SeoHead.vue';
-import { absoluteAsset, mediaFrom, namedUrl, plainText, productSchema } from '@/utils/seo';
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import { useCart } from '@/composables/useCart';
 import { useToast } from '@/composables/useToast';
-import { Link, router } from '@inertiajs/vue3';
+import { t } from '@/utils/i18n';
+import { limitSeoTitle } from '@/utils/seo';
+import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref, nextTick, watch, reactive } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 import Card from '@/components/ui/card/Card.vue';
@@ -661,27 +708,87 @@ const pkg = ref<any | null>(props.fallback || null);
 const loading = ref(true);
 const error = ref('');
 
-const seoTitle = computed(() => pkg.value?.title || pkg.value?.name || t('meta.packageDetails.title'));
+const SITE_URL = 'https://qa.book.visitcamsur.com';
 
-const seoDescription = computed(() => plainText(pkg.value?.summary || pkg.value?.description) || t('meta.packageDetails.description'));
+const seoTitle = computed(() => {
+    let title: string;
+    const name = pkg.value?.title || pkg.value?.name;
+    if (name) {
+        title = pkg.value?.location
+            ? t('meta.packageDetails.titleWithLocation', { name, location: pkg.value.location })
+            : t('meta.packageDetails.titleNamed', { name });
+    } else {
+        title = t('meta.packageDetails.title');
+    }
+    return limitSeoTitle(title);
+});
 
-const seoImage = computed(() => mediaFrom(pkg.value) || '');
-const shareImage = computed(() => seoImage.value || absoluteAsset('/images/logo_blue.png') || '');
+const seoDescription = computed(() => {
+    const summary = pkg.value?.summary || pkg.value?.description;
+    if (summary) {
+        const text = String(summary).replace(/\s+/g, ' ').trim();
+        return text.length > 160 ? text.substring(0, 157) + '...' : text;
+    }
+    return t('meta.packageDetails.description');
+});
 
-const canonicalUrl = computed(() => namedUrl('packages.show', { id: props.id }));
+const seoImage = computed(() => {
+    const first =
+        pkg.value?.featured_image?.full_url || pkg.value?.featured_image?.url || pkg.value?.images?.[0]?.full_url || pkg.value?.images?.[0]?.url;
+    if (first) {
+        return first.startsWith('http') ? first : `https://admin.visitcamsur.com${first}`;
+    }
+    return `${SITE_URL}/images/Website%20Home%20copy.jpg`;
+});
 
-const productJsonLd = computed(() =>
-    productSchema({
-        name: pkg.value?.title || pkg.value?.name,
-        description: pkg.value?.summary || pkg.value?.description,
+const canonicalUrl = computed(() => `${SITE_URL}/packages/${props.id}`);
+
+const productStructuredData = computed(() => {
+    if (!pkg.value) return '';
+
+    const data: Record<string, any> = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: pkg.value.title || pkg.value.name,
+        description: seoDescription.value,
         image: seoImage.value,
         url: canonicalUrl.value,
-        price: pkg.value?.price_per_person ?? pkg.value?.amount_per_pax,
-        location: pkg.value?.location,
-        rating: pkg.value?.average_rating ?? pkg.value?.rating,
-        reviewCount: pkg.value?.total_reviews,
-    }),
-);
+        brand: {
+            '@type': 'Brand',
+            name: 'VisitCamSur',
+        },
+    };
+
+    if (pkg.value.location) {
+        data.areaServed = {
+            '@type': 'Place',
+            name: pkg.value.location,
+        };
+    }
+
+    const price = pkg.value.price_per_person ?? pkg.value.amount_per_pax;
+    if (price) {
+        data.offers = {
+            '@type': 'Offer',
+            priceCurrency: 'PHP',
+            price: String(price),
+            availability: 'https://schema.org/InStock',
+            url: canonicalUrl.value,
+        };
+    }
+
+    const rating = pkg.value.average_rating ?? pkg.value.rating;
+    const reviewCount = pkg.value.total_reviews;
+    if (rating && reviewCount) {
+        data.aggregateRating = {
+            '@type': 'AggregateRating',
+            ratingValue: String(rating),
+            reviewCount: String(reviewCount),
+        };
+    }
+
+    return JSON.stringify(data);
+});
 const showFullDescription = ref(false);
 const isImageModalOpen = ref(false);
 const imageModal = ref<HTMLElement | null>(null);
@@ -796,7 +903,7 @@ const isDescriptionLong = computed(() => {
 });
 
 const breadcrumbItems = computed(() => [
-    { title: 'Home', href: '/'},
+    { title: 'Home', href: '/' },
     { title: t('nav.tourPackages'), href: route('tour-package') },
     { title: pkg.value?.activity === 'Rides' ? 'Riders' : pkg.value?.activity || 'Adventure', href: '#' },
     { title: pkg.value?.title || t('packageDetails.title'), href: '#' },
@@ -850,47 +957,46 @@ const previewImages = computed(() => {
     return [];
 });
 
-const iconUrl = (icon) => `https://admin.visitcamsur.com${icon}`
+const iconUrl = (icon) => `https://admin.visitcamsur.com${icon}`;
 
 const isLastItem = (day, item) => {
-  const items = pkg.value.itinerary_items.filter(i => i.day === day)
-  return items[items.length - 1] === item
-}
+    const items = pkg.value.itinerary_items.filter((i) => i.day === day);
+    return items[items.length - 1] === item;
+};
 
-
-const contentRefs = reactive({})
-const lineHeights = reactive({})
+const contentRefs = reactive({});
+const lineHeights = reactive({});
 
 const calculateLines = (day) => {
-  const refs = contentRefs[day]
-  if (!refs) return
+    const refs = contentRefs[day];
+    if (!refs) return;
 
-  refs.forEach((el, index) => {
-    if (!el) return
-    lineHeights[`${day}-${index}`] = el.offsetHeight
-  })
-}
+    refs.forEach((el, index) => {
+        if (!el) return;
+        lineHeights[`${day}-${index}`] = el.offsetHeight;
+    });
+};
 
-onMounted(calculateLines)
+onMounted(calculateLines);
 
 // recalc if data changes
 watch(
-  () => pkg.value?.itinerary_items,
-  async (items) => {
-    if (!items?.length) return
+    () => pkg.value?.itinerary_items,
+    async (items) => {
+        if (!items?.length) return;
 
-    await nextTick()
+        await nextTick();
 
-    pkg.value.duration_days.forEach(day => {
-      calculateLines(day)
-    })
-  },
-  {
-    deep: true,
-    immediate: true,
-    flush: 'post', // ⭐ THIS IS THE KEY
-  }
-)
+        pkg.value.duration_days.forEach((day) => {
+            calculateLines(day);
+        });
+    },
+    {
+        deep: true,
+        immediate: true,
+        flush: 'post', // ⭐ THIS IS THE KEY
+    },
+);
 
 function navigateToBooking() {
     router.visit(
@@ -1062,10 +1168,10 @@ async function toggleLike(packageId: number, event: Event) {
             },
             {
                 headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                }
-            }
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+            },
         );
 
         // Refresh liked packages after toggle
@@ -1086,7 +1192,7 @@ async function fetchUserLikedPackages() {
 
     try {
         const res = await axios.get(`${API_BASE}/likes`, {
-            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         });
         const liked = res.data?.data || [];
         likedPackages.value = new Set(liked.map((item: any) => item.id));
@@ -1097,8 +1203,9 @@ async function fetchUserLikedPackages() {
 
 async function fetchComments() {
     try {
-        const res = await axios.get(`${API_BASE}/tour-packages/${props.id}/comments`, {
-            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        const token = localStorage.getItem('token');
+        const res = await axios.get(`${API_BASE}/comments/tour_package/${props.id}`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         comments.value = res.data?.data || [];
     } catch (error) {
@@ -1117,9 +1224,10 @@ async function addComment() {
 
     isCommenting.value = true;
     try {
-        const res = await axios.post(`${API_BASE}/tour-packages/${props.id}/comments`,
-            { content: commentInput.value },
-            { headers: { Authorization: `Bearer ${token}` } }
+        const res = await axios.post(
+            `${API_BASE}/comments`,
+            { type: 'tour_package', id: props.id, content: commentInput.value },
+            { headers: { Authorization: `Bearer ${token}` } },
         );
         comments.value.unshift(res.data?.data);
         commentInput.value = '';
@@ -1135,7 +1243,7 @@ function formatDate(dateString: string): string {
     return date.toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'short',
-        day: 'numeric'
+        day: 'numeric',
     });
 }
 
@@ -1143,7 +1251,7 @@ async function commentActions(action: commentValue, commentId: number) {
     if (action === 'delete') {
         await deleteComment(commentId);
     } else if (action === 'edit') {
-        const comment = comments.value.find(c => c.id === commentId);
+        const comment = comments.value.find((c) => c.id === commentId);
         if (comment) {
             editCommentId.value = commentId;
             commentEditInput.value = comment.content;
@@ -1158,9 +1266,9 @@ async function deleteComment(commentId: number) {
 
     try {
         await axios.delete(`${API_BASE}/comments/${commentId}`, {
-            headers: { Authorization: `Bearer ${token}` }
+            headers: { Authorization: `Bearer ${token}` },
         });
-        comments.value = comments.value.filter(c => c.id !== commentId);
+        comments.value = comments.value.filter((c) => c.id !== commentId);
     } catch (error) {
         console.error('Failed to delete comment:', error);
     }
@@ -1174,11 +1282,12 @@ async function editComment() {
 
     isCommenting.value = true;
     try {
-        const res = await axios.put(`${API_BASE}/comments/${editCommentId.value}`,
+        const res = await axios.put(
+            `${API_BASE}/comments/${editCommentId.value}`,
             { content: commentEditInput.value },
-            { headers: { Authorization: `Bearer ${token}` } }
+            { headers: { Authorization: `Bearer ${token}` } },
         );
-        const index = comments.value.findIndex(c => c.id === editCommentId.value);
+        const index = comments.value.findIndex((c) => c.id === editCommentId.value);
         if (index !== -1) {
             comments.value[index] = res.data?.data;
         }
@@ -1201,12 +1310,16 @@ async function incrementShare(packageId: number, event: Event) {
     sharingPackages.value.add(packageId);
 
     try {
-        await axios.post(`${API_BASE}/shares/toggle`, {
-            type: 'tour_package',
-            id: packageId,
-        }, {
-            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-        });
+        await axios.post(
+            `${API_BASE}/shares/toggle`,
+            {
+                type: 'tour_package',
+                id: packageId,
+            },
+            {
+                headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+            },
+        );
     } catch (error) {
         console.error('Failed to increment share:', error);
     } finally {
