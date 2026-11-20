@@ -68,7 +68,7 @@ onUnmounted(() => unbindPageScroll());
 
 <template>
     <div class="relative min-h-[10vh] bg-slate-900">
-        <AppHeader :user="user" overlay />
+        <AppHeader :user="user" overlay :on-light="false" />
         <div class="fixed inset-0 z-0">
             <img src="/images/Gota Assets/bg-4.jpg" class="h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
             <div class="absolute inset-0 bg-black/40"></div>

@@ -493,9 +493,9 @@ onUnmounted(() => {
 
 <template>
     <div class="villa-del-rey bg-white font-sans text-[#5c564e]">
-        <AppHeader :user="user" :is-loading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay on-light />
 
-        <section class="resort-pool-hero relative min-h-[calc(100svh-88px)]">
+        <section class="Resort pool hero resort-pool-hero relative min-h-svh">
             <div class="absolute inset-0">
                 <ImageSlot
                     name="Resort pool hero"
@@ -505,7 +505,7 @@ onUnmounted(() => {
                     position="center center"
                 />
             </div>
-            <div class="relative z-10 flex min-h-[calc(100svh-88px)] flex-col items-center px-4 pt-8 pb-6 text-center">
+            <div class="relative z-10 flex min-h-svh flex-col items-center px-4 pt-28 pb-6 text-center">
                 <div class="villa-del-rey-logo mb-4 w-52">
                     <ImageSlot
                         name="Villa del Rey logo"
@@ -687,7 +687,7 @@ onUnmounted(() => {
                     </div>
                     <h3 class="stay-title font-serif text-4xl text-[#035095] md:text-5xl">{{ featured.title }}</h3>
                     <p v-if="summaryOf(featured)" class="stay-summary mt-4">{{ summaryOf(featured) }}</p>
-                    <dl class="mt-5 space-y-1 text-sm">
+                    <dl class="mt-5 space-y-1 text-xl">
                         <div v-if="priceOf(featured) || usdOf(featured)" class="total-package-price">
                             <dt class="font-semibold text-[#16324f]">{{ t('venues.villaDelRey.totalPackagePrice') }}</dt>
                             <dd v-if="usdOf(featured)">{{ usdLabel(usdOf(featured) || 0) }}</dd>

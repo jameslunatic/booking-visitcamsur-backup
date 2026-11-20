@@ -143,6 +143,17 @@ body {
     overflow-y: auto;
 }
 
+/* The page scrollbar starts under the bar, so it does not paint through the header. */
+html.page-scroll-below-bar #app {
+    scrollbar-width: none;
+}
+
+html.page-scroll-below-bar #app::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
 /* Ensure page content stacks above the fixed background */
 body {
     position: relative;

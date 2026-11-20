@@ -73,7 +73,7 @@ onMounted(() => {
     <meta name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <div class="flex min-h-screen flex-col">
-        <AppHeader :user="user" :isLoading="isLoadingUser" overlay />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
         <div class="relative z-10 h-100 max-w-full overflow-hidden md:h-[calc(100dvh-88px)]">
             <div class="absolute z-10 inset-0 w-screen h-full object-cover">
                 <img

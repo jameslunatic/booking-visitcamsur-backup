@@ -8,7 +8,7 @@
     />
 
     <div class="relative flex min-h-screen flex-col">
-        <AppHeader :user="user" :isLoading="isLoadingUser" overlay />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
         <!-- Hero -->
 
         <div class="relative h-[40rem] max-w-full bg-[#65cec8]">

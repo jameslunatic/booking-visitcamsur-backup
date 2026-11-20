@@ -11,7 +11,7 @@
     <div class="vc-home">
         <a class="skip-link" href="#main">{{ $t('homeTest.hero.skip') }}</a>
 
-        <AppHeader :user="user" :is-loading="isLoadingUser" overlay />
+        <AppHeader :user="user" :is-loading="isLoadingUser" overlay :on-light="false" />
 
         <div class="hero" id="top">
             <!-- <img class="hero-poster" :src="heroPoster" :alt="$t('homeTest.hero.posterAlt')" /> -->

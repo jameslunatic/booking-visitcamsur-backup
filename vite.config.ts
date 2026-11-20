@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+    optimizeDeps: {
+        include: ['pannellum', 'pannellum/build/pannellum.css'],
+    },
     plugins: [
         laravel({
             input: ['resources/js/app.ts'],

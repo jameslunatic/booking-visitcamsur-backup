@@ -4,7 +4,7 @@ import LanguageSelector from '@/components/LanguageSelector.vue';
 import { useCart } from '@/composables/useCart';
 import { Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
-import { bindPageScroll, pageScrollTop } from '@/utils/pageScroll';
+import { bindPageScroll, pageScrollTop, pageScroller } from '@/utils/pageScroll';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const page = usePage();
@@ -130,11 +130,18 @@ watch(searchQuery, () => {
 });
 
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     user: any;
     packages?: any[];
     isLoading?: boolean;
-}>();
+    overlay?: boolean;
+    onLight?: boolean;
+}>(), {
+    onLight: true,
+});
+
+// White pages use black type. Photo heroes stay white until the bar turns glossy.
+const darkInk = computed(() => props.onLight || isScrolled.value);
 
 // console.log(props.user);
 
@@ -191,12 +198,37 @@ function removeCartItem(itemId: string, date?: string, cartItemId?: string) {
 
 // Handle scroll for header transparency. The window does not scroll; #app does.
 let unbindHeaderScroll = () => {};
+const scrollbarInset = ref(0);
+const thumbHeight = ref(0);
+const thumbOffset = ref(0);
+let pageResizeObserver: ResizeObserver | null = null;
+
+// The visible scrollbar starts at the bottom of the bar on every page.
+function syncScrollbarInset() {
+    const scroller = pageScroller();
+    if (!scroller) return;
+    const height = Math.ceil(headerBar.value?.getBoundingClientRect().height ?? 0);
+    scrollbarInset.value = height;
+    scroller.style.setProperty('--header-bar-height', `${height}px`);
+    const scrollable = scroller.scrollHeight - scroller.clientHeight;
+    const track = Math.max(0, window.innerHeight - height);
+    if (scrollable <= 0 || track <= 0) {
+        thumbHeight.value = 0;
+        thumbOffset.value = 0;
+        return;
+    }
+    const thumb = Math.max(28, (track * scroller.clientHeight) / scroller.scrollHeight);
+    thumbHeight.value = Math.min(thumb, track);
+    thumbOffset.value = (scroller.scrollTop / scrollable) * (track - thumbHeight.value);
+}
+
 function handleScroll() {
     // Compact glass mode starts on any scroll and only resets at the very top
     scrolled.value = pageScrollTop() > 0;
     // Home hero already shows the big logo; hide the header one until the hero is scrolled past
     const hero = document.querySelector('[data-hero]');
     pastHero.value = !hero || hero.getBoundingClientRect().bottom <= (headerBar.value?.offsetHeight ?? 0);
+    nextTick(syncScrollbarInset);
 }
 
 onMounted(() => {
@@ -207,10 +239,22 @@ onMounted(() => {
     desktopQuery.addEventListener('change', syncDesktop);
     if (headerBar.value) {
         headerResizeObserver = new ResizeObserver(() => {
-            // Keep the spacer at the full-size height so the page doesn't jump while the bar shrinks
+            // Overlay pages float the bar over the hero, so the slot takes no height.
+            // Otherwise keep the spacer at the full-size height so the page doesn't jump while the bar shrinks.
+            syncScrollbarInset();
+            if (props.overlay) {
+                headerHeight.value = 0;
+                return;
+            }
             if (!scrolled.value) headerHeight.value = headerBar.value?.offsetHeight ?? 0;
         });
         headerResizeObserver.observe(headerBar.value);
+    }
+    const scroller = pageScroller();
+    if (scroller) {
+        document.documentElement.classList.add('page-scroll-below-bar');
+        pageResizeObserver = new ResizeObserver(() => syncScrollbarInset());
+        pageResizeObserver.observe(scroller);
     }
 });
 
@@ -222,17 +266,20 @@ watch(
 
 onUnmounted(() => {
     unbindHeaderScroll();
+    document.documentElement.classList.remove('page-scroll-below-bar');
+    pageScroller()?.style.removeProperty('--header-bar-height');
     headerResizeObserver?.disconnect();
+    pageResizeObserver?.disconnect();
     desktopQuery?.removeEventListener('change', syncDesktop);
 });
 </script>
 
 <template>
     <Teleport to="#app-header-slot">
-    <div :style="{ height: `${headerHeight}px` }">
+    <div :style="props.overlay ? { height: `${headerHeight}px` } : undefined">
     <header
-        class="app-header fixed inset-x-0 top-0 z-30"
-        :class="{ 'is-glass': isScrolled, 'is-compact': scrolled }"
+        class="app-header z-30"
+        :class="[props.overlay ? 'fixed inset-x-0 top-0' : 'relative', { 'is-glass': isScrolled, 'is-compact': scrolled }]"
     >
         <div ref="headerBar" class="header-bar container mx-auto flex max-w-6xl items-center px-2 py-4">
             <!-- Mobile Menu Button -->
@@ -252,7 +299,7 @@ onUnmounted(() => {
                     <img
                         src="/images/logo_white.png"
                         alt="Visit CamSur Logo"
-                        :class="{ 'is-dark': isScrolled }"
+                        :class="{ 'is-dark': darkInk }"
                         class="header-logo relative z-10 h-10 w-auto sm:h-10 md:h-18 lg:h-14 cursor-pointer"
                     />
                 </a>
@@ -385,25 +432,25 @@ onUnmounted(() => {
             <nav class="hidden w-full items-center justify-center gap-6 text-white lg:flex">
                 <!-- Menu Links -->
                 <div class="nav-fade hidden items-center gap-6 lg:flex" :class="{ 'is-hidden': searchOpen }">
-                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('nav.home') }}</Link>
+                    <Link v-if="!route().current('home')" :href="route('home')" class="lg:text-md text-sm hover:text-slate-700 xl:text-base" :style="{ color: darkInk ? '#000000' : '#FFFFFF' }">{{ $t('nav.home') }}</Link>
                     <Link
                         :href="route('tour-package')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
-                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: darkInk ? '#000000' : '#FFFFFF' }"
                     >
                         {{ $t('nav.toursAndActivities') }}
                     </Link>
                     <Link
                         :href="route('accommodations')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
-                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: darkInk ? '#000000' : '#FFFFFF' }"
                     >
                         {{ $t('nav.stayAndPackages') }}
                     </Link>
                     <Link
                         :href="route('experiences')"
                         class="lg:text-md text-sm hover:text-slate-700 xl:text-base"
-                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: darkInk ? '#000000' : '#FFFFFF' }"
                     >
                         {{ $t('nav.discoverCamSur') }}
                     </Link>
@@ -445,13 +492,13 @@ onUnmounted(() => {
 
                 <!-- Guest User -->
                 <div v-else class="nav-fade hidden items-center gap-4 lg:flex" :class="{ 'is-hidden': searchOpen }">
-                    <!-- <a href="/register" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.signUp') }}</a> -->
-                    <a href="/login" class="hover:text-slate-700" :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }">{{ $t('account.login') }}</a>
+                    <!-- <a href="/register" class="hover:text-slate-700" :style="{ color: darkInk ? '#000000' : '#FFFFFF' }">{{ $t('account.signUp') }}</a> -->
+                    <a href="/login" class="hover:text-slate-700" :style="{ color: darkInk ? '#000000' : '#FFFFFF' }">{{ $t('account.login') }}</a>
                 </div>
 
                 <!-- Language (desktop) -->
                 <div class="nav-fade hidden lg:block" :class="{ 'is-hidden': searchOpen }">
-                    <LanguageSelector short :light="!isScrolled" />
+                    <LanguageSelector short :light="!darkInk" />
                 </div>
 
                 <!-- Search (desktop): field expands leftward over the faded links, no layout shift -->
@@ -461,7 +508,7 @@ onUnmounted(() => {
                         :aria-label="$t('home.searchDestinations')"
                         :tabindex="searchOpen ? -1 : 0"
                         class="search-toggle flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20"
-                        :style="{ color: isScrolled ? '#000000' : '#FFFFFF' }"
+                        :style="{ color: darkInk ? '#000000' : '#FFFFFF' }"
                     >
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
@@ -519,7 +566,7 @@ onUnmounted(() => {
                     @mouseleave="handleMouseLeave"
                 >
                     <a :href="route('trip-cart')" class="relative" data-cart-target>
-                        <svg v-if="!isScrolled" width="24" height="24" viewBox="0 0 145 131" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <svg v-if="!darkInk" width="24" height="24" viewBox="0 0 145 131" fill="white" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 fill-rule="evenodd"
                                 clip-rule="evenodd"
@@ -609,7 +656,7 @@ onUnmounted(() => {
                     @mouseleave="handleMouseLeave"
                 >
                     <a :href="route('trip-cart')" class="relative" data-cart-target>
-                        <svg v-if="!isScrolled" width="24" height="24" viewBox="0 0 145 131" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <svg v-if="!darkInk" width="24" height="24" viewBox="0 0 145 131" fill="white" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 fill-rule="evenodd"
                                 clip-rule="evenodd"
@@ -822,6 +869,9 @@ onUnmounted(() => {
         </div>
         </div>
     </header>
+    <div v-if="thumbHeight > 0" class="page-scrollbar" :style="{ top: `${scrollbarInset}px` }" aria-hidden="true">
+        <div class="page-scrollbar-thumb" :style="{ height: `${thumbHeight}px`, transform: `translateY(${thumbOffset}px)` }"></div>
+    </div>
     </div>
     </Teleport>
 </template>
@@ -836,6 +886,21 @@ onUnmounted(() => {
         box-shadow 0.45s var(--header-ease),
         border-color 0.45s var(--header-ease),
         backdrop-filter 0.45s var(--header-ease);
+}
+
+.page-scrollbar {
+    position: fixed;
+    right: 2px;
+    bottom: 2px;
+    z-index: 40;
+    width: 4px;
+    pointer-events: none;
+}
+
+.page-scrollbar-thumb {
+    width: 100%;
+    border-radius: 999px;
+    background: #1b9ccf;
 }
 
 /* Glassmorphism */

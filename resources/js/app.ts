@@ -1,4 +1,5 @@
 import '../css/app.css';
+import 'pannellum/build/pannellum.css';
 
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import axios from 'axios';

@@ -755,7 +755,6 @@ import { useToast } from '@/composables/useToast';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import 'pannellum/build/pannellum.css';
 import HeartIcon from '../components/icons/HeartIcon.vue';
 import LocationIcon from '../components/icons/LocationIcon.vue';
 // import CardContent from '@/components/ui/card/CardContent.vue';
