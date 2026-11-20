@@ -16,6 +16,8 @@ const API_BASE = import.meta.env.VITE_EXTERNAL_API_BASE as string;
 
 const isShrunk = ref(false);
 const accomodation = ref<any[]>([]);
+const tour = ref<any[]>([]);
+
 const dateRange = ref('Nov 1 - Nov 3, 26');
 const blockedAccommodationDates = ref<string[]>([]);
 const packageData = ref<any>(null);
@@ -43,14 +45,21 @@ const testimonials = [
         author: 'A stay to remember',
     },
 ];
+const caramoanTour = computed(() => tour.value.filter((item) => ['Caramoan Islands: Sun & Sea Adventure'].includes(item.title)));
 
-const tours = [
-    {
-        title: 'Caramoan Islands: Sun & Sea Adventure',
-        description:
-            'Unwind in our island destinations, from pristine beaches to dramatic limestone formations. Discover the best of Caramoan with an unforgettable day on the water.',
-    },
-];
+async function fetchTourPackages() {
+    try {
+        const response = await fetch(`${API_BASE}/tour-packages`, {
+            headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error('Failed to fetch tour packages');
+        const data = await response.json();
+        console.log('Fetched tour packages:', data);
+        tour.value = Array.isArray(data.data) ? data.data : Array.isArray(data) ? data : [];
+    } catch (error) {
+        console.error('Failed to fetch tour packages:', error);
+    }
+}
 
 const filteredAccommodations = computed(() =>
     accomodation.value.filter((item) => ['Small Cabana', 'Medium Cabana'].includes(item.room_type || item.title)),
@@ -72,7 +81,11 @@ async function fetchAccomodationPackages() {
     }
 }
 
-function bookNow(id?: number) {
+function bookTourNow(id?: number) {
+    if (id) router.visit(`/packages/${id}/book?type=tour`);
+}
+
+function bookAccommodationNow(id?: number) {
     if (id) router.visit(`/packages/${id}/book?type=accommodation`);
 }
 
@@ -125,6 +138,7 @@ function handleScroll() {
 
 onMounted(() => {
     fetchAccomodationPackages();
+    fetchTourPackages();
     window.addEventListener('scroll', handleScroll, { passive: true });
     if (isAccommodation) fetchBlockedAccommodationDates();
 });
@@ -254,7 +268,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                             </p>
                         </div>
                         <div class="stay-actions">
-                            <button @click="bookNow(mediumCabana?.id)" class="book-button">Book Now</button>
+                            <button @click="bookAccommodationNow(mediumCabana?.id)" class="book-button">Book Now</button>
                             <a href="#contact">More Details</a>
                         </div>
                     </div>
@@ -294,7 +308,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                             </p>
                         </div>
                         <div class="stay-actions">
-                            <button @click="bookNow(smallCabana?.id)" class="book-button">Book Now</button>
+                            <button @click="bookAccommodationNow(smallCabana?.id)" class="book-button">Book Now</button>
                             <a href="#contact">More Details</a>
                         </div>
                     </div>
@@ -313,27 +327,27 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
             </div>
             <div class="tour-row">
                 <div class="tour-gallery">
-                    <div class="image-placeholder">
-                        <span>TOUR IMAGE PLACEHOLDER</span>
-                    </div>
+                    <div class="tour-image"></div>
                 </div>
                 <div class="tour-details">
                     <div class="mini-rating">★★★★★ <small>Reviews</small></div>
-                    <h3>{{ tours[0].title }}</h3>
+                    <h3>{{ caramoanTour[0]?.title }}</h3>
                     <p>
-                        {{ tours[0].description }} Explore secluded shores, swim in crystal-clear waters, and take in the natural beauty of the
-                        islands.
+                        {{ caramoanTour[0]?.description }}
                     </p>
                     <div class="stay-meta">
                         <p>
-                            <b>Starts from</b><strong>$103 <small>/person</small></strong>
+                            <b>Starts from</b
+                            ><strong
+                                >{{ `₱${Number(caramoanTour[0]?.pricing_tiers[0].price || '0').toLocaleString()}` }} <small>/person</small></strong
+                            >
                         </p>
                         <p><b>Status</b><span>Available</span></p>
-                        <p><b>Guest</b><span>4</span></p>
-                        <p><b>Duration</b><span>1 day</span></p>
+                        <p><b>Guest</b><span>2 or more</span></p>
+                        <p><b>Duration</b><span>3 days</span></p>
                     </div>
                     <div class="stay-actions">
-                        <a class="book-button" href="#contact">Book Now</a>
+                        <a @click="bookTourNow(caramoanTour[0]?.id)" class="book-button">Book Now</a>
                         <a href="#archipelago">More Details</a>
                     </div>
                 </div>
@@ -834,7 +848,10 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     min-height: clamp(320px, 33.2vw, 460px);
     overflow: hidden;
 }
-.tour-gallery > .image-placeholder {
+.tour-gallery > .tour-image {
+    background-image: url('https://d39671ltvq7nin.cloudfront.net/images/1770292492_1imy9FY9xC.jpg');
+    background-size: cover;
+    background-position: center;
     width: 100%;
     height: 100%;
     min-height: inherit;
