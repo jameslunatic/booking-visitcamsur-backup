@@ -313,9 +313,9 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
             </div>
             <div class="tour-row">
                 <div class="tour-gallery">
-                    <div class="image-placeholder"><span>TOUR IMAGE 01</span></div>
-                    <div class="image-placeholder"><span>TOUR IMAGE 02</span></div>
-                    <div class="image-placeholder"><span>TOUR IMAGE 03</span></div>
+                    <div class="image-placeholder">
+                        <span>TOUR IMAGE PLACEHOLDER</span>
+                    </div>
                 </div>
                 <div class="tour-details">
                     <div class="mini-rating">★★★★★ <small>Reviews</small></div>
@@ -665,7 +665,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 .testimonial-content {
     position: relative;
     z-index: 2;
-    width: 70ch;
+    width: min(760px, 90%);
     margin: 0 auto;
     padding: 36px 20px 48px;
 }
@@ -829,13 +829,15 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     align-items: center;
 }
 .tour-gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 145px 145px;
-    gap: 5px;
+    display: block;
+    width: 100%;
+    min-height: clamp(320px, 33.2vw, 460px);
+    overflow: hidden;
 }
-.tour-gallery > div:first-child {
-    grid-row: span 2;
+.tour-gallery > .image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
 }
 .tour-details {
     padding: 12px 22px;
@@ -1123,17 +1125,13 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     align-items: stretch;
 }
 .tours-section .tour-gallery {
+    display: block;
     min-height: clamp(320px, 33.2vw, 460px);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 4px;
 }
-.tours-section .tour-gallery > div {
-    min-height: 0;
+.tours-section .tour-gallery > .image-placeholder {
+    min-height: inherit;
 }
-.tours-section .tour-gallery > div:first-child {
-    grid-row: span 2;
-}
-.tours-section .tour-gallery > div > span {
+.tours-section .tour-gallery > .image-placeholder > span {
     font-size: 11px;
 }
 .tours-section .tour-details {
@@ -1275,7 +1273,11 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     .tours-section .tour-gallery {
         min-height: 0;
         height: auto;
-        grid-template-rows: repeat(2, minmax(110px, 28vw));
+        aspect-ratio: 3 / 2;
+    }
+    .tours-section .tour-gallery > .image-placeholder {
+        min-height: 0;
+        height: 100%;
     }
     .tours-section .tour-details {
         padding: 22px;
@@ -1323,7 +1325,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
         grid-template-columns: 1fr 1fr;
     }
     .tours-section .tour-gallery {
-        grid-template-rows: repeat(2, 120px);
+        aspect-ratio: 3 / 2;
     }
 
     .stay-row {
