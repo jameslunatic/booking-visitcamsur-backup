@@ -610,7 +610,7 @@ onUnmounted(() => {
                 >
                     {{ t('venues.villaDelRey.testimonialQuote') }}
                 </blockquote>
-                <p class="guest-review-pending mt-4 text-base text-white/80" data-copy="Guest review pending">{{ t('venues.villaDelRey.testimonialName') }}</p>
+                <!-- <p class="guest-review-pending mt-4 text-base text-white/80" data-copy="Guest review pending">{{ t('venues.villaDelRey.testimonialName') }}</p> -->
                 <div class="story-dots mt-4 flex gap-2" aria-hidden="true">
                     <span
                         v-for="(slide, index) in slides"
@@ -728,8 +728,8 @@ onUnmounted(() => {
                     class="flex h-full flex-col items-center justify-center px-6 py-10 text-center md:px-16"
                     :class="row.photoFirst ? 'order-1 md:order-2' : 'order-1'"
                 >
-                    <h2 class="font-serif text-4xl text-[#035095] md:text-5xl" :class="row.title">{{ t(row.titleKey) }}</h2>
-                    <p class="mt-4 text-2xl max-w-6xl" :class="row.copy">{{ t(row.bodyKey) }}</p>
+                    <h2 class="font-serif text-3xl text-[#035095] md:text-5xl" :class="row.title">{{ t(row.titleKey) }}</h2>
+                    <p class="mt-4 text-2xl max-w-7xl" :class="row.copy">{{ t(row.bodyKey) }}</p>
                 </div>
                 <div :class="row.photoFirst ? 'order-2 md:order-1' : 'order-2'">
                     <ImageSlot :name="row.slot" :src="row.src" :class="row.slot" detail="No server image" ratio="3/2" :alt="row.slot" />
