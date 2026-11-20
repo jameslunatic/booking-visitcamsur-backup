@@ -515,7 +515,7 @@ onUnmounted(() => {
                         fit="contain"
                     />
                 </div>
-                <h1 class="experience-a-stay-worth-remembering max-w-3xl font-serif text-3xl text-[#035095] md:text-4xl">
+                <h1 class="experience-a-stay-worth-remembering max-w-3xl font-serif text-2xl text-[#035095] md:text-2xl">
                     {{ t('venues.villaDelRey.heroTitle') }}
                 </h1>
                 <p class="unwind-by-the-water mt-2 max-w-xl text-sm text-[#16324f] md:text-base">
