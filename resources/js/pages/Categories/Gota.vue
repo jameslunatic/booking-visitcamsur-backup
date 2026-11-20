@@ -25,14 +25,20 @@ const guests = reactive({ adult: 1, child: 1, senior: 1 });
 const guestTypes = ['adult', 'child', 'senior'] as const;
 const testimonials = [
     {
-        quote: 'Experience unparalleled luxury and personalized service at Villa del Rey, where every stay is a journey into sophistication, comfort, and unforgettable memories.',
+        image: '/images/Gota Assets/rev-1.png', // Replace with the first guest review image
+        imageAlt: 'Testimonial 1',
+        quote: 'Experience unparalleled luxury and personalized service at Gota Village Resort, where every stay is a journey into sophistication, comfort, and unforgettable memories.',
         author: 'A memorable escape',
     },
     {
+        image: '/images/Gota Assets/rev-2.jpg', // Replace with the second guest review image
+        imageAlt: 'Testimonial 2',
         quote: 'A beautiful place to slow down, explore the coast, and enjoy the warmth of a truly relaxing island getaway.',
         author: 'A guest experience',
     },
     {
+        image: '/images/Gota Assets/rev-3.jpg', // Replace with the third guest review image
+        imageAlt: 'Testimonial 3',
         quote: 'From the welcoming service to the breathtaking surroundings, every moment feels special.',
         author: 'A stay to remember',
     },
@@ -181,8 +187,6 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 
         <!-- Guest reviews -->
         <section class="testimonial-section">
-            <div class="testimonial-photo image-placeholder"><span>REVIEW IMAGE PLACEHOLDER</span></div>
-            <div class="testimonial-overlay"></div>
             <Swiper
                 :modules="[Autoplay, Pagination]"
                 :slides-per-view="1"
@@ -192,6 +196,10 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                 class="testimonial-swiper"
             >
                 <SwiperSlide v-for="(review, index) in testimonials" :key="index">
+                    <div class="testimonial-slide-image">
+                        <img :src="review.image" :alt="review.imageAlt" />
+                    </div>
+                    <div class="testimonial-overlay"></div>
                     <div class="testimonial-content">
                         <div class="stars" aria-label="5 out of 5 stars">★ ★ ★ ★ ★</div>
                         <blockquote>{{ review.quote }}</blockquote>
@@ -608,30 +616,58 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
     transform: translateY(-1px);
 }
 .testimonial-section {
-    min-height: 400px;
+    position: relative;
+    width: 100%;
+    height: clamp(320px, 32vw, 440px);
+    min-height: 320px;
+    overflow: hidden;
+    color: white;
+}
+.testimonial-swiper {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    text-align: center;
+}
+.testimonial-swiper :deep(.swiper-wrapper),
+.testimonial-swiper :deep(.swiper-slide) {
+    width: 100%;
+    height: 100%;
+}
+.testimonial-swiper :deep(.swiper-slide) {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    overflow: hidden;
 }
-.testimonial-photo,
+.testimonial-slide-image,
 .testimonial-overlay {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
 }
-.testimonial-photo {
-    background: linear-gradient(100deg, #7b806e, #394b4d 48%, #243c4b);
+.testimonial-slide-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 .testimonial-overlay {
+    z-index: 1;
     background: rgba(8, 20, 29, 0.48);
 }
-.testimonial-swiper {
+.testimonial-content {
     position: relative;
     z-index: 2;
-    width: w-screen;
-    padding: 28px 20px 38px;
-    text-align: center;
+    width: 70ch;
+    margin: 0 auto;
+    padding: 36px 20px 48px;
 }
 .testimonial-content .stars {
     color: #f5c72e;
@@ -641,7 +677,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 }
 .testimonial-content blockquote {
     margin: 0 auto;
-    max-width: w-screen;
+    max-width: 60ch;
     font-size: clamp(14px, 2vw, 19px);
     font-weight: 600;
     line-height: 1.45;
@@ -865,6 +901,11 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 }
 
 @media (max-width: 760px) {
+    .testimonial-section {
+        height: 340px;
+        min-height: 340px;
+    }
+
     .hero-section {
         min-height: 700px;
         height: 90vh;
