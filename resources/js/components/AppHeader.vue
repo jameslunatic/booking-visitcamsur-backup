@@ -163,6 +163,7 @@ function detectBackdrop() {
     const rect = bar.getBoundingClientRect();
     let light = true; // nothing painted = the white page
     // A page can mark its hero so the bar floats over it with white text (Home's teal hero would read as light)
+    syncSpacer();
     if (document.querySelector('[data-header-overlay]')) {
         backdropLight.value = false;
         return;
@@ -185,11 +186,11 @@ function detectBackdrop() {
 
 // Overlay bars float over a hero (no space); over a light page they reserve their height.
 function syncSpacer() {
-    if (!props.overlay || !backdropLight.value) {
-        headerHeight.value = 0;
-        return;
-    }
-    if (!scrolled.value) headerHeight.value = headerBar.value?.offsetHeight ?? 0;
+    // Every page reserves the bar's height unless its hero is marked data-header-overlay
+    if (!props.overlay || document.querySelector('[data-header-overlay]')) headerHeight.value = 0;
+    else if (!scrolled.value) headerHeight.value = headerBar.value?.offsetHeight ?? 0;
+    // Page roots get this as top padding (app.css): content clears the bar, backgrounds still run under it
+    pageScroller()?.style.setProperty('--header-reserve', `${headerHeight.value}px`);
 }
 watch(backdropLight, syncSpacer);
 
@@ -330,6 +331,10 @@ onUnmounted(() => {
     unbindHeaderScroll();
     document.documentElement.classList.remove('page-scroll-below-bar');
     pageScroller()?.style.removeProperty('--header-bar-height');
+    // The next page's header may already have set it; only clear when no header is left
+    nextTick(() => {
+        if (!document.querySelector('.app-header')) pageScroller()?.style.removeProperty('--header-reserve');
+    });
     headerResizeObserver?.disconnect();
     pageResizeObserver?.disconnect();
     backdropObserver?.disconnect();
@@ -342,7 +347,7 @@ onUnmounted(() => {
 
 <template>
     <Teleport to="#app-header-slot">
-    <div :style="props.overlay ? { height: `${headerHeight}px` } : undefined">
+    <div>
     <header
         class="app-header z-30"
         :class="[props.overlay ? 'fixed inset-x-0 top-0' : 'relative', { 'is-glass': isScrolled, 'is-compact': scrolled }]"

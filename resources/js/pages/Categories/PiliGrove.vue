@@ -62,7 +62,7 @@ const zeachImages = [
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <div class="relative flex min-h-screen flex-col">
         <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
-        <div class="relative z-10 h-[calc(100dvh-88px)] max-w-full overflow-hidden">
+        <div data-header-overlay class="relative z-10 h-[calc(100dvh-88px)] max-w-full overflow-hidden">
             <img
                 src="/images/Pili Grove Assets/PILI BG.png"
                 :alt="categoryData?.name || ''"

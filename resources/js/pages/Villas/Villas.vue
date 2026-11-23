@@ -114,7 +114,7 @@ onUnmounted(() => unbindPageScroll());
 
     <div class="relative min-h-[300vh] bg-slate-900">
         <AppHeader :user="user" overlay :on-light="false" />
-        <div class="fixed inset-0 z-0">
+        <div data-header-overlay class="fixed inset-0 z-0">
             <img src="/images/Villas/Villa BG.png" class="h-full w-full object-cover" />
             <div class="absolute inset-0 bg-black/10"></div>
         </div>

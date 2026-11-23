@@ -495,7 +495,7 @@ onUnmounted(() => {
     <div class="villa-del-rey bg-white font-sans text-[#5c564e]">
         <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
-        <section class="Resort pool hero resort-pool-hero relative min-h-svh">
+        <section data-header-overlay class="Resort pool hero resort-pool-hero relative min-h-svh">
             <div class="absolute inset-0">
                 <ImageSlot
                     name="Resort pool hero"

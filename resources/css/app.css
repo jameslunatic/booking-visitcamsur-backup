@@ -143,6 +143,11 @@ body {
     overflow-y: auto;
 }
 
+/* Overlay header on a light page: content starts below the bar, page backgrounds run under it (set by AppHeader) */
+#app > * {
+    padding-top: var(--header-reserve, 0px);
+}
+
 /* The page scrollbar starts under the bar, so it does not paint through the header. */
 html.page-scroll-below-bar #app {
     scrollbar-width: none;

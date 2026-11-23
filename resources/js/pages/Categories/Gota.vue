@@ -152,7 +152,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
         </header>
 
         <!-- Hero -->
-        <section id="home" class="hero-section">
+        <section id="home" data-header-overlay class="hero-section">
             <div class="hero-image"></div>
             <div class="hero-shade"></div>
             <div class="hero-content">
