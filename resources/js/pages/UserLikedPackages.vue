@@ -9,7 +9,7 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <AppHeader :user="user" :isLoading="isLoadingUser"/>
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <div class="flex min-h-screen flex-col py-16 px-4 md:px-0 text-gray-900 relative z-10">
             <div class="max-w-3xl mx-90">

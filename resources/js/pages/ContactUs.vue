@@ -58,7 +58,7 @@ const fetchUser = async () => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <div class="relative z-10 flex min-h-screen flex-col px-4 py-16 text-gray-900 md:px-0">
             <div class="mx-auto max-w-3xl px-2 sm:px-4">

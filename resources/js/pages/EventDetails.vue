@@ -166,7 +166,7 @@ watch(() => props.id, fetchEvent);
             <meta name="twitter:image" :content="seoImage" />
         </Head>
 
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <div v-if="loading" class="flex h-96 items-center justify-center text-xl font-semibold text-slate-800">
             {{ $t('common.loading') }}

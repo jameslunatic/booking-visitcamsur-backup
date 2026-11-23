@@ -148,7 +148,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 <template>
     <main class="gota-page">
         <header class="site-header">
-            <AppHeader :user="props.user" is-static />
+            <AppHeader :user="props.user" overlay :on-light="false" />
         </header>
 
         <!-- Hero -->

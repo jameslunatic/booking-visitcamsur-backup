@@ -30,7 +30,7 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
             <CategoryIcons />
             <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:mt-10">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 md:mb-2">

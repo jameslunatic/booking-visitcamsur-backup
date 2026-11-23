@@ -248,7 +248,7 @@ onMounted(async () => {
     />
 
     <div class="flex min-h-screen flex-col bg-[#e7f3fb]">
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-10 md:px-6 md:py-14">
             <h1 class="text-3xl font-bold text-[#035095] md:text-4xl">{{ $t('faqs.title') }}</h1>

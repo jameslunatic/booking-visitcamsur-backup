@@ -11,7 +11,7 @@
         <div class="flex min-h-screen flex-col">
             <Head :title="$t('meta.booking.title')" />
 
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
             <!-- <CategoryIcons /> -->
             <main v-if="!loadError" class="flex-1">

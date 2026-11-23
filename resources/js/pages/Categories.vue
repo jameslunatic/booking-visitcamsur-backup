@@ -356,7 +356,7 @@ const fetchUser = async () => {
                 : ''
         "
     >
-        <AppHeader v-if="showSharedHeader" :user="user" :isLoading="isLoadingUser" />
+        <AppHeader v-if="showSharedHeader" :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <!-- Background Image Overlay for Tour Packages (to show under transparent header) -->
         <div

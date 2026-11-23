@@ -114,7 +114,7 @@ onUnmounted(() => {
             style="background-image: url('/images/bgg.png')"
         ></div>
 
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <div
             class="container relative z-10 mx-auto my-16 flex min-h-screen w-full flex-col items-center text-gray-900"

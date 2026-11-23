@@ -57,7 +57,7 @@ const fetchUser = async () => {
             <meta name="twitter:description" :content="$t('meta.privacy.description')" />
             <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Blue.png" />
         </Head>
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <div class="relative z-10 flex min-h-screen flex-col bg-white">
             <div class="mx-auto max-w-3xl px-6 py-12">

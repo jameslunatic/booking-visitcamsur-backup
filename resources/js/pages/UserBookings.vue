@@ -222,7 +222,7 @@ function switchTab(tab: { name: string; href: string; current: boolean }) {
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
         <main class="container mx-auto max-w-6xl px-4 py-6">
             <div class="mb-5 flex items-center justify-between">
                 <div>

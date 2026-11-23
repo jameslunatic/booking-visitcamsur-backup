@@ -14,7 +14,7 @@ defineOptions({
 </script>
 <template>
     <div class="relative flex min-h-screen flex-col">
-        <AppHeader />
+        <AppHeader overlay :on-light="false" />
         <div class="relative h-[calc(100dvh-88px)] max-w-full overflow-hidden rounded-b-5xl">
             <img
                 src="images/Villa Del Rey Assets/bg1.png"

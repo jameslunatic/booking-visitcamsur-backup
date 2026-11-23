@@ -18,7 +18,7 @@
                 :json-ld="lodgingJsonLd"
             />
             <ToastContainer />
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
             <!-- <CategoryIcons /> -->
             <div v-if="loading" class="flex h-96 items-center justify-center">{{ $t('common.loading') }}</div>
             <div v-else-if="error" class="flex h-96 items-center justify-center text-red-500">{{ error }}</div>

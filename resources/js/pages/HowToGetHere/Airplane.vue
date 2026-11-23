@@ -59,7 +59,7 @@ const fetchUser = async () => {
             <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/home_test/travel-air.jpg" />
         </Head>
 
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <section class="container mx-auto mt-4 font-sans md:mt-6">
             <div class="relative z-10 mx-10 flex min-h-screen flex-col py-8">

@@ -211,7 +211,7 @@ async function cancelBooking() {
 </script>
 
 <template>
-  <AppHeader :user="user" :isLoading="isLoadingUser" />
+  <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
   <main class="container mx-auto max-w-6xl px-4 py-6">
     <div class="mb-5 flex items-center justify-between">
       <div>

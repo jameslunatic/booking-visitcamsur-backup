@@ -49,7 +49,7 @@ const fetchUser = async () => {
             <meta name="twitter:description" :content="$t('meta.chat.description')" />
             <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Visit%20CamSur%20Blue.png" />
         </Head>
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
         <div class="flex min-h-screen flex-col bg-white">
             <h1 class="text-2xl font-bold">{{ $t('chatPage.title') }}</h1>
             <p class="mt-4 text-gray-600">{{ $t('chatPage.description') }}</p>

@@ -9,7 +9,7 @@
             style="background-image: url('/images/bgg.png')"
         ></div>
         <div class="flex min-h-screen flex-col">
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
             <!-- <CategoryIcons /> -->
             <Head>

@@ -169,7 +169,7 @@ function addToTripCart(item: any) {
             <meta name="twitter:description" :content="$t('meta.winter.description')" />
             <meta name="twitter:image" content="https://qa.book.visitcamsur.com/images/Home%20Assets/winter%20package.png" />
         </Head>
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <h2 class="text-lg font-bold text-black md:text-xl">{{ $t('winter.title') }}</h2>

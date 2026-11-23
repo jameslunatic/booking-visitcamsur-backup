@@ -10,7 +10,7 @@
         ></div>
         <div class="flex min-h-screen flex-col">
             <Head :title="$t('tripCart.title')" />
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
             <!-- Main Content -->
             <main class="flex-1">

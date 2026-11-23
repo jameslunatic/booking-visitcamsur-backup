@@ -23,7 +23,7 @@ const scrolled = ref(false);
 const pastHero = ref(page.component !== 'Home');
 // Mobile / tablet (below lg) is always on the glass bar
 const isDesktop = ref(typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1024px)').matches);
-const isScrolled = computed(() => scrolled.value || page.component === 'FAQS' || !isDesktop.value);
+const isScrolled = computed(() => scrolled.value || !isDesktop.value);
 let desktopQuery: MediaQueryList | null = null;
 function syncDesktop(e: MediaQueryList | MediaQueryListEvent) {
     isDesktop.value = e.matches;
@@ -135,13 +135,70 @@ const props = withDefaults(defineProps<{
     packages?: any[];
     isLoading?: boolean;
     overlay?: boolean;
+    // Ignored: ink colour and spacing are detected from what sits under the bar. Kept so existing callers still compile.
     onLight?: boolean;
-}>(), {
-    onLight: true,
-});
+}>(), {});
 
-// White pages use black type. Photo heroes stay white until the bar turns glossy.
-const darkInk = computed(() => props.onLight || isScrolled.value);
+// Light backdrop under the bar (plain page) = black type and the bar reserves its height.
+// Photo / dark / coloured hero = white type and the bar floats over it. Glass bar is always black.
+const backdropLight = ref(false);
+const darkInk = computed(() => backdropLight.value || isScrolled.value);
+
+let colorProbe: CanvasRenderingContext2D | null = null;
+// Any CSS colour (rgb, oklch from Tailwind 4, ...) -> [r, g, b, a] via a 1px canvas
+function toRgba(color: string): number[] {
+    colorProbe ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!colorProbe) return [255, 255, 255, 0];
+    colorProbe.clearRect(0, 0, 1, 1);
+    colorProbe.fillStyle = '#000';
+    colorProbe.fillStyle = color;
+    colorProbe.fillRect(0, 0, 1, 1);
+    return Array.from(colorProbe.getImageData(0, 0, 1, 1).data);
+}
+
+// Looks at the first visible thing under the bar. Only meaningful at the top of the page.
+function detectBackdrop() {
+    const bar = headerBar.value;
+    if (!bar || pageScrollTop() > 0) return;
+    const rect = bar.getBoundingClientRect();
+    let light = true; // nothing painted = the white page
+    // A page can mark its hero so the bar floats over it with white text (Home's teal hero would read as light)
+    if (document.querySelector('[data-header-overlay]')) {
+        backdropLight.value = false;
+        return;
+    }
+    for (const el of document.elementsFromPoint(8, Math.max(1, rect.top + rect.height / 2))) {
+        if (el.closest('.app-header') || el === document.documentElement) continue;
+        const style = getComputedStyle(el);
+        if (parseFloat(style.opacity) < 0.9) continue; // faded decoration, e.g. the pale bgg.png strip
+        if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement || style.backgroundImage !== 'none') {
+            light = false;
+            break;
+        }
+        const [r, g, b, a] = toRgba(style.backgroundColor);
+        if (a < 128) continue;
+        light = 0.299 * r + 0.587 * g + 0.114 * b > 150;
+        break;
+    }
+    backdropLight.value = light;
+}
+
+// Overlay bars float over a hero (no space); over a light page they reserve their height.
+function syncSpacer() {
+    if (!props.overlay || !backdropLight.value) {
+        headerHeight.value = 0;
+        return;
+    }
+    if (!scrolled.value) headerHeight.value = headerBar.value?.offsetHeight ?? 0;
+}
+watch(backdropLight, syncSpacer);
+
+let backdropObserver: MutationObserver | null = null;
+let backdropTimer: ReturnType<typeof setTimeout> | null = null;
+function queueDetect() {
+    if (backdropTimer) clearTimeout(backdropTimer);
+    backdropTimer = setTimeout(detectBackdrop, 120);
+}
 
 // console.log(props.user);
 
@@ -242,13 +299,18 @@ onMounted(() => {
             // Overlay pages float the bar over the hero, so the slot takes no height.
             // Otherwise keep the spacer at the full-size height so the page doesn't jump while the bar shrinks.
             syncScrollbarInset();
-            if (props.overlay) {
-                headerHeight.value = 0;
-                return;
-            }
-            if (!scrolled.value) headerHeight.value = headerBar.value?.offsetHeight ?? 0;
+            syncSpacer();
         });
         headerResizeObserver.observe(headerBar.value);
+    }
+    detectBackdrop();
+    window.addEventListener('load', queueDetect);
+    window.addEventListener('resize', queueDetect);
+    // Page data and images arrive after mount, so look again when the page DOM changes.
+    const scrollRoot = pageScroller();
+    if (scrollRoot) {
+        backdropObserver = new MutationObserver(queueDetect);
+        backdropObserver.observe(scrollRoot, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'src'] });
     }
     const scroller = pageScroller();
     if (scroller) {
@@ -270,6 +332,10 @@ onUnmounted(() => {
     pageScroller()?.style.removeProperty('--header-bar-height');
     headerResizeObserver?.disconnect();
     pageResizeObserver?.disconnect();
+    backdropObserver?.disconnect();
+    if (backdropTimer) clearTimeout(backdropTimer);
+    window.removeEventListener('load', queueDetect);
+    window.removeEventListener('resize', queueDetect);
     desktopQuery?.removeEventListener('change', syncDesktop);
 });
 </script>

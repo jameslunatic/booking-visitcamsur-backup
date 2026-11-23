@@ -428,7 +428,7 @@ onUnmounted(() => {
         ></div>
         <Head :title="$t('booking.summaryTitle')" />
 
-        <AppHeader :user="user" :isLoading="isLoadingUser" />
+        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
         <div class="mx-auto flex max-w-6xl flex-col">
             <!-- Loading State -->
             <div v-if="isLoading" class="flex min-h-screen items-center justify-center">

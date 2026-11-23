@@ -29,7 +29,7 @@
                 <component v-if="productStructuredData" :is="'script'" type="application/ld+json" v-html="productStructuredData"></component>
             </Head>
                 <ToastContainer />
-                <AppHeader :user="user" :isLoading="isLoadingUser" />
+                <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
                 <!-- <CategoryIcons /> -->
 
                 <!-- <CategoryIcons /> -->

@@ -123,7 +123,7 @@ onMounted(() => {
         <meta name="referrer" content="no-referrer" />
     </Head>
 
-    <AppHeader :user="null" :isLoading="false" />
+    <AppHeader :user="null" :isLoading="false" overlay :on-light="false" />
     <main class="container mx-auto max-w-xl px-4 py-10">
         <h1 v-if="state !== 'loading'" class="mb-6 text-center text-2xl font-bold text-gray-900">
             {{ experienceOnly ? $t('reviewLink.headingExperience') : $t('reviewLink.heading') }}

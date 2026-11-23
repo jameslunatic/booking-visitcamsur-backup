@@ -40,7 +40,7 @@
                 </template>
                 <template v-else>
                     <div class="mt-4 flex flex-col bg-black/10">
-                        <AppHeader :user="user" :isLoading="isLoadingUser" />
+                        <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
                         <Link :href="route('cwc.zeach-bar')" class="relative aspect-video w-full overflow-hidden md:aspect-[1158/531]">
                             <div class="inset-0 h-full w-full overflow-hidden">
                                 <img src="images/zeach.jpg" :alt="$t('common.comingSoon')" class="absolute inset-0 h-full w-full object-cover" />

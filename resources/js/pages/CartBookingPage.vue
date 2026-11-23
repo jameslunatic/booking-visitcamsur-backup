@@ -11,7 +11,7 @@
         <div class="flex min-h-screen flex-col">
             <Head :title="$t('meta.cartBooking.title')" />
             <ToastContainer />
-            <AppHeader :user="user" :isLoading="isLoadingUser" />
+            <AppHeader :user="user" :isLoading="isLoadingUser" overlay :on-light="false" />
 
             <main class="flex-1">
                 <div class="container mx-auto max-w-6xl px-4 py-4 md:py-6">

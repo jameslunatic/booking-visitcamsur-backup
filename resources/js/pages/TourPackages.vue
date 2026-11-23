@@ -571,7 +571,7 @@ onMounted(() => {
         <ToastContainer />
 
         <!-- Tour Packages -->
-        <AppHeader :user="user" />
+        <AppHeader :user="user" overlay :on-light="false" />
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <div class="flex justify-between">
                 <div>

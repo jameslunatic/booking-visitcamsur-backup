@@ -264,7 +264,7 @@ onMounted(() => {
             class="pointer-events-none absolute top-0 left-0 h-96 w-full bg-cover bg-center bg-no-repeat opacity-30"
             style="background-image: url('/images/bgg.png')"
         ></div>
-        <AppHeader :user="user" />
+        <AppHeader :user="user" overlay :on-light="false" />
         <section class="container mx-auto mt-8 max-w-6xl flex-1 px-4 md:my-10">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
