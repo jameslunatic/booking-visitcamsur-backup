@@ -143,8 +143,8 @@ body {
     overflow-y: auto;
 }
 
-/* Overlay header on a light page: content starts below the bar, page backgrounds run under it (set by AppHeader) */
-#app > * {
+/* Reserve header space on page content, excluding the fixed back-to-top button. */
+#app > :not(.scroll-top) {
     padding-top: var(--header-reserve, 0px);
 }
 
