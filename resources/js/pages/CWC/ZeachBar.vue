@@ -22,11 +22,12 @@ const isLoadingMenu = ref(true);
 const menuError = ref('');
 const categoryList = ref<any[]>([]);
 const isLoadingCategories = ref(true);
+const cwcApiBase = `${import.meta.env.VITE_EXTERNAL_API_BASE.replace(/\/+$/, '')}/cwc/api`;
 
 const fetchCategories = async () => {
     isLoadingCategories.value = true;
     try {
-        const res = await axios.get('https://cwc.plgucamsur.com/api/public-menu-categories');
+        const res = await axios.get(`${cwcApiBase}/public-menu-categories`);
         categoryList.value = res.data.data || res.data;
     } catch (err) {
         console.error('Failed to fetch categories', err);
@@ -39,7 +40,7 @@ const fetchMenu = async () => {
     isLoadingMenu.value = true;
     menuError.value = '';
     try {
-        const res = await axios.get('https://cwc.plgucamsur.com/api/public-menu');
+        const res = await axios.get(`${cwcApiBase}/public-menu`);
         menu.value = res.data.data || res.data;
     } catch (err) {
         console.error('Failed to fetch menu', err);
