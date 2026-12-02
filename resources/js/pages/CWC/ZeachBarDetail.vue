@@ -26,6 +26,7 @@ const categoryList = ref<any[]>([]);
 const isLoading = ref(true);
 const error = ref('');
 const selectedImageIndex = ref(0);
+const cwcApiBase = `${import.meta.env.VITE_EXTERNAL_API_BASE.replace(/\/+$/, '')}/cwc/api`;
 const seoTitle = computed(() => {
     const suffix = ' | VisitCamSur';
     const name = menuItem.value?.name || 'Zeach Bar Menu Item';
@@ -41,7 +42,7 @@ const seoImage = computed(() => getImageUrl(menuItem.value));
 
 const fetchCategories = async () => {
     try {
-        const res = await axios.get('https://cwc.plgucamsur.com/api/public-menu-categories');
+        const res = await axios.get(`${cwcApiBase}/public-menu-categories`);
         categoryList.value = res.data.data || res.data;
     } catch (err) {
         console.error('Failed to fetch categories', err);
@@ -52,7 +53,7 @@ const fetchMenuItem = async () => {
     isLoading.value = true;
     error.value = '';
     try {
-        const [menuRes] = await Promise.all([axios.get('https://cwc.plgucamsur.com/api/public-menu'), fetchCategories()]);
+        const [menuRes] = await Promise.all([axios.get(`${cwcApiBase}/public-menu`), fetchCategories()]);
         const allItems = menuRes.data.data || menuRes.data;
         const item = allItems.find((i: any) => i.id === parseInt(props.id as string));
 
